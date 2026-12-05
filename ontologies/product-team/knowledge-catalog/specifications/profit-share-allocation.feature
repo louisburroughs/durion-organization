@@ -1,0 +1,46 @@
+# id: pt:catalog/specification/profit-share-allocation
+# status: draft
+# steward: TBD
+# capability: pt:capability/profit-share-allocation
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/management/domain-models/journey-map.md; pt:catalog/policy/team-allocates-its-own-profit-participation; pt:catalog/policy/bonus-structure-within-corporate-rules; pt:catalog/invariant/consensus-not-voting; mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support
+# Roles are candidates from the graphs. No percentages or amounts are stated because none is recorded.
+# Not specified because undecided: a nil share or a loss; uses other than marketing, bonuses and R&D;
+#          carry-over of what is not allocated; changing an agreed split; how a member's personal stake is handled.
+Feature: Profit share allocation
+  Deciding how the team's share of net subscription profits is split between
+  marketing, bonuses and R&D.
+
+  # Journey: mgmt:journey/profit-share-bonus-payout, stage 2; Product Team journey "Allocating the team's profit share"
+  Scenario: The team agrees the split of its profit share by consensus
+    Given the Business Support Team has calculated the Product Team's profit participation for the period under the Management Team's rules
+    And the Profit participation steward has put a proposed split between marketing, bonuses and R&D to the team
+    When the Product Team agrees the split by consensus
+    Then the agreed split is recorded
+    And the bonus portion of the profit share is known for the team's bonus structure
+    And the marketing and R&D portions are known
+
+  # Rule: pt invariants/consensus-not-voting
+  Scenario: A proposed split is not the allocation until the team has agreed it
+    Given a split of the profit share has been proposed
+    And the Product Team has not agreed it by consensus
+    When the bonus portion of the profit share is asked for
+    Then the proposed split is not given as the team's allocation
+    And a majority vote or a tie-breaker does not make it the allocation
+
+  # Rule: mgmt policies/profit-participation-rules-set-by-management-applied-by-business-support
+  Scenario: There is nothing to split before the profit participation is calculated
+    Given the team's profit participation for the period has not been calculated
+    When a split of the profit share is to be agreed
+    Then no split is agreed for the period
+
+  # Rule: pt policies/team-allocates-its-own-profit-participation; bss policies/financial-advice-is-advisory
+  Scenario: The allocation is the team's own decision
+    Given the Business Support Team has explained the team's results and its calculated profit participation
+    Then neither the Business Support Team nor the Management Team decides the split
+    And the split changes only by the Product Team's consensus
+
+  # Rule: pt policies/bonus-structure-within-corporate-rules, point 5
+  Scenario: Agreeing the split pays nobody
+    Given the Product Team has agreed the bonus portion of its profit share
+    Then no bonus is paid on the agreed split alone
+    And bonuses are paid only on bonus allocations the team sends to Payroll & benefits of the Management Team

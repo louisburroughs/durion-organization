@@ -18,8 +18,8 @@ contract: "pt:catalog/contract/roadmap-prioritization"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team work planning application."
 
 operations:
   - id: "pt:operation/roadmap-prioritization/record-prioritization-proposal"

@@ -8,9 +8,13 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | --- | --- | --- |
 | [Authorized venture handover](authorized-venture-handover.feature) | 4 scenarios. | draft |
 | [Bonus structure design](bonus-structure-design.feature) | 5 scenarios. | draft |
+| [Budget tracking and variance](budget-tracking-and-variance.feature) | 4 scenarios. | draft |
 | [Capacity and cost planning](capacity-and-cost-planning.feature) | 4 scenarios. | draft |
 | [Commitment and capacity matching](commitment-and-capacity-matching.feature) | 4 scenarios. | draft |
+| [Conflict of interest handling](conflict-of-interest-handling.feature) | 4 scenarios. | draft |
 | [Consensus decision-making](consensus-decision-making.feature) | 8 scenarios. | draft |
+| [Contract signature routing](contract-signature-routing.feature) | 4 scenarios. | draft |
+| [Customer contract register](customer-contract-register.feature) | 5 scenarios. | draft |
 | [Customer discovery research](customer-discovery-research.feature) | 4 scenarios. | draft |
 | [Customer terms negotiation](customer-terms-negotiation.feature) | 4 scenarios. | draft |
 | [Key dependency tracking](key-dependency-tracking.feature) | 5 scenarios. | draft |
@@ -30,6 +34,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Product business model outline](product-business-model-outline.feature) | 4 scenarios. | draft |
 | [Product handover](product-handover.feature) | 4 scenarios. | draft |
 | [Product results reporting](product-results-reporting.feature) | 5 scenarios. | draft |
+| [Profit share allocation](profit-share-allocation.feature) | 5 scenarios. | draft |
 | [Proposed ontology drafting](proposed-ontology-drafting.feature) | 4 scenarios. | draft |
 | [Responsibility allocation](responsibility-allocation.feature) | 4 scenarios. | draft |
 | [Revenue and cost forecasting](revenue-and-cost-forecasting.feature) | 5 scenarios. | draft |
@@ -42,3 +47,4 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Technical Team member selection](technical-team-member-selection.feature) | 5 scenarios. | draft |
 | [TMLU negotiation](tmlu-negotiation.feature) | 5 scenarios. | draft |
 | [TMLU record keeping](tmlu-record-keeping.feature) | 4 scenarios. | draft |
+| [Trade-off reporting](trade-off-reporting.feature) | 4 scenarios. | draft |

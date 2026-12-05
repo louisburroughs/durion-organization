@@ -37,6 +37,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Non-hire record disposal](non-hire-record-disposal.feature) | 4 scenarios. | draft |
 | [Onboarding and feedback training and materials](onboarding-and-feedback-materials.feature) | 5 scenarios. | draft |
 | [Operating budget management](operating-budget-management.feature) | 6 scenarios. | draft |
+| [Outside counsel engagement](outside-counsel-engagement.feature) | 4 scenarios. | draft |
 | [Preliminary candidate screening](preliminary-candidate-screening.feature) | 7 scenarios. | draft |
 | [Pricing advice](pricing-advice.feature) | 4 scenarios. | draft |
 | [Privacy requirements publication](privacy-requirements-publication.feature) | 5 scenarios. | draft |
@@ -72,6 +73,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [TMLU negotiation](tmlu-negotiation.feature) | 5 scenarios. | draft |
 | [TMLU procedure guidance](tmlu-procedure-guidance.feature) | 5 scenarios. | draft |
 | [TMLU record keeping](tmlu-record-keeping.feature) | 4 scenarios. | draft |
+| [Trade compliance advice](trade-compliance-advice.feature) | 5 scenarios. | draft |
 | [Vacancy definition](vacancy-definition.feature) | 6 scenarios. | draft |
 | [Vendor security requirements](vendor-security-requirements.feature) | 4 scenarios. | draft |
 | [Work-to-commitment matching](work-to-commitment-matching.feature) | 3 scenarios. | draft |

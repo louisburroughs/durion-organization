@@ -412,6 +412,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/tmlu-facilitator
+- id: bss:access/external-coach-engagement
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/external-coach-engagement/record-need-scope
+  - bss:permission/external-coach-engagement/hand-over-coaching-need
+  - bss:permission/external-coach-engagement/record-translated-terms
+  - bss:permission/external-coach-engagement/record-outside-coaching-given
+  - bss:permission/external-coach-engagement/read-engagement-status
+  basis: owned_by
+  roles:
+  - bss:role/self-management-coach
 - id: bss:access/first-day-security-guidance
   label: Security guidance in first-day support
   description: Obtain security guidance and approved awareness material for a new joiner during first-day support.
@@ -622,6 +635,18 @@ access_capabilities:
   roles:
   - pt:role/membership-coordinator
   - bss:role/self-management-coach
+- id: bss:access/outside-counsel-engagement
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/outside-counsel-engagement/hand-over-counsel-brief
+  - bss:permission/outside-counsel-engagement/record-counsel-advice
+  - bss:permission/outside-counsel-engagement/issue-translated-advice
+  - bss:permission/outside-counsel-engagement/read-translated-advice
+  basis: owned_by
+  roles:
+  - bss:role/regulatory-advisor
 - id: bss:access/own-consensus-convening
   label: Convening the team's consensus decisions
   description: Bringing matters to the Business Support Team, recording whether the team reached consensus, and seeing the outcome; never deciding for the team.
@@ -1035,6 +1060,28 @@ access_capabilities:
   roles:
   - bss:role/pricing-and-budget-advisor
   - bss:role/profit-participation-calculator
+- id: bss:access/profit-participation-calculation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/profit-participation-calculation/propose-profit-participation
+  - bss:permission/profit-participation-calculation/approve-profit-participation
+  - bss:permission/profit-participation-calculation/read-profit-participation
+  basis: owned_by
+  roles:
+  - bss:role/profit-participation-calculator
+- id: bss:access/profit-share-allocation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/profit-share-allocation/propose-allocation
+  - bss:permission/profit-share-allocation/record-agreed-allocation
+  - bss:permission/profit-share-allocation/read-agreed-allocation
+  basis: owned_by
+  roles:
+  - bss:role/bss-budget-steward
 - id: bss:access/purchase-requirements-definition
   label: TODO
   description: TODO
@@ -1287,6 +1334,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/service-request-coordinator
+- id: bss:access/signature-routing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/signature-routing/check-contract-against-signature-limit
+  - bss:permission/signature-routing/record-routing-result
+  - bss:permission/signature-routing/hand-over-contract-for-management-signature
+  - bss:permission/signature-routing/record-signature-outcome
+  - bss:permission/signature-routing/read-routing-result
+  basis: owned_by
+  roles:
+  - bss:role/delegated-contract-signatory
 - id: bss:access/support-tmlu-needs-identification
   label: Support a team's TMLU needs identification
   description: Offer a team structure, prompts and a draft list of needs, record that the support has ended and see where a request stands.
@@ -1396,6 +1456,19 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/tmlu-steward
+- id: bss:access/trade-compliance-advice
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/trade-compliance-advice/hand-over-trade-question
+  - bss:permission/trade-compliance-advice/record-service-trade-advice
+  - bss:permission/trade-compliance-advice/propose-trade-advice
+  - bss:permission/trade-compliance-advice/approve-trade-advice
+  - bss:permission/trade-compliance-advice/read-trade-advice
+  basis: owned_by
+  roles:
+  - bss:role/regulatory-advisor
 - id: bss:access/usage-report-issuing
   label: Issue and review teams' usage reports
   description: Issue each team's usage report from recorded service usage and have the issued reports to hand when Business Support compares demand with its capacity.

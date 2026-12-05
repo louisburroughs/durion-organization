@@ -333,6 +333,7 @@ nodes:
       mode: ai-autonomous
       provider: in-house
       mode_reason: "Surveys and signal gathering can run within set privacy limits, with a role reviewing the results afterwards."
+    sources: ["mgmt:catalog/capability/engagement-measurement", "mgmt:catalog/contract/engagement-measurement"]
   - id: mgmt:capability/aggregate-people-risk-reporting
     type: Capability
     label: "Aggregate people-risk reporting"
@@ -789,6 +790,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Dividing authority between Management and teams is a constitutional choice for people; AI checks consistency and drafts wording."
+    sources: ["mgmt:catalog/capability/reserved-authority-definition", "mgmt:catalog/contract/reserved-authority-definition"]
   - id: mgmt:capability/operating-procedure-documentation
     type: Capability
     label: "Operating procedure documentation"
@@ -799,6 +801,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can write and publish procedures from recorded decisions; each named owner approves the text before it becomes authoritative."
+    sources: ["mgmt:catalog/capability/operating-procedure-documentation", "mgmt:catalog/contract/operating-procedure-documentation"]
   - id: mgmt:capability/corporate-records-keeping
     type: Capability
     label: "Corporate records keeping"
@@ -833,6 +836,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "The code states values people must stand behind and be held to; AI helps draft and compare with good practice."
+    sources: ["mgmt:catalog/capability/code-of-conduct-stewardship", "mgmt:catalog/contract/code-of-conduct-stewardship"]
   - id: mgmt:capability/conflict-of-interest-rule-setting
     type: Capability
     label: "Conflict-of-interest rule setting"
@@ -843,6 +847,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "The rule affects every consensus decision, so people set it; AI drafts wording and tests it against example cases."
+    sources: ["mgmt:catalog/capability/conflict-of-interest-rule-setting", "mgmt:catalog/contract/conflict-of-interest-rule-setting"]
   - id: mgmt:capability/outside-auditor-arrangement
     type: Capability
     label: "Outside auditor arrangement"
@@ -887,6 +892,7 @@ nodes:
       mode_reason: "The board and investors decide who sits; AI prepares the resolutions and register updates for an officer to approve."
 
   # Capabilities of Product portfolio management
+    sources: ["mgmt:catalog/capability/board-membership-changes", "mgmt:catalog/contract/board-membership-changes"]
   - id: mgmt:capability/investment-case-management
     type: Capability
     label: "Investment case management"
@@ -931,6 +937,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Signals can be monitored by rule, but declaring a team failing is a grave judgement that people must own."
+    sources: ["mgmt:catalog/capability/team-failure-determination", "mgmt:catalog/contract/team-failure-determination"]
   - id: mgmt:capability/ip-ownership-and-assignment-approval
     type: Capability
     label: "IP ownership and assignment approval"
@@ -1185,6 +1192,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "AI can prepare routine filings; a person approves each and may have to sign, which may be required by law (jurisdiction to check)."
+    sources: ["mgmt:catalog/capability/regulatory-filings-and-inspections", "mgmt:catalog/contract/regulatory-filings-and-inspections"]
   - id: mgmt:capability/outbound-disclosure-compliance-check
     type: Capability
     label: "Outbound disclosure compliance check"
@@ -1195,6 +1203,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can check material against published obligations; releasing it outside the company carries accountability, so a role holder approves each result."
+    sources: ["mgmt:catalog/capability/outbound-disclosure-compliance-check", "mgmt:catalog/contract/outbound-disclosure-compliance-check"]
   - id: mgmt:capability/control-remediation-follow-up
     type: Capability
     label: "Control remediation follow-up"
@@ -1330,6 +1339,7 @@ nodes:
       mode_reason: "Bank accounts and release controls must be changed by authorised people so that control stays separate; AI helps with procedures and checks."
 
   # Capabilities of New investor relations
+    sources: ["mgmt:catalog/capability/treasury-controls-administration", "mgmt:catalog/contract/treasury-controls-administration"]
   - id: mgmt:capability/investor-pitching
     type: Capability
     label: "Investor pitching"
@@ -1340,6 +1350,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Investors back people they have met and trust; AI prepares the material but a person presents and answers."
+    sources: ["mgmt:catalog/capability/investor-pitching", "mgmt:catalog/contract/investor-pitching"]
   - id: mgmt:capability/due-diligence-support
     type: Capability
     label: "Due diligence support"
@@ -1361,6 +1372,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Negotiating and agreeing terms commits the company and rests on personal trust; AI models terms and compares options."
+    sources: ["mgmt:catalog/capability/term-sheet-negotiation", "mgmt:catalog/contract/term-sheet-negotiation"]
   - id: mgmt:capability/offering-filings
     type: Capability
     label: "Offering filings"
@@ -1373,6 +1385,7 @@ nodes:
       mode_reason: "Securities filings need outside legal expertise Durion does not hold; a role holder reviews and approves each filing."
 
   # Capabilities of Existing investor relations
+    sources: ["mgmt:catalog/capability/offering-filings", "mgmt:catalog/contract/offering-filings"]
   - id: mgmt:capability/investor-reporting
     type: Capability
     label: "Investor reporting"
@@ -1534,6 +1547,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI drafts statements from the closed books; an accountable role holder approves them and answers the auditors."
+    sources: ["mgmt:catalog/capability/financial-statement-preparation", "mgmt:catalog/contract/financial-statement-preparation"]
   - id: mgmt:capability/profit-participation-rule-setting
     type: Capability
     label: "Profit participation rule-setting"
@@ -1652,6 +1666,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "The team has already decided within its limit; checking the limit and paying in the approved run is a rule."
+    sources: ["mgmt:catalog/capability/team-purchase-payment", "mgmt:catalog/contract/team-purchase-payment"]
   - id: mgmt:capability/employee-expense-reimbursement
     type: Capability
     label: "Employee expense reimbursement"
@@ -1663,6 +1678,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "AI checks claims against the expense rules and pays those in policy; exceptions go to a role holder."
+    sources: ["mgmt:catalog/capability/employee-expense-reimbursement", "mgmt:catalog/contract/employee-expense-reimbursement"]
   - id: mgmt:capability/company-card-administration
     type: Capability
     label: "Company card administration"
@@ -1674,6 +1690,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Issuing and withdrawing a card needs a role holder's approval; limits, settlement and reconciliation run by rule."
+    sources: ["mgmt:catalog/capability/company-card-administration", "mgmt:catalog/contract/company-card-administration"]
   - id: mgmt:capability/team-spend-reporting
     type: Capability
     label: "Team spend reporting"
@@ -1996,6 +2013,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Vendor relationships and performance conversations rest on trust between people; AI can monitor performance and prepare the reviews."
+    sources: ["mgmt:catalog/capability/corporate-vendor-management", "mgmt:catalog/contract/corporate-vendor-management"]
   - id: mgmt:capability/vendor-sourcing-and-selection
     type: Capability
     label: "Vendor sourcing and selection"
@@ -2006,6 +2024,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can find suppliers and compare quotes and proposals; a role holder makes each choice because it commits the corporation."
+    sources: ["mgmt:catalog/capability/vendor-sourcing-and-selection", "mgmt:catalog/contract/vendor-sourcing-and-selection"]
   - id: mgmt:capability/renewal-and-licence-tracking
     type: Capability
     label: "Renewal and licence tracking"
@@ -2028,6 +2047,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Every product depends on these vendors, so a person must hold the relationship and answer for the contract, with AI support."
+    sources: ["mgmt:catalog/capability/shared-vendor-contract-ownership", "mgmt:catalog/contract/shared-vendor-contract-ownership"]
   - id: mgmt:capability/supplier-risk-and-exit-planning
     type: Capability
     label: "Supplier risk and exit planning"
@@ -2187,6 +2207,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "AI can draft and flag stale terms, but a TMLU is a personal commitment each member negotiates with the team."
+    sources: ["mgmt:catalog/capability/member-tmlu-agreement", "mgmt:catalog/contract/member-tmlu-agreement"]
   - id: mgmt:capability/responsibility-coverage-review
     type: Capability
     label: "Responsibility coverage review"
@@ -2322,6 +2343,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Routine items within set limits can follow rules, but choosing what to spend on is the team's accountable judgement."
+    sources: ["mgmt:catalog/capability/team-spending-decisions", "mgmt:catalog/contract/team-spending-decisions"]
   - id: mgmt:capability/profit-share-allocation
     type: Capability
     label: "Profit-share allocation"
@@ -2333,6 +2355,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "Members decide how their own profit share is used and seek board approval; AI can only model options."
+    sources: ["mgmt:catalog/capability/profit-share-allocation", "mgmt:catalog/contract/profit-share-allocation"]
   - id: mgmt:capability/corporate-capital-spending-planning
     type: Capability
     label: "Corporate capital spending planning"
@@ -9953,6 +9976,423 @@ nodes:
       status: draft
       glossary: mgmt:catalog/glossary
     sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:policy/board-membership-changes-sit-in-governance
+    type: Rule
+    label: "Changes to the board's membership sit in Governance"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/board-membership-changes-sit-in-governance"]
+  - id: mgmt:policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
+    type: Rule
+    label: "The code of conduct and the conflict-of-interest rule are set in Governance and applied by every team"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance"]
+  - id: mgmt:specification/board-membership-changes
+    type: Document
+    label: "Board membership changes (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/board-membership-changes"]
+  - id: mgmt:specification/code-of-conduct-stewardship
+    type: Document
+    label: "Code of conduct stewardship (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/code-of-conduct-stewardship"]
+  - id: mgmt:specification/engagement-measurement
+    type: Document
+    label: "Engagement measurement (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/engagement-measurement"]
+  - id: mgmt:specification/financial-statement-preparation
+    type: Document
+    label: "Financial statement preparation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/financial-statement-preparation"]
+  - id: mgmt:specification/investor-pitching
+    type: Document
+    label: "Investor pitching (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/investor-pitching"]
+  - id: mgmt:specification/member-tmlu-agreement
+    type: Document
+    label: "Member TMLU agreement (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/member-tmlu-agreement"]
+  - id: mgmt:specification/outbound-disclosure-compliance-check
+    type: Document
+    label: "Outbound disclosure compliance check (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/outbound-disclosure-compliance-check"]
+  - id: mgmt:specification/regulatory-filings-and-inspections
+    type: Document
+    label: "Regulatory filings and inspections (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/regulatory-filings-and-inspections"]
+  - id: mgmt:specification/shared-vendor-contract-ownership
+    type: Document
+    label: "Shared vendor contract ownership (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/shared-vendor-contract-ownership"]
+  - id: mgmt:specification/team-spending-decisions
+    type: Document
+    label: "Team spending decisions (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/team-spending-decisions"]
+  - id: mgmt:specification/term-sheet-negotiation
+    type: Document
+    label: "Term sheet negotiation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/term-sheet-negotiation"]
+  - id: mgmt:specification/vendor-sourcing-and-selection
+    type: Document
+    label: "Vendor sourcing and selection (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/vendor-sourcing-and-selection"]
+  - id: mgmt:contract/board-membership-changes
+    type: Document
+    label: "Board membership changes: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/board-membership-changes"]
+  - id: mgmt:contract/code-of-conduct-stewardship
+    type: Document
+    label: "Code of conduct stewardship: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/code-of-conduct-stewardship"]
+  - id: mgmt:contract/engagement-measurement
+    type: Document
+    label: "Engagement measurement: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/engagement-measurement"]
+  - id: mgmt:contract/financial-statement-preparation
+    type: Document
+    label: "Financial statement preparation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/financial-statement-preparation"]
+  - id: mgmt:contract/investor-pitching
+    type: Document
+    label: "Investor pitching: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/investor-pitching"]
+  - id: mgmt:contract/member-tmlu-agreement
+    type: Document
+    label: "Member TMLU agreement: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/member-tmlu-agreement"]
+  - id: mgmt:contract/outbound-disclosure-compliance-check
+    type: Document
+    label: "Outbound disclosure compliance check: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/outbound-disclosure-compliance-check"]
+  - id: mgmt:contract/procurement-to-purchasing-outside-services-contracts-with-shared-vendors
+    type: Document
+    label: "Contracts with vendors every product depends on: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/procurement-to-purchasing-outside-services-contracts-with-shared-vendors"]
+  - id: mgmt:contract/regulatory-filings-and-inspections
+    type: Document
+    label: "Regulatory filings and inspections: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/regulatory-filings-and-inspections"]
+  - id: mgmt:contract/shared-vendor-contract-ownership
+    type: Document
+    label: "Shared vendor contract ownership: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/shared-vendor-contract-ownership"]
+  - id: mgmt:contract/team-spending-decisions
+    type: Document
+    label: "Team spending decisions: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/team-spending-decisions"]
+  - id: mgmt:contract/term-sheet-negotiation
+    type: Document
+    label: "Term sheet negotiation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/term-sheet-negotiation"]
+  - id: mgmt:contract/vendor-sourcing-and-selection
+    type: Document
+    label: "Vendor sourcing and selection: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/vendor-sourcing-and-selection"]
+  - id: mgmt:contract/governance-to-employment-separation-code-of-conduct
+    type: Document
+    label: "Code of conduct, to Employment & separation: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/governance-to-employment-separation-code-of-conduct"]
+  - id: mgmt:contract/governance-to-pt-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule
+    type: Document
+    label: "Code of conduct and conflict-of-interest rule, to a Product Team: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/governance-to-pt-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule"]
+  - id: mgmt:specification/corporate-vendor-management
+    type: Document
+    label: "Corporate vendor management (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/corporate-vendor-management"]
+  - id: mgmt:specification/offering-filings
+    type: Document
+    label: "Offering filings (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/offering-filings"]
+  - id: mgmt:specification/profit-share-allocation
+    type: Document
+    label: "Profit-share allocation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/profit-share-allocation"]
+  - id: mgmt:contract/corporate-vendor-management
+    type: Document
+    label: "Corporate vendor management: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/corporate-vendor-management"]
+  - id: mgmt:contract/governance-to-bss-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule
+    type: Document
+    label: "Code of conduct and conflict-of-interest rule, to the Business Support Team: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/governance-to-bss-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule"]
+  - id: mgmt:contract/governance-to-tech-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule
+    type: Document
+    label: "Code of conduct and conflict-of-interest rule, to the Technical Team: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/governance-to-tech-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule"]
+  - id: mgmt:contract/offering-filings
+    type: Document
+    label: "Offering filings: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/offering-filings"]
+  - id: mgmt:contract/profit-share-allocation
+    type: Document
+    label: "Profit-share allocation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/profit-share-allocation"]
+  - id: mgmt:specification/conflict-of-interest-rule-setting
+    type: Document
+    label: "Conflict-of-interest rule setting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/conflict-of-interest-rule-setting"]
+  - id: mgmt:contract/conflict-of-interest-rule-setting
+    type: Document
+    label: "Conflict-of-interest rule setting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/conflict-of-interest-rule-setting"]
+  - id: mgmt:specification/operating-procedure-documentation
+    type: Document
+    label: "Operating procedure documentation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/operating-procedure-documentation"]
+  - id: mgmt:contract/operating-procedure-documentation
+    type: Document
+    label: "Operating procedure documentation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/operating-procedure-documentation"]
+  - id: mgmt:specification/reserved-authority-definition
+    type: Document
+    label: "Reserved authority definition (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/reserved-authority-definition"]
+  - id: mgmt:specification/treasury-controls-administration
+    type: Document
+    label: "Treasury controls administration (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/treasury-controls-administration"]
+  - id: mgmt:contract/reserved-authority-definition
+    type: Document
+    label: "Reserved authority definition: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/reserved-authority-definition"]
+  - id: mgmt:contract/treasury-controls-administration
+    type: Document
+    label: "Treasury controls administration: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/treasury-controls-administration"]
+  - id: mgmt:policy/team-failure-determination-reserved-to-the-management-team
+    type: Rule
+    label: "Determining that a Product Team is failing is reserved to the Management Team"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/team-failure-determination-reserved-to-the-management-team"]
+  - id: mgmt:specification/team-failure-determination
+    type: Document
+    label: "Team failure determination (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/team-failure-determination"]
+  - id: mgmt:specification/team-purchase-payment
+    type: Document
+    label: "Team purchase payment (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/team-purchase-payment"]
+  - id: mgmt:contract/team-purchase-payment
+    type: Document
+    label: "Team purchase payment: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/team-purchase-payment"]
+  - id: mgmt:specification/employee-expense-reimbursement
+    type: Document
+    label: "Employee expense reimbursement (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/employee-expense-reimbursement"]
+  - id: mgmt:contract/product-portfolio-management-to-enterprise-risk-product-and-delivery-risk
+    type: Document
+    label: "Product and delivery risk: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/product-portfolio-management-to-enterprise-risk-product-and-delivery-risk"]
+  - id: mgmt:contract/team-failure-determination
+    type: Document
+    label: "Team failure determination: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/team-failure-determination"]
+  - id: mgmt:contract/employee-expense-reimbursement
+    type: Document
+    label: "Employee expense reimbursement: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/employee-expense-reimbursement"]
+  - id: mgmt:specification/company-card-administration
+    type: Document
+    label: "Company card administration (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/company-card-administration"]
+  - id: mgmt:contract/company-card-administration
+    type: Document
+    label: "Company card administration: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/company-card-administration"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -27666,3 +28106,360 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
+  - from: mgmt:capability/board-membership-changes
+    to: mgmt:policy/board-membership-changes-sit-in-governance
+    type: governed_by
+  - from: mgmt:subdomain/governance
+    to: mgmt:policy/board-membership-changes-sit-in-governance
+    type: governed_by
+  - from: mgmt:subdomain/existing-investor-relations
+    to: mgmt:policy/board-membership-changes-sit-in-governance
+    type: governed_by
+  - from: mgmt:capability/code-of-conduct-stewardship
+    to: mgmt:policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
+    type: governed_by
+  - from: mgmt:capability/conflict-of-interest-rule-setting
+    to: mgmt:policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
+    type: governed_by
+  - from: mgmt:subdomain/governance
+    to: mgmt:policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
+    type: governed_by
+  - from: mgmt:capability/board-membership-changes
+    to: mgmt:specification/board-membership-changes
+    type: documented_by
+  - from: mgmt:capability/code-of-conduct-stewardship
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/code-of-conduct-stewardship
+    to: mgmt:specification/code-of-conduct-stewardship
+    type: documented_by
+  - from: mgmt:capability/engagement-measurement
+    to: mgmt:specification/engagement-measurement
+    type: documented_by
+  - from: mgmt:capability/financial-statement-preparation
+    to: mgmt:policy/books-kept-per-team-and-consolidated
+    type: governed_by
+  - from: mgmt:capability/financial-statement-preparation
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/financial-statement-preparation
+    to: mgmt:specification/financial-statement-preparation
+    type: documented_by
+  - from: mgmt:capability/investor-pitching
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/investor-pitching
+    to: mgmt:specification/investor-pitching
+    type: documented_by
+  - from: mgmt:capability/member-tmlu-agreement
+    to: mgmt:policy/tmlu-procedures-and-originals-sit-in-governance
+    type: governed_by
+  - from: mgmt:capability/member-tmlu-agreement
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: mgmt:capability/member-tmlu-agreement
+    to: bss:policy/tmlu-facilitation-holds-no-tmlu-record
+    type: governed_by
+  - from: mgmt:capability/member-tmlu-agreement
+    to: mgmt:specification/member-tmlu-agreement
+    type: documented_by
+  - from: mgmt:capability/outbound-disclosure-compliance-check
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/outbound-disclosure-compliance-check
+    to: mgmt:specification/outbound-disclosure-compliance-check
+    type: documented_by
+  - from: mgmt:capability/regulatory-filings-and-inspections
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/regulatory-filings-and-inspections
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/regulatory-filings-and-inspections
+    to: mgmt:policy/signing-authority-kept-in-governance
+    type: governed_by
+  - from: mgmt:capability/regulatory-filings-and-inspections
+    to: mgmt:specification/regulatory-filings-and-inspections
+    type: documented_by
+  - from: mgmt:capability/shared-vendor-contract-ownership
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: mgmt:capability/shared-vendor-contract-ownership
+    to: mgmt:policy/contracts-above-delegated-limits-signed-in-governance
+    type: governed_by
+  - from: mgmt:capability/shared-vendor-contract-ownership
+    to: mgmt:policy/signing-authority-kept-in-governance
+    type: governed_by
+  - from: mgmt:capability/shared-vendor-contract-ownership
+    to: bss:policy/contract-signature-by-delegated-authority-or-the-management-team
+    type: governed_by
+  - from: mgmt:capability/shared-vendor-contract-ownership
+    to: mgmt:specification/shared-vendor-contract-ownership
+    type: documented_by
+  - from: mgmt:capability/team-spending-decisions
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: mgmt:capability/team-spending-decisions
+    to: mgmt:policy/portfolio-capital-apart-from-corporate-own-spending
+    type: governed_by
+  - from: mgmt:capability/team-spending-decisions
+    to: mgmt:policy/spend-reported-back-to-each-team
+    type: governed_by
+  - from: mgmt:capability/team-spending-decisions
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/team-spending-decisions
+    to: mgmt:specification/team-spending-decisions
+    type: documented_by
+  - from: mgmt:capability/term-sheet-negotiation
+    to: mgmt:policy/signing-authority-kept-in-governance
+    type: governed_by
+  - from: mgmt:capability/term-sheet-negotiation
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/term-sheet-negotiation
+    to: mgmt:specification/term-sheet-negotiation
+    type: documented_by
+  - from: mgmt:capability/vendor-sourcing-and-selection
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: mgmt:capability/vendor-sourcing-and-selection
+    to: mgmt:policy/workplace-technology-within-security-and-access-policies
+    type: governed_by
+  - from: mgmt:capability/vendor-sourcing-and-selection
+    to: mgmt:policy/benefit-plans-under-federal-law
+    type: governed_by
+  - from: mgmt:capability/vendor-sourcing-and-selection
+    to: mgmt:specification/vendor-sourcing-and-selection
+    type: documented_by
+  - from: mgmt:capability/board-membership-changes
+    to: mgmt:contract/board-membership-changes
+    type: documented_by
+  - from: mgmt:capability/code-of-conduct-stewardship
+    to: mgmt:contract/code-of-conduct-stewardship
+    type: documented_by
+  - from: mgmt:capability/engagement-measurement
+    to: mgmt:contract/engagement-measurement
+    type: documented_by
+  - from: mgmt:capability/financial-statement-preparation
+    to: mgmt:contract/financial-statement-preparation
+    type: documented_by
+  - from: mgmt:capability/investor-pitching
+    to: mgmt:contract/investor-pitching
+    type: documented_by
+  - from: mgmt:capability/member-tmlu-agreement
+    to: mgmt:contract/member-tmlu-agreement
+    type: documented_by
+  - from: mgmt:capability/outbound-disclosure-compliance-check
+    to: mgmt:contract/outbound-disclosure-compliance-check
+    type: documented_by
+  - from: mgmt:subdomain/procurement
+    to: mgmt:contract/procurement-to-purchasing-outside-services-contracts-with-shared-vendors
+    type: documented_by
+  - from: mgmt:capability/regulatory-filings-and-inspections
+    to: mgmt:contract/regulatory-filings-and-inspections
+    type: documented_by
+  - from: mgmt:capability/shared-vendor-contract-ownership
+    to: mgmt:contract/shared-vendor-contract-ownership
+    type: documented_by
+  - from: mgmt:capability/team-spending-decisions
+    to: mgmt:contract/team-spending-decisions
+    type: documented_by
+  - from: mgmt:capability/term-sheet-negotiation
+    to: mgmt:contract/term-sheet-negotiation
+    type: documented_by
+  - from: mgmt:capability/vendor-sourcing-and-selection
+    to: mgmt:contract/vendor-sourcing-and-selection
+    type: documented_by
+  - from: mgmt:subdomain/governance
+    to: bss:contract/contract-support-to-governance-contracts-above-delegated-limits
+    type: documented_by
+  - from: mgmt:subdomain/product-portfolio-management
+    to: pt:contract/product-roadmap-improvement-to-product-portfolio-management-product-results
+    type: documented_by
+  - from: mgmt:capability/corporate-vendor-management
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: mgmt:capability/corporate-vendor-management
+    to: mgmt:policy/benefit-plans-under-federal-law
+    type: governed_by
+  - from: mgmt:subdomain/governance
+    to: mgmt:contract/governance-to-employment-separation-code-of-conduct
+    type: documented_by
+  - from: mgmt:subdomain/employment-separation
+    to: mgmt:contract/governance-to-employment-separation-code-of-conduct
+    type: documented_by
+  - from: mgmt:subdomain/governance
+    to: mgmt:contract/governance-to-pt-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule
+    type: documented_by
+  - from: mgmt:capability/conflict-of-interest-rule-setting
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/corporate-vendor-management
+    to: mgmt:specification/corporate-vendor-management
+    type: documented_by
+  - from: mgmt:capability/offering-filings
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/offering-filings
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/offering-filings
+    to: mgmt:specification/offering-filings
+    type: documented_by
+  - from: mgmt:capability/profit-share-allocation
+    to: mgmt:policy/profit-sharing-follows-team-membership
+    type: governed_by
+  - from: mgmt:capability/profit-share-allocation
+    to: mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support
+    type: governed_by
+  - from: mgmt:capability/profit-share-allocation
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/profit-share-allocation
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/profit-share-allocation
+    to: mgmt:specification/profit-share-allocation
+    type: documented_by
+  - from: mgmt:capability/corporate-vendor-management
+    to: mgmt:contract/corporate-vendor-management
+    type: documented_by
+  - from: mgmt:subdomain/governance
+    to: mgmt:contract/governance-to-bss-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule
+    type: documented_by
+  - from: mgmt:subdomain/governance
+    to: mgmt:contract/governance-to-tech-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule
+    type: documented_by
+  - from: mgmt:capability/offering-filings
+    to: mgmt:contract/offering-filings
+    type: documented_by
+  - from: mgmt:capability/profit-share-allocation
+    to: mgmt:contract/profit-share-allocation
+    type: documented_by
+  - from: mgmt:capability/profit-share-allocation
+    to: mgmt:policy/tax-withholding-on-a-bonus
+    type: governed_by
+  - from: mgmt:capability/profit-share-allocation
+    to: mgmt:policy/bonus-and-the-regular-rate-of-pay
+    type: governed_by
+  - from: mgmt:capability/conflict-of-interest-rule-setting
+    to: mgmt:specification/conflict-of-interest-rule-setting
+    type: documented_by
+  - from: mgmt:capability/conflict-of-interest-rule-setting
+    to: mgmt:contract/conflict-of-interest-rule-setting
+    type: documented_by
+  - from: mgmt:capability/operating-procedure-documentation
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/operating-procedure-documentation
+    to: mgmt:policy/tmlu-procedures-and-originals-sit-in-governance
+    type: governed_by
+  - from: mgmt:capability/operating-procedure-documentation
+    to: mgmt:specification/operating-procedure-documentation
+    type: documented_by
+  - from: mgmt:capability/operating-procedure-documentation
+    to: mgmt:contract/operating-procedure-documentation
+    type: documented_by
+  - from: mgmt:capability/reserved-authority-definition
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/reserved-authority-definition
+    to: mgmt:policy/venture-authorization-reserved-to-the-management-team
+    type: governed_by
+  - from: mgmt:capability/reserved-authority-definition
+    to: mgmt:policy/product-succession-and-retirement-reserved-to-the-management-team
+    type: governed_by
+  - from: mgmt:capability/reserved-authority-definition
+    to: mgmt:policy/ip-assignment-reserved-to-the-management-team
+    type: governed_by
+  - from: mgmt:capability/reserved-authority-definition
+    to: mgmt:policy/contracts-above-delegated-limits-signed-in-governance
+    type: governed_by
+  - from: mgmt:capability/reserved-authority-definition
+    to: mgmt:policy/signing-authority-kept-in-governance
+    type: governed_by
+  - from: mgmt:capability/reserved-authority-definition
+    to: mgmt:specification/reserved-authority-definition
+    type: documented_by
+  - from: mgmt:capability/treasury-controls-administration
+    to: mgmt:specification/treasury-controls-administration
+    type: documented_by
+  - from: mgmt:capability/reserved-authority-definition
+    to: mgmt:contract/reserved-authority-definition
+    type: documented_by
+  - from: mgmt:capability/treasury-controls-administration
+    to: mgmt:contract/treasury-controls-administration
+    type: documented_by
+  - from: mgmt:capability/team-failure-determination
+    to: mgmt:policy/team-failure-determination-reserved-to-the-management-team
+    type: governed_by
+  - from: mgmt:subdomain/product-portfolio-management
+    to: mgmt:policy/team-failure-determination-reserved-to-the-management-team
+    type: governed_by
+  - from: mgmt:capability/reserved-authority-definition
+    to: mgmt:policy/team-failure-determination-reserved-to-the-management-team
+    type: governed_by
+  - from: mgmt:capability/team-failure-determination
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/team-failure-determination
+    to: mgmt:policy/product-succession-and-retirement-reserved-to-the-management-team
+    type: governed_by
+  - from: mgmt:capability/team-failure-determination
+    to: mgmt:policy/first-members-and-rebuilding-in-portfolio
+    type: governed_by
+  - from: mgmt:capability/team-failure-determination
+    to: mgmt:policy/advance-notice-of-a-collective-separation
+    type: governed_by
+  - from: mgmt:capability/team-failure-determination
+    to: mgmt:specification/team-failure-determination
+    type: documented_by
+  - from: mgmt:capability/team-purchase-payment
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: mgmt:capability/team-purchase-payment
+    to: mgmt:policy/books-kept-per-team-and-consolidated
+    type: governed_by
+  - from: mgmt:capability/team-purchase-payment
+    to: mgmt:specification/team-purchase-payment
+    type: documented_by
+  - from: mgmt:capability/team-purchase-payment
+    to: mgmt:contract/team-purchase-payment
+    type: documented_by
+  - from: mgmt:capability/employee-expense-reimbursement
+    to: mgmt:policy/spend-reported-back-to-each-team
+    type: governed_by
+  - from: mgmt:capability/employee-expense-reimbursement
+    to: mgmt:policy/books-kept-per-team-and-consolidated
+    type: governed_by
+  - from: mgmt:capability/employee-expense-reimbursement
+    to: mgmt:specification/employee-expense-reimbursement
+    type: documented_by
+  - from: mgmt:subdomain/product-portfolio-management
+    to: mgmt:contract/product-portfolio-management-to-enterprise-risk-product-and-delivery-risk
+    type: documented_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: mgmt:contract/product-portfolio-management-to-enterprise-risk-product-and-delivery-risk
+    type: documented_by
+  - from: mgmt:capability/team-failure-determination
+    to: mgmt:contract/team-failure-determination
+    type: documented_by
+  - from: mgmt:capability/employee-expense-reimbursement
+    to: mgmt:contract/employee-expense-reimbursement
+    type: documented_by
+  - from: mgmt:capability/company-card-administration
+    to: mgmt:policy/spend-reported-back-to-each-team
+    type: governed_by
+  - from: mgmt:capability/company-card-administration
+    to: mgmt:policy/books-kept-per-team-and-consolidated
+    type: governed_by
+  - from: mgmt:capability/company-card-administration
+    to: mgmt:policy/signing-authority-kept-in-governance
+    type: governed_by
+  - from: mgmt:capability/company-card-administration
+    to: mgmt:specification/company-card-administration
+    type: documented_by
+  - from: mgmt:capability/company-card-administration
+    to: mgmt:contract/company-card-administration
+    type: documented_by

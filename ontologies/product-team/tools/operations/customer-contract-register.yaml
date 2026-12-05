@@ -1,0 +1,273 @@
+# Tool design for the capability "Customer contract register". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/customer-contract-register, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: only a signed contract is entered; an extracted entry is a
+# proposal until the Account executive confirms it. The register names
+# customers and shows who signed.
+
+id: "pt:tools/operations/customer-contract-register"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/customer-contract-register"
+contract: "pt:catalog/contract/customer-contract-register"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/customer-contract-register/propose-register-entry"
+    purpose: "Prepare a register entry from a signed customer contract: what it obliges the team to do and the service levels promised to the customer."
+    kind: command
+    when_to_use: >-
+      Use it when a customer contract has been signed, or a signed amendment or renewal changes one already in the register.
+      It also prepares the marking of a contract as ended.
+    when_not_to_use: >-
+      Never use it for a draft, for agreed terms or for a contract returned unsigned.
+      What it prepares is a proposal: nobody reads promised service levels from it until it is approved.
+    inputs:
+      - fact: "The signed customer contract"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+        note: "Open: who hands the signed contract over (contract open question 2)."
+      - fact: "A change to a contract in the register"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: conditional
+        note: "When terms change or the contract ends; brought by the Account executive, the Customer success partner or the Retirement coordinator."
+    outputs:
+      - fact: "The proposed entry"
+        to: "pt:role/account-executive"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "pt.not-ready.customer-contract-not-signed"
+      - "pt.undecided.register-entry-content"
+      - "pt.undecided.self-service-terms-in-register"
+      - "pt.undecided.register-for-partner-contracts"
+    permission: "pt:permission/customer-contract-register/propose-register-entry"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+        - "pt:role/customer-success-partner"
+        - "pt:role/retirement-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/account-executive"
+      moment: before_effect
+      what_is_approved: "That the proposed entry states what the signed contract obliges and the service levels it promises."
+    open: true
+    open_note: "What an entry and a promised service level hold is not defined (contract open question 1); self-service customers and partner contracts are open (open question 5)."
+
+  - id: "pt:operation/customer-contract-register/approve-register-entry"
+    purpose: "Confirm a proposed entry so that it stands as the contract's entry in the register."
+    kind: command
+    when_to_use: >-
+      Use it when the Account executive has checked the proposed entry against the signed contract and it is right.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It signs nothing and changes nothing in the contract.
+    inputs:
+      - fact: "The proposed entry"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+      - fact: "The confirmation"
+        from: "pt:role/account-executive"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The register entry"
+        to: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+      - fact: "The service levels promised to each customer"
+        to: "pt:subdomain/sre"
+        personal_data: false
+      - fact: "The service levels promised to each customer"
+        to: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 4, 6]
+    errors:
+      - "pt.not-ready.customer-contract-not-signed"
+      - "pt.not-found.customer-contract-not-in-register"
+    permission: "pt:permission/customer-contract-register/approve-register-entry"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/account-executive"
+      moment: before_effect
+      what_is_approved: "That the entry stands as what the team is held to under this contract."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/customer-contract-register/decline-register-entry"
+    purpose: "Decline a proposed entry that does not state what the signed contract says."
+    kind: command
+    when_to_use: >-
+      Use it when the Account executive finds the proposed entry wrong or incomplete.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It does not remove a confirmed entry or a signed contract.
+    inputs:
+      - fact: "The proposed entry"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "That the proposed entry does not stand"
+        to: "pt:subdomain/sales-customer-contracts"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "pt.declined.register-entry-not-accepted"
+    permission: "pt:permission/customer-contract-register/decline-register-entry"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/account-executive"
+      moment: before_effect
+      what_is_approved: "That the proposed entry is declined and is to be corrected."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/customer-contract-register/read-promised-service-levels"
+    purpose: "Read the service levels promised to a customer, or to each customer, from confirmed entries."
+    kind: query
+    when_to_use: >-
+      Use it to monitor reliability against what was promised, or when designing plans and their service levels.
+    when_not_to_use: >-
+      It changes nothing and returns nothing from a proposed entry.
+      It does not return the contract or who signed it.
+    inputs:
+      - fact: "The customer or customers asked about"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The service levels promised to each customer"
+        to: "pt:subdomain/sre"
+        personal_data: false
+      - fact: "The service levels promised to each customer"
+        to: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2, 4]
+    errors:
+      - "pt.not-found.customer-contract-not-in-register"
+      - "pt.not-ready.register-entry-not-confirmed"
+      - "pt.undecided.register-entry-content"
+    permission: "pt:permission/customer-contract-register/read-promised-service-levels"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/pricing-steward"
+        - "pt:role/account-executive"
+        - "pt:role/customer-success-partner"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "The personal-data flag assumes customers are organizations; where a customer is a person it is open (cross-domain contract, Exposed)."
+
+  - id: "pt:operation/customer-contract-register/read-register-entry"
+    purpose: "Read a confirmed entry: the signed contract and what it obliges the team to do."
+    kind: query
+    when_to_use: >-
+      Use it to check what a contract obliges, for a renewal, an account review, a service credit, a dispute or the ending of the contract.
+    when_not_to_use: >-
+      It changes nothing and gives no advice on what a term means: that is Business Support's contract obligation advice.
+    inputs:
+      - fact: "The customer or contract asked about"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The register entry"
+        to: "pt:role/account-executive"
+        personal_data: true
+      - fact: "What a contract obliges"
+        to: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.customer-contract-not-in-register"
+      - "pt.not-ready.register-entry-not-confirmed"
+      - "pt.undecided.register-reading-not-agreed"
+    permission: "pt:permission/customer-contract-register/read-register-entry"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+        - "pt:role/customer-success-partner"
+        - "pt:role/retirement-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Readers outside Go-to-Market have no context-map row (contract open question 4)."
+
+  - id: "pt:operation/customer-contract-register/check-contract-record-disposal"
+    purpose: "Tell whether a contract record may be disposed of: its retention period has passed and no legal hold covers it."
+    kind: query
+    when_to_use: >-
+      Use it before any contract record is disposed of.
+    when_not_to_use: >-
+      It disposes of nothing.
+      While no retention period is written it answers only that the record is kept.
+    inputs:
+      - fact: "The retention rule and any notice of a legal hold"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: open
+        note: "Open: no context-map row carries either to Sales & customer contracts."
+    outputs:
+      - fact: "Whether the record may be disposed of"
+        to: "pt:role/account-executive"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [5]
+    errors:
+      - "pt.declined.records-under-legal-hold"
+      - "pt.undecided.contract-record-retention-period"
+    permission: "pt:permission/customer-contract-register/check-contract-record-disposal"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No retention period is written and no row carries the schedule or a hold notice (contract open question 3)."
+
+events:
+  - id: "pt:event/customer-contract-register/promised-service-levels"
+    direction: emits
+    fact: "The service levels promised to each customer"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/sales-customer-contracts-to-sre-service-levels-promised-to-each-customer"
+    counterpart: "pt:subdomain/sre"
+    operation: "pt:operation/customer-contract-register/approve-register-entry"
+
+open_questions:
+  - "No dispose operation is written: no retention period exists for contract records, so nothing can be disposed of on a rule."
+  - "A change to an entry (amendment, renewal, ending) goes through the same propose and approve pair; whether an ended contract needs its own operation waits for a state model."
+  - "The secondary mode (deterministic) would fit entries taken straight from a standard form; no rule says when an entry needs no confirmation, so every entry is approved."
+  - "The reading by Customer success & accounts rests on the graph alone; no cross-domain contract or event is written for it."
+  - "The personal-data flags have not been reviewed by Data Management & Security."

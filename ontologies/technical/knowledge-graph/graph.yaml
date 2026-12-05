@@ -1855,6 +1855,7 @@ nodes:
       mode_reason: "How members share profit among themselves is a matter of fairness and trust they must settle; only the arithmetic is rule-based."
 
   # Candidate roles of the Technical Team
+    sources: ["tech:catalog/capability/profit-share-allocation", "tech:catalog/contract/profit-share-allocation"]
   - id: tech:role/agent-methods-engineer
     type: Actor
     label: "Agent methods engineer"
@@ -6087,6 +6088,21 @@ nodes:
       status: draft
       glossary: tech:catalog/glossary
     sources: ["tech:catalog/glossary"]
+  - id: tech:specification/profit-share-allocation
+    type: Document
+    label: "Profit-share allocation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/profit-share-allocation"]
+  - id: tech:contract/profit-share-allocation
+    type: Document
+    label: "Profit-share allocation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/profit-share-allocation"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -16311,3 +16327,24 @@ edges:
     props:
       basis: "ontologies/technical/domain-models/journey-map.md (member-advancement stages 5 and 6)"
       note: "Stage 5 before stage 6; order only, how the new development plan and the revised TMLU relate is not recorded."
+  - from: tech:capability/profit-share-allocation
+    to: mgmt:policy/profit-sharing-follows-team-membership
+    type: governed_by
+  - from: tech:capability/profit-share-allocation
+    to: mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support
+    type: governed_by
+  - from: tech:capability/profit-share-allocation
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: tech:capability/profit-share-allocation
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: tech:capability/profit-share-allocation
+    to: tech:specification/profit-share-allocation
+    type: documented_by
+  - from: tech:capability/profit-share-allocation
+    to: tech:contract/profit-share-allocation
+    type: documented_by
+  - from: tech:subdomain/consensus-decisions-escalation
+    to: mgmt:contract/governance-to-tech-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule
+    type: documented_by

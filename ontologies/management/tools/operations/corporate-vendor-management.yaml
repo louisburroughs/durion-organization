@@ -1,0 +1,186 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/corporate-vendor-management.
+# Scope: taking a vendor of the corporation into management and reviewing its performance
+# (journey mgmt:journey/benefits-programme-renewal, stage 4; mgmt:journey/corporate-vendor-lifecycle, stage 4).
+id: "mgmt:tools/operations/corporate-vendor-management"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/corporate-vendor-management"
+contract: "mgmt:catalog/contract/corporate-vendor-management"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/corporate-vendor-management/record-vendor-relationship"
+    purpose: "Record that a vendor of the corporation is managed in Procurement, with the Corporate buyer answering for the relationship."
+    kind: command
+    when_to_use: >-
+      Use it when a supplier has been chosen for a need of the corporation and the relationship
+      with it is to be held in Procurement.
+    when_not_to_use: >-
+      Do not use it for a Product Team's own vendor. It places no order and signs no contract, and
+      it records no fact about an employee.
+    inputs:
+      - fact: "The chosen supplier"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+      - fact: "That a contract or an order is in place"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: when a relationship starts (contract open question 4)."
+    outputs:
+      - fact: "That the vendor is managed"
+        to: "mgmt:role/corporate-buyer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 3, 4, 5]
+    errors:
+      - "mgmt.not-ready.supplier-choice-not-approved"
+      - "mgmt.not-permitted.product-team-own-vendor"
+      - "mgmt.not-permitted.personal-data-in-vendor-management"
+      - "mgmt.undecided.outside-provider-relationship-owner"
+      - "mgmt.undecided.shared-vendor-work-division"
+    permission: "mgmt:permission/corporate-vendor-management/record-vendor-relationship"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "When a relationship starts, and which subdomain holds the relationship with a benefits or other outside expert provider, are open (contract open questions 1 and 4)."
+
+  - id: "mgmt:operation/corporate-vendor-management/record-vendor-experience"
+    purpose: "Record day-to-day experience of a managed vendor's service, for its performance review."
+    kind: command
+    when_to_use: >-
+      Use it when a role that works with a vendor of the corporation has something to report about
+      how the vendor's service runs.
+    when_not_to_use: >-
+      Do not use it to report a fact about an employee, or to raise a claim against the vendor. It
+      is not a support request and it asks nothing of the vendor.
+    inputs:
+      - fact: "Experience of the vendor's service"
+        from: "mgmt:role/workplace-technology-administrator"
+        personal_data: false
+        required: always
+        note: "From another domain that uses the vendor no context-map row carries it (contract open question 2)."
+    outputs:
+      - fact: "That the vendor is managed"
+        to: "mgmt:subdomain/procurement"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [4]
+    errors:
+      - "mgmt.not-found.vendor-not-managed"
+      - "mgmt.not-permitted.personal-data-in-vendor-management"
+      - "mgmt.undecided.vendor-matter-about-a-person"
+      - "mgmt.undecided.vendor-issue-to-claim-handover"
+    permission: "mgmt:permission/corporate-vendor-management/record-vendor-experience"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+        - "mgmt:role/corporate-buyer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which roles outside Shared Operations may report experience, and what follows a reported failure, are open (contract open question 2; entry open question 6)."
+
+  - id: "mgmt:operation/corporate-vendor-management/record-vendor-review"
+    purpose: "Record a vendor's performance review, prepared from the experience reported and discussed with the vendor by a person."
+    kind: command
+    when_to_use: >-
+      Use it when the Corporate buyer has reviewed a vendor's performance and held the conversation
+      with the vendor, or when a renewal calls for a review of use and performance.
+    when_not_to_use: >-
+      Do not use it to renew, renegotiate or end the vendor's contract, or to place an order. An
+      AI agent may prepare the review in a session a person drives; it does not hold the
+      conversation with the vendor.
+    inputs:
+      - fact: "Experience of the vendor's service"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+        note: "As recorded."
+      - fact: "What was agreed with the vendor"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: what performance is measured against (entry open question 4)."
+      - fact: "The renewal dates"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: open
+    outputs:
+      - fact: "The performance review"
+        to: "mgmt:role/corporate-buyer"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [2, 3, 4]
+    errors:
+      - "mgmt.not-found.vendor-not-managed"
+      - "mgmt.not-ready.vendor-experience-not-reported"
+      - "mgmt.not-permitted.vendor-management-places-no-order"
+      - "mgmt.undecided.vendor-performance-measures"
+      - "mgmt.provider-unavailable.vendor-does-not-respond"
+    permission: "mgmt:permission/corporate-vendor-management/record-vendor-review"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What performance is measured against and what a review leads to are open (contract open question 3)."
+
+  - id: "mgmt:operation/corporate-vendor-management/read-vendor-record"
+    purpose: "Tell whether a vendor is managed in Procurement, and give its relationship and performance record."
+    kind: query
+    when_to_use: >-
+      Use it to find out who answers for a vendor of the corporation, or how the vendor has
+      performed, for example before a renewal or when a failure is reported.
+    when_not_to_use: >-
+      It changes nothing. It is not the hand-over of a claim to Disputes & claims, and it holds
+      nothing about a Product Team's own vendors or about any employee.
+    inputs:
+      - fact: "The chosen supplier"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Which vendor is asked about."
+    outputs:
+      - fact: "That the vendor is managed"
+        to: "open"
+        personal_data: false
+      - fact: "The performance review"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 4]
+    errors:
+      - "mgmt.not-found.vendor-not-managed"
+      - "mgmt.undecided.vendor-exit-data-return"
+    permission: "mgmt:permission/corporate-vendor-management/read-vendor-record"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+        - "mgmt:role/workplace-technology-administrator"
+        - "mgmt:role/disputes-and-claims-coordinator"
+        - "mgmt:role/well-being-and-safety-coordinator"
+        - "mgmt:role/payroll-and-benefits-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No event is defined: no cross-domain contract carries the vendor record to Disputes & claims, experience from a domain outside Shared Operations, or anything to or from the Human Resources subdomains."
+  - "Exchanges with a vendor cross to an external party through an anti-corruption layer (context map, Suppliers and Procurement); no contract for that link exists, so the conversation with a vendor is recorded, not operated."
+  - "No operation escalates with a vendor, exits a vendor or closes its contract: no rule exists to write them from (contract open question 5)."
+  - "Whether the vendor record names a vendor's contact person, and so touches personal data, is open (entry open question 8); no operation is flagged meanwhile."

@@ -543,6 +543,7 @@ nodes:
       mode_secondary: [ai-autonomous]
       provider: in-house
       mode_reason: "Negotiated sales rest on trust between people; AI qualifies leads and handles self-service opportunities within set rules."
+    sources: ["pt:catalog/capability/opportunity-management", "pt:catalog/contract/opportunity-management"]
   - id: pt:capability/customer-terms-negotiation
     type: Capability
     label: "Customer terms negotiation"
@@ -553,6 +554,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Agreeing terms binds Durion and depends on trust and accountability; AI prepares positions and checks them against set plans and prices."
+    sources: ["pt:catalog/capability/customer-terms-negotiation", "pt:catalog/contract/customer-terms-negotiation"]
   - id: pt:capability/contract-signature-routing
     type: Capability
     label: "Contract signature routing"
@@ -564,6 +566,7 @@ nodes:
       mode_secondary: [human-only]
       provider: in-house
       mode_reason: "Routing follows the delegated limits as rules; the signature itself is a person's act and may be required by law (jurisdiction to check)."
+    sources: ["pt:catalog/capability/contract-signature-routing", "pt:catalog/contract/contract-signature-routing"]
   - id: pt:capability/new-account-handover
     type: Capability
     label: "New account handover"
@@ -606,6 +609,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI extracts obligations and service levels from signed contracts; a role confirms each entry because the team is held to it."
+    sources: ["pt:catalog/capability/customer-contract-register", "pt:catalog/contract/customer-contract-register"]
   - id: pt:capability/customer-screening-referral
     type: Capability
     label: "Customer screening referral"
@@ -1398,6 +1402,7 @@ nodes:
       mode_reason: "The rule can be checked mechanically against known stakes, but members must declare interests and judge whether a decision stands."
 
   # Capabilities of Membership & hiring
+    sources: ["pt:catalog/capability/conflict-of-interest-handling", "pt:catalog/contract/conflict-of-interest-handling"]
   - id: pt:capability/member-selection-and-hiring
     type: Capability
     label: "Member selection and hiring"
@@ -1441,6 +1446,7 @@ nodes:
       mode: human-only
       provider: in-house
       mode_reason: "Removing a colleague needs the members' own judgement, accountability and confidentiality; AI should have no part in the decision."
+    sources: ["pt:catalog/capability/member-removal-from-team", "pt:catalog/contract/member-removal-from-team"]
   - id: pt:capability/new-member-onboarding
     type: Capability
     label: "New member onboarding"
@@ -1522,6 +1528,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Storage, access, retention periods and legal holds follow set rules; a role owns the rules and the records stay within the team."
+    sources: ["pt:catalog/capability/tmlu-record-keeping", "pt:catalog/contract/tmlu-record-keeping"]
   - id: pt:capability/long-absence-cover
     type: Capability
     label: "Long-absence cover"
@@ -1577,6 +1584,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can set out options and consequences; a member checks each report is fair and complete before the team decides on it."
+    sources: ["pt:catalog/capability/trade-off-reporting", "pt:catalog/contract/trade-off-reporting"]
   - id: pt:capability/mandatory-change-planning
     type: Capability
     label: "Mandatory change planning"
@@ -1643,6 +1651,7 @@ nodes:
       mode_secondary: [ai-autonomous]
       provider: in-house
       mode_reason: "Comparing actuals with budget is arithmetic against thresholds; AI adds the explanation of flagged variances for the team."
+    sources: ["pt:catalog/capability/budget-tracking-and-variance", "pt:catalog/contract/budget-tracking-and-variance"]
   - id: pt:capability/revenue-and-cost-forecasting
     type: Capability
     label: "Revenue and cost forecasting"
@@ -1677,6 +1686,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Members decide by consensus how to split money that affects their own pay; AI only models the options."
+    sources: ["pt:catalog/capability/profit-share-allocation", "pt:catalog/contract/profit-share-allocation"]
   - id: pt:capability/bonus-structure-design
     type: Capability
     label: "Bonus structure design"
@@ -1733,6 +1743,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "AI can track performance and renewal dates and recommend action; renewals and vendor relationships need a person's decision."
+    sources: ["pt:catalog/capability/team-vendor-management", "pt:catalog/contract/team-vendor-management"]
   - id: pt:capability/purchase-submission-for-payment
     type: Capability
     label: "Purchase submission for payment"
@@ -1755,6 +1766,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "Negotiating and binding the team to terms needs an accountable person; AI drafts, compares terms and checks the delegated limits."
+    sources: ["pt:catalog/capability/outside-service-contracting", "pt:catalog/contract/outside-service-contracting"]
   - id: pt:capability/team-vendor-exit-planning
     type: Capability
     label: "Team vendor exit planning"
@@ -1809,6 +1821,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Figures can be compiled by rule and the report drafted by AI; a role holder answers for what goes to the Management Team."
+    sources: ["pt:catalog/capability/product-results-reporting", "pt:catalog/contract/product-results-reporting"]
   - id: pt:capability/improvement-outcome-review
     type: Capability
     label: "Improvement outcome review"
@@ -6644,6 +6657,233 @@ nodes:
       status: draft
       glossary: pt:catalog/glossary
     sources: ["pt:catalog/glossary"]
+  - id: pt:specification/contract-signature-routing
+    type: Document
+    label: "Contract signature routing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/contract-signature-routing"]
+  - id: pt:specification/customer-terms-negotiation
+    type: Document
+    label: "Customer terms negotiation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/customer-terms-negotiation"]
+  - id: pt:specification/member-removal-from-team
+    type: Document
+    label: "Member removal from team (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/member-removal-from-team"]
+  - id: pt:specification/opportunity-management
+    type: Document
+    label: "Opportunity management (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/opportunity-management"]
+  - id: pt:specification/outside-service-contracting
+    type: Document
+    label: "Outside service contracting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/outside-service-contracting"]
+  - id: pt:specification/product-results-reporting
+    type: Document
+    label: "Product results reporting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/product-results-reporting"]
+  - id: pt:specification/team-vendor-management
+    type: Document
+    label: "Team vendor management (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/team-vendor-management"]
+  - id: pt:specification/tmlu-record-keeping
+    type: Document
+    label: "TMLU record keeping (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/tmlu-record-keeping"]
+  - id: pt:contract/customer-terms-negotiation
+    type: Document
+    label: "Customer terms negotiation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/customer-terms-negotiation"]
+  - id: pt:contract/member-removal-from-team
+    type: Document
+    label: "Member removal from team: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/member-removal-from-team"]
+  - id: pt:contract/opportunity-management
+    type: Document
+    label: "Opportunity management: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/opportunity-management"]
+  - id: pt:contract/outside-service-contracting
+    type: Document
+    label: "Outside service contracting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/outside-service-contracting"]
+  - id: pt:contract/product-results-reporting
+    type: Document
+    label: "Product results reporting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/product-results-reporting"]
+  - id: pt:contract/product-roadmap-improvement-to-product-portfolio-management-product-results
+    type: Document
+    label: "Product roadmap & improvement to Product portfolio management, product results: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/product-roadmap-improvement-to-product-portfolio-management-product-results"]
+  - id: pt:contract/team-vendor-management
+    type: Document
+    label: "Team vendor management: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/team-vendor-management"]
+  - id: pt:contract/tmlu-record-keeping
+    type: Document
+    label: "TMLU record keeping: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/tmlu-record-keeping"]
+  - id: pt:specification/conflict-of-interest-handling
+    type: Document
+    label: "Conflict of interest handling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/conflict-of-interest-handling"]
+  - id: pt:contract/conflict-of-interest-handling
+    type: Document
+    label: "Conflict of interest handling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/conflict-of-interest-handling"]
+  - id: pt:contract/contract-signature-routing
+    type: Document
+    label: "Contract signature routing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/contract-signature-routing"]
+  - id: pt:policy/team-keeps-its-customer-contract-register
+    type: Rule
+    label: "The team keeps its own customer contract register, with the service levels promised to each customer"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["pt:catalog/policy/team-keeps-its-customer-contract-register"]
+  - id: pt:specification/budget-tracking-and-variance
+    type: Document
+    label: "Budget tracking and variance (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/budget-tracking-and-variance"]
+  - id: pt:specification/customer-contract-register
+    type: Document
+    label: "Customer contract register (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/customer-contract-register"]
+  - id: pt:specification/trade-off-reporting
+    type: Document
+    label: "Trade-off reporting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/trade-off-reporting"]
+  - id: pt:contract/budget-tracking-and-variance
+    type: Document
+    label: "Budget tracking and variance: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/budget-tracking-and-variance"]
+  - id: pt:contract/customer-contract-register
+    type: Document
+    label: "Customer contract register: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/customer-contract-register"]
+  - id: pt:contract/sales-customer-contracts-to-sre-service-levels-promised-to-each-customer
+    type: Document
+    label: "Sales & customer contracts to SRE, service levels promised to each customer: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/sales-customer-contracts-to-sre-service-levels-promised-to-each-customer"]
+  - id: pt:contract/trade-off-reporting
+    type: Document
+    label: "Trade-off reporting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/trade-off-reporting"]
+  - id: pt:policy/team-allocates-its-own-profit-participation
+    type: Rule
+    label: "The team allocates its own profit participation, to marketing, bonuses and R&D"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["pt:catalog/policy/team-allocates-its-own-profit-participation"]
+  - id: pt:specification/profit-share-allocation
+    type: Document
+    label: "Profit share allocation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/profit-share-allocation"]
+  - id: pt:contract/profit-share-allocation
+    type: Document
+    label: "Profit share allocation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/profit-share-allocation"]
 
 edges:
   - from: pt:domain/product-development
@@ -20226,3 +20466,216 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
+  - from: pt:subdomain/purchasing-outside-services
+    to: mgmt:contract/procurement-to-purchasing-outside-services-contracts-with-shared-vendors
+    type: documented_by
+  - from: pt:subdomain/profit-participation-allocation
+    to: bss:contract/product-economics-profit-participation-to-profit-participation-allocation-profit-participation
+    type: documented_by
+  - from: pt:capability/contract-signature-routing
+    to: bss:policy/contract-signature-by-delegated-authority-or-the-management-team
+    type: governed_by
+  - from: pt:capability/contract-signature-routing
+    to: mgmt:policy/contracts-above-delegated-limits-signed-in-governance
+    type: governed_by
+  - from: pt:capability/contract-signature-routing
+    to: mgmt:policy/signing-authority-kept-in-governance
+    type: governed_by
+  - from: pt:capability/contract-signature-routing
+    to: pt:specification/contract-signature-routing
+    type: documented_by
+  - from: pt:capability/customer-terms-negotiation
+    to: bss:policy/contract-signature-by-delegated-authority-or-the-management-team
+    type: governed_by
+  - from: pt:capability/customer-terms-negotiation
+    to: pt:specification/customer-terms-negotiation
+    type: documented_by
+  - from: pt:capability/member-removal-from-team
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: pt:capability/member-removal-from-team
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/member-removal-from-team
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: pt:capability/member-removal-from-team
+    to: pt:specification/member-removal-from-team
+    type: documented_by
+  - from: pt:capability/opportunity-management
+    to: bss:policy/contract-signature-by-delegated-authority-or-the-management-team
+    type: governed_by
+  - from: pt:capability/opportunity-management
+    to: pt:specification/opportunity-management
+    type: documented_by
+  - from: pt:capability/outside-service-contracting
+    to: bss:policy/contract-signature-by-delegated-authority-or-the-management-team
+    type: governed_by
+  - from: pt:capability/outside-service-contracting
+    to: mgmt:policy/contracts-above-delegated-limits-signed-in-governance
+    type: governed_by
+  - from: pt:capability/outside-service-contracting
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: pt:capability/outside-service-contracting
+    to: bss:policy/procurement-advice-is-advisory
+    type: governed_by
+  - from: pt:capability/outside-service-contracting
+    to: pt:specification/outside-service-contracting
+    type: documented_by
+  - from: pt:capability/product-results-reporting
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/product-results-reporting
+    to: pt:specification/product-results-reporting
+    type: documented_by
+  - from: pt:capability/team-vendor-management
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: pt:capability/team-vendor-management
+    to: bss:policy/procurement-advice-is-advisory
+    type: governed_by
+  - from: pt:capability/team-vendor-management
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: pt:capability/team-vendor-management
+    to: bss:policy/contract-signature-by-delegated-authority-or-the-management-team
+    type: governed_by
+  - from: pt:capability/team-vendor-management
+    to: pt:specification/team-vendor-management
+    type: documented_by
+  - from: pt:capability/tmlu-record-keeping
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: pt:capability/tmlu-record-keeping
+    to: mgmt:policy/tmlu-procedures-and-originals-sit-in-governance
+    type: governed_by
+  - from: pt:capability/tmlu-record-keeping
+    to: pt:specification/tmlu-record-keeping
+    type: documented_by
+  - from: pt:capability/customer-terms-negotiation
+    to: pt:contract/customer-terms-negotiation
+    type: documented_by
+  - from: pt:capability/member-removal-from-team
+    to: pt:contract/member-removal-from-team
+    type: documented_by
+  - from: pt:capability/opportunity-management
+    to: pt:contract/opportunity-management
+    type: documented_by
+  - from: pt:capability/outside-service-contracting
+    to: pt:contract/outside-service-contracting
+    type: documented_by
+  - from: pt:capability/product-results-reporting
+    to: pt:contract/product-results-reporting
+    type: documented_by
+  - from: pt:subdomain/product-roadmap-improvement
+    to: pt:contract/product-roadmap-improvement-to-product-portfolio-management-product-results
+    type: documented_by
+  - from: pt:capability/team-vendor-management
+    to: pt:contract/team-vendor-management
+    type: documented_by
+  - from: pt:capability/tmlu-record-keeping
+    to: pt:contract/tmlu-record-keeping
+    type: documented_by
+  - from: pt:subdomain/consensus-decisions-escalation
+    to: mgmt:contract/governance-to-pt-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule
+    type: documented_by
+  - from: pt:capability/conflict-of-interest-handling
+    to: mgmt:policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
+    type: governed_by
+  - from: pt:capability/conflict-of-interest-handling
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/conflict-of-interest-handling
+    to: pt:specification/conflict-of-interest-handling
+    type: documented_by
+  - from: pt:capability/conflict-of-interest-handling
+    to: pt:contract/conflict-of-interest-handling
+    type: documented_by
+  - from: pt:capability/contract-signature-routing
+    to: pt:contract/contract-signature-routing
+    type: documented_by
+  - from: pt:capability/customer-contract-register
+    to: pt:policy/team-keeps-its-customer-contract-register
+    type: governed_by
+  - from: pt:subdomain/sales-customer-contracts
+    to: pt:policy/team-keeps-its-customer-contract-register
+    type: governed_by
+  - from: pt:capability/budget-tracking-and-variance
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/budget-tracking-and-variance
+    to: mgmt:policy/spend-reported-back-to-each-team
+    type: governed_by
+  - from: pt:capability/budget-tracking-and-variance
+    to: bss:policy/usage-is-not-a-basis-for-charging
+    type: governed_by
+  - from: pt:capability/budget-tracking-and-variance
+    to: bss:policy/financial-advice-is-advisory
+    type: governed_by
+  - from: pt:capability/budget-tracking-and-variance
+    to: pt:specification/budget-tracking-and-variance
+    type: documented_by
+  - from: pt:capability/customer-contract-register
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: pt:capability/customer-contract-register
+    to: mgmt:policy/contracts-above-delegated-limits-signed-in-governance
+    type: governed_by
+  - from: pt:capability/customer-contract-register
+    to: bss:policy/contract-signature-by-delegated-authority-or-the-management-team
+    type: governed_by
+  - from: pt:capability/customer-contract-register
+    to: pt:specification/customer-contract-register
+    type: documented_by
+  - from: pt:capability/trade-off-reporting
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/trade-off-reporting
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: pt:capability/trade-off-reporting
+    to: pt:specification/trade-off-reporting
+    type: documented_by
+  - from: pt:capability/budget-tracking-and-variance
+    to: pt:contract/budget-tracking-and-variance
+    type: documented_by
+  - from: pt:capability/customer-contract-register
+    to: pt:contract/customer-contract-register
+    type: documented_by
+  - from: pt:subdomain/sales-customer-contracts
+    to: pt:contract/sales-customer-contracts-to-sre-service-levels-promised-to-each-customer
+    type: documented_by
+  - from: pt:subdomain/sre
+    to: pt:contract/sales-customer-contracts-to-sre-service-levels-promised-to-each-customer
+    type: documented_by
+  - from: pt:capability/trade-off-reporting
+    to: pt:contract/trade-off-reporting
+    type: documented_by
+  - from: pt:capability/profit-share-allocation
+    to: pt:policy/team-allocates-its-own-profit-participation
+    type: governed_by
+  - from: pt:subdomain/profit-participation-allocation
+    to: pt:policy/team-allocates-its-own-profit-participation
+    type: governed_by
+  - from: pt:capability/profit-share-allocation
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/profit-share-allocation
+    to: pt:policy/bonus-structure-within-corporate-rules
+    type: governed_by
+  - from: pt:capability/profit-share-allocation
+    to: mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support
+    type: governed_by
+  - from: pt:capability/profit-share-allocation
+    to: mgmt:policy/profit-sharing-follows-team-membership
+    type: governed_by
+  - from: pt:capability/profit-share-allocation
+    to: bss:policy/financial-advice-is-advisory
+    type: governed_by
+  - from: pt:capability/profit-share-allocation
+    to: pt:specification/profit-share-allocation
+    type: documented_by
+  - from: pt:capability/profit-share-allocation
+    to: pt:contract/profit-share-allocation
+    type: documented_by

@@ -37,6 +37,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Non-hire record disposal](non-hire-record-disposal.md) | Retains the records of candidates who were not hired for the period the retention schedule sets and then disposes of them in an evidenced way. | draft |
 | [Onboarding and feedback training and materials](onboarding-and-feedback-materials.md) | Trains teams in onboarding new members and giving each other feedback, and publishes the materials they use to do both. | draft |
 | [Operating budget management](operating-budget-management.md) | Setting and managing the Business Support Team's own operating budget. | draft |
+| [Outside counsel engagement](outside-counsel-engagement.md) | Obtains specialist advice from external law firms and translates it into Durion's own terms, apart from counsel for disputes and litigation, which is instructed from the Management Team's Disputes & claims. | draft |
 | [Preliminary candidate screening](preliminary-candidate-screening.md) | Filters candidates at a team's request and hands the screened shortlist back, with the reasons each candidate passed, for the team to decide. | draft |
 | [Pricing advice](pricing-advice.md) | Advises a team on pricing options within the published pricing limits, leaving the pricing decision to the team. | draft |
 | [Privacy requirements publication](privacy-requirements-publication.md) | Turns privacy law into published requirements that every team must meet, with explanation and help to meet them. | draft |
@@ -72,6 +73,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [TMLU negotiation](tmlu-negotiation.md) | Negotiating each member's Team Member Letter of Understanding (TMLU) with the rest of the team. | draft |
 | [TMLU procedure guidance](tmlu-procedure-guidance.md) | Explains the Management Team's TMLU procedures to teams and helps them apply them. | draft |
 | [TMLU record keeping](tmlu-record-keeping.md) | Keeping the Business Support Team's own TMLU records, outside this repository, and carrying out the retention rules and legal holds that apply to them. | draft |
+| [Trade compliance advice](trade-compliance-advice.md) | Advises the Management Team's compliance owner and Product Teams on the sanctions and export-control constraints that apply, including how a team classifies its own product. | draft |
 | [Vacancy definition](vacancy-definition.md) | Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |
 | [Vendor security requirements](vendor-security-requirements.md) | Defines the security requirements vendors must meet and helps assess vendors against them. | draft |
 | [Work-to-commitment matching](work-to-commitment-matching.md) | Matching the Business Support Team's planned work to what members have committed to in their TMLUs. | draft |

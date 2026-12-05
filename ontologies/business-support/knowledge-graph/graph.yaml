@@ -192,6 +192,7 @@ nodes:
       mode_reason: "Limits are set by the Management Team and published unchanged; a person checks explanatory wording because errors would misstate delegated authority."
 
   # Capabilities of Service usage & demand reporting
+    sources: ["bss:catalog/capability/delegated-limits-publication", "bss:catalog/contract/delegated-limits-publication"]
   - id: bss:capability/service-usage-recording
     type: Capability
     label: "Service usage recording"
@@ -237,6 +238,7 @@ nodes:
       mode_secondary: [ai-autonomous]
       provider: in-house
       mode_reason: "Performance against a published level is computed from request timestamps; AI can summarise misses, reviewed afterwards."
+    sources: ["bss:catalog/capability/service-level-performance-reporting", "bss:catalog/contract/service-level-performance-reporting"]
   - id: bss:capability/service-satisfaction-measurement
     type: Capability
     label: "Service satisfaction measurement"
@@ -285,6 +287,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "The calculation follows Management's rules in code, but each result feeds people's pay, so an accountable role approves it before issue."
+    sources: ["bss:catalog/capability/profit-participation-calculation", "bss:catalog/contract/profit-participation-calculation"]
   - id: bss:capability/product-results-explanation
     type: Capability
     label: "Product results explanation"
@@ -319,6 +322,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "AI can model options within the published limits; pricing advice carries commercial judgement, so a role reviews it before the team relies on it."
+    sources: ["bss:catalog/capability/pricing-advice", "bss:catalog/contract/pricing-advice"]
   - id: bss:capability/budget-planning-advice
     type: Capability
     label: "Budget planning advice"
@@ -398,6 +402,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Not legal advice: comparing a contract's value and type with the delegated limits is a rule check once the limits are defined."
+    sources: ["bss:catalog/capability/signature-routing", "bss:catalog/contract/signature-routing"]
   - id: bss:capability/contract-template-maintenance
     type: Capability
     label: "Contract template maintenance"
@@ -408,6 +413,7 @@ nodes:
       mode: ai-led-human-approved
       provider: third-party
       mode_reason: "Template and clause wording is legal judgement drafted by the outside service; a role holder approves each change because later contracts inherit it."
+    sources: ["bss:catalog/capability/contract-template-maintenance", "bss:catalog/contract/contract-template-maintenance"]
   - id: bss:capability/contract-obligation-advice
     type: Capability
     label: "Contract obligation advice"
@@ -483,6 +489,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Not legal advice itself: a Durion role selects, briefs and instructs the provider and translates its advice, with AI help."
+    sources: ["bss:catalog/capability/outside-counsel-engagement", "bss:catalog/contract/outside-counsel-engagement"]
   - id: bss:capability/dispute-case-support
     type: Capability
     label: "Dispute case support"
@@ -526,6 +533,7 @@ nodes:
       mode_reason: "Sanctions and export-control analysis is specialist legal advice from the outside service; a role holder approves each piece because errors carry serious liability."
 
   # Capabilities of Intellectual property support
+    sources: ["bss:catalog/capability/trade-compliance-advice", "bss:catalog/contract/trade-compliance-advice"]
   - id: bss:capability/ip-recording
     type: Capability
     label: "IP recording"
@@ -612,6 +620,7 @@ nodes:
       mode: ai-assisted
       provider: third-party
       mode_reason: "The outside coach brings expertise Durion lacks; a Durion role holder scopes the need and translates terms, with AI help on paperwork."
+    sources: ["bss:catalog/capability/external-coach-engagement", "bss:catalog/contract/external-coach-engagement"]
   - id: bss:capability/anonymised-pattern-sharing
     type: Capability
     label: "Anonymised pattern sharing"
@@ -699,6 +708,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "A person facilitates the live discussion and reads the room; AI helps with agendas, option summaries and recording proposals."
+    sources: ["bss:catalog/capability/consensus-facilitation", "bss:catalog/contract/consensus-facilitation"]
   - id: bss:capability/escalation-process-history
     type: Capability
     label: "Escalation process history"
@@ -1064,6 +1074,7 @@ nodes:
       mode_reason: "AI drafts requirements and the vendor request from the team's need; the team itself reviews and sends it, so no advisory approval is needed."
 
   # Capabilities of Vendor management advice
+    sources: ["bss:catalog/capability/purchase-requirements-definition", "bss:catalog/contract/purchase-requirements-definition"]
   - id: bss:capability/vendor-selection-guidance
     type: Capability
     label: "Vendor selection guidance"
@@ -1326,6 +1337,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can assess vendor evidence against the requirements; a role approves the requirements and each assessment result."
+    sources: ["bss:catalog/capability/vendor-security-requirements", "bss:catalog/contract/vendor-security-requirements"]
   - id: bss:capability/security-awareness-guidance
     type: Capability
     label: "Security awareness guidance"
@@ -1758,6 +1770,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Dividing the share among members is a fairness decision they must own; the arithmetic after it is rule-based."
+    sources: ["bss:catalog/capability/profit-share-allocation", "bss:catalog/contract/profit-share-allocation"]
   - id: bss:capability/budget-to-actuals-tracking
     type: Capability
     label: "Budget-to-actuals tracking"
@@ -1771,6 +1784,7 @@ nodes:
       mode_reason: "Comparing spending with budget is calculation; adjusting plans on divergence is proposed by AI and approved by the team."
 
   # Candidate roles of the Business Support Team
+    sources: ["bss:catalog/capability/budget-to-actuals-tracking", "bss:catalog/contract/budget-to-actuals-tracking"]
   - id: bss:role/self-management-coach
     type: Actor
     label: "Self-management coach"
@@ -7551,6 +7565,256 @@ nodes:
       status: draft
       glossary: bss:catalog/glossary
     sources: ["bss:catalog/glossary"]
+  - id: bss:policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
+    type: Rule
+    label: "The Management Team sets the delegated limits; Business Support publishes them in the service catalog"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog"]
+  - id: bss:specification/budget-to-actuals-tracking
+    type: Document
+    label: "Budget-to-actuals tracking (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/budget-to-actuals-tracking"]
+  - id: bss:specification/consensus-facilitation
+    type: Document
+    label: "Consensus facilitation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/consensus-facilitation"]
+  - id: bss:specification/contract-template-maintenance
+    type: Document
+    label: "Contract template maintenance (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/contract-template-maintenance"]
+  - id: bss:specification/delegated-limits-publication
+    type: Document
+    label: "Delegated limits publication (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/delegated-limits-publication"]
+  - id: bss:specification/external-coach-engagement
+    type: Document
+    label: "External coach engagement (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/external-coach-engagement"]
+  - id: bss:specification/pricing-advice
+    type: Document
+    label: "Pricing advice (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/pricing-advice"]
+  - id: bss:specification/profit-participation-calculation
+    type: Document
+    label: "Profit participation calculation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/profit-participation-calculation"]
+  - id: bss:specification/profit-share-allocation
+    type: Document
+    label: "Profit-share allocation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/profit-share-allocation"]
+  - id: bss:specification/purchase-requirements-definition
+    type: Document
+    label: "Purchase requirements definition (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/purchase-requirements-definition"]
+  - id: bss:specification/service-level-performance-reporting
+    type: Document
+    label: "Service level performance reporting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/service-level-performance-reporting"]
+  - id: bss:specification/signature-routing
+    type: Document
+    label: "Signature routing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/signature-routing"]
+  - id: bss:specification/vendor-security-requirements
+    type: Document
+    label: "Vendor security requirements (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/vendor-security-requirements"]
+  - id: bss:contract/budget-to-actuals-tracking
+    type: Document
+    label: "Budget-to-actuals tracking: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/budget-to-actuals-tracking"]
+  - id: bss:contract/consensus-facilitation
+    type: Document
+    label: "Consensus facilitation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/consensus-facilitation"]
+  - id: bss:contract/contract-support-to-governance-contracts-above-delegated-limits
+    type: Document
+    label: "Contract support to Governance, contracts above delegated limits: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/contract-support-to-governance-contracts-above-delegated-limits"]
+  - id: bss:contract/contract-template-maintenance
+    type: Document
+    label: "Contract template maintenance: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/contract-template-maintenance"]
+  - id: bss:contract/delegated-limits-publication
+    type: Document
+    label: "Delegated limits publication: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/delegated-limits-publication"]
+  - id: bss:contract/external-coach-engagement
+    type: Document
+    label: "External coach engagement: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/external-coach-engagement"]
+  - id: bss:contract/pricing-advice
+    type: Document
+    label: "Pricing advice: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/pricing-advice"]
+  - id: bss:contract/product-economics-profit-participation-to-profit-participation-allocation-profit-participation
+    type: Document
+    label: "Profit participation to a Product Team: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/product-economics-profit-participation-to-profit-participation-allocation-profit-participation"]
+  - id: bss:contract/profit-participation-calculation
+    type: Document
+    label: "Profit participation calculation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/profit-participation-calculation"]
+  - id: bss:contract/profit-share-allocation
+    type: Document
+    label: "Profit-share allocation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/profit-share-allocation"]
+  - id: bss:contract/purchase-requirements-definition
+    type: Document
+    label: "Purchase requirements definition: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/purchase-requirements-definition"]
+  - id: bss:contract/security-policy-risk-to-vendor-management-vendor-security-requirements
+    type: Document
+    label: "Security policy & risk to Vendor management advice, vendor security requirements: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/security-policy-risk-to-vendor-management-vendor-security-requirements"]
+  - id: bss:contract/service-level-performance-reporting
+    type: Document
+    label: "Service level performance reporting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/service-level-performance-reporting"]
+  - id: bss:contract/signature-routing
+    type: Document
+    label: "Signature routing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/signature-routing"]
+  - id: bss:contract/sourcing-purchasing-to-contract-support-vendor-contracts
+    type: Document
+    label: "Sourcing & purchasing advice to Contract support, vendor contracts: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/sourcing-purchasing-to-contract-support-vendor-contracts"]
+  - id: bss:contract/vendor-security-requirements
+    type: Document
+    label: "Vendor security requirements: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/vendor-security-requirements"]
+  - id: bss:specification/trade-compliance-advice
+    type: Document
+    label: "Trade compliance advice (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/trade-compliance-advice"]
+  - id: bss:contract/trade-compliance-advice
+    type: Document
+    label: "Trade compliance advice: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/trade-compliance-advice"]
+  - id: bss:specification/outside-counsel-engagement
+    type: Document
+    label: "Outside counsel engagement (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/outside-counsel-engagement"]
+  - id: bss:contract/outside-counsel-engagement
+    type: Document
+    label: "Outside counsel engagement: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/outside-counsel-engagement"]
 
 edges:
   - from: bss:domain/service-management
@@ -20411,3 +20675,207 @@ edges:
     props:
       basis: "bss:catalog/contract/tmlu-commitment-negotiation-support precondition 3"
       note: "Its precondition 3: the TMLU procedures have reached TMLU facilitation from Governance."
+  - from: bss:subdomain/service-catalog-service-levels
+    to: bss:policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
+    type: governed_by
+  - from: bss:capability/delegated-limits-publication
+    to: bss:policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
+    type: governed_by
+  - from: bss:capability/budget-to-actuals-tracking
+    to: mgmt:policy/spend-reported-back-to-each-team
+    type: governed_by
+  - from: bss:capability/budget-to-actuals-tracking
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/budget-to-actuals-tracking
+    to: bss:specification/budget-to-actuals-tracking
+    type: documented_by
+  - from: bss:capability/consensus-facilitation
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: bss:capability/consensus-facilitation
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/consensus-facilitation
+    to: bss:specification/consensus-facilitation
+    type: documented_by
+  - from: bss:capability/contract-template-maintenance
+    to: bss:policy/legal-advice-from-third-party-expert-service
+    type: governed_by
+  - from: bss:capability/contract-template-maintenance
+    to: bss:policy/contract-signature-by-delegated-authority-or-the-management-team
+    type: governed_by
+  - from: bss:capability/contract-template-maintenance
+    to: bss:specification/contract-template-maintenance
+    type: documented_by
+  - from: bss:capability/delegated-limits-publication
+    to: bss:policy/contract-signature-by-delegated-authority-or-the-management-team
+    type: governed_by
+  - from: bss:capability/delegated-limits-publication
+    to: mgmt:policy/contracts-above-delegated-limits-signed-in-governance
+    type: governed_by
+  - from: bss:capability/delegated-limits-publication
+    to: bss:specification/delegated-limits-publication
+    type: documented_by
+  - from: bss:capability/external-coach-engagement
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: bss:capability/external-coach-engagement
+    to: bss:policy/contract-signature-by-delegated-authority-or-the-management-team
+    type: governed_by
+  - from: bss:capability/external-coach-engagement
+    to: bss:policy/procurement-advice-is-advisory
+    type: governed_by
+  - from: bss:capability/external-coach-engagement
+    to: bss:specification/external-coach-engagement
+    type: documented_by
+  - from: bss:capability/pricing-advice
+    to: bss:policy/financial-advice-is-advisory
+    type: governed_by
+  - from: bss:capability/pricing-advice
+    to: mgmt:policy/venture-authorization-reserved-to-the-management-team
+    type: governed_by
+  - from: bss:capability/pricing-advice
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/pricing-advice
+    to: bss:specification/pricing-advice
+    type: documented_by
+  - from: bss:capability/profit-participation-calculation
+    to: mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support
+    type: governed_by
+  - from: bss:capability/profit-participation-calculation
+    to: mgmt:policy/profit-sharing-follows-team-membership
+    type: governed_by
+  - from: bss:capability/profit-participation-calculation
+    to: pt:policy/bonus-structure-within-corporate-rules
+    type: governed_by
+  - from: bss:capability/profit-participation-calculation
+    to: bss:specification/profit-participation-calculation
+    type: documented_by
+  - from: bss:capability/profit-share-allocation
+    to: mgmt:policy/profit-sharing-follows-team-membership
+    type: governed_by
+  - from: bss:capability/profit-share-allocation
+    to: mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support
+    type: governed_by
+  - from: bss:capability/profit-share-allocation
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: bss:capability/profit-share-allocation
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/profit-share-allocation
+    to: mgmt:policy/tax-withholding-on-a-bonus
+    type: governed_by
+  - from: bss:capability/profit-share-allocation
+    to: mgmt:policy/bonus-and-the-regular-rate-of-pay
+    type: governed_by
+  - from: bss:capability/profit-share-allocation
+    to: bss:specification/profit-share-allocation
+    type: documented_by
+  - from: bss:capability/purchase-requirements-definition
+    to: bss:policy/procurement-advice-is-advisory
+    type: governed_by
+  - from: bss:capability/purchase-requirements-definition
+    to: bss:specification/purchase-requirements-definition
+    type: documented_by
+  - from: bss:capability/service-level-performance-reporting
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: bss:capability/service-level-performance-reporting
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/service-level-performance-reporting
+    to: bss:specification/service-level-performance-reporting
+    type: documented_by
+  - from: bss:capability/signature-routing
+    to: mgmt:policy/contracts-above-delegated-limits-signed-in-governance
+    type: governed_by
+  - from: bss:capability/signature-routing
+    to: bss:specification/signature-routing
+    type: documented_by
+  - from: bss:capability/vendor-security-requirements
+    to: bss:policy/procurement-advice-is-advisory
+    type: governed_by
+  - from: bss:capability/vendor-security-requirements
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: bss:capability/vendor-security-requirements
+    to: bss:specification/vendor-security-requirements
+    type: documented_by
+  - from: bss:capability/budget-to-actuals-tracking
+    to: bss:contract/budget-to-actuals-tracking
+    type: documented_by
+  - from: bss:capability/consensus-facilitation
+    to: bss:contract/consensus-facilitation
+    type: documented_by
+  - from: bss:subdomain/contract-support
+    to: bss:contract/contract-support-to-governance-contracts-above-delegated-limits
+    type: documented_by
+  - from: bss:capability/contract-template-maintenance
+    to: bss:contract/contract-template-maintenance
+    type: documented_by
+  - from: bss:capability/delegated-limits-publication
+    to: bss:contract/delegated-limits-publication
+    type: documented_by
+  - from: bss:capability/external-coach-engagement
+    to: bss:contract/external-coach-engagement
+    type: documented_by
+  - from: bss:capability/pricing-advice
+    to: bss:contract/pricing-advice
+    type: documented_by
+  - from: bss:subdomain/product-economics-profit-participation
+    to: bss:contract/product-economics-profit-participation-to-profit-participation-allocation-profit-participation
+    type: documented_by
+  - from: bss:capability/profit-participation-calculation
+    to: bss:contract/profit-participation-calculation
+    type: documented_by
+  - from: bss:capability/profit-share-allocation
+    to: bss:contract/profit-share-allocation
+    type: documented_by
+  - from: bss:capability/purchase-requirements-definition
+    to: bss:contract/purchase-requirements-definition
+    type: documented_by
+  - from: bss:subdomain/security-policy-risk
+    to: bss:contract/security-policy-risk-to-vendor-management-vendor-security-requirements
+    type: documented_by
+  - from: bss:subdomain/vendor-management
+    to: bss:contract/security-policy-risk-to-vendor-management-vendor-security-requirements
+    type: documented_by
+  - from: bss:capability/service-level-performance-reporting
+    to: bss:contract/service-level-performance-reporting
+    type: documented_by
+  - from: bss:capability/signature-routing
+    to: bss:contract/signature-routing
+    type: documented_by
+  - from: bss:subdomain/sourcing-purchasing
+    to: bss:contract/sourcing-purchasing-to-contract-support-vendor-contracts
+    type: documented_by
+  - from: bss:subdomain/contract-support
+    to: bss:contract/sourcing-purchasing-to-contract-support-vendor-contracts
+    type: documented_by
+  - from: bss:capability/vendor-security-requirements
+    to: bss:contract/vendor-security-requirements
+    type: documented_by
+  - from: bss:capability/trade-compliance-advice
+    to: bss:policy/legal-advice-from-third-party-expert-service
+    type: governed_by
+  - from: bss:capability/trade-compliance-advice
+    to: bss:specification/trade-compliance-advice
+    type: documented_by
+  - from: bss:subdomain/consensus-decisions-escalation
+    to: mgmt:contract/governance-to-bss-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule
+    type: documented_by
+  - from: bss:capability/trade-compliance-advice
+    to: bss:contract/trade-compliance-advice
+    type: documented_by
+  - from: bss:capability/outside-counsel-engagement
+    to: bss:policy/legal-advice-from-third-party-expert-service
+    type: governed_by
+  - from: bss:capability/outside-counsel-engagement
+    to: bss:specification/outside-counsel-engagement
+    type: documented_by
+  - from: bss:capability/outside-counsel-engagement
+    to: bss:contract/outside-counsel-engagement
+    type: documented_by

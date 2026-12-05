@@ -15,8 +15,8 @@ contract: "bss:catalog/contract/tmlu-needs-identification"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: manual
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
 
 operations:
   - id: "bss:operation/tmlu-needs-identification/request-support"

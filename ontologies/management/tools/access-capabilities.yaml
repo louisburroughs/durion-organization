@@ -270,6 +270,17 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/financial-controller
+- id: mgmt:access/code-of-conduct-stewardship
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/code-of-conduct-stewardship/propose-code-change
+  - mgmt:permission/code-of-conduct-stewardship/publish-code
+  - mgmt:permission/code-of-conduct-stewardship/read-code
+  basis: owned_by
+  roles:
+  - mgmt:role/governance-rules-steward
 - id: mgmt:access/collective-separation-leading
   label: Plan and carry out a collective separation measure
   description: Plan the measure from its cause, record who is affected, check and complete the notices and consultation that apply, and pass the people affected on for the termination decision and final pay.
@@ -301,6 +312,19 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/people-and-pay-framework-steward
+- id: mgmt:access/company-card-administration
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/company-card-administration/propose-card-issue
+  - mgmt:permission/company-card-administration/approve-card-issue
+  - mgmt:permission/company-card-administration/decline-card-issue
+  - mgmt:permission/company-card-administration/withdraw-company-card
+  - mgmt:permission/company-card-administration/record-card-spend-settlement
+  basis: owned_by
+  roles:
+  - mgmt:role/payables-specialist
 - id: mgmt:access/company-level-transaction-contribution
   label: Contributing to the plan of a company-level transaction
   description: 'Work of the Chief technology officer (technical due diligence) and the Portfolio steward (product-level consequences) on a company-level restructuring or transaction: reading it and contributing to its plan.'
@@ -368,6 +392,17 @@ access_capabilities:
   roles:
   - mgmt:role/enterprise-risk-officer
   - mgmt:role/compliance-officer
+- id: mgmt:access/conflict-of-interest-rule-setting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/conflict-of-interest-rule-setting/propose-rule-change
+  - mgmt:permission/conflict-of-interest-rule-setting/publish-rule
+  - mgmt:permission/conflict-of-interest-rule-setting/read-rule
+  basis: owned_by
+  roles:
+  - mgmt:role/governance-rules-steward
 - id: mgmt:access/contribute-to-investor-reports
   label: Contribute to investor reports
   description: Put the financial statements and the use of capital into a drafted investor report and read the reports that were delivered.
@@ -517,6 +552,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/chief-executive-officer
+- id: mgmt:access/corporate-vendor-management
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/corporate-vendor-management/record-vendor-relationship
+  - mgmt:permission/corporate-vendor-management/record-vendor-experience
+  - mgmt:permission/corporate-vendor-management/record-vendor-review
+  - mgmt:permission/corporate-vendor-management/read-vendor-record
+  basis: owned_by
+  roles:
+  - mgmt:role/corporate-buyer
 - id: mgmt:access/corrective-outcome-handling
   label: Record and apply the outcome of a complaint
   description: Record the outcome a person has decided on an investigated complaint, pass a correction of pay to payroll, refer a case for a termination decision and read recorded outcomes.
@@ -678,6 +725,17 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - tech:role/tmlu-steward
+- id: mgmt:access/employee-expense-reimbursement
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/employee-expense-reimbursement/record-expense-claim
+  - mgmt:permission/employee-expense-reimbursement/check-expense-claim
+  - mgmt:permission/employee-expense-reimbursement/issue-expense-reimbursement
+  basis: owned_by
+  roles:
+  - mgmt:role/payables-specialist
 - id: mgmt:access/employee-record-opening
   label: Opening and keeping a new employee's record
   description: Opening the employment record of an approved hire with where the person works, reading it, and confirming the person is on payroll before the hand-over.
@@ -1263,6 +1321,20 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/compliance-officer
+- id: mgmt:access/offering-filings
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/offering-filings/hand-over-filing-instruction
+  - mgmt:permission/offering-filings/record-prepared-filing
+  - mgmt:permission/offering-filings/approve-offering-filing
+  - mgmt:permission/offering-filings/decline-offering-filing
+  - mgmt:permission/offering-filings/issue-offering-filing
+  - mgmt:permission/offering-filings/hand-over-committed-investor
+  basis: owned_by
+  roles:
+  - mgmt:role/investor-relations-officer
 - id: mgmt:access/official-mail-receipt-and-routing
   label: Receive and route official mail
   description: Record what the registered agent or official mail hands over for the corporation and pass it to the subdomain that must act.
@@ -1272,6 +1344,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/corporate-secretary
+- id: mgmt:access/operating-procedure-documentation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/operating-procedure-documentation/read-operating-rule
+  - mgmt:permission/operating-procedure-documentation/propose-rule-text
+  - mgmt:permission/operating-procedure-documentation/approve-rule-text
+  - mgmt:permission/operating-procedure-documentation/decline-rule-text
+  - mgmt:permission/operating-procedure-documentation/publish-operating-rule
+  basis: owned_by
+  roles:
+  - mgmt:role/governance-rules-steward
 - id: mgmt:access/original-tmlu-custody
   label: Holding and supplying original TMLUs for termination cases
   description: Recording that an original TMLU is held in Governance for a termination case and supplying it to Employment & separation for that case.
@@ -1540,6 +1625,18 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - bss:role/profit-participation-calculator
+- id: mgmt:access/profit-share-allocation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/profit-share-allocation/read-allocation-status
+  - mgmt:permission/profit-share-allocation/record-allocation-decision
+  - mgmt:permission/profit-share-allocation/record-board-decision
+  - mgmt:permission/profit-share-allocation/hand-over-approved-allocation
+  basis: owned_by
+  roles:
+  - mgmt:role/management-budget-steward
 - id: mgmt:access/published-obligations-reading
   label: Reading the published obligations
   description: Reading the obligations and required controls that apply to one's own work, as published, in the Management Team's domains.
@@ -1619,6 +1716,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/investor-relations-officer
+- id: mgmt:access/reserved-authority-definition
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/reserved-authority-definition/propose-definition-change
+  - mgmt:permission/reserved-authority-definition/publish-definition
+  - mgmt:permission/reserved-authority-definition/read-definition
+  - mgmt:permission/reserved-authority-definition/check-matter
+  basis: owned_by
+  roles:
+  - mgmt:role/governance-rules-steward
 - id: mgmt:access/role-competency-drafting
   label: Contribute to drafting role competencies
   description: Read the competencies of published roles and draft new or revised ones in line with reward and advancement signals; cannot approve them.
@@ -1783,6 +1892,18 @@ access_capabilities:
   - mgmt:role/billing-operations-specialist
   - mgmt:role/payables-specialist
   - mgmt:role/payroll-and-benefits-administrator
+- id: mgmt:access/team-failure-determination
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/team-failure-determination/check-signals
+  - mgmt:permission/team-failure-determination/propose-determination
+  - mgmt:permission/team-failure-determination/record-determination
+  - mgmt:permission/team-failure-determination/read-determination
+  basis: owned_by
+  roles:
+  - mgmt:role/portfolio-steward
 - id: mgmt:access/team-formation-status-reading
   label: Seeing whether a team's membership is in its own hands
   description: A Product Team's own roles see whether the team is being formed or rebuilt in Product portfolio management or selects and hires for itself.
@@ -1807,6 +1928,17 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/chief-technology-officer
+- id: mgmt:access/team-purchase-payment
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/team-purchase-payment/record-team-purchase-for-payment
+  - mgmt:permission/team-purchase-payment/check-team-purchase-payment
+  - mgmt:permission/team-purchase-payment/issue-supplier-payment
+  basis: owned_by
+  roles:
+  - mgmt:role/payables-specialist
 - id: mgmt:access/team-spend-report-issuing
   label: Issuing teams' spend reports
   description: Reporting each team's expense and company-card spend back to it against its budget, and reading the issued reports to answer a team's questions about them.
@@ -1817,6 +1949,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/payables-specialist
+- id: mgmt:access/team-spending-decisions
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/team-spending-decisions/read-spending-decision
+  - mgmt:permission/team-spending-decisions/propose-spending-case
+  - mgmt:permission/team-spending-decisions/record-spending-decision
+  basis: owned_by
+  roles:
+  - mgmt:role/management-budget-steward
 - id: mgmt:access/technical-team-placement-deciding
   label: Placing people in the Technical Team
   description: Have options prepared, record the decision to place a new hire or a developing employee in the Technical Team, and pass the placed person to the Technical Team.
@@ -1847,6 +1990,18 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/employment-and-separation-officer
+- id: mgmt:access/term-sheet-negotiation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/term-sheet-negotiation/propose-term-comparison
+  - mgmt:permission/term-sheet-negotiation/record-term-assessment
+  - mgmt:permission/term-sheet-negotiation/record-term-sheet-agreed
+  - mgmt:permission/term-sheet-negotiation/record-negotiation-ended
+  basis: owned_by
+  roles:
+  - mgmt:role/investor-relations-officer
 - id: mgmt:access/termination-carrying-out
   label: Carrying out a decided termination
   description: Prepare the documents, record that a person has told the employee, pass the settlement to Payroll & benefits and pass the person on to offboarding.
@@ -1938,6 +2093,18 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/corporate-secretary
+- id: mgmt:access/treasury-controls-administration
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/treasury-controls-administration/check-bank-controls-against-authority
+  - mgmt:permission/treasury-controls-administration/propose-control-change
+  - mgmt:permission/treasury-controls-administration/record-control-change
+  - mgmt:permission/treasury-controls-administration/record-capital-receipt
+  basis: owned_by
+  roles:
+  - mgmt:role/treasurer
 - id: mgmt:access/use-of-capital-reading
   label: Read the use of capital
   description: See the use of capital and returns against each funding envelope, to track the capital plan against actuals or to assemble investor reporting.
@@ -1948,6 +2115,19 @@ access_capabilities:
   roles:
   - mgmt:role/treasurer
   - mgmt:role/investor-relations-officer
+- id: mgmt:access/vendor-sourcing-and-selection
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/vendor-sourcing-and-selection/request-supplier-offers
+  - mgmt:permission/vendor-sourcing-and-selection/propose-supplier-choice
+  - mgmt:permission/vendor-sourcing-and-selection/approve-supplier-choice
+  - mgmt:permission/vendor-sourcing-and-selection/decline-supplier-choice
+  - mgmt:permission/vendor-sourcing-and-selection/check-supplier-choice
+  basis: owned_by
+  roles:
+  - mgmt:role/corporate-buyer
 - id: mgmt:access/venture-decision-reading
   label: Read a venture decision
   description: See whether a venture proposal was authorized or declined, as a contributor to the decision.

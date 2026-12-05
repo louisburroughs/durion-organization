@@ -29,7 +29,7 @@ Promises the Product Team that the commercial terms agreed with a customer rest 
 | --- | --- | --- | --- | --- |
 | The terms to agree | For which customer or prospect, and for what: a new deal, a renewal, an expansion or a change of terms | Sales & customer contracts (a qualified opportunity); Customer success & accounts (a renewal or expansion; Open: no context-map row carries it) | Open: yes where the customer is a person or a contact person is named | always |
 | The plans and prices | The plans and prices the team has set | Pricing & subscriptions (context map: "plans & prices") | no | always |
-| What the customer proposes | The terms the customer asks for | External party: customers (context map, "Customers | Sales & customer contracts | orders, contracts") | Open, as above | always |
+| What the customer proposes | The terms the customer asks for | External party: customers (context map, section 3: Customers and Sales & customer contracts, "orders, contracts") | Open, as above | always |
 | The position on the terms in question | Business Support's position on each term and why | Contract support (Business Support Team). Open: no context-map row names it | no | when the team asked for support |
 | The decision on each term | Accepted or refused | Account executive | no | always |
 

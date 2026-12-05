@@ -13,7 +13,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "The drafting is handed to the third-party expert service; the operations describe the hand-over, the hand-back and the IP recorder's check."
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
 
 operations:
   - id: "bss:operation/ip-assignment-preparation/hand-over-ip-assignment-instruction"

@@ -1,0 +1,193 @@
+# Tool design for the capability "Treasury controls administration" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/treasury-controls-administration, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the list of who may bind the company is Governance's; bank accounts and release
+# controls are changed only by authorised people; no operation here releases a payment.
+
+id: "mgmt:tools/operations/treasury-controls-administration"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/treasury-controls-administration"
+contract: "mgmt:catalog/contract/treasury-controls-administration"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/treasury-controls-administration/check-bank-controls-against-authority"
+    purpose: "Check whether the bank accounts and release controls match the signing authority and the bank mandate Governance records."
+    kind: query
+    when_to_use: >-
+      Use it when Governance makes a change of authority known, or as a standing check of the
+      controls against the list.
+    when_not_to_use: >-
+      It changes nothing and it is not the list: who may bind the company is read from
+      Governance. It is not Compliance's testing of the controls.
+    inputs:
+      - fact: "Signing authority and the bank mandate"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "Where the bank controls differ from the recorded authority"
+        to: "mgmt:role/treasurer"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "mgmt.undecided.signing-authority-not-defined"
+      - "mgmt.undecided.treasury-controls-link-not-recorded"
+    permission: "mgmt:permission/treasury-controls-administration/check-bank-controls-against-authority"
+    callers:
+      roles:
+        - "mgmt:role/treasurer"
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the bank mandate holds is not defined (cross-domain contract, open question 1). Compliance's testing has no context-map row, so the Compliance officer is not a caller."
+
+  - id: "mgmt:operation/treasury-controls-administration/propose-control-change"
+    purpose: "Prepare a change to a treasury procedure, a bank account or a payment-release control for an authorised person."
+    kind: command
+    when_to_use: >-
+      Use it when the authority in Governance's list has changed, or a procedure, account or
+      release control needs opening, changing or closing.
+    when_not_to_use: >-
+      It changes no bank account and no control, and instructs no bank. It does not propose a
+      change of who may bind the company; that is proposed in Governance.
+    inputs:
+      - fact: "The change to be made"
+        from: "mgmt:role/treasurer"
+        personal_data: false
+        required: always
+      - fact: "That the authority has changed"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: conditional
+        note: "When the change follows a change in Governance's list."
+      - fact: "The alignment with the fraud controls"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: conditional
+        note: "When a release control is changed."
+    outputs:
+      - fact: "A prepared change, for an authorised person"
+        to: "mgmt:role/treasurer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [4]
+    errors:
+      - "mgmt.not-found.bank-account-or-control-not-found"
+      - "mgmt.not-ready.signing-authority-change-not-approved"
+      - "mgmt.undecided.treasury-procedures-not-defined"
+    permission: "mgmt:permission/treasury-controls-administration/propose-control-change"
+    callers:
+      roles:
+        - "mgmt:role/treasurer"
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the procedures and release controls are is open (contract open question 1)."
+
+  - id: "mgmt:operation/treasury-controls-administration/record-control-change"
+    purpose: "Record that an authorised person has opened, changed or closed a bank account or a payment-release control, and what the bank confirmed."
+    kind: command
+    when_to_use: >-
+      Use it when a person the list in Governance shows may act for the company in the matter
+      has made the change.
+    when_not_to_use: >-
+      Never called by an AI agent. Do not use it to act on a change of authority that is not
+      in Governance's list, or to release a payment run.
+    inputs:
+      - fact: "A prepared change, for an authorised person"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: false
+        required: conditional
+        note: "When a change was prepared; the change is the authorised person's either way."
+      - fact: "The answer to a check"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: always
+      - fact: "The bank's confirmation"
+        from: "external party: banks and lenders"
+        personal_data: true
+        required: conditional
+        note: "When the change is made at a bank."
+    outputs:
+      - fact: "The bank controls as changed"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: true
+      - fact: "The bank controls as changed"
+        to: "mgmt:subdomain/payables"
+        personal_data: true
+      - fact: "The instruction to the bank"
+        to: "external party: banks and lenders"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 6]
+    errors:
+      - "mgmt.undecided.signing-authority-not-defined"
+      - "mgmt.not-permitted.signatory-not-on-signing-list"
+      - "mgmt.not-ready.signing-authority-change-not-approved"
+      - "mgmt.provider-unavailable.bank-change-not-confirmed"
+      - "mgmt.undecided.cash-movement-authority-not-defined"
+      - "mgmt.undecided.treasury-controls-link-not-recorded"
+    permission: "mgmt:permission/treasury-controls-administration/record-control-change"
+    callers:
+      roles:
+        - "mgmt:role/treasurer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who tells the bank of a change of authority, whether a removal takes effect before approval, and how Payroll & benefits learns of the controls are open (contract open questions 3 and 4). The caller is the candidate accountable role, not a statement of who is on the list."
+
+  - id: "mgmt:operation/treasury-controls-administration/record-capital-receipt"
+    purpose: "Record that capital from a raise has been received into a bank account operated under the bank mandate."
+    kind: command
+    when_to_use: >-
+      Use it when the bank confirms that capital committed by an investor has arrived.
+    when_not_to_use: >-
+      It does not enter the capital in the books; that is recorded in Accounting & financial
+      reporting. It registers no shareholder. Do not use it for funds the bank has not confirmed.
+    inputs:
+      - fact: "The capital to be received"
+        from: "mgmt:subdomain/new-investor-relations"
+        personal_data: true
+        required: always
+        note: "Open: how it is made known."
+      - fact: "The bank's confirmation"
+        from: "external party: banks and lenders"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The receipt of capital"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: true
+    preconditions: [1, 4]
+    guarantees: [5]
+    errors:
+      - "mgmt.undecided.capital-receipt-not-matched"
+    permission: "mgmt:permission/treasury-controls-administration/record-capital-receipt"
+    callers:
+      roles:
+        - "mgmt:role/treasurer"
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How receipt is confirmed, matched to an investor and made known to the books, New investor relations and Governance is open (contract open questions 5 and 6)."
+
+open_questions:
+  - "No event is defined: this capability receives the signing authority from Governance (the emitting side of the cross-domain contract) and passes its outputs inside Finance & Investor Relations or to an external party."
+  - "No operation releases a payment run: who may release one under the bank mandate is not recorded (mgmt.undecided.cash-movement-authority-not-defined)."
+  - "No operation serves Payroll & benefits or Compliance: no context-map row links them to Capital planning for these controls."
+  - "The personal-data flags follow the cross-domain contract (the authority names people); Data Management & Security has not reviewed them."

@@ -1,0 +1,108 @@
+---
+id: mgmt:catalog/contract/corporate-vendor-management
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/corporate-vendor-management
+graph_nodes: [mgmt:capability/corporate-vendor-management]
+sources:
+  - mgmt:catalog/capability/corporate-vendor-management
+  - mgmt:catalog/specification/corporate-vendor-management
+  - mgmt:catalog/policy/corporate-buying-sits-in-procurement
+  - mgmt:catalog/contract/corporate-purchasing
+  - mgmt:catalog/contract/vendor-sourcing-and-selection
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+---
+
+# Corporate vendor management: capability contract
+
+Promises the Management Team subdomains that use a vendor of the corporation that the relationship with that vendor is held in Procurement, that its performance is reviewed from the experience they report with a person holding the conversation, and that vendor management places no order, decides no renewal and holds no fact about an employee.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The chosen supplier | Which supplier was chosen for a need of the corporation | Procurement (vendor sourcing and selection; same subdomain) | no | always |
+| That a contract or an order is in place | A fact about the vendor | Procurement (corporate purchasing); for the contract, Open: no row carries a signed corporate vendor contract to Procurement | no | Open: when a relationship starts (entry, open question 3) |
+| Experience of the vendor's service | How the vendor's service runs day to day. Never a fact about an employee | Workplace technology & support (Workplace technology administrator; graph, contributing role). From another domain that uses the vendor: Open, no context-map row | no | when a performance review is prepared |
+| What was agreed with the vendor | What the vendor's service is measured against | Open: nothing records where the agreed terms are read from, or what is measured (entry, open question 4) | no | Open |
+| The renewal dates | When the vendor's contract comes up for renewal | Procurement (renewal and licence tracking; same subdomain) | no | Open |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| That the vendor is managed | That the relationship with the vendor is held in Procurement | Corporate buyer; the subdomain that uses the vendor | no |
+| The performance review | How the vendor performed, as reviewed | Corporate buyer; for a renewal, the review of use and performance (*Renewing or ending a subscription or licence*, stage 2) | no |
+| The vendor relationship and performance record, for a claim | The record a claim against the vendor rests on | Disputes & claims (graph edge). Open: no context-map row carries it | Open (entry, open question 8) |
+| That the vendor is not managed here | That the vendor is a Product Team's own | Whoever put it to Procurement | no |
+
+## Preconditions
+
+1. The vendor is the corporation's own, not a Product Team's (`mgmt:catalog/policy/corporate-buying-sits-in-procurement`, points 1 and 2).
+2. A supplier has been chosen for a need of the corporation ("The relationship with a vendor of the corporation is held in Procurement"; vendor sourcing and selection contract, guarantee 1). Open: whether a contract or an order must also be in place.
+3. For a performance review: experience of the vendor's service has been reported ("A vendor's performance is reviewed from the experience reported and discussed by a person"). Needed for guarantee 2 only.
+
+## Guarantees
+
+1. The relationship with each vendor of the corporation is held in Procurement, and the Corporate buyer answers for it ("The relationship with a vendor of the corporation is held in Procurement").
+2. A performance review is prepared from the experience reported, and a person holding the accountable role holds the conversation with the vendor ("A vendor's performance is reviewed from the experience reported and discussed by a person"). Rests on the capability's candidate mode.
+3. Vendor management places no order and renews, renegotiates and ends no contract ("Managing a vendor places no order and decides no renewal").
+4. The vendor record holds no fact about an employee, and nothing about an employee passes through Procurement to a vendor ("A vendor engaged for Human Resources is managed without facts about any employee").
+5. A Product Team's own vendor is never managed here ("A Product Team's own vendor is not managed in Procurement").
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A vendor is to be taken into management and no supplier has been chosen for the need | `mgmt.not-ready.supplier-choice-not-approved` | No relationship is recorded | Has the supplier chosen (vendor sourcing and selection) |
+| A review is to be prepared and no experience of the vendor's service has been reported | `mgmt.not-ready.vendor-experience-not-reported` | No review is prepared from nothing | Has the experience reported by those who use the vendor |
+| A vendor is asked about, or experience is reported, and the vendor is not managed here | `mgmt.not-found.vendor-not-managed` | Nothing is changed | Checks whether the vendor is the corporation's own; a team's own vendor is in its own vendor management |
+| The vendor is a Product Team's own | `mgmt.not-permitted.product-team-own-vendor` | The vendor is not managed in Procurement (guarantee 5) | The Product Team manages its own vendor within its limits |
+| Vendor management is asked to place an order or to renew, renegotiate or end a contract | `mgmt.not-permitted.vendor-management-places-no-order` | Nothing is ordered, renewed or ended (guarantee 3) | Takes the need to corporate purchasing, or the renewal to the decision where it sits |
+| What is reported, or what is to be passed to the vendor, holds a fact about an employee | `mgmt.not-permitted.personal-data-in-vendor-management` | The fact is not recorded and not passed on (guarantee 4) | Takes the matter to the Human Resources subdomain that holds it |
+| The vendor is a benefits or other outside expert provider and it is not settled which subdomain holds the relationship | `mgmt.undecided.outside-provider-relationship-owner` | Open | Stops and raises the open question (entry, open question 1) |
+| It is needed what the vendor's performance is measured against, or what a review leads to | `mgmt.undecided.vendor-performance-measures` | Open | Stops and raises the open question (entry, open question 4) |
+| The vendor fails to perform, or a matter may have become a claim, and no rule says when it is handed to Disputes & claims or how | `mgmt.undecided.vendor-issue-to-claim-handover` | Open | Stops and raises the open question (gap, *Resolving a vendor performance issue*, stage 4) |
+| The vendor is one every product depends on and it is needed which capability handles the matter | `mgmt.undecided.shared-vendor-work-division` | Open | Stops and raises the open question (entry, open question 5) |
+| A matter with the vendor concerns one person | `mgmt.undecided.vendor-matter-about-a-person` | No personal data enters Procurement meanwhile (guarantee 4) | Stops and raises the open question (entry, open question 7) |
+| The vendor is exited and it is needed how Durion's data comes back or is destroyed | `mgmt.undecided.vendor-exit-data-return` | Open | Stops and raises the open question (gap, *Managing a corporate vendor from selection to exit*, stage 5) |
+| The vendor does not answer | `mgmt.provider-unavailable.vendor-does-not-respond` | Open | Open |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/corporate-buying-sits-in-procurement` (points 1 and 2): precondition 1, guarantees 1, 3 and 5.
+- "Personal data stays inside this domain" (Management context map, Human Resources; no catalog entry): guarantee 4.
+- Management domain map, Decisions from review, on disputes and claims against suppliers (no catalog entry): the output for a claim; the hand-over itself is open.
+- External parties connect through an anti-corruption layer (Management context map; no catalog rule): every exchange with a vendor.
+
+## Related capabilities
+
+Edges to other capabilities of `mgmt:journey/benefits-programme-renewal` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Vendor sourcing and selection (`mgmt:capability/vendor-sourcing-and-selection`) | precedes | Corporate vendor management | Stage 3, then stage 4. Precondition 2 rests on the chosen supplier, but whether a contract or an order must also be in place is open, so `precedes` and not `requires` is reported. The edge starts at the other capability; reported from its contract too, one edge |
+| Corporate vendor management | precedes | Benefits administration (`mgmt:capability/benefits-administration`) | Order of the journey only (stage 4, then stages 5 and 6) |
+
+Corporate purchasing (`mgmt:capability/corporate-purchasing`) and renewal and licence tracking (`mgmt:capability/renewal-and-licence-tracking`) are in the same stage. No source shows their order or that they run side by side for one provider, and what this capability does in that stage is open (entry, open question 2), so no edge is reported.
+
+## Links
+
+- Capability entry: [`../capabilities/corporate-vendor-management.md`](../capabilities/corporate-vendor-management.md)
+- Specification: [`../specifications/corporate-vendor-management.feature`](../specifications/corporate-vendor-management.feature)
+- Rules: [`../policies/corporate-buying-sits-in-procurement.md`](../policies/corporate-buying-sits-in-procurement.md)
+- Decisions: Management domain map, Decisions from review: "Who runs workplace technology and buys for the corporation?"; "Who owns disputes and litigation: receiving lawsuits and claims, directing the defence, instructing outside counsel and pursuing claims against suppliers?"
+- Cross-domain contracts it relies on: none. Suppliers connect to Procurement as an external party ("Quotes, orders, renewals"); no contract for that link exists. Everything between Procurement and Workplace technology & support stays inside Shared Operations.
+
+## Open questions
+
+1. Which subdomain holds the relationship with a benefits provider (entry, open question 1). Needs agreement from `mgmt-human-resources`.
+2. Three hand-overs have no context-map row: the record for a claim to Disputes & claims; experience of a vendor's service from a domain outside Shared Operations; and Contract support's work on the corporation's own vendor contracts.
+3. Guarantee 2 rests on a candidate mode, not on a recorded decision, and nothing says what performance is measured against.
+4. Precondition 2 leaves open whether a contract or an order must be in place; guarantee 1 leaves open when the relationship ends.
+5. The contract covers taking a vendor into management and reviewing it. Escalation with a vendor, exit and contract closure, which other journeys place here, have no rule to write from.

@@ -36,7 +36,7 @@ What it is not, from the domain map:
 
 - **Not other teams' budgets or funding.** Capital allocation and funding envelopes for the portfolio sit in Capital planning.
 - **Not corporate retained funds.** They belong to Capital planning.
-- **Not the corporation's own capital spending.** That is planned in the same subdomain, in [corporate capital spending planning](../../knowledge-graph/graph.yaml) (`mgmt:capability/corporate-capital-spending-planning`), where routine spending is decided inside the team and larger items go to the board. That split by size is recorded for capital spending only; it is not recorded for the operating budget.
+- **Not the corporation's own capital spending.** That is planned in the same subdomain, in corporate capital spending planning (`mgmt:capability/corporate-capital-spending-planning`, no catalog entry yet), where routine spending is decided inside the team and larger items go to the board. That split by size is recorded for capital spending only; it is not recorded for the operating budget.
 
 ## Roles
 

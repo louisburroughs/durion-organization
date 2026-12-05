@@ -1,0 +1,44 @@
+# id: bss:catalog/specification/outside-counsel-engagement
+# status: draft
+# steward: TBD
+# capability: bss:capability/outside-counsel-engagement
+# sources: ontologies/business-support/domain-models/domain-map.md (Decisions from review, disputes and
+#          litigation; Scope decisions, Buying services from outside),
+#          ontologies/business-support/domain-models/context-map.md (section 3, External law firms),
+#          ontologies/business-support/domain-models/journey-map.md (Responding to a capacity shortfall;
+#          Engagement of outside counsel for specialist advice),
+#          ontologies/business-support/knowledge-graph/graph.yaml
+# rules: none linked as enforced; bss:catalog/policy/legal-advice-from-third-party-expert-service is related
+#        (whether an external law firm is that service is open).
+# Roles named here are candidate roles from the graph; none is agreed.
+# Not covered, because undecided: who buys outside legal services and from which budget; a fee above the
+# outside-buying limit; a firm that cannot deliver; a brief that identifies a person; what outside help means for
+# Legal when advice already comes from a third-party expert service. See Open questions in
+# capabilities/outside-counsel-engagement.md.
+Feature: Outside counsel engagement
+  Specialist advice is obtained from external law firms and translated into Durion's own terms.
+
+  Scenario: Specialist advice from an external law firm is given in Durion's own terms
+    Given a question needs expertise the Legal domain does not hold
+    And a person holding the Regulatory advisor role has briefed an external law firm
+    When the firm has given its advice
+    Then the one who needs it has the advice in Durion's own terms
+    And the firm's own terms do not become Business Support's model
+
+  Scenario: An external law firm is instructed only by a person holding the role
+    Given a brief for an external law firm has been prepared with AI help
+    When no person holding the Regulatory advisor role has instructed the firm
+    Then nothing has been put to the firm
+
+  Scenario: Counsel for a dispute or litigation is not instructed here
+    Given the need is for counsel on a dispute or litigation
+    When outside counsel engagement is asked for
+    Then no external law firm is instructed through this capability
+    And the need is referred to the Management Team's Disputes & claims, where such counsel is instructed
+
+  Scenario: In a capacity shortfall outside counsel follows the team's choice of remedy
+    Given demand for the Legal domain's services exceeds Business Support's capacity
+    And the Business Support Team has chosen outside help as the remedy by consensus
+    When specialist advice is obtained from an external law firm
+    Then the advice is given in Durion's own terms to the one who needs it
+    And the choice of remedy stays the Business Support Team's

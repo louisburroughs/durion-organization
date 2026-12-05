@@ -1,0 +1,217 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/operating-procedure-documentation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/operating-procedure-documentation"
+contract: "mgmt:catalog/contract/operating-procedure-documentation"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/operating-procedure-documentation/read-operating-rule"
+    purpose: "Read a published operating rule or procedure and its named owner."
+    kind: query
+    when_to_use: >-
+      Use it to learn what a published operating rule or procedure says and who owns it.
+    when_not_to_use: >-
+      Do not read a text awaiting approval as the rule. For a legal obligation read the
+      obligations register instead.
+    inputs: []
+    outputs:
+      - fact: "The published rule or procedure, with its named owner"
+        to: "open"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "mgmt.not-found.operating-rule-not-documented"
+    permission: "mgmt:permission/operating-procedure-documentation/read-operating-rule"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+        - "mgmt:role/corporate-secretary"
+        - "mgmt:role/brand-communications-steward"
+        - "mgmt:role/compliance-officer"
+      ai_agent: unattended
+      on_behalf_of: not_applicable
+    open: true
+    open_note: "Every team reads the organization ontology; which roles in the other teams is for their domain agents."
+
+  - id: "mgmt:operation/operating-procedure-documentation/propose-rule-text"
+    purpose: "Write the catalog text of a decided operating rule or procedure from the recorded decision."
+    kind: command
+    when_to_use: >-
+      Use it when a rule or procedure has been decided and is to be documented, or when a change
+      need is to be recorded against the rule it concerns. The result is a text awaiting approval.
+    when_not_to_use: >-
+      Do not use it to decide or reword a rule; the text states the recorded decision. Never put
+      a fact about a person into the text.
+    inputs:
+      - fact: "A change need"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: conditional
+        note: "At the intake of a revision; a team's request arrives as this fact."
+      - fact: "The decided rule or procedure"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: conditional
+        note: "For documentation."
+      - fact: "That the rule is decided"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: open
+        note: "Open: who decides each rule, and which rules need the board."
+    outputs:
+      - fact: "The written text, awaiting approval"
+        to: "mgmt:role/governance-rules-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3, 4, 5]
+    errors:
+      - "mgmt.not-ready.operating-rule-not-decided"
+      - "mgmt.not-permitted.personal-data-in-organization-ontology"
+      - "mgmt.undecided.operating-rule-contradicts-catalog"
+    permission: "mgmt:permission/operating-procedure-documentation/propose-rule-text"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+        - "mgmt:role/corporate-secretary"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/governance-rules-steward"
+      moment: before_effect
+      what_is_approved: "That a text is written for this rule from this recorded decision; the text itself is approved separately by its named owner."
+    open: true
+    open_note: "Whether taking in a change need belongs here is open (contract open question 2)."
+
+  - id: "mgmt:operation/operating-procedure-documentation/approve-rule-text"
+    purpose: "Approve the written text of a rule as its named owner, so that it is authoritative."
+    kind: command
+    when_to_use: >-
+      Use it when the named owner of the rule confirms the written text states the decided rule.
+    when_not_to_use: >-
+      Never called by an AI agent. It is not the decision on the rule, and it is never used for
+      a rule with no named owner.
+    inputs:
+      - fact: "The written text, awaiting approval"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+      - fact: "The named owner of the rule"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Open: no owner is named yet (contract open question 1)."
+    outputs:
+      - fact: "The approved text of the rule or procedure"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [2, 3, 5]
+    errors:
+      - "mgmt.undecided.operating-rule-owner-not-named"
+      - "mgmt.not-ready.operating-rule-not-decided"
+    permission: "mgmt:permission/operating-procedure-documentation/approve-rule-text"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+        - "mgmt:role/corporate-secretary"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/governance-rules-steward"
+      moment: before_effect
+      what_is_approved: "That the written text states the decided rule. The approver is the rule's named owner; the role given here is the capability's accountable role until owners are named."
+    open: true
+    open_note: "Who the named owner of each rule is, and whether the owner's and the catalog steward's approval are one act, are open (contract open question 1)."
+
+  - id: "mgmt:operation/operating-procedure-documentation/decline-rule-text"
+    purpose: "Decline a written text that does not state the decided rule."
+    kind: command
+    when_to_use: >-
+      Use it when the named owner finds the written text wrong or not backed by the recorded decision.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not undo or reopen the decision on the rule.
+    inputs:
+      - fact: "The written text, awaiting approval"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That the written text does not stand"
+        to: "mgmt:role/governance-rules-steward"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2, 5]
+    errors:
+      - "mgmt.declined.operating-rule-text-not-approved-by-owner"
+      - "mgmt.undecided.operating-rule-owner-not-named"
+    permission: "mgmt:permission/operating-procedure-documentation/decline-rule-text"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+        - "mgmt:role/corporate-secretary"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/governance-rules-steward"
+      moment: before_effect
+      what_is_approved: "That the written text does not stand and the catalog is unchanged."
+    open: true
+    open_note: "Who the named owner of each rule is, is open (contract open question 1)."
+
+  - id: "mgmt:operation/operating-procedure-documentation/publish-operating-rule"
+    purpose: "Publish an approved rule or procedure in the knowledge catalog with its named owner."
+    kind: command
+    when_to_use: >-
+      Use it when the rule is decided and its named owner has approved the text.
+    when_not_to_use: >-
+      Do not use it for a draft, or for a text its owner has not approved. It does not announce
+      the rule to the teams; that is Internal corporate announcements.
+    inputs:
+      - fact: "The approved text of the rule or procedure"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The published rule or procedure, with its named owner"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "mgmt.not-ready.operating-rule-text-not-approved-by-owner"
+      - "mgmt.not-ready.operating-rule-not-decided"
+      - "mgmt.undecided.operating-rule-owner-not-named"
+      - "mgmt.not-permitted.personal-data-in-organization-ontology"
+    permission: "mgmt:permission/operating-procedure-documentation/publish-operating-rule"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/governance-rules-steward"
+      moment: before_effect
+      what_is_approved: "That this approved text is published as the rule, with this owner."
+    open: true
+    open_note: "What publication to every team requires beyond the catalog is not recorded (entry, open question 5)."
+
+events: []
+
+open_questions:
+  - "No event is defined: no context-map row carries a published rule as such to another team; each rule travels on its own row and its own capability emits it."
+  - "The approver_role on each command is the capability's accountable role; the contract says the rule's named owner approves the text, and no owner is named (contract open question 1)."
+  - "The mode's rule puts an approval on propose-rule-text and publish-operating-rule as well as on the owner's approval; whether three approvals are meant is for the Technical Team's method and the steward."

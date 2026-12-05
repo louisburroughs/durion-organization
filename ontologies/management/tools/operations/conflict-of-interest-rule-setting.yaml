@@ -1,0 +1,161 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/conflict-of-interest-rule-setting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/conflict-of-interest-rule-setting"
+contract: "mgmt:catalog/contract/conflict-of-interest-rule-setting"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/conflict-of-interest-rule-setting/propose-rule-change"
+    purpose: "Draft the conflict-of-interest rule, or a change to it, for people to decide."
+    kind: command
+    when_to_use: >-
+      Use it when the conflict-of-interest rule is to be set or a change need has been taken in.
+      The result is a draft that nobody applies.
+    when_not_to_use: >-
+      Do not use it to handle a member's personal stake or to check a person against the rule.
+      It never brings a rule into force, and it takes in no fact about a person.
+    inputs:
+      - fact: "A change need"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: conditional
+        note: "When the draft answers a change need; a team's request arrives as this fact."
+      - fact: "Feedback from applying the rule"
+        from: "mgmt:role/management-consensus-facilitator"
+        personal_data: false
+        required: open
+        note: "Open: no context-map row carries it (contract open question 3)."
+      - fact: "A proposed rule, or a change to it"
+        from: "mgmt:role/governance-rules-steward"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The drafted rule, awaiting a decision"
+        to: "mgmt:role/governance-rules-steward"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 3, 4]
+    errors:
+      - "mgmt.undecided.conflict-of-interest-rule-decision-authority"
+      - "mgmt.not-permitted.conflict-of-interest-rule-set-outside-governance"
+      - "mgmt.undecided.conflict-of-interest-case-check-not-placed"
+    permission: "mgmt:permission/conflict-of-interest-rule-setting/propose-rule-change"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The content of the rule and who decides it are not recorded (contract open question 1)."
+
+  - id: "mgmt:operation/conflict-of-interest-rule-setting/publish-rule"
+    purpose: "Bring a decided conflict-of-interest rule into force and make it known to every team."
+    kind: command
+    when_to_use: >-
+      Use it when people have decided the conflict-of-interest rule or a change to it.
+    when_not_to_use: >-
+      Never called by an AI agent, and never for a draft nobody has decided. It does not write
+      the catalog text; that is Operating procedure documentation.
+    inputs:
+      - fact: "The drafted rule, awaiting a decision"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+      - fact: "The decision on the rule or the change"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Open: who decides (contract Inputs)."
+    outputs:
+      - fact: "The conflict-of-interest rule in force"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+      - fact: "The conflict-of-interest rule in force"
+        to: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: false
+      - fact: "The conflict-of-interest rule in force"
+        to: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: false
+      - fact: "The decided rule, for documentation"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-ready.conflict-of-interest-rule-change-not-decided"
+      - "mgmt.undecided.conflict-of-interest-rule-decision-authority"
+      - "mgmt.undecided.conflict-of-interest-rule-changed-mid-decision"
+    permission: "mgmt:permission/conflict-of-interest-rule-setting/publish-rule"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who decides the rule is open, and no row carries it to the Management Team's own Consensus decisions & escalation (contract open questions 1 and 3)."
+
+  - id: "mgmt:operation/conflict-of-interest-rule-setting/read-rule"
+    purpose: "Read the conflict-of-interest rule in force."
+    kind: query
+    when_to_use: >-
+      Use it to learn what the rule says before a team frames or takes a decision in which a
+      member may have a personal stake.
+    when_not_to_use: >-
+      Do not read a draft as the rule. Reading the rule is not a finding about anyone; the
+      stake is handled in the team that is deciding.
+    inputs: []
+    outputs:
+      - fact: "The conflict-of-interest rule in force"
+        to: "open"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 2, 4]
+    errors:
+      - "mgmt.not-found.conflict-of-interest-rule-not-in-force"
+    permission: "mgmt:permission/conflict-of-interest-rule-setting/read-rule"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+        - "mgmt:role/management-consensus-facilitator"
+        - "mgmt:role/corporate-secretary"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Which roles in the other teams read the rule is for their domain agents; every team applies it (policy, point 2)."
+
+events:
+  - id: "mgmt:event/conflict-of-interest-rule-setting/rule-in-force-for-product-teams"
+    direction: emits
+    fact: "The conflict-of-interest rule in force"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-pt-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule"
+    counterpart: "pt:subdomain/consensus-decisions-escalation"
+    operation: "mgmt:operation/conflict-of-interest-rule-setting/publish-rule"
+  - id: "mgmt:event/conflict-of-interest-rule-setting/rule-in-force-for-business-support"
+    direction: emits
+    fact: "The conflict-of-interest rule in force"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-bss-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule"
+    counterpart: "bss:subdomain/consensus-decisions-escalation"
+    operation: "mgmt:operation/conflict-of-interest-rule-setting/publish-rule"
+  - id: "mgmt:event/conflict-of-interest-rule-setting/rule-in-force-for-technical-team"
+    direction: emits
+    fact: "The conflict-of-interest rule in force"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-tech-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule"
+    counterpart: "tech:subdomain/consensus-decisions-escalation"
+    operation: "mgmt:operation/conflict-of-interest-rule-setting/publish-rule"
+
+open_questions:
+  - "No operation checks a person or a decision against the rule, though five journeys stage such a check on this capability (contract open question 2)."
+  - "No operation records the decision on the rule: who decides, and whether the board approves, is open (contract open question 1)."
+  - "No event carries the rule to the Management Team's own Consensus decisions & escalation: no context-map row exists."

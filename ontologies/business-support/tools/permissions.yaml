@@ -586,6 +586,56 @@ permissions:
   ai_agent: with_person
   description: Lets the holder list the expense advice given to teams, to review it after the effect.
   described: true
+- id: bss:permission/external-coach-engagement/record-need-scope
+  capability: bss:capability/external-coach-engagement
+  kind: command
+  operations:
+  - bss:operation/external-coach-engagement/record-need-scope
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/external-coach-engagement/hand-over-coaching-need
+  capability: bss:capability/external-coach-engagement
+  kind: command
+  operations:
+  - bss:operation/external-coach-engagement/hand-over-coaching-need
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/external-coach-engagement/record-translated-terms
+  capability: bss:capability/external-coach-engagement
+  kind: command
+  operations:
+  - bss:operation/external-coach-engagement/record-translated-terms
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/external-coach-engagement/record-outside-coaching-given
+  capability: bss:capability/external-coach-engagement
+  kind: command
+  operations:
+  - bss:operation/external-coach-engagement/record-outside-coaching-given
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/external-coach-engagement/read-engagement-status
+  capability: bss:capability/external-coach-engagement
+  kind: query
+  operations:
+  - bss:operation/external-coach-engagement/read-engagement-status
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/funding-and-phasing-options/propose-alternatives
   capability: bss:capability/funding-and-phasing-options
   kind: command
@@ -1056,6 +1106,46 @@ permissions:
   ai_agent: none
   description: Record a change to the operating budget that the Business Support Team has agreed by consensus.
   described: true
+- id: bss:permission/outside-counsel-engagement/hand-over-counsel-brief
+  capability: bss:capability/outside-counsel-engagement
+  kind: command
+  operations:
+  - bss:operation/outside-counsel-engagement/hand-over-counsel-brief
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/outside-counsel-engagement/record-counsel-advice
+  capability: bss:capability/outside-counsel-engagement
+  kind: command
+  operations:
+  - bss:operation/outside-counsel-engagement/record-counsel-advice
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/outside-counsel-engagement/issue-translated-advice
+  capability: bss:capability/outside-counsel-engagement
+  kind: command
+  operations:
+  - bss:operation/outside-counsel-engagement/issue-translated-advice
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/outside-counsel-engagement/read-translated-advice
+  capability: bss:capability/outside-counsel-engagement
+  kind: query
+  operations:
+  - bss:operation/outside-counsel-engagement/read-translated-advice
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/preliminary-candidate-screening/propose-screening-result
   capability: bss:capability/preliminary-candidate-screening
   kind: command
@@ -1206,6 +1296,66 @@ permissions:
   ai_agent: unattended
   description: Lets the holder read a team's product-level P&L view as the product results that financial advice and profit participation work rest on.
   described: true
+- id: bss:permission/profit-participation-calculation/propose-profit-participation
+  capability: bss:capability/profit-participation-calculation
+  kind: command
+  operations:
+  - bss:operation/profit-participation-calculation/propose-profit-participation
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/profit-participation-calculation/approve-profit-participation
+  capability: bss:capability/profit-participation-calculation
+  kind: command
+  operations:
+  - bss:operation/profit-participation-calculation/approve-profit-participation
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/profit-participation-calculation/read-profit-participation
+  capability: bss:capability/profit-participation-calculation
+  kind: query
+  operations:
+  - bss:operation/profit-participation-calculation/read-profit-participation
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/profit-share-allocation/propose-allocation
+  capability: bss:capability/profit-share-allocation
+  kind: command
+  operations:
+  - bss:operation/profit-share-allocation/propose-allocation
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/profit-share-allocation/record-agreed-allocation
+  capability: bss:capability/profit-share-allocation
+  kind: command
+  operations:
+  - bss:operation/profit-share-allocation/record-agreed-allocation
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/profit-share-allocation/read-agreed-allocation
+  capability: bss:capability/profit-share-allocation
+  kind: query
+  operations:
+  - bss:operation/profit-share-allocation/read-agreed-allocation
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/purchase-requirements-definition/issue-purchase-requirements-drafts
   capability: bss:capability/purchase-requirements-definition
   kind: command
@@ -1746,6 +1896,56 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read which teams requested which Business Support services, for reporting, capacity planning and satisfaction measurement; never as a basis for charging.
   described: true
+- id: bss:permission/signature-routing/check-contract-against-signature-limit
+  capability: bss:capability/signature-routing
+  kind: query
+  operations:
+  - bss:operation/signature-routing/check-contract-against-signature-limit
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/signature-routing/record-routing-result
+  capability: bss:capability/signature-routing
+  kind: command
+  operations:
+  - bss:operation/signature-routing/record-routing-result
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/signature-routing/hand-over-contract-for-management-signature
+  capability: bss:capability/signature-routing
+  kind: command
+  operations:
+  - bss:operation/signature-routing/hand-over-contract-for-management-signature
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/signature-routing/record-signature-outcome
+  capability: bss:capability/signature-routing
+  kind: command
+  operations:
+  - bss:operation/signature-routing/record-signature-outcome
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/signature-routing/read-routing-result
+  capability: bss:capability/signature-routing
+  kind: query
+  operations:
+  - bss:operation/signature-routing/read-routing-result
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/staffing-needs-identification/check-staffing-need-inputs
   capability: bss:capability/staffing-needs-identification
   kind: query
@@ -2156,6 +2356,56 @@ permissions:
   ai_agent: none
   description: Dispose of a TMLU record once the retention schedule allows it and no legal hold covers it.
   described: true
+- id: bss:permission/trade-compliance-advice/hand-over-trade-question
+  capability: bss:capability/trade-compliance-advice
+  kind: command
+  operations:
+  - bss:operation/trade-compliance-advice/hand-over-trade-question
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/trade-compliance-advice/record-service-trade-advice
+  capability: bss:capability/trade-compliance-advice
+  kind: command
+  operations:
+  - bss:operation/trade-compliance-advice/record-service-trade-advice
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/trade-compliance-advice/propose-trade-advice
+  capability: bss:capability/trade-compliance-advice
+  kind: command
+  operations:
+  - bss:operation/trade-compliance-advice/propose-trade-advice
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/trade-compliance-advice/approve-trade-advice
+  capability: bss:capability/trade-compliance-advice
+  kind: command
+  operations:
+  - bss:operation/trade-compliance-advice/approve-trade-advice
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/trade-compliance-advice/read-trade-advice
+  capability: bss:capability/trade-compliance-advice
+  kind: query
+  operations:
+  - bss:operation/trade-compliance-advice/read-trade-advice
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/vacancy-definition/propose-role-description
   capability: bss:capability/vacancy-definition
   kind: command

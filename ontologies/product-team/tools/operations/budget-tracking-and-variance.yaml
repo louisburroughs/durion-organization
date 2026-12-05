@@ -1,0 +1,196 @@
+# Tool design for the capability "Budget tracking and variance". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/budget-tracking-and-variance, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a comparison decides nothing. No operation here changes the
+# budget, approves or stops spending, or writes to the books.
+
+id: "pt:tools/operations/budget-tracking-and-variance"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/budget-tracking-and-variance"
+contract: "pt:catalog/contract/budget-tracking-and-variance"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/budget-tracking-and-variance/record-budget-comparison"
+    purpose: "Compare the actuals for a period with the agreed budget and record the comparison with its variances."
+    kind: command
+    when_to_use: >-
+      Use it when the spend report for the period has been issued to the team
+      and the team has an agreed operating budget.
+    when_not_to_use: >-
+      Do not use it to change the budget, to forecast (Revenue and cost
+      forecasting) or to read the P&L (Product P&L review). It never ranks a
+      variance against an assumed threshold.
+    inputs:
+      - fact: "The agreed operating budget"
+        from: "pt:subdomain/team-budget-pl"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The spend report: the team's expense and company-card spend for the period"
+        from: "mgmt:subdomain/payables"
+        personal_data: true
+        required: always
+        note: "Flagged until decided: whether the report shows which person claimed or spent is open in the Management Team's cross-domain contract."
+      - fact: "Reports of purchase spend"
+        from: "pt:role/team-purchasing-coordinator"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The usage report on Business Support's services"
+        from: "bss:subdomain/service-usage-demand-reporting"
+        personal_data: false
+        required: open
+        note: "Usage is never a basis for charging; what the report adds is open (contract open question 5)."
+      - fact: "Revenue actuals, and the cost of service credits and refunds"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "No context-map row carries them (contract open question 3)."
+    outputs:
+      - fact: "The comparison: actuals against the agreed budget for the period, with the variances"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 3, 4]
+    errors:
+      - "pt.not-ready.operating-budget-missing"
+      - "mgmt.not-found.spend-report-not-issued"
+      - "pt.undecided.budget-tracking-period-undefined"
+      - "pt.undecided.revenue-and-credit-actuals-source-undefined"
+    permission: "pt:permission/budget-tracking-and-variance/record-budget-comparison"
+    callers:
+      roles:
+        - "pt:role/team-finance-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2, 3 and 6: the periods, the source of revenue and credit actuals, and whether the comparison is made in Payables, in the team or both."
+
+  - id: "pt:operation/budget-tracking-and-variance/read-budget-comparison"
+    purpose: "Read the comparison of actuals with the agreed budget for a period, and its variances."
+    kind: query
+    when_to_use: >-
+      Use it to see where the team stands against its budget before a
+      decision, a purchase or a request for advice.
+    when_not_to_use: >-
+      It changes nothing and approves nothing. It is not the books and not the
+      product P&L. It does not say which variances call for a decision.
+    inputs:
+      - fact: "The team and the period asked about"
+        from: "pt:subdomain/team-budget-pl"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The comparison, with the variances"
+        to: "pt:role/team-finance-steward"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 3, 4]
+    errors:
+      - "pt.not-found.budget-comparison-not-found"
+      - "pt.undecided.variance-thresholds-undefined"
+      - "pt.undecided.budget-comparison-handover-not-agreed"
+    permission: "pt:permission/budget-tracking-and-variance/read-budget-comparison"
+    callers:
+      roles:
+        - "pt:role/team-finance-steward"
+        - "pt:role/team-purchasing-coordinator"
+        - "pt:role/membership-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 and 4: no thresholds are set, and no context-map row carries the comparison outside the team, so only Product Team roles are callers."
+
+  - id: "pt:operation/budget-tracking-and-variance/record-unplanned-need"
+    purpose: "State a need the agreed budget may not cover, with its cost."
+    kind: command
+    when_to_use: >-
+      Use it when a member or a domain of the team identifies a need the
+      agreed budget does not seem to cover.
+    when_not_to_use: >-
+      It asks for no funding and changes no budget. Do not use it for a planned
+      hire's check before a vacancy (Operating budget planning).
+    inputs:
+      - fact: "The unplanned need and what it would cost"
+        from: "pt:role/team-finance-steward"
+        personal_data: false
+        required: always
+        note: "Whether any member may state a need is open (contract open question 7)."
+    outputs:
+      - fact: "The stated need and its cost"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "pt.not-ready.operating-budget-missing"
+      - "pt.not-ready.unplanned-need-cost-not-stated"
+    permission: "pt:permission/budget-tracking-and-variance/record-unplanned-need"
+    callers:
+      roles:
+        - "pt:role/team-finance-steward"
+        - "pt:role/team-purchasing-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 7: who may state an unplanned need."
+
+  - id: "pt:operation/budget-tracking-and-variance/check-need-against-budget"
+    purpose: "Check whether what remains of the agreed budget covers a stated need."
+    kind: query
+    when_to_use: >-
+      Use it once a need and its cost are stated, before the team seeks advice
+      or decides on reprioritization.
+    when_not_to_use: >-
+      It changes nothing. A result of "does not cover" refuses nothing: what
+      the team does next is its own decision by consensus.
+    inputs:
+      - fact: "The stated need and its cost"
+        from: "pt:subdomain/team-budget-pl"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The agreed operating budget and the latest comparison"
+        from: "pt:subdomain/team-budget-pl"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Whether what remains of the agreed budget covers the need (covers / does not cover)"
+        to: "pt:role/team-finance-steward"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [2, 3]
+    errors:
+      - "pt.not-ready.operating-budget-missing"
+      - "pt.not-ready.unplanned-need-cost-not-stated"
+      - "pt.undecided.budget-tracking-period-undefined"
+    permission: "pt:permission/budget-tracking-and-variance/check-need-against-budget"
+    callers:
+      roles:
+        - "pt:role/team-finance-steward"
+        - "pt:role/team-purchasing-coordinator"
+        - "pt:role/membership-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: this capability receives the spend report and the usage report (input facts under the Management Team's and Business Support's cross-domain contracts) and emits nothing across a domain boundary."
+  - "The mode is deterministic 'against thresholds' and no threshold is recorded (contract open question 1); a builder cannot flag variances until they are set."
+  - "If the spend report shows spend by person, the comparison's personal-data flags stand and Data Management & Security must review them; if not, they become false."

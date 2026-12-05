@@ -19,8 +19,8 @@ contract: "tech:catalog/contract/research-partnership-coordination"
 mode: "human-only"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: manual
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: not grouped."
 
 operations:
   - id: "tech:operation/research-partnership-coordination/record-research-partnership"

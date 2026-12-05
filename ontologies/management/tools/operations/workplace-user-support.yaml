@@ -13,8 +13,8 @@ contract: "mgmt:catalog/contract/workplace-user-support"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: workplace access and devices."
 
 operations:
   - id: "mgmt:operation/workplace-user-support/record-support-request"

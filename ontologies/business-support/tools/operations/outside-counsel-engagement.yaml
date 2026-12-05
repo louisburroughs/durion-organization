@@ -1,0 +1,184 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/outside-counsel-engagement.
+
+id: "bss:tools/operations/outside-counsel-engagement"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/outside-counsel-engagement"
+contract: "bss:catalog/contract/outside-counsel-engagement"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: "The engagement and the translation are in-house; the firm's own work is outside this design."
+
+operations:
+  - id: "bss:operation/outside-counsel-engagement/hand-over-counsel-brief"
+    purpose: "Give an external law firm the brief for a specialist need."
+    kind: command
+    when_to_use: >-
+      Use it when a question or draft needs expertise the Legal domain does not hold and
+      a person holding the Regulatory advisor role instructs a firm. An AI agent may help
+      prepare the brief in a session that person drives.
+    when_not_to_use: >-
+      Do not use it for counsel on a dispute or litigation: that is instructed from the
+      Management Team's Disputes & claims. Do not use it while who buys the firm's
+      services, and from which budget, is unsettled for the case at hand. It pays nobody
+      and waives no limit.
+    inputs:
+      - fact: "The specialist need"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: true
+        required: always
+        note: "Also from Contract support or Intellectual property support. Personal data where the question identifies a person."
+      - fact: "The chosen remedy"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "In the capacity journey only; no context-map row carries it from Team Management."
+      - fact: "The outside-buying limit"
+        from: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+        required: open
+        note: "Whether and how the fee is tested is open; the limit has no value."
+    outputs:
+      - fact: "The brief"
+        to: "external party: external law firms"
+        personal_data: true
+      - fact: "The record of the engagement"
+        to: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+    preconditions: [1, 2, 3, 4, 5]
+    guarantees: [3, 4, 5, 6]
+    errors:
+      - "bss.not-ready.specialist-need-not-stated"
+      - "bss.declined.dispute-counsel-instructed-from-disputes-claims"
+      - "bss.not-permitted.law-firm-instructed-without-role-holder"
+      - "bss.undecided.outside-counsel-buying-and-budget"
+      - "bss.undecided.delegated-limit-values"
+      - "bss.undecided.personal-data-to-legal-expert-service"
+      - "bss.undecided.outside-counsel-as-capacity-remedy"
+    permission: "bss:permission/outside-counsel-engagement/hand-over-counsel-brief"
+    callers:
+      roles:
+        - "bss:role/regulatory-advisor"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who buys, from which budget and against which limit, what may go to the firm when a brief identifies a person, and what outside help means in a capacity shortfall are open (contract open questions 1, 2 and 5)."
+
+  - id: "bss:operation/outside-counsel-engagement/record-counsel-advice"
+    purpose: "Record the advice or drafting an external law firm returns for a brief."
+    kind: command
+    when_to_use: >-
+      Use it when the firm returns its advice for a brief that was handed over.
+    when_not_to_use: >-
+      Do not use it to record advice the firm did not give, or to record an invoice or a
+      payment: paying the firm sits in the Management Team's Payables.
+    inputs:
+      - fact: "The firm's advice"
+        from: "external party: external law firms"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The firm's advice, held where the capability sits"
+        to: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: true
+      - fact: "The record of the engagement"
+        to: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [2]
+    errors:
+      - "bss.provider-unavailable.external-law-firm-not-delivered"
+    permission: "bss:permission/outside-counsel-engagement/record-counsel-advice"
+    callers:
+      roles:
+        - "bss:role/regulatory-advisor"
+        - "bss:role/contract-counsel"
+        - "bss:role/ip-recorder"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the firm's advice is kept, where and for how long is open (contract open question 7)."
+
+  - id: "bss:operation/outside-counsel-engagement/issue-translated-advice"
+    purpose: "Give the one who needs it the firm's specialist advice in Durion's own terms."
+    kind: command
+    when_to_use: >-
+      Use it when the firm's advice is recorded and a person holding the Regulatory
+      advisor, Contract counsel or IP recorder role has worked it into Durion's own terms,
+      with AI help.
+    when_not_to_use: >-
+      Do not use it to add a legal judgement the firm did not give, or to pass advice to
+      a team outside the Legal domain while that hand-over is open.
+    inputs:
+      - fact: "The firm's advice"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: true
+        required: always
+      - fact: "The specialist need"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The translated advice"
+        to: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        # The one who needs it: also Contract support or Intellectual property support.
+    preconditions: [1, 3]
+    guarantees: [1, 2]
+    errors:
+      - "bss.provider-unavailable.external-law-firm-not-delivered"
+    permission: "bss:permission/outside-counsel-engagement/issue-translated-advice"
+    callers:
+      roles:
+        - "bss:role/regulatory-advisor"
+        - "bss:role/contract-counsel"
+        - "bss:role/ip-recorder"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether advice may pass beyond the Legal domain, and to whom, is open (contract open question 6)."
+
+  - id: "bss:operation/outside-counsel-engagement/read-translated-advice"
+    purpose: "Read the translated specialist advice for a need that was briefed."
+    kind: query
+    when_to_use: >-
+      Use it when the role that raised the need wants the advice in Durion's own terms.
+    when_not_to_use: >-
+      It does not return the firm's own document, and what it returns is not advice on a
+      dispute or litigation.
+    inputs:
+      - fact: "The specialist need"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: always
+        note: "Which need is meant."
+    outputs:
+      - fact: "The translated advice"
+        to: "bss:role/regulatory-advisor"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "bss.not-found.no-specialist-advice-recorded"
+    permission: "bss:permission/outside-counsel-engagement/read-translated-advice"
+    callers:
+      roles:
+        - "bss:role/regulatory-advisor"
+        - "bss:role/contract-counsel"
+        - "bss:role/ip-recorder"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No operation selects a firm, agrees its engagement or tests its fee: who buys outside legal services, from which budget and against which limit is not decided (contract open question 2)."
+  - "The external-party rows for external law firms have no contract, and no cross-domain contract carries the chosen remedy from Team Management, so no event is defined."
+  - "Whether an external law firm is the third-party expert service is open; if it is, the hand-over operations of the other Legal capabilities and this one describe the same link."
+  - "Facts are marked personal data because a brief may identify a person; to be reviewed by Data Management & Security."

@@ -1,0 +1,110 @@
+---
+id: mgmt:catalog/contract/term-sheet-negotiation
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/term-sheet-negotiation
+graph_nodes: [mgmt:capability/term-sheet-negotiation]
+sources:
+  - mgmt:catalog/capability/term-sheet-negotiation
+  - mgmt:catalog/specification/term-sheet-negotiation
+  - mgmt:catalog/policy/signing-authority-kept-in-governance
+  - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
+  - mgmt:catalog/contract/signing-authority-register
+  - mgmt:catalog/contract/capital-allocation
+  - mgmt:catalog/contract/due-diligence-support
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/knowledge-graph/graph.yaml
+---
+
+# Term sheet negotiation: capability contract
+
+Promises the corporation that a term sheet is agreed with a prospective investor only by a person who may bind the company, with the terms assessed against the capital plan first, and that modelling or comparing terms agrees nothing. It files no offering and receives no capital. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The terms on offer | The terms a prospective investor puts forward or answers | Prospective investors (external party, through an anti-corruption layer); held in New investor relations | yes: the identity of the prospective investor and of the people acting for it | always |
+| The capital plan and the funding need | What the terms are assessed against (context map: "Funding needs") | Capital planning (same domain); Treasurer | no | always |
+| The assessment of the terms against the capital plan | The Treasurer's assessment (graph, candidate role edge) | Capital planning (same domain); Treasurer | no | always, before a term sheet is agreed |
+| That the person agreeing may bind the company | The answer to a check of signing authority (yes / no) | Governance (signing authority register). Open: no row carries it to New investor relations, and nothing records who may sign financing documents (entry, open question 1) | yes (it is about a person; held in Governance) | always, before a term sheet is agreed |
+| Legal advice on the terms | Open: no capability covers it (entry, open question 2) | Open | no | Open |
+| Approval of the terms by the board or by consensus | Open: whether one is needed (entry, open question 3) | Open | no | Open |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| Modelled terms and compared options | Options for the people who negotiate | Investor relations officer; Chief executive officer; Treasurer | no |
+| The agreed term sheet | The terms agreed with the prospective investor | Prospective investors (external party); New investor relations (the offering filing, same subdomain) | yes (the investor's identity) |
+| That the negotiation ended without a term sheet | The outcome | New investor relations | yes (the investor's identity) |
+
+## Preconditions
+
+1. A prospective investor has put terms forward or is ready to discuss them (context map, external parties: "pitches, due diligence, term sheets"; "Terms on offer are assessed against the capital plan before they are agreed", Given).
+2. The capital plan shows the funding need the raise is sized to (context map, Capital planning to New investor relations; made true in stage 1 of the journey).
+3. For agreeing: the Treasurer's assessment of the terms against the capital plan is to hand ("Terms on offer are assessed against the capital plan before they are agreed").
+4. For agreeing: the signing authority register shows that the person agreeing may bind the company in this matter ("A term sheet is agreed for the company by a person who may bind it", second Given; signing authority policy, point 1).
+
+## Guarantees
+
+1. No term sheet is agreed before the terms have been assessed against the capital plan ("Terms on offer are assessed against the capital plan before they are agreed").
+2. Modelling terms and comparing options agrees nothing; the terms are negotiated and agreed by a person ("A person negotiates and agrees; modelling terms agrees nothing"; rests on the capability's candidate mode).
+3. A term sheet stands as agreed only when a person who may bind the company in this matter has agreed it ("A term sheet is agreed for the company by a person who may bind it").
+4. Agreeing a term sheet files no offering and receives no capital ("Agreeing a term sheet files nothing and receives no capital").
+5. No list of who may bind the company is kept here (signing authority policy, points 1 and 2; no scenario).
+
+## Error behaviour
+
+Codes marked *new* are proposed in this run's notes and are not in `errors.md` yet. No scenario covers the `undecided` ones; they stop and raise the open question.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A term sheet is to be agreed and the terms have not been assessed against the capital plan | `mgmt.not-ready.terms-not-assessed-against-capital-plan` (*new*) | Nothing is agreed (guarantee 1) | Obtains the assessment |
+| The capital plan shows no sized funding need | `mgmt.not-ready.funding-need-not-sized` (*new*, shared with investor pitching) | No assessment is made on an assumed plan | Takes it to Capital planning |
+| The terms on offer do not fit the capital plan | `mgmt.undecided.terms-outside-capital-plan` (*new*) | Nothing is agreed on them; the capital plan is not changed here | Stops and raises the open question (entry, open question 4) |
+| Nothing records who may agree or sign a term sheet for the company | `mgmt.undecided.signing-authority-not-defined` | Nothing is agreed on an assumed authority (guarantee 3) | Stops and raises the open question with Governance (entry, open question 1) |
+| The person who would agree is not on the signing list for this matter | `mgmt.not-permitted.signatory-not-on-signing-list` | The term sheet does not stand as agreed | Has a person who may bind the company agree it |
+| It must be settled whether the board or the team's consensus approves the terms first | `mgmt.undecided.term-sheet-approval-authority` (*new*) | Nothing is assumed | Stops and raises the open question (entry, open question 3) |
+| Legal advice on the terms or the financing documents is needed | `mgmt.undecided.legal-support-for-financing-documents` (*new*) | Nothing is assumed about who advises | Stops and raises the open question (entry, open question 2) |
+| The company's people end the negotiation without agreeing | `mgmt.declined.term-sheet-not-agreed` (*new*) | No term sheet stands; nothing is filed | Open: whether the raise goes on with other prospective investors |
+| The prospective investor withdraws | `mgmt.withdrawn.prospective-investor-withdrew` (*new*, shared with investor pitching) | No term sheet stands with that investor | Open |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/signing-authority-kept-in-governance`: precondition 4, guarantees 3 and 5.
+- Management context map, Capital planning to New investor relations, "Raises are sized to the plan" (no catalog entry): preconditions 2 and 3, guarantee 1.
+- The capability's candidate mode (graph): guarantee 2. A candidate, not a rule.
+
+## Related capabilities
+
+Edges to other capabilities of the journey *Raising capital from new investors* (`mgmt:journey/capital-raise`).
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Term sheet negotiation | requires | Capital allocation (`mgmt:capability/capital-allocation`) | Precondition 2 (the capital plan shows the funding need) holds only because the capital plan produced it (stage 1) |
+| Due diligence support (`mgmt:capability/due-diligence-support`) | precedes | Term sheet negotiation | Order only: stage 4 before stage 5. No source says terms wait for every answer |
+| Term sheet negotiation | precedes | Offering filings (`mgmt:capability/offering-filings`) | Order only: stage 5 before stage 6. That a filing rests on an agreed term sheet is likely but stated in no source, so no `requires` |
+
+No edge is reported to Signing authority register (`mgmt:capability/signing-authority-register`): precondition 4 rests on it, but it is not a capability of this journey.
+
+## Links
+
+- Capability entry: [`../capabilities/term-sheet-negotiation.md`](../capabilities/term-sheet-negotiation.md)
+- Specification: [`../specifications/term-sheet-negotiation.feature`](../specifications/term-sheet-negotiation.feature)
+- Rules: [`../policies/signing-authority-kept-in-governance.md`](../policies/signing-authority-kept-in-governance.md), [`../policies/disclosure-gate-for-what-leaves-the-company.md`](../policies/disclosure-gate-for-what-leaves-the-company.md)
+- Decisions: Management domain map, Decisions from review, "Who keeps the corporation's own records and the list of who may bind it"; "Does the Management Team get its legal advice in-house or from an outside expert service?"
+- Cross-domain contracts it relies on: none. [`governance-to-capital-planning-signing-authority-and-the-bank-mandate`](governance-to-capital-planning-signing-authority-and-the-bank-mandate.md) carries signing authority to Capital planning only.
+
+## Open questions
+
+1. Precondition 4 has no link that carries it to New investor relations and no recorded content for financing documents (entry, open question 1).
+2. Legal support (entry, open question 2). The two Open input rows follow from it and from open question 3.
+3. Whether the terms need approval beyond the person who agrees them (entry, open question 3).
+4. Terms that do not fit the capital plan (entry, open question 4).
+5. The edge to Offering filings is `precedes` only; if the steward confirms a filing can be made only on an agreed term sheet it becomes `requires`.

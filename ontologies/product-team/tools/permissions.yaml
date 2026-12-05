@@ -86,6 +86,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder send the bonus allocations the team agreed to Payroll & benefits to be paid; this passes on every covered member's bonus.
   described: true
+- id: pt:permission/budget-tracking-and-variance/record-budget-comparison
+  capability: pt:capability/budget-tracking-and-variance
+  kind: command
+  operations:
+  - pt:operation/budget-tracking-and-variance/record-budget-comparison
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/budget-tracking-and-variance/read-budget-comparison
+  capability: pt:capability/budget-tracking-and-variance
+  kind: query
+  operations:
+  - pt:operation/budget-tracking-and-variance/read-budget-comparison
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/budget-tracking-and-variance/record-unplanned-need
+  capability: pt:capability/budget-tracking-and-variance
+  kind: command
+  operations:
+  - pt:operation/budget-tracking-and-variance/record-unplanned-need
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/budget-tracking-and-variance/check-need-against-budget
+  capability: pt:capability/budget-tracking-and-variance
+  kind: query
+  operations:
+  - pt:operation/budget-tracking-and-variance/check-need-against-budget
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/capacity-and-cost-planning/propose-capacity-plan
   capability: pt:capability/capacity-and-cost-planning
   kind: command
@@ -156,6 +196,46 @@ permissions:
   ai_agent: none
   description: Confirm, as a person, a proposed match that the member concerned has accepted, so that the planned work is matched to that member's commitment.
   described: true
+- id: pt:permission/conflict-of-interest-handling/check-known-stakes
+  capability: pt:capability/conflict-of-interest-handling
+  kind: query
+  operations:
+  - pt:operation/conflict-of-interest-handling/check-known-stakes
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/conflict-of-interest-handling/record-declared-interest
+  capability: pt:capability/conflict-of-interest-handling
+  kind: command
+  operations:
+  - pt:operation/conflict-of-interest-handling/record-declared-interest
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/conflict-of-interest-handling/record-rule-applied
+  capability: pt:capability/conflict-of-interest-handling
+  kind: command
+  operations:
+  - pt:operation/conflict-of-interest-handling/record-rule-applied
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/conflict-of-interest-handling/read-declared-interests
+  capability: pt:capability/conflict-of-interest-handling
+  kind: query
+  operations:
+  - pt:operation/conflict-of-interest-handling/read-declared-interests
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/consensus-decision-making/request-team-decision
   capability: pt:capability/consensus-decision-making
   kind: command
@@ -186,6 +266,106 @@ permissions:
   ai_agent: none
   description: See whether a matter is a decision of the team or still undecided, without seeing any member's position.
   described: true
+- id: pt:permission/contract-signature-routing/check-contract-against-signature-limit
+  capability: pt:capability/contract-signature-routing
+  kind: query
+  operations:
+  - pt:operation/contract-signature-routing/check-contract-against-signature-limit
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/contract-signature-routing/request-delegated-signature
+  capability: pt:capability/contract-signature-routing
+  kind: command
+  operations:
+  - pt:operation/contract-signature-routing/request-delegated-signature
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/contract-signature-routing/request-above-limit-signature
+  capability: pt:capability/contract-signature-routing
+  kind: command
+  operations:
+  - pt:operation/contract-signature-routing/request-above-limit-signature
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/contract-signature-routing/record-signature-result
+  capability: pt:capability/contract-signature-routing
+  kind: command
+  operations:
+  - pt:operation/contract-signature-routing/record-signature-result
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/customer-contract-register/propose-register-entry
+  capability: pt:capability/customer-contract-register
+  kind: command
+  operations:
+  - pt:operation/customer-contract-register/propose-register-entry
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/customer-contract-register/approve-register-entry
+  capability: pt:capability/customer-contract-register
+  kind: command
+  operations:
+  - pt:operation/customer-contract-register/approve-register-entry
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/customer-contract-register/decline-register-entry
+  capability: pt:capability/customer-contract-register
+  kind: command
+  operations:
+  - pt:operation/customer-contract-register/decline-register-entry
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/customer-contract-register/read-promised-service-levels
+  capability: pt:capability/customer-contract-register
+  kind: query
+  operations:
+  - pt:operation/customer-contract-register/read-promised-service-levels
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/customer-contract-register/read-register-entry
+  capability: pt:capability/customer-contract-register
+  kind: query
+  operations:
+  - pt:operation/customer-contract-register/read-register-entry
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/customer-contract-register/check-contract-record-disposal
+  capability: pt:capability/customer-contract-register
+  kind: query
+  operations:
+  - pt:operation/customer-contract-register/check-contract-record-disposal
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/customer-discovery-research/record-research-question
   capability: pt:capability/customer-discovery-research
   kind: command
@@ -216,6 +396,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read what customer research found about a problem, without the research material or who took part.
   described: true
+- id: pt:permission/customer-terms-negotiation/check-terms-against-plans-and-prices
+  capability: pt:capability/customer-terms-negotiation
+  kind: query
+  operations:
+  - pt:operation/customer-terms-negotiation/check-terms-against-plans-and-prices
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/customer-terms-negotiation/record-agreed-terms
+  capability: pt:capability/customer-terms-negotiation
+  kind: command
+  operations:
+  - pt:operation/customer-terms-negotiation/record-agreed-terms
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/customer-terms-negotiation/record-negotiation-ended-without-agreement
+  capability: pt:capability/customer-terms-negotiation
+  kind: command
+  operations:
+  - pt:operation/customer-terms-negotiation/record-negotiation-ended-without-agreement
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/customer-terms-negotiation/read-agreed-terms
+  capability: pt:capability/customer-terms-negotiation
+  kind: query
+  operations:
+  - pt:operation/customer-terms-negotiation/read-agreed-terms
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/key-dependency-tracking/propose-key-dependency-findings
   capability: pt:capability/key-dependency-tracking
   kind: command
@@ -866,6 +1086,36 @@ permissions:
   ai_agent: with_person
   description: TODO
   described: false
+- id: pt:permission/profit-share-allocation/propose-split
+  capability: pt:capability/profit-share-allocation
+  kind: command
+  operations:
+  - pt:operation/profit-share-allocation/propose-split
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/profit-share-allocation/record-agreed-split
+  capability: pt:capability/profit-share-allocation
+  kind: command
+  operations:
+  - pt:operation/profit-share-allocation/record-agreed-split
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/profit-share-allocation/read-split
+  capability: pt:capability/profit-share-allocation
+  kind: query
+  operations:
+  - pt:operation/profit-share-allocation/read-split
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/proposed-ontology-drafting/propose-ontology-outline
   capability: pt:capability/proposed-ontology-drafting
   kind: command
@@ -1166,6 +1416,56 @@ permissions:
   ai_agent: none
   description: Record that membership decisions have passed back from Product portfolio management to the team, so the team selects its own members again.
   described: true
+- id: pt:permission/team-vendor-management/propose-vendor-record-entry
+  capability: pt:capability/team-vendor-management
+  kind: command
+  operations:
+  - pt:operation/team-vendor-management/propose-vendor-record-entry
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/team-vendor-management/approve-vendor-record-entry
+  capability: pt:capability/team-vendor-management
+  kind: command
+  operations:
+  - pt:operation/team-vendor-management/approve-vendor-record-entry
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/team-vendor-management/decline-vendor-record-entry
+  capability: pt:capability/team-vendor-management
+  kind: command
+  operations:
+  - pt:operation/team-vendor-management/decline-vendor-record-entry
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/team-vendor-management/list-team-vendors
+  capability: pt:capability/team-vendor-management
+  kind: query
+  operations:
+  - pt:operation/team-vendor-management/list-team-vendors
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/team-vendor-management/dispose-vendor-records
+  capability: pt:capability/team-vendor-management
+  kind: command
+  operations:
+  - pt:operation/team-vendor-management/dispose-vendor-records
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/technical-team-member-selection/list-members-available
   capability: pt:capability/technical-team-member-selection
   kind: query
@@ -1284,5 +1584,35 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/trade-off-reporting/propose-trade-off-report
+  capability: pt:capability/trade-off-reporting
+  kind: command
+  operations:
+  - pt:operation/trade-off-reporting/propose-trade-off-report
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/trade-off-reporting/approve-trade-off-report
+  capability: pt:capability/trade-off-reporting
+  kind: command
+  operations:
+  - pt:operation/trade-off-reporting/approve-trade-off-report
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/trade-off-reporting/read-trade-off-report
+  capability: pt:capability/trade-off-reporting
+  kind: query
+  operations:
+  - pt:operation/trade-off-reporting/read-trade-off-report
+  personal_data: false
+  approval: false
+  ai_agent: unattended
   description: TODO
   described: false

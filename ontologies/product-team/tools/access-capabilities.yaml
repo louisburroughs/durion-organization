@@ -44,6 +44,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/profit-participation-steward
+- id: pt:access/budget-tracking-and-variance
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/budget-tracking-and-variance/record-budget-comparison
+  - pt:permission/budget-tracking-and-variance/read-budget-comparison
+  - pt:permission/budget-tracking-and-variance/record-unplanned-need
+  - pt:permission/budget-tracking-and-variance/check-need-against-budget
+  basis: owned_by
+  roles:
+  - pt:role/team-finance-steward
 - id: pt:access/capacity-cost-forecast-reading
   label: Reading the production cost forecast for the budget
   description: Reading the approved capacity plan and its production and infrastructure cost forecast to gather the planned spend for the budget and the forecast. The Team finance steward has no graph edge to the capability; the basis is the journey stage 'Input to the budget and forecast' (pt:journey/capacity-and-cost-cycle, stage 3), so 'contributes' is the nearest value.
@@ -84,6 +96,18 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/tmlu-steward
+- id: pt:access/conflict-of-interest-handling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/conflict-of-interest-handling/check-known-stakes
+  - pt:permission/conflict-of-interest-handling/record-declared-interest
+  - pt:permission/conflict-of-interest-handling/record-rule-applied
+  - pt:permission/conflict-of-interest-handling/read-declared-interests
+  basis: owned_by
+  roles:
+  - pt:role/consensus-facilitator
 - id: pt:access/consensus-facilitation
   label: Carrying the team's consensus decisions
   description: Taking in collective matters, seeing that the decision is reached properly and recording whether the team reached consensus or the matter stays undecided. Never decides the content.
@@ -109,6 +133,32 @@ access_capabilities:
   - pt:role/team-finance-steward
   - pt:role/tmlu-steward
   - pt:role/membership-coordinator
+- id: pt:access/contract-signature-routing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/contract-signature-routing/check-contract-against-signature-limit
+  - pt:permission/contract-signature-routing/request-delegated-signature
+  - pt:permission/contract-signature-routing/request-above-limit-signature
+  - pt:permission/contract-signature-routing/record-signature-result
+  basis: owned_by
+  roles:
+  - pt:role/account-executive
+- id: pt:access/customer-contract-register
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/customer-contract-register/propose-register-entry
+  - pt:permission/customer-contract-register/approve-register-entry
+  - pt:permission/customer-contract-register/decline-register-entry
+  - pt:permission/customer-contract-register/read-promised-service-levels
+  - pt:permission/customer-contract-register/read-register-entry
+  - pt:permission/customer-contract-register/check-contract-record-disposal
+  basis: owned_by
+  roles:
+  - pt:role/account-executive
 - id: pt:access/customer-discovery-research-conduct
   label: Carry out customer discovery research
   description: Frame a research question, record what research with customers found, and read the findings. Involves research material that is personal data.
@@ -139,6 +189,18 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/product-designer
+- id: pt:access/customer-terms-negotiation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/customer-terms-negotiation/check-terms-against-plans-and-prices
+  - pt:permission/customer-terms-negotiation/record-agreed-terms
+  - pt:permission/customer-terms-negotiation/record-negotiation-ended-without-agreement
+  - pt:permission/customer-terms-negotiation/read-agreed-terms
+  basis: owned_by
+  roles:
+  - pt:role/account-executive
 - id: pt:access/domain-model-drafting-and-agreement-recording
   label: Draft the domain model and record the team's agreement
   description: 'The work of modelling the product''s domain: drafting and putting forward a division into subdomains, recording that the team has agreed it by consensus, and reading the model.'
@@ -443,6 +505,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/roadmap-steward
+- id: pt:access/profit-share-allocation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/profit-share-allocation/propose-split
+  - pt:permission/profit-share-allocation/record-agreed-split
+  - pt:permission/profit-share-allocation/read-split
+  basis: owned_by
+  roles:
+  - pt:role/profit-participation-steward
 - id: pt:access/proposed-ontology-approval
   label: Draft and approve a proposed ontology
   description: Put an outline of a new product's starting ontology forward, review it, approve it as the proposed ontology or return it for change, and read the approved one.
@@ -669,6 +742,19 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/tmlu-steward
+- id: pt:access/team-vendor-management
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/team-vendor-management/propose-vendor-record-entry
+  - pt:permission/team-vendor-management/approve-vendor-record-entry
+  - pt:permission/team-vendor-management/decline-vendor-record-entry
+  - pt:permission/team-vendor-management/list-team-vendors
+  - pt:permission/team-vendor-management/dispose-vendor-records
+  basis: owned_by
+  roles:
+  - pt:role/team-purchasing-coordinator
 - id: pt:access/technical-team-member-selection
   label: Carrying a selection from the Technical Team through
   description: See who the Technical Team has made available, record the team's consensus selection (or that nobody was selected) and tell the Technical Team of it.
@@ -733,6 +819,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/tmlu-steward
+- id: pt:access/trade-off-reporting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/trade-off-reporting/propose-trade-off-report
+  - pt:permission/trade-off-reporting/approve-trade-off-report
+  - pt:permission/trade-off-reporting/read-trade-off-report
+  basis: owned_by
+  roles:
+  - pt:role/work-coordinator
 - id: pt:access/venture-handover
   label: Handing over an authorized venture
   description: Gather what passes with an authorized venture, hand it to those who take the venture up and see where the hand-over stands.

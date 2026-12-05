@@ -41,7 +41,7 @@ Promises the Product Team that every lead handed to sales is either qualified or
 
 ## Preconditions
 
-1. A lead has been handed to Sales & customer contracts (context map, "Marketing | Sales & customer contracts | leads"; scenario "A lead from Marketing is qualified as a sales opportunity").
+1. A lead has been handed to Sales & customer contracts (context map, section 1, Marketing to Sales & customer contracts, "leads"; scenario "A lead from Marketing is qualified as a sales opportunity").
 2. For an outcome or a contract request: the lead has been qualified as an opportunity (scenarios "Every opportunity ends with a recorded outcome" and "An opportunity that reaches the contract stage becomes a contract request").
 
 ## Guarantees

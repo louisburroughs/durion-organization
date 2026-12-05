@@ -13,7 +13,7 @@ Checks a contract against the delegated signature limits and sends those above t
 
 ## Where it sits
 
-Contract support, in the Legal domain of the Business Support Team. (A subdomain says where the responsibility lives; it does not act.) The graph relates it to Service catalog & service levels ("publication of the delegated signature limits") and to the Management Team's Governance ("the list of who may sign for the corporation; the signer above the limits named in the maps only as \"the Management Team\"").
+Contract support, in the Legal domain of the Business Support Team. (A subdomain says where the responsibility lives; it does not act.) The graph relates it to Service catalog & service levels ("publication of the delegated signature limits") and to the Management Team's Governance ("the list of who may sign for the corporation; the signer above the limits named in the maps only as 'the Management Team'").
 
 ## Roles
 
