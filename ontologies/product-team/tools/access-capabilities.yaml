@@ -444,6 +444,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/delivery-engineer
+- id: pt:access/customer-environment-closure
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/customer-environment-closure/propose-environment-closure
+  - pt:permission/customer-environment-closure/approve-environment-closure
+  - pt:permission/customer-environment-closure/decline-environment-closure
+  - pt:permission/customer-environment-closure/record-closure-confirmation
+  - pt:permission/customer-environment-closure/read-environment-closure
+  basis: owned_by
+  roles:
+  - pt:role/delivery-engineer
 - id: pt:access/customer-findings-reading
   label: Use customer findings
   description: See findings on the customer base as evidence for pricing, marketing, feedback and account work.

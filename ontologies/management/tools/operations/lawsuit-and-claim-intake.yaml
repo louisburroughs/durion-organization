@@ -1,0 +1,232 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/lawsuit-and-claim-intake.
+id: "mgmt:tools/operations/lawsuit-and-claim-intake"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/lawsuit-and-claim-intake"
+contract: "mgmt:catalog/contract/lawsuit-and-claim-intake"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/lawsuit-and-claim-intake/propose-claim-record"
+    purpose: "Prepare the record of a lawsuit, claim or legal demand by or against the corporation, for a role holder to confirm."
+    kind: command
+    when_to_use: >-
+      Use it when a lawsuit, claim or legal demand has reached Disputes & claims, whoever the
+      other party is: served papers, a referred customer dispute, a supplier failure that is a
+      claim, or a chargeback the billing provider has handed back.
+    when_not_to_use: >-
+      Do not use it for a chargeback still handled as routine, or for a notice that opens a
+      government inquiry or audit. It records no claim and gives no view on liability.
+    inputs:
+      - fact: "A lawsuit or claim served on the corporation"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: conditional
+        note: "For a claim that is served. Open: no context-map row carries it."
+      - fact: "A claim referred or raised inside Durion"
+        from: "open"
+        personal_data: true
+        required: conditional
+        note: "From a Product Team, Procurement or Revenue collection & billing operations; an input fact, not a request that is approved."
+      - fact: "A first legal reading of the claim"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: open
+        note: "Open: whether intake waits for it (contract open question 6)."
+    outputs:
+      - fact: "The prepared claim record, for confirmation"
+        to: "mgmt:role/disputes-and-claims-coordinator"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 4, 5, 7]
+    errors:
+      - "mgmt.declined.chargeback-not-handed-back"
+      - "mgmt.declined.matter-is-a-government-inquiry"
+      - "mgmt.undecided.served-papers-handover-not-agreed"
+      - "mgmt.undecided.vendor-issue-to-claim-handover"
+      - "mgmt.undecided.jurisdictions-not-listed"
+    permission: "mgmt:permission/lawsuit-and-claim-intake/propose-claim-record"
+    callers:
+      roles:
+        - "mgmt:role/disputes-and-claims-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/disputes-and-claims-coordinator"
+      moment: before_effect
+      what_is_approved: "The prepared claim record, before anything is recorded as a claim."
+    open: true
+    open_note: "How served papers pass from Governance is not recorded (contract open question 1)."
+
+  - id: "mgmt:operation/lawsuit-and-claim-intake/approve-claim-record"
+    purpose: "Confirm a prepared claim record, which records the claim, tells Enterprise risk and starts its handling."
+    kind: command
+    when_to_use: >-
+      Use it when the person holding the accountable role has read the prepared record against
+      what was received.
+    when_not_to_use: >-
+      Never called by an AI agent. It instructs no counsel, notifies no insurer itself and
+      agrees nothing with the other party.
+    inputs:
+      - fact: "The prepared claim record, for confirmation"
+        from: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+        required: always
+      - fact: "The confirmation of the claim record"
+        from: "mgmt:role/disputes-and-claims-coordinator"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The claim record"
+        to: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+      - fact: "Notice of the claim to Enterprise risk"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+      - fact: "The claim, as an obligation that may need a provision"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 6]
+    errors:
+      - "mgmt.declined.claim-intake-not-accepted"
+      - "mgmt.undecided.claim-by-employee-or-former-employee"
+      - "mgmt.undecided.claim-exposure-handover-to-accounting-not-agreed"
+    permission: "mgmt:permission/lawsuit-and-claim-intake/approve-claim-record"
+    callers:
+      roles:
+        - "mgmt:role/disputes-and-claims-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/disputes-and-claims-coordinator"
+      moment: before_effect
+      what_is_approved: "That this is a claim by or against the corporation and is recorded as prepared."
+    open: true
+    open_note: "No context-map row carries the claim to Accounting & financial reporting, and a claim by an employee or former employee is open (contract open questions 2 and 3)."
+
+  - id: "mgmt:operation/lawsuit-and-claim-intake/propose-legal-hold-request"
+    purpose: "Prepare the legal hold request for a recorded claim, for a role holder to confirm."
+    kind: command
+    when_to_use: >-
+      Use it when a recorded claim makes it necessary to preserve records.
+    when_not_to_use: >-
+      It sends nothing to Records management & retention and does not set what a hold covers.
+    inputs:
+      - fact: "The claim record"
+        from: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The legal hold request"
+        to: "mgmt:role/disputes-and-claims-coordinator"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [2]
+    errors:
+      - "mgmt.not-found.claim-not-found"
+    permission: "mgmt:permission/lawsuit-and-claim-intake/propose-legal-hold-request"
+    callers:
+      roles:
+        - "mgmt:role/disputes-and-claims-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/disputes-and-claims-coordinator"
+      moment: before_effect
+      what_is_approved: "The prepared legal hold request, before it goes to Records management & retention."
+    open: true
+    open_note: "What a legal hold request must hold is not recorded (contract open question 5)."
+
+  - id: "mgmt:operation/lawsuit-and-claim-intake/approve-legal-hold-request"
+    purpose: "Confirm a prepared legal hold request, which sends it directly to Records management & retention."
+    kind: command
+    when_to_use: >-
+      Use it when the person holding the accountable role has confirmed that the claim needs
+      records preserved.
+    when_not_to_use: >-
+      Never called by an AI agent. It places no hold, tells no holder to suspend disposal and
+      releases no hold.
+    inputs:
+      - fact: "The legal hold request"
+        from: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+        required: always
+      - fact: "The confirmation of the legal hold request"
+        from: "mgmt:role/disputes-and-claims-coordinator"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The legal hold request"
+        to: "bss:subdomain/records-management-retention"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [2, 3]
+    errors:
+      - "mgmt.not-found.claim-not-found"
+      - "mgmt.declined.claim-intake-not-accepted"
+      - "mgmt.undecided.legal-hold-release-not-defined"
+    permission: "mgmt:permission/lawsuit-and-claim-intake/approve-legal-hold-request"
+    callers:
+      roles:
+        - "mgmt:role/disputes-and-claims-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/disputes-and-claims-coordinator"
+      moment: before_effect
+      what_is_approved: "That a legal hold is requested for this claim."
+    open: true
+    open_note: "No cross-domain contract carries the request, and the release of the hold is open (contract open questions 4 and 5)."
+
+  - id: "mgmt:operation/lawsuit-and-claim-intake/read-claim"
+    purpose: "Read a claim record: who claims what, how it arrived and where its handling stands."
+    kind: query
+    when_to_use: >-
+      Use it in Disputes & claims, and in Enterprise risk for the insurance claim and the risk
+      register.
+    when_not_to_use: >-
+      It shows a prepared record only as not yet confirmed. An absent claim is not a statement
+      that no claim has been made.
+    inputs:
+      - fact: "Which claim is asked about"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The claim record"
+        to: "open"
+        personal_data: true
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "mgmt.not-found.claim-not-found"
+      - "mgmt.not-ready.claim-intake-not-confirmed"
+    permission: "mgmt:permission/lawsuit-and-claim-intake/read-claim"
+    callers:
+      roles:
+        - "mgmt:role/disputes-and-claims-coordinator"
+        - "mgmt:role/enterprise-risk-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who may read a claim record, which can identify the other party, is not recorded (entry, open question 9)."
+
+open_questions:
+  - "No operation records a decline: a prepared record or request that is not accepted does not stand and is proposed again (mgmt.declined.claim-intake-not-accepted)."
+  - "No operation asks for a legal hold to be released: who asks and who decides is open (contract open question 4)."
+  - "No event is defined: no cross-domain contract exists for the legal hold request row, and which side writes it is open."
+  - "A claim referred by a Product Team, Procurement or billing operations is an input fact, not a command with an approval."
+  - "The hand-overs to Enterprise risk stay inside Risk & Compliance; the one to Accounting & financial reporting has no context-map row."

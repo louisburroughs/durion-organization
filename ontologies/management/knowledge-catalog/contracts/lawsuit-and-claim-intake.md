@@ -1,0 +1,122 @@
+---
+id: mgmt:catalog/contract/lawsuit-and-claim-intake
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/lawsuit-and-claim-intake
+graph_nodes: [mgmt:capability/lawsuit-and-claim-intake]
+sources:
+  - mgmt:catalog/capability/lawsuit-and-claim-intake
+  - mgmt:catalog/specification/lawsuit-and-claim-intake
+  - mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
+  - bss:catalog/policy/who-may-request-a-legal-hold
+  - bss:catalog/contract/legal-hold-handling
+  - mgmt:catalog/contract/corporate-records-keeping
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/knowledge-graph/graph.yaml
+---
+
+# Lawsuit and claim intake: capability contract
+
+Promises the corporation that every lawsuit, claim or legal demand by or against it that reaches Disputes & claims is recorded there, that the legal hold it needs is requested directly from Records management & retention, and that Enterprise risk is told, each only once a role holder has confirmed it. It states no law. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| A lawsuit or claim served on the corporation | The item and the fact of its receipt | Governance (`mgmt:capability/corporate-records-keeping`, Outputs; the registered agent and official mail). Open: no context-map row | yes where the other party is a person: that party's identity; held in Disputes & claims | for a claim that is served |
+| A claim referred or raised inside Durion | A customer disagreement that has become a dispute or claim; a failure by a supplier or another party; a chargeback the billing provider has handed back | Sales & customer contracts (Product Team; graph); Procurement; Revenue collection & billing operations (context-map row "Chargebacks the billing provider hands back"). Open: no context-map row for the first two | Open: yes where the other party is a person | for such a claim |
+| A first legal reading of the claim | What the claim is in law, as first read | Regulatory & compliance advisory (Business Support; `bss:capability/dispute-case-support`; context-map row "Legal advice and case support on disputes and litigation") | no | Open: whether intake waits for it (entry, open question 6) |
+| The confirmation of the claim record | That the accountable role holder has confirmed, or not accepted, the prepared record | Disputes and claims coordinator | no | before a claim is recorded |
+| The confirmation of the legal hold request | That the accountable role holder has confirmed the prepared request | Disputes and claims coordinator | no | before a hold is requested |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The prepared claim record, for confirmation | The claim as drafted; never the claim as recorded | Disputes and claims coordinator | yes where the other party is a person |
+| The claim record | Who claims what against whom, how it arrived and when, and where its handling stands | Held in Disputes & claims; used by `mgmt:capability/outside-counsel-instruction`, `mgmt:capability/defence-direction` and `mgmt:capability/dispute-settlement-and-resolution` | yes where the other party is a person |
+| The legal hold request | That the claim needs records preserved, and which | Records management & retention (Business Support; context-map row "Legal hold requests") | Open: yes where it names a person whose records are to be preserved |
+| Notice of the claim to Enterprise risk | That a claim exists and what is at stake, for the insurers and the risk register | Enterprise risk (`mgmt:capability/insurance-programme-management`, `mgmt:capability/enterprise-risk-register`); same domain | no: the exposure, not the person |
+| The claim, as an obligation that may need a provision | That a claim may give rise to a provision | Accounting & financial reporting (`mgmt:capability/provision-and-liability-accounting`, Inputs). Open: no context-map row | no |
+
+## Preconditions
+
+1. A lawsuit, claim or legal demand by or against the corporation has reached Disputes & claims (entry, "Starts when"; scenario "A lawsuit or claim against the corporation is recorded once the role holder confirms it").
+2. For a chargeback: the third-party billing provider has handed it back to Durion (scenario "A card chargeback is taken in only once the billing provider has handed it back"; policy, point 4).
+3. To request a legal hold: the claim is recorded (scenario "A legal hold is requested directly from Records management & retention", Given).
+
+## Guarantees
+
+1. A claim that reaches Disputes & claims is recorded there once the accountable role holder has confirmed the prepared record, and its handling starts ("A lawsuit or claim against the corporation is recorded once the role holder confirms it").
+2. Nothing is recorded as a claim, and no legal hold request leaves Disputes & claims, until the role holder has confirmed it ("Nothing is recorded or requested until the role holder has confirmed it"; rests on the capability's candidate mode).
+3. The legal hold a claim needs is requested directly from Records management & retention; what the hold covers is set there ("A legal hold is requested directly from Records management & retention"; `bss:catalog/contract/legal-hold-handling`, guarantee 1).
+4. A claim is taken in whoever the other party is, and whether it is by or against the corporation ("A claim is taken in whoever the other party is"; policy, point 3).
+5. A card chargeback the billing provider has not handed back is not taken in as a claim and stays in Revenue collection & billing operations ("A card chargeback is taken in only once the billing provider has handed it back").
+6. Enterprise risk is told of every claim recorded (first scenario, second Then; graph, contributing role).
+7. Intake decides nothing about the claim: it is not a view on liability, a direction of the defence or an agreement to anything. No scenario; it follows from the graph description.
+
+## Error behaviour
+
+Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](errors.md). Codes marked *new* are proposed in this run's notes and are not there yet. No scenario covers the `undecided` ones; they stop and raise the open question.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A claim is asked for as recorded, or a hold as requested, and the role holder has not confirmed it | `mgmt.not-ready.claim-intake-not-confirmed` (*new*) | No claim is recorded and no request has gone (guarantee 2) | Takes the prepared record or request to the Disputes and claims coordinator |
+| The role holder does not accept the prepared claim record or hold request | `mgmt.declined.claim-intake-not-accepted` (*new*) | The prepared record or request does not stand | Changes it and proposes it again |
+| Something is asked of a claim that is not recorded | `mgmt.not-found.claim-not-found` (*new*) | Nothing is changed | Checks which claim is meant, or has it taken in |
+| A chargeback is brought as a claim and the billing provider has not handed it back | `mgmt.declined.chargeback-not-handed-back` (*new*) | It is not taken in (guarantee 5) | Keeps it in Revenue collection & billing operations |
+| A notice that opens a government inquiry or audit is brought as a claim | `mgmt.declined.matter-is-a-government-inquiry` (*new*) | It is not taken in as a claim | Takes it to Compliance |
+| Served papers are to pass from Governance and no agreed link carries them | `mgmt.undecided.served-papers-handover-not-agreed` (*new*) | Nothing is assumed about the hand-over | Stops and raises the open question (entry, open question 1) |
+| The claim is by an employee or former employee | `mgmt.undecided.claim-by-employee-or-former-employee` (*new*) | The claim is recorded; nothing about the person passes to or from Employment & separation on an assumption | Stops and raises the open question (entry, open question 2) |
+| The claim's exposure is to reach Accounting & financial reporting and no agreed link carries it | `mgmt.undecided.claim-exposure-handover-to-accounting-not-agreed` (*new*) | Nothing is passed over an assumed link | Stops and raises the open question (entry, open question 3) |
+| A supplier failure is brought and it is not defined whether it has become a claim | `mgmt.undecided.vendor-issue-to-claim-handover` | It is not taken in on an assumption | Stops and raises the open question |
+| The hold is to be released because the claim has ended | `mgmt.undecided.legal-hold-release-not-defined` (*new*, shared with `mgmt:catalog/contract/government-inquiry-response`) | The hold stays in place | Stops and raises the open question (entry, open question 4) |
+| What must be done by when after service depends on a US state or a Canadian province and the places involved are not listed | `mgmt.undecided.jurisdictions-not-listed` | No state or province is assumed | Stops and raises the open question |
+
+Records management & retention raises its own codes on a legal hold request (Business Support Team's `errors.md`); they are not raised here.
+
+## Rules enforced
+
+- `mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims`: guarantees 1, 4 and 5 (points 1, 3 and 4), and guarantee 3 (point 5).
+- `bss:catalog/policy/who-may-request-a-legal-hold`: guarantee 3 (Disputes & claims is a direct requester).
+- `mgmt:catalog/policy/compliance-leads-every-government-inquiry`: the `declined` error for an inquiry.
+- Guarantee 2 rests on the graph's mode (candidate), not on a catalog rule.
+- No external constraint is enforced: no law on service, deadlines or preservation is in the RAG.
+
+## Related capabilities
+
+Edges inside `mgmt:journey/lawsuit-defence`, and only what the sources show.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Corporate records keeping (`mgmt:capability/corporate-records-keeping`) | triggers | Lawsuit and claim intake | A lawsuit or claim served on the corporation is forwarded (that contract, Outputs; graph edge). No context-map row carries it |
+| Lawsuit and claim intake | parallel_with | Dispute case support (`bss:capability/dispute-case-support`) | Both are used at stage 2; no source says intake waits for the first legal reading |
+| Lawsuit and claim intake | triggers | Legal hold handling (`bss:capability/legal-hold-handling`) | The legal hold request starts the hold (guarantee 3; that contract, precondition 1; context-map row) |
+| Lawsuit and claim intake | triggers | Insurance programme management (`mgmt:capability/insurance-programme-management`) | Enterprise risk is told of the claim so that insurers are notified (guarantee 6; stage 4) |
+| Lawsuit and claim intake | precedes | Enterprise risk register (`mgmt:capability/enterprise-risk-register`) | Order only: the exposure is recorded at stage 4 |
+| Lawsuit and claim intake | precedes | Provision and liability accounting (`mgmt:capability/provision-and-liability-accounting`) | Order only: stage 4; no context-map row carries the claim to the books |
+
+The `requires` edges from Outside counsel instruction, Defence direction and Dispute settlement and resolution to this capability are reported in their contracts.
+
+## Links
+
+- Capability entry: [`../capabilities/lawsuit-and-claim-intake.md`](../capabilities/lawsuit-and-claim-intake.md)
+- Specification: [`../specifications/lawsuit-and-claim-intake.feature`](../specifications/lawsuit-and-claim-intake.feature)
+- Rules: [`../policies/disputes-and-claims-handled-in-disputes-claims.md`](../policies/disputes-and-claims-handled-in-disputes-claims.md), [`who-may-request-a-legal-hold`](../../../business-support/knowledge-catalog/policies/who-may-request-a-legal-hold.md)
+- Decisions: Management domain map, Decisions from review, "Who owns disputes and litigation ...?", "Where do card chargebacks end and disputes begin ...?", "When does a card chargeback become a legal claim?" and "Who may request a legal hold?"
+- Cross-domain contracts it relies on: none written. The row "Business Support Team, Disputes & claims, Legal hold requests" has no contract: which side writes it is open (`bss:catalog/contract/legal-hold-handling`, open question 7). The row "Revenue collection & billing operations to Disputes & claims" belongs with `mgmt:capability/escalated-chargeback-takeover`, which this journey does not use.
+
+## Open questions
+
+1. No context-map row for served papers from Governance (entry, open question 1).
+2. A claim by an employee or former employee (entry, open question 2).
+3. No context-map row for the claim's exposure to Accounting & financial reporting (entry, open question 3).
+4. The release of the hold (entry, open question 4). No operation asks for a release.
+5. What a legal hold request must hold, and which side writes the cross-domain contract for the row.
+6. Whether intake waits for the first legal reading (entry, open question 6).
+7. Guarantee 7 has no scenario; guarantee 2 rests on a candidate mode.

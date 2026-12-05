@@ -1,0 +1,52 @@
+# id: tech:catalog/specification/customer-off-boarding-automation-tooling
+# status: draft
+# steward: TBD
+# capability: tech:capability/customer-off-boarding-automation-tooling
+# sources: ontologies/technical/domain-models/domain-map.md (Automation & agent tooling; scope decision
+#          "Production operations"; Decisions from review, "Who owns the end of a customer subscription
+#          (off-boarding)?" and "Which subdomains hold customer off-boarding in each team?"),
+#          ontologies/technical/domain-models/context-map.md (Product Teams, "Tools that automate customer
+#          off-boarding"; Business Support Team, "The customer off-boarding process the tools automate"),
+#          ontologies/technical/domain-models/journey-map.md (Building customer off-boarding automation),
+#          ontologies/business-support/domain-models/journey-map.md (Settling a customer's data when a
+#          subscription ends or a product is retired)
+# rules: pt:catalog/policy/team-carries-out-customer-off-boarding,
+#        tech:catalog/policy/tools-development-sandboxes-are-non-production,
+#        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+# Not covered, because undecided: what a Technical Team role does when a customer's data is returned; which
+# steps are automated and which stay with a person; how the data rules and privacy requirements reach the
+# tooling; which data may be used to test the tools; how approved tools are released and documented; faults
+# and revisions; what a team does while no tools exist; evidence of return or deletion.
+# See Open questions in capabilities/customer-off-boarding-automation-tooling.md.
+Feature: Customer off-boarding automation tooling
+
+  Scenario: Tools built to the published off-boarding process become available to Product Teams once approved
+    Given Contract support has supplied the customer off-boarding process
+    And off-boarding tools have been built to that process and tested in a tools-development sandbox
+    When the Off-boarding automation engineer approves the built tools
+    Then the off-boarding tools are available to the Product Teams, in Customer success & accounts
+    And each Product Team can run them on its own product
+
+  Scenario: Built tools have no effect until the Off-boarding automation engineer has approved them
+    Given off-boarding tools have been built
+    When the Off-boarding automation engineer has not approved them
+    Then the tools are not available to any Product Team
+    And no customer's off-boarding rests on them
+
+  Scenario: No tools are built to a process Business Support has not supplied
+    Given Contract support has not supplied the customer off-boarding process
+    When off-boarding tools are asked for
+    Then no tools are built to an assumed process
+    And the request is taken to Contract support, in the Business Support Team
+
+  Scenario: The Technical Team does not run the tools on any product
+    Given approved off-boarding tools are available to a Product Team
+    When a customer's subscription ends
+    Then the Product Team runs the tools on its own product
+    And the Technical Team returns, keeps or deletes no customer's data
+
+  Scenario: The tools are developed and tested outside production
+    Given off-boarding tools are being built
+    When the tools are tested
+    Then the testing takes place in a tools-development sandbox of the Technical Team
+    And nothing is run in a Product Team's production environment by the Technical Team

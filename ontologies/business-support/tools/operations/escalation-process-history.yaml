@@ -16,8 +16,8 @@ contract: "bss:catalog/contract/escalation-process-history"
 mode: "deterministic"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
 
 operations:
   - id: "bss:operation/escalation-process-history/check-conflict-coaching-took-place"

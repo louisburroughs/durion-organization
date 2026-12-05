@@ -29,6 +29,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Delegated limits publication](delegated-limits-publication.feature) | 4 scenarios. | draft |
 | [Demand and capacity planning](demand-and-capacity-planning.feature) | 5 scenarios. | draft |
 | [Conflict coaching](disagreement-mediation.feature) | 4 scenarios. | draft |
+| [Dispute case support](dispute-case-support.feature) | 4 scenarios. | draft |
 | [Escalation process history](escalation-process-history.feature) | 5 scenarios. | draft |
 | [Escalation readiness guidance](escalation-readiness-guidance.feature) | 5 scenarios. | draft |
 | [Escalation to Management Team](escalation-to-management-team.feature) | 5 scenarios. | draft |

@@ -349,6 +349,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Scripted steps close access and export data; deletion is irreversible and contract-bound, so a role approves each closure."
+    sources: ["pt:catalog/capability/customer-environment-closure", "pt:catalog/contract/customer-environment-closure"]
   - id: pt:capability/customer-environment-and-data-migration
     type: Capability
     label: "Customer environment and data migration"
@@ -362,6 +363,7 @@ nodes:
       mode_reason: "Environment setup is scripted and AI maps and migrates the data; a role approves the result because each customer's data differs."
 
   # Capabilities of SRE
+    sources: ["pt:catalog/capability/customer-environment-and-data-migration", "pt:catalog/contract/customer-environment-and-data-migration"]
   - id: pt:capability/reliability-monitoring
     type: Capability
     label: "Reliability monitoring"
@@ -8399,6 +8401,60 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["pt:catalog/contract/work-planning"]
+  - id: pt:specification/customer-environment-and-data-migration
+    type: Document
+    label: "Customer environment and data migration (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/customer-environment-and-data-migration"]
+  - id: pt:specification/customer-environment-closure
+    type: Document
+    label: "Customer environment closure (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/customer-environment-closure"]
+  - id: pt:contract/customer-environment-and-data-migration
+    type: Document
+    label: "Customer environment and data migration: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/customer-environment-and-data-migration"]
+  - id: pt:contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided
+    type: Document
+    label: "Customer success & accounts to Revenue collection & billing operations, service credits and refunds decided: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided"]
+  - id: pt:contract/local-innovation-to-technology-research-experiments-innovations-discovered-locally
+    type: Document
+    label: "Local innovation to Technology research & experiments, innovations discovered locally: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/local-innovation-to-technology-research-experiments-innovations-discovered-locally"]
+  - id: pt:contract/project-management-to-product-engineering-planned-work
+    type: Document
+    label: "Project management to Product engineering, planned work: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/project-management-to-product-engineering-planned-work"]
+  - id: pt:contract/customer-environment-closure
+    type: Document
+    label: "Customer environment closure: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/customer-environment-closure"]
 
 edges:
   - from: pt:domain/product-development
@@ -23562,4 +23618,58 @@ edges:
     type: documented_by
   - from: pt:capability/work-planning
     to: pt:contract/work-planning
+    type: documented_by
+  - from: pt:subdomain/customer-success-accounts
+    to: bss:contract/contract-support-to-customer-success-accounts-customer-off-boarding-process
+    type: documented_by
+  - from: pt:subdomain/customer-success-accounts
+    to: bss:contract/pricing-budgeting-expense-advisory-to-customer-success-accounts-advice-on-the-financial-effect
+    type: documented_by
+  - from: pt:subdomain/customer-success-accounts
+    to: tech:contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
+    type: documented_by
+  - from: pt:subdomain/product-engineering
+    to: tech:contract/automation-agent-tooling-to-product-engineering-model-change-notice
+    type: documented_by
+  - from: pt:capability/customer-environment-and-data-migration
+    to: bss:policy/access-follows-access-policy
+    type: governed_by
+  - from: pt:capability/customer-environment-and-data-migration
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: pt:capability/customer-environment-and-data-migration
+    to: pt:specification/customer-environment-and-data-migration
+    type: documented_by
+  - from: pt:capability/customer-environment-closure
+    to: pt:policy/team-carries-out-customer-off-boarding
+    type: governed_by
+  - from: pt:capability/customer-environment-closure
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: pt:capability/customer-environment-closure
+    to: mgmt:policy/product-succession-and-retirement-reserved-to-the-management-team
+    type: governed_by
+  - from: pt:capability/customer-environment-closure
+    to: bss:policy/access-follows-access-policy
+    type: governed_by
+  - from: pt:capability/customer-environment-closure
+    to: pt:specification/customer-environment-closure
+    type: documented_by
+  - from: pt:capability/customer-environment-and-data-migration
+    to: pt:contract/customer-environment-and-data-migration
+    type: documented_by
+  - from: pt:subdomain/customer-success-accounts
+    to: pt:contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided
+    type: documented_by
+  - from: pt:subdomain/local-innovation
+    to: pt:contract/local-innovation-to-technology-research-experiments-innovations-discovered-locally
+    type: documented_by
+  - from: pt:subdomain/project-management
+    to: pt:contract/project-management-to-product-engineering-planned-work
+    type: documented_by
+  - from: pt:subdomain/product-engineering
+    to: pt:contract/project-management-to-product-engineering-planned-work
+    type: documented_by
+  - from: pt:capability/customer-environment-closure
+    to: pt:contract/customer-environment-closure
     type: documented_by

@@ -11,8 +11,8 @@ contract: "mgmt:catalog/contract/risk-insight-sharing"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an enterprise risk register application."
 
 operations:
   - id: "mgmt:operation/risk-insight-sharing/issue-risk-insight"

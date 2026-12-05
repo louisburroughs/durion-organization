@@ -870,6 +870,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI builds tools from Business Support's process; a role holder approves, because errors affect customer data and obligations."
+    sources: ["tech:catalog/capability/customer-off-boarding-automation-tooling", "tech:catalog/contract/customer-off-boarding-automation-tooling"]
   - id: tech:capability/model-provider-watch
     type: Capability
     label: "Model provider watch"
@@ -883,7 +884,7 @@ nodes:
       mode_reason: "Watching provider announcements and notifying dependent teams is routine within set limits; a role reviews missed or false alerts afterwards."
 
   # Capabilities of Reference architectures & patterns
-    sources: ["tech:catalog/capability/model-provider-watch"]
+    sources: ["tech:catalog/capability/model-provider-watch", "tech:catalog/contract/model-provider-watch"]
   - id: tech:capability/reference-architecture-publication
     type: Capability
     label: "Reference architecture publication"
@@ -1057,7 +1058,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Agents can make changes and pipelines can version and build; a role approves each release because products embed it."
-    sources: ["tech:catalog/capability/component-maintenance-and-release"]
+    sources: ["tech:catalog/capability/component-maintenance-and-release", "tech:catalog/contract/component-maintenance-and-release"]
   - id: tech:capability/standard-billing-integration
     type: Capability
     label: "Standard billing integration"
@@ -1100,6 +1101,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "A register of recommendations and adopters is record keeping that a system can update from recommendation and adoption events."
+    sources: ["tech:catalog/capability/recommendation-and-adoption-register", "tech:catalog/contract/recommendation-and-adoption-register"]
   - id: tech:capability/component-advisory-and-withdrawal
     type: Capability
     label: "Component advisory and withdrawal"
@@ -6415,6 +6417,83 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["tech:catalog/contract/product-team-innovation-intake"]
+  - id: tech:policy/one-register-of-recommendations-and-adoptions
+    type: Rule
+    label: "The Technical Team keeps one register of what it has recommended and who adopted it"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["tech:catalog/policy/one-register-of-recommendations-and-adoptions"]
+  - id: tech:specification/customer-off-boarding-automation-tooling
+    type: Document
+    label: "Customer off-boarding automation tooling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/customer-off-boarding-automation-tooling"]
+  - id: tech:specification/model-provider-watch
+    type: Document
+    label: "Model provider watch (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/model-provider-watch"]
+  - id: tech:specification/recommendation-and-adoption-register
+    type: Document
+    label: "Recommendation and adoption register (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/recommendation-and-adoption-register"]
+  - id: tech:contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
+    type: Document
+    label: "Automation & agent tooling to Customer success & accounts, tools that automate customer off-boarding: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding"]
+  - id: tech:contract/automation-agent-tooling-to-product-engineering-model-change-notice
+    type: Document
+    label: "Automation & agent tooling to Product engineering, model change notice: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/automation-agent-tooling-to-product-engineering-model-change-notice"]
+  - id: tech:contract/component-maintenance-and-release
+    type: Document
+    label: "Component maintenance and release: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/component-maintenance-and-release"]
+  - id: tech:contract/customer-off-boarding-automation-tooling
+    type: Document
+    label: "Customer off-boarding automation tooling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/customer-off-boarding-automation-tooling"]
+  - id: tech:contract/model-provider-watch
+    type: Document
+    label: "Model provider watch: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/model-provider-watch"]
+  - id: tech:contract/recommendation-and-adoption-register
+    type: Document
+    label: "Recommendation and adoption register: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/recommendation-and-adoption-register"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -16934,4 +17013,55 @@ edges:
     type: documented_by
   - from: tech:capability/product-team-innovation-intake
     to: tech:contract/product-team-innovation-intake
+    type: documented_by
+  - from: tech:subdomain/reusable-frameworks-components
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/recommendation-and-adoption-register
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:subdomain/automation-agent-tooling
+    to: bss:contract/contract-support-to-automation-agent-tooling-customer-off-boarding-process
+    type: documented_by
+  - from: tech:capability/customer-off-boarding-automation-tooling
+    to: pt:policy/team-carries-out-customer-off-boarding
+    type: governed_by
+  - from: tech:capability/customer-off-boarding-automation-tooling
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/customer-off-boarding-automation-tooling
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/customer-off-boarding-automation-tooling
+    to: tech:specification/customer-off-boarding-automation-tooling
+    type: documented_by
+  - from: tech:capability/model-provider-watch
+    to: tech:specification/model-provider-watch
+    type: documented_by
+  - from: tech:capability/recommendation-and-adoption-register
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/recommendation-and-adoption-register
+    to: tech:specification/recommendation-and-adoption-register
+    type: documented_by
+  - from: tech:subdomain/automation-agent-tooling
+    to: tech:contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
+    type: documented_by
+  - from: tech:subdomain/automation-agent-tooling
+    to: tech:contract/automation-agent-tooling-to-product-engineering-model-change-notice
+    type: documented_by
+  - from: tech:capability/component-maintenance-and-release
+    to: tech:contract/component-maintenance-and-release
+    type: documented_by
+  - from: tech:capability/customer-off-boarding-automation-tooling
+    to: tech:contract/customer-off-boarding-automation-tooling
+    type: documented_by
+  - from: tech:capability/model-provider-watch
+    to: tech:contract/model-provider-watch
+    type: documented_by
+  - from: tech:capability/recommendation-and-adoption-register
+    to: tech:contract/recommendation-and-adoption-register
+    type: documented_by
+  - from: tech:subdomain/technology-research-experiments
+    to: pt:contract/local-innovation-to-technology-research-experiments-innovations-discovered-locally
     type: documented_by

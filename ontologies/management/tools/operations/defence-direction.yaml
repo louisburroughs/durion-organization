@@ -1,0 +1,183 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/defence-direction.
+id: "mgmt:tools/operations/defence-direction"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/defence-direction"
+contract: "mgmt:catalog/contract/defence-direction"
+
+mode: "ai-assisted"
+provider: "third-party"
+
+realization: provider_handover
+realization_note: "The provider is third-party in the graph; the operations describe the hand-over of direction to outside counsel and what comes back, not counsel's work."
+
+operations:
+  - id: "mgmt:operation/defence-direction/hand-over-case-direction"
+    purpose: "Hand over to outside counsel the direction the Disputes and claims coordinator has decided for a case, and record it with the claim."
+    kind: command
+    when_to_use: >-
+      Use it when a claim is recorded, outside counsel is instructed for it, and the
+      Disputes and claims coordinator has decided how the case is run.
+    when_not_to_use: >-
+      It agrees nothing with the other party: a settlement, a judgment or a withdrawal goes to
+      dispute settlement and resolution. It gives no legal judgement of its own, and it is not
+      the instruction that engages counsel.
+    inputs:
+      - fact: "The claim record"
+        from: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+        required: always
+      - fact: "That outside counsel is instructed"
+        from: "mgmt:subdomain/disputes-claims"
+        personal_data: false
+        required: always
+      - fact: "The decision on how the case is run"
+        from: "mgmt:role/disputes-and-claims-coordinator"
+        personal_data: false
+        required: always
+      - fact: "The insurer's position"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: open
+        note: "Open: what it binds (contract open question 2)."
+    outputs:
+      - fact: "The direction to counsel"
+        to: "external party: external legal counsel"
+        personal_data: true
+      - fact: "The record of the case"
+        to: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 3, 4, 5]
+    errors:
+      - "mgmt.not-found.claim-not-found"
+      - "mgmt.not-ready.outside-counsel-not-instructed"
+      - "mgmt.not-ready.case-direction-not-decided"
+      - "mgmt.not-permitted.defence-directed-outside-disputes-claims"
+      - "mgmt.declined.settlement-not-agreed-in-defence-direction"
+      - "mgmt.undecided.settlement-decision-authority"
+      - "mgmt.undecided.insurer-control-of-defence"
+      - "mgmt.undecided.jurisdictions-not-listed"
+    permission: "mgmt:permission/defence-direction/hand-over-case-direction"
+    callers:
+      roles:
+        - "mgmt:role/disputes-and-claims-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the coordinator may decide alone, the insurer's say and who decides to settle are open (contract open questions 1 and 2)."
+
+  - id: "mgmt:operation/defence-direction/record-counsel-report"
+    purpose: "Record with the claim what outside counsel advises and reports on the case."
+    kind: command
+    when_to_use: >-
+      Use it when counsel's advice, or its report of what has happened in the case, comes back.
+      Where the report shows the case would end, the matter is passed to dispute settlement and
+      resolution.
+    when_not_to_use: >-
+      It decides nothing on the advice and agrees nothing with the other party.
+    inputs:
+      - fact: "Counsel's advice and report"
+        from: "external party: external legal counsel"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The record of the case"
+        to: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+      - fact: "The matter, for its end"
+        to: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+      - fact: "Provisions and costs arising from the case"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 4, 5]
+    errors:
+      - "mgmt.not-found.claim-not-found"
+      - "mgmt.provider-unavailable.outside-counsel-not-delivering"
+      - "mgmt.undecided.claim-exposure-handover-to-accounting-not-agreed"
+    permission: "mgmt:permission/defence-direction/record-counsel-report"
+    callers:
+      roles:
+        - "mgmt:role/disputes-and-claims-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries provisions and costs to Accounting & financial reporting, and what follows when counsel does not deliver is open (contract open questions 4 and 6)."
+
+  - id: "mgmt:operation/defence-direction/request-case-support"
+    purpose: "Ask Business Support's Legal domain for the legal analysis, contract history or earlier advice a case needs, or ask for the records it needs."
+    kind: command
+    when_to_use: >-
+      Use it when the case needs material that Business Support's Legal domain holds, or
+      company records kept under the legal hold.
+    when_not_to_use: >-
+      It hands no direction of the case to Business Support. Where no agreed link carries a
+      request for records, it stops.
+    inputs:
+      - fact: "The claim record"
+        from: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The request for case support"
+        to: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: true
+      - fact: "The request for records"
+        to: "bss:subdomain/records-management-retention"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "mgmt.not-found.claim-not-found"
+      - "mgmt.undecided.case-records-handover-not-agreed"
+    permission: "mgmt:permission/defence-direction/request-case-support"
+    callers:
+      roles:
+        - "mgmt:role/disputes-and-claims-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries a request for records, and which Business Support subdomain supplies the contract history is open (contract open questions 3 and 5)."
+
+  - id: "mgmt:operation/defence-direction/read-case"
+    purpose: "Read the record of a case: the directions given, counsel's advice and reports, and where the case stands."
+    kind: query
+    when_to_use: >-
+      Use it in Disputes & claims, and in Enterprise risk to manage the insurance claim
+      alongside the defence.
+    when_not_to_use: >-
+      It is not a way to pass counsel's advice outside the roles named: who else may read a
+      case is not recorded.
+    inputs:
+      - fact: "Which claim is asked about"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The record of the case"
+        to: "open"
+        personal_data: true
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-found.claim-not-found"
+    permission: "mgmt:permission/defence-direction/read-case"
+    callers:
+      roles:
+        - "mgmt:role/disputes-and-claims-coordinator"
+        - "mgmt:role/enterprise-risk-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who may read a case record, and how privilege is kept, are open (contract open question 7)."
+
+open_questions:
+  - "No operation agrees anything with the other party; who decides to settle is open (contract open question 1)."
+  - "External legal counsel is an external party; no contract covers the link, so no event is defined."
+  - "No cross-domain contract exists for the row that carries Business Support's case support, and no context-map row carries a request for records."
+  - "What Business Support and Records management & retention supply are input facts, not commands of this capability."

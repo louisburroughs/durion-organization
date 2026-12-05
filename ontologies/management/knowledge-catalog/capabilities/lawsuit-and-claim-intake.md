@@ -1,0 +1,94 @@
+---
+id: mgmt:catalog/capability/lawsuit-and-claim-intake
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/lawsuit-and-claim-intake]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Disputes & claims; Decisions from review, who owns disputes and litigation; chargebacks; who may request a legal hold)
+  - ontologies/management/domain-models/context-map.md (section 1, Revenue collection & billing operations to Disputes & claims; section 3, Business Support Team and Disputes & claims; Registered agent and Governance)
+  - ontologies/management/domain-models/journey-map.md (mgmt:journey/lawsuit-defence, stages 2 and 3)
+  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
+  - bss:catalog/policy/who-may-request-a-legal-hold
+  - mgmt:catalog/contract/corporate-records-keeping
+---
+
+# Lawsuit and claim intake
+
+Receives lawsuits, claims and legal demands made against the corporation, and the claims the corporation has against others, records them, requests a legal hold directly from Records management & retention and starts their handling.
+
+## Where it sits
+
+Disputes & claims subdomain, Risk & Compliance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) Legal papers arrive through the registered agent and official mail, which sit in Governance (`mgmt:capability/corporate-records-keeping`). The hold is placed in Business Support's Records management & retention (`bss:capability/legal-hold-handling`). Insurers are notified from Enterprise risk (`mgmt:capability/insurance-programme-management`). A government inquiry or audit is not a claim and is led in Compliance.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Disputes and claims coordinator (`mgmt:role/disputes-and-claims-coordinator`).
+- Contributing: Enterprise risk officer (`mgmt:role/enterprise-risk-officer`), "notification of insurers and recording of the exposure".
+- The journey also names, at stage 2, Business Support's Regulatory advisor (a first legal reading, `bss:capability/dispute-case-support`) and, at stage 3, its Records manager.
+
+## How it is done
+
+Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can record a claim and prepare the legal hold request; a role holder confirms each because missing one has serious consequences.
+
+## Starts when
+
+A lawsuit, claim or legal demand is served on or made against the corporation (`mgmt:journey/lawsuit-defence`, trigger) and reaches Disputes & claims; or the corporation has a claim against another party; or a Product Team refers a customer disagreement that has become a dispute or claim; or the third-party billing provider hands a chargeback back to Durion (graph edges; other journeys).
+
+## Ends when
+
+The claim is recorded, the legal hold it needs has been requested, Enterprise risk knows of it, and its handling has started (graph description; journey stages 2 to 4).
+
+## Exceptions
+
+Settled by the sources:
+
+- Every claim by or against the company is taken in, whoever the other party is ([policy](../policies/disputes-and-claims-handled-in-disputes-claims.md), point 3).
+- A card chargeback is taken in only once the third-party billing provider has handed it back to Durion (policy, point 4).
+- Nothing is recorded as a claim, and no legal hold is requested, until a role holder has confirmed it (graph, mode; candidate).
+- The legal hold is requested directly; what it covers is set in Records management & retention (policy, point 5; `bss:catalog/contract/legal-hold-handling`, guarantee 1).
+- A notice that opens a government inquiry or audit is not a claim; it goes to Compliance ([policy](../policies/compliance-leads-every-government-inquiry.md)).
+
+Not settled; each is an open question:
+
+- How served papers pass from Governance to Disputes & claims (no context-map row).
+- A claim by an employee or former employee, which the journey says "leads to" Employment & separation.
+- When a vendor issue becomes a claim.
+- What must be done by when after service: no law is in the RAG.
+- Who asks for the hold to be released, and when.
+
+## Rules it depends on
+
+- [Disputes and claims of the corporation are handled in Disputes & claims](../policies/disputes-and-claims-handled-in-disputes-claims.md) (Management Team, draft; written in this run from the recorded decisions).
+- [Who may request a legal hold](../../../business-support/knowledge-catalog/policies/who-may-request-a-legal-hold.md) (Business Support Team, draft).
+- [The retention schedule and legal holds reach everything Durion holds](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support Team, draft).
+- No external constraint is linked. What the law requires on service of process, the time to answer or the duty to preserve (Delaware and US federal law, and the law of each US state involved; in Canada, federal and provincial law) is not in the RAG, and no law is stated here.
+
+## Used by
+
+- `mgmt:journey/lawsuit-defence`, stages 2 ("Intake and recording of the claim") and 3 ("Legal hold").
+- Also, in the graph, not taken through phase 5 for this capability: `mgmt:journey/legal-hold` (stages 1 and 2), `mgmt:journey/official-mail-and-service-routing` (2), `mgmt:journey/insurance-claim` (1), `mgmt:journey/customer-dispute-claim` (2), `mgmt:journey/supplier-or-third-party-claim` (2), `mgmt:journey/vendor-performance-issue` (4), and Business Support and Product Team journeys on a customer dispute and on records production.
+
+## Specification
+
+[`../specifications/lawsuit-and-claim-intake.feature`](../specifications/lawsuit-and-claim-intake.feature)
+
+## Contract
+
+[`../contracts/lawsuit-and-claim-intake.md`](../contracts/lawsuit-and-claim-intake.md) (draft)
+
+## Open questions
+
+1. No context-map row carries a lawsuit or claim served on the corporation from Governance to Disputes & claims; the graph and `mgmt:catalog/contract/corporate-records-keeping` (Outputs) both name the hand-over. Needs agreement from `mgmt-strategy-governance`.
+2. How a claim by an employee or former employee is shared with Employment & separation, and what personal data crosses. For the steward: it could add a stage or a capability to the journey. Needs agreement from `mgmt-human-resources`.
+3. No context-map row carries the claim's exposure to Accounting & financial reporting for a provision (stage 4); Enterprise risk is in the same domain.
+4. Who asks for the legal hold to be released, and when (`mgmt:journey/legal-hold`, stage 4, gap).
+5. What a legal hold request must hold is not recorded (`bss:catalog/policy/who-may-request-a-legal-hold`, open question 3).
+6. Whether intake waits for the first legal reading from Business Support before the claim is confirmed (both are at stage 2).
+7. Whether a threatened claim, or a demand not yet made formally, is taken in, and whether a hold is requested for it.
+8. Whether the claims the corporation has against others pass through the same intake in every case (`mgmt:journey/supplier-or-third-party-claim` uses it; when a vendor issue becomes a claim is not defined).
+9. Who may read a claim record, which can identify the other party.
+10. Outside evidence is missing; see the notes of this run (`evidence_needed`). No law is stated here.

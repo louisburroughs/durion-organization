@@ -13,8 +13,8 @@ contract: "mgmt:catalog/contract/supplier-risk-and-exit-planning"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a corporate purchasing application."
 
 operations:
   - id: "mgmt:operation/supplier-risk-and-exit-planning/propose-supplier-risk-assessment"

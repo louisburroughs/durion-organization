@@ -286,6 +286,46 @@ permissions:
   ai_agent: none
   description: See, for one matter the team is deciding, which members have declared an interest and which have stood aside. Personal data. Closed to AI agents.
   described: true
+- id: tech:permission/customer-off-boarding-automation-tooling/propose-off-boarding-tools
+  capability: tech:capability/customer-off-boarding-automation-tooling
+  kind: command
+  operations:
+  - tech:operation/customer-off-boarding-automation-tooling/propose-off-boarding-tools
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/customer-off-boarding-automation-tooling/approve-off-boarding-tools
+  capability: tech:capability/customer-off-boarding-automation-tooling
+  kind: command
+  operations:
+  - tech:operation/customer-off-boarding-automation-tooling/approve-off-boarding-tools
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/customer-off-boarding-automation-tooling/decline-off-boarding-tools
+  capability: tech:capability/customer-off-boarding-automation-tooling
+  kind: command
+  operations:
+  - tech:operation/customer-off-boarding-automation-tooling/decline-off-boarding-tools
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/customer-off-boarding-automation-tooling/read-approved-off-boarding-tools
+  capability: tech:capability/customer-off-boarding-automation-tooling
+  kind: query
+  operations:
+  - tech:operation/customer-off-boarding-automation-tooling/read-approved-off-boarding-tools
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/development-planning/propose-development-plan
   capability: tech:capability/development-planning
   kind: command
@@ -776,6 +816,56 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read whether a member has been found ready or not ready; it shows a judgement about a named member.
   described: true
+- id: tech:permission/recommendation-and-adoption-register/record-recommendation
+  capability: tech:capability/recommendation-and-adoption-register
+  kind: command
+  operations:
+  - tech:operation/recommendation-and-adoption-register/record-recommendation
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/recommendation-and-adoption-register/record-adoption
+  capability: tech:capability/recommendation-and-adoption-register
+  kind: command
+  operations:
+  - tech:operation/recommendation-and-adoption-register/record-adoption
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/recommendation-and-adoption-register/list-adopting-teams
+  capability: tech:capability/recommendation-and-adoption-register
+  kind: query
+  operations:
+  - tech:operation/recommendation-and-adoption-register/list-adopting-teams
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/recommendation-and-adoption-register/read-register-entry
+  capability: tech:capability/recommendation-and-adoption-register
+  kind: query
+  operations:
+  - tech:operation/recommendation-and-adoption-register/read-register-entry
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/recommendation-and-adoption-register/dispose-register-entry
+  capability: tech:capability/recommendation-and-adoption-register
+  kind: command
+  operations:
+  - tech:operation/recommendation-and-adoption-register/dispose-register-entry
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: tech:permission/research-partnership-coordination/record-research-partnership
   capability: tech:capability/research-partnership-coordination
   kind: command

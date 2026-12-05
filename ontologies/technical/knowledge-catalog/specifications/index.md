@@ -13,6 +13,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Commitment matching](commitment-matching.feature) | 4 scenarios. | draft |
 | [Component maintenance and release](component-maintenance-and-release.feature) | 5 scenarios. | draft |
 | [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.feature) | 5 scenarios. | draft |
+| [Customer off-boarding automation tooling](customer-off-boarding-automation-tooling.feature) | 5 scenarios. | draft |
 | [Development planning](development-planning.feature) | 5 scenarios. | draft |
 | [Escalation to Management](escalation-to-management.feature) | 4 scenarios. | draft |
 | [Graduate intake](graduate-intake.feature) | 4 scenarios. | draft |

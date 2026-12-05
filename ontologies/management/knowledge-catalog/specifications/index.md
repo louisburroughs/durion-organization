@@ -49,6 +49,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Corrective outcome decisions](corrective-outcome-decisions.feature) | 5 scenarios. | draft |
 | [Credit facility management](credit-facility-management.feature) | 5 scenarios. | draft |
 | [Decision conflict handling](decision-conflict-handling.feature) | 5 scenarios. | draft |
+| [Defence direction](defence-direction.feature) | 4 scenarios. | draft |
 | [Delegated limit setting](delegated-limit-setting.feature) | 4 scenarios. | draft |
 | [Device provisioning and lifecycle](device-provisioning-and-lifecycle.feature) | 3 scenarios. | draft |
 | [Disclosure policy](disclosure-policy.feature) | 5 scenarios. | draft |
@@ -70,6 +71,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Government inquiry response](government-inquiry-response.feature) | 5 scenarios. | draft |
 | [Hiring procedures](hiring-procedures.feature) | 4 scenarios. | draft |
 | [HR/payroll system configuration](hr-payroll-system-configuration.feature) | 5 scenarios. | draft |
+| [Insurance programme management](insurance-programme-management.feature) | 4 scenarios. | draft |
 | [Internal capability assessment](internal-capability-assessment.feature) | 4 scenarios. | draft |
 | [Internal corporate announcements](internal-corporate-announcements.feature) | 4 scenarios. | draft |
 | [Investment case management](investment-case-management.feature) | 5 scenarios. | draft |
@@ -79,6 +81,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Investor reporting](investor-reporting.feature) | 5 scenarios. | draft |
 | [IP ownership and assignment approval](ip-ownership-and-assignment-approval.feature) | 5 scenarios. | draft |
 | [Joiner and leaver setup](joiner-and-leaver-setup.feature) | 3 scenarios. | draft |
+| [Lawsuit and claim intake](lawsuit-and-claim-intake.feature) | 5 scenarios. | draft |
 | [Leave administration](leave-administration.feature) | 5 scenarios. | draft |
 | [Market intelligence gathering](market-intelligence-gathering.feature) | 4 scenarios. | draft |
 | [Member departure handover](member-departure-handover.feature) | 5 scenarios. | draft |
@@ -103,6 +106,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Payroll tax withholding](payroll-tax-withholding.feature) | 3 scenarios. | draft |
 | [People strategy](people-strategy.feature) | 4 scenarios. | draft |
 | [Period close](period-close.feature) | 5 scenarios. | draft |
+| [Periodic regulatory disclosure](periodic-regulatory-disclosure.feature) | 5 scenarios. | draft |
 | [Pre-employment background check](pre-employment-background-check.feature) | 3 scenarios. | draft |
 | [Product sale and spin-off](product-sale-and-spin-off.feature) | 5 scenarios. | draft |
 | [Product succession and retirement](product-succession-and-retirement.feature) | 5 scenarios. | draft |

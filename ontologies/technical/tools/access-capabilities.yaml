@@ -201,6 +201,18 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/work-coordinator
+- id: tech:access/customer-off-boarding-automation-tooling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/customer-off-boarding-automation-tooling/propose-off-boarding-tools
+  - tech:permission/customer-off-boarding-automation-tooling/approve-off-boarding-tools
+  - tech:permission/customer-off-boarding-automation-tooling/decline-off-boarding-tools
+  - tech:permission/customer-off-boarding-automation-tooling/read-approved-off-boarding-tools
+  basis: owned_by
+  roles:
+  - tech:role/off-boarding-automation-engineer
 - id: tech:access/draft-and-approve-development-plans
   label: Draft and approve development plans
   description: Draft a person's development plan from the assessment, approve it once the person and a Mentor have agreed, and read it.
@@ -484,6 +496,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/capability-assessor
+- id: tech:access/recommendation-and-adoption-register
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/recommendation-and-adoption-register/record-recommendation
+  - tech:permission/recommendation-and-adoption-register/record-adoption
+  - tech:permission/recommendation-and-adoption-register/list-adopting-teams
+  - tech:permission/recommendation-and-adoption-register/read-register-entry
+  - tech:permission/recommendation-and-adoption-register/dispose-register-entry
+  basis: owned_by
+  roles:
+  - tech:role/component-maintainer
 - id: tech:access/research-partnership-coordination
   label: Coordinate research partnerships
   description: 'Keep the Technical Team''s working relationships with universities and the research community: record a partnership and its shared research question, what has passed between the partner and the team, and the shared results. Work for people only; it makes no contract and tells a partner nothing about a person.'

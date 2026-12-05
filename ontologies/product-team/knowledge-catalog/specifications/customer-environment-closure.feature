@@ -1,0 +1,56 @@
+# id: pt:catalog/specification/customer-environment-closure
+# status: draft
+# steward: TBD
+# capability: pt:capability/customer-environment-closure
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/policy/team-carries-out-customer-off-boarding; pt:catalog/contract/customer-off-boarding; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything; mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team
+# Roles are candidates from the Product Team graph. No times, periods or forms of return are stated because none is recorded.
+# The approval by the Delivery engineer rests on the graph's candidate mode (AI-led and human-approved) and its reason.
+# Not specified because undecided: who calls for closure in a retirement and whether closures are approved one by one;
+#          how deletion reaches backups; what is returned, in what form and by when; whether the customer's users'
+#          access is closed here or in Identity & access management; a cancellation withdrawn after closure has begun.
+Feature: Customer environment closure
+  Carrying out the production side of customer off-boarding: closing the
+  customer's environment and access and returning or deleting its data in the
+  product.
+
+  # Journey: pt:journey/customer-environment-closure. Rule: pt policies/team-carries-out-customer-off-boarding.
+  Scenario: A departing customer's environment is closed and its data handled as the data rules say
+    Given Customer success has called for a departing customer's environment to be closed
+    And the data rules for off-boarding are available
+    And a closure has been prepared for that customer
+    When the Delivery engineer approves the closure
+    Then the customer's data is returned, kept or deleted as the data rules say
+    And the customer's environment and access are closed
+    And the closure is confirmed to Customer success
+
+  # Graph, mode reason: "deletion is irreversible and contract-bound, so a role approves each closure".
+  Scenario: Nothing is closed, returned or deleted until the Delivery engineer has approved the closure
+    Given a closure has been prepared for a departing customer
+    And the Delivery engineer has not approved it
+    Then the customer's environment and access are as they were
+    And none of the customer's data has been returned or deleted
+    When the Delivery engineer declines the closure
+    Then the closure does not stand and nothing changes for the customer
+
+  # Rule: bss policies/retention-schedule-and-legal-holds-reach-everything.
+  Scenario: Customer data under a legal hold or kept by the retention schedule is not deleted
+    Given a closure has been approved for a departing customer
+    And a legal hold or the retention schedule keeps some of the customer's data
+    When the customer's data is deleted
+    Then the data that is kept is not deleted
+    And the closure is not confirmed to Customer success as having deleted it
+
+  # Contract: pt:catalog/contract/customer-off-boarding, guarantees 2 and 4.
+  Scenario: No environment is closed without a call from Customer success
+    Given no closure has been called for a customer
+    When a closure of that customer's environment is asked for
+    Then no closure is prepared
+    And Customer environment closure ends no subscription and stops no billing
+
+  # Journey: pt:journey/product-retirement, stages 1, 4 and 7. Rule: mgmt policies/product-succession-and-retirement-reserved-to-the-management-team.
+  Scenario: In a retirement each customer's environment is closed and the product is not switched off here
+    Given the Management Team has decided to retire the product
+    And a closure has been called for and approved for each customer of the product
+    When every customer's environment has been closed
+    Then each closure is confirmed in the same way as for a single departing customer
+    And the product itself is not switched off by Customer environment closure

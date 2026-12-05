@@ -933,6 +933,18 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/management-consensus-facilitator
+- id: mgmt:access/defence-direction
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/defence-direction/hand-over-case-direction
+  - mgmt:permission/defence-direction/record-counsel-report
+  - mgmt:permission/defence-direction/request-case-support
+  - mgmt:permission/defence-direction/read-case
+  basis: owned_by
+  roles:
+  - mgmt:role/disputes-and-claims-coordinator
 - id: mgmt:access/delegated-limit-drafting
   label: Contribute to the delegated limits
   description: Take part in drafting a limit and read the limits in force.
@@ -1610,6 +1622,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/payroll-and-benefits-administrator
+- id: mgmt:access/insurance-programme-management
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/insurance-programme-management/hand-over-claim-notification
+  - mgmt:permission/insurance-programme-management/record-insurer-answer
+  - mgmt:permission/insurance-programme-management/record-coverage-in-force
+  - mgmt:permission/insurance-programme-management/read-insurance-claim
+  basis: owned_by
+  roles:
+  - mgmt:role/enterprise-risk-officer
 - id: mgmt:access/internal-system-requirements-drafting
   label: Helping to draft the requirements for an internal system
   description: Draft the requirements from the state of the current systems, and read them.
@@ -1764,6 +1788,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/financial-controller
+- id: mgmt:access/lawsuit-and-claim-intake
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/lawsuit-and-claim-intake/propose-claim-record
+  - mgmt:permission/lawsuit-and-claim-intake/approve-claim-record
+  - mgmt:permission/lawsuit-and-claim-intake/propose-legal-hold-request
+  - mgmt:permission/lawsuit-and-claim-intake/approve-legal-hold-request
+  - mgmt:permission/lawsuit-and-claim-intake/read-claim
+  basis: owned_by
+  roles:
+  - mgmt:role/disputes-and-claims-coordinator
 - id: mgmt:access/leave-administration
   label: Administer leave
   description: Record employees' leave and long absences, work out entitlement from the published rules, and read the leave record.
@@ -2432,6 +2469,19 @@ access_capabilities:
   - mgmt:role/billing-operations-specialist
   - mgmt:role/payables-specialist
   - mgmt:role/treasurer
+- id: mgmt:access/periodic-regulatory-disclosure
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/periodic-regulatory-disclosure/hand-over-disclosure-instruction
+  - mgmt:permission/periodic-regulatory-disclosure/record-prepared-disclosure
+  - mgmt:permission/periodic-regulatory-disclosure/approve-periodic-disclosure
+  - mgmt:permission/periodic-regulatory-disclosure/decline-periodic-disclosure
+  - mgmt:permission/periodic-regulatory-disclosure/issue-periodic-disclosure
+  basis: owned_by
+  roles:
+  - mgmt:role/investor-relations-officer
 - id: mgmt:access/pre-employment-checks
   label: Running the checks a published condition calls for
   description: Ordering a background check from the screening provider, examining evidence of the right to work, and reporting to intake only whether each published condition is met.
@@ -2629,6 +2679,17 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/chief-executive-officer
+- id: mgmt:access/regulator-relationship-management
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/regulator-relationship-management/record-dealing
+  - mgmt:permission/regulator-relationship-management/read-regulator-history
+  - mgmt:permission/regulator-relationship-management/list-entries-awaiting-review
+  basis: owned_by
+  roles:
+  - mgmt:role/compliance-officer
 - id: mgmt:access/release-controls-and-fraud-controls-alignment
   label: Align the release controls with the fraud controls
   description: Check the controls, help prepare a change to a release control, and record capital received for the books.
@@ -3076,6 +3137,20 @@ access_capabilities:
   - mgmt:permission/central-revenue-collection/hand-over-revenue-by-team
   - mgmt:permission/central-revenue-collection/read-collected-revenue
   basis: contributes
+  roles:
+  - mgmt:role/financial-controller
+- id: mgmt:access/tax-assessment-handling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/tax-assessment-handling/propose-assessment-supply
+  - mgmt:permission/tax-assessment-handling/approve-assessment-supply
+  - mgmt:permission/tax-assessment-handling/decline-assessment-supply
+  - mgmt:permission/tax-assessment-handling/hand-over-facts-and-records
+  - mgmt:permission/tax-assessment-handling/hand-over-legal-hold-need
+  - mgmt:permission/tax-assessment-handling/read-assessment-supply
+  basis: owned_by
   roles:
   - mgmt:role/financial-controller
 - id: mgmt:access/team-failure-determination-for-a-case

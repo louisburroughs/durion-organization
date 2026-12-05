@@ -50,6 +50,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Corrective outcome decisions](corrective-outcome-decisions.md) | Decides and applies the outcome of an investigated complaint where it falls short of termination. | draft |
 | [Credit facility management](credit-facility-management.md) | Arranges and maintains credit facilities with banks and lenders, including covenant reporting. | draft |
 | [Decision conflict handling](decision-conflict-handling.md) | Recognizing when a Management Team member has a personal stake in one of the team's own decisions and handling that member's part in the decision under the conflict-of-interest rule set in Governance. | draft |
+| [Defence direction](defence-direction.md) | Directs the corporation's defence of a lawsuit or claim from intake to its resolution, deciding how the case is run. | draft |
 | [Delegated limit setting](delegated-limit-setting.md) | Sets the limits for outside buying, delegated contract signature and team pricing that every team works within. | draft |
 | [Device provisioning and lifecycle](device-provisioning-and-lifecycle.md) | Issuing, maintaining, replacing and recovering the workplace devices of a remote workforce. | draft |
 | [Disclosure policy](disclosure-policy.md) | Defines what information may leave the company and to whom. | draft |
@@ -71,6 +72,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Government inquiry response](government-inquiry-response.md) | Leads the corporation's response to any government inquiry or audit as its single point of contact, gathering facts and records from the subdomain that knows the subject and requesting a legal hold directly from Records management &... | draft |
 | [Hiring procedures](hiring-procedures.md) | Defines and publishes the hiring procedures every team follows when it selects and hires its own members. | draft |
 | [HR/payroll system configuration](hr-payroll-system-configuration.md) | Owns the configuration and the data of the corporation's HR/payroll system, on the platform administered in Workplace technology & support. | draft |
+| [Insurance programme management](insurance-programme-management.md) | Arranges and maintains the corporation's insurance coverage with insurers, including claims and insurers' risk surveys. | draft |
 | [Internal capability assessment](internal-capability-assessment.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed; no domain map names it. | draft |
 | [Internal corporate announcements](internal-corporate-announcements.md) | Communicates corporate decisions and news to all teams. | draft |
 | [Investment case management](investment-case-management.md) | Prepares and maintains the investment case for each product and Product Team as the single message sent to capital planning. | draft |
@@ -80,6 +82,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Investor reporting](investor-reporting.md) | Reports to investors and shareholders on use of capital, portfolio progress and financial statements under the disclosure policy. | draft |
 | [IP ownership and assignment approval](ip-ownership-and-assignment-approval.md) | Holds Durion's intellectual property and approves the IP assignments Business Support prepares. | draft |
 | [Joiner and leaver setup](joiner-and-leaver-setup.md) | Equipping new people with devices and software when they join, and recovering devices and closing accounts when they leave. | draft |
+| [Lawsuit and claim intake](lawsuit-and-claim-intake.md) | Receives lawsuits, claims and legal demands made against the corporation, and the claims the corporation has against others, records them, requests a legal hold directly from Records management & retention and starts their handling. | draft |
 | [Leave administration](leave-administration.md) | Records leave requested, taken and remaining for each employee, administers the leave in a long absence, and applies it to pay and benefits. | draft |
 | [Market intelligence gathering](market-intelligence-gathering.md) | Collects and interprets market intelligence from industry analysts, associations and key accounts to inform strategy. | draft |
 | [Member departure handover](member-departure-handover.md) | Reallocating a departing or long-absent Management Team member's responsibilities, planning cover for a long absence, and handing over the knowledge and open commitments that go with them. | draft |
@@ -107,6 +110,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Payroll tax withholding](payroll-tax-withholding.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [People strategy](people-strategy.md) | Sets the people strategy for the company as a whole, in line with the corporate strategy. | draft |
 | [Period close](period-close.md) | Closes the books each period so that actuals are final for planning and reporting. | draft |
+| [Periodic regulatory disclosure](periodic-regulatory-disclosure.md) | Prepares the periodic disclosures made to securities regulators about the company and its investors. | draft |
 | [Pre-employment background check](pre-employment-background-check.md) | **Proposal.** This capability is proposed by the Human Resources domain agent to close a gap; it is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Product sale and spin-off](product-sale-and-spin-off.md) | Decides and leads the sale or spin-off of a product from the portfolio. | draft |
 | [Product succession and retirement](product-succession-and-retirement.md) | Decides the succession, transfer and retirement of products in the portfolio. | draft |

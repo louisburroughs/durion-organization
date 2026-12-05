@@ -17,8 +17,8 @@ contract: "tech:catalog/contract/standard-billing-integration"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: the standard billing service."
 
 operations:
   - id: "tech:operation/standard-billing-integration/propose-integration-change"

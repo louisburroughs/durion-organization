@@ -796,6 +796,56 @@ permissions:
   ai_agent: none
   description: Lets the Conflict coach see whether conflict coaching that was asked for has been received or has taken place, never what was said. No AI agent may use it.
   described: true
+- id: bss:permission/dispute-case-support/record-case-history
+  capability: bss:capability/dispute-case-support
+  kind: command
+  operations:
+  - bss:operation/dispute-case-support/record-case-history
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/dispute-case-support/hand-over-case-question
+  capability: bss:capability/dispute-case-support
+  kind: command
+  operations:
+  - bss:operation/dispute-case-support/hand-over-case-question
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/dispute-case-support/record-case-analysis
+  capability: bss:capability/dispute-case-support
+  kind: command
+  operations:
+  - bss:operation/dispute-case-support/record-case-analysis
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/dispute-case-support/hand-over-case-support
+  capability: bss:capability/dispute-case-support
+  kind: command
+  operations:
+  - bss:operation/dispute-case-support/hand-over-case-support
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/dispute-case-support/read-case-support
+  capability: bss:capability/dispute-case-support
+  kind: query
+  operations:
+  - bss:operation/dispute-case-support/read-case-support
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/escalation-process-history/check-conflict-coaching-took-place
   capability: bss:capability/escalation-process-history
   kind: query
@@ -1576,6 +1626,46 @@ permissions:
   ai_agent: none
   description: Dispose of the non-hire records Candidate screening support holds once the retention period has passed and no legal hold applies, with evidence; this destroys personal data.
   described: true
+- id: bss:permission/off-boarding-process-development/propose-off-boarding-process
+  capability: bss:capability/off-boarding-process-development
+  kind: command
+  operations:
+  - bss:operation/off-boarding-process-development/propose-off-boarding-process
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/off-boarding-process-development/publish-off-boarding-process
+  capability: bss:capability/off-boarding-process-development
+  kind: command
+  operations:
+  - bss:operation/off-boarding-process-development/publish-off-boarding-process
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/off-boarding-process-development/record-off-boarding-feedback
+  capability: bss:capability/off-boarding-process-development
+  kind: command
+  operations:
+  - bss:operation/off-boarding-process-development/record-off-boarding-feedback
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/off-boarding-process-development/read-off-boarding-process
+  capability: bss:capability/off-boarding-process-development
+  kind: query
+  operations:
+  - bss:operation/off-boarding-process-development/read-off-boarding-process
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/onboarding-and-feedback-materials/propose-materials-release
   capability: bss:capability/onboarding-and-feedback-materials
   kind: command
@@ -3406,6 +3496,46 @@ permissions:
   ai_agent: unattended
   description: 'See the Business Support Team''s vacancy: its published role, its approved role description and whether it is opened. Holds nothing about candidates.'
   described: true
+- id: bss:permission/vendor-dependency-advice/propose-vendor-dependency-advice
+  capability: bss:capability/vendor-dependency-advice
+  kind: command
+  operations:
+  - bss:operation/vendor-dependency-advice/propose-vendor-dependency-advice
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/vendor-dependency-advice/approve-vendor-dependency-advice
+  capability: bss:capability/vendor-dependency-advice
+  kind: command
+  operations:
+  - bss:operation/vendor-dependency-advice/approve-vendor-dependency-advice
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/vendor-dependency-advice/decline-vendor-dependency-advice
+  capability: bss:capability/vendor-dependency-advice
+  kind: command
+  operations:
+  - bss:operation/vendor-dependency-advice/decline-vendor-dependency-advice
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/vendor-dependency-advice/read-vendor-dependency-advice
+  capability: bss:capability/vendor-dependency-advice
+  kind: query
+  operations:
+  - bss:operation/vendor-dependency-advice/read-vendor-dependency-advice
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/vendor-performance-review-guidance/issue-vendor-performance-review-guidance
   capability: bss:capability/vendor-performance-review-guidance
   kind: command

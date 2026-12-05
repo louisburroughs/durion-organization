@@ -20,8 +20,8 @@ contract: "pt:catalog/contract/succession-case-preparation"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a portfolio and workforce planning workspace Durion builds."
 
 operations:
   - id: "pt:operation/succession-case-preparation/propose-succession-case"

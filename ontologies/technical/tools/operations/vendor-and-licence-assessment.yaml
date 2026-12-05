@@ -18,8 +18,8 @@ contract: "tech:catalog/contract/vendor-and-licence-assessment"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a component sourcing record Durion builds."
 
 operations:
   - id: "tech:operation/vendor-and-licence-assessment/propose-vendor-assessment"

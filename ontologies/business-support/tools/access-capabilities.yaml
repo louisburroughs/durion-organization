@@ -560,6 +560,19 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/privacy-officer
+- id: bss:access/dispute-case-support
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/dispute-case-support/record-case-history
+  - bss:permission/dispute-case-support/hand-over-case-question
+  - bss:permission/dispute-case-support/record-case-analysis
+  - bss:permission/dispute-case-support/hand-over-case-support
+  - bss:permission/dispute-case-support/read-case-support
+  basis: owned_by
+  roles:
+  - bss:role/regulatory-advisor
 - id: bss:access/engage-an-outside-coach
   label: Engage an outside coach
   description: Scope a coaching need for an outside provider, hand it over, translate the provider's terms and record that the coaching was given.
@@ -1009,6 +1022,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/records-manager
+- id: bss:access/off-boarding-process-development
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/off-boarding-process-development/propose-off-boarding-process
+  - bss:permission/off-boarding-process-development/publish-off-boarding-process
+  - bss:permission/off-boarding-process-development/record-off-boarding-feedback
+  - bss:permission/off-boarding-process-development/read-off-boarding-process
+  basis: owned_by
+  roles:
+  - bss:role/contract-counsel
 - id: bss:access/onboard-own-team-member
   label: Onboard a new Business Support Team member
   description: Confirm a new member has been handed to the team, record the introduction to the team's ways of working, and pass the member on for first responsibilities and the first TMLU.
@@ -2315,6 +2340,18 @@ access_capabilities:
   - bss:permission/contract-obligation-advice/propose-obligation-advice
   - bss:permission/contract-obligation-advice/read-obligation-advice
   basis: contributes
+  roles:
+  - bss:role/vendor-relationship-advisor
+- id: bss:access/vendor-dependency-advice
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/vendor-dependency-advice/propose-vendor-dependency-advice
+  - bss:permission/vendor-dependency-advice/approve-vendor-dependency-advice
+  - bss:permission/vendor-dependency-advice/decline-vendor-dependency-advice
+  - bss:permission/vendor-dependency-advice/read-vendor-dependency-advice
+  basis: owned_by
   roles:
   - bss:role/vendor-relationship-advisor
 - id: bss:access/vendor-performance-review-guidance

@@ -452,6 +452,7 @@ nodes:
       mode_reason: "Not legal advice: process design agreed with Product Teams and Records management; a person leads, AI drafts, contract questions go to the provider."
 
   # Capabilities of Regulatory & compliance advisory
+    sources: ["bss:catalog/capability/off-boarding-process-development", "bss:catalog/contract/off-boarding-process-development"]
   - id: bss:capability/legal-constraint-explanation
     type: Capability
     label: "Legal constraint explanation"
@@ -505,6 +506,7 @@ nodes:
       mode: ai-assisted
       provider: third-party
       mode_reason: "Legal analysis for a live dispute comes from the outside service; a role holder works closely with it and supplies confidential history."
+    sources: ["bss:catalog/capability/dispute-case-support", "bss:catalog/contract/dispute-case-support"]
   - id: bss:capability/legal-hold-requests
     type: Capability
     label: "Legal hold requests"
@@ -1151,6 +1153,7 @@ nodes:
       mode_reason: "AI can map critical vendors and draft fallback and exit plans; judging what a product cannot run without needs a person's review."
 
   # Capabilities of Data governance & stewardship
+    sources: ["bss:catalog/capability/vendor-dependency-advice", "bss:catalog/contract/vendor-dependency-advice"]
   - id: bss:capability/business-data-ownership-assignment
     type: Capability
     label: "Business data ownership assignment"
@@ -9104,6 +9107,91 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["bss:catalog/contract/vendor-performance-review-guidance"]
+  - id: bss:policy/legal-supports-disputes-run-by-the-management-team
+    type: Rule
+    label: "The Legal domain supports a dispute; the Management Team runs it"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["bss:catalog/policy/legal-supports-disputes-run-by-the-management-team"]
+  - id: bss:specification/dispute-case-support
+    type: Document
+    label: "Dispute case support (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/dispute-case-support"]
+  - id: bss:specification/off-boarding-process-development
+    type: Document
+    label: "Off-boarding process development (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/off-boarding-process-development"]
+  - id: bss:specification/vendor-dependency-advice
+    type: Document
+    label: "Vendor dependency advice (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/vendor-dependency-advice"]
+  - id: bss:contract/contract-support-to-automation-agent-tooling-customer-off-boarding-process
+    type: Document
+    label: "Contract support to Automation & agent tooling, the customer off-boarding process: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/contract-support-to-automation-agent-tooling-customer-off-boarding-process"]
+  - id: bss:contract/contract-support-to-customer-success-accounts-customer-off-boarding-process
+    type: Document
+    label: "Contract support to Customer success & accounts, the customer off-boarding process: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/contract-support-to-customer-success-accounts-customer-off-boarding-process"]
+  - id: bss:contract/off-boarding-process-development
+    type: Document
+    label: "Off-boarding process development: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/off-boarding-process-development"]
+  - id: bss:contract/pricing-budgeting-expense-advisory-to-customer-success-accounts-advice-on-the-financial-effect
+    type: Document
+    label: "Pricing, budgeting & expense advisory to Customer success & accounts, advice on the financial effect: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/pricing-budgeting-expense-advisory-to-customer-success-accounts-advice-on-the-financial-effect"]
+  - id: bss:contract/vendor-dependency-advice
+    type: Document
+    label: "Vendor dependency advice: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/vendor-dependency-advice"]
+  - id: bss:contract/dispute-case-support
+    type: Document
+    label: "Dispute case support: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/dispute-case-support"]
+  - id: bss:contract/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support
+    type: Document
+    label: "Regulatory & compliance advisory to Disputes & claims, legal advice and case support: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support"]
 
 edges:
   - from: bss:domain/service-management
@@ -23553,4 +23641,64 @@ edges:
     type: documented_by
   - from: bss:capability/vendor-performance-review-guidance
     to: bss:contract/vendor-performance-review-guidance
+    type: documented_by
+  - from: bss:capability/dispute-case-support
+    to: bss:policy/legal-supports-disputes-run-by-the-management-team
+    type: governed_by
+  - from: bss:subdomain/regulatory-compliance-advisory
+    to: bss:policy/legal-supports-disputes-run-by-the-management-team
+    type: governed_by
+  - from: bss:capability/dispute-case-support
+    to: bss:policy/legal-advice-from-third-party-expert-service
+    type: governed_by
+  - from: bss:capability/dispute-case-support
+    to: bss:policy/who-may-request-a-legal-hold
+    type: governed_by
+  - from: bss:capability/dispute-case-support
+    to: bss:specification/dispute-case-support
+    type: documented_by
+  - from: bss:capability/off-boarding-process-development
+    to: pt:policy/team-carries-out-customer-off-boarding
+    type: governed_by
+  - from: bss:capability/off-boarding-process-development
+    to: bss:policy/legal-advice-from-third-party-expert-service
+    type: governed_by
+  - from: bss:capability/off-boarding-process-development
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: bss:capability/off-boarding-process-development
+    to: bss:specification/off-boarding-process-development
+    type: documented_by
+  - from: bss:capability/vendor-dependency-advice
+    to: bss:policy/procurement-advice-is-advisory
+    type: governed_by
+  - from: bss:capability/vendor-dependency-advice
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: bss:capability/vendor-dependency-advice
+    to: bss:policy/legal-advice-from-third-party-expert-service
+    type: governed_by
+  - from: bss:capability/vendor-dependency-advice
+    to: bss:specification/vendor-dependency-advice
+    type: documented_by
+  - from: bss:subdomain/contract-support
+    to: bss:contract/contract-support-to-automation-agent-tooling-customer-off-boarding-process
+    type: documented_by
+  - from: bss:subdomain/contract-support
+    to: bss:contract/contract-support-to-customer-success-accounts-customer-off-boarding-process
+    type: documented_by
+  - from: bss:capability/off-boarding-process-development
+    to: bss:contract/off-boarding-process-development
+    type: documented_by
+  - from: bss:subdomain/pricing-budgeting-expense-advisory
+    to: bss:contract/pricing-budgeting-expense-advisory-to-customer-success-accounts-advice-on-the-financial-effect
+    type: documented_by
+  - from: bss:capability/vendor-dependency-advice
+    to: bss:contract/vendor-dependency-advice
+    type: documented_by
+  - from: bss:capability/dispute-case-support
+    to: bss:contract/dispute-case-support
+    type: documented_by
+  - from: bss:subdomain/regulatory-compliance-advisory
+    to: bss:contract/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support
     type: documented_by

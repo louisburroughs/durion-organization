@@ -1108,6 +1108,7 @@ nodes:
       mode: ai-assisted
       provider: third-party
       mode_reason: "A broker brings market and coverage expertise; a Durion role holder must work with it on coverage choices, claims and surveys."
+    sources: ["mgmt:catalog/capability/insurance-programme-management", "mgmt:catalog/contract/insurance-programme-management"]
   - id: mgmt:capability/revenue-concentration-monitoring
     type: Capability
     label: "Revenue concentration monitoring"
@@ -1243,6 +1244,7 @@ nodes:
       mode: ai-autonomous
       provider: in-house
       mode_reason: "As described this is keeping a record of regulators, contacts and dealings, which AI can maintain with later review."
+    sources: ["mgmt:catalog/capability/regulator-relationship-management", "mgmt:catalog/contract/regulator-relationship-management"]
   - id: mgmt:capability/government-inquiry-response
     type: Capability
     label: "Government inquiry response"
@@ -1254,7 +1256,7 @@ nodes:
       mode_secondary: [human-only]
       provider: in-house
       mode_reason: "The single point of contact must be an accountable person dealing with officials; AI helps gather records and draft responses."
-    sources: ["mgmt:catalog/capability/government-inquiry-response"]
+    sources: ["mgmt:catalog/capability/government-inquiry-response", "mgmt:catalog/contract/government-inquiry-response"]
   - id: mgmt:capability/health-and-safety-obligation-tracking
     type: Capability
     label: "Health and safety obligation tracking"
@@ -1452,6 +1454,7 @@ nodes:
       mode_reason: "Regulatory disclosures need outside securities expertise; a role holder reviews and approves each and may have to sign by law (jurisdiction to check)."
 
   # Capabilities of Revenue collection & billing operations
+    sources: ["mgmt:catalog/capability/periodic-regulatory-disclosure", "mgmt:catalog/contract/periodic-regulatory-disclosure"]
   - id: mgmt:capability/billing-operations
     type: Capability
     label: "Billing operations"
@@ -1767,6 +1770,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI assembles the facts and records; a role holder approves what goes to Compliance because it reaches a tax authority."
+    sources: ["mgmt:catalog/capability/tax-assessment-handling", "mgmt:catalog/contract/tax-assessment-handling"]
   - id: mgmt:capability/sales-tax-oversight
     type: Capability
     label: "Sales tax oversight"
@@ -2418,6 +2422,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can record a claim and prepare the legal hold request; a role holder confirms each because missing one has serious consequences."
+    sources: ["mgmt:catalog/capability/lawsuit-and-claim-intake", "mgmt:catalog/contract/lawsuit-and-claim-intake"]
   - id: mgmt:capability/defence-direction
     type: Capability
     label: "Defence direction"
@@ -2428,6 +2433,7 @@ nodes:
       mode: ai-assisted
       provider: third-party
       mode_reason: "Outside counsel conducts the defence with expertise Durion lacks; a Durion role holder works closely with them and decides how the case runs."
+    sources: ["mgmt:catalog/capability/defence-direction", "mgmt:catalog/contract/defence-direction"]
   - id: mgmt:capability/outside-counsel-instruction
     type: Capability
     label: "Outside counsel instruction"
@@ -12173,6 +12179,128 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["mgmt:catalog/contract/workplace-service-management"]
+  - id: mgmt:specification/regulator-relationship-management
+    type: Document
+    label: "Regulator relationship management (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/regulator-relationship-management"]
+  - id: mgmt:specification/tax-assessment-handling
+    type: Document
+    label: "Tax assessment handling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/tax-assessment-handling"]
+  - id: mgmt:contract/government-inquiry-response
+    type: Document
+    label: "Government inquiry response: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/government-inquiry-response"]
+  - id: mgmt:contract/regulator-relationship-management
+    type: Document
+    label: "Regulator relationship management: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/regulator-relationship-management"]
+  - id: mgmt:contract/tax-assessment-handling
+    type: Document
+    label: "Tax assessment handling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/tax-assessment-handling"]
+  - id: mgmt:contract/tax-statutory-filings-to-compliance-facts-and-records-for-a-government-inquiry
+    type: Document
+    label: "Facts and records for a government inquiry (tax): cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/tax-statutory-filings-to-compliance-facts-and-records-for-a-government-inquiry"]
+  - id: mgmt:contract/tax-statutory-filings-to-compliance-the-need-for-a-legal-hold
+    type: Document
+    label: "The need for a legal hold (tax): cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/tax-statutory-filings-to-compliance-the-need-for-a-legal-hold"]
+  - id: mgmt:policy/disputes-and-claims-handled-in-disputes-claims
+    type: Rule
+    label: "Disputes and claims of the corporation are handled in Disputes & claims"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims"]
+  - id: mgmt:specification/periodic-regulatory-disclosure
+    type: Document
+    label: "Periodic regulatory disclosure (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/periodic-regulatory-disclosure"]
+  - id: mgmt:specification/lawsuit-and-claim-intake
+    type: Document
+    label: "Lawsuit and claim intake (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/lawsuit-and-claim-intake"]
+  - id: mgmt:contract/lawsuit-and-claim-intake
+    type: Document
+    label: "Lawsuit and claim intake: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/lawsuit-and-claim-intake"]
+  - id: mgmt:contract/periodic-regulatory-disclosure
+    type: Document
+    label: "Periodic regulatory disclosure: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/periodic-regulatory-disclosure"]
+  - id: mgmt:specification/insurance-programme-management
+    type: Document
+    label: "Insurance programme management (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/insurance-programme-management"]
+  - id: mgmt:contract/insurance-programme-management
+    type: Document
+    label: "Insurance programme management: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/insurance-programme-management"]
+  - id: mgmt:specification/defence-direction
+    type: Document
+    label: "Defence direction (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/defence-direction"]
+  - id: mgmt:contract/defence-direction
+    type: Document
+    label: "Defence direction: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/defence-direction"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -31905,4 +32033,127 @@ edges:
     type: documented_by
   - from: mgmt:capability/workplace-service-management
     to: mgmt:contract/workplace-service-management
+    type: documented_by
+  - from: mgmt:capability/regulator-relationship-management
+    to: mgmt:policy/compliance-leads-every-government-inquiry
+    type: governed_by
+  - from: mgmt:capability/regulator-relationship-management
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/regulator-relationship-management
+    to: mgmt:specification/regulator-relationship-management
+    type: documented_by
+  - from: mgmt:capability/tax-assessment-handling
+    to: bss:policy/who-may-request-a-legal-hold
+    type: governed_by
+  - from: mgmt:capability/tax-assessment-handling
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/tax-assessment-handling
+    to: mgmt:policy/books-kept-per-team-and-consolidated
+    type: governed_by
+  - from: mgmt:capability/tax-assessment-handling
+    to: mgmt:specification/tax-assessment-handling
+    type: documented_by
+  - from: mgmt:capability/government-inquiry-response
+    to: mgmt:contract/government-inquiry-response
+    type: documented_by
+  - from: mgmt:capability/regulator-relationship-management
+    to: mgmt:contract/regulator-relationship-management
+    type: documented_by
+  - from: mgmt:capability/tax-assessment-handling
+    to: mgmt:contract/tax-assessment-handling
+    type: documented_by
+  - from: mgmt:subdomain/tax-statutory-filings
+    to: mgmt:contract/tax-statutory-filings-to-compliance-facts-and-records-for-a-government-inquiry
+    type: documented_by
+  - from: mgmt:subdomain/compliance
+    to: mgmt:contract/tax-statutory-filings-to-compliance-facts-and-records-for-a-government-inquiry
+    type: documented_by
+  - from: mgmt:subdomain/tax-statutory-filings
+    to: mgmt:contract/tax-statutory-filings-to-compliance-the-need-for-a-legal-hold
+    type: documented_by
+  - from: mgmt:subdomain/compliance
+    to: mgmt:contract/tax-statutory-filings-to-compliance-the-need-for-a-legal-hold
+    type: documented_by
+  - from: mgmt:subdomain/revenue-collection-billing-operations
+    to: pt:contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided
+    type: documented_by
+  - from: mgmt:subdomain/disputes-claims
+    to: mgmt:policy/disputes-and-claims-handled-in-disputes-claims
+    type: governed_by
+  - from: mgmt:capability/lawsuit-and-claim-intake
+    to: mgmt:policy/disputes-and-claims-handled-in-disputes-claims
+    type: governed_by
+  - from: mgmt:capability/defence-direction
+    to: mgmt:policy/disputes-and-claims-handled-in-disputes-claims
+    type: governed_by
+  - from: mgmt:capability/outside-counsel-instruction
+    to: mgmt:policy/disputes-and-claims-handled-in-disputes-claims
+    type: governed_by
+  - from: mgmt:capability/dispute-settlement-and-resolution
+    to: mgmt:policy/disputes-and-claims-handled-in-disputes-claims
+    type: governed_by
+  - from: mgmt:capability/lawsuit-and-claim-intake
+    to: bss:policy/who-may-request-a-legal-hold
+    type: governed_by
+  - from: mgmt:capability/lawsuit-and-claim-intake
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: mgmt:capability/periodic-regulatory-disclosure
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/periodic-regulatory-disclosure
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/periodic-regulatory-disclosure
+    to: mgmt:policy/signing-authority-kept-in-governance
+    type: governed_by
+  - from: mgmt:capability/periodic-regulatory-disclosure
+    to: mgmt:specification/periodic-regulatory-disclosure
+    type: documented_by
+  - from: mgmt:subdomain/disputes-claims
+    to: bss:contract/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support
+    type: documented_by
+  - from: mgmt:capability/lawsuit-and-claim-intake
+    to: mgmt:specification/lawsuit-and-claim-intake
+    type: documented_by
+  - from: mgmt:capability/lawsuit-and-claim-intake
+    to: mgmt:contract/lawsuit-and-claim-intake
+    type: documented_by
+  - from: mgmt:capability/lawsuit-and-claim-intake
+    to: mgmt:policy/compliance-leads-every-government-inquiry
+    type: governed_by
+  - from: mgmt:capability/periodic-regulatory-disclosure
+    to: mgmt:contract/periodic-regulatory-disclosure
+    type: documented_by
+  - from: mgmt:capability/insurance-programme-management
+    to: mgmt:policy/disputes-and-claims-handled-in-disputes-claims
+    type: governed_by
+  - from: mgmt:capability/insurance-programme-management
+    to: mgmt:policy/signing-authority-kept-in-governance
+    type: governed_by
+  - from: mgmt:capability/insurance-programme-management
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: mgmt:capability/insurance-programme-management
+    to: mgmt:policy/people-risk-reported-in-aggregate-only
+    type: governed_by
+  - from: mgmt:capability/insurance-programme-management
+    to: mgmt:specification/insurance-programme-management
+    type: documented_by
+  - from: mgmt:capability/insurance-programme-management
+    to: mgmt:contract/insurance-programme-management
+    type: documented_by
+  - from: mgmt:capability/defence-direction
+    to: bss:policy/legal-advice-from-third-party-expert-service
+    type: governed_by
+  - from: mgmt:capability/defence-direction
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: mgmt:capability/defence-direction
+    to: mgmt:specification/defence-direction
+    type: documented_by
+  - from: mgmt:capability/defence-direction
+    to: mgmt:contract/defence-direction
     type: documented_by

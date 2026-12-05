@@ -1,0 +1,303 @@
+# Tool design for the capability "Tax assessment handling" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/tax-assessment-handling, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: nothing is answered to a tax authority from here; nothing goes to Compliance
+# until a person has approved it; a legal hold is asked for through Compliance only.
+
+id: "mgmt:tools/operations/tax-assessment-handling"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/tax-assessment-handling"
+contract: "mgmt:catalog/contract/tax-assessment-handling"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/tax-assessment-handling/propose-assessment-supply"
+    purpose: "Assemble the facts and records asked for in a tax assessment, enquiry or audit, and any need for a legal hold, for the accountable role holder's approval."
+    kind: command
+    when_to_use: >-
+      Use it when a tax authority has raised an assessment, enquiry or audit, the matter is
+      with Compliance as the single point of contact, and facts and records are asked for.
+      An AI agent may assemble them in a session a person is driving.
+    when_not_to_use: >-
+      It sends nothing to Compliance and nothing to the tax authority. Do not use it to
+      answer the tax authority or to request a legal hold from Records management &
+      retention. It makes up nothing a holding subdomain has not supplied.
+    inputs:
+      - fact: "That an assessment is with Compliance"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+        note: "Open: no context-map row carries it to Tax & statutory filings (contract open question 1)."
+      - fact: "What is asked for"
+        from: "mgmt:subdomain/compliance"
+        personal_data: true
+        required: always
+        note: "An input fact, not a request that is approved. Flagged as a precaution."
+      - fact: "A notice received here"
+        from: "external party: tax authorities"
+        personal_data: true
+        required: conditional
+        note: "When a notice reached Tax & statutory filings; it is passed to Compliance and not answered. Open (contract open question 2)."
+      - fact: "Financial records"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: true
+        required: conditional
+        note: "When asked for."
+      - fact: "Payment and expense records"
+        from: "mgmt:subdomain/payables"
+        personal_data: true
+        required: conditional
+        note: "When asked for."
+      - fact: "Billing and sales tax records"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+        required: conditional
+        note: "When asked for."
+    outputs:
+      - fact: "The facts and records assembled, for approval"
+        to: "mgmt:role/financial-controller"
+        personal_data: true
+      - fact: "That something is not done here"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3, 4, 6, 7]
+    errors:
+      - "mgmt.not-ready.tax-assessment-not-with-compliance"
+      - "mgmt.not-ready.tax-records-not-supplied-by-holder"
+      - "mgmt.not-permitted.answer-to-tax-authority-outside-compliance"
+      - "mgmt.not-permitted.legal-hold-request-outside-compliance"
+      - "mgmt.undecided.routine-notice-or-inquiry"
+      - "mgmt.undecided.direct-exchange-with-tax-authority-during-assessment"
+      - "mgmt.undecided.personal-data-in-tax-records-supply"
+      - "mgmt.undecided.jurisdictions-not-listed"
+    permission: "mgmt:permission/tax-assessment-handling/propose-assessment-supply"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+        - "mgmt:role/payables-specialist"
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "That what was assembled is put forward; nothing goes to Compliance on this step."
+    open: true
+    open_note: "How the opening of the matter and what is asked for reach Tax & statutory filings, and what personal data a supply may hold, are open (contract open questions 1 and 7)."
+
+  - id: "mgmt:operation/tax-assessment-handling/approve-assessment-supply"
+    purpose: "Approve the facts and records assembled, or the need for a legal hold, to go to Compliance."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the accountable role has reviewed what was assembled,
+      or the need for a legal hold on the records concerned.
+    when_not_to_use: >-
+      Never called by an AI agent. It is not an answer to the tax authority and it is not
+      the disclosure gate; the response is Compliance's.
+    inputs:
+      - fact: "The facts and records assembled, for approval"
+        from: "mgmt:subdomain/tax-statutory-filings"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The approval or the decline"
+        to: "mgmt:subdomain/tax-statutory-filings"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2]
+    errors:
+      - "mgmt.not-found.tax-assessment-supply-not-found"
+    permission: "mgmt:permission/tax-assessment-handling/approve-assessment-supply"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "That these facts and records, or this need for a legal hold, may go to Compliance."
+    open: true
+    open_note: "Whether more than the accountable role holder's approval is needed is open (entry open question 7)."
+
+  - id: "mgmt:operation/tax-assessment-handling/decline-assessment-supply"
+    purpose: "Decline the facts and records assembled, or the need for a legal hold."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the accountable role finds that what was assembled must
+      not go to Compliance as it stands.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not end the matter and does not answer the tax
+      authority.
+    inputs:
+      - fact: "The facts and records assembled, for approval"
+        from: "mgmt:subdomain/tax-statutory-filings"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The approval or the decline"
+        to: "mgmt:subdomain/tax-statutory-filings"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2]
+    errors:
+      - "mgmt.declined.tax-facts-and-records-not-approved"
+      - "mgmt.not-found.tax-assessment-supply-not-found"
+    permission: "mgmt:permission/tax-assessment-handling/decline-assessment-supply"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "That what was assembled does not go to Compliance."
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/tax-assessment-handling/hand-over-facts-and-records"
+    purpose: "Supply the approved facts and records for the tax matter to Compliance."
+    kind: command
+    when_to_use: >-
+      Use it once the accountable role holder has approved what was assembled, so that
+      Compliance can use it in the response it leads.
+    when_not_to_use: >-
+      Do not use it for anything unapproved. It sends nothing to the tax authority; only
+      Compliance answers.
+    inputs:
+      - fact: "The approval or the decline"
+        from: "mgmt:role/financial-controller"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Facts and records for a government inquiry"
+        to: "mgmt:subdomain/compliance"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 6, 7]
+    errors:
+      - "mgmt.not-ready.tax-assessment-not-with-compliance"
+      - "mgmt.not-ready.tax-facts-and-records-not-approved"
+      - "mgmt.not-found.tax-assessment-supply-not-found"
+      - "mgmt.undecided.personal-data-in-tax-records-supply"
+      - "mgmt.undecided.contested-tax-assessment-route"
+    permission: "mgmt:permission/tax-assessment-handling/hand-over-facts-and-records"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "The supply approved in approve-assessment-supply; nothing else is supplied."
+    open: true
+    open_note: "What personal data a supply may hold, and the route of a contested assessment, are open (contract open questions 4 and 7)."
+
+  - id: "mgmt:operation/tax-assessment-handling/hand-over-legal-hold-need"
+    purpose: "Make the need for a legal hold on the records concerned known to Compliance."
+    kind: command
+    when_to_use: >-
+      Use it when records concerned in the tax matter need to be preserved and the
+      accountable role holder has approved the need. Compliance then requests the hold.
+    when_not_to_use: >-
+      It requests no hold from Records management & retention and places none. Do not use
+      it to ask for a hold to be lifted; who asks for that is not recorded.
+    inputs:
+      - fact: "The approval or the decline"
+        from: "mgmt:role/financial-controller"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The need for a legal hold"
+        to: "mgmt:subdomain/compliance"
+        personal_data: true
+    preconditions: [1, 4]
+    guarantees: [5]
+    errors:
+      - "mgmt.not-ready.tax-assessment-not-with-compliance"
+      - "mgmt.not-ready.tax-facts-and-records-not-approved"
+      - "mgmt.not-permitted.legal-hold-request-outside-compliance"
+    permission: "mgmt:permission/tax-assessment-handling/hand-over-legal-hold-need"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "That this need for a legal hold is made known to Compliance."
+    open: true
+    open_note: "What the need must state, and who asks for the hold's release, are open (contract open question 5). The personal-data flag is a precaution."
+
+  - id: "mgmt:operation/tax-assessment-handling/read-assessment-supply"
+    purpose: "Read what has been assembled, approved and supplied for a tax matter, and whether the need for a legal hold was made known."
+    kind: query
+    when_to_use: >-
+      Use it to see where the supply for a tax assessment, enquiry or audit stands.
+    when_not_to_use: >-
+      It changes nothing. It does not show Compliance's response or whether a hold is in
+      place; those are held in Compliance and in Records management & retention.
+    inputs:
+      - fact: "That an assessment is with Compliance"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The facts and records assembled, for approval"
+        to: "mgmt:role/financial-controller"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "mgmt.not-found.tax-assessment-supply-not-found"
+    permission: "mgmt:permission/tax-assessment-handling/read-assessment-supply"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+        - "mgmt:role/payables-specialist"
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "mgmt:event/tax-assessment-handling/facts-and-records-for-a-government-inquiry"
+    direction: emits
+    fact: "Facts and records for a government inquiry"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/tax-statutory-filings-to-compliance-facts-and-records-for-a-government-inquiry"
+    counterpart: "mgmt:subdomain/compliance"
+    operation: "mgmt:operation/tax-assessment-handling/hand-over-facts-and-records"
+  - id: "mgmt:event/tax-assessment-handling/need-for-a-legal-hold"
+    direction: emits
+    fact: "The need for a legal hold"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/tax-statutory-filings-to-compliance-the-need-for-a-legal-hold"
+    counterpart: "mgmt:subdomain/compliance"
+    operation: "mgmt:operation/tax-assessment-handling/hand-over-legal-hold-need"
+
+open_questions:
+  - "No operation passes a notice that reached Tax & statutory filings on to Compliance: no context-map row carries it (contract open question 1). Guarantee 4 is upheld by propose-assessment-supply, which answers nothing."
+  - "The Compliance officer is not a caller: what Compliance asks for is an input fact, and no row carries it to Tax & statutory filings."
+  - "No operation asks for a hold to be lifted; who asks is not recorded."
+  - "The personal-data flags are set to true as a precaution where a record may name a person; Data Management & Security has not reviewed them."

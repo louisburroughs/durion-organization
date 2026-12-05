@@ -1546,6 +1546,46 @@ permissions:
   ai_agent: none
   description: Lets the holder record that a member's part in a team decision was handled under Governance's conflict-of-interest rule, or that no stake was found. It never records the team's decision.
   described: true
+- id: mgmt:permission/defence-direction/hand-over-case-direction
+  capability: mgmt:capability/defence-direction
+  kind: command
+  operations:
+  - mgmt:operation/defence-direction/hand-over-case-direction
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/defence-direction/record-counsel-report
+  capability: mgmt:capability/defence-direction
+  kind: command
+  operations:
+  - mgmt:operation/defence-direction/record-counsel-report
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/defence-direction/request-case-support
+  capability: mgmt:capability/defence-direction
+  kind: command
+  operations:
+  - mgmt:operation/defence-direction/request-case-support
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/defence-direction/read-case
+  capability: mgmt:capability/defence-direction
+  kind: query
+  operations:
+  - mgmt:operation/defence-direction/read-case
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/delegated-limit-setting/propose-limits
   capability: mgmt:capability/delegated-limit-setting
   kind: command
@@ -2376,6 +2416,46 @@ permissions:
   ai_agent: none
   description: Lets a person decline a prepared load, so that the HR/payroll system keeps the rates it held. Never given to an AI agent.
   described: true
+- id: mgmt:permission/insurance-programme-management/hand-over-claim-notification
+  capability: mgmt:capability/insurance-programme-management
+  kind: command
+  operations:
+  - mgmt:operation/insurance-programme-management/hand-over-claim-notification
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/insurance-programme-management/record-insurer-answer
+  capability: mgmt:capability/insurance-programme-management
+  kind: command
+  operations:
+  - mgmt:operation/insurance-programme-management/record-insurer-answer
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/insurance-programme-management/record-coverage-in-force
+  capability: mgmt:capability/insurance-programme-management
+  kind: command
+  operations:
+  - mgmt:operation/insurance-programme-management/record-coverage-in-force
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/insurance-programme-management/read-insurance-claim
+  capability: mgmt:capability/insurance-programme-management
+  kind: query
+  operations:
+  - mgmt:operation/insurance-programme-management/read-insurance-claim
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/internal-capability-assessment/read-capability-assessment
   capability: mgmt:capability/internal-capability-assessment
   kind: query
@@ -2756,6 +2836,56 @@ permissions:
   ai_agent: unattended
   description: May see how far the setup of a new employee has got and what it is waiting for.
   described: true
+- id: mgmt:permission/lawsuit-and-claim-intake/propose-claim-record
+  capability: mgmt:capability/lawsuit-and-claim-intake
+  kind: command
+  operations:
+  - mgmt:operation/lawsuit-and-claim-intake/propose-claim-record
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/lawsuit-and-claim-intake/approve-claim-record
+  capability: mgmt:capability/lawsuit-and-claim-intake
+  kind: command
+  operations:
+  - mgmt:operation/lawsuit-and-claim-intake/approve-claim-record
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/lawsuit-and-claim-intake/propose-legal-hold-request
+  capability: mgmt:capability/lawsuit-and-claim-intake
+  kind: command
+  operations:
+  - mgmt:operation/lawsuit-and-claim-intake/propose-legal-hold-request
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/lawsuit-and-claim-intake/approve-legal-hold-request
+  capability: mgmt:capability/lawsuit-and-claim-intake
+  kind: command
+  operations:
+  - mgmt:operation/lawsuit-and-claim-intake/approve-legal-hold-request
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/lawsuit-and-claim-intake/read-claim
+  capability: mgmt:capability/lawsuit-and-claim-intake
+  kind: query
+  operations:
+  - mgmt:operation/lawsuit-and-claim-intake/read-claim
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/leave-administration/record-leave
   capability: mgmt:capability/leave-administration
   kind: command
@@ -3716,6 +3846,56 @@ permissions:
   ai_agent: unattended
   description: Lets the holder see whether a financial period is open or closed.
   described: true
+- id: mgmt:permission/periodic-regulatory-disclosure/hand-over-disclosure-instruction
+  capability: mgmt:capability/periodic-regulatory-disclosure
+  kind: command
+  operations:
+  - mgmt:operation/periodic-regulatory-disclosure/hand-over-disclosure-instruction
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/periodic-regulatory-disclosure/record-prepared-disclosure
+  capability: mgmt:capability/periodic-regulatory-disclosure
+  kind: command
+  operations:
+  - mgmt:operation/periodic-regulatory-disclosure/record-prepared-disclosure
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/periodic-regulatory-disclosure/approve-periodic-disclosure
+  capability: mgmt:capability/periodic-regulatory-disclosure
+  kind: command
+  operations:
+  - mgmt:operation/periodic-regulatory-disclosure/approve-periodic-disclosure
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/periodic-regulatory-disclosure/decline-periodic-disclosure
+  capability: mgmt:capability/periodic-regulatory-disclosure
+  kind: command
+  operations:
+  - mgmt:operation/periodic-regulatory-disclosure/decline-periodic-disclosure
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/periodic-regulatory-disclosure/issue-periodic-disclosure
+  capability: mgmt:capability/periodic-regulatory-disclosure
+  kind: command
+  operations:
+  - mgmt:operation/periodic-regulatory-disclosure/issue-periodic-disclosure
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/pre-employment-background-check/hand-over-check-request
   capability: mgmt:capability/pre-employment-background-check
   kind: command
@@ -4066,6 +4246,36 @@ permissions:
   ai_agent: unattended
   description: Lets the holder see whether a decided credit or refund has been issued; it may show an individual customer.
   described: true
+- id: mgmt:permission/regulator-relationship-management/record-dealing
+  capability: mgmt:capability/regulator-relationship-management
+  kind: command
+  operations:
+  - mgmt:operation/regulator-relationship-management/record-dealing
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/regulator-relationship-management/read-regulator-history
+  capability: mgmt:capability/regulator-relationship-management
+  kind: query
+  operations:
+  - mgmt:operation/regulator-relationship-management/read-regulator-history
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/regulator-relationship-management/list-entries-awaiting-review
+  capability: mgmt:capability/regulator-relationship-management
+  kind: query
+  operations:
+  - mgmt:operation/regulator-relationship-management/list-entries-awaiting-review
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/regulatory-filings-and-inspections/propose-filing
   capability: mgmt:capability/regulatory-filings-and-inspections
   kind: command
@@ -4916,6 +5126,66 @@ permissions:
   ai_agent: unattended
   description: See which supplier risk assessment and exit plan stand as accepted for a vendor, or what they are waiting for.
   described: true
+- id: mgmt:permission/tax-assessment-handling/propose-assessment-supply
+  capability: mgmt:capability/tax-assessment-handling
+  kind: command
+  operations:
+  - mgmt:operation/tax-assessment-handling/propose-assessment-supply
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/tax-assessment-handling/approve-assessment-supply
+  capability: mgmt:capability/tax-assessment-handling
+  kind: command
+  operations:
+  - mgmt:operation/tax-assessment-handling/approve-assessment-supply
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/tax-assessment-handling/decline-assessment-supply
+  capability: mgmt:capability/tax-assessment-handling
+  kind: command
+  operations:
+  - mgmt:operation/tax-assessment-handling/decline-assessment-supply
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/tax-assessment-handling/hand-over-facts-and-records
+  capability: mgmt:capability/tax-assessment-handling
+  kind: command
+  operations:
+  - mgmt:operation/tax-assessment-handling/hand-over-facts-and-records
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/tax-assessment-handling/hand-over-legal-hold-need
+  capability: mgmt:capability/tax-assessment-handling
+  kind: command
+  operations:
+  - mgmt:operation/tax-assessment-handling/hand-over-legal-hold-need
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/tax-assessment-handling/read-assessment-supply
+  capability: mgmt:capability/tax-assessment-handling
+  kind: query
+  operations:
+  - mgmt:operation/tax-assessment-handling/read-assessment-supply
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/team-and-consolidated-bookkeeping/record-book-entry
   capability: mgmt:capability/team-and-consolidated-bookkeeping
   kind: command

@@ -696,6 +696,56 @@ permissions:
   ai_agent: unattended
   description: TODO
   described: false
+- id: pt:permission/customer-environment-closure/propose-environment-closure
+  capability: pt:capability/customer-environment-closure
+  kind: command
+  operations:
+  - pt:operation/customer-environment-closure/propose-environment-closure
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/customer-environment-closure/approve-environment-closure
+  capability: pt:capability/customer-environment-closure
+  kind: command
+  operations:
+  - pt:operation/customer-environment-closure/approve-environment-closure
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/customer-environment-closure/decline-environment-closure
+  capability: pt:capability/customer-environment-closure
+  kind: command
+  operations:
+  - pt:operation/customer-environment-closure/decline-environment-closure
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/customer-environment-closure/record-closure-confirmation
+  capability: pt:capability/customer-environment-closure
+  kind: command
+  operations:
+  - pt:operation/customer-environment-closure/record-closure-confirmation
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/customer-environment-closure/read-environment-closure
+  capability: pt:capability/customer-environment-closure
+  kind: query
+  operations:
+  - pt:operation/customer-environment-closure/read-environment-closure
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/customer-off-boarding/propose-off-boarding-case
   capability: pt:capability/customer-off-boarding
   kind: command
