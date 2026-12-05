@@ -1,0 +1,120 @@
+---
+id: mgmt:catalog/capability/own-deadlock-handling
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/own-deadlock-handling]
+sources:
+  - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/role-map.md
+  - ontologies/business-support/domain-models/domain-map.md
+  - mgmt:catalog/capability/common-consensus-decision-making
+  - mgmt:catalog/contract/common-consensus-decision-making
+  - mgmt:catalog/capability/consensus-decision-making
+  - mgmt:catalog/capability/team-decision-recording
+---
+
+# Own-deadlock handling
+
+Recognizing when the Management Team cannot reach consensus, taking the matter first to Business Support for coaching through it, and, if that does not resolve it, to the CEO or the CTO to decide, by the domain the matter belongs to and its weight.
+
+It handles the Management Team's **own** deadlocks only. A deadlock another team escalates is resolved in Governance ([Escalated deadlock resolution](escalated-deadlock-resolution.md), a separate capability); this capability comes into that journey only when the Management Team itself cannot reach consensus on the matter before it.
+
+## Where it sits
+
+Subdomain **Consensus decisions & escalation**, in the Management Team's **Team Management** domain. A subdomain says where the responsibility sits; it does not act.
+
+The graph relates the capability to two other subdomains:
+
+- **Consensus facilitation & escalation support** (Business Support Team): "support for the steps taken before escalation". The context maps carry it as "Coaching through the Management Team's own deadlocks" (two-way; Management context map and Business Support context map).
+- **Governance** (Strategy & Governance, Management Team): "the operating rules a resolution route would sit in". No context-map row carries it (Open questions, 8).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Management Team consensus facilitator (`mgmt:role/management-consensus-facilitator`). The role is accountable for the route being followed, not for the content of the outcome.
+- **Contributing:** the graph names none for this capability.
+- **In the journeys' stages:** Chief executive officer (`mgmt:role/chief-executive-officer`) and Chief technology officer (`mgmt:role/chief-technology-officer`), who decide a matter coaching has not resolved (`mgmt:journey/mgmt-own-deadlock`, stage 4); Consensus facilitator of the Business Support Team (`bss:role/consensus-facilitator`), who coaches (stage 2, in Business Support's own capability).
+
+## How it is done
+
+Candidate, from the graph: mode **human-only**; provider **in-house**. Reason given there: "Admitting a deadlock, being coached through it and accepting a CEO or CTO decision rest on trust between people."
+
+## Starts when
+
+The Management Team has tried to reach consensus on one of its own decisions and has not reached it (`mgmt:journey/mgmt-own-deadlock`, stage 1; trigger "The Management Team cannot reach consensus on one of its own decisions"). In `mgmt:journey/escalated-deadlock-resolution` that is stage 6, when the team cannot reach consensus on the matter before it; in `mgmt:journey/corporate-strategy-cycle`, stage 5, when it cannot on themes and goals.
+
+When a failed consensus counts as a deadlock is not defined (Open questions, 1).
+
+## Ends when
+
+One of two outcomes (`mgmt:journey/mgmt-own-deadlock`, Outcome):
+
+- the team resolves the matter itself, by consensus, after Business Support's coaching; or
+- the CEO or the CTO has decided the matter.
+
+Recording the outcome is [Team decision recording](team-decision-recording.md) and carrying it out is team work planning, both separate capabilities.
+
+## Exceptions
+
+Settled by a source:
+
+- **Coaching comes first.** The matter goes to Business Support for coaching before it goes to the CEO or the CTO (Management domain map, Consensus decisions & escalation; Decisions from review, "How are the Management Team's own deadlocks resolved?").
+- **A hiring decision comes back as direction.** For a decision to open a vacancy or to select a new member, what the CEO or the CTO decides on the deadlock is direction to the team, not the team's decision: the team must then reach consensus itself, and no vacancy is opened and nobody is handed over for employment on that outcome alone (Decisions from review, 5 December 2026, "When a hiring decision has gone through consensus facilitation and escalation, does the outcome count as the team's own decision?").
+- **Steps taken, never coaching content.** The referral to the CEO or the CTO carries the steps taken only (`mgmt:journey/mgmt-own-deadlock`, stage 3; Business Support domain map, Consensus facilitation & escalation support: "the process history, not the content of coaching").
+- **Never a vote.** A deadlock is not settled by a majority or a tie-breaker inside the team (`pt:catalog/invariant/consensus-not-voting`, extended to the Management Team by its domain map).
+- **Another team's deadlock is not handled here.** It is resolved in Governance (Management context map, "escalated deadlocks in").
+
+Not settled; each is an open question:
+
+- Which matters go to the CEO and which to the CTO, and which count as weighty enough.
+- A deadlock in which the CEO or the CTO is one of the members who disagree, or has a personal stake.
+- For a matter other than a hiring decision, whether what the CEO or the CTO decides stands as the outcome or is direction to the team.
+- The team still cannot reach consensus after direction on a hiring decision.
+
+## Rules it depends on
+
+No new rule is written. The route itself rests on a recorded decision and no policy or invariant in a catalog states it yet (Open questions, 9).
+
+- [Consensus, never voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md) (Product Team, draft; worded for a Product Team, extended to the Management Team by its domain map).
+- [Hiring within corporate procedures](../policies/hiring-within-corporate-procedures.md) (Management Team, draft): a hiring decision stays the team's own.
+- The conflict-of-interest rule set in Governance, applied in [Decision conflict handling](decision-conflict-handling.md); its content is not in a catalog.
+
+## Used by
+
+- `mgmt:journey/escalated-deadlock-resolution`, "Resolving a team's deadlock", stage 6, Resolution of the deadlock by the Management Team.
+- `mgmt:journey/mgmt-own-deadlock`, "Resolving a deadlock in the Management Team", stages 1 (recognition of the deadlock), 3 (check of the steps taken and referral to the CEO or the CTO) and 4 (decision by the CEO or the CTO).
+- `mgmt:journey/corporate-strategy-cycle`, stage 5, Drafting of themes and goals by consensus.
+
+It is also where a Management Team hiring decision without consensus goes ([Consensus decision-making](consensus-decision-making.md), bindings; [common slot contract](../contracts/common-consensus-decision-making.md), guarantee 8).
+
+## Specification
+
+[`../specifications/own-deadlock-handling.feature`](../specifications/own-deadlock-handling.feature)
+
+## Contract
+
+[`../contracts/own-deadlock-handling.md`](../contracts/own-deadlock-handling.md) (draft)
+
+## Personal data
+
+That named members disagree on a matter, and each member's position, are personal data, held in the team's own records in Consensus decisions & escalation. The content of coaching stays with Business Support and never enters this capability's records or the referral. Whether the matter itself involves personal data depends on the matter (for a selection, the candidates, held in Membership & hiring). Nothing about a person is stored in this repository.
+
+## Open questions
+
+1. **When a failed consensus is a deadlock.** No source says how long or how often the team must have tried, or who says so. The same point is open for every team (common consensus contract, open question 2).
+2. **CEO or CTO.** Which domains' matters go to the CEO and which to the CTO is not set, and which matters count as weighty enough is not set (Management domain map, Decisions from review; open question 6 there; gaps at stages 3 and 4 of `mgmt:journey/mgmt-own-deadlock`). Until it is, nothing says which of the two decides a given matter.
+3. **The decider is party to the deadlock.** The CEO and the CTO are in the Management Team. No source says what happens when the one who would decide is among the members who disagree, or has a personal stake in the matter (see [Decision conflict handling](decision-conflict-handling.md), used at the same stage).
+4. **What the decision is, outside hiring.** The decision of 5 December 2026 makes the CEO's or the CTO's decision direction to the team for a hiring decision only. The domain map says "the CEO or the CTO decides" for the rest; whether that outcome stands without the team's consensus is not stated in so many words.
+5. **Still no consensus after direction** on a hiring decision: not recorded (common consensus contract, open question 12).
+6. **When coaching has "not resolved" the matter.** No source says who judges that, or after how long.
+7. **An escalated deadlock the Management Team cannot resolve.** `mgmt:journey/escalated-deadlock-resolution` uses this capability at stage 6, and Escalated deadlock resolution is owned by the CEO role with the CTO contributing. Whether the Management Team resolves an escalated deadlock by its own consensus (so that this route applies when it fails) or the CEO resolves it directly is a question for that capability's entry; if the first, a hiring matter would return to the escalating team as direction either way.
+8. **No context-map row** carries Governance's operating rules for the route to this subdomain, and none carries the referral to the CEO or the CTO if those roles are taken to act in Governance. Business Support's check of the steps taken (Escalation readiness guidance, Escalation process history, stage 3 of `mgmt:journey/mgmt-own-deadlock`) is assumed to travel on the one row "Coaching through the Management Team's own deadlocks"; the row does not say so. No cross-domain contract exists for that row; Business Support is the side that exposes the coaching.
+9. **No rule in a catalog** states the route. A policy could be written from the decision "How are the Management Team's own deadlocks resolved?"; it was not, to avoid fixing wording while questions 2 to 4 are open.
+10. **How the outcome is recorded** when the CEO or the CTO decides is open in [Team decision recording](team-decision-recording.md) (open question 1; `mgmt.undecided.executive-outcome-recording`).
+11. **Law.** Whether Delaware corporate law, or the corporation's own documents, bear on a deadlock among those who run the corporation (United States: Delaware for the entity; Canada would differ) is not in the RAG. No law is stated here.
+12. **Role question, parked:** who holds the Management Team consensus facilitator role, and whether it rotates (Management domain map, open question 7).

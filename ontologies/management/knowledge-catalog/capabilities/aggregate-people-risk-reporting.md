@@ -1,0 +1,95 @@
+---
+id: mgmt:catalog/capability/aggregate-people-risk-reporting
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/aggregate-people-risk-reporting]
+sources:
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/management/knowledge-graph/graph.yaml
+  - mgmt:catalog/policy/people-risk-reported-in-aggregate-only
+  - mgmt:catalog/contract/enterprise-risk-register
+  - mgmt:catalog/contract/workplace-health-and-safety
+  - mgmt:catalog/contract/engagement-measurement
+---
+
+# Aggregate people-risk reporting
+
+Reports aggregate people-risk signals, such as burnout or attrition trends, to enterprise risk without any individual data.
+
+## Where it sits
+
+Organizational well-being subdomain, Human Resources domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) What is reported goes to Enterprise risk (Risk & Compliance domain), which translates it into its risk taxonomy, records it and decides everything about its assessment and treatment; see [Enterprise risk register](enterprise-risk-register.md). The personal data the aggregates are made from stays in the Human Resources subdomain that holds it.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Well-being and safety coordinator (`mgmt:role/well-being-and-safety-coordinator`).
+- Contributing: Employee relations investigator (`mgmt:role/employee-relations-investigator`: aggregate complaint trends, never individual cases); Reward and retention specialist (`mgmt:role/reward-and-retention-specialist`: aggregate retention-risk trends).
+- On the receiving side: Enterprise risk officer (`mgmt:role/enterprise-risk-officer`), accountable for the enterprise risk register.
+- The journey `mgmt:journey/mgmt-key-person-dependency` names the Management Team responsibilities steward at the stage that uses this capability; how a team's own signal reaches this capability is a gap (open question 4).
+
+## How it is done
+
+Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can compile the aggregate report; a person approves each one to confirm no individual can be identified.
+
+## Starts when
+
+Enterprise risk's reporting cycle opens (in `mgmt:journey/enterprise-risk-reporting-cycle`: a reporting period for enterprise risk opens), or a people-risk signal arises that cannot wait (`mgmt:journey/people-risk-reporting`, trigger). What makes a signal one that cannot wait is open.
+
+## Ends when
+
+Enterprise risk holds a current aggregate people-risk picture (`mgmt:journey/people-risk-reporting`, outcome): the approved report has been passed to Enterprise risk for the enterprise risk register.
+
+## Exceptions
+
+Settled by the domain map and the context map:
+
+- A compiled report holds a fact about one person: it is not approved and nothing about the person leaves Human Resources ([people risk is reported in aggregate only](../policies/people-risk-reported-in-aggregate-only.md)).
+- Enterprise risk, or anyone outside Human Resources, asks this capability for a fact about one person: nothing about a person is returned.
+
+Not settled; each is an open question:
+
+- A group is so small that an aggregate could show one person. The level of aggregation is not decided (journey gap).
+- No signal is available for a period, or one of the sources has nothing to give.
+- A signal cannot wait for the cycle.
+- The Well-being and safety coordinator does not approve a report for a reason other than a person being identifiable.
+
+## Rules it depends on
+
+- [People risk is reported in aggregate only](../policies/people-risk-reported-in-aggregate-only.md) (Management Team, draft; written in this run from the domain map and the context map).
+- Management context map, section 2, "All domains → Risk & Compliance: ACL in Risk & Compliance": each domain reports in its own terms and never has to adopt the risk taxonomy. No catalog entry of its own; point 3 of the policy above carries it for people risk.
+- No external constraint is stated. The RAG holds no source on the law that may bear on this reporting (see Open questions, 8).
+
+## Used by
+
+- `mgmt:journey/enterprise-risk-reporting-cycle`, stage 1, "Collection of risk reports from domains and teams".
+- `mgmt:journey/people-risk-reporting`, stage 1, "Compilation of aggregate signals".
+- `mgmt:journey/well-being-programme-cycle`, stage 1, "Reading of engagement and people-risk signals".
+- `mgmt:journey/health-and-safety-report`, stage 5, and `mgmt:journey/health-and-safety-reporting`, stage 4: passing of trends to Enterprise risk.
+- `mgmt:journey/mgmt-key-person-dependency`, stage 5, "Reporting of the aggregate people-risk signal".
+- `tech:journey/advancement-and-transfer-reporting`, stage 3, "Intake by the Management Team".
+
+## Specification
+
+[`../specifications/aggregate-people-risk-reporting.feature`](../specifications/aggregate-people-risk-reporting.feature)
+
+## Contract
+
+[`../contracts/aggregate-people-risk-reporting.md`](../contracts/aggregate-people-risk-reporting.md) (draft). Cross-domain contract for the context-map row: [`../contracts/organizational-well-being-to-enterprise-risk-aggregate-people-risk.md`](../contracts/organizational-well-being-to-enterprise-risk-aggregate-people-risk.md) (draft).
+
+## Open questions
+
+1. The level of aggregation that keeps individuals unidentifiable in a small company is not decided (gap in `mgmt:journey/people-risk-reporting`, stage 1). The same gap is open for engagement signals, take-up of well-being programmes, exit feedback and health and safety trends. Until it is decided, the approving person has no recorded test to apply, and no scenario states one.
+2. Which signals make up people risk. The sources name burnout and attrition trends (graph), health and safety trends (journey map), complaint trends and retention-risk trends (role edges). Whether engagement signals are drawn on is not recorded (engagement measurement contract, open question 6), and nothing says what a report must contain.
+3. How the aggregates reach this capability from the other Human Resources subdomains (Talent retention; Employment & separation). They are inside one domain and may share a model, but whether the contributing subdomains pass aggregates only, or this capability reads their records and aggregates them itself, is not recorded. *Proposed shape:* each contributing subdomain supplies its own trends already in aggregate, as the role edges word them ("aggregate complaint trends, never individual cases").
+4. How a team's own aggregate people-risk signal reaches Enterprise risk alongside Human Resources' reporting is not defined (gap in `mgmt:journey/mgmt-key-person-dependency`, stage 5). It also bears on Business Support's and the Technical Team's team risk reporting, which are capabilities of the same stage of `mgmt:journey/enterprise-risk-reporting-cycle`.
+5. Whether the Technical Team's advancement and transfer outcomes feed this capability, and in what form: whether individual or aggregate outcomes cross from the Technical Team is open (`tech:journey/advancement-and-transfer-reporting`, stage 2; `mgmt.undecided.individual-or-aggregate-outcome`).
+6. How often a report is made, and what makes a signal one that cannot wait. The journey names the reporting cycle and gives no period.
+7. Whether anything comes back to Organizational well-being. `mgmt:journey/enterprise-risk-reporting-cycle`, stage 6, returns risk insight to the reporting domains (risk insight sharing); the context-map row runs one way.
+8. Outside evidence is missing: the US federal and state rules (the states are not listed) and the Canadian rules that bear on passing workforce health, complaint and attrition information inside an employer, including the confidentiality of health information. None is stated here.
+9. Where compiled and approved reports are kept, for how long, and who in Human Resources may read them.
