@@ -376,16 +376,6 @@ permissions:
   ai_agent: with_person
   description: See whether the cost of a planned vacancy fits the Business Support Team's operating budget; no person's pay is involved.
   described: true
-- id: bss:permission/operating-budget-management/record-vacancy-budget-confirmation
-  capability: bss:capability/operating-budget-management
-  kind: command
-  operations:
-  - bss:operation/operating-budget-management/record-vacancy-budget-confirmation
-  personal_data: false
-  approval: false
-  ai_agent: with_person
-  description: Record the budget steward's confirmation of the team budget for a planned vacancy.
-  described: true
 - id: bss:permission/operating-budget-management/propose-budget-change
   capability: bss:capability/operating-budget-management
   kind: command

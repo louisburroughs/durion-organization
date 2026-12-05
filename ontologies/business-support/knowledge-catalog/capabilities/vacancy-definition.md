@@ -18,23 +18,23 @@ sources:
 
 # Vacancy definition
 
-Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. It is the Business Support Team's own-team step between agreeing that it needs a new member and looking for candidates.
+Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. It is the Business Support Team's own-team step between agreeing to open a vacancy and looking for candidates.
 
 ## Where it sits
 
 Subdomain **Membership & hiring**, in the Business Support Team's **Team Management** domain: "Selecting and hiring the team's own members within corporate personnel and budget procedures" (domain map). A subdomain says where the responsibility sits; it does not act.
 
-The graph relates the capability to Talent acquisition in the Management Team ("the corporate hiring procedures and role frameworks the vacancy follows"), to Candidate screening support in People Enablement ("destination of the role's requirements when screening is requested") and to the team's own Team budget & profit-share allocation ("confirmation of the budget for the vacancy").
+The graph relates the capability to Talent acquisition in the Management Team ("the corporate hiring procedures and role frameworks the vacancy follows"), to Candidate screening support in People Enablement ("destination of the role's requirements when screening is requested") and to the team's own Team budget & profit-share allocation ("confirmation of the budget for the vacancy"). That last description is from before the decision of 5 December 2026 (Management domain map, Decisions from review): there is no budget confirmation. What this capability takes from that subdomain is the result of the team's own budget check, and the graph's wording is to be brought into line.
 
 ## Roles
 
 Candidates from the graph; none is agreed.
 
 - **Accountable:** Business Support membership coordinator (`bss:role/bss-membership-coordinator`).
-- **Contributing:** Business Support budget steward (`bss:role/bss-budget-steward`): "Confirmation of the budget for the vacancy".
+- **Contributing:** the graph lists the Business Support budget steward (`bss:role/bss-budget-steward`): "Confirmation of the budget for the vacancy". By the decision of 5 December 2026 no role confirms or approves the budget for a hire, so that contribution no longer holds as worded; the graph edge is to be brought into line.
 - **From the Management Team, in the journey:** People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`), for the hiring procedures and the role and pay frameworks the vacancy follows.
 
-The coordinator is accountable for the vacancy being defined. That the team needs the member, and later who it chooses, are the team's decisions by consensus.
+The coordinator is accountable for the vacancy being defined. Whether to open the vacancy, and later who the team chooses, are the team's decisions by consensus.
 
 ## How it is done
 
@@ -42,7 +42,7 @@ Candidate, from the graph: mode **AI-led and human-approved**, provider **in-hou
 
 ## Starts when
 
-The Business Support Team has agreed by consensus to open a vacancy (`bss:journey/member-hiring`, stage 2) for a staffing need it has identified (stage 1). This capability is stage 3, "Definition of the vacancy and budget confirmation".
+The Business Support Team has identified a staffing need (`bss:journey/member-hiring`, stage 1), its own check has given the result that the planned hire fits its existing operating budget (stage 2), and it has agreed by consensus to open a vacancy (stage 3). This capability is in stage 3, "Consensus on opening a vacancy, and definition of the vacancy", after the consensus.
 
 ## Ends when
 

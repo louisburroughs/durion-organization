@@ -67,7 +67,7 @@ There is no budget condition on the selection or on the hand-over: the budget ch
 | A hand-over is asked for and the team has not selected a candidate by consensus (including on the outcome of consensus facilitation or of an escalation alone) | `pt.not-ready.member-not-selected` | Nobody is handed over (guarantee 3) | Take the selection to the team's consensus decision; an escalation's outcome is direction to the team, not a selection (decision of 5 December 2026) |
 | The hire does not fit corporate personnel and budget procedures | `pt.undecided.hire-outside-corporate-procedures` | Open: the procedures are not defined | Stop and raise the open question (domain map, open question 3) |
 
-The earlier first row (the team has not agreed by consensus that it needs a new member, `pt.not-ready.membership-need-not-agreed`) was removed by the decision of 5 December 2026; the code is withdrawn.
+The earlier first row (the team has not agreed by consensus that it needs a new member) was removed by the decision of 5 December 2026, and its error code is withdrawn from the error vocabulary.
 
 A hire declined at intake on a published condition is the Management Team's error to define (`mgmt:catalog/contract/new-hire-intake`). What this capability does when it comes back is Open.
 

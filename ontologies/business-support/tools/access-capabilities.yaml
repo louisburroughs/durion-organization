@@ -238,7 +238,6 @@ access_capabilities:
   described: true
   permissions:
   - bss:permission/operating-budget-management/check-vacancy-budget-fit
-  - bss:permission/operating-budget-management/record-vacancy-budget-confirmation
   - bss:permission/operating-budget-management/propose-budget-change
   - bss:permission/operating-budget-management/record-agreed-budget-change
   basis: owned_by

@@ -2067,7 +2067,7 @@ nodes:
       mode: ai-assisted
       mode_secondary: [deterministic]
       provider: in-house
-      mode_reason: "Procedure and budget checks are programmable, but a member carries the offer and the conversation with the candidate."
+      mode_reason: "Procedure checks are programmable, but a member deals with the candidate and with the hiring side."
     sources: ["mgmt:catalog/capability/team-hiring-within-procedures", "mgmt:catalog/contract/team-hiring-within-procedures"]
   - id: mgmt:capability/membership-needs-assessment
     type: Capability
@@ -5865,7 +5865,7 @@ nodes:
         - name: "Identification of the membership need"
           of: need
           roles: ["mgmt:role/management-membership-steward", "mgmt:role/management-responsibilities-steward"]
-        - name: "Confirmation that the hire fits the team budget"
+        - name: "Check of the hire against the team budget"
           of: budget
           roles: ["mgmt:role/management-budget-steward", "mgmt:role/management-membership-steward"]
         - name: "Consensus to open, and opening of the search within corporate hiring procedures"
@@ -8337,11 +8337,6 @@ edges:
     type: relates_to
     props:
       role: "publication of hiring procedures; taking-on of selected people"
-  - from: mgmt:capability/team-hiring-within-procedures
-    to: mgmt:subdomain/team-budget
-    type: relates_to
-    props:
-      role: "confirmation that the hire fits the team budget"
   - from: mgmt:capability/membership-needs-assessment
     to: mgmt:subdomain/membership-hiring
     type: part_of
@@ -12279,11 +12274,6 @@ edges:
   - from: mgmt:capability/team-hiring-within-procedures
     to: mgmt:role/management-membership-steward
     type: owned_by
-  - from: mgmt:role/management-budget-steward
-    to: mgmt:capability/team-hiring-within-procedures
-    type: relates_to
-    props:
-      role: "Confirmation of the hire's fit with the team budget"
   - from: mgmt:capability/membership-needs-assessment
     to: mgmt:role/management-membership-steward
     type: owned_by

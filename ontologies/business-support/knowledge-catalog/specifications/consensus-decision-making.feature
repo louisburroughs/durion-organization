@@ -4,11 +4,25 @@
 # capability: bss:capability/consensus-decision-making
 # rules: pt:catalog/invariant/consensus-not-voting (as the Business Support domain map and the operating model extend it to this team)
 # sources: ontologies/business-support/domain-models/domain-map.md (Team Management: "Consensus decisions & escalation", "Membership & hiring");
-#          ontologies/business-support/domain-models/journey-map.md ("Hiring a Business Support Team member", stages 2 and 6);
+#          ontologies/business-support/domain-models/journey-map.md ("Hiring a Business Support Team member", stages 3 and 6);
+#          ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026);
+#          mgmt:catalog/specification/common-consensus-decision-making (the common version);
 #          mgmt:rag/organizational-operating-model, section "Consensus, not voting" (evidence, working draft)
 # Not specified because undecided: what counts as consensus; who must take part; criteria for persistent deadlock;
-#          facilitation of the team's own decisions by its own Coaching & Advice domain; a member's personal stake.
+#          facilitation of the team's own decisions on matters other than hiring; a member's personal stake.
 #          See Open questions in capabilities/consensus-decision-making.md.
+# Decided 5 December 2026: the need is not a consensus decision of its own; the only consensus before selection
+#          is the consensus to open the vacancy, after the budget check.
+# Decided 5 December 2026: the consensus to open a vacancy can only be taken on a result of "fits" from the team's own
+#          budget check; a result of "does not fit" stops the vacancy. What the team does next is not specified (undecided).
+# Decided 5 December 2026: a hiring decision (to open the vacancy, or to select a candidate) that the team cannot reach
+#          by consensus goes the same route as a Product Team's: Business Support's consensus facilitation first, then
+#          escalation to the Management Team (Governance). Not specified because undecided: how facilitation and
+#          escalation work, the criteria for persistent deadlock, and (parked) that Business Support would be
+#          facilitating its own disagreement.
+# Decided 5 December 2026: the outcome of consensus facilitation and escalation is not the team's own decision; it only
+#          returns the matter to the team. Not specified because undecided: what happens if the team still cannot
+#          reach consensus.
 Feature: Consensus decision-making
   Making the Business Support Team's own collective decisions by consensus of its members.
 
@@ -34,11 +48,44 @@ Feature: Consensus decision-making
     Then the unresolved issue goes to the Management Team
     And the matter is still not a decision of the team
 
+  # Decision of 5 December 2026 (Management domain map, Decisions from review).
+  Scenario: A hiring decision without consensus goes to consensus facilitation first, then to the Management Team
+    Given the matter is opening a vacancy or the selection of a candidate
+    And the team has not reached consensus on it
+    When the team cannot settle the matter on its own
+    Then the matter goes first to the Business Support Team's consensus facilitation
+    And a matter that stays unresolved after that is escalated to the Management Team
+    And the matter is still not a decision of the team
+    And no vacancy is opened and no candidate is selected on it
+
+  # Decision of 5 December 2026 (Management domain map, Decisions from review): "When a hiring decision has gone through
+  # consensus facilitation and escalation, does the outcome count as the team's own decision?"
+  Scenario: The outcome of an escalation returns a hiring decision to the team
+    Given the matter is opening a vacancy or the selection of a candidate
+    And the team has not reached consensus on it
+    And the matter has gone through consensus facilitation and escalation
+    When the escalation gives its direction
+    Then the matter returns to the team
+    And the direction is not a decision of the team
+    And no vacancy is opened and no candidate is selected on the outcome of the escalation alone
+    And the matter is a decision of the team only when the team itself reaches consensus on it
+
   Scenario: The team agrees by consensus to open a vacancy
-    Given a staffing need has been put to the team
-    When the team reaches consensus on opening a vacancy
+    Given a staffing need has been stated
+    And the team knows the result of the check of the planned hire against its budget
+    And that result is that the planned hire fits the team's existing operating budget
+    When the team reaches consensus on opening a vacancy for it
     Then opening the vacancy is a decision of the team
-    And no vacancy is defined while consensus is not reached
+    And no vacancy is defined or opened while consensus is not reached
+
+  # Decision of 5 December 2026 (Management domain map, Decisions from review).
+  Scenario: The team cannot agree to open a vacancy for a hire that does not fit its budget
+    Given a staffing need has been stated
+    And the result of the team's own check is that the planned hire does not fit the team's existing operating budget
+    When opening a vacancy for it is brought to the team
+    Then opening the vacancy is not a decision of the team
+    And the members' agreement to open it anyway does not make it one
+    And no vacancy is defined or opened
 
   Scenario: The team selects a candidate by consensus
     Given the team has candidates for its vacancy
