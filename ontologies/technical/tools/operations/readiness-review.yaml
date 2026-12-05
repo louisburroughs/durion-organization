@@ -1,0 +1,191 @@
+# Tool design for the capability "Readiness review". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/readiness-review, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here decides an advancement or a transfer, or lists, selects or moves a member.
+
+id: "tech:tools/operations/readiness-review"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/readiness-review"
+contract: "tech:catalog/contract/readiness-review"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/readiness-review/record-mentoring-evidence"
+    purpose: "Record the Mentor's evidence of a member's growth through mentoring, for a readiness review."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Mentor role gives the evidence a readiness review is to rest on.
+    when_not_to_use: >-
+      It is not a judgement of readiness and makes nobody a ready member. Do not use it to revise the
+      member's development plan; that sits in Development planning.
+    inputs:
+      - fact: "Evidence of the member's growth through mentoring"
+        from: "tech:role/mentor"
+        personal_data: true
+        required: always
+        note: "Open: what the evidence holds (entry, open question 7)."
+      - fact: "That a review is asked for"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Open: who may ask for a review, and when (contract open question 3)."
+    outputs:
+      - fact: "Evidence of the member's growth through mentoring"
+        to: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [2, 4]
+    errors:
+      - "tech.undecided.readiness-review-conduct-not-defined"
+      - "tech.withdrawn.person-left-during-development"
+    permission: "tech:permission/readiness-review/record-mentoring-evidence"
+    callers:
+      roles:
+        - "tech:role/mentor"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who may ask for a review and what the evidence holds are open (contract open question 3; entry, open question 7)."
+
+  - id: "tech:operation/readiness-review/check-evidence-against-criteria"
+    purpose: "Set the Mentor's evidence against the published criteria, for the Capability assessor to judge."
+    kind: query
+    when_to_use: >-
+      Use it to assemble what the evidence shows for each published criterion before the judgement.
+      An AI agent may prepare it in a session a person is driving.
+    when_not_to_use: >-
+      It changes nothing and gives no finding: what it returns is not a judgement of readiness, however
+      complete it looks. Do not use it where no criteria are published.
+    inputs:
+      - fact: "The published criteria"
+        from: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: false
+        required: always
+        note: "Open: no criteria have a catalog entry (contract open question 1)."
+      - fact: "Evidence of the member's growth through mentoring"
+        from: "tech:subdomain/mentoring-skill-growth"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "Evidence set against the criteria"
+        to: "tech:role/capability-assessor"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [2, 5]
+    errors:
+      - "tech.not-found.advancement-criteria-not-published"
+      - "tech.not-ready.mentoring-evidence-not-given"
+    permission: "tech:permission/readiness-review/check-evidence-against-criteria"
+    callers:
+      roles:
+        - "tech:role/capability-assessor"
+        - "tech:role/mentor"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether transfer has criteria of its own is open (contract open question 2)."
+
+  - id: "tech:operation/readiness-review/record-readiness-finding"
+    purpose: "Record the Capability assessor's judgement that a member is ready, or not ready, to advance or to transfer."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Capability assessor role has judged the member against the
+      published criteria on the Mentor's evidence.
+    when_not_to_use: >-
+      Never called by an AI agent: the judgement is a person's. It decides no advancement and no
+      transfer and lists nobody for selection; a listing sits in Transfer candidate availability.
+    inputs:
+      - fact: "Evidence set against the criteria"
+        from: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: true
+        required: always
+      - fact: "The published criteria"
+        from: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: false
+        required: always
+      - fact: "The member's part"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "Open: what part the member concerned takes (contract open question 3)."
+    outputs:
+      - fact: "The readiness finding"
+        to: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: true
+      - fact: "Readiness evidence for the selecting team"
+        to: "tech:role/capability-assessor"
+        personal_data: true
+      - fact: "The finding, for an advancement"
+        to: "open"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "tech.not-found.advancement-criteria-not-published"
+      - "tech.not-ready.mentoring-evidence-not-given"
+      - "tech.declined.outside-readiness-review"
+      - "tech.undecided.readiness-finding-disputed"
+      - "tech.undecided.readiness-review-conduct-not-defined"
+      - "tech.withdrawn.person-left-during-development"
+    permission: "tech:permission/readiness-review/record-readiness-finding"
+    callers:
+      roles:
+        - "tech:role/capability-assessor"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who else takes part in the judgement, what follows a disputed finding and where a finding of ready to advance goes are open (contract open questions 3 to 5)."
+
+  - id: "tech:operation/readiness-review/read-readiness-finding"
+    purpose: "Read whether a member has been found ready, or not ready, to advance or to transfer."
+    kind: query
+    when_to_use: >-
+      Use it when a ready member is to be made available for selection, or when the member's path is
+      reviewed with the member and the Mentor.
+    when_not_to_use: >-
+      It never returns assembled evidence as a finding. It is not for a receiving team: what a team is
+      shown about a member is the confirmed profile in Transfer candidate availability.
+    inputs:
+      - fact: "Whose finding is asked for"
+        from: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The readiness finding"
+        to: "tech:role/talent-pathway-steward"
+        personal_data: true
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "tech.not-found.no-readiness-finding"
+      - "tech.not-ready.readiness-not-judged-by-assessor"
+    permission: "tech:permission/readiness-review/read-readiness-finding"
+    callers:
+      roles:
+        - "tech:role/capability-assessor"
+        - "tech:role/talent-pathway-steward"
+        - "tech:role/mentor"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How long a finding stands, and who else may read it, is not recorded (contract open question 4)."
+
+events: []
+
+open_questions:
+  - "No event is defined: the context-map row 'readiness' runs between two subdomains of Talent Development, which may share a model, so no cross-domain contract exists or is needed."
+  - "No operation can give a finding today: no advancement and transfer criteria are published (contract open question 1)."
+  - "No role exists in a graph for the member concerned, so the member's part is an input fact with no caller, and no operation lets a member ask for a review or dispute a finding."
+  - "Nothing passes to the Management Team: mgmt:journey/pay-change-after-advancement stage 1 uses the capability, and no context-map row carries a readiness finding (contract open question 6)."
+  - "No operation ends or renews a finding (contract open question 4)."
+  - "No review of the personal-data flags by Data Management & Security has been done."
