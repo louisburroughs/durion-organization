@@ -48,6 +48,17 @@ Feature: Vacancy definition (common)
     Then no role description is put forward
     And no vacancy is opened
 
+  # Decision of 5 December 2026 (Management domain map, Decisions from review): "When a hiring decision has gone through
+  # consensus facilitation and escalation, does the outcome count as the team's own decision?"
+  Scenario: No vacancy is opened on the outcome of an escalation alone
+    Given the team has not agreed by consensus to open a vacancy
+    And the matter has gone through consensus facilitation and escalation
+    And the escalation has given its direction
+    When a vacancy is to be defined for the need
+    Then no role description is put forward
+    And no vacancy is opened
+    And the vacancy can be opened only when the team itself has agreed by consensus to open it
+
   Scenario: A role description is not put forward until it is approved
     Given the team has agreed by consensus to open a vacancy
     And a role description has been drafted from the need

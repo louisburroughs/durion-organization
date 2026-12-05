@@ -10,8 +10,12 @@
 #          abstract and concrete journeys, 4 and 5 December 2026)
 # A slot: written once for "the team"; each team's filler adds only bindings and recorded differences.
 # Not specified because undecided: a member's personal stake; who interviews; lawful selection criteria and what AI may
-#          do; how facilitation and escalation work and what their outcome yields; whether the team may keep looking
-#          instead. See the entry's Differences and Open questions.
+#          do; how facilitation and escalation work; what happens if the team still cannot reach consensus after the
+#          matter has returned to it; whether the team may keep looking instead. See the entry's Differences and Open
+#          questions.
+# Decided 5 December 2026: the outcome of consensus facilitation and escalation is not the team's selection; it only
+#          returns the matter to the team as direction, and the team must then reach consensus itself. For the Management
+#          Team's own hires, what the CEO or the CTO decides on the team's deadlock is direction to the team.
 # Decided 5 December 2026: a selection a team other than a Product Team cannot reach by consensus goes the same route as
 #          a Product Team's: Business Support's consensus facilitation first, then escalation to the Management Team.
 #          For the Management Team's own hires the earlier decision on its own deadlocks stands. Parked, not decided:
@@ -54,14 +58,29 @@ Feature: Member selection (common)
     And no candidate is selected meanwhile
 
   # Management domain map, Decisions from review: "How are the Management Team's own deadlocks resolved?", kept for its
-  # own hires by the decision of 5 December 2026.
+  # own hires by the decision of 5 December 2026; what the CEO or the CTO decides is direction to the team (decision
+  # of 5 December 2026 on the outcome of an escalation).
   Scenario: The Management Team's own selection without consensus goes to coaching, then to the CEO or the CTO
     Given the team is the Management Team
     And the team has interviewed the candidates
     And the team has not reached consensus on any candidate
     When the team cannot settle the selection on its own
     Then the Business Support Team coaches the team through it
-    And if that does not resolve it, the CEO or the CTO decides
+    And if that does not resolve it, the matter goes to the CEO or the CTO
+    And what the CEO or the CTO decides is direction to the team, not the team's selection
+    And the matter returns to the team
+    And no candidate is selected until the team itself reaches consensus
+
+  # Decision of 5 December 2026 (Management domain map, Decisions from review): "When a hiring decision has gone through
+  # consensus facilitation and escalation, does the outcome count as the team's own decision?"
+  Scenario: The outcome of an escalation is not the team's selection
+    Given the team has interviewed the candidates
+    And the team has not reached consensus on any candidate
+    And the selection has gone through consensus facilitation and escalation
+    When the escalation gives its direction
+    Then the matter returns to the team
+    And no candidate is the team's selection on the outcome of the escalation alone
+    And no selection passes to the hand-over for employment until the team itself reaches consensus on a candidate
 
   Scenario: Selection by the team does not offer or employ
     Given the team has selected a candidate by consensus

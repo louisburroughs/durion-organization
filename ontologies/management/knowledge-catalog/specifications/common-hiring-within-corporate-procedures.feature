@@ -14,6 +14,9 @@
 #          a selected person who withdraws; what the team does with its vacancy after a decline.
 #          See the entry's Differences and Open questions.
 # Decided 5 December 2026: no budget confirmation is a condition of the hand-over (the budget check is the team's own).
+# Decided 5 December 2026: the outcome of consensus facilitation and escalation is not the team's selection; it only
+#          returns the matter to the team, and nobody is handed over for employment on it alone. Not specified because
+#          undecided: what happens if the team still cannot reach consensus.
 Feature: Hiring within corporate procedures (common)
   The team hands its selected hire over for employment and follows the corporate hiring procedures.
 
@@ -31,6 +34,16 @@ Feature: Hiring within corporate procedures (common)
     Given the team has not reached consensus on any candidate
     When the hire is to be carried through
     Then no hire is handed over to the Management Team
+
+  # Decision of 5 December 2026 (Management domain map, Decisions from review): "When a hiring decision has gone through
+  # consensus facilitation and escalation, does the outcome count as the team's own decision?"
+  Scenario: Nobody is handed over on the outcome of an escalation alone
+    Given the team has not reached consensus on any candidate
+    And the selection has gone through consensus facilitation and escalation
+    And the escalation has given its direction
+    When the hire is to be carried through
+    Then no hire is handed over to the Management Team
+    And a hire is handed over only when the team itself has reached consensus on a candidate
 
   Scenario: The hand-over does not offer or employ
     Given the team has handed over the person it selected
