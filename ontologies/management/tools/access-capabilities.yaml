@@ -116,18 +116,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/well-being-and-safety-coordinator
-- id: mgmt:access/billing-service-configuration
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/billing-service-configuration/propose-configuration-change
-  - mgmt:permission/billing-service-configuration/approve-configuration-change
-  - mgmt:permission/billing-service-configuration/decline-configuration-change
-  - mgmt:permission/billing-service-configuration/read-billing-configuration
-  basis: owned_by
-  roles:
-  - mgmt:role/billing-operations-specialist
 - id: mgmt:access/board-change-administration
   label: Board change administration
   description: 'Carries a change to the board''s membership from nomination to the register of directors: takes up nominations, has the papers prepared, and approves or declines them.'
@@ -236,9 +224,9 @@ access_capabilities:
   roles:
   - pt:role/profit-participation-steward
 - id: mgmt:access/business-model-development
-  label: TODO
-  description: TODO
-  described: false
+  label: Develop and revise the corporate business model
+  description: Draft a revision of the business model, record an approved one and read the model in force.
+  described: true
   permissions:
   - mgmt:permission/business-model-development/propose-business-model-revision
   - mgmt:permission/business-model-development/record-approved-business-model
@@ -246,6 +234,27 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/chief-executive-officer
+- id: mgmt:access/business-model-reading
+  label: Read the corporate business model
+  description: Read the model in force, to check a change against the rules on who may change it or against the profit participation rules, or to take part in the decision.
+  described: true
+  permissions:
+  - mgmt:permission/business-model-development/read-business-model
+  basis: contributes
+  roles:
+  - mgmt:role/governance-rules-steward
+  - mgmt:role/chief-technology-officer
+  - mgmt:role/financial-controller
+- id: mgmt:access/business-model-revision-drafting
+  label: Contribute to a revision of the business model
+  description: Bring the products' and Product Teams' feedback into a drafted revision and read the model in force.
+  described: true
+  permissions:
+  - mgmt:permission/business-model-development/propose-business-model-revision
+  - mgmt:permission/business-model-development/read-business-model
+  basis: contributes
+  roles:
+  - mgmt:role/portfolio-steward
 - id: mgmt:access/capability-assessment-approval
   label: Approving the corporation's capability assessment
   description: Read, put forward, approve or return the corporation's capability assessment before strategy relies on it.
@@ -322,18 +331,15 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/financial-controller
-- id: mgmt:access/central-revenue-collection
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/check-billing-configuration-against-the-finance-system
+  label: Check billing configuration against the finance system
+  description: Read how the billing service is set up, to keep billing data consistent with the separate finance system.
+  described: true
   permissions:
-  - mgmt:permission/central-revenue-collection/record-collected-revenue
-  - mgmt:permission/central-revenue-collection/hand-over-revenue-by-team
-  - mgmt:permission/central-revenue-collection/hand-over-cash-receipts
-  - mgmt:permission/central-revenue-collection/read-collected-revenue
-  basis: owned_by
+  - mgmt:permission/billing-service-configuration/read-billing-configuration
+  basis: contributes
   roles:
-  - mgmt:role/billing-operations-specialist
+  - mgmt:role/financial-controller
 - id: mgmt:access/check-outbound-material-against-obligations
   label: Check outbound material against obligations
   description: 'Run Compliance''s half of the disclosure gate: check material against the published obligations, then clear it or return or stop it.'
@@ -346,6 +352,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/compliance-officer
+- id: mgmt:access/collect-and-attribute-revenue
+  label: Collect and attribute product revenue
+  description: Record the payments collected through the billing service, attribute them to the earning team and pass revenue by team and cash receipts on.
+  described: true
+  permissions:
+  - mgmt:permission/central-revenue-collection/record-collected-revenue
+  - mgmt:permission/central-revenue-collection/hand-over-revenue-by-team
+  - mgmt:permission/central-revenue-collection/hand-over-cash-receipts
+  - mgmt:permission/central-revenue-collection/read-collected-revenue
+  basis: owned_by
+  roles:
+  - mgmt:role/billing-operations-specialist
 - id: mgmt:access/collective-separation-leading
   label: Plan and carry out a collective separation measure
   description: Plan the measure from its cause, record who is affected, check and complete the notices and consultation that apply, and pass the people affected on for the termination decision and final pay.
@@ -378,9 +396,9 @@ access_capabilities:
   roles:
   - mgmt:role/people-and-pay-framework-steward
 - id: mgmt:access/company-benchmarking
-  label: TODO
-  description: TODO
-  described: false
+  label: Benchmark the corporation against other companies
+  description: Compile, approve or return a comparison of the corporation with other companies, and read the approved one.
+  described: true
   permissions:
   - mgmt:permission/company-benchmarking/read-benchmark-comparison
   - mgmt:permission/company-benchmarking/propose-benchmark-comparison
@@ -389,6 +407,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/chief-executive-officer
+- id: mgmt:access/company-benchmarking-contribution
+  label: Contribute to and use a benchmark comparison
+  description: Compile a comparison for approval and read the approved one, for technology practices or for the products and Product Teams.
+  described: true
+  permissions:
+  - mgmt:permission/company-benchmarking/read-benchmark-comparison
+  - mgmt:permission/company-benchmarking/propose-benchmark-comparison
+  basis: contributes
+  roles:
+  - mgmt:role/chief-technology-officer
+  - mgmt:role/portfolio-steward
 - id: mgmt:access/company-card-keeping
   label: Issue, withdraw and reconcile company cards
   description: Prepare, approve or decline a card issue, withdraw a card, and settle and reconcile card spend to its team.
@@ -478,6 +507,18 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - mgmt:role/employee-relations-investigator
+- id: mgmt:access/configure-the-billing-service
+  label: Configure the billing service
+  description: Prepare changes to how the standard billing service is set up, approve or decline them, and read the configuration in effect.
+  described: true
+  permissions:
+  - mgmt:permission/billing-service-configuration/propose-configuration-change
+  - mgmt:permission/billing-service-configuration/approve-configuration-change
+  - mgmt:permission/billing-service-configuration/decline-configuration-change
+  - mgmt:permission/billing-service-configuration/read-billing-configuration
+  basis: owned_by
+  roles:
+  - mgmt:role/billing-operations-specialist
 - id: mgmt:access/contribute-to-investor-reports
   label: Contribute to investor reports
   description: Put the financial statements and the use of capital into a drafted investor report and read the reports that were delivered.
@@ -709,10 +750,32 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/management-consensus-facilitator
+- id: mgmt:access/delegated-limit-drafting
+  label: Contribute to the delegated limits
+  description: Take part in drafting a limit and read the limits in force.
+  described: true
+  permissions:
+  - mgmt:permission/delegated-limit-setting/propose-limits
+  - mgmt:permission/delegated-limit-setting/read-limits
+  basis: contributes
+  roles:
+  - mgmt:role/chief-executive-officer
+- id: mgmt:access/delegated-limit-reading
+  label: Read the delegated limits in force
+  description: Read the limits as set, to give risk or capital input, to take part in the decision or to publish them in the service catalog.
+  described: true
+  permissions:
+  - mgmt:permission/delegated-limit-setting/read-limits
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/chief-technology-officer
+  - mgmt:role/enterprise-risk-officer
+  - mgmt:role/treasurer
+  - bss:role/service-catalog-owner
 - id: mgmt:access/delegated-limit-setting
-  label: TODO
-  description: TODO
-  described: false
+  label: Set the delegated limits
+  description: Draft the limits teams work within, record the limits the Management Team decides and read the limits in force.
+  described: true
   permissions:
   - mgmt:permission/delegated-limit-setting/propose-limits
   - mgmt:permission/delegated-limit-setting/record-decided-limits
@@ -898,10 +961,21 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/reward-and-retention-specialist
-- id: mgmt:access/enterprise-risk-register
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/enterprise-risk-register-contribution
+  label: Contribute to and read the enterprise risk register
+  description: Report control status, continuity and supplier-dependence risks into the register and read it.
+  described: true
+  permissions:
+  - mgmt:permission/enterprise-risk-register/record-risk-report
+  - mgmt:permission/enterprise-risk-register/read-risk-register
+  basis: contributes
+  roles:
+  - mgmt:role/compliance-officer
+  - mgmt:role/continuity-and-emergency-coordinator
+- id: mgmt:access/enterprise-risk-register-keeping
+  label: Keep and review the enterprise risk register
+  description: Take risk reports into the register, read it and review afterwards what was recorded.
+  described: true
   permissions:
   - mgmt:permission/enterprise-risk-register/record-risk-report
   - mgmt:permission/enterprise-risk-register/read-risk-register
@@ -925,6 +999,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/workplace-technology-administrator
+- id: mgmt:access/execute-supplier-payments-in-a-run
+  label: Execute supplier payments in a payment run
+  description: Pay suppliers inside a payment run the Treasurer has scheduled, and see what has been paid.
+  described: true
+  permissions:
+  - mgmt:permission/supplier-payment/issue-supplier-payment
+  - mgmt:permission/supplier-payment/check-supplier-payment
+  basis: contributes
+  roles:
+  - mgmt:role/treasurer
 - id: mgmt:access/executed-ip-assignment-recording
   label: Record executed IP assignments
   description: Keep the corporation's record of approved IP assignments that have been executed, and read the decisions they rest on.
@@ -1022,6 +1106,15 @@ access_capabilities:
   roles:
   - mgmt:role/investor-relations-officer
   - mgmt:role/treasurer
+- id: mgmt:access/follow-a-corporate-purchase-to-payment
+  label: Follow a corporate purchase to payment
+  description: See whether the supplier of an order placed for the corporation has been paid.
+  described: true
+  permissions:
+  - mgmt:permission/supplier-payment/check-supplier-payment
+  basis: contributes
+  roles:
+  - mgmt:role/corporate-buyer
 - id: mgmt:access/follow-compliance-check-of-own-material
   label: Follow the compliance check of material at the gate
   description: See whether material brought to the disclosure gate has passed Compliance's half, before releasing it or combining it with Governance's half.
@@ -1241,6 +1334,39 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/payroll-and-benefits-administrator
+- id: mgmt:access/internal-system-requirements-drafting
+  label: Helping to draft the requirements for an internal system
+  description: Draft the requirements from the state of the current systems, and read them.
+  described: true
+  permissions:
+  - mgmt:permission/workplace-technology-planning/propose-system-requirements
+  - mgmt:permission/workplace-technology-planning/read-system-requirements
+  basis: contributes
+  roles:
+  - mgmt:role/workplace-technology-administrator
+- id: mgmt:access/internal-system-requirements-planning
+  label: Planning the requirements for an internal system
+  description: Draft, approve or decline, and read what is needed from a new or replacement internal system the workplace technology plan calls for.
+  described: true
+  permissions:
+  - mgmt:permission/workplace-technology-planning/propose-system-requirements
+  - mgmt:permission/workplace-technology-planning/approve-system-requirements
+  - mgmt:permission/workplace-technology-planning/decline-system-requirements
+  - mgmt:permission/workplace-technology-planning/read-system-requirements
+  basis: owned_by
+  roles:
+  - mgmt:role/workplace-technology-planner
+- id: mgmt:access/internal-system-requirements-reading
+  label: Reading the requirements for an internal system
+  description: See the approved requirements for an internal system, to source from them or to check them against the owning function's needs.
+  described: true
+  permissions:
+  - mgmt:permission/workplace-technology-planning/read-system-requirements
+  basis: contributes
+  roles:
+  - mgmt:role/corporate-buyer
+  - mgmt:role/payroll-and-benefits-administrator
+  - mgmt:role/financial-controller
 - id: mgmt:access/investment-case-reading
   label: Reading the investment cases
   description: Read the current approved investment cases, to check them against the corporate strategy or to allocate capital on them.
@@ -1645,10 +1771,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/governance-rules-steward
+- id: mgmt:access/organization-ontology-checking
+  label: Run the organization ontology's checks
+  description: Run the repository's checks and read the result.
+  described: true
+  permissions:
+  - mgmt:permission/organization-ontology-stewardship/check-ontology-consistency
+  basis: cross-team-caller
+  roles:
+  - tech:role/ontology-quality-toolsmith
 - id: mgmt:access/organization-ontology-stewardship
-  label: TODO
-  description: TODO
-  described: false
+  label: Steward the organization ontology
+  description: Check, draft, approve and return changes to the organization ontology.
+  described: true
   permissions:
   - mgmt:permission/organization-ontology-stewardship/check-ontology-consistency
   - mgmt:permission/organization-ontology-stewardship/propose-ontology-change
@@ -1657,6 +1792,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/governance-rules-steward
+- id: mgmt:access/organization-ontology-tooling-oversight
+  label: Oversee the repository tooling
+  description: Run the repository's checks and draft changes to the organization ontology and its tooling for approval.
+  described: true
+  permissions:
+  - mgmt:permission/organization-ontology-stewardship/check-ontology-consistency
+  - mgmt:permission/organization-ontology-stewardship/propose-ontology-change
+  basis: contributes
+  roles:
+  - mgmt:role/chief-technology-officer
 - id: mgmt:access/original-tmlu-custody
   label: Holding and supplying original TMLUs for termination cases
   description: Recording that an original TMLU is held in Governance for a termination case and supplying it to Employment & separation for that case.
@@ -1724,6 +1869,17 @@ access_capabilities:
   - bss:role/bss-budget-steward
   - tech:role/team-budget-steward
   - mgmt:role/management-budget-steward
+- id: mgmt:access/owned-risk-reading
+  label: Read the assessment and treatment of a risk one's domain owns
+  description: See how a risk the role's domain owns is assessed, what treatment was agreed and its current state.
+  described: true
+  permissions:
+  - mgmt:permission/risk-assessment-and-treatment/read-risk-assessment
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/portfolio-steward
+  - mgmt:role/treasurer
+  - bss:role/security-risk-architect
 - id: mgmt:access/pay-and-reward-deciding
   label: Decide pay and reward within the published rates
   description: Check a pay against the published rates, prepare a pay and reward decision for an employee, and approve or decline it so that payroll pays only what is decided.
@@ -1748,6 +1904,18 @@ access_capabilities:
   roles:
   - mgmt:role/reward-and-retention-specialist
   - mgmt:role/payroll-and-benefits-administrator
+- id: mgmt:access/pay-the-corporations-suppliers
+  label: Pay the corporation's suppliers
+  description: Supply the corporation's matched invoices as payments due, pay suppliers inside approved payment runs and pass each payment on for recording.
+  described: true
+  permissions:
+  - mgmt:permission/supplier-payment/record-payment-due
+  - mgmt:permission/supplier-payment/issue-supplier-payment
+  - mgmt:permission/supplier-payment/record-payment-made
+  - mgmt:permission/supplier-payment/check-supplier-payment
+  basis: owned_by
+  roles:
+  - mgmt:role/payables-specialist
 - id: mgmt:access/pay-within-published-rates-checking
   label: Check pay against the published rates
   description: See whether a pay for a published role is the published rate, when keeping the frameworks or paying what was decided.
@@ -2001,9 +2169,9 @@ access_capabilities:
   roles:
   - mgmt:role/investor-relations-officer
 - id: mgmt:access/revenue-concentration-monitoring
-  label: TODO
-  description: TODO
-  described: false
+  label: Monitor revenue concentration
+  description: Set the concentration thresholds, have the concentration measured and read the exposure.
+  described: true
   permissions:
   - mgmt:permission/revenue-concentration-monitoring/record-concentration-thresholds
   - mgmt:permission/revenue-concentration-monitoring/record-concentration-measure
@@ -2011,22 +2179,20 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/enterprise-risk-officer
-- id: mgmt:access/risk-appetite-reporting
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/risk-appetite-reporting-reading
+  label: Read the risk appetite reporting for the board's reporting
+  description: Read the approved report of the risk position in Governance, for the board's reporting.
+  described: true
   permissions:
-  - mgmt:permission/risk-appetite-reporting/propose-risk-position-report
-  - mgmt:permission/risk-appetite-reporting/approve-risk-position-report
-  - mgmt:permission/risk-appetite-reporting/decline-risk-position-report
   - mgmt:permission/risk-appetite-reporting/read-risk-appetite-reporting
-  basis: owned_by
+  basis: cross-team-caller
   roles:
-  - mgmt:role/enterprise-risk-officer
-- id: mgmt:access/risk-assessment-and-treatment
-  label: TODO
-  description: TODO
-  described: false
+  - mgmt:role/corporate-secretary
+  - mgmt:role/chief-executive-officer
+- id: mgmt:access/risk-assessment-and-treatment-follow-up
+  label: Assess risks and follow their treatment
+  description: Assess and rank risks in the register, propose and record agreed treatments and follow them up until done.
+  described: true
   permissions:
   - mgmt:permission/risk-assessment-and-treatment/record-risk-assessment
   - mgmt:permission/risk-assessment-and-treatment/propose-risk-treatment
@@ -2036,6 +2202,53 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/enterprise-risk-officer
+- id: mgmt:access/risk-assessment-control-status
+  label: Bring control status to a risk assessment
+  description: Contribute control status to the assessment of a risk and read how it stands.
+  described: true
+  permissions:
+  - mgmt:permission/risk-assessment-and-treatment/record-risk-assessment
+  - mgmt:permission/risk-assessment-and-treatment/read-risk-assessment
+  basis: contributes
+  roles:
+  - mgmt:role/compliance-officer
+- id: mgmt:access/risk-position-report-drafting
+  label: Contribute control status to the risk position report
+  description: Help draft the risk position report with the control status behind it.
+  described: true
+  permissions:
+  - mgmt:permission/risk-appetite-reporting/propose-risk-position-report
+  basis: contributes
+  roles:
+  - mgmt:role/compliance-officer
+- id: mgmt:access/risk-position-reporting
+  label: Report the risk position against the risk appetite
+  description: Draft, approve or decline the report of the aggregate risk position and read what was reported.
+  described: true
+  permissions:
+  - mgmt:permission/risk-appetite-reporting/propose-risk-position-report
+  - mgmt:permission/risk-appetite-reporting/approve-risk-position-report
+  - mgmt:permission/risk-appetite-reporting/decline-risk-position-report
+  - mgmt:permission/risk-appetite-reporting/read-risk-appetite-reporting
+  basis: owned_by
+  roles:
+  - mgmt:role/enterprise-risk-officer
+- id: mgmt:access/risk-reporting-to-enterprise-risk
+  label: Report a risk to Enterprise risk
+  description: Report a risk from one's own domain or team, in its own terms, into the enterprise risk register.
+  described: true
+  permissions:
+  - mgmt:permission/enterprise-risk-register/record-risk-report
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/well-being-and-safety-coordinator
+  - mgmt:role/portfolio-steward
+  - mgmt:role/treasurer
+  - mgmt:role/corporate-buyer
+  - bss:role/security-risk-architect
+  - tech:role/reference-architect
+  - pt:role/team-finance-steward
+  - pt:role/site-reliability-engineer
 - id: mgmt:access/role-competency-drafting
   label: Contribute to drafting role competencies
   description: Read the competencies of published roles and draft new or revised ones in line with reward and advancement signals; cannot approve them.
@@ -2073,17 +2286,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/people-and-pay-framework-steward
-- id: mgmt:access/sanctions-and-export-screening
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/sanctions-and-export-screening/record-party-screening
-  - mgmt:permission/sanctions-and-export-screening/record-match-decision
-  - mgmt:permission/sanctions-and-export-screening/read-screening-result
-  basis: owned_by
-  roles:
-  - mgmt:role/trade-compliance-officer
 - id: mgmt:access/selected-hire-hand-over
   label: Handing over the person a team has selected
   description: Passing the person a team has selected by consensus, and the published role, to the Management Team to be taken on as an employee.
@@ -2231,18 +2433,6 @@ access_capabilities:
   roles:
   - mgmt:role/well-being-and-safety-coordinator
   - mgmt:role/trade-compliance-officer
-- id: mgmt:access/supplier-payment
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/supplier-payment/record-payment-due
-  - mgmt:permission/supplier-payment/issue-supplier-payment
-  - mgmt:permission/supplier-payment/record-payment-made
-  - mgmt:permission/supplier-payment/check-supplier-payment
-  basis: owned_by
-  roles:
-  - mgmt:role/payables-specialist
 - id: mgmt:access/supplier-sourcing
   label: Source and choose suppliers for the corporation
   description: Ask suppliers for offers, compare them, propose a choice, approve or decline it, and see where a choice stands.
@@ -2278,6 +2468,26 @@ access_capabilities:
   - mgmt:role/billing-operations-specialist
   - mgmt:role/payables-specialist
   - mgmt:role/payroll-and-benefits-administrator
+- id: mgmt:access/take-cash-receipts-into-the-cash-plan
+  label: Take cash receipts into the cash plan
+  description: Read the revenue collected and have the cash receipts supplied for the cash forecast.
+  described: true
+  permissions:
+  - mgmt:permission/central-revenue-collection/hand-over-cash-receipts
+  - mgmt:permission/central-revenue-collection/read-collected-revenue
+  basis: contributes
+  roles:
+  - mgmt:role/treasurer
+- id: mgmt:access/take-revenue-by-team-into-the-books
+  label: Take revenue by team into the books
+  description: Read the revenue collected and have revenue by team passed on for recording in each team's books.
+  described: true
+  permissions:
+  - mgmt:permission/central-revenue-collection/hand-over-revenue-by-team
+  - mgmt:permission/central-revenue-collection/read-collected-revenue
+  basis: contributes
+  roles:
+  - mgmt:role/financial-controller
 - id: mgmt:access/team-failure-determination-for-a-case
   label: Team failure determination for a case
   description: 'Reads whether a determination is recorded for a team when a case that may end in termination is referred. Open: whether a determination refers a case at all.'
@@ -2521,6 +2731,28 @@ access_capabilities:
   - tech:role/tmlu-steward
   - pt:role/tmlu-steward
   - mgmt:role/management-responsibilities-steward
+- id: mgmt:access/trade-screening-and-match-decisions
+  label: Screen parties and decide matches
+  description: Screen referred parties under the trade-compliance programme, decide what follows a match and read the screening record.
+  described: true
+  permissions:
+  - mgmt:permission/sanctions-and-export-screening/record-party-screening
+  - mgmt:permission/sanctions-and-export-screening/record-match-decision
+  - mgmt:permission/sanctions-and-export-screening/read-screening-result
+  basis: owned_by
+  roles:
+  - mgmt:role/trade-compliance-officer
+- id: mgmt:access/trade-screening-referral-and-result
+  label: Refer a party for trade screening and read the result
+  description: Refer a prospective customer or a proposed vendor for screening and read the result of one's own referral.
+  described: true
+  permissions:
+  - mgmt:permission/sanctions-and-export-screening/record-party-screening
+  - mgmt:permission/sanctions-and-export-screening/read-screening-result
+  basis: cross-team-caller
+  roles:
+  - pt:role/account-executive
+  - mgmt:role/corporate-buyer
 - id: mgmt:access/transaction-corporate-records
   label: Keeping the corporate record of a sale or transaction
   description: 'The Corporate secretary''s work on a product sale, spin-off or company-level transaction: reading it and recording the decision and the closing or outcome in the corporate records.'
@@ -2739,15 +2971,3 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/workplace-technology-administrator
-- id: mgmt:access/workplace-technology-planning
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/workplace-technology-planning/propose-system-requirements
-  - mgmt:permission/workplace-technology-planning/approve-system-requirements
-  - mgmt:permission/workplace-technology-planning/decline-system-requirements
-  - mgmt:permission/workplace-technology-planning/read-system-requirements
-  basis: owned_by
-  roles:
-  - mgmt:role/workplace-technology-planner

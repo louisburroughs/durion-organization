@@ -456,10 +456,20 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/mentor
-- id: tech:access/shared-vendor-selection
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/shared-vendor-integration-preparation
+  label: Preparing the integration to a selected vendor's service
+  description: Stating integration requirements against the candidates and seeing which vendor was selected, so the integration can be provided.
+  described: true
+  permissions:
+  - tech:permission/shared-vendor-selection/check-vendor-candidates
+  - tech:permission/shared-vendor-selection/read-vendor-selection
+  basis: contributes
+  roles:
+  - tech:role/component-maintainer
+- id: tech:access/shared-vendor-selection-deciding
+  label: Selecting the vendor for a shared component
+  description: Preparing the comparison of candidate vendors, deciding and recording the selection or reselection, handing it over to Procurement for contracting, and withdrawing it if it no longer stands.
+  described: true
   permissions:
   - tech:permission/shared-vendor-selection/check-vendor-candidates
   - tech:permission/shared-vendor-selection/record-vendor-selection
@@ -469,6 +479,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/sourcing-analyst
+- id: tech:access/shared-vendor-selection-reading-for-contracting
+  label: Seeing the selected vendor in order to contract it
+  description: Seeing which vendor the Technical Team selected for a component every product depends on, to take the contract up in Procurement.
+  described: true
+  permissions:
+  - tech:permission/shared-vendor-selection/read-vendor-selection
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/corporate-buyer
 - id: tech:access/steward-tmlu-negotiations
   label: Steward TMLU negotiations
   description: Record that a member's TMLU negotiation with the team has been opened or has concluded, and see its status. Never the content of a TMLU outside the team's own records; no AI agent.
@@ -504,10 +523,21 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/work-coordinator
-- id: tech:access/technical-risk-reporting
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/technical-risk-from-standards-contributing
+  label: Contributing risk seen in standards to the technical risk report
+  description: Seeing the risks found, adding risk that arises from gaps in or exceptions to standards to a drafted report, and reading the approved report to follow it through in proposed standards.
+  described: true
+  permissions:
+  - tech:permission/technical-risk-reporting/list-risks-found-in-decisions
+  - tech:permission/technical-risk-reporting/propose-technical-risk-report
+  - tech:permission/technical-risk-reporting/read-technical-risk-report
+  basis: contributes
+  roles:
+  - tech:role/standards-proposer
+- id: tech:access/technical-risk-report-approving
+  label: Reporting technical risk to the Management Team
+  description: Seeing the risks recorded architecture decisions show, drafting the report, approving it so it reaches Enterprise risk, and reading what was reported.
+  described: true
   permissions:
   - tech:permission/technical-risk-reporting/list-risks-found-in-decisions
   - tech:permission/technical-risk-reporting/propose-technical-risk-report
@@ -516,6 +546,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/reference-architect
+- id: tech:access/technical-risk-report-reading-for-enterprise-risk
+  label: Taking reported technical risk into the enterprise risk register
+  description: Reading the approved technical risk report in order to take the risk into the enterprise risk register and collect risk signals for a review.
+  described: true
+  permissions:
+  - tech:permission/technical-risk-reporting/read-technical-risk-report
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/enterprise-risk-officer
 - id: tech:access/technical-skills-framework-contribution
   label: Contributing to the technical skills framework
   description: Read the framework and draft changes to its skills and levels from mentoring practice or from the advancement and transfer criteria, for the accountable role to approve.

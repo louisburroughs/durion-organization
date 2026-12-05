@@ -8282,6 +8282,209 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["bss:catalog/contract/vendor-selection-guidance"]
+  - id: bss:term/security-risk-assessment
+    type: Concept
+    label: "Security risk assessment"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/risk-rating
+    type: Concept
+    label: "Risk rating"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/recommended-treatment
+    type: Concept
+    label: "Recommended treatment"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/vendor-selection-guidance
+    type: Concept
+    label: "Vendor selection guidance"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/vendors-under-consideration
+    type: Concept
+    label: "Vendors under consideration"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/standing-selection-guidance
+    type: Concept
+    label: "Standing selection guidance"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/obligations-view
+    type: Concept
+    label: "Obligations view"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/change-in-the-law
+    type: Concept
+    label: "Change in the law"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/contract-obligation-advice
+    type: Concept
+    label: "Contract obligation advice"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/signed-contract
+    type: Concept
+    label: "Signed contract"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/outside-service-s-reading-of-a-contract
+    type: Concept
+    label: "Outside service's reading (of a contract)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/data-protection-impact-check
+    type: Concept
+    label: "Data protection impact check"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/compliant-path
+    type: Concept
+    label: "Compliant path"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/sourcing-options
+    type: Concept
+    label: "Sourcing options"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/sourcing-route
+    type: Concept
+    label: "Sourcing route"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/partner-requirements
+    type: Concept
+    label: "Partner requirements"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/vendor-held-for-every-product
+    type: Concept
+    label: "Vendor held for every product"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/vendor-check-result
+    type: Concept
+    label: "Vendor check result"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/escalation-readiness-guidance
+    type: Concept
+    label: "Escalation readiness guidance"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/resolution-step
+    type: Concept
+    label: "Resolution step"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/steps-that-remain
+    type: Concept
+    label: "Steps that remain"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/conflict-coaching
+    type: Concept
+    label: "Conflict coaching"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/neutral-go-between
+    type: Concept
+    label: "Neutral go-between"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/conflict-coach
+    type: Concept
+    label: "Conflict coach"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/access-review
+    type: Concept
+    label: "Access review"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/confirmation-of-need
+    type: Concept
+    label: "Confirmation of need"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/records-disposal
+    type: Concept
+    label: "Records disposal"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/disposal-method
+    type: Concept
+    label: "Disposal method"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/evidence-of-disposal
+    type: Concept
+    label: "Evidence of disposal"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
 
 edges:
   - from: bss:domain/service-management
@@ -21837,3 +22040,319 @@ edges:
   - from: bss:capability/vendor-selection-guidance
     to: bss:contract/vendor-selection-guidance
     type: documented_by
+  - from: bss:capability/security-risk-assessment
+    to: bss:capability/vendor-security-requirements
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Both at stage 2; no source orders them."
+  - from: bss:capability/security-risk-assessment
+    to: bss:capability/vendor-selection-guidance
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Both at stage 2; no source orders them."
+  - from: bss:capability/security-risk-assessment
+    to: pt:capability/outside-service-contracting
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 2 before stage 3; not requires, because no source makes the assessment a condition of contracting."
+  - from: bss:capability/vendor-selection-guidance
+    to: bss:capability/vendor-security-requirements
+    type: requires
+    props:
+      basis: "bss:catalog/contract/vendor-selection-guidance; bss:catalog/contract/security-policy-risk-to-vendor-management-vendor-security-requirements"
+      note: "Precondition 3: security criteria in the guidance are the published vendor security requirements, which only that capability publishes. Conditional: only where the guidance states security criteria."
+  - from: bss:capability/vendor-selection-guidance
+    to: bss:capability/security-risk-assessment
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (pt:journey/outside-service-contracting)"
+      note: "Same stage 2; no source orders them."
+  - from: bss:capability/vendor-selection-guidance
+    to: pt:capability/outside-service-contracting
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (pt:journey/outside-service-contracting); bss:catalog/policy/procurement-advice-is-advisory"
+      note: "Stage 2 before stage 3; the team may choose and contract without the guidance, so not requires."
+  - from: bss:contract/security-policy-risk-to-enterprise-risk-security-risk
+    to: bss:term/risk-rating
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:capability/legal-obligation-tracking
+    to: bss:capability/outside-counsel-engagement
+    type: precedes
+    props:
+      basis: "bss:journey/contract-template-upkeep stages 1 and 2"
+      note: "Stage 1 (collection of changes) before stage 2 (specialist drafting where needed)."
+  - from: bss:capability/legal-obligation-tracking
+    to: bss:capability/contract-template-maintenance
+    type: precedes
+    props:
+      basis: "bss:journey/contract-template-upkeep; Business Support context map, section 1, 'regulatory terms'"
+      note: "Stage 1 before stage 3; the regulatory terms the templates must carry come from the view. Not requires: a review falling due or negotiation experience also starts a revision."
+  - from: bss:capability/legal-obligation-tracking
+    to: bss:capability/privacy-requirements-publication
+    type: precedes
+    props:
+      basis: "bss:journey/contract-template-upkeep; Business Support context map, section 1, 'legal requirements'"
+      note: "Stage 1 before stage 3; legal requirements go to Privacy & data protection. Not requires: which capability hands them over is open in the privacy contract."
+  - from: bss:contract/regulatory-compliance-advisory-to-privacy-data-protection-legal-requirements
+    to: bss:term/legal-requirements-for-privacy
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/regulatory-compliance-advisory-to-privacy-data-protection-legal-requirements
+    to: bss:term/privacy-requirements
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/regulatory-compliance-advisory-to-privacy-data-protection-legal-requirements
+    to: bss:term/third-party-expert-service-legal
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/regulatory-compliance-advisory-to-privacy-data-protection-legal-requirements
+    to: mgmt:term/obligation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:capability/contract-obligation-advice
+    to: bss:capability/ip-assignment-preparation
+    type: precedes
+    props:
+      basis: "bss:journey/contract-ending-on-product-retirement-or-sale stages 3 and 4"
+      note: "Stage 3 before stage 4."
+  - from: bss:capability/contract-ending-and-transfer-support
+    to: pt:capability/product-retirement-execution
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Stages 3 and 4 before stage 6; documents are prepared for the Product Team to carry out. No source says every contract needs one, so not requires."
+  - from: bss:capability/signature-routing
+    to: pt:capability/product-retirement-execution
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Stage 5 before stage 6; mere order."
+  - from: bss:contract/contract-support-to-customer-success-accounts-advice-on-what-a-contract-obliges
+    to: bss:term/team-pricing-limit
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/contract-support-to-customer-success-accounts-advice-on-what-a-contract-obliges
+    to: bss:term/third-party-expert-service-legal
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/contract-support-to-customer-success-accounts-advice-on-what-a-contract-obliges
+    to: bss:term/contract-obligation-advice
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/contract-support-to-customer-success-accounts-advice-on-what-a-contract-obliges
+    to: bss:term/signed-contract
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:capability/data-protection-impact-checks
+    to: bss:capability/recruiting-partner-search
+    type: requires
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (stages 2 and 3)"
+      note: "The partners whose handling of candidate data is checked are the ones the search found (contract precondition 3)."
+  - from: bss:capability/data-protection-impact-checks
+    to: bss:capability/vendor-security-requirements-guidance
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Both at stage 3; no source orders them."
+  - from: bss:capability/data-protection-impact-checks
+    to: bss:capability/vendor-selection-guidance
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Stage 3 before stage 4; not requires, because no source makes the check a condition of choosing."
+  - from: bss:capability/data-protection-impact-checks
+    to: pt:capability/team-vendor-management
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Stage 3 before stage 4 (choice of partner by the team)."
+  - from: bss:capability/service-request-intake
+    to: bss:capability/sourcing-options-advice
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (bss:journey/recruiting-partner-engagement)"
+      note: "Stage 1 before stage 2; the request taken in is for help finding a partner, not for this advice."
+  - from: bss:capability/sourcing-options-advice
+    to: bss:capability/recruiting-partner-search
+    type: requires
+    props:
+      basis: "bss:catalog/contract/sourcing-options-advice; bss:catalog/contract/recruiting-partner-search; context-map row 'partner requirements'"
+      note: "For a recruiting partner, the need is stated only because the search passed the partner requirements to Sourcing & purchasing advice (precondition 2; the search contract's guarantee 2). Same stage 2."
+  - from: bss:capability/sourcing-options-advice
+    to: bss:capability/recruiting-partner-performance-review
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (bss:journey/recruiting-partner-engagement)"
+      note: "Same stage 2; neither needs the other's output."
+  - from: bss:capability/sourcing-options-advice
+    to: bss:capability/vendor-security-requirements-guidance
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (bss:journey/recruiting-partner-engagement)"
+      note: "Stage 2 before stage 3."
+  - from: bss:capability/sourcing-options-advice
+    to: bss:capability/vendor-selection-guidance
+    type: precedes
+    props:
+      basis: "bss:catalog/contract/sourcing-options-advice; context-map row 'vendors chosen'"
+      note: "Stage 2 before stage 4; the hand-over of the vendors under consideration is open and the team may state them itself."
+  - from: bss:capability/recruiting-partner-search
+    to: bss:capability/vendor-security-requirements-guidance
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (bss:journey/recruiting-partner-engagement)"
+      note: "Stage 2 before stage 3; the partners to check come from the search, but a team may name a vendor itself."
+  - from: bss:capability/vendor-security-requirements-guidance
+    to: bss:capability/data-protection-impact-checks
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (bss:journey/recruiting-partner-engagement)"
+      note: "Same stage 3; no source orders them or joins their results."
+  - from: bss:capability/vendor-security-requirements-guidance
+    to: bss:capability/vendor-selection-guidance
+    type: precedes
+    props:
+      basis: "bss:catalog/contract/vendor-security-requirements-guidance; bss:catalog/contract/vendor-selection-guidance"
+      note: "Stage 3 before stage 4; whether the check must come before the choice is open, so not requires."
+  - from: bss:capability/vendor-security-requirements-guidance
+    to: pt:capability/team-vendor-management
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (bss:journey/recruiting-partner-engagement)"
+      note: "Stage 3 before stage 4, the team's choice of partner."
+  - from: bss:capability/recruiting-partner-search
+    to: bss:capability/vendor-selection-guidance
+    type: precedes
+    props:
+      basis: "bss:catalog/contract/vendor-selection-guidance"
+      note: "Stage 2 before stage 4; the fitting partners are the vendors under consideration, but the team may state them itself."
+  - from: bss:capability/vendor-selection-guidance
+    to: pt:capability/team-vendor-management
+    type: parallel_with
+    props:
+      basis: "bss:catalog/contract/vendor-selection-guidance"
+      note: "Same stage 4, the choice of partner by the team."
+  - from: bss:capability/vendor-selection-guidance
+    to: bss:capability/recruiting-partner-engagement-support
+    type: precedes
+    props:
+      basis: "bss:catalog/contract/vendor-selection-guidance; bss:catalog/contract/recruiting-partner-engagement-support"
+      note: "Stage 4 before stage 5; that capability's precondition is the team's choice, which the team makes, not the guidance."
+  - from: bss:capability/signature-routing
+    to: pt:capability/product-purchasing
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Stage 5 before stage 6; mere order."
+  - from: bss:capability/consensus-facilitation
+    to: bss:capability/escalation-readiness-guidance
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md; bss:catalog/contract/escalation-readiness-guidance"
+      note: "Stage 3 before stage 6 of bss:journey/consensus-facilitation; mere order, since a team may ask for the check without having been facilitated."
+  - from: bss:capability/disagreement-mediation
+    to: bss:capability/team-coaching
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; Business Support context map, section 1 (anonymised patterns, both ways)"
+      note: "Both in stage 1 of pt:journey/member-removal; neither produces a precondition of the other."
+  - from: bss:capability/disagreement-mediation
+    to: pt:capability/tmlu-review
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; bss:catalog/contract/disagreement-mediation guarantee 5"
+      note: "Both in stage 1 of pt:journey/member-removal; the team's TMLU review rests on nothing from conflict coaching."
+  - from: bss:capability/disagreement-mediation
+    to: pt:capability/member-removal-from-team
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/member-removal-from-team (input 'That resolution was attempted' is Open)"
+      note: "Stage 1 before stage 2; mere order, because whether resolution must be attempted before a removal is not defined."
+  - from: bss:contract/mediation-conflict-resolution-to-consensus-decisions-escalation-conflict-coaching
+    to: bss:term/conflict-coaching
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/mediation-conflict-resolution-to-consensus-decisions-escalation-conflict-coaching
+    to: bss:term/neutral-go-between
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/mediation-conflict-resolution-to-consensus-decisions-escalation-conflict-coaching
+    to: bss:term/confidentiality-wall
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/mediation-conflict-resolution-to-consensus-decisions-escalation-conflict-coaching
+    to: bss:term/steps-already-taken
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/mediation-conflict-resolution-to-consensus-decisions-escalation-conflict-coaching
+    to: pt:term/removal-from-the-team
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:capability/access-review
+    to: bss:capability/access-provisioning
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; Business Support domain map, Decisions from review, 4 December 2026"
+      note: "The access reviewed at stage 5 is the access granted at stage 3 (contract precondition 3)."
+  - from: bss:capability/access-review
+    to: mgmt:capability/company-software-administration
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Both at stage 5; no source orders them."
+  - from: bss:capability/access-review
+    to: bss:capability/records-disposal
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Stage 5 before stage 6."
+  - from: bss:capability/records-disposal
+    to: bss:capability/retention-schedule-management
+    type: requires
+    props:
+      basis: "bss:catalog/contract/retention-schedule-management guarantee 2; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything"
+      note: "Disposal rests on the published retention period (contract precondition 1)."
+  - from: bss:capability/records-disposal
+    to: mgmt:capability/company-software-administration
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Both at stage 6; no source orders them."
+  - from: bss:capability/records-disposal
+    to: mgmt:capability/renewal-and-licence-tracking
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Both at stage 6; no source orders them."
+  - from: bss:capability/delegated-limits-publication
+    to: mgmt:capability/delegated-limit-setting
+    type: requires
+    props:
+      basis: "bss:catalog/contract/delegated-limits-publication precondition 1; mgmt:catalog/contract/delegated-limit-setting guarantee 2"
+      note: "Publication's precondition 1: the Management Team has set the limit to be published."
+  - from: bss:capability/delegated-limits-publication
+    to: mgmt:capability/organization-ontology-stewardship
+    type: precedes
+    props:
+      basis: "mgmt:journey/delegated-limit-setting stages 5 and 6"
+      note: "Stage 5 comes before stage 6; neither contract takes the other's result as a precondition."

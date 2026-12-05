@@ -32,6 +32,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/access-review
+  terms:
+    en:
+    - Access review
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/access-revocation
   terms:
     en:
@@ -281,10 +290,28 @@ entries:
   documents:
   - bss:contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog
   related: []
+- key: bss:term/change-in-the-law
+  terms:
+    en:
+    - Change in the law
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/coaching-engagement
   terms:
     en:
     - Coaching engagement
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/compliant-path
+  terms:
+    en:
+    - Compliant path
   capabilities: []
   rules: []
   operations: []
@@ -307,7 +334,36 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/mediation-conflict-resolution-to-consensus-decisions-escalation-conflict-coaching
   - bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
+  related: []
+- key: bss:term/confirmation-of-need
+  terms:
+    en:
+    - Confirmation of need
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/conflict-coach
+  terms:
+    en:
+    - Conflict coach
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/conflict-coaching
+  terms:
+    en:
+    - Conflict coaching
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/mediation-conflict-resolution-to-consensus-decisions-escalation-conflict-coaching
   related: []
 - key: bss:term/consensus-facilitation
   terms:
@@ -318,6 +374,16 @@ entries:
   operations: []
   documents:
   - tech:contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated
+  related: []
+- key: bss:term/contract-obligation-advice
+  terms:
+    en:
+    - Contract obligation advice
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/contract-support-to-customer-success-accounts-advice-on-what-a-contract-obliges
   related: []
 - key: bss:term/cost-allocation-method
   terms:
@@ -391,6 +457,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/data-protection-impact-check
+  terms:
+    en:
+    - Data protection impact check
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/deal-facts
   terms:
     en:
@@ -456,6 +531,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/disposal-method
+  terms:
+    en:
+    - Disposal method
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/divergence-of-spending-from-the-budget
   terms:
     en:
@@ -489,6 +573,24 @@ entries:
   terms:
     en:
     - Engaged recruiting partner
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/escalation-readiness-guidance
+  terms:
+    en:
+    - Escalation readiness guidance
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/evidence-of-disposal
+  terms:
+    en:
+    - Evidence of disposal
   capabilities: []
   rules: []
   operations: []
@@ -683,7 +785,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/regulatory-compliance-advisory-to-privacy-data-protection-legal-requirements
   related: []
 - key: bss:term/lifting-of-a-hold
   terms:
@@ -766,6 +869,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/neutral-go-between
+  terms:
+    en:
+    - Neutral go-between
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/mediation-conflict-resolution-to-consensus-decisions-escalation-conflict-coaching
+  related: []
 - key: bss:term/new-employee
   terms:
     en:
@@ -802,6 +915,15 @@ entries:
   terms:
     en:
     - Notice to suspend disposal
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/obligations-view
+  terms:
+    en:
+    - Obligations view
   capabilities: []
   rules: []
   operations: []
@@ -859,7 +981,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - pt:contract/purchasing-outside-services-to-payables-purchases-for-payment
   related: []
 - key: bss:term/outside-coaching-provider
   terms:
@@ -870,10 +993,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/outside-service-s-reading-of-a-contract
+  terms:
+    en:
+    - Outside service's reading (of a contract)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/partner-performance-summary
   terms:
     en:
     - Partner performance summary
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/partner-requirements
+  terms:
+    en:
+    - Partner requirements
   capabilities: []
   rules: []
   operations: []
@@ -1023,6 +1164,7 @@ entries:
   operations: []
   documents:
   - bss:contract/privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements
+  - bss:contract/regulatory-compliance-advisory-to-privacy-data-protection-legal-requirements
   related: []
 - key: bss:term/privileged-access
   terms:
@@ -1122,6 +1264,24 @@ entries:
   terms:
     en:
     - Reasons (a candidate passed)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/recommended-treatment
+  terms:
+    en:
+    - Recommended treatment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/records-disposal
+  terms:
+    en:
+    - Records disposal
   capabilities: []
   rules: []
   operations: []
@@ -1227,6 +1387,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/resolution-step
+  terms:
+    en:
+    - Resolution step
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/retention-period
   terms:
     en:
@@ -1262,6 +1431,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: bss:term/risk-rating
+  terms:
+    en:
+    - Risk rating
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/security-policy-risk-to-enterprise-risk-security-risk
   related: []
 - key: bss:term/role-description
   terms:
@@ -1391,6 +1570,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/security-risk-assessment
+  terms:
+    en:
+    - Security risk assessment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/service-catalog
   terms:
     en:
@@ -1486,6 +1674,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/signed-contract
+  terms:
+    en:
+    - Signed contract
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/contract-support-to-customer-success-accounts-advice-on-what-a-contract-obliges
+  related: []
 - key: bss:term/single-holder-flag
   terms:
     en:
@@ -1508,6 +1706,24 @@ entries:
   terms:
     en:
     - Sourcing and vendor advice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/sourcing-options
+  terms:
+    en:
+    - Sourcing options
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/sourcing-route
+  terms:
+    en:
+    - Sourcing route
   capabilities: []
   rules: []
   operations: []
@@ -1558,10 +1774,29 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/standing-selection-guidance
+  terms:
+    en:
+    - Standing selection guidance
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/steps-already-taken
   terms:
     en:
     - Steps already taken
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/mediation-conflict-resolution-to-consensus-decisions-escalation-conflict-coaching
+  related: []
+- key: bss:term/steps-that-remain
+  terms:
+    en:
+    - Steps that remain
   capabilities: []
   rules: []
   operations: []
@@ -1638,7 +1873,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/contract-support-to-customer-success-accounts-advice-on-what-a-contract-obliges
   related: []
 - key: bss:term/team-s-selection-business-support-team
   terms:
@@ -1666,9 +1902,11 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/contract-support-to-customer-success-accounts-advice-on-what-a-contract-obliges
   - bss:contract/contract-support-to-procurement-contract-drafting-for-shared-vendors
   - bss:contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals
   - bss:contract/intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval
+  - bss:contract/regulatory-compliance-advisory-to-privacy-data-protection-legal-requirements
   related: []
 - key: bss:term/tmlu-commitment
   terms:
@@ -1715,7 +1953,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-screening
   related: []
 - key: bss:term/trade-compliance-terms
   terms:
@@ -1819,6 +2058,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/vendor-check-result
+  terms:
+    en:
+    - Vendor check result
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/vendor-contract-facts
   terms:
     en:
@@ -1828,6 +2076,15 @@ entries:
   operations: []
   documents:
   - bss:contract/sourcing-purchasing-to-contract-support-vendor-contracts
+  related: []
+- key: bss:term/vendor-held-for-every-product
+  terms:
+    en:
+    - Vendor held for every product
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: bss:term/vendor-s-evidence
   terms:
@@ -1847,6 +2104,24 @@ entries:
   operations: []
   documents:
   - bss:contract/security-policy-risk-to-vendor-management-vendor-security-requirements
+  related: []
+- key: bss:term/vendor-selection-guidance
+  terms:
+    en:
+    - Vendor selection guidance
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/vendors-under-consideration
+  terms:
+    en:
+    - Vendors under consideration
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: bss:term/view-of-expected-demand
   terms:

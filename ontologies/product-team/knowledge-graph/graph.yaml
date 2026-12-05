@@ -7611,6 +7611,433 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["pt:catalog/contract/usage-analysis"]
+  - id: pt:term/on-call-duty
+    type: Concept
+    label: "On-call duty"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/on-call-arrangement
+    type: Concept
+    label: "On-call arrangement"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/runbook
+    type: Concept
+    label: "Runbook"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/production-change
+    type: Concept
+    label: "Production change"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/operational-signals
+    type: Concept
+    label: "Operational signals"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/production-access
+    type: Concept
+    label: "Production access"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/continuity-plan
+    type: Concept
+    label: "Continuity plan"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/proposed-continuity-plan
+    type: Concept
+    label: "Proposed continuity plan"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/members-intentions-and-circumstances
+    type: Concept
+    label: "Members' intentions and circumstances"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/continuity-concern
+    type: Concept
+    label: "Continuity concern"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/approved-catalog
+    type: Concept
+    label: "Approved catalog"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/published-language
+    type: Concept
+    label: "Published language"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/catalog-version-history
+    type: Concept
+    label: "Catalog version history"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/version-in-force
+    type: Concept
+    label: "Version in force"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/tie-to-the-catalog-version
+    type: Concept
+    label: "Tie to the catalog version"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/financial-risk-report
+    type: Concept
+    label: "Financial risk report"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/financial-exposure-from-vendor-commitments
+    type: Concept
+    label: "Financial exposure (from vendor commitments)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/product-health
+    type: Concept
+    label: "Product health"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/health-judgement
+    type: Concept
+    label: "Health judgement"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/result-indicators
+    type: Concept
+    label: "Result indicators"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/drafted-assessment
+    type: Concept
+    label: "Drafted assessment"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/team-pricing-limit-as-the-team-uses-it
+    type: Concept
+    label: "Team pricing limit (as the team uses it)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/price-proposal
+    type: Concept
+    label: "Price proposal"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/plan
+    type: Concept
+    label: "Plan"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/plan-definition
+    type: Concept
+    label: "Plan definition"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/billing-setup
+    type: Concept
+    label: "Billing setup"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/proposed-setup
+    type: Concept
+    label: "Proposed setup"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/customer-findings
+    type: Concept
+    label: "Customer findings"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/prepared-data-for-analysis
+    type: Concept
+    label: "Prepared data (for analysis)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/prepared-usage-data
+    type: Concept
+    label: "Prepared usage data"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/product-retirement
+    type: Concept
+    label: "Product retirement"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/retirement-plan
+    type: Concept
+    label: "Retirement plan"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/customer-retirement-notice
+    type: Concept
+    label: "Customer retirement notice"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/data-rules-for-a-retirement
+    type: Concept
+    label: "Data rules (for a retirement)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/retirement-complete
+    type: Concept
+    label: "Retirement complete"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/order-of-the-team
+    type: Concept
+    label: "Order (of the team)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/budget-headroom
+    type: Concept
+    label: "Budget headroom"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/receipt-confirmation
+    type: Concept
+    label: "Receipt confirmation"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/purchase-for-payment-from-a-product-team
+    type: Concept
+    label: "Purchase for payment (from a Product Team)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/prospect
+    type: Concept
+    label: "Prospect"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/screening-referral
+    type: Concept
+    label: "Screening referral"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/screening-result-as-the-team-records-it
+    type: Concept
+    label: "Screening result (as the team records it)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/new-account
+    type: Concept
+    label: "New account"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/subscription-payment-terms
+    type: Concept
+    label: "Subscription payment terms"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/card-on-file
+    type: Concept
+    label: "Card on file"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/prepayment
+    type: Concept
+    label: "Prepayment"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/stopped-service-status
+    type: Concept
+    label: "Stopped-service status"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/subscription
+    type: Concept
+    label: "Subscription"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/agreed-order
+    type: Concept
+    label: "Agreed order"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/subscription-change
+    type: Concept
+    label: "Subscription change"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/plan-rules
+    type: Concept
+    label: "Plan rules"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/billing-data
+    type: Concept
+    label: "Billing data"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/standard-billing-service
+    type: Concept
+    label: "Standard billing service"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/embedded-billing-integration
+    type: Concept
+    label: "Embedded billing integration"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/subscription-order
+    type: Concept
+    label: "Subscription order"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/help-request
+    type: Concept
+    label: "Help request"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/conflict-coaching-and-advice
+    type: Concept
+    label: "Conflict coaching and advice"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/matter-without-consensus
+    type: Concept
+    label: "Matter without consensus"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/review-result
+    type: Concept
+    label: "Review result"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/review-conversation
+    type: Concept
+    label: "Review conversation"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/commitment-comparison
+    type: Concept
+    label: "Commitment comparison"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
 
 edges:
   - from: pt:domain/product-development
@@ -21965,3 +22392,495 @@ edges:
   - from: pt:capability/usage-analysis
     to: pt:contract/usage-analysis
     type: documented_by
+  - from: pt:capability/on-call-and-operating-procedures
+    to: pt:capability/production-infrastructure-operation
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md, Transferring a product to successors or another team"
+      note: "Both in stage 3, Transfer of operation and access; no source shows either using the other's output."
+  - from: pt:capability/product-handover
+    to: pt:capability/on-call-and-operating-procedures
+    type: precedes
+    props:
+      basis: "journey map; pt:catalog/contract/on-call-and-operating-procedures precondition 3"
+      note: "Stages 1 and 2 before stage 3. The precondition is the Management Team's decision, which Product handover does not produce, so not requires."
+  - from: pt:capability/product-handover
+    to: pt:capability/production-infrastructure-operation
+    type: precedes
+    props:
+      basis: "journey map; pt:catalog/contract/production-infrastructure-operation precondition 3"
+      note: "Stages 1 and 2 before stage 3. Mere order."
+  - from: pt:capability/on-call-and-operating-procedures
+    to: pt:capability/customer-contract-register
+    type: precedes
+    props:
+      basis: "journey map"
+      note: "Stage 3 before stage 4. Mere order."
+  - from: pt:capability/on-call-and-operating-procedures
+    to: pt:capability/team-vendor-management
+    type: precedes
+    props:
+      basis: "journey map"
+      note: "Stage 3 before stage 4. Mere order."
+  - from: pt:capability/on-call-and-operating-procedures
+    to: bss:capability/contract-ending-and-transfer-support
+    type: precedes
+    props:
+      basis: "journey map"
+      note: "Stage 3 before stage 4. Mere order."
+  - from: pt:capability/production-infrastructure-operation
+    to: pt:capability/customer-contract-register
+    type: precedes
+    props:
+      basis: "journey map"
+      note: "Stage 3 before stage 4. Mere order."
+  - from: pt:capability/production-infrastructure-operation
+    to: pt:capability/team-vendor-management
+    type: precedes
+    props:
+      basis: "journey map"
+      note: "Stage 3 before stage 4. Mere order; whether provider arrangements pass here or there is open."
+  - from: pt:capability/production-infrastructure-operation
+    to: bss:capability/contract-ending-and-transfer-support
+    type: precedes
+    props:
+      basis: "journey map"
+      note: "Stage 3 before stage 4. Mere order."
+  - from: pt:capability/product-continuity-planning
+    to: pt:capability/product-handover
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Both at stage 1, Planning of the handover; no source shows either using the other's output there."
+  - from: pt:capability/product-continuity-planning
+    to: pt:capability/approved-knowledge-publishing
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 1 before stage 2; mere order."
+  - from: pt:capability/product-continuity-planning
+    to: pt:capability/catalog-version-history
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 1 before stage 2; mere order."
+  - from: pt:capability/approved-knowledge-publishing
+    to: pt:capability/catalog-version-history
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/approved-knowledge-publishing.md; ontologies/product-team/domain-models/journey-map.md"
+      note: "Publishing's precondition 2 (the version of the approved entry is recorded) is produced by Catalog version history. Rests on the order of pt:journey/meaning-approval (stages 5 and 6); pt:journey/product-transfer uses both at stage 2 and states no order."
+  - from: pt:capability/approved-knowledge-publishing
+    to: pt:capability/product-handover
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Both at stage 2 of pt:journey/product-transfer; no source states an order or a dependency."
+  - from: pt:capability/catalog-version-history
+    to: pt:capability/product-handover
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; ontologies/product-team/knowledge-graph/graph.yaml"
+      note: "Both at stage 2 of pt:journey/product-transfer; the Continuity steward contributes 'Completeness of the history for handover'. pt:journey/ontology-handover-readiness puts the history (stage 2) before the hand-over (stage 4), so the steward may prefer precedes."
+  - from: pt:contract/catalog-stewardship-change-control-to-customer-support-grounded-answers
+    to: pt:term/approved-catalog
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/catalog-stewardship-change-control-to-customer-support-grounded-answers
+    to: pt:term/published-language
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/catalog-stewardship-change-control-to-marketing-accurate-positioning
+    to: pt:term/approved-catalog
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/catalog-stewardship-change-control-to-marketing-accurate-positioning
+    to: pt:term/published-language
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/catalog-stewardship-change-control-to-customer-onboarding-education-approved-knowledge
+    to: pt:term/approved-catalog
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/catalog-stewardship-change-control-to-customer-onboarding-education-approved-knowledge
+    to: pt:term/published-language
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:capability/financial-risk-reporting
+    to: mgmt:capability/enterprise-risk-register
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Reviewing the product portfolio, stages 1 and 2); gap in pt:journey/financial-risk-reporting stage 4"
+      note: "Stage 1 before stage 2. Not triggers: no agreed link carries a Product Team's financial risk report."
+  - from: pt:capability/financial-risk-reporting
+    to: pt:capability/product-results-reporting
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Both in stage 1; no source shows either using the other's output."
+  - from: pt:capability/financial-risk-reporting
+    to: pt:capability/product-health-assessment
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Both in stage 1; no source shows either using the other's output."
+  - from: pt:capability/financial-risk-reporting
+    to: bss:capability/product-p-l-reporting
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; pt:catalog/contract/financial-risk-reporting precondition 1"
+      note: "Both in stage 1; the P&L is one of three sources, so not requires."
+  - from: pt:capability/product-health-assessment
+    to: pt:capability/product-results-reporting
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Both at stage 1; both draw on the product's results; no source shows the judgement using the report or travelling in it."
+  - from: pt:capability/product-health-assessment
+    to: pt:capability/financial-risk-reporting
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Both at stage 1; no source shows either using the other's output."
+  - from: pt:capability/product-health-assessment
+    to: bss:capability/product-p-l-reporting
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Both at stage 1; no source shows either using the other's output in this journey."
+  - from: pt:capability/product-health-assessment
+    to: mgmt:capability/investment-case-management
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Stage 1 before stage 3; mere order."
+  - from: pt:capability/product-health-assessment
+    to: mgmt:capability/team-failure-determination
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; mgmt:catalog/policy/team-failure-determination-reserved-to-the-management-team"
+      note: "Stage 1 before stage 5; the determination of failure is left to the Management Team. Mere order."
+  - from: pt:capability/product-health-assessment
+    to: mgmt:capability/product-succession-and-retirement
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Stage 1 before stage 5; the decision is left to the Management Team. Mere order."
+  - from: pt:capability/team-decision-record
+    to: mgmt:capability/billing-service-configuration
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Introducing or changing prices and plans, stages 5 and 6)"
+      note: "Order only: stage 5 (team agreement of prices and plans) before stage 6. No context-map row carries the agreed prices and plans, so no requires."
+  - from: pt:capability/price-setting
+    to: pt:capability/plan-and-subscription-design
+    type: requires
+    props:
+      basis: "pt:catalog/contract/price-setting precondition 1"
+      note: "Prices are proposed for defined plans."
+  - from: pt:capability/price-setting
+    to: bss:capability/delegated-limits-publication
+    type: requires
+    props:
+      basis: "pt:catalog/contract/price-setting precondition 2; pt:catalog/policy/prices-and-plans-within-the-team-pricing-limit"
+      note: "A price can be found within the limit only when the limit is published."
+  - from: pt:capability/price-setting
+    to: bss:capability/pricing-advice
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; bss:catalog/policy/financial-advice-is-advisory"
+      note: "Both are stage 3; advice is given while the proposal is prepared and binds nothing."
+  - from: pt:capability/price-setting
+    to: pt:capability/consensus-decision-making
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "The proposal comes before the team's agreement (stages 3 and 5)."
+  - from: pt:capability/plan-and-subscription-design
+    to: pt:capability/customer-contract-register
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/policy/team-keeps-its-customer-contract-register"
+      note: "Both are stage 2; plan design reads the promised service levels while it designs."
+  - from: pt:capability/customer-analysis
+    to: pt:capability/plan-and-subscription-design
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (stages 1 and 2)"
+      note: "Evidence is gathered before plans are designed; no rule makes findings a condition."
+  - from: pt:capability/usage-analysis
+    to: pt:capability/plan-and-subscription-design
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (stages 1 and 2)"
+      note: "Evidence is gathered before plans are designed; no rule makes insights a condition."
+  - from: pt:capability/plan-and-subscription-design
+    to: pt:capability/consensus-decision-making
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "The draft comes before the team's agreement (stages 2 and 5)."
+  - from: pt:capability/billing-service-configuration
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "pt:catalog/contract/billing-service-configuration precondition 1"
+      note: "Only plans and prices the team has agreed are set up."
+  - from: pt:capability/billing-service-configuration
+    to: pt:capability/billing-integration-operation
+    type: requires
+    props:
+      basis: "graph edge to pt:subdomain/devops; contract precondition 2"
+      note: "The setup is made through the embedded billing integration."
+  - from: pt:capability/billing-service-configuration
+    to: mgmt:capability/billing-service-configuration
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (stage 6 gap)"
+      note: "Both are stage 6 and the split between them is not drawn."
+  - from: pt:capability/subscription-order-handling
+    to: pt:capability/billing-service-configuration
+    type: requires
+    props:
+      basis: "pt:catalog/contract/subscription-order-handling precondition 2"
+      note: "An order is activated only on a plan and price set up in the billing service."
+  - from: pt:capability/billing-service-configuration
+    to: pt:capability/revenue-expectation-forecasting
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 6 before stage 8; the forecast rests on the prices and plans the team set."
+  - from: pt:capability/customer-analysis
+    to: pt:capability/usage-analysis
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Both are stage 1 and neither needs the other."
+  - from: pt:capability/customer-analysis
+    to: pt:capability/market-and-competitor-analysis
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Both are stage 1 and neither needs the other."
+  - from: pt:capability/usage-analysis
+    to: pt:capability/market-and-competitor-analysis
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Both are stage 1 and neither needs the other."
+  - from: pt:contract/business-analytics-to-product-roadmap-improvement-usage-insights
+    to: pt:term/usage-insights
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/business-analytics-to-product-roadmap-improvement-usage-insights
+    to: pt:term/roadmap-agreed-roadmap
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:capability/customer-contract-register
+    to: bss:capability/contract-obligation-advice
+    type: precedes
+    props:
+      basis: "bss:journey/contract-ending-on-product-retirement-or-sale stages 2 and 3; bss:catalog/contract/contract-obligation-advice"
+      note: "Stage 2 (inventory of affected contracts) before stage 3 (analysis). Not requires: a vendor contract comes from the vendor side."
+  - from: pt:capability/team-vendor-management
+    to: bss:capability/contract-obligation-advice
+    type: precedes
+    props:
+      basis: "bss:journey/contract-ending-on-product-retirement-or-sale stages 2 and 3"
+      note: "Stage 2 before stage 3."
+  - from: pt:capability/key-dependency-tracking
+    to: bss:capability/contract-obligation-advice
+    type: precedes
+    props:
+      basis: "bss:journey/contract-ending-on-product-retirement-or-sale stages 2 and 3"
+      note: "Stage 2 before stage 3."
+  - from: pt:capability/product-retirement-execution
+    to: mgmt:capability/product-succession-and-retirement
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/product-retirement-execution.md; mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team"
+      note: "Precondition 1 (the retirement is decided) holds only because that capability produced the decision."
+  - from: pt:capability/product-retirement-execution
+    to: pt:capability/customer-contract-register
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-graph/graph.yaml; journey stage 2"
+      note: "Precondition 2: the contracts to be ended are read from the register (graph edge 'source of the signed contracts to be ended')."
+  - from: pt:capability/team-vendor-management
+    to: pt:capability/product-retirement-execution
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Stage 2 before stage 6; the vendor arrangements ended at switch-off are inventoried there. Mere order."
+  - from: pt:capability/outside-service-contracting
+    to: pt:capability/product-purchasing
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Stage 5 before stage 6; no source says which purchases need a signed contract first."
+  - from: pt:capability/purchase-submission-for-payment
+    to: pt:capability/product-purchasing
+    type: requires
+    props:
+      basis: "pt:catalog/contract/purchase-submission-for-payment precondition 1"
+      note: "The recorded order (precondition 1) exists only because Product purchasing placed it."
+  - from: pt:capability/purchase-submission-for-payment
+    to: bss:capability/application-intake
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Stage 6 before stage 7; mere order."
+  - from: pt:contract/purchasing-outside-services-to-payables-purchases-for-payment
+    to: mgmt:term/purchase-for-payment
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/purchasing-outside-services-to-payables-purchases-for-payment
+    to: bss:term/outside-buying-limit
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/purchasing-outside-services-to-payables-purchases-for-payment
+    to: mgmt:term/supplier
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/purchasing-outside-services-to-payables-purchases-for-payment
+    to: pt:term/receipt-confirmation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:capability/opportunity-management
+    to: pt:capability/lead-generation
+    type: requires
+    props:
+      basis: "pt:catalog/contract/opportunity-management (pt.not-ready.lead-not-handed-over); context map 'leads'"
+      note: "A lead is qualified only once it has been handed to Sales & customer contracts."
+  - from: pt:capability/opportunity-management
+    to: pt:capability/customer-screening-referral
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Winning a customer)"
+      note: "Stage 1 before stage 2; a referral needs a known prospect."
+  - from: pt:capability/customer-screening-referral
+    to: pt:capability/customer-terms-negotiation
+    type: precedes
+    props:
+      basis: "graph description of pt:capability/customer-screening-referral; journey stages 2 and 3"
+      note: "The graph places the referral before terms are agreed; no rule makes the result a condition."
+  - from: pt:capability/new-account-handover
+    to: pt:capability/customer-contract-register
+    type: requires
+    props:
+      basis: "pt:catalog/contract/new-account-handover precondition 2"
+      note: "The agreed terms handed over are read from the confirmed register entry."
+  - from: pt:capability/subscription-order-handling
+    to: pt:capability/new-account-handover
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Winning a customer)"
+      note: "Stage 7 before stage 8; no rule makes an active subscription a condition."
+  - from: pt:capability/payment-terms-and-service-suspension
+    to: pt:capability/subscription-order-handling
+    type: parallel_with
+    props:
+      basis: "pt:catalog/contract/payment-terms-and-service-suspension; pt:catalog/contract/subscription-order-handling guarantee 6"
+      note: "Both are stage 7: terms are set up on an order that has been taken, and the order is activated only with them."
+  - from: pt:capability/payment-terms-and-service-suspension
+    to: pt:capability/billing-integration-operation
+    type: requires
+    props:
+      basis: "graph edge to pt:subdomain/devops; contract precondition 3"
+      note: "The terms are a setting in the billing service, reached through the embedded integration."
+  - from: pt:capability/customer-contract-register
+    to: pt:capability/subscription-order-handling
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Winning a customer)"
+      note: "Stage 6 before stage 7; no rule makes a register entry a condition of activation."
+  - from: pt:capability/subscription-order-handling
+    to: pt:capability/billing-integration-operation
+    type: requires
+    props:
+      basis: "graph edge to pt:subdomain/devops; pt:catalog/contract/subscription-order-handling precondition 4"
+      note: "The order passes through the embedded billing integration."
+  - from: pt:capability/customer-contract-register
+    to: pt:capability/billing-integration-operation
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md, Winning a customer"
+      note: "Stage 6 before stage 7. Mere order."
+  - from: pt:capability/billing-integration-operation
+    to: pt:capability/new-account-handover
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md, Winning a customer"
+      note: "Stage 7 before stage 8. Mere order."
+  - from: pt:contract/sales-customer-contracts-to-customer-success-accounts-new-accounts
+    to: pt:term/new-account
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/sales-customer-contracts-to-customer-success-accounts-new-accounts
+    to: pt:term/agreed-commercial-terms
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/sales-customer-contracts-to-customer-success-accounts-new-accounts
+    to: pt:term/customer-contract-register
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/pricing-subscriptions-to-revenue-collection-billing-operations-billing-data
+    to: pt:term/billing-data
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/pricing-subscriptions-to-revenue-collection-billing-operations-billing-data
+    to: pt:term/subscription
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/pricing-subscriptions-to-revenue-collection-billing-operations-billing-data
+    to: pt:term/subscription-payment-terms
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:capability/consensus-decision-making
+    to: pt:capability/facilitation-and-mediation-requests
+    type: precedes
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/facilitation-and-mediation-requests.md precondition 1; pt:catalog/contract/consensus-decision-making error row for pt.declined.consensus-not-reached"
+      note: "Help is asked for after the team has not reached consensus; only when consensus fails, so not requires or triggers."
+  - from: pt:capability/facilitation-and-mediation-requests
+    to: bss:capability/consensus-facilitation
+    type: triggers
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, 'Facilitating a team's consensus decision'; bss:catalog/contract/consensus-facilitation"
+      note: "The team's request starts the facilitation (journey trigger; bss consensus-facilitation contract precondition 1)."
+  - from: pt:capability/tmlu-review
+    to: pt:capability/member-removal-from-team
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md, 'Removing a member from the team'; pt:catalog/contract/member-removal-from-team (input 'That resolution was attempted' is Open)"
+      note: "Stage 1 before stage 2 of pt:journey/member-removal; mere order, because whether resolution must be attempted before a removal is not defined."
+  - from: pt:capability/tmlu-review
+    to: bss:capability/team-coaching
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; both context maps, row 'coaching'"
+      note: "Same stage, 'with coaching and advice where asked'; neither produces a precondition of the other."
+  - from: pt:capability/tmlu-review
+    to: bss:capability/disagreement-mediation
+    type: parallel_with
+    props:
+      basis: "plan for pt:journey/member-removal, stage 1"
+      note: "Same stage, where the members ask for conflict coaching and advice; neither produces a precondition of the other."

@@ -714,8 +714,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See how candidate vendors for a component every product depends on compare against the stated requirements. Changes nothing and selects nothing.
+  described: true
 - id: tech:permission/shared-vendor-selection/record-vendor-selection
   capability: tech:capability/shared-vendor-selection
   kind: command
@@ -724,8 +724,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record the decision on which vendor every product is to depend on, or on the replacement for a vendor that must be replaced. A person's decision; no AI agent may record it.
+  described: true
 - id: tech:permission/shared-vendor-selection/hand-over-vendor-selection
   capability: tech:capability/shared-vendor-selection
   kind: command
@@ -734,8 +734,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Hand a decided selection over to Procurement so the contract can be drafted, signed and held outside the Technical Team.
+  described: true
 - id: tech:permission/shared-vendor-selection/read-vendor-selection
   capability: tech:capability/shared-vendor-selection
   kind: query
@@ -744,8 +744,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which vendor has been selected for a component every product depends on. Shows no contract and no contract terms.
+  described: true
 - id: tech:permission/shared-vendor-selection/withdraw-vendor-selection
   capability: tech:capability/shared-vendor-selection
   kind: command
@@ -754,8 +754,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that a selection no longer stands before a contract is signed. Ends no contract and decides no exit from a contracted vendor.
+  described: true
 - id: tech:permission/team-work-planning/read-work-plan
   capability: tech:capability/team-work-planning
   kind: query
@@ -804,8 +804,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See which technical risks recorded architecture decisions show and that have not been reported. Changes nothing and reports nothing.
+  described: true
 - id: tech:permission/technical-risk-reporting/propose-technical-risk-report
   capability: tech:capability/technical-risk-reporting
   kind: command
@@ -814,8 +814,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a report of technical risk found in architecture decisions for the Reference architect to approve. Nothing reaches the Management Team from a draft.
+  described: true
 - id: tech:permission/technical-risk-reporting/approve-technical-risk-report
   capability: tech:capability/technical-risk-reporting
   kind: command
@@ -824,8 +824,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted report so the technical risk in it is reported to the Management Team's Enterprise risk. A person's approval; no AI agent may give it.
+  described: true
 - id: tech:permission/technical-risk-reporting/read-technical-risk-report
   capability: tech:capability/technical-risk-reporting
   kind: query
@@ -834,8 +834,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See an approved report of technical risk found in architecture decisions. Never shows an unapproved draft.
+  described: true
 - id: tech:permission/technical-skills-framework/read-skills-framework
   capability: tech:capability/technical-skills-framework
   kind: query

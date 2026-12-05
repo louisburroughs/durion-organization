@@ -59,6 +59,25 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/analysis-of-candidate-vendors
+  terms:
+    en:
+    - Analysis of candidate vendors
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/architecture-decision-record
+  terms:
+    en:
+    - Architecture decision record
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk
+  related: []
 - key: tech:term/assessment-of-a-person
   terms:
     en:
@@ -652,6 +671,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/reselection
+  terms:
+    en:
+    - Reselection
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on
+  related: []
 - key: tech:term/resignation-of-a-team-member
   terms:
     en:
@@ -736,6 +765,26 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/shared-vendor
+  terms:
+    en:
+    - Shared vendor
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on
+  related: []
+- key: tech:term/shared-vendor-selection
+  terms:
+    en:
+    - Shared vendor selection
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on
+  related: []
 - key: tech:term/single-holder-dependency
   terms:
     en:
@@ -789,6 +838,26 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: tech:term/technical-risk
+  terms:
+    en:
+    - Technical risk
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk
+  related: []
+- key: tech:term/technical-risk-report
+  terms:
+    en:
+    - Technical risk report
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk
   related: []
 - key: tech:term/technical-skills-framework
   terms:

@@ -10990,6 +10990,307 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["mgmt:catalog/contract/revenue-concentration-monitoring"]
+  - id: mgmt:term/enterprise-risk-register
+    type: Concept
+    label: "Enterprise risk register"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/risk-report
+    type: Concept
+    label: "Risk report"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/enterprise-risk-taxonomy
+    type: Concept
+    label: "Enterprise risk taxonomy"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/risk-entry
+    type: Concept
+    label: "Risk entry"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/revenue-concentration
+    type: Concept
+    label: "Revenue concentration"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/revenue-concentration-exposure
+    type: Concept
+    label: "Revenue concentration exposure"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/concentration-thresholds
+    type: Concept
+    label: "Concentration thresholds"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/company-benchmarking
+    type: Concept
+    label: "Company benchmarking"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/benchmark-comparison
+    type: Concept
+    label: "Benchmark comparison"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/comparator
+    type: Concept
+    label: "Comparator"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/standard-billing-service
+    type: Concept
+    label: "Standard billing service"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/configuration-change-billing-service
+    type: Concept
+    label: "Configuration change (billing service)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/billing-provider-s-console
+    type: Concept
+    label: "Billing provider's console"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/team-pricing-limit
+    type: Concept
+    label: "Team pricing limit"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/corporate-business-model
+    type: Concept
+    label: "Corporate business model"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/drafted-revision-of-the-business-model
+    type: Concept
+    label: "Drafted revision (of the business model)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/product-business-model
+    type: Concept
+    label: "Product business model"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/trade-screening
+    type: Concept
+    label: "Trade screening"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/referred-party
+    type: Concept
+    label: "Referred party"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/screening-result
+    type: Concept
+    label: "Screening result"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/match
+    type: Concept
+    label: "Match"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/decision-on-a-match
+    type: Concept
+    label: "Decision on a match"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/revenue-by-team
+    type: Concept
+    label: "Revenue by team"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/billing-data
+    type: Concept
+    label: "Billing data"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/collected-payment
+    type: Concept
+    label: "Collected payment"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/matched-invoice
+    type: Concept
+    label: "Matched invoice"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/risk-appetite
+    type: Concept
+    label: "Risk appetite"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/risk-position
+    type: Concept
+    label: "Risk position"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/risk-appetite-reporting
+    type: Concept
+    label: "Risk appetite reporting"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/system-requirements
+    type: Concept
+    label: "System requirements"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/workplace-technology-plan
+    type: Concept
+    label: "Workplace technology plan"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/internal-system
+    type: Concept
+    label: "Internal system"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/owning-function
+    type: Concept
+    label: "Owning function"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/risk-assessment
+    type: Concept
+    label: "Risk assessment"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/risk-treatment
+    type: Concept
+    label: "Risk treatment"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/owning-domain-or-team
+    type: Concept
+    label: "Owning domain or team"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/residual-risk
+    type: Concept
+    label: "Residual risk"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/outside-buying-limit
+    type: Concept
+    label: "Outside-buying limit"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/drafted-limit
+    type: Concept
+    label: "Drafted limit"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/organization-ontology
+    type: Concept
+    label: "Organization ontology"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/decisions-from-review
+    type: Concept
+    label: "Decisions from review"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/drafted-change-to-the-organization-ontology
+    type: Concept
+    label: "Drafted change (to the organization ontology)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/repository-checks
+    type: Concept
+    label: "Repository checks"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -29626,3 +29927,292 @@ edges:
   - from: mgmt:capability/revenue-concentration-monitoring
     to: mgmt:contract/revenue-concentration-monitoring
     type: documented_by
+  - from: mgmt:capability/shared-vendor-contract-ownership
+    to: bss:capability/security-risk-assessment
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 1 (check for an existing corporate vendor contract) before stage 2."
+  - from: mgmt:capability/shared-vendor-contract-ownership
+    to: bss:capability/vendor-selection-guidance
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (pt:journey/outside-service-contracting)"
+      note: "Stage 1 (check for an existing corporate vendor contract) before stage 2; no output of it is a precondition of the guidance."
+  - from: mgmt:capability/corporate-vendor-management
+    to: bss:capability/vendor-selection-guidance
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (pt:journey/outside-service-contracting)"
+      note: "Stage 1 before stage 2."
+  - from: mgmt:capability/shared-vendor-contract-ownership
+    to: tech:capability/shared-vendor-selection
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/shared-vendor-contract-ownership.md; ontologies/technical/knowledge-catalog/contracts/shared-vendor-selection.md"
+      note: "Its contract's precondition 1 (the vendor was selected in the Technical Team's Component sourcing) holds only because of guarantee 2 of the selection contract; its error mgmt.not-ready.shared-vendor-not-selected."
+  - from: mgmt:capability/revenue-concentration-monitoring
+    to: mgmt:capability/enterprise-risk-register
+    type: triggers
+    props:
+      basis: "ontologies/management/knowledge-graph/graph.yaml (description of revenue concentration monitoring); journey stage 2"
+      note: "The measured exposure is fed into the enterprise risk picture."
+  - from: mgmt:capability/enterprise-risk-register
+    to: mgmt:capability/investment-case-management
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Reviewing the product portfolio, stages 2 and 3)"
+      note: "Stage 2 (collection of risk signals) before stage 3 (update of investment cases). No row carries risk signals to Product portfolio management, so not requires."
+  - from: mgmt:capability/company-benchmarking
+    to: mgmt:capability/investment-case-management
+    type: parallel_with
+    props:
+      basis: "mgmt:journey/portfolio-review-cycle stage 3; graph edge of company-benchmarking to Product portfolio management"
+      note: "Both are used in stage 3; no source makes an approved comparison a condition of an investment case."
+  - from: mgmt:capability/billing-service-configuration
+    to: pt:capability/billing-service-configuration
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (stage 6 and its gap)"
+      note: "Both in stage 6; the split between them is not drawn, so no source makes one wait for the other."
+  - from: mgmt:capability/billing-service-configuration
+    to: pt:capability/billing-integration-operation
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (stage 6)"
+      note: "Both in stage 6; no source makes one wait for the other."
+  - from: mgmt:capability/billing-service-configuration
+    to: pt:capability/subscription-order-handling
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (stages 6 and 7)"
+      note: "Order only: stage 6 before stage 7."
+  - from: mgmt:capability/business-model-development
+    to: mgmt:capability/reserved-authority-definition
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/business-model-development precondition 2; graph edge to Governance; journey stage 2"
+      note: "A revision is in force only once those with the right to change the model approve it, and who they are is what reserved authority definition defines."
+  - from: mgmt:capability/business-model-development
+    to: mgmt:capability/profit-participation-rule-setting
+    type: parallel_with
+    props:
+      basis: "mgmt:journey/business-model-revision stage 3"
+      note: "Both are used in stage 3; no source gives an order."
+  - from: mgmt:capability/business-model-development
+    to: mgmt:capability/consensus-decision-making
+    type: precedes
+    props:
+      basis: "mgmt:journey/business-model-revision stages 3 and 4"
+      note: "The revision is drafted (stage 3) before the decision on it (stage 4)."
+  - from: mgmt:capability/business-model-development
+    to: bss:capability/product-p-l-reporting
+    type: parallel_with
+    props:
+      basis: "mgmt:journey/business-model-revision stage 1"
+      note: "Both are used in stage 1; no source gives an order."
+  - from: mgmt:capability/business-model-development
+    to: pt:capability/product-results-reporting
+    type: parallel_with
+    props:
+      basis: "mgmt:journey/business-model-revision stage 1"
+      note: "Both are used in stage 1; no source gives an order."
+  - from: mgmt:capability/above-limit-contract-signature
+    to: pt:capability/product-retirement-execution
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Stage 5 before stage 6; mere order."
+  - from: mgmt:capability/team-purchase-payment
+    to: pt:capability/purchase-submission-for-payment
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/team-purchase-payment precondition 1; context-map row 'purchases for payment'"
+      note: "Payables' precondition 1 (the team passed the purchase on) holds only because of the submission."
+  - from: mgmt:capability/sanctions-and-export-screening
+    to: pt:capability/customer-screening-referral
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Winning a customer, stage 2); pt graph description of the referral; contract precondition 1"
+      note: "For a prospective customer, screening starts only because the team referred the party."
+  - from: mgmt:capability/sanctions-and-export-screening
+    to: pt:capability/customer-terms-negotiation
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Winning a customer, stages 2 and 3)"
+      note: "Stage 2 before stage 3; the referral is made before terms are agreed. No source says negotiation waits for the result, so not requires."
+  - from: mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-screening
+    to: mgmt:term/screening-result
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-screening
+    to: mgmt:term/match
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-screening
+    to: mgmt:term/decision-on-a-match
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-screening
+    to: bss:term/trade-compliance-advice
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/cash-flow-and-treasury-management
+    to: mgmt:capability/central-revenue-collection
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/cash-flow-and-treasury-management.md (Inputs); Management context map, Revenue collection & billing operations to Capital planning"
+      note: "The cash forecast's input 'The cash receipts' is supplied only by central revenue collection (its guarantee 3); both in stage 1."
+  - from: mgmt:capability/central-revenue-collection
+    to: mgmt:capability/team-and-consolidated-bookkeeping
+    type: triggers
+    props:
+      basis: "Management context map, Revenue collection & billing operations to Accounting & financial reporting"
+      note: "Revenue by team is passed on for recording in the team's books; stage 1 to stage 5."
+  - from: mgmt:capability/payment-run-planning
+    to: mgmt:capability/supplier-payment
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/payment-run-planning.md precondition 2; graph, the Payables specialist's contribution"
+      note: "Planning's precondition 2 (payments due supplied) holds for the corporation's invoices only because supplier payment supplied them; stage 2 to stage 3."
+  - from: mgmt:capability/supplier-payment
+    to: mgmt:capability/team-purchase-payment
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Managing cash and releasing payment runs, stage 2)"
+      note: "Both in stage 2; no source makes one wait for the other."
+  - from: mgmt:capability/supplier-payment
+    to: mgmt:capability/employee-expense-reimbursement
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Managing cash and releasing payment runs, stage 2)"
+      note: "Both in stage 2; no source makes one wait for the other."
+  - from: mgmt:capability/supplier-payment
+    to: mgmt:capability/payroll-processing
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Managing cash and releasing payment runs, stage 2)"
+      note: "Both in stage 2; no source makes one wait for the other."
+  - from: mgmt:capability/supplier-payment
+    to: mgmt:capability/team-and-consolidated-bookkeeping
+    type: triggers
+    props:
+      basis: "Management context map, Payables to Accounting & financial reporting"
+      note: "The payment is passed on for recording ('Every payment is recorded'); stage 5."
+  - from: mgmt:capability/cash-flow-and-treasury-management
+    to: mgmt:capability/risk-appetite-reporting
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Managing cash and releasing payment runs, stages 1 and 6); mgmt:catalog/contract/cash-flow-and-treasury-management guarantee 5"
+      note: "Stage 1 before stage 6: the approved forecast shows the shortfall and passes it to Enterprise risk as financial exposure before the position is reported. The report does not depend on a shortfall, so not requires."
+  - from: mgmt:contract/enterprise-risk-to-governance-risk-appetite-reporting
+    to: mgmt:term/risk-appetite
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/enterprise-risk-to-governance-risk-appetite-reporting
+    to: mgmt:term/risk-position
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/enterprise-risk-to-governance-risk-appetite-reporting
+    to: mgmt:term/risk-appetite-reporting
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/hr-payroll-system-configuration
+    to: bss:capability/access-review
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Stage 4 before stage 5."
+  - from: mgmt:capability/finance-system-configuration
+    to: bss:capability/access-review
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Stage 4 before stage 5."
+  - from: mgmt:capability/workplace-technology-planning
+    to: mgmt:capability/vendor-sourcing-and-selection
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Introducing, running and retiring an internal system, stages 1 and 2); mgmt:catalog/contract/vendor-sourcing-and-selection precondition 1"
+      note: "Requirements at stage 1, sourcing and contracting at stage 2. Whether approved system requirements are a condition of sourcing is not recorded, so not 'requires'."
+  - from: mgmt:capability/workplace-technology-planning
+    to: mgmt:capability/hr-payroll-system-configuration
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Introducing, running and retiring an internal system, stage 1)"
+      note: "Same stage 1, 'Requirements with the owning function'."
+  - from: mgmt:capability/workplace-technology-planning
+    to: mgmt:capability/finance-system-configuration
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Introducing, running and retiring an internal system, stage 1)"
+      note: "Same stage 1, 'Requirements with the owning function'."
+  - from: mgmt:capability/risk-assessment-and-treatment
+    to: mgmt:capability/delegated-limit-setting
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Setting and revising delegated limits, stages 2 and 3)"
+      note: "Stage 2 (risk and capital input) before stage 3 (drafting of the limits). No source says the drafting waits for the input, so not requires."
+  - from: mgmt:capability/capital-allocation
+    to: mgmt:capability/delegated-limit-setting
+    type: precedes
+    props:
+      basis: "mgmt:journey/delegated-limit-setting stages 2 and 3"
+      note: "Capital input (stage 2) comes before the drafting of the limits (stage 3)."
+  - from: mgmt:capability/delegated-limit-setting
+    to: mgmt:capability/reserved-authority-definition
+    type: parallel_with
+    props:
+      basis: "mgmt:journey/delegated-limit-setting stage 3"
+      note: "Both are used in stage 3; no source gives an order."
+  - from: mgmt:capability/delegated-limit-setting
+    to: mgmt:capability/consensus-decision-making
+    type: precedes
+    props:
+      basis: "mgmt:journey/delegated-limit-setting stages 3 and 4"
+      note: "The limit is drafted (stage 3) before the decision on it (stage 4)."
+  - from: mgmt:capability/operating-procedure-documentation
+    to: mgmt:capability/delegated-limit-setting
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/operating-procedure-documentation precondition 1"
+      note: "The decided text of the rule comes from the capability that set it."
+  - from: mgmt:capability/organization-ontology-stewardship
+    to: mgmt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/organization-ontology-stewardship precondition 1; journey stages 4 and 6"
+      note: "The limits are recorded as operating rules only once the decision on them is recorded."
+  - from: mgmt:capability/organization-ontology-stewardship
+    to: mgmt:capability/operating-procedure-documentation
+    type: parallel_with
+    props:
+      basis: "mgmt:journey/delegated-limit-setting stage 6"
+      note: "Both are used in stage 6; no source gives an order."
+  - from: mgmt:contract/governance-to-service-catalog-service-levels-delegated-limits
+    to: mgmt:term/delegated-limits
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/governance-to-service-catalog-service-levels-delegated-limits
+    to: mgmt:term/delegated-signature-limit
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/governance-to-service-catalog-service-levels-delegated-limits
+    to: mgmt:term/team-pricing-limit
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/governance-to-service-catalog-service-levels-delegated-limits
+    to: mgmt:term/outside-buying-limit
+    type: relates_to
+    props:
+      role: "shared-meaning"

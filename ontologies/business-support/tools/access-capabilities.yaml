@@ -14,6 +14,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/access-administrator
+- id: bss:access/access-need-confirmation
+  label: Confirming need for access to data
+  description: Adding data owners' confirmation of need to a draft review, and reading confirmed reviews.
+  described: true
+  permissions:
+  - bss:permission/access-review/propose-access-review-result
+  - bss:permission/access-review/read-access-review-result
+  basis: contributes
+  roles:
+  - bss:role/data-steward
 - id: bss:access/access-policy-check
   label: Checking a request against the access policy
   description: 'As the role that keeps the access policy: see what the policy sets for a role, without seeing any person or request.'
@@ -43,10 +53,19 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - mgmt:role/workplace-technology-administrator
-- id: bss:access/access-review
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/access-review-result-reading
+  label: Reading the access review of a system one administers
+  description: Reading the confirmed review of an internal system's access.
+  described: true
+  permissions:
+  - bss:permission/access-review/read-access-review-result
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/workplace-technology-administrator
+- id: bss:access/access-reviewing
+  label: Reviewing who holds access
+  description: Listing access held, drafting and confirming access reviews, and reading their results.
+  described: true
   permissions:
   - bss:permission/access-review/list-access-held
   - bss:permission/access-review/propose-access-review-result
@@ -202,6 +221,26 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/self-management-coach
+- id: bss:access/conflict-coaching
+  label: Coaching people in a disagreement
+  description: Recording that conflict coaching took place and seeing where a requested engagement stands, without anything that was said.
+  described: true
+  permissions:
+  - bss:permission/disagreement-mediation/record-conflict-coaching-given
+  - bss:permission/disagreement-mediation/read-conflict-coaching-status
+  basis: owned_by
+  roles:
+  - bss:role/mediator
+- id: bss:access/conflict-coaching-requesting
+  label: Asking for conflict coaching
+  description: Asking Business Support for conflict coaching for people in a disagreement within one's own team.
+  described: true
+  permissions:
+  - bss:permission/disagreement-mediation/request-conflict-coaching
+  basis: cross-team-caller
+  roles:
+  - pt:role/consensus-facilitator
+  - pt:role/tmlu-steward
 - id: bss:access/contract-draft-contribution
   label: Contributing terms to a draft contract
   description: Help prepare a draft for approval by supplying the regulatory terms, the IP ownership clauses or the vendor contract facts it must reflect.
@@ -291,10 +330,23 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/contract-counsel
-- id: bss:access/contract-obligation-advice
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/contract-obligation-advice-reading
+  label: Reading advice on what a contract obliges
+  description: Reading the approved written advice a team asked for on one of its signed contracts, to decide a credit or refund, advise on its financial effect or carry out a contract's ending.
+  described: true
+  permissions:
+  - bss:permission/contract-obligation-advice/read-obligation-advice
+  basis: cross-team-caller
+  roles:
+  - pt:role/customer-success-partner
+  - pt:role/account-executive
+  - pt:role/team-purchasing-coordinator
+  - pt:role/retirement-coordinator
+  - bss:role/service-credit-financial-advisor
+- id: bss:access/contract-obligation-advising
+  label: Advising on what a signed contract obliges
+  description: Putting a team's contract question to the outside legal expert service, recording its reading, preparing the written advice and approving it for the team.
+  described: true
   permissions:
   - bss:permission/contract-obligation-advice/hand-over-contract-question
   - bss:permission/contract-obligation-advice/record-service-contract-reading
@@ -302,6 +354,17 @@ access_capabilities:
   - bss:permission/contract-obligation-advice/approve-obligation-advice
   - bss:permission/contract-obligation-advice/read-obligation-advice
   basis: owned_by
+  roles:
+  - bss:role/contract-counsel
+- id: bss:access/contract-obligations-contribution
+  label: Contributing obligations that arise from signed contracts
+  description: Putting forward obligations a signed contract places on Durion, helping draft the change to the view and reading the approved view when revising templates.
+  described: true
+  permissions:
+  - bss:permission/legal-obligation-tracking/hand-over-obligation-change
+  - bss:permission/legal-obligation-tracking/propose-obligation-view-change
+  - bss:permission/legal-obligation-tracking/read-obligation-view
+  basis: contributes
   roles:
   - bss:role/contract-counsel
 - id: bss:access/contract-template-contribution
@@ -338,17 +401,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/product-economics-analyst
-- id: bss:access/data-protection-impact-checks
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - bss:permission/data-protection-impact-checks/propose-privacy-check-result
-  - bss:permission/data-protection-impact-checks/approve-privacy-check-result
-  - bss:permission/data-protection-impact-checks/read-privacy-check-result
-  basis: owned_by
-  roles:
-  - bss:role/privacy-officer
 - id: bss:access/delegated-limits-publishing
   label: Publishing the delegated limits
   description: Keeping the service catalog's delegated limits identical to what the Management Team has set.
@@ -433,17 +485,15 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/bss-work-coordinator
-- id: bss:access/disagreement-mediation
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/disposal-evidence-reading
+  label: Reading evidence of disposal
+  description: Reading evidence that records, including those holding personal data, were disposed of.
+  described: true
   permissions:
-  - bss:permission/disagreement-mediation/request-conflict-coaching
-  - bss:permission/disagreement-mediation/record-conflict-coaching-given
-  - bss:permission/disagreement-mediation/read-conflict-coaching-status
-  basis: owned_by
+  - bss:permission/records-disposal/read-disposal-evidence
+  basis: contributes
   roles:
-  - bss:role/mediator
+  - bss:role/privacy-officer
 - id: bss:access/engage-an-outside-coach
   label: Engage an outside coach
   description: Scope a coaching need for an outside provider, hand it over, translate the provider's terms and record that the coaching was given.
@@ -457,10 +507,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/self-management-coach
-- id: bss:access/escalation-readiness-guidance
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/escalation-readiness-guidance-reading
+  label: Reading the guidance a team asked for
+  description: Seeing again the remaining steps given to one's own team before it decides whether to escalate.
+  described: true
+  permissions:
+  - bss:permission/escalation-readiness-guidance/read-remaining-steps
+  basis: cross-team-caller
+  roles:
+  - pt:role/consensus-facilitator
+- id: bss:access/escalation-readiness-guiding
+  label: Guiding a team on its remaining steps before escalation
+  description: Giving a team that cannot reach consensus the check of which named resolution steps remain, passing it to a person when it asks, and reviewing the guidance afterwards.
+  described: true
   permissions:
   - bss:permission/escalation-readiness-guidance/issue-remaining-steps
   - bss:permission/escalation-readiness-guidance/request-facilitator-conversation
@@ -549,6 +608,17 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/product-economics-analyst
+- id: bss:access/holder-disposal-check-and-evidence
+  label: Checking and evidencing disposal as a holder of records
+  description: Asking whether records in a system being retired may be disposed of, returning evidence of the holder's own disposal, and reading it.
+  described: true
+  permissions:
+  - bss:permission/records-disposal/check-disposal-allowed
+  - bss:permission/records-disposal/record-disposal-evidence
+  - bss:permission/records-disposal/read-disposal-evidence
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/workplace-technology-administrator
 - id: bss:access/identity-administration
   label: Create and retire people's identities
   description: Creating the identity of a new employee, retiring the identity of a person who has left, and checking either.
@@ -638,9 +708,9 @@ access_capabilities:
   roles:
   - bss:role/records-manager
 - id: bss:access/legal-obligation-tracking
-  label: TODO
-  description: TODO
-  described: false
+  label: Tracking the legal obligations that bind Durion
+  description: Putting changes in the law to the outside legal expert service, recording its assessment, bringing the view up to date and approving each change so that Compliance, privacy and contract work receive it.
+  described: true
   permissions:
   - bss:permission/legal-obligation-tracking/hand-over-obligation-change
   - bss:permission/legal-obligation-tracking/record-service-obligation-assessment
@@ -710,6 +780,18 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/records-manager
+- id: bss:access/obligation-view-reading
+  label: Reading the view of Durion's legal obligations
+  description: Reading the approved view of the legal obligations that bind Durion in order to set privacy requirements, the retention schedule or security policy, or to compare it with the published obligations register.
+  described: true
+  permissions:
+  - bss:permission/legal-obligation-tracking/read-obligation-view
+  basis: cross-team-caller
+  roles:
+  - bss:role/privacy-officer
+  - bss:role/records-manager
+  - bss:role/security-risk-architect
+  - mgmt:role/compliance-officer
 - id: bss:access/onboard-own-team-member
   label: Onboard a new Business Support Team member
   description: Confirm a new member has been handed to the team, record the introduction to the team's ways of working, and pass the member on for first responsibilities and the first TMLU.
@@ -1155,6 +1237,39 @@ access_capabilities:
   roles:
   - bss:role/pricing-and-budget-advisor
   - bss:role/product-economics-analyst
+- id: bss:access/privacy-impact-check-contribution
+  label: Contributing to a privacy impact check
+  description: Adding data inventory facts or the security risk view to a draft check, and reading approved results.
+  described: true
+  permissions:
+  - bss:permission/data-protection-impact-checks/propose-privacy-check-result
+  - bss:permission/data-protection-impact-checks/read-privacy-check-result
+  basis: contributes
+  roles:
+  - bss:role/data-steward
+  - bss:role/security-risk-architect
+- id: bss:access/privacy-impact-check-result-reading
+  label: Reading the result of a privacy impact check
+  description: Reading the approved result and compliant path for a plan, vendor or recruiting partner the holder asked about or advises on.
+  described: true
+  permissions:
+  - bss:permission/data-protection-impact-checks/read-privacy-check-result
+  basis: cross-team-caller
+  roles:
+  - pt:role/team-purchasing-coordinator
+  - bss:role/recruiting-partner-liaison
+  - bss:role/vendor-security-liaison
+- id: bss:access/privacy-impact-checking
+  label: Checking plans for privacy impact
+  description: Drafting, approving and reading data protection impact checks.
+  described: true
+  permissions:
+  - bss:permission/data-protection-impact-checks/propose-privacy-check-result
+  - bss:permission/data-protection-impact-checks/approve-privacy-check-result
+  - bss:permission/data-protection-impact-checks/read-privacy-check-result
+  basis: owned_by
+  roles:
+  - bss:role/privacy-officer
 - id: bss:access/privacy-requirements-reading-by-teams
   label: Reading the privacy requirements a team must meet
   description: Reading the published privacy requirements and the explanation a team asked for. Only the role on the one context-map row is listed; the requirements apply to every team.
@@ -1281,10 +1396,10 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/tmlu-steward
-- id: bss:access/records-disposal
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/records-disposing
+  label: Disposing of records under the retention schedule
+  description: Checking whether disposal is allowed, approving disposal methods, disposing of records held in Records management & retention, and recording and reading evidence of disposal.
+  described: true
   permissions:
   - bss:permission/records-disposal/check-disposal-allowed
   - bss:permission/records-disposal/approve-disposal-method
@@ -1441,10 +1556,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/security-risk-architect
-- id: bss:access/security-risk-assessment
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/security-risk-assessing
+  label: Assessing security risk
+  description: Drafting, approving and reading security risk assessments.
+  described: true
   permissions:
   - bss:permission/security-risk-assessment/propose-security-risk-assessment
   - bss:permission/security-risk-assessment/approve-security-risk-assessment
@@ -1452,6 +1567,27 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/security-risk-architect
+- id: bss:access/security-risk-assessment-reading
+  label: Reading an approved security risk assessment
+  description: Reading the approved assessment of a matter the holder owns or is about to contract for, or receives for the enterprise risk register.
+  described: true
+  permissions:
+  - bss:permission/security-risk-assessment/read-security-risk-assessment
+  basis: cross-team-caller
+  roles:
+  - pt:role/team-purchasing-coordinator
+  - mgmt:role/enterprise-risk-officer
+  - bss:role/vendor-security-liaison
+- id: bss:access/security-risk-evidence-contribution
+  label: Contributing evidence to a security risk assessment
+  description: Starting a draft assessment with incident and threat evidence, and reading approved assessments.
+  described: true
+  permissions:
+  - bss:permission/security-risk-assessment/propose-security-risk-assessment
+  - bss:permission/security-risk-assessment/read-security-risk-assessment
+  basis: contributes
+  roles:
+  - bss:role/security-incident-responder
 - id: bss:access/service-catalog-reading-by-teams
   label: Find a Business Support service
   description: Reading the published service catalog to find a service and how to ask for it. Needs no approval and carries no charge.
@@ -1582,10 +1718,10 @@ access_capabilities:
   - pt:role/account-executive
   - pt:role/team-purchasing-coordinator
   - mgmt:role/corporate-buyer
-- id: bss:access/sourcing-options-advice
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/sourcing-options-advising
+  label: Advising teams on sourcing options
+  description: Giving a team the sourcing routes open to it for a need, passing the vendors in view on for selection guidance, and reviewing afterwards the advice that was given. The team decides and buys.
+  described: true
   permissions:
   - bss:permission/sourcing-options-advice/issue-sourcing-options
   - bss:permission/sourcing-options-advice/hand-over-vendors-under-consideration
@@ -1593,6 +1729,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/sourcing-advisor
+- id: bss:access/sourcing-route-guide-upkeep
+  label: Keeping the guide to sourcing routes current
+  description: Looking at the sourcing options teams were given so that the published self-service guide covers what teams ask about.
+  described: true
+  permissions:
+  - bss:permission/sourcing-options-advice/list-sourcing-options
+  basis: contributes
+  roles:
+  - bss:role/procurement-guidance-curator
 - id: bss:access/support-tmlu-needs-identification
   label: Support a team's TMLU needs identification
   description: Offer a team structure, prompts and a draft list of needs, record that the support has ended and see where a request stands.
@@ -1746,6 +1891,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/service-demand-analyst
+- id: bss:access/vendor-contract-question-routing
+  label: Routing vendor contract questions to Contract support
+  description: Passing a team's question about a signed vendor contract to Contract support, helping prepare the advice and reading the approved result.
+  described: true
+  permissions:
+  - bss:permission/contract-obligation-advice/hand-over-contract-question
+  - bss:permission/contract-obligation-advice/propose-obligation-advice
+  - bss:permission/contract-obligation-advice/read-obligation-advice
+  basis: contributes
+  roles:
+  - bss:role/vendor-relationship-advisor
 - id: bss:access/vendor-security-assessment-preparation
   label: Preparing vendor requirements and assessments
   description: The work of drafting vendor security requirements, reviewing a vendor's evidence against the published ones and identifying those that bear on a vendor contract, without approving anything.
@@ -1757,10 +1913,20 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/vendor-security-liaison
-- id: bss:access/vendor-security-requirements-guidance
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/vendor-security-check-placement
+  label: Placing the security check in vendor selection and renewal
+  description: Explaining the published requirements and reading approved check results when guiding a team through choosing or renewing a vendor.
+  described: true
+  permissions:
+  - bss:permission/vendor-security-requirements-guidance/read-applicable-vendor-security-requirements
+  - bss:permission/vendor-security-requirements-guidance/read-vendor-check-result
+  basis: contributes
+  roles:
+  - bss:role/vendor-relationship-advisor
+- id: bss:access/vendor-security-checking
+  label: Explaining vendor security requirements and checking vendors against them
+  description: Explaining to a team which published security requirements a vendor must meet, checking a vendor's evidence against them, and approving or declining each result before the team receives it.
+  described: true
   permissions:
   - bss:permission/vendor-security-requirements-guidance/read-applicable-vendor-security-requirements
   - bss:permission/vendor-security-requirements-guidance/propose-vendor-check-result
@@ -1770,6 +1936,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/vendor-security-liaison
+- id: bss:access/vendor-security-checklist-upkeep
+  label: Keeping the vendor security checklist current
+  description: Reading the published requirements that apply to vendors so that the self-service vendor security checklist matches them.
+  described: true
+  permissions:
+  - bss:permission/vendor-security-requirements-guidance/read-applicable-vendor-security-requirements
+  basis: contributes
+  roles:
+  - bss:role/procurement-guidance-curator
 - id: bss:access/vendor-security-requirements-ownership
   label: Setting vendor security requirements and approving assessments
   description: The work of drafting and approving the security requirements vendors must meet and of approving each vendor assessment result.
@@ -1794,13 +1969,22 @@ access_capabilities:
   - bss:role/privacy-officer
   - bss:role/vendor-relationship-advisor
   - bss:role/contract-counsel
-- id: bss:access/vendor-selection-guidance
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/vendor-selection-advising
+  label: Advising teams on choosing a vendor
+  description: Giving a team guidance on the criteria and steps for its choice of vendor and reviewing afterwards the guidance that was given. The team chooses.
+  described: true
   permissions:
   - bss:permission/vendor-selection-guidance/issue-vendor-selection-guidance
   - bss:permission/vendor-selection-guidance/list-vendor-selection-guidance
   basis: owned_by
   roles:
   - bss:role/vendor-relationship-advisor
+- id: bss:access/vendor-selection-checklist-upkeep
+  label: Keeping the vendor selection checklist current
+  description: Looking at the guidance teams were given so that the published vendor selection checklist covers what teams ask about.
+  described: true
+  permissions:
+  - bss:permission/vendor-selection-guidance/list-vendor-selection-guidance
+  basis: contributes
+  roles:
+  - bss:role/procurement-guidance-curator

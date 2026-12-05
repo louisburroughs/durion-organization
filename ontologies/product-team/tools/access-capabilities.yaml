@@ -15,21 +15,31 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/team-governance-liaison
-- id: pt:access/approved-knowledge-publishing
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/asking-business-support-for-help-in-a-disagreement
+  label: Asking Business Support for help in a disagreement
+  description: Asks Business Support for consensus facilitation, conflict coaching or advice for the team, sees whether a request is open and withdraws one. Sees nothing that is said in facilitation or coaching.
+  described: true
   permissions:
-  - pt:permission/approved-knowledge-publishing/publish-approved-catalog
-  - pt:permission/approved-knowledge-publishing/read-published-language
-  - pt:permission/approved-knowledge-publishing/check-published-language
+  - pt:permission/facilitation-and-mediation-requests/read-help-request
+  - pt:permission/facilitation-and-mediation-requests/request-help
+  - pt:permission/facilitation-and-mediation-requests/withdraw-help-request
   basis: owned_by
   roles:
-  - pt:role/catalog-steward
-- id: pt:access/billing-integration-operation
-  label: TODO
-  description: TODO
-  described: false
+  - pt:role/consensus-facilitator
+- id: pt:access/billing-integration-change-drafting
+  label: Draft changes to the embedded billing integration
+  description: Drafting changes to how the product is connected to the standard billing service and checking that the integration runs, without approving them.
+  described: true
+  permissions:
+  - pt:permission/billing-integration-operation/propose-integration-change
+  - pt:permission/billing-integration-operation/check-integration-status
+  basis: contributes
+  roles:
+  - pt:role/product-engineer
+- id: pt:access/billing-integration-running
+  label: Run the embedded billing integration
+  description: Putting activated subscriptions in place in the standard billing service, checking that the integration is running, and approving or declining changes to it.
+  described: true
   permissions:
   - pt:permission/billing-integration-operation/record-subscription-in-billing-service
   - pt:permission/billing-integration-operation/check-integration-status
@@ -39,10 +49,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/delivery-engineer
-- id: pt:access/billing-service-configuration
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/billing-setup-approval
+  label: Set up agreed plans and prices in billing
+  description: Propose, approve or decline the setup of agreed plans and prices in the billing service, and see the setup.
+  described: true
   permissions:
   - pt:permission/billing-service-configuration/propose-billing-setup
   - pt:permission/billing-service-configuration/approve-billing-setup
@@ -51,6 +61,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/pricing-steward
+- id: pt:access/billing-setup-preparation
+  label: Prepare billing setup in the integration
+  description: Prepare a billing setup for approval and see the setup and the plans it rests on.
+  described: true
+  permissions:
+  - pt:permission/billing-service-configuration/propose-billing-setup
+  - pt:permission/billing-service-configuration/read-billing-setup
+  - pt:permission/plan-and-subscription-design/read-plan-definition
+  basis: contributes
+  roles:
+  - pt:role/delivery-engineer
 - id: pt:access/bonus-allocation-submission
   label: Working out and sending bonus allocations
   description: Working out the allocations under the agreed structure, putting them to the team and sending the agreed ones to Payroll & benefits. Touches every covered member's bonus.
@@ -122,10 +143,21 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/site-reliability-engineer
-- id: pt:access/catalog-version-history
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/catalog-history-for-handover
+  label: Check the catalog's history for a handover
+  description: Checking that the catalog's history is complete before the ontology passes to successors or a receiving team, and reading the version in force and the state of the published language.
+  described: true
+  permissions:
+  - pt:permission/catalog-version-history/check-history-completeness
+  - pt:permission/catalog-version-history/read-version-in-force
+  - pt:permission/approved-knowledge-publishing/check-published-language
+  basis: contributes
+  roles:
+  - pt:role/continuity-steward
+- id: pt:access/catalog-history-keeping
+  label: Keep the catalog's version history
+  description: Recording approved versions, establishing what was in force at a time, and carrying out legal holds and retention for the catalog history the team holds.
+  described: true
   permissions:
   - pt:permission/catalog-version-history/record-approved-version
   - pt:permission/catalog-version-history/read-version-in-force
@@ -136,6 +168,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/catalog-steward
+- id: pt:access/catalog-version-tie
+  label: Tie contracts and tools to the catalog version
+  description: Recording which catalog version the contracts, API documentation, permissions and MCP catalog were generated from, and reading the version in force.
+  described: true
+  permissions:
+  - pt:permission/catalog-version-history/record-generated-version-tie
+  - pt:permission/catalog-version-history/read-version-in-force
+  basis: contributes
+  roles:
+  - pt:role/contract-and-tool-curator
 - id: pt:access/check-a-planned-hire-against-the-remaining-budget
   label: Check a planned hire against the remaining budget
   description: Read the budget comparison and check a need against what remains of the budget.
@@ -201,6 +243,39 @@ access_capabilities:
   - pt:role/team-finance-steward
   - pt:role/tmlu-steward
   - pt:role/membership-coordinator
+- id: pt:access/continuity-plan-contribution
+  label: Contributing to the continuity plan
+  description: Add operational and vendor continuity to the draft plan, check its coverage and read the agreed plan.
+  described: true
+  permissions:
+  - pt:permission/product-continuity-planning/propose-continuity-plan
+  - pt:permission/product-continuity-planning/check-continuity-coverage
+  - pt:permission/product-continuity-planning/read-continuity-plan
+  basis: contributes
+  roles:
+  - pt:role/site-reliability-engineer
+  - pt:role/team-purchasing-coordinator
+- id: pt:access/continuity-plan-reading-for-work-planning
+  label: Reading the continuity plan to plan work
+  description: Read the agreed continuity plan when a handover or a decided action is planned into the team's work.
+  described: true
+  permissions:
+  - pt:permission/product-continuity-planning/read-continuity-plan
+  basis: contributes
+  roles:
+  - pt:role/work-coordinator
+- id: pt:access/continuity-plan-stewardship
+  label: Keeping the product's continuity plan
+  description: Draft and update the continuity plan, check its coverage, record the members' agreement and read the plan.
+  described: true
+  permissions:
+  - pt:permission/product-continuity-planning/propose-continuity-plan
+  - pt:permission/product-continuity-planning/record-continuity-plan-agreed
+  - pt:permission/product-continuity-planning/check-continuity-coverage
+  - pt:permission/product-continuity-planning/read-continuity-plan
+  basis: owned_by
+  roles:
+  - pt:role/continuity-steward
 - id: pt:access/contract-an-outside-service
   label: Contract an outside service
   description: Ask for a vendor contract, record the terms agreed with the provider, check them against the delegated signature limit and pass the contract on for signature or withdraw it.
@@ -235,10 +310,20 @@ access_capabilities:
   roles:
   - pt:role/team-finance-steward
   - pt:role/product-marketer
-- id: pt:access/customer-analysis
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/contributing-vendor-exposure-to-the-risk-report
+  label: Contributing vendor exposure to the risk report
+  description: Adding the financial exposure from the team's vendor commitments to a drafted financial risk report, and reading the approved report.
+  described: true
+  permissions:
+  - pt:permission/financial-risk-reporting/propose-financial-risk-report
+  - pt:permission/financial-risk-reporting/read-financial-risk-report
+  basis: contributes
+  roles:
+  - pt:role/team-purchasing-coordinator
+- id: pt:access/customer-base-analysis
+  label: Analyse the customer base
+  description: Run customer analysis on prepared data, record the findings and review them afterwards.
+  described: true
   permissions:
   - pt:permission/customer-analysis/record-customer-findings
   - pt:permission/customer-analysis/read-customer-findings
@@ -301,17 +386,18 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/product-designer
-- id: pt:access/customer-screening-referral
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/customer-findings-reading
+  label: Use customer findings
+  description: See findings on the customer base as evidence for pricing, marketing, feedback and account work.
+  described: true
   permissions:
-  - pt:permission/customer-screening-referral/request-screening
-  - pt:permission/customer-screening-referral/record-screening-result
-  - pt:permission/customer-screening-referral/check-screening-status
-  basis: owned_by
+  - pt:permission/customer-analysis/read-customer-findings
+  basis: contributes
   roles:
-  - pt:role/account-executive
+  - pt:role/pricing-steward
+  - pt:role/product-marketer
+  - pt:role/customer-insight-steward
+  - pt:role/customer-success-partner
 - id: pt:access/customer-terms-agreement
   label: Agreeing terms with customers
   description: Check proposed terms against the team's plans and prices, record the terms agreed with a customer or that a negotiation ended without agreement, and read agreed terms.
@@ -346,30 +432,16 @@ access_capabilities:
   - pt:role/catalog-steward
   - pt:role/practitioner-researcher
   - pt:role/venture-proposer
-- id: pt:access/facilitation-and-mediation-requests
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/facilitating-tmlu-review-decisions
+  label: Facilitating the team's review decisions
+  description: Sees that a review was held and which result it had, and asks Business Support for facilitation of a review; sees no content of a TMLU.
+  described: true
   permissions:
-  - pt:permission/facilitation-and-mediation-requests/read-help-request
-  - pt:permission/facilitation-and-mediation-requests/request-help
-  - pt:permission/facilitation-and-mediation-requests/withdraw-help-request
-  basis: owned_by
+  - pt:permission/tmlu-review/read-review-status
+  - pt:permission/tmlu-review/request-review-facilitation
+  basis: contributes
   roles:
   - pt:role/consensus-facilitator
-- id: pt:access/financial-risk-reporting
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/financial-risk-reporting/propose-financial-risk-report
-  - pt:permission/financial-risk-reporting/approve-financial-risk-report
-  - pt:permission/financial-risk-reporting/decline-financial-risk-report
-  - pt:permission/financial-risk-reporting/read-financial-risk-report
-  - pt:permission/financial-risk-reporting/hand-over-financial-risk-report
-  basis: owned_by
-  roles:
-  - pt:role/team-finance-steward
 - id: pt:access/hire-budget-check
   label: Checking a planned hire against the team budget
   description: Asking whether the cost of a planned position fits the team's operating budget, before the vacancy is opened.
@@ -424,10 +496,10 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/tmlu-steward
-- id: pt:access/lead-generation
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/lead-capture-and-handover
+  label: Capture leads and hand them to sales
+  description: Record prospects' interest as leads, hand them to sales and review their quality afterwards.
+  described: true
   permissions:
   - pt:permission/lead-generation/record-lead
   - pt:permission/lead-generation/hand-over-lead
@@ -435,6 +507,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/product-marketer
+- id: pt:access/lead-intake-into-sales
+  label: See leads arriving in sales
+  description: See the leads marketing has handed over.
+  described: true
+  permissions:
+  - pt:permission/lead-generation/list-leads
+  basis: contributes
+  roles:
+  - pt:role/account-executive
 - id: pt:access/long-absence-cover-consultation
   label: Consulting the cover for a long absence
   description: See who covers an absent member's responsibilities, to replan the team's work or to check the effect on the product's continuity.
@@ -480,6 +561,17 @@ access_capabilities:
   roles:
   - pt:role/product-marketer
   - pt:role/pricing-steward
+- id: pt:access/matching-purchases-to-the-budget
+  label: Matching purchases to the budget
+  description: Checking a planned purchase against the budget and reading the team's orders and submissions to match them to the budget.
+  described: true
+  permissions:
+  - pt:permission/product-purchasing/check-purchase-fit
+  - pt:permission/product-purchasing/read-order
+  - pt:permission/purchase-submission-for-payment/read-purchase-submission
+  basis: contributes
+  roles:
+  - pt:role/team-finance-steward
 - id: pt:access/member-departure-follow-up
   label: Follow a member's departure to plan the team's side
   description: Seeing where a member's resignation stands in the team, in order to reallocate the member's responsibilities or assess the effect on the product's continuity.
@@ -573,16 +665,26 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/pricing-steward
-- id: pt:access/new-account-handover
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/new-account-handing-over
+  label: Hand a won customer over to customer success
+  description: Pass a won customer and its agreed terms on, and see what was handed over.
+  described: true
   permissions:
   - pt:permission/new-account-handover/hand-over-new-account
   - pt:permission/new-account-handover/read-new-account-handover
   basis: owned_by
   roles:
   - pt:role/account-executive
+- id: pt:access/new-account-receipt
+  label: Receive a new account
+  description: See a new account's handover and its agreed terms, to start the relationship and review the handover.
+  described: true
+  permissions:
+  - pt:permission/new-account-handover/read-new-account-handover
+  basis: contributes
+  roles:
+  - pt:role/customer-success-partner
+  - pt:role/onboarding-specialist
 - id: pt:access/new-member-first-tmlu-scheduling
   label: Schedule a new member's first TMLU negotiation
   description: See that a new member has joined and take them on for the scheduling of their first TMLU negotiation; no access to the content of any TMLU through this bundle.
@@ -625,10 +727,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/innovation-liaison
-- id: pt:access/on-call-and-operating-procedures
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/on-call-and-runbook-keeping
+  label: Keep the on-call arrangement and the runbooks
+  description: Recording who has agreed to be on call, drafting runbooks, approving or declining them, and reading both.
+  described: true
   permissions:
   - pt:permission/on-call-and-operating-procedures/record-on-call-duty
   - pt:permission/on-call-and-operating-procedures/propose-runbook
@@ -638,52 +740,77 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/site-reliability-engineer
-- id: pt:access/payment-terms-and-service-suspension
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/on-call-duty-recording
+  label: Record on-call duty with members' commitments
+  description: Recording who has taken on on-call duty alongside the team's record of responsibilities.
+  described: true
   permissions:
-  - pt:permission/payment-terms-and-service-suspension/record-payment-terms
-  - pt:permission/payment-terms-and-service-suspension/read-payment-terms
-  - pt:permission/payment-terms-and-service-suspension/read-service-stop-status
+  - pt:permission/on-call-and-operating-procedures/record-on-call-duty
+  basis: contributes
+  roles:
+  - pt:role/tmlu-steward
+- id: pt:access/ordering-for-the-product
+  label: Ordering for the product
+  description: Checking, drafting, approving or declining the team's orders for goods and outside services, and reading them.
+  described: true
+  permissions:
+  - pt:permission/product-purchasing/check-purchase-fit
+  - pt:permission/product-purchasing/propose-order
+  - pt:permission/product-purchasing/approve-order
+  - pt:permission/product-purchasing/decline-order
+  - pt:permission/product-purchasing/read-order
   basis: owned_by
   roles:
-  - pt:role/pricing-steward
-- id: pt:access/plan-and-subscription-design
-  label: TODO
-  description: TODO
-  described: false
+  - pt:role/team-purchasing-coordinator
+- id: pt:access/plans-and-prices-reading
+  label: See the product's plans and prices
+  description: See agreed plans and prices and how they are set up in billing, to sell and forecast.
+  described: true
   permissions:
+  - pt:permission/price-setting/read-prices
+  - pt:permission/plan-and-subscription-design/read-plan-definition
+  - pt:permission/billing-service-configuration/read-billing-setup
+  basis: contributes
+  roles:
+  - pt:role/account-executive
+  - pt:role/team-finance-steward
+- id: pt:access/preparing-tmlu-review-evidence
+  label: Preparing evidence for a TMLU review
+  description: Sets delivered work against a member's commitments for the people who review, and sees whether a review is open or held.
+  described: true
+  permissions:
+  - pt:permission/tmlu-review/read-review-status
+  - pt:permission/tmlu-review/propose-commitment-comparison
+  basis: contributes
+  roles:
+  - pt:role/work-coordinator
+- id: pt:access/price-and-plan-evidence
+  label: Supply evidence for prices and plans
+  description: Contribute findings to price proposals and plan drafts, and see prices and plans.
+  described: true
+  permissions:
+  - pt:permission/price-setting/record-price-proposal
+  - pt:permission/price-setting/read-prices
+  - pt:permission/plan-and-subscription-design/record-plan-definition
+  - pt:permission/plan-and-subscription-design/read-plan-definition
+  basis: contributes
+  roles:
+  - pt:role/business-analyst
+- id: pt:access/price-and-plan-stewardship
+  label: Prepare and publish prices and plans
+  description: Draft plans and price proposals, check prices against the team pricing limit, and publish what the team has agreed.
+  described: true
+  permissions:
+  - pt:permission/price-setting/record-price-proposal
+  - pt:permission/price-setting/check-price-against-limit
+  - pt:permission/price-setting/publish-agreed-prices
+  - pt:permission/price-setting/read-prices
   - pt:permission/plan-and-subscription-design/record-plan-definition
   - pt:permission/plan-and-subscription-design/publish-agreed-plans
   - pt:permission/plan-and-subscription-design/read-plan-definition
   basis: owned_by
   roles:
   - pt:role/pricing-steward
-- id: pt:access/price-setting
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/price-setting/record-price-proposal
-  - pt:permission/price-setting/check-price-against-limit
-  - pt:permission/price-setting/publish-agreed-prices
-  - pt:permission/price-setting/read-prices
-  basis: owned_by
-  roles:
-  - pt:role/pricing-steward
-- id: pt:access/product-continuity-planning
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/product-continuity-planning/propose-continuity-plan
-  - pt:permission/product-continuity-planning/record-continuity-plan-agreed
-  - pt:permission/product-continuity-planning/check-continuity-coverage
-  - pt:permission/product-continuity-planning/read-continuity-plan
-  basis: owned_by
-  roles:
-  - pt:role/continuity-steward
 - id: pt:access/product-handover-contribution
   label: Contribute knowledge to a product handover
   description: Add operational knowledge and running procedures, or the domain model and context map, to what is handed over and take part in passing it on.
@@ -726,10 +853,21 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - mgmt:role/portfolio-steward
-- id: pt:access/product-health-assessment
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/product-health-evidence
+  label: Supplying evidence of the product's health
+  description: Compute the indicators and set out roadmap, results and usage evidence for the health assessment.
+  described: true
+  permissions:
+  - pt:permission/product-health-assessment/check-result-indicators
+  - pt:permission/product-health-assessment/propose-health-assessment
+  basis: contributes
+  roles:
+  - pt:role/roadmap-steward
+  - pt:role/business-analyst
+- id: pt:access/product-health-judgement
+  label: Judging the product's health
+  description: Compute the indicators, set out the evidence, record the judgement of whether the product and its team remain sustainable, and read it.
+  described: true
   permissions:
   - pt:permission/product-health-assessment/check-result-indicators
   - pt:permission/product-health-assessment/propose-health-assessment
@@ -738,19 +876,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/continuity-steward
-- id: pt:access/product-purchasing
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/product-health-judgement-reading
+  label: Reading the health judgement for the roadmap
+  description: Read the current health judgement when the roadmap is prioritized.
+  described: true
   permissions:
-  - pt:permission/product-purchasing/check-purchase-fit
-  - pt:permission/product-purchasing/propose-order
-  - pt:permission/product-purchasing/approve-order
-  - pt:permission/product-purchasing/decline-order
-  - pt:permission/product-purchasing/read-order
-  basis: owned_by
+  - pt:permission/product-health-assessment/read-health-judgement
+  basis: contributes
   roles:
-  - pt:role/team-purchasing-coordinator
+  - pt:role/roadmap-steward
 - id: pt:access/product-results-exchange-with-management-team
   label: Carry the product results exchange with the Management Team
   description: Hand the approved report to Product portfolio management, record the portfolio decisions, funding and capacity received, and read both. The role has no graph edge to the capability; journey stages name it.
@@ -786,10 +920,22 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/roadmap-steward
-- id: pt:access/product-retirement-execution
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/product-retirement-contribution
+  label: Contributing to a product's retirement
+  description: Help plan a retirement and record the operational and vendor steps done for it.
+  described: true
+  permissions:
+  - pt:permission/product-retirement-execution/propose-retirement-plan
+  - pt:permission/product-retirement-execution/record-retirement-step
+  - pt:permission/product-retirement-execution/read-product-retirement
+  basis: contributes
+  roles:
+  - pt:role/site-reliability-engineer
+  - pt:role/team-purchasing-coordinator
+- id: pt:access/product-retirement-coordination
+  label: Coordinating a product's retirement
+  description: Plan a decided retirement, give customers notice, record each step and record completion.
+  described: true
   permissions:
   - pt:permission/product-retirement-execution/propose-retirement-plan
   - pt:permission/product-retirement-execution/issue-customer-retirement-notice
@@ -799,10 +945,53 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/retirement-coordinator
-- id: pt:access/production-infrastructure-operation
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/product-retirement-journey-roles
+  label: Taking part in a retirement from another domain of the team
+  description: Plan the work of a retirement, give customers notice through the account relationship, and record the switch-off.
+  described: true
+  permissions:
+  - pt:permission/product-retirement-execution/propose-retirement-plan
+  - pt:permission/product-retirement-execution/issue-customer-retirement-notice
+  - pt:permission/product-retirement-execution/record-retirement-step
+  - pt:permission/product-retirement-execution/read-product-retirement
+  basis: contributes
+  roles:
+  - pt:role/work-coordinator
+  - pt:role/customer-success-partner
+  - pt:role/delivery-engineer
+- id: pt:access/product-retirement-progress-view
+  label: Following a retirement from the portfolio
+  description: See where a retirement the Management Team decided stands.
+  described: true
+  permissions:
+  - pt:permission/product-retirement-execution/read-product-retirement
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/portfolio-steward
+- id: pt:access/product-usage-analysis
+  label: Analyse product usage
+  description: Run usage analysis on prepared data, record the insights and look at them afterwards.
+  described: true
+  permissions:
+  - pt:permission/usage-analysis/record-usage-insights
+  - pt:permission/usage-analysis/read-usage-insights
+  basis: owned_by
+  roles:
+  - pt:role/business-analyst
+- id: pt:access/production-reliability-input
+  label: Propose production changes for reliability
+  description: Drafting changes to production that reliability needs and reading the state of production, without approving them.
+  described: true
+  permissions:
+  - pt:permission/production-infrastructure-operation/propose-production-change
+  - pt:permission/production-infrastructure-operation/read-production-state
+  basis: contributes
+  roles:
+  - pt:role/site-reliability-engineer
+- id: pt:access/production-running
+  label: Run production and ask for access to it
+  description: Drafting, approving and declining changes to production, passing members' access needs to Identity & access management, and reading the state of production.
+  described: true
   permissions:
   - pt:permission/production-infrastructure-operation/propose-production-change
   - pt:permission/production-infrastructure-operation/approve-production-change
@@ -844,17 +1033,40 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/domain-modeler
-- id: pt:access/purchase-submission-for-payment
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/prospect-trade-screening-referral
+  label: Refer prospects for trade screening
+  description: Refer a prospective customer to Compliance, record the result that comes back and see its status.
+  described: true
   permissions:
-  - pt:permission/purchase-submission-for-payment/record-receipt-confirmation
-  - pt:permission/purchase-submission-for-payment/hand-over-purchase-for-payment
-  - pt:permission/purchase-submission-for-payment/read-purchase-submission
+  - pt:permission/customer-screening-referral/request-screening
+  - pt:permission/customer-screening-referral/record-screening-result
+  - pt:permission/customer-screening-referral/check-screening-status
   basis: owned_by
   roles:
-  - pt:role/team-purchasing-coordinator
+  - pt:role/account-executive
+- id: pt:access/published-language-stewardship
+  label: Publish the approved catalog
+  description: Publishing the approved catalog as the product's published language and checking that the two match.
+  described: true
+  permissions:
+  - pt:permission/approved-knowledge-publishing/publish-approved-catalog
+  - pt:permission/approved-knowledge-publishing/read-published-language
+  - pt:permission/approved-knowledge-publishing/check-published-language
+  basis: owned_by
+  roles:
+  - pt:role/catalog-steward
+- id: pt:access/published-language-use
+  label: Work from the published language
+  description: Reading the product's published language to answer customers, describe the product and write guides, and seeing when it has changed.
+  described: true
+  permissions:
+  - pt:permission/approved-knowledge-publishing/read-published-language
+  - pt:permission/approved-knowledge-publishing/check-published-language
+  basis: contributes
+  roles:
+  - pt:role/education-content-author
+  - pt:role/product-marketer
+  - pt:role/support-specialist
 - id: pt:access/read-the-team-vendors
   label: Read the team's vendors
   description: See the team's vendors and their signed contracts, for the budget effect of commitments and renewals.
@@ -876,6 +1088,19 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/customer-success-partner
+- id: pt:access/reporting-the-products-financial-risks
+  label: Reporting the product's financial risks
+  description: Drafting, approving or declining, reading and passing on the team's financial risk report.
+  described: true
+  permissions:
+  - pt:permission/financial-risk-reporting/propose-financial-risk-report
+  - pt:permission/financial-risk-reporting/approve-financial-risk-report
+  - pt:permission/financial-risk-reporting/decline-financial-risk-report
+  - pt:permission/financial-risk-reporting/read-financial-risk-report
+  - pt:permission/financial-risk-reporting/hand-over-financial-risk-report
+  basis: owned_by
+  roles:
+  - pt:role/team-finance-steward
 - id: pt:access/responsibility-allocation-continuity-watch
   label: Watching for responsibilities held by one member only
   description: Checking the allocation for single-holder responsibilities and passing them on for key dependency tracking.
@@ -985,6 +1210,39 @@ access_capabilities:
   - pt:role/business-analyst
   - pt:role/profit-participation-steward
   - pt:role/consensus-facilitator
+- id: pt:access/runbook-drafting
+  label: Draft runbooks and reach whoever is on call
+  description: Drafting and updating runbooks for incident coordination, deployment and infrastructure operations, and reading who is on call and the approved runbooks.
+  described: true
+  permissions:
+  - pt:permission/on-call-and-operating-procedures/propose-runbook
+  - pt:permission/on-call-and-operating-procedures/read-on-call-and-runbooks
+  basis: contributes
+  roles:
+  - pt:role/incident-coordinator
+  - pt:role/delivery-engineer
+- id: pt:access/runbooks-for-product-handover
+  label: Take the runbooks into a product handover
+  description: Reading the approved runbooks to pass them on as the product's running procedures once a transfer is decided.
+  described: true
+  permissions:
+  - pt:permission/on-call-and-operating-procedures/read-on-call-and-runbooks
+  basis: contributes
+  roles:
+  - pt:role/continuity-steward
+- id: pt:access/running-tmlu-reviews
+  label: Running the team's TMLU reviews
+  description: Opens a member's TMLU review, prepares the comparison of commitments with delivered work, asks for facilitation where the team wants it and records the result the people in the review reached.
+  described: true
+  permissions:
+  - pt:permission/tmlu-review/read-review-status
+  - pt:permission/tmlu-review/record-review-opened
+  - pt:permission/tmlu-review/propose-commitment-comparison
+  - pt:permission/tmlu-review/request-review-facilitation
+  - pt:permission/tmlu-review/record-review-result
+  basis: owned_by
+  roles:
+  - pt:role/tmlu-steward
 - id: pt:access/sales-opportunity-working
   label: Working sales opportunities
   description: Qualify leads, close opportunities as won or lost and ask Business Support for a contract for a deal.
@@ -997,6 +1255,24 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/account-executive
+- id: pt:access/screening-status-before-activation
+  label: Check screening status before activating a subscription
+  description: See whether a prospect's trade screening result has come back.
+  described: true
+  permissions:
+  - pt:permission/customer-screening-referral/check-screening-status
+  basis: contributes
+  roles:
+  - pt:role/pricing-steward
+- id: pt:access/seeing-that-a-tmlu-was-reviewed
+  label: Seeing that a member's TMLU was reviewed
+  description: Sees only that a review was held and which result it had, for example before a removal is put to the team.
+  described: true
+  permissions:
+  - pt:permission/tmlu-review/read-review-status
+  basis: contributes
+  roles:
+  - pt:role/membership-coordinator
 - id: pt:access/set-a-purchase-need-against-the-budget
   label: Set a purchase need against the budget
   description: Read the budget comparison, state a need for a purchase the budget may not cover and check it against what remains.
@@ -1031,10 +1307,63 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/profit-participation-steward
-- id: pt:access/subscription-order-handling
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/stopped-service-visibility
+  label: See service stopped or resumed for non-payment
+  description: See what central billing has done to a customer's service for non-payment, to answer the customer.
+  described: true
+  permissions:
+  - pt:permission/payment-terms-and-service-suspension/read-service-stop-status
+  - pt:permission/payment-terms-and-service-suspension/read-payment-terms
+  basis: contributes
+  roles:
+  - pt:role/support-specialist
+  - pt:role/customer-success-partner
+  - pt:role/account-executive
+- id: pt:access/submitting-purchases-for-payment
+  label: Submitting purchases for payment
+  description: Confirming receipt of what the team ordered and passing the purchase to Payables, and reading what was submitted.
+  described: true
+  permissions:
+  - pt:permission/purchase-submission-for-payment/record-receipt-confirmation
+  - pt:permission/purchase-submission-for-payment/hand-over-purchase-for-payment
+  - pt:permission/purchase-submission-for-payment/read-purchase-submission
+  basis: owned_by
+  roles:
+  - pt:role/team-purchasing-coordinator
+- id: pt:access/submitting-the-teams-help-request
+  label: Submitting the team's request for help
+  description: Submits the team's request to Business Support, sees whether it is open and withdraws it.
+  described: true
+  permissions:
+  - pt:permission/facilitation-and-mediation-requests/read-help-request
+  - pt:permission/facilitation-and-mediation-requests/request-help
+  - pt:permission/facilitation-and-mediation-requests/withdraw-help-request
+  basis: contributes
+  roles:
+  - pt:role/team-governance-liaison
+- id: pt:access/subscription-activation-in-billing
+  label: Activate a subscription in billing
+  description: Having a customer's subscription put in place in the standard billing service when it is activated, and checking that billing is ready.
+  described: true
+  permissions:
+  - pt:permission/billing-integration-operation/record-subscription-in-billing-service
+  - pt:permission/billing-integration-operation/check-integration-status
+  basis: contributes
+  roles:
+  - pt:role/pricing-steward
+- id: pt:access/subscription-ending-on-retirement
+  label: End subscriptions on product retirement
+  description: End the product's subscriptions when the product is retired.
+  described: true
+  permissions:
+  - pt:permission/subscription-order-handling/record-subscription-end
+  basis: contributes
+  roles:
+  - pt:role/retirement-coordinator
+- id: pt:access/subscription-order-operation
+  label: Take and change subscription orders
+  description: Activate agreed orders, carry out changes and endings, and see subscriptions.
+  described: true
   permissions:
   - pt:permission/subscription-order-handling/record-subscription-order
   - pt:permission/subscription-order-handling/record-subscription-change
@@ -1043,6 +1372,49 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/pricing-steward
+- id: pt:access/subscription-order-passage
+  label: Pass orders through the billing integration
+  description: Activate an agreed order through the embedded billing integration.
+  described: true
+  permissions:
+  - pt:permission/subscription-order-handling/record-subscription-order
+  basis: contributes
+  roles:
+  - pt:role/delivery-engineer
+  - pt:role/account-executive
+- id: pt:access/subscription-payment-setup
+  label: Set up how a subscription is paid
+  description: Set a subscription up for card on file or prepayment and see how it is set up.
+  described: true
+  permissions:
+  - pt:permission/payment-terms-and-service-suspension/record-payment-terms
+  - pt:permission/payment-terms-and-service-suspension/read-payment-terms
+  - pt:permission/payment-terms-and-service-suspension/read-service-stop-status
+  basis: owned_by
+  roles:
+  - pt:role/pricing-steward
+  - pt:role/delivery-engineer
+- id: pt:access/subscription-reading
+  label: See subscriptions
+  description: See customers' subscriptions for sales and analysis.
+  described: true
+  permissions:
+  - pt:permission/subscription-order-handling/read-subscription
+  basis: contributes
+  roles:
+  - pt:role/account-executive
+  - pt:role/business-analyst
+- id: pt:access/subscription-renewal-expansion-and-ending
+  label: Change or end a subscription for an account
+  description: Carry out renewal and expansion changes and end a subscription at off-boarding.
+  described: true
+  permissions:
+  - pt:permission/subscription-order-handling/record-subscription-change
+  - pt:permission/subscription-order-handling/record-subscription-end
+  - pt:permission/subscription-order-handling/read-subscription
+  basis: contributes
+  roles:
+  - pt:role/customer-success-partner
 - id: pt:access/successor-member-introduction
   label: Bring a successor member up to speed
   description: See a successor's onboarding progress and record their introduction to a responsibility held by one member only.
@@ -1213,19 +1585,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/tmlu-steward
-- id: pt:access/tmlu-review
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/tmlu-review/read-review-status
-  - pt:permission/tmlu-review/record-review-opened
-  - pt:permission/tmlu-review/propose-commitment-comparison
-  - pt:permission/tmlu-review/request-review-facilitation
-  - pt:permission/tmlu-review/record-review-result
-  basis: owned_by
-  roles:
-  - pt:role/tmlu-steward
 - id: pt:access/track-the-team-budget
   label: Track the team budget
   description: Have actuals compared with the agreed budget, read the comparison, state an unplanned need and check it against what remains.
@@ -1268,16 +1627,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/work-coordinator
-- id: pt:access/usage-analysis
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/usage-insights-reading
+  label: Use usage insights
+  description: See usage insights as evidence for the roadmap, pricing, feedback, capacity and account work.
+  described: true
   permissions:
-  - pt:permission/usage-analysis/record-usage-insights
   - pt:permission/usage-analysis/read-usage-insights
-  basis: owned_by
+  basis: contributes
   roles:
-  - pt:role/business-analyst
+  - pt:role/roadmap-steward
+  - pt:role/customer-insight-steward
+  - pt:role/pricing-steward
+  - pt:role/site-reliability-engineer
+  - pt:role/customer-success-partner
 - id: pt:access/venture-handover
   label: Handing over an authorized venture
   description: Gather what passes with an authorized venture, hand it to those who take the venture up and see where the hand-over stands.

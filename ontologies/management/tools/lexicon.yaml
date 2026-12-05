@@ -173,6 +173,15 @@ entries:
   - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
   - mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
   related: []
+- key: mgmt:term/benchmark-comparison
+  terms:
+    en:
+    - Benchmark comparison
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/benefit-plans-on-offer
   terms:
     en:
@@ -204,6 +213,24 @@ entries:
   terms:
     en:
     - Benefits programme
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/billing-data
+  terms:
+    en:
+    - Billing data
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/billing-provider-s-console
+  terms:
+    en:
+    - Billing provider's console
   capabilities: []
   rules: []
   operations: []
@@ -487,6 +514,15 @@ entries:
   - mgmt:contract/governance-to-pt-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule
   - mgmt:contract/governance-to-tech-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule
   related: []
+- key: mgmt:term/collected-payment
+  terms:
+    en:
+    - Collected payment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/collective-separation-measure
   terms:
     en:
@@ -500,6 +536,15 @@ entries:
   terms:
     en:
     - Committed investor
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/company-benchmarking
+  terms:
+    en:
+    - Company benchmarking
   capabilities: []
   rules: []
   operations: []
@@ -541,10 +586,37 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/comparator
+  terms:
+    en:
+    - Comparator
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/compiled-assessment
   terms:
     en:
     - Compiled assessment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/concentration-thresholds
+  terms:
+    en:
+    - Concentration thresholds
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/configuration-change-billing-service
+  terms:
+    en:
+    - Configuration change (billing service)
   capabilities: []
   rules: []
   operations: []
@@ -593,6 +665,15 @@ entries:
   terms:
     en:
     - Corporate bonus rules
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/corporate-business-model
+  terms:
+    en:
+    - Corporate business model
   capabilities: []
   rules: []
   operations: []
@@ -753,6 +834,25 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/decision-on-a-match
+  terms:
+    en:
+    - Decision on a match
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-screening
+  related: []
+- key: mgmt:term/decisions-from-review
+  terms:
+    en:
+    - Decisions from review
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/declared-emergency
   terms:
     en:
@@ -785,6 +885,7 @@ entries:
   - bss:contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals
   - bss:contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog
   - bss:contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
+  - mgmt:contract/governance-to-service-catalog-service-levels-delegated-limits
   - mgmt:contract/procurement-to-payables-purchases-for-payment
   - mgmt:contract/procurement-to-purchasing-outside-services-contracts-with-shared-vendors
   related: []
@@ -797,6 +898,7 @@ entries:
   operations: []
   documents:
   - bss:contract/contract-support-to-governance-contracts-above-delegated-limits
+  - mgmt:contract/governance-to-service-catalog-service-levels-delegated-limits
   related: []
 - key: mgmt:term/departing-employee
   terms:
@@ -903,6 +1005,33 @@ entries:
   documents:
   - mgmt:contract/governance-to-existing-investor-relations-disclosure-policy
   related: []
+- key: mgmt:term/drafted-change-to-the-organization-ontology
+  terms:
+    en:
+    - Drafted change (to the organization ontology)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/drafted-limit
+  terms:
+    en:
+    - Drafted limit
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/drafted-revision-of-the-business-model
+  terms:
+    en:
+    - Drafted revision (of the business model)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/due-diligence-request
   terms:
     en:
@@ -983,6 +1112,25 @@ entries:
   terms:
     en:
     - Engagement signals
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/enterprise-risk-register
+  terms:
+    en:
+    - Enterprise risk register
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk
+  related: []
+- key: mgmt:term/enterprise-risk-taxonomy
+  terms:
+    en:
+    - Enterprise risk taxonomy
   capabilities: []
   rules: []
   operations: []
@@ -1251,6 +1399,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/internal-system
+  terms:
+    en:
+    - Internal system
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/investigation-findings
   terms:
     en:
@@ -1434,6 +1591,25 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/match
+  terms:
+    en:
+    - Match
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-screening
+  related: []
+- key: mgmt:term/matched-invoice
+  terms:
+    en:
+    - Matched invoice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/material-for-an-outside-audience
   terms:
     en:
@@ -1579,6 +1755,7 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/regulatory-compliance-advisory-to-privacy-data-protection-legal-requirements
   - mgmt:contract/compliance-to-regulatory-compliance-advisory-legal-obligations
   related: []
 - key: mgmt:term/obligations-register
@@ -1677,6 +1854,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/organization-ontology
+  terms:
+    en:
+    - Organization ontology
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/original-tmlu
   terms:
     en:
@@ -1705,10 +1891,38 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/outside-buying-limit
+  terms:
+    en:
+    - Outside-buying limit
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/governance-to-service-catalog-service-levels-delegated-limits
+  related: []
 - key: mgmt:term/overcommitted-member
   terms:
     en:
     - Overcommitted (member)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/owning-domain-or-team
+  terms:
+    en:
+    - Owning domain or team
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/owning-function
+  terms:
+    en:
+    - Owning function
   capabilities: []
   rules: []
   operations: []
@@ -1986,6 +2200,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/product-business-model
+  terms:
+    en:
+    - Product business model
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/product-level-move
   terms:
     en:
@@ -2125,6 +2348,7 @@ entries:
   operations: []
   documents:
   - mgmt:contract/procurement-to-payables-purchases-for-payment
+  - pt:contract/purchasing-outside-services-to-payables-purchases-for-payment
   related: []
 - key: mgmt:term/quotes-and-proposals
   terms:
@@ -2198,6 +2422,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/referred-party
+  terms:
+    en:
+    - Referred party
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/register-of-directors-and-officers
   terms:
     en:
@@ -2252,6 +2485,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/repository-checks
+  terms:
+    en:
+    - Repository checks
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/required-control
   terms:
     en:
@@ -2266,6 +2508,15 @@ entries:
   terms:
     en:
     - Reserved decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/residual-risk
+  terms:
+    en:
+    - Residual risk
   capabilities: []
   rules: []
   operations: []
@@ -2298,10 +2549,103 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/revenue-by-team
+  terms:
+    en:
+    - Revenue by team
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/revenue-concentration
+  terms:
+    en:
+    - Revenue concentration
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/revenue-concentration-exposure
+  terms:
+    en:
+    - Revenue concentration exposure
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/risk-appetite
+  terms:
+    en:
+    - Risk appetite
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/enterprise-risk-to-governance-risk-appetite-reporting
+  related: []
+- key: mgmt:term/risk-appetite-reporting
+  terms:
+    en:
+    - Risk appetite reporting
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/enterprise-risk-to-governance-risk-appetite-reporting
+  related: []
+- key: mgmt:term/risk-assessment
+  terms:
+    en:
+    - Risk assessment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/risk-entry
+  terms:
+    en:
+    - Risk entry
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/risk-position
+  terms:
+    en:
+    - Risk position
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/enterprise-risk-to-governance-risk-appetite-reporting
+  related: []
+- key: mgmt:term/risk-report
+  terms:
+    en:
+    - Risk report
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/risk-signals
   terms:
     en:
     - Risk signals
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/risk-treatment
+  terms:
+    en:
+    - Risk treatment
   capabilities: []
   rules: []
   operations: []
@@ -2385,6 +2729,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: mgmt:term/screening-result
+  terms:
+    en:
+    - Screening result
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-screening
   related: []
 - key: mgmt:term/selected-hire
   terms:
@@ -2531,6 +2885,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/standard-billing-service
+  terms:
+    en:
+    - Standard billing service
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/strategic-priorities
   terms:
     en:
@@ -2578,11 +2941,21 @@ entries:
   documents:
   - mgmt:contract/procurement-to-payables-purchases-for-payment
   - mgmt:contract/procurement-to-purchasing-outside-services-contracts-with-shared-vendors
+  - pt:contract/purchasing-outside-services-to-payables-purchases-for-payment
   related: []
 - key: mgmt:term/support-request
   terms:
     en:
     - Support request
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/system-requirements
+  terms:
+    en:
+    - System requirements
   capabilities: []
   rules: []
   operations: []
@@ -2643,6 +3016,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: mgmt:term/team-pricing-limit
+  terms:
+    en:
+    - Team pricing limit
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/governance-to-service-catalog-service-levels-delegated-limits
   related: []
 - key: mgmt:term/team-purchase
   terms:
@@ -2750,6 +3133,15 @@ entries:
   terms:
     en:
     - TMLU procedures in force
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/trade-screening
+  terms:
+    en:
+    - Trade screening
   capabilities: []
   rules: []
   operations: []
@@ -2929,6 +3321,15 @@ entries:
   terms:
     en:
     - Workplace device
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/workplace-technology-plan
+  terms:
+    en:
+    - Workplace technology plan
   capabilities: []
   rules: []
   operations: []

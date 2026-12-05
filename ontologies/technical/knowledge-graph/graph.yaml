@@ -6180,6 +6180,55 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["tech:catalog/contract/technical-risk-reporting"]
+  - id: tech:term/shared-vendor
+    type: Concept
+    label: "Shared vendor"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/shared-vendor-selection
+    type: Concept
+    label: "Shared vendor selection"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/reselection
+    type: Concept
+    label: "Reselection"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/analysis-of-candidate-vendors
+    type: Concept
+    label: "Analysis of candidate vendors"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/technical-risk
+    type: Concept
+    label: "Technical risk"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/technical-risk-report
+    type: Concept
+    label: "Technical risk report"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/architecture-decision-record
+    type: Concept
+    label: "Architecture decision record"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -16464,3 +16513,50 @@ edges:
   - from: tech:capability/technical-risk-reporting
     to: tech:contract/technical-risk-reporting
     type: documented_by
+  - from: tech:capability/shared-vendor-selection
+    to: bss:capability/vendor-selection-guidance
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (pt:journey/outside-service-contracting)"
+      note: "Stage 1 before stage 2."
+  - from: tech:contract/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on
+    to: tech:term/shared-vendor
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on
+    to: tech:term/shared-vendor-selection
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on
+    to: tech:term/reselection
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/technical-risk-reporting
+    to: mgmt:capability/enterprise-risk-register
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/context-map.md (Technical Team to Enterprise risk, Technical risk); ontologies/technical/domain-models/journey-map.md (technical risk reporting, stage 2)"
+      note: "A technical risk report is taken into the register."
+  - from: tech:contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk
+    to: tech:term/technical-risk
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk
+    to: tech:term/technical-risk-report
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk
+    to: tech:term/architecture-decision-record
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk
+    to: mgmt:term/enterprise-risk-register
+    type: relates_to
+    props:
+      role: "shared-meaning"

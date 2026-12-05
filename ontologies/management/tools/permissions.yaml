@@ -164,8 +164,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Prepare a change to how the standard billing service is set up, for a role holder to approve; nothing takes effect.
+  described: true
 - id: mgmt:permission/billing-service-configuration/approve-configuration-change
   capability: mgmt:capability/billing-service-configuration
   kind: command
@@ -174,8 +174,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a prepared change so that it takes effect in the billing service and customers are billed on it.
+  described: true
 - id: mgmt:permission/billing-service-configuration/decline-configuration-change
   capability: mgmt:capability/billing-service-configuration
   kind: command
@@ -184,8 +184,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a prepared change to the billing service's configuration, so that it does not stand.
+  described: true
 - id: mgmt:permission/billing-service-configuration/read-billing-configuration
   capability: mgmt:capability/billing-service-configuration
   kind: query
@@ -194,8 +194,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See how the billing service is set up and whether a change is prepared, in effect or declined; no customer data.
+  described: true
 - id: mgmt:permission/board-membership-changes/read-board-change
   capability: mgmt:capability/board-membership-changes
   kind: query
@@ -364,8 +364,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder draft a revision of the corporate business model from evidence of how it works; a draft changes nothing.
+  described: true
 - id: mgmt:permission/business-model-development/record-approved-business-model
   capability: mgmt:capability/business-model-development
   kind: command
@@ -374,8 +374,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder record a revision that those with the right to change the business model have approved, which makes it the model in force; a person only.
+  described: true
 - id: mgmt:permission/business-model-development/read-business-model
   capability: mgmt:capability/business-model-development
   kind: query
@@ -384,8 +384,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder read the corporate business model in force; it holds no personal data.
+  described: true
 - id: mgmt:permission/capital-allocation/read-funding-envelopes
   capability: mgmt:capability/capital-allocation
   kind: query
@@ -484,8 +484,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a customer payment the billing service provider reports as collected and attribute it to the team that earned it; may show which customer paid.
+  described: true
 - id: mgmt:permission/central-revenue-collection/hand-over-revenue-by-team
   capability: mgmt:capability/central-revenue-collection
   kind: command
@@ -494,8 +494,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Pass the revenue collected for each team on to Accounting & financial reporting to be recorded in that team's books.
+  described: true
 - id: mgmt:permission/central-revenue-collection/hand-over-cash-receipts
   capability: mgmt:capability/central-revenue-collection
   kind: command
@@ -504,8 +504,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Supply the cash collected centrally to Capital planning for the cash forecast.
+  described: true
 - id: mgmt:permission/central-revenue-collection/read-collected-revenue
   capability: mgmt:capability/central-revenue-collection
   kind: query
@@ -514,8 +514,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See what has been collected and attributed for a product, and the receipts held because they could not be attributed; no customer payment details.
+  described: true
 - id: mgmt:permission/code-of-conduct-stewardship/propose-code-change
   capability: mgmt:capability/code-of-conduct-stewardship
   kind: command
@@ -604,8 +604,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder read the approved comparison of the corporation with other companies; it holds nothing about a person.
+  described: true
 - id: mgmt:permission/company-benchmarking/propose-benchmark-comparison
   capability: mgmt:capability/company-benchmarking
   kind: command
@@ -614,8 +614,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting for the holder, gather comparators and compile a comparison for approval; nothing relies on it until a person approves.
+  described: true
 - id: mgmt:permission/company-benchmarking/approve-benchmark-comparison
   capability: mgmt:capability/company-benchmarking
   kind: command
@@ -624,8 +624,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder approve a compiled comparison so that strategy and the portfolio review may rely on it; a person only.
+  described: true
 - id: mgmt:permission/company-benchmarking/decline-benchmark-comparison
   capability: mgmt:capability/company-benchmarking
   kind: command
@@ -634,8 +634,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder return a compiled comparison unapproved, with reasons; a person only.
+  described: true
 - id: mgmt:permission/company-card-administration/propose-card-issue
   capability: mgmt:capability/company-card-administration
   kind: command
@@ -1164,8 +1164,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder draft a limit for outside buying, delegated contract signature or team pricing for the Management Team to decide; a draft binds nobody.
+  described: true
 - id: mgmt:permission/delegated-limit-setting/record-decided-limits
   capability: mgmt:capability/delegated-limit-setting
   kind: command
@@ -1174,8 +1174,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder record a limit the Management Team has decided, which puts it in force and passes it to Business Support for publication; a person only.
+  described: true
 - id: mgmt:permission/delegated-limit-setting/read-limits
   capability: mgmt:capability/delegated-limit-setting
   kind: query
@@ -1184,8 +1184,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder read the delegated limits in force inside the Management Team; it holds no personal data.
+  described: true
 - id: mgmt:permission/device-provisioning-and-lifecycle/issue-device
   capability: mgmt:capability/device-provisioning-and-lifecycle
   kind: command
@@ -1534,8 +1534,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Report a risk to Enterprise risk in one's own terms and have it recorded in the enterprise risk register, translated there into the risk taxonomy.
+  described: true
 - id: mgmt:permission/enterprise-risk-register/read-risk-register
   capability: mgmt:capability/enterprise-risk-register
   kind: query
@@ -1544,8 +1544,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the risks in the enterprise risk register.
+  described: true
 - id: mgmt:permission/enterprise-risk-register/list-entries-awaiting-review
   capability: mgmt:capability/enterprise-risk-register
   kind: query
@@ -1554,8 +1554,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See what was recorded in the enterprise risk register and has not yet been reviewed by the Enterprise risk officer.
+  described: true
 - id: mgmt:permission/exit-feedback-collection/request-exit-feedback
   capability: mgmt:capability/exit-feedback-collection
   kind: command
@@ -2614,8 +2614,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder run the repository's checks on the organization ontology or on a drafted change and read the result; it changes nothing.
+  described: true
 - id: mgmt:permission/organization-ontology-stewardship/propose-ontology-change
   capability: mgmt:capability/organization-ontology-stewardship
   kind: command
@@ -2624,8 +2624,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting for the holder, draft a change to the organization ontology and put it forward; nothing changes until a person approves.
+  described: true
 - id: mgmt:permission/organization-ontology-stewardship/approve-ontology-change
   capability: mgmt:capability/organization-ontology-stewardship
   kind: command
@@ -2634,8 +2634,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder approve a drafted change so that it becomes part of the organization ontology; a person only.
+  described: true
 - id: mgmt:permission/organization-ontology-stewardship/decline-ontology-change
   capability: mgmt:capability/organization-ontology-stewardship
   kind: command
@@ -2644,8 +2644,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder return a drafted change to the organization ontology unapproved, with reasons; a person only.
+  described: true
 - id: mgmt:permission/outbound-disclosure-compliance-check/propose-check-result
   capability: mgmt:capability/outbound-disclosure-compliance-check
   kind: command
@@ -3374,8 +3374,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Set or change the thresholds and rules revenue concentration is measured against. Held only by the Enterprise risk officer.
+  described: true
 - id: mgmt:permission/revenue-concentration-monitoring/record-concentration-measure
   capability: mgmt:capability/revenue-concentration-monitoring
   kind: command
@@ -3384,8 +3384,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Have revenue concentration measured against the thresholds in force and the exposure fed into the enterprise risk register.
+  described: true
 - id: mgmt:permission/revenue-concentration-monitoring/read-concentration-exposure
   capability: mgmt:capability/revenue-concentration-monitoring
   kind: query
@@ -3394,8 +3394,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the measured exposure from dependence on large clients and key accounts and the thresholds it was measured against.
+  described: true
 - id: mgmt:permission/risk-appetite-reporting/propose-risk-position-report
   capability: mgmt:capability/risk-appetite-reporting
   kind: command
@@ -3404,8 +3404,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft the report of the corporation's aggregate risk position against the risk appetite, for the Enterprise risk officer to approve.
+  described: true
 - id: mgmt:permission/risk-appetite-reporting/approve-risk-position-report
   capability: mgmt:capability/risk-appetite-reporting
   kind: command
@@ -3414,8 +3414,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve the drafted risk position report so that it reaches Governance. Held only by the Enterprise risk officer; never by an AI agent.
+  described: true
 - id: mgmt:permission/risk-appetite-reporting/decline-risk-position-report
   capability: mgmt:capability/risk-appetite-reporting
   kind: command
@@ -3424,8 +3424,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline the drafted risk position report so that it does not stand. Held only by the Enterprise risk officer; never by an AI agent.
+  described: true
 - id: mgmt:permission/risk-appetite-reporting/read-risk-appetite-reporting
   capability: mgmt:capability/risk-appetite-reporting
   kind: query
@@ -3434,8 +3434,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the approved report of the risk position against the risk appetite; never a draft and never a fact about one person.
+  described: true
 - id: mgmt:permission/risk-assessment-and-treatment/record-risk-assessment
   capability: mgmt:capability/risk-assessment-and-treatment
   kind: command
@@ -3444,8 +3444,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record how a risk in the enterprise risk register stands against the risk appetite and its rank among the risks.
+  described: true
 - id: mgmt:permission/risk-assessment-and-treatment/propose-risk-treatment
   capability: mgmt:capability/risk-assessment-and-treatment
   kind: command
@@ -3454,8 +3454,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Put a proposed treatment of a risk to the domain or team that owns it; a proposal, not an instruction.
+  described: true
 - id: mgmt:permission/risk-assessment-and-treatment/record-agreed-treatment
   capability: mgmt:capability/risk-assessment-and-treatment
   kind: command
@@ -3464,8 +3464,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the treatment the owning domain or team has agreed, and pass any obligation it creates to Compliance.
+  described: true
 - id: mgmt:permission/risk-assessment-and-treatment/record-treatment-progress
   capability: mgmt:capability/risk-assessment-and-treatment
   kind: command
@@ -3474,8 +3474,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the progress of an agreed treatment until it is done, so the register shows the risk's current state.
+  described: true
 - id: mgmt:permission/risk-assessment-and-treatment/read-risk-assessment
   capability: mgmt:capability/risk-assessment-and-treatment
   kind: query
@@ -3484,8 +3484,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read a risk's assessment, rank, agreed treatment and current state.
+  described: true
 - id: mgmt:permission/role-and-pay-frameworks/list-published-roles
   capability: mgmt:capability/role-and-pay-frameworks
   kind: query
@@ -3574,8 +3574,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Have a referred prospective customer or a proposed vendor screened against sanctions and export restrictions, and have the result recorded.
+  described: true
 - id: mgmt:permission/sanctions-and-export-screening/record-match-decision
   capability: mgmt:capability/sanctions-and-export-screening
   kind: command
@@ -3584,8 +3584,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the decision that a party with a screening match is cleared or blocked. Held only by the Trade compliance officer.
+  described: true
 - id: mgmt:permission/sanctions-and-export-screening/read-screening-result
   capability: mgmt:capability/sanctions-and-export-screening
   kind: query
@@ -3594,8 +3594,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read whether a party one has referred is cleared, awaits a decision on a match, or is blocked.
+  described: true
 - id: mgmt:permission/shared-vendor-contract-ownership/record-shared-vendor-contract
   capability: mgmt:capability/shared-vendor-contract-ownership
   kind: command
@@ -3794,8 +3794,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a matched invoice for a purchase of the corporation as a payment due for a payment run; may name a supplier who is an individual.
+  described: true
 - id: mgmt:permission/supplier-payment/issue-supplier-payment
   capability: mgmt:capability/supplier-payment
   kind: command
@@ -3804,8 +3804,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Pay a supplier for a purchase of the corporation inside a payment run a role holder has approved; it does not itself release cash at the bank.
+  described: true
 - id: mgmt:permission/supplier-payment/record-payment-made
   capability: mgmt:capability/supplier-payment
   kind: command
@@ -3814,8 +3814,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that the bank has carried out a payment to a supplier and pass it on to be recorded in the books.
+  described: true
 - id: mgmt:permission/supplier-payment/check-supplier-payment
   capability: mgmt:capability/supplier-payment
   kind: query
@@ -3824,8 +3824,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See whether a supplier's invoice for a purchase of the corporation is waiting for a run, paid or stopped.
+  described: true
 - id: mgmt:permission/team-and-consolidated-bookkeeping/record-book-entry
   capability: mgmt:capability/team-and-consolidated-bookkeeping
   kind: command
@@ -4614,8 +4614,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: May draft what is needed from a new or replacement internal system, from the owning function's needs, and put the draft to the Workplace technology planner; nothing stands until it is approved.
+  described: true
 - id: mgmt:permission/workplace-technology-planning/approve-system-requirements
   capability: mgmt:capability/workplace-technology-planning
   kind: command
@@ -4624,8 +4624,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: May approve the drafted requirements for an internal system, so that sourcing can work from them. Held by a person, never an AI agent.
+  described: true
 - id: mgmt:permission/workplace-technology-planning/decline-system-requirements
   capability: mgmt:capability/workplace-technology-planning
   kind: command
@@ -4634,8 +4634,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: May decline the drafted requirements for an internal system, so that they do not stand. Held by a person, never an AI agent.
+  described: true
 - id: mgmt:permission/workplace-technology-planning/read-system-requirements
   capability: mgmt:capability/workplace-technology-planning
   kind: query
@@ -4644,8 +4644,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: May see the approved requirements for an internal system, or whether they are drafted, approved or declined. No personal data.
+  described: true
 - id: mgmt:permission/workplace-user-support/record-support-request
   capability: mgmt:capability/workplace-user-support
   kind: command
