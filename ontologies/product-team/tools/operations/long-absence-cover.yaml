@@ -1,0 +1,236 @@
+# Tool design for the capability "Long-absence cover" (Product Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/long-absence-cover, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here administers a leave, takes in or gives the reason
+# for an absence, changes a TMLU, ends employment, removes a member from the team or
+# decides what the team does about a responsibility nobody covers. A colleague covers
+# a responsibility only on the colleague's own agreement.
+
+id: "pt:tools/operations/long-absence-cover"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/long-absence-cover"
+contract: "pt:catalog/contract/long-absence-cover"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/long-absence-cover/read-cover-plan"
+    purpose: "Read the cover proposed and agreed for an absent member's responsibilities."
+    kind: query
+    when_to_use: >-
+      Use it when the team's work is replanned or the product's continuity is checked during a member's
+      long absence, to see which colleague covers which responsibility and what is still uncovered.
+    when_not_to_use: >-
+      It shows nothing about the leave: not its reason, its length, its pay or its benefits. It never reads
+      a TMLU. Do not use it to see the team's allocation outside an absence: that is Responsibility allocation.
+    inputs:
+      - fact: "That a member is, or is expected to be, on long absence; never the reason"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "How the team learns of the absence is open (contract open question 1)."
+    outputs:
+      - fact: "Which colleague is proposed for which of the absent member's responsibilities; not yet agreed"
+        to: "pt:role/tmlu-steward"
+        personal_data: true
+      - fact: "Which colleague covers which responsibility for the absence"
+        to: "pt:role/work-coordinator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2, 4]
+    errors:
+      - "pt.not-ready.long-absence-not-known"
+      - "pt.not-found.cover-plan-not-found"
+      - "pt.not-permitted.leave-administered-outside-the-team"
+    permission: "pt:permission/long-absence-cover/read-cover-plan"
+    callers:
+      roles:
+        - "pt:role/tmlu-steward"
+        - "pt:role/work-coordinator"
+        - "pt:role/continuity-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 6: what the Continuity steward takes from the cover for the product's continuity is not recorded."
+
+  - id: "pt:operation/long-absence-cover/propose-cover-plan"
+    purpose: "Propose which colleague could take on each of the absent member's responsibilities."
+    kind: command
+    when_to_use: >-
+      Use it when the team knows a member is, or is expected to be, on long absence, to prepare a cover
+      plan for the TMLU steward and the colleagues concerned.
+    when_not_to_use: >-
+      It covers nothing: each proposal waits for the colleague's own agreement. Never use it to take in the
+      reason for the absence, and not for an absence no source calls a long one. It changes no TMLU.
+    inputs:
+      - fact: "That a member is, or is expected to be, on long absence; never the reason"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "The graph relates the capability to Payroll & benefits (Management Team); no context-map row carries a notice (contract open question 1)."
+      - fact: "Which responsibilities the absent member holds"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "The team's own allocation."
+      - fact: "Who is in the team and what each already holds"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "What an AI agent may read to propose is not decided (contract open question 7)."
+    outputs:
+      - fact: "Which colleague is proposed for which of the absent member's responsibilities; not yet agreed"
+        to: "pt:role/tmlu-steward"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 4, 7]
+    errors:
+      - "pt.not-ready.long-absence-not-known"
+      - "pt.not-ready.responsibilities-not-set-out"
+      - "pt.not-permitted.leave-administered-outside-the-team"
+      - "pt.undecided.long-absence-not-defined"
+      - "pt.undecided.absence-notice-route"
+    permission: "pt:permission/long-absence-cover/propose-cover-plan"
+    callers:
+      roles:
+        - "pt:role/tmlu-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 2 and 7: how the absence is made known, what makes it long, and what an AI agent may read."
+
+  - id: "pt:operation/long-absence-cover/record-cover-arrangement"
+    purpose: "Record that a colleague covers one of the absent member's responsibilities, on the colleague's own agreement."
+    kind: command
+    when_to_use: >-
+      Use it when a colleague has agreed to take a responsibility on for the absence, so that the changed
+      commitments are available for replanning the team's work.
+    when_not_to_use: >-
+      Never without the colleague's own agreement, and never to settle who covers when colleagues do not
+      agree: that goes to the team. It changes no TMLU and assigns nothing on a member's behalf.
+    inputs:
+      - fact: "Which colleague is proposed for which of the absent member's responsibilities; not yet agreed"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "Agreement given or not given"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "Given by the colleague concerned, in person; the graph has no role for a team member as such."
+    outputs:
+      - fact: "Which colleague covers which responsibility for the absence"
+        to: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+      - fact: "Which colleague covers which responsibility for the absence"
+        to: "pt:subdomain/project-management"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 7]
+    errors:
+      - "pt.not-ready.long-absence-not-known"
+      - "pt.not-ready.cover-not-agreed"
+      - "pt.undecided.cover-effect-on-tmlu"
+    permission: "pt:permission/long-absence-cover/record-cover-arrangement"
+    callers:
+      roles:
+        - "pt:role/tmlu-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 3 and 5: whether cover changes a TMLU, and whether an arrangement needs more than the colleague's agreement. No approval block is written until they are settled."
+
+  - id: "pt:operation/long-absence-cover/hand-over-uncovered-responsibility"
+    purpose: "Bring a responsibility of the absent member that no present member agrees to take on to the team's collective decision."
+    kind: command
+    when_to_use: >-
+      Use it when no colleague has agreed to cover a responsibility of the absent member, so that the team
+      decides by consensus what to do about it.
+    when_not_to_use: >-
+      It decides nothing: not a hire, an exchange or dropping work. Do not use it while a colleague who
+      could cover has only not yet been asked. It arranges no cover for a product the team cannot run:
+      that is reserved to the Management Team.
+    inputs:
+      - fact: "Which responsibility of the absent member no present member has agreed to take on"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "Personal because it follows from a named member's absence; it carries no reason."
+    outputs:
+      - fact: "Which responsibility of the absent member no present member has agreed to take on"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [3, 6]
+    errors:
+      - "pt.not-ready.long-absence-not-known"
+      - "pt.not-ready.responsibilities-not-set-out"
+    permission: "pt:permission/long-absence-cover/hand-over-uncovered-responsibility"
+    callers:
+      roles:
+        - "pt:role/tmlu-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/long-absence-cover/record-hand-back"
+    purpose: "Record that the responsibilities are back with the returned member and that the cover has ended."
+    kind: command
+    when_to_use: >-
+      Use it when the member has returned from the long absence and takes the responsibilities back, so
+      that the team's work can be replanned on who does what.
+    when_not_to_use: >-
+      Not before the return is known to the team, and not for a hand-back that is partial, contested or on
+      changed duties: none of those is defined. It records nothing about the leave, any adjustment at
+      work or the member's fitness to return, and it changes no TMLU.
+    inputs:
+      - fact: "That the member is back from the long absence"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "The route is open, as for the notice of the absence (contract open question 1)."
+      - fact: "Which colleague covers which responsibility for the absence"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the responsibilities are back with the returned member and the cover has ended"
+        to: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+      - fact: "That the responsibilities are back with the returned member and the cover has ended"
+        to: "pt:subdomain/project-management"
+        personal_data: true
+    preconditions: [4]
+    guarantees: [5, 7]
+    errors:
+      - "pt.not-ready.return-from-long-absence-not-known"
+      - "pt.undecided.hand-back-on-return-not-defined"
+      - "pt.undecided.cover-effect-on-tmlu"
+      - "pt.undecided.absence-notice-route"
+    permission: "pt:permission/long-absence-cover/record-hand-back"
+    callers:
+      roles:
+        - "pt:role/tmlu-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 3 and 4: how the hand-back is agreed, and whether a TMLU review is a condition of it."
+
+open_questions:
+  - "No event is written: no cross-domain contract exists. No context-map row carries a notice of a long absence from Payroll & benefits (Management Team), or the effect on continuity to Product succession & continuity (contract open questions 1 and 6)."
+  - "No operation passes the effect on the product's continuity to Product succession & continuity: what is passed is open; the Continuity steward can read the cover plan only."
+  - "A colleague's agreement must come from the colleague concerned, but the graph has no role id for a team member as such; callers are the candidate roles only."
+  - "No operation records that a member did not return: not in the contract (open question 8)."
+  - "Guarantee 6 (ends no employment, removes nobody, arranges no product cover) has no error code for an attempt to do any of them."

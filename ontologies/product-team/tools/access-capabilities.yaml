@@ -185,6 +185,19 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/tmlu-steward
+- id: pt:access/long-absence-cover
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/long-absence-cover/read-cover-plan
+  - pt:permission/long-absence-cover/propose-cover-plan
+  - pt:permission/long-absence-cover/record-cover-arrangement
+  - pt:permission/long-absence-cover/hand-over-uncovered-responsibility
+  - pt:permission/long-absence-cover/record-hand-back
+  basis: owned_by
+  roles:
+  - pt:role/tmlu-steward
 - id: pt:access/market-study-preparation-and-check
   label: Prepare and check market studies
   description: Preparing a study of the product's market and competitors, checking it and approving or declining it before it informs positioning and pricing.

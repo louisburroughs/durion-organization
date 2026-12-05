@@ -1,0 +1,207 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/disclosure-policy"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/disclosure-policy"
+contract: "mgmt:catalog/contract/disclosure-policy"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/disclosure-policy/propose-policy-change"
+    purpose: "Draft the disclosure policy, or a change to it, for people to decide."
+    kind: command
+    when_to_use: >-
+      Use it when the disclosure policy is to be set or changed. The result is a draft and
+      nothing is checked against it.
+    when_not_to_use: >-
+      Do not use it to clear material or to answer what may be said today; read the policy in
+      force for that. It never brings a policy into force.
+    inputs:
+      - fact: "A proposed disclosure policy, or a change to it"
+        from: "mgmt:role/governance-rules-steward"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The drafted disclosure policy, awaiting a decision"
+        to: "mgmt:role/governance-rules-steward"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "mgmt.undecided.disclosure-policy-decision-authority"
+    permission: "mgmt:permission/disclosure-policy/propose-policy-change"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+        - "mgmt:role/corporate-secretary"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The content of the policy and who decides it are not recorded (contract open question 4)."
+
+  - id: "mgmt:operation/disclosure-policy/publish-policy"
+    purpose: "Bring a decided disclosure policy into force and make it known to those who prepare material for outside audiences."
+    kind: command
+    when_to_use: >-
+      Use it when people have decided the disclosure policy or a change to it.
+    when_not_to_use: >-
+      Never called by an AI agent, and never for a draft nobody has decided. It clears no material.
+    inputs:
+      - fact: "The drafted disclosure policy, awaiting a decision"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+      - fact: "The decision on the policy"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Open: who decides (contract Inputs)."
+    outputs:
+      - fact: "The disclosure policy in force"
+        to: "mgmt:subdomain/existing-investor-relations"
+        personal_data: false
+      - fact: "The disclosure policy in force"
+        to: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 5]
+    errors:
+      - "mgmt.not-ready.disclosure-policy-not-decided"
+      - "mgmt.undecided.disclosure-policy-decision-authority"
+      - "mgmt.undecided.disclosure-policy-changed-while-relied-on"
+    permission: "mgmt:permission/disclosure-policy/publish-policy"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who decides the policy is open, and only Existing investor relations has a context-map row for it (contract open questions 1 and 4)."
+
+  - id: "mgmt:operation/disclosure-policy/read-policy"
+    purpose: "Read the disclosure policy in force."
+    kind: query
+    when_to_use: >-
+      Use it to learn what information may leave the company and to whom before preparing
+      material for an outside audience.
+    when_not_to_use: >-
+      Do not treat reading the policy as passing the gate, and do not read a draft as the policy.
+    inputs: []
+    outputs:
+      - fact: "The disclosure policy in force"
+        to: "open"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-found.disclosure-policy-not-in-force"
+    permission: "mgmt:permission/disclosure-policy/read-policy"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+        - "mgmt:role/corporate-secretary"
+        - "mgmt:role/brand-communications-steward"
+        - "mgmt:role/investor-relations-officer"
+        - "mgmt:role/compliance-officer"
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Which roles outside the Management Team may read the policy is not recorded."
+
+  - id: "mgmt:operation/disclosure-policy/check-material"
+    purpose: "Compare material for an outside audience with the disclosure policy in force and say what the policy allows."
+    kind: query
+    when_to_use: >-
+      Use it when material is brought to the disclosure gate, to prepare Governance's half of
+      the gate for a person to decide.
+    when_not_to_use: >-
+      It changes nothing and clears nothing by itself. It is not Compliance's check against
+      legal and regulatory obligations.
+    inputs:
+      - fact: "The material for an outside audience"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From the subdomain that prepared it; personal data depends on the material."
+    outputs:
+      - fact: "What the policy allows for this material and audience; a finding, not the outcome"
+        to: "mgmt:role/governance-rules-steward"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [1, 6]
+    errors:
+      - "mgmt.not-found.disclosure-policy-not-in-force"
+      - "mgmt.undecided.disclosure-gate-scope"
+    permission: "mgmt:permission/disclosure-policy/check-material"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+        - "mgmt:role/brand-communications-steward"
+        - "mgmt:role/corporate-secretary"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which material must pass the gate is not defined (contract open question 4)."
+
+  - id: "mgmt:operation/disclosure-policy/record-check-outcome"
+    purpose: "Record Governance's half of the gate for a piece of material: cleared under the policy, or held back with the reason."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the accountable role has decided whether the material is
+      cleared under the disclosure policy in force.
+    when_not_to_use: >-
+      Never called by an AI agent with no person present. It does not release the material and it is not the
+      outcome of Compliance's half of the gate.
+    inputs:
+      - fact: "The material for an outside audience"
+        from: "open"
+        personal_data: true
+        required: always
+      - fact: "What the policy allows for this material and audience"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The outcome of the check against the policy"
+        to: "open"
+        personal_data: false
+      - fact: "The outcome of the check against the policy"
+        to: "mgmt:subdomain/compliance"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [3, 4, 6]
+    errors:
+      - "mgmt.declined.material-not-cleared-under-disclosure-policy"
+      - "mgmt.declined.internal-plan-or-portfolio-model-not-for-release"
+      - "mgmt.undecided.disclosure-gate-two-halves"
+      - "mgmt.undecided.material-left-without-passing-gate"
+    permission: "mgmt:permission/disclosure-policy/record-check-outcome"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How the two halves of the gate combine, and by what link the outcome reaches Compliance and the submitter, are open (contract open questions 1 and 4)."
+
+events:
+  - id: "mgmt:event/disclosure-policy/disclosure-policy-in-force"
+    direction: emits
+    fact: "The disclosure policy in force"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-existing-investor-relations-disclosure-policy"
+    counterpart: "mgmt:subdomain/existing-investor-relations"
+    operation: "mgmt:operation/disclosure-policy/publish-policy"
+
+open_questions:
+  - "Defining the policy and checking against it may be two capabilities (contract open question 2); the operations keep both."
+  - "No context-map row links Governance and Compliance for the shared gate, so the outcome's passage to Compliance has no cross-domain contract and no event."
+  - "No operation withdraws a clearance: what happens when the policy changes after clearance is open."

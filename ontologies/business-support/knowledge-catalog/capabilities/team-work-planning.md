@@ -1,0 +1,98 @@
+---
+id: bss:catalog/capability/team-work-planning
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/team-work-planning]
+sources:
+  - ontologies/business-support/domain-models/domain-map.md (Team Management, "Project management"; Service Management)
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/knowledge-graph/graph.yaml
+  - bss:catalog/capability/team-capacity-planning
+  - bss:catalog/contract/tmlu-negotiation
+---
+
+# Team work planning
+
+Planning and coordinating the Business Support Team's own work. In the journey *Onboarding a new Business Support Team member* it is where the new member is included in the team's work plan.
+
+## Where it sits
+
+Subdomain **Project management**, in the Business Support Team's **Team Management** domain ("Planning and coordinating the team's own work, matching it to members' commitments and tracking progress", domain map). A subdomain says where the responsibility sits; it does not act.
+
+The graph relates the capability to no other subdomain. The context map says four of the five Team Management subdomains, this one among them, have no recorded links yet, although the journeys bring work items and demand in from Service Management (open question 1).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Business Support work coordinator (`bss:role/bss-work-coordinator`).
+- **Contributing:** none recorded in the graph.
+- **In `bss:journey/new-member-onboarding`, stage 5:** Business Support work coordinator.
+
+## How it is done
+
+Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can draft and maintain the plan from service demand and commitments; the team approves it."
+
+The reason says "the team approves"; the mode's rule needs an approving role. *Proposed:* the Business Support work coordinator, as the accountable role, approves for the team. Whether the team approves its plan by consensus is not recorded (open question 2).
+
+## Starts when
+
+One of, from the journeys that use it:
+
+- A planning period starts, or new work arrives that changes the plan (`bss:journey/team-work-planning-cycle`, trigger and stage 2); work and commitments diverge (same journey, stage 5).
+- A new member has first responsibilities and a first TMLU and is to be included in the plan (`bss:journey/new-member-onboarding`, stage 5).
+- A member leaves or is on long absence, responsibilities are reallocated, or cover is to be built (`bss:journey/member-resignation`, stage 3; `bss:journey/member-departure-other-separation`, stage 2; `bss:journey/long-absence-cover`, stage 3; `bss:journey/responsibility-reallocation`, stage 4; `bss:journey/key-person-cover-planning`, stage 3).
+- Work is to be scheduled for a service request, a complaint remedy, a review of the method library, a process change, or because spending diverges from the budget (`bss:journey/service-request-fulfilment`, stage 4; `bss:journey/service-complaint-resolution`, stage 3; `bss:journey/method-library-review`, stage 3; `bss:journey/team-process-improvement`, stage 3; `bss:journey/operating-budget-cycle`, stage 5; `mgmt:journey/service-performance-review`, stage 4).
+
+## Ends when
+
+The plan, as drafted or revised, has been approved and is the team's current work plan, against which progress is tracked (`bss:journey/team-work-planning-cycle`, outcome and stage 4). In onboarding: the plan includes the new member (`bss:journey/new-member-onboarding`, stage 5).
+
+## Exceptions
+
+Settled by a source:
+
+- **A draft is not the plan.** Nothing takes effect until it is approved (graph mode, a candidate).
+- **The plan allocates no responsibility and changes no TMLU.** Allocation sits in Responsibilities & TMLUs; where work and commitments diverge the journey goes to TMLU review, not to a change made by the plan (`bss:journey/team-work-planning-cycle`, stage 5).
+- **Teams are not charged for the work planned for them.** Business Support is funded by an agreed percentage of total company profits (domain map, Service Management).
+- **The plan does not administer a leave.** In a long absence the team replans; the leave sits in Payroll & benefits (domain map, Decisions from review).
+
+Not settled; each is an open question:
+
+- How "the team approves" the plan.
+- The length of a planning period.
+- What the plan holds about a member beyond the work assigned.
+- How notice of a leave or absence reaches work planning.
+
+## Rules it depends on
+
+No rule in a catalog governs this capability, and none was written. It rests on the domain map's row for Project management. The approval before effect is the graph's candidate mode, not a rule.
+
+## Used by
+
+- `bss:journey/new-member-onboarding`, "Onboarding a new Business Support Team member", stage 5, Inclusion of the member in the team's work plan.
+- Not taken through phase 5 yet: `bss:journey/team-work-planning-cycle` (stages 2 and 5), `bss:journey/service-request-fulfilment` (4), `bss:journey/service-complaint-resolution` (3), `bss:journey/method-library-review` (3), `bss:journey/member-resignation` (3), `bss:journey/member-departure-other-separation` (2), `bss:journey/long-absence-cover` (3), `bss:journey/key-person-cover-planning` (3), `bss:journey/responsibility-reallocation` (4), `bss:journey/operating-budget-cycle` (5), `bss:journey/team-process-improvement` (3), `mgmt:journey/service-performance-review` (4).
+
+## Specification
+
+[`../specifications/team-work-planning.feature`](../specifications/team-work-planning.feature)
+
+## Contract
+
+[`../contracts/team-work-planning.md`](../contracts/team-work-planning.md) (draft)
+
+## Personal data
+
+Which member is planned to do which work is a fact about members, held in Project management. The plan holds nothing of the content of a TMLU and no reason for an absence. None is stored in this repository.
+
+## Open questions
+
+1. **No context-map row brings work items or demand into Project management** from Service Management (service request intake, usage and demand reporting), though `bss:journey/team-work-planning-cycle`, stage 1, uses them.
+2. **How the team approves its plan**: by consensus, or through the accountable role. The graph's reason says "the team".
+3. **The planning period**: no source gives a length or a cadence.
+4. **Whether the plan is drafted before or after work is matched to commitments.** The planning cycle plans (stage 2), then matches (stage 3); the onboarding journey puts both in stage 5.
+5. **What the plan may hold about a member**, and whether an AI agent drafting it may read the members' commitments (see TMLU record keeping, open question on what Project management reads).
+6. **How knowledge transfer for cover is planned** (`bss:journey/key-person-cover-planning`, stage 3, gap).
+7. **Role question, parked:** who holds the Business Support work coordinator role is a role question for the Management domain map's open questions.

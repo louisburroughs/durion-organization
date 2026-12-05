@@ -1,0 +1,262 @@
+# Tool design for the capability "TMLU record keeping" (Business Support Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/tmlu-record-keeping, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the mode is deterministic. The one approval block is on the legal hold,
+# which the graph's mode reason asks for. The rules that would drive the rest (retention
+# period, access inside the team, the TMLU procedures) are not recorded, so most
+# operations are marked open. No operation carries the content of a TMLU out of the
+# team's own TMLU records, and no AI agent may call one that reads or changes content.
+
+id: "bss:tools/operations/tmlu-record-keeping"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/tmlu-record-keeping"
+contract: "bss:catalog/contract/tmlu-record-keeping"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/tmlu-record-keeping/record-negotiated-tmlu"
+    purpose: "Record negotiated commitments as the member's current TMLU in the team's own TMLU records."
+    kind: command
+    when_to_use: >-
+      Use it when a Business Support Team member and the rest of the team have negotiated a first TMLU or
+      a revised one and passed the commitments on to be recorded.
+    when_not_to_use: >-
+      Never for a person who is not a member of the team, and never for commitments that were not passed on
+      from the negotiation. It negotiates and agrees nothing, and it copies the TMLU nowhere outside the
+      team's own TMLU records.
+    inputs:
+      - fact: "What the member and the rest of the team have negotiated as the member's commitments"
+        from: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "From TMLU negotiation."
+      - fact: "That the team has agreed the TMLU"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "Whether the team agrees a TMLU by consensus before it is recorded is open (contract open question 5)."
+      - fact: "The procedures a TMLU record follows"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: open
+        note: "The TMLU procedures are not in a catalog and no context-map row brings them to the team (contract open question 4)."
+    outputs:
+      - fact: "The content of the member's TMLU, as the member's current TMLU"
+        to: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 2, 7]
+    errors:
+      - "bss.not-ready.own-tmlu-record-person-not-a-team-member"
+      - "bss.not-ready.own-tmlu-commitments-not-passed-on"
+      - "bss.undecided.own-tmlu-agreement-before-recording"
+    permission: "bss:permission/tmlu-record-keeping/record-negotiated-tmlu"
+    callers:
+      roles:
+        - "bss:role/bss-tmlu-record-keeper"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "What a record holds, how agreement is shown and whether earlier versions are kept depend on the TMLU procedures and on contract open questions 4 and 5."
+
+  - id: "bss:operation/tmlu-record-keeping/read-tmlu-record"
+    purpose: "Read the content of a member's current TMLU from the team's own TMLU records."
+    kind: query
+    when_to_use: >-
+      Use it inside the Business Support Team when the content of a member's TMLU is needed, for example
+      to prepare a TMLU review.
+    when_not_to_use: >-
+      Never from outside the team, and never to pass the content to another team or capability: use the
+      fact-only check instead. Who in the team may read another member's TMLU is not decided.
+    inputs:
+      - fact: "That the person is a member of the Business Support Team"
+        from: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "The content of the member's TMLU"
+        to: "bss:role/bss-tmlu-record-keeper"
+        personal_data: true
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "bss.not-found.own-tmlu-record-not-found"
+      - "bss.not-permitted.own-tmlu-content-stays-in-team-records"
+      - "bss.undecided.own-tmlu-record-access-within-the-team"
+      - "bss.undecided.own-tmlu-commitments-for-matching"
+    permission: "bss:permission/tmlu-record-keeping/read-tmlu-record"
+    callers:
+      roles:
+        - "bss:role/bss-tmlu-record-keeper"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who in the team may see what, the member's own reading of the record, and what Project management reads for matching are not decided (contract open questions 3 and 8)."
+
+  - id: "bss:operation/tmlu-record-keeping/check-tmlu-record"
+    purpose: "Tell whether a member has a current TMLU in the team's records and when it was last recorded, never its content."
+    kind: query
+    when_to_use: >-
+      Use it when another capability of the team needs a fact about a member's TMLU: that one is recorded,
+      that it has been revised, or that the record is closed.
+    when_not_to_use: >-
+      It gives no commitment and nothing of what the TMLU says. It does not say whether the commitments
+      are being met.
+    inputs:
+      - fact: "That the person is a member of the Business Support Team"
+        from: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "That a member has, or no longer has, a current TMLU in the team, and when it was last recorded"
+        to: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "bss.not-found.own-tmlu-record-not-found"
+    permission: "bss:permission/tmlu-record-keeping/check-tmlu-record"
+    callers:
+      roles:
+        - "bss:role/bss-tmlu-record-keeper"
+        - "bss:role/bss-work-coordinator"
+        - "bss:role/bss-membership-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "bss:operation/tmlu-record-keeping/record-tmlu-record-closed"
+    purpose: "Record that the TMLU record of a member who has left the team is closed and no longer current."
+    kind: command
+    when_to_use: >-
+      Use it when a member has left, or is leaving, the Business Support Team, once the team knows of the
+      departure.
+    when_not_to_use: >-
+      It disposes of nothing, hands nothing to another team or to the Management Team, and changes nothing
+      of the member's employment. Not for a member on long absence: the member is still a member.
+    inputs:
+      - fact: "That the person is no longer, or will no longer be, a member of the Business Support Team; never the reason"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: "For a departure the team did not start, how the team learns of it is open."
+    outputs:
+      - fact: "That a member no longer has a current TMLU in the team"
+        to: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [2]
+    errors:
+      - "bss.not-found.own-tmlu-record-not-found"
+      - "bss.not-ready.own-member-departure-not-known"
+      - "bss.undecided.own-tmlu-record-closing"
+    permission: "bss:permission/tmlu-record-keeping/record-tmlu-record-closed"
+    callers:
+      roles:
+        - "bss:role/bss-tmlu-record-keeper"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "What closing does to the record, and what becomes of the record of a member who transfers, are not decided (contract open question 6)."
+
+  - id: "bss:operation/tmlu-record-keeping/record-legal-hold"
+    purpose: "Record that a legal hold is applied to, or lifted from, TMLU records the team keeps."
+    kind: command
+    when_to_use: >-
+      Use it when Records management & retention tells the team that a legal hold covers TMLU records it
+      keeps, or that the hold is lifted, so that disposal is suspended or returns to the retention schedule.
+    when_not_to_use: >-
+      The team sets no hold of its own and lifts none by itself. It gives no record to whoever asked for
+      the hold: producing records is not this operation.
+    inputs:
+      - fact: "That a legal hold covers TMLU records the team keeps, or no longer does"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: true
+        required: always
+        note: "No context-map row carries it to the team's own Responsibilities & TMLUs (contract open question 1). Whether a hold names whose records it covers is open."
+    outputs:
+      - fact: "That a legal hold is applied or lifted on the team's TMLU records"
+        to: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: []
+    guarantees: [3, 5, 6]
+    errors:
+      - "bss.not-found.own-tmlu-record-not-found"
+      - "bss.not-ready.own-tmlu-legal-hold-not-approved"
+    permission: "bss:permission/tmlu-record-keeping/record-legal-hold"
+    callers:
+      roles:
+        - "bss:role/bss-tmlu-record-keeper"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/bss-tmlu-record-keeper"
+      moment: before_effect
+      what_is_approved: "That the legal hold is applied to, or lifted from, the TMLU records it covers."
+    open: true
+    open_note: "What the approval covers and whether it can be withheld, how the hold reaches the team and how the team confirms it are open (contract open questions 1, 9 and 10)."
+
+  - id: "bss:operation/tmlu-record-keeping/dispose-tmlu-record"
+    purpose: "Dispose of a TMLU record when the retention schedule allows it and no legal hold covers it."
+    kind: command
+    when_to_use: >-
+      Use it when the period the retention schedule sets for a TMLU record has passed and no legal hold
+      covers the record.
+    when_not_to_use: >-
+      Never while a legal hold applies, before the period has passed, or while the schedule sets no period
+      for TMLU records: the record is kept. Closing the record of a member who leaves is a different
+      operation.
+    inputs:
+      - fact: "How long a TMLU record is kept and when it is disposed of"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+        note: "No period is recorded, and no context-map row carries the schedule to the team (contract open questions 1 and 2)."
+      - fact: "That a legal hold covers TMLU records the team keeps, or no longer does"
+        from: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "As recorded by record-legal-hold."
+    outputs:
+      - fact: "That a record has been disposed of"
+        to: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [3, 4, 5]
+    errors:
+      - "bss.not-found.own-tmlu-record-not-found"
+      - "bss.declined.records-under-legal-hold"
+      - "bss.not-ready.retention-period-not-passed"
+      - "bss.undecided.own-tmlu-record-retention-period"
+    permission: "bss:permission/tmlu-record-keeping/dispose-tmlu-record"
+    callers:
+      roles:
+        - "bss:role/bss-tmlu-record-keeper"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "The retention schedule sets no period for TMLU records, so every call stops on bss.undecided.own-tmlu-record-retention-period until one is set (contract open question 2)."
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row or cross-domain contract links the team's own Responsibilities & TMLUs with Records management & retention or with Governance (contract open question 1)."
+  - "No operation hands an original to Governance for a termination case: when and how custody passes is not decided (contract open question 7); the contract stops on bss.undecided.own-original-tmlu-custody."
+  - "No operation gives members' commitments to Work-to-commitment matching: what Project management may read is open (contract open question 8)."
+  - "Every command but the fact check is closed to unattended AI agents although the mode is deterministic: the rules that would let it run by rule alone are not recorded."
+  - "The member's own access to the member's TMLU record is not designed: the graph has no role id for a team member as such."
+  - "TMLU records are personal data held in the team; no review of the personal-data flags by Data Management & Security has been done."

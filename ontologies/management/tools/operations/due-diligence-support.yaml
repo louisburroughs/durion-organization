@@ -1,0 +1,215 @@
+# Tool design for the capability "Due diligence support" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/due-diligence-support, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a drafted answer releases nothing; a person approves each release; only
+# information approved under the disclosure policy leaves the company.
+
+id: "mgmt:tools/operations/due-diligence-support"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/due-diligence-support"
+contract: "mgmt:catalog/contract/due-diligence-support"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/due-diligence-support/propose-due-diligence-answer"
+    purpose: "Find and draft the answer to a due diligence request from the information supplied, and put it to the accountable role holder."
+    kind: command
+    when_to_use: >-
+      Use it when a prospective investor has made a due diligence request and the
+      subdomains that hold the information have supplied it. The request is taken in as an
+      input fact; making it is not a call that anyone here approves.
+    when_not_to_use: >-
+      Do not use it to release anything: a drafted answer leaves nothing. Do not use it for
+      diligence Durion performs on a target, or to negotiate terms. For a request from the
+      other party to a company-level transaction it stops, because that is not decided.
+    inputs:
+      - fact: "The due diligence request"
+        from: "external party: prospective investors"
+        personal_data: true
+        required: always
+        note: "The identity of the prospective investor and of the people acting for it; held in New investor relations."
+      - fact: "Financial statements and accounting records"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: conditional
+        note: "When asked for."
+      - fact: "Cash, funding and credit facility information"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: false
+        required: conditional
+        note: "When asked for."
+      - fact: "Corporate records"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: no context-map row carries them from Governance to New investor relations."
+      - fact: "The request to support a company-level transaction"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: whether a counterparty's diligence is covered, and by which link the lead asks."
+    outputs:
+      - fact: "The drafted answer, for approval"
+        to: "mgmt:role/investor-relations-officer"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 4, 5]
+    errors:
+      - "mgmt.not-found.due-diligence-information-not-held"
+      - "mgmt.undecided.due-diligence-for-transaction-counterparty"
+      - "mgmt.undecided.acquirer-due-diligence"
+      - "mgmt.undecided.personal-data-in-due-diligence"
+      - "mgmt.undecided.disclosure-clearance-for-due-diligence"
+    permission: "mgmt:permission/due-diligence-support/propose-due-diligence-answer"
+    callers:
+      roles:
+        - "mgmt:role/investor-relations-officer"
+        - "mgmt:role/financial-controller"
+        - "mgmt:role/treasurer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/investor-relations-officer"
+      moment: before_effect
+      what_is_approved: "That the drafted answer goes forward for release approval; nothing leaves the company on this step."
+    open: true
+    open_note: "Whether a counterparty's diligence in a company-level transaction is covered, and whether personal data may be in an answer, are open (contract open questions 1 and 4)."
+
+  - id: "mgmt:operation/due-diligence-support/approve-due-diligence-release"
+    purpose: "Approve the release of a drafted answer that holds only information cleared for release."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the accountable role has read the drafted answer and the
+      information in it has passed the disclosure gate.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not clear information under the disclosure
+      policy; that sits in Governance and Compliance. It agrees no term.
+    inputs:
+      - fact: "The drafted answer, for approval"
+        from: "mgmt:subdomain/new-investor-relations"
+        personal_data: true
+        required: always
+      - fact: "That the information is cleared for release"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+        note: "And Compliance (the disclosure gate). Open: no row carries the disclosure policy to New investor relations."
+    outputs:
+      - fact: "The approval of the release"
+        to: "mgmt:subdomain/new-investor-relations"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "mgmt.not-ready.disclosure-gate-not-passed"
+      - "mgmt.undecided.disclosure-clearance-for-due-diligence"
+      - "mgmt.undecided.personal-data-in-due-diligence"
+    permission: "mgmt:permission/due-diligence-support/approve-due-diligence-release"
+    callers:
+      roles:
+        - "mgmt:role/investor-relations-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/investor-relations-officer"
+      moment: before_effect
+      what_is_approved: "That this answer, holding only information cleared for release, may be released to this prospective investor."
+    open: true
+    open_note: "What the disclosure policy allows a prospective investor to see, whether an undertaking of confidence comes first, and whether one approval may cover a set of answers are open (contract open questions 2 and 3; entry open question 7)."
+
+  - id: "mgmt:operation/due-diligence-support/decline-due-diligence-release"
+    purpose: "Decline the release of a drafted answer."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the accountable role finds that the drafted answer must
+      not be released as it stands.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not answer the prospective investor; what the
+      investor is then told is open.
+    inputs:
+      - fact: "The drafted answer, for approval"
+        from: "mgmt:subdomain/new-investor-relations"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "That the drafted answer does not stand"
+        to: "mgmt:subdomain/new-investor-relations"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "mgmt.declined.due-diligence-release-not-approved"
+    permission: "mgmt:permission/due-diligence-support/decline-due-diligence-release"
+    callers:
+      roles:
+        - "mgmt:role/investor-relations-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/investor-relations-officer"
+      moment: before_effect
+      what_is_approved: "That the drafted answer is not released."
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/due-diligence-support/issue-due-diligence-answer"
+    purpose: "Release an approved answer to the prospective investor who asked."
+    kind: command
+    when_to_use: >-
+      Use it when the release of the answer has been approved by the accountable role holder.
+    when_not_to_use: >-
+      Do not use it for an answer whose release is not approved, or after the request is
+      withdrawn. It releases only what was approved, to the investor who asked.
+    inputs:
+      - fact: "The approval of the release"
+        from: "mgmt:role/investor-relations-officer"
+        personal_data: false
+        required: always
+      - fact: "The due diligence request"
+        from: "mgmt:subdomain/new-investor-relations"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The answer released"
+        to: "external party: prospective investors"
+        personal_data: true
+      - fact: "What was released, in the investor record"
+        to: "mgmt:subdomain/new-investor-relations"
+        personal_data: true
+    preconditions: [1, 3]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "mgmt.not-ready.due-diligence-release-not-approved"
+      - "mgmt.not-ready.disclosure-gate-not-passed"
+      - "mgmt.withdrawn.due-diligence-request-withdrawn"
+    permission: "mgmt:permission/due-diligence-support/issue-due-diligence-answer"
+    callers:
+      roles:
+        - "mgmt:role/investor-relations-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/investor-relations-officer"
+      moment: before_effect
+      what_is_approved: "The release approved in approve-due-diligence-release; nothing more is released than was approved."
+    open: true
+    open_note: "Whether what was released is kept on record, and where, is Proposed shape only (contract open question 5). What happens to released information when a request is withdrawn is open."
+
+open_questions:
+  - "No event is defined: the answer goes to an external party through an anti-corruption layer, and no cross-domain contract carries anything to or from this capability."
+  - "No operation records a withdrawal of the request; mgmt.withdrawn.due-diligence-request-withdrawn is listed where it can surface."
+  - "The mode's rule puts an approval block on propose-due-diligence-answer and issue-due-diligence-answer as well as on the approval itself; whether one person's approval of the release is enough for all three is for the Technical Team's method and the steward."

@@ -13,6 +13,9 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Budget and limit guidance](budget-and-limit-guidance.md) | Advises a team on how to buy within its budget and the outside-buying limits the Management Team sets. | draft |
 | [Budget planning advice](budget-planning-advice.md) | Helps a team draft and review its budget against its actual product results. | draft |
 | [Consensus decision-making](consensus-decision-making.md) | Making the Business Support Team's own collective decisions by consensus of its members. | draft |
+| [Contract drafting](contract-drafting.md) | Drafts customer, partner and vendor contracts for a team's deals and purchases, and the contracts with vendors every product depends on that are held in the Management Team's Procurement. | draft |
+| [Contract ending and transfer support](contract-ending-and-transfer-support.md) | Prepares the notices, terminations and assignments of customer and vendor contracts when a product is retired, sold or spun off, for the Product Team or the Management Team to carry out. | draft |
+| [Contract negotiation support](contract-negotiation-support.md) | Supports a team through negotiation of contract terms with customers, partners and vendors. | draft |
 | [Cost allocation](cost-allocation.md) | Applies one consistent method for assigning shared and direct costs to products so that product results compare like with like. | draft |
 | [Demand and capacity planning](demand-and-capacity-planning.md) | Turning usage into a view of demand so Business Support can plan where its capacity is needed. | draft |
 | [Expense advice](expense-advice.md) | Advises a team on planned and recurring expenses and how they affect its product economics and budget. | draft |
@@ -22,6 +25,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Identity lifecycle management](identity-lifecycle-management.md) | Creates, maintains and retires the identities of people, services and agents that access is granted to. | draft |
 | [IP assignment preparation](ip-assignment-preparation.md) | Prepares IP assignments for Management Team approval, including those the sale or spin-off of a product needs. | draft |
 | [Legal constraint explanation](legal-constraint-explanation.md) | Explains to a team which legal constraints apply to what it wants to do, and why. | draft |
+| [Legal hold handling](legal-hold-handling.md) | Receives legal hold requests, sets what each hold covers across everything Durion holds, tells whoever holds the records to suspend their disposal, and lifts the hold when the matter ends. | draft |
 | [Member departure handover](member-departure-handover.md) | Reallocating a departing or long-absent member's responsibilities and commitments among the remaining members, planning cover for a long absence and handing over the work in progress. | draft |
 | [Member selection](member-selection.md) | Choosing who joins the Business Support Team, with the team making the selection decision. | draft |
 | [New member onboarding](new-member-onboarding.md) | Bringing a new member into the team's ways of working and first responsibilities. | draft |
@@ -37,6 +41,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Recruiting partner search](recruiting-partner-search.md) | Finds outside recruiting partners and agencies that fit a team's hiring need, so the team can choose one. | draft |
 | [Resignation receipt](resignation-receipt.md) | Receiving a member's resignation on behalf of the team and passing it to Employment & separation. | draft |
 | [Responsibility allocation](responsibility-allocation.md) | Deciding which member carries which of the Business Support Team's responsibilities. | draft |
+| [Responsibility cover planning](responsibility-cover-planning.md) | Managing the Business Support Team's own key-person dependency by identifying the responsibilities that only one member can carry and arranging a second member able to cover each. | draft |
 | [Retention schedule management](retention-schedule-management.md) | Sets and publishes how long each kind of record Durion holds is kept and when it is disposed of, covering company records, customer data inside a product, workplace mail and chat, AI agent logs and the records each team keeps itself. | draft |
 | [Role and pay framework alignment](role-and-pay-framework-alignment.md) | Keeps training and materials consistent with the Management Team's role and pay frameworks, so that what a team reads about roles and pay when it hires matches what the Management Team has published. | draft |
 | [Screening criteria definition](screening-criteria-definition.md) | Agrees with the requesting team the criteria candidates are filtered against before screening starts. | draft |
@@ -50,7 +55,11 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Team coaching](team-coaching.md) | Coaches a whole team on working without managers, helping it build its own sustainable ways of working. | draft |
 | [Team decision log](team-decision-log.md) | Recording the team's collective decisions and their status so members can find and revisit them. | draft |
 | [Team usage reporting](team-usage-reporting.md) | Reporting each team's service usage back to it transparently. | draft |
+| [Team work planning](team-work-planning.md) | Planning and coordinating the Business Support Team's own work. | draft |
 | [TMLU commitment negotiation support](tmlu-commitment-negotiation-support.md) | Facilitates the negotiation of TMLU commitments between a member and the team; the team keeps the record. | draft |
+| [TMLU needs identification](tmlu-needs-identification.md) | Supports a team in identifying the needs its members' TMLUs must cover. | draft |
 | [TMLU negotiation](tmlu-negotiation.md) | Negotiating each member's Team Member Letter of Understanding (TMLU) with the rest of the team. | draft |
+| [TMLU procedure guidance](tmlu-procedure-guidance.md) | Explains the Management Team's TMLU procedures to teams and helps them apply them. | draft |
 | [TMLU record keeping](tmlu-record-keeping.md) | Keeping the Business Support Team's own TMLU records, outside this repository, and carrying out the retention rules and legal holds that apply to them. | draft |
 | [Vacancy definition](vacancy-definition.md) | Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |
+| [Work-to-commitment matching](work-to-commitment-matching.md) | Matching the Business Support Team's planned work to what members have committed to in their TMLUs. | draft |

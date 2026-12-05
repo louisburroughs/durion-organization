@@ -256,6 +256,56 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see the team's agreed key dependencies, including which member is the single holder of a responsibility, knowledge or access. The team's own view only.
   described: true
+- id: pt:permission/long-absence-cover/read-cover-plan
+  capability: pt:capability/long-absence-cover
+  kind: query
+  operations:
+  - pt:operation/long-absence-cover/read-cover-plan
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/long-absence-cover/propose-cover-plan
+  capability: pt:capability/long-absence-cover
+  kind: command
+  operations:
+  - pt:operation/long-absence-cover/propose-cover-plan
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/long-absence-cover/record-cover-arrangement
+  capability: pt:capability/long-absence-cover
+  kind: command
+  operations:
+  - pt:operation/long-absence-cover/record-cover-arrangement
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/long-absence-cover/hand-over-uncovered-responsibility
+  capability: pt:capability/long-absence-cover
+  kind: command
+  operations:
+  - pt:operation/long-absence-cover/hand-over-uncovered-responsibility
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/long-absence-cover/record-hand-back
+  capability: pt:capability/long-absence-cover
+  kind: command
+  operations:
+  - pt:operation/long-absence-cover/record-hand-back
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/market-and-competitor-analysis/propose-market-study
   capability: pt:capability/market-and-competitor-analysis
   kind: command

@@ -1,0 +1,173 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/contract-negotiation-support.
+
+id: "bss:tools/operations/contract-negotiation-support"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/contract-negotiation-support"
+contract: "bss:catalog/contract/contract-negotiation-support"
+
+mode: "ai-assisted"
+provider: "third-party"
+
+realization: provider_handover
+realization_note: "Positions on terms are handed to the third-party expert service; the operations describe the hand-over, the hand-back and giving the position to the team."
+
+operations:
+  - id: "bss:operation/contract-negotiation-support/hand-over-negotiation-question"
+    purpose: "Put the terms in question in a team's negotiation to the third-party expert service."
+    kind: command
+    when_to_use: >-
+      Use it when a team that is negotiating a contract has asked for support and has said
+      which terms are in question. A person holding the Contract counsel role drives it.
+    when_not_to_use: >-
+      Do not use it to decide a term for the team or to deal with the counterparty. The
+      team's request is an input fact, never something this operation approves. Do not use
+      it for the negotiation of a sale or spin-off until the open question on scope is
+      settled.
+    inputs:
+      - fact: "The terms in question"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+        note: "The subdomain of the team that negotiates (Sales & customer contracts or Purchasing & outside services, from the graph); open for a sale or spin-off. Personal data where the counterparty is a person."
+      - fact: "The contract or draft under negotiation"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+      - fact: "The vendor relationship context"
+        from: "bss:role/vendor-relationship-advisor"
+        personal_data: false
+        required: conditional
+        note: "For a vendor negotiation."
+    outputs:
+      - fact: "The question as put to the outside service"
+        to: "external party: third-party legal expert service"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 3]
+    errors:
+      - "bss.not-ready.negotiation-terms-not-stated"
+      - "bss.undecided.transaction-contract-support-scope"
+      - "bss.undecided.contract-support-handover-message"
+      - "bss.undecided.personal-data-to-legal-expert-service"
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+    permission: "bss:permission/contract-negotiation-support/hand-over-negotiation-question"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the capability covers a sale's negotiation, that no context-map row carries the request, and what may go to the service when the counterparty is a person are open (contract open questions 1, 2 and 5)."
+
+  - id: "bss:operation/contract-negotiation-support/record-service-position"
+    purpose: "Record the position the third-party expert service returns on the terms in question."
+    kind: command
+    when_to_use: >-
+      Use it when the service returns its position on terms that were put to it.
+    when_not_to_use: >-
+      Do not use it to record a position the service did not give, or a decision on a term:
+      decisions are the team's and are not recorded here.
+    inputs:
+      - fact: "The outside service's position"
+        from: "external party: third-party legal expert service"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The outside service's position, held where the capability sits"
+        to: "bss:subdomain/contract-support"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2]
+    errors:
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+    permission: "bss:permission/contract-negotiation-support/record-service-position"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether positions are kept, where and for how long is open (entry open question 6)."
+
+  - id: "bss:operation/contract-negotiation-support/issue-negotiation-position"
+    purpose: "Give the team the position on each term in question, why, and an alternative where a term runs against a legal constraint."
+    kind: command
+    when_to_use: >-
+      Use it when the service's position is recorded and the Contract counsel works through
+      it with the team. A person holding the Contract counsel role drives it.
+    when_not_to_use: >-
+      Do not use it to accept or refuse a term for the team, to tell the counterparty
+      anything, or to treat agreed terms as a signed contract.
+    inputs:
+      - fact: "The outside service's position"
+        from: "bss:subdomain/contract-support"
+        personal_data: true
+        required: always
+      - fact: "The terms in question"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The position on the terms in question"
+        to: "pt:subdomain/sales-customer-contracts"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "bss.declined.negotiation-decision-stays-with-team"
+      - "bss.not-permitted.signing-outside-signature-authority"
+      - "bss.undecided.negotiation-support-ending"
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+    permission: "bss:permission/contract-negotiation-support/issue-negotiation-position"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What ends the support, and whether the Contract counsel may deal with the counterparty directly, are open (contract open questions 3 and 4). The receiving subdomain is the one that asked."
+
+  - id: "bss:operation/contract-negotiation-support/read-negotiation-positions"
+    purpose: "Read the positions given to a team in a negotiation."
+    kind: query
+    when_to_use: >-
+      Use it when the team that negotiates, or the Contract counsel, needs the positions
+      already given on the terms in question.
+    when_not_to_use: >-
+      It does not say what the team decided or what was agreed with the counterparty, and
+      it is never evidence that a contract is signed.
+    inputs:
+      - fact: "The terms in question"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The position on the terms in question"
+        to: "pt:role/account-executive"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "bss.not-ready.negotiation-terms-not-stated"
+    permission: "bss:permission/contract-negotiation-support/read-negotiation-positions"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+        - "bss:role/vendor-relationship-advisor"
+        - "pt:role/account-executive"
+        - "pt:role/team-purchasing-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which roles of the other negotiating teams may read positions is not designed here; a sale or spin-off is negotiated in confidence and who may read its positions is open (entry open question 9)."
+
+open_questions:
+  - "No context-map row and no cross-domain contract names negotiation support (contract open question 2), so no event is defined."
+  - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
+  - "Whether the capability covers the negotiation of a product's sale or spin-off (contract open question 1)."
+  - "What ends the support is open; no operation closes it."
+  - "Facts are marked personal data because a counterparty may be a person; to be reviewed by Data Management & Security."

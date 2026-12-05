@@ -1,0 +1,99 @@
+---
+id: bss:catalog/capability/contract-drafting
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/contract-drafting]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team]
+---
+
+# Contract drafting
+
+Drafts customer, partner and vendor contracts for a team's deals and purchases, and the contracts with vendors every product depends on that are held in the Management Team's Procurement.
+
+## Where it sits
+
+Contract support, in the Legal domain of the Business Support Team. (A subdomain says where the responsibility lives; it does not act.)
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Contract counsel (`bss:role/contract-counsel`), "drafting and negotiating the customer, partner and vendor contracts Product Teams need, and ... advising on what a contract obliges".
+- Contributing: Regulatory advisor (`bss:role/regulatory-advisor`), "Regulatory terms the contract carries"; IP recorder (`bss:role/ip-recorder`), "IP ownership clauses and their record"; Vendor relationship advisor (`bss:role/vendor-relationship-advisor`), "Hand-off of vendor contract questions for drafting".
+- In `mgmt:journey/product-sale-or-spin-off`, stage 3, the Chief executive officer (`mgmt:role/chief-executive-officer`) appears beside the Contract counsel; the Management entry for the sale gives the CEO "leadership of negotiations and signature for the corporation".
+
+## How it is done
+
+Candidate, from the graph: **AI-led and human-approved**, **third-party**. "Drafting contract terms is legal judgement, so the outside legal service drafts; a role holder supplies deal facts and approves each contract." The provider follows the decision that legal advice is given by a third-party expert service ([policy](../policies/legal-advice-from-third-party-expert-service.md)).
+
+## Starts when
+
+A team asks for a contract for a deal, partnership or purchase (`bss:journey/contract-request-to-signature`: "A Product Team, or the Management Team's Procurement, asks for a contract for a deal, partnership or purchase").
+
+In `mgmt:journey/product-sale-or-spin-off`, stage 3, "Negotiation and transaction contracts": the contracts of the sale or spin-off are to be drafted. Whether this capability covers them is open (open question 1): its description names customer, partner and vendor contracts.
+
+## Ends when
+
+A draft contract, drafted by the third-party expert service and approved by the Contract counsel, has been handed to the team that asked. The draft is not signed. In `bss:journey/contract-request-to-signature` negotiation, the check against the delegated signature limits, signature and filing follow as separate stages.
+
+## Exceptions
+
+Settled by a recorded source:
+
+- **A draft binds nobody.** A contract is signed under delegated authority within the limits and by the Management Team above them ([policy](../policies/contract-signature-by-delegated-authority-or-the-management-team.md)); the check against the limits is `bss:capability/signature-routing`.
+- **The deal stays with the team that asked.** The graph gives the Product Team's Sales & customer contracts "ownership of the deal"; Product Teams are customers and the interface is a service, never an approval gate (context map, design principles).
+- **The contract and the relationship with a vendor every product depends on are held in the Management Team's Procurement;** the drafting sits here (graph; context maps, "Contract drafting for vendors every product depends on").
+- **Regulatory terms come from Regulatory & compliance advisory** (context map, section 1, "regulatory terms": "Contracts carry the legal constraints").
+- **IP clauses pass to Intellectual property support** (context map, section 1, "IP clauses": "Contracts decide who owns what").
+- **Vendor contracts are drafted with Sourcing & purchasing advice** (context map, section 1, "vendor contracts", both ways; Legal and Procurement Advisory are in partnership).
+- **The outside service's own terms are translated at the edge** and never become Business Support's model (context map, section 3).
+
+Not settled; each is an open question:
+
+- The request is for the transaction contracts of a sale or spin-off, or for financing documents.
+- The outside service cannot deliver, or delivers late.
+- The Contract counsel does not accept the draft.
+- The team withdraws the request, or the deal falls away.
+- The request comes from a domain with no context-map row to Contract support for it.
+
+## Rules it depends on
+
+- [Legal advice comes from a third-party expert service](../policies/legal-advice-from-third-party-expert-service.md) (Business Support Team, draft).
+- [Contract support prepares; signature is under delegated authority or by the Management Team](../policies/contract-signature-by-delegated-authority-or-the-management-team.md) (Business Support Team, draft; written with this entry).
+- [Corporate buying sits in Procurement](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md) (Management Team, draft): for the contracts with vendors every product depends on.
+- "Enable, don't gate" (context map, design principles). Recorded, but no catalog entry states it as a rule.
+
+## Used by
+
+- `mgmt:journey/product-sale-or-spin-off`, stage 3, "Negotiation and transaction contracts"
+- Business Support: `bss:journey/contract-request-to-signature` (stage 4), `bss:journey/contract-renewal-renegotiation-termination` (3), `bss:journey/ip-assignment` (2), `bss:journey/outside-counsel-engagement` (2), `bss:journey/trade-compliance-advice` (5), `bss:journey/external-coach-engagement` (4), `bss:journey/vendor-security-assessment` (4), `bss:journey/external-programme-adoption` (2), `bss:journey/external-training-programme-adoption` (4), `bss:journey/recruiting-partner-engagement` (5), `bss:journey/vendor-dependency-preparation` (4)
+- Management: `mgmt:journey/above-limit-contract-signature` (1), `mgmt:journey/corporate-purchase` (3), `mgmt:journey/corporate-vendor-lifecycle` (3), `mgmt:journey/shared-vendor-contracting` (3), `mgmt:journey/strategic-partnership-planning` (3), `mgmt:journey/company-restructuring-or-transaction` (3), `mgmt:journey/internal-system-lifecycle` (2)
+- Product Team: `pt:journey/lead-to-signed-contract` (4), `pt:journey/contract-amendment` (3), `pt:journey/outside-service-contracting` (3)
+- Technical Team: `tech:journey/build-or-buy-decision` (4), `tech:journey/billing-service-sourcing-and-integration` (4), `tech:journey/shared-vendor-reselection` (3), `tech:journey/research-partnership` (3)
+
+## Specification
+
+[`../specifications/contract-drafting.feature`](../specifications/contract-drafting.feature)
+
+## Contract
+
+[`../contracts/contract-drafting.md`](../contracts/contract-drafting.md) (draft). The hand-overs that a context-map row carries are in two cross-domain contracts, both draft: [`contract-support-to-sales-customer-contracts-contract-drafts-for-deals.md`](../contracts/contract-support-to-sales-customer-contracts-contract-drafts-for-deals.md) and [`contract-support-to-procurement-contract-drafting-for-shared-vendors.md`](../contracts/contract-support-to-procurement-contract-drafting-for-shared-vendors.md).
+
+## Evidence
+
+The RAG holds no source on contract law, in the US (the states involved are not listed) or in Canada. This entry states no law.
+
+## Open questions
+
+1. **Does contract drafting cover the transaction contracts of a product's sale or spin-off?** The description names "customer, partner and vendor contracts for a team's deals and purchases" and the shared-vendor contracts. The Management journey map already notes, for financing documents, that this capability "is framed for product contracts". If it does not cover them, stage 3 of `mgmt:journey/product-sale-or-spin-off` has no drafting capability.
+2. No context-map row carries a draft to Product portfolio management or Governance for a sale or spin-off; the Management rows with Contract support are "contracts above delegated limits" (Governance) and "Contract drafting for vendors every product depends on" (Procurement). The Management contract for the sale records the same gap.
+3. The Technical Team's journeys use this capability and the Technical Team's context-map rows with Business Support hold no contract-drafting link. The Product Team's Purchasing & outside services has none either: the one Product Team row, "contract drafts for deals", is with Sales & customer contracts.
+4. Is the third-party expert service the context map's "External law firms" party ("External law firms | Contract support | specialist drafting | Two-way")?
+5. Order of drafting and negotiation: `bss:journey/contract-request-to-signature` drafts (stage 4) before negotiating (stage 5); `pt:journey/lead-to-signed-contract` negotiates (stage 3) before drafting (stage 4); the sale journey puts both in stage 3.
+6. What the Contract counsel's approval covers (that the draft matches the deal facts and is in Durion's terms, or also its legal soundness) is not recorded.
+7. A draft may hold personal data (for example, the identity of a counterparty who is a person, or named signatories). Which subdomain holds it, and what may go to the outside service, is not recorded.
+8. Whether a draft starts from a standard template (`bss:capability/contract-template-maintenance`, a proposal) and what happens when none fits.
+9. What happens when the outside service cannot deliver, and whether any time limit applies.
+10. Whether drafts are kept, where and for how long. The signed copy goes to "the register that holds it"; the Product Team keeps the register of signed customer contracts (Management domain map, Decisions from review).
+11. A sale or spin-off is negotiated in confidence (graph, mode reason of the Management capability). Who in Business Support may know of it, and when, is not recorded; the disclosure policy sits in Governance.

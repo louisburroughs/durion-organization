@@ -13,6 +13,9 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Budget and limit guidance](budget-and-limit-guidance.feature) | 4 scenarios. | draft |
 | [Budget planning advice](budget-planning-advice.feature) | 4 scenarios. | draft |
 | [Consensus decision-making](consensus-decision-making.feature) | 8 scenarios. | draft |
+| [Contract drafting](contract-drafting.feature) | 5 scenarios. | draft |
+| [Contract ending and transfer support](contract-ending-and-transfer-support.feature) | 5 scenarios. | draft |
+| [Contract negotiation support](contract-negotiation-support.feature) | 4 scenarios. | draft |
 | [Cost allocation](cost-allocation.feature) | 4 scenarios. | draft |
 | [Demand and capacity planning](demand-and-capacity-planning.feature) | 5 scenarios. | draft |
 | [Expense advice](expense-advice.feature) | 4 scenarios. | draft |
@@ -22,6 +25,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Identity lifecycle management](identity-lifecycle-management.feature) | 5 scenarios. | draft |
 | [IP assignment preparation](ip-assignment-preparation.feature) | 5 scenarios. | draft |
 | [Legal constraint explanation](legal-constraint-explanation.feature) | 5 scenarios. | draft |
+| [Legal hold handling](legal-hold-handling.feature) | 5 scenarios. | draft |
 | [Member departure handover](member-departure-handover.feature) | 4 scenarios. | draft |
 | [Member selection](member-selection.feature) | 6 scenarios. | draft |
 | [New member onboarding](new-member-onboarding.feature) | 3 scenarios. | draft |
@@ -37,6 +41,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Recruiting partner search](recruiting-partner-search.feature) | 3 scenarios. | draft |
 | [Resignation receipt](resignation-receipt.feature) | 5 scenarios. | draft |
 | [Responsibility allocation](responsibility-allocation.feature) | 4 scenarios. | draft |
+| [Responsibility cover planning](responsibility-cover-planning.feature) | 4 scenarios. | draft |
 | [Retention schedule management](retention-schedule-management.feature) | 5 scenarios. | draft |
 | [Role and pay framework alignment](role-and-pay-framework-alignment.feature) | 3 scenarios. | draft |
 | [Screening criteria definition](screening-criteria-definition.feature) | 4 scenarios. | draft |
@@ -50,7 +55,11 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Team coaching](team-coaching.feature) | 4 scenarios. | draft |
 | [Team decision log](team-decision-log.feature) | 4 scenarios. | draft |
 | [Team usage reporting](team-usage-reporting.feature) | 5 scenarios. | draft |
+| [Team work planning](team-work-planning.feature) | 4 scenarios. | draft |
 | [TMLU commitment negotiation support](tmlu-commitment-negotiation-support.feature) | 4 scenarios. | draft |
+| [TMLU needs identification](tmlu-needs-identification.feature) | 4 scenarios. | draft |
 | [TMLU negotiation](tmlu-negotiation.feature) | 5 scenarios. | draft |
+| [TMLU procedure guidance](tmlu-procedure-guidance.feature) | 5 scenarios. | draft |
 | [TMLU record keeping](tmlu-record-keeping.feature) | 4 scenarios. | draft |
 | [Vacancy definition](vacancy-definition.feature) | 6 scenarios. | draft |
+| [Work-to-commitment matching](work-to-commitment-matching.feature) | 3 scenarios. | draft |

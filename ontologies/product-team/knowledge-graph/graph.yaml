@@ -324,6 +324,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Autoscaling and cost tracking are rule-based and AI forecasts load; a role approves plans that commit the team's budget."
+    sources: ["pt:catalog/capability/capacity-and-cost-planning", "pt:catalog/contract/capacity-and-cost-planning"]
   - id: pt:capability/backup-and-restore-operation
     type: Capability
     label: "Backup and restore operation"
@@ -670,6 +671,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "The forecast is calculated from prices and subscription counts, with AI choosing assumptions; a role approves it before it enters the budget."
+    sources: ["pt:catalog/capability/revenue-expectation-forecasting", "pt:catalog/contract/revenue-expectation-forecasting"]
   - id: pt:capability/subscription-order-handling
     type: Capability
     label: "Subscription order handling"
@@ -1532,6 +1534,7 @@ nodes:
       mode_reason: "AI can propose a cover plan from the absent member's responsibilities, but colleagues must agree to take them on and the absence is sensitive."
 
   # Capabilities of Project management
+    sources: ["pt:catalog/capability/long-absence-cover", "pt:catalog/contract/long-absence-cover"]
   - id: pt:capability/work-planning
     type: Capability
     label: "Work planning"
@@ -1552,6 +1555,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can match work to recorded commitments and capacity; each member must accept what is assigned to them."
+    sources: ["pt:catalog/capability/commitment-and-capacity-matching", "pt:catalog/contract/commitment-and-capacity-matching"]
   - id: pt:capability/progress-tracking
     type: Capability
     label: "Progress tracking"
@@ -1773,6 +1777,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Ordering improvements is a consensus decision of the team's members; AI can gather feedback and analysis but cannot hold the decision."
+    sources: ["pt:catalog/capability/roadmap-prioritization", "pt:catalog/contract/roadmap-prioritization"]
   - id: pt:capability/roadmap-item-handoff
     type: Capability
     label: "Roadmap item handoff"
@@ -6402,6 +6407,89 @@ nodes:
       status: draft
       glossary: pt:catalog/glossary
     sources: ["pt:catalog/glossary"]
+  - id: pt:specification/capacity-and-cost-planning
+    type: Document
+    label: "Capacity and cost planning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/capacity-and-cost-planning"]
+  - id: pt:specification/commitment-and-capacity-matching
+    type: Document
+    label: "Commitment and capacity matching (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/commitment-and-capacity-matching"]
+  - id: pt:specification/long-absence-cover
+    type: Document
+    label: "Long-absence cover (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/long-absence-cover"]
+  - id: pt:specification/revenue-expectation-forecasting
+    type: Document
+    label: "Revenue expectation forecasting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/revenue-expectation-forecasting"]
+  - id: pt:specification/roadmap-prioritization
+    type: Document
+    label: "Roadmap prioritization (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/roadmap-prioritization"]
+  - id: pt:contract/capacity-and-cost-planning
+    type: Document
+    label: "Capacity and cost planning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/capacity-and-cost-planning"]
+  - id: pt:contract/commitment-and-capacity-matching
+    type: Document
+    label: "Commitment and capacity matching: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/commitment-and-capacity-matching"]
+  - id: pt:contract/pricing-subscriptions-to-team-budget-pl-revenue-expectations
+    type: Document
+    label: "Pricing & subscriptions to Team budget & P&L, revenue expectations: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/pricing-subscriptions-to-team-budget-pl-revenue-expectations"]
+  - id: pt:contract/revenue-expectation-forecasting
+    type: Document
+    label: "Revenue expectation forecasting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/revenue-expectation-forecasting"]
+  - id: pt:contract/roadmap-prioritization
+    type: Document
+    label: "Roadmap prioritization: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/roadmap-prioritization"]
+  - id: pt:contract/long-absence-cover
+    type: Document
+    label: "Long-absence cover: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/long-absence-cover"]
 
 edges:
   - from: pt:domain/product-development
@@ -19780,3 +19868,78 @@ edges:
     props:
       basis: "tech:catalog/policy/transfer-needs-selection-by-the-receiving-team; ontologies/technical/domain-models/journey-map.md"
       note: "Stage 3 before stage 7. A transfer outcome rests on a selection; left as precedes because a selection by the Business Support Team, or an advancement, are other sources of an outcome."
+  - from: pt:subdomain/purchasing-outside-services
+    to: bss:contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
+    type: documented_by
+  - from: pt:capability/capacity-and-cost-planning
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/capacity-and-cost-planning
+    to: pt:specification/capacity-and-cost-planning
+    type: documented_by
+  - from: pt:capability/commitment-and-capacity-matching
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: pt:capability/commitment-and-capacity-matching
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/commitment-and-capacity-matching
+    to: pt:specification/commitment-and-capacity-matching
+    type: documented_by
+  - from: pt:capability/long-absence-cover
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/long-absence-cover
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: pt:capability/long-absence-cover
+    to: pt:policy/team-manages-its-own-key-person-dependency
+    type: governed_by
+  - from: pt:capability/long-absence-cover
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: pt:capability/long-absence-cover
+    to: pt:specification/long-absence-cover
+    type: documented_by
+  - from: pt:capability/revenue-expectation-forecasting
+    to: bss:policy/financial-advice-is-advisory
+    type: governed_by
+  - from: pt:capability/revenue-expectation-forecasting
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/revenue-expectation-forecasting
+    to: pt:specification/revenue-expectation-forecasting
+    type: documented_by
+  - from: pt:capability/roadmap-prioritization
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/roadmap-prioritization
+    to: pt:specification/roadmap-prioritization
+    type: documented_by
+  - from: pt:capability/capacity-and-cost-planning
+    to: pt:contract/capacity-and-cost-planning
+    type: documented_by
+  - from: pt:capability/commitment-and-capacity-matching
+    to: pt:contract/commitment-and-capacity-matching
+    type: documented_by
+  - from: pt:subdomain/pricing-subscriptions
+    to: pt:contract/pricing-subscriptions-to-team-budget-pl-revenue-expectations
+    type: documented_by
+  - from: pt:subdomain/team-budget-pl
+    to: pt:contract/pricing-subscriptions-to-team-budget-pl-revenue-expectations
+    type: documented_by
+  - from: pt:capability/revenue-expectation-forecasting
+    to: pt:contract/revenue-expectation-forecasting
+    type: documented_by
+  - from: pt:capability/roadmap-prioritization
+    to: pt:contract/roadmap-prioritization
+    type: documented_by
+  - from: pt:capability/long-absence-cover
+    to: pt:contract/long-absence-cover
+    type: documented_by
+  - from: pt:subdomain/sales-customer-contracts
+    to: bss:contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals
+    type: documented_by
+  - from: pt:subdomain/customer-support
+    to: mgmt:contract/brand-corporate-communications-to-customer-support-emergency-messages
+    type: documented_by

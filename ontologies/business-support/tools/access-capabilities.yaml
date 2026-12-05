@@ -122,6 +122,44 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/service-request-coordinator
+- id: bss:access/contract-drafting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/contract-drafting/hand-over-drafting-instruction
+  - bss:permission/contract-drafting/record-service-draft
+  - bss:permission/contract-drafting/propose-contract-draft
+  - bss:permission/contract-drafting/approve-contract-draft
+  - bss:permission/contract-drafting/read-contract-draft
+  basis: owned_by
+  roles:
+  - bss:role/contract-counsel
+- id: bss:access/contract-ending-and-transfer-support
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/contract-ending-and-transfer-support/hand-over-contract-ending-instruction
+  - bss:permission/contract-ending-and-transfer-support/record-service-ending-documents
+  - bss:permission/contract-ending-and-transfer-support/propose-contract-ending-documents
+  - bss:permission/contract-ending-and-transfer-support/approve-contract-ending-documents
+  - bss:permission/contract-ending-and-transfer-support/read-contract-ending-documents
+  basis: owned_by
+  roles:
+  - bss:role/contract-counsel
+- id: bss:access/contract-negotiation-support
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/contract-negotiation-support/hand-over-negotiation-question
+  - bss:permission/contract-negotiation-support/record-service-position
+  - bss:permission/contract-negotiation-support/issue-negotiation-position
+  - bss:permission/contract-negotiation-support/read-negotiation-positions
+  basis: owned_by
+  roles:
+  - bss:role/contract-counsel
 - id: bss:access/cost-allocation
   label: TODO
   description: TODO
@@ -246,6 +284,19 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/records-manager
+- id: bss:access/ip-assignment-preparation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/ip-assignment-preparation/hand-over-ip-assignment-instruction
+  - bss:permission/ip-assignment-preparation/record-drafted-ip-assignment
+  - bss:permission/ip-assignment-preparation/propose-prepared-ip-assignment
+  - bss:permission/ip-assignment-preparation/approve-prepared-ip-assignment
+  - bss:permission/ip-assignment-preparation/read-prepared-ip-assignment
+  basis: owned_by
+  roles:
+  - bss:role/ip-recorder
 - id: bss:access/legal-constraint-explaining
   label: Explaining legal constraints to a team
   description: Putting a team's question to the outside legal expert service, recording what comes back, preparing the explanation and approving it before the team is told.
@@ -269,6 +320,19 @@ access_capabilities:
   roles:
   - bss:role/people-practice-trainer
   - bss:role/candidate-screener
+- id: bss:access/legal-hold-handling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/legal-hold-handling/check-legal-hold
+  - bss:permission/legal-hold-handling/propose-hold-scope
+  - bss:permission/legal-hold-handling/approve-hold-scope
+  - bss:permission/legal-hold-handling/propose-hold-release
+  - bss:permission/legal-hold-handling/approve-hold-release
+  basis: owned_by
+  roles:
+  - bss:role/records-manager
 - id: bss:access/new-employee-access-granting
   label: Granting a new employee's access
   description: Check what the access policy sets for a role, take in the request for a new employee and grant the access the policy sets or a person has approved.
@@ -709,6 +773,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/bss-tmlu-record-keeper
+- id: bss:access/responsibility-cover-planning
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/responsibility-cover-planning/list-single-member-dependencies
+  - bss:permission/responsibility-cover-planning/propose-cover-arrangement
+  - bss:permission/responsibility-cover-planning/approve-cover-arrangement
+  - bss:permission/responsibility-cover-planning/record-dependency-without-cover
+  basis: owned_by
+  roles:
+  - bss:role/bss-tmlu-record-keeper
 - id: bss:access/retention-period-look-up-for-employee-records
   label: Look up the retention period for employee records
   description: Reading the published period that applies to the employee record of a person whose employment has ended, so that it can be carried out where the record is held.
@@ -951,6 +1027,29 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/membership-coordinator
+- id: bss:access/team-work-planning
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/team-work-planning/read-work-plan
+  - bss:permission/team-work-planning/propose-work-plan
+  - bss:permission/team-work-planning/approve-work-plan
+  basis: owned_by
+  roles:
+  - bss:role/bss-work-coordinator
+- id: bss:access/tmlu-needs-identification
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/tmlu-needs-identification/request-support
+  - bss:permission/tmlu-needs-identification/propose-needs-list-draft
+  - bss:permission/tmlu-needs-identification/record-support-ended
+  - bss:permission/tmlu-needs-identification/read-support-status
+  basis: owned_by
+  roles:
+  - bss:role/tmlu-facilitator
 - id: bss:access/tmlu-negotiation-facilitation
   label: Facilitate a TMLU negotiation
   description: 'The work of facilitating a negotiation of TMLU commitments a team asked to have facilitated: offering wording options, recording that the facilitation has ended and seeing where a facilitation stands.'
@@ -972,6 +1071,32 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/tmlu-steward
+- id: bss:access/tmlu-procedure-guidance
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/tmlu-procedure-guidance/check-procedures-received
+  - bss:permission/tmlu-procedure-guidance/issue-procedure-explanation
+  - bss:permission/tmlu-procedure-guidance/request-facilitator-help
+  - bss:permission/tmlu-procedure-guidance/read-procedure-explanation
+  basis: owned_by
+  roles:
+  - bss:role/tmlu-facilitator
+- id: bss:access/tmlu-record-keeping
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/tmlu-record-keeping/record-negotiated-tmlu
+  - bss:permission/tmlu-record-keeping/read-tmlu-record
+  - bss:permission/tmlu-record-keeping/check-tmlu-record
+  - bss:permission/tmlu-record-keeping/record-tmlu-record-closed
+  - bss:permission/tmlu-record-keeping/record-legal-hold
+  - bss:permission/tmlu-record-keeping/dispose-tmlu-record
+  basis: owned_by
+  roles:
+  - bss:role/bss-tmlu-record-keeper
 - id: bss:access/usage-report-issuing
   label: Issue and review teams' usage reports
   description: Issue each team's usage report from recorded service usage and have the issued reports to hand when Business Support compares demand with its capacity.
@@ -982,3 +1107,14 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/service-demand-analyst
+- id: bss:access/work-to-commitment-matching
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/work-to-commitment-matching/list-unmatched-work
+  - bss:permission/work-to-commitment-matching/propose-work-match
+  - bss:permission/work-to-commitment-matching/approve-work-match
+  basis: owned_by
+  roles:
+  - bss:role/bss-work-coordinator

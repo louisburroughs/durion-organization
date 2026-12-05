@@ -6,6 +6,46 @@ status: draft
 generated_from:
 - operations/*.yaml
 permissions:
+- id: mgmt:permission/above-limit-contract-signature/propose-contract-review
+  capability: mgmt:capability/above-limit-contract-signature
+  kind: command
+  operations:
+  - mgmt:operation/above-limit-contract-signature/propose-contract-review
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/above-limit-contract-signature/approve-signature
+  capability: mgmt:capability/above-limit-contract-signature
+  kind: command
+  operations:
+  - mgmt:operation/above-limit-contract-signature/approve-signature
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/above-limit-contract-signature/decline-signature
+  capability: mgmt:capability/above-limit-contract-signature
+  kind: command
+  operations:
+  - mgmt:operation/above-limit-contract-signature/decline-signature
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/above-limit-contract-signature/read-signature-decision
+  capability: mgmt:capability/above-limit-contract-signature
+  kind: query
+  operations:
+  - mgmt:operation/above-limit-contract-signature/read-signature-decision
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/advancement-outcome-intake/record-outcome
   capability: mgmt:capability/advancement-outcome-intake
   kind: command
@@ -376,6 +416,56 @@ permissions:
   ai_agent: none
   description: Lets the holder, a person and never an AI agent, pass the people affected by a collective measure on for the termination decision and for final pay and benefits; it terminates nobody. Touches personal data.
   described: true
+- id: mgmt:permission/company-software-administration/propose-software-setup
+  capability: mgmt:capability/company-software-administration
+  kind: command
+  operations:
+  - mgmt:operation/company-software-administration/propose-software-setup
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/company-software-administration/approve-software-setup
+  capability: mgmt:capability/company-software-administration
+  kind: command
+  operations:
+  - mgmt:operation/company-software-administration/approve-software-setup
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/company-software-administration/decline-software-setup
+  capability: mgmt:capability/company-software-administration
+  kind: command
+  operations:
+  - mgmt:operation/company-software-administration/decline-software-setup
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/company-software-administration/record-software-setup
+  capability: mgmt:capability/company-software-administration
+  kind: command
+  operations:
+  - mgmt:operation/company-software-administration/record-software-setup
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/company-software-administration/check-software-setup
+  capability: mgmt:capability/company-software-administration
+  kind: query
+  operations:
+  - mgmt:operation/company-software-administration/check-software-setup
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/conditions-of-employment-publication/list-published-conditions
   capability: mgmt:capability/conditions-of-employment-publication
   kind: query
@@ -406,6 +496,56 @@ permissions:
   ai_agent: none
   description: Lets a person approve a condition of employment, after which a hire can be tested and declined on it.
   described: true
+- id: mgmt:permission/corporate-communications/propose-communication
+  capability: mgmt:capability/corporate-communications
+  kind: command
+  operations:
+  - mgmt:operation/corporate-communications/propose-communication
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-communications/approve-communication
+  capability: mgmt:capability/corporate-communications
+  kind: command
+  operations:
+  - mgmt:operation/corporate-communications/approve-communication
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-communications/decline-communication
+  capability: mgmt:capability/corporate-communications
+  kind: command
+  operations:
+  - mgmt:operation/corporate-communications/decline-communication
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-communications/publish-communication
+  capability: mgmt:capability/corporate-communications
+  kind: command
+  operations:
+  - mgmt:operation/corporate-communications/publish-communication
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-communications/list-communications
+  capability: mgmt:capability/corporate-communications
+  kind: query
+  operations:
+  - mgmt:operation/corporate-communications/list-communications
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/corporate-purchasing/propose-purchase-order
   capability: mgmt:capability/corporate-purchasing
   kind: command
@@ -556,6 +696,46 @@ permissions:
   ai_agent: with_person
   description: Record that a company-level restructuring or transaction is completed, or abandoned with the reasons.
   described: true
+- id: mgmt:permission/corrective-outcome-decisions/record-corrective-outcome
+  capability: mgmt:capability/corrective-outcome-decisions
+  kind: command
+  operations:
+  - mgmt:operation/corrective-outcome-decisions/record-corrective-outcome
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/corrective-outcome-decisions/hand-over-pay-correction
+  capability: mgmt:capability/corrective-outcome-decisions
+  kind: command
+  operations:
+  - mgmt:operation/corrective-outcome-decisions/hand-over-pay-correction
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/corrective-outcome-decisions/hand-over-case-for-termination-decision
+  capability: mgmt:capability/corrective-outcome-decisions
+  kind: command
+  operations:
+  - mgmt:operation/corrective-outcome-decisions/hand-over-case-for-termination-decision
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/corrective-outcome-decisions/read-corrective-outcome
+  capability: mgmt:capability/corrective-outcome-decisions
+  kind: query
+  operations:
+  - mgmt:operation/corrective-outcome-decisions/read-corrective-outcome
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/credit-facility-management/read-facilities
   capability: mgmt:capability/credit-facility-management
   kind: query
@@ -676,6 +856,146 @@ permissions:
   ai_agent: unattended
   description: May see whether a new employee's workplace device is issued, on its way or waiting for a purchase.
   described: true
+- id: mgmt:permission/disclosure-policy/propose-policy-change
+  capability: mgmt:capability/disclosure-policy
+  kind: command
+  operations:
+  - mgmt:operation/disclosure-policy/propose-policy-change
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/disclosure-policy/publish-policy
+  capability: mgmt:capability/disclosure-policy
+  kind: command
+  operations:
+  - mgmt:operation/disclosure-policy/publish-policy
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/disclosure-policy/read-policy
+  capability: mgmt:capability/disclosure-policy
+  kind: query
+  operations:
+  - mgmt:operation/disclosure-policy/read-policy
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/disclosure-policy/check-material
+  capability: mgmt:capability/disclosure-policy
+  kind: query
+  operations:
+  - mgmt:operation/disclosure-policy/check-material
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/disclosure-policy/record-check-outcome
+  capability: mgmt:capability/disclosure-policy
+  kind: command
+  operations:
+  - mgmt:operation/disclosure-policy/record-check-outcome
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/due-diligence-support/propose-due-diligence-answer
+  capability: mgmt:capability/due-diligence-support
+  kind: command
+  operations:
+  - mgmt:operation/due-diligence-support/propose-due-diligence-answer
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/due-diligence-support/approve-due-diligence-release
+  capability: mgmt:capability/due-diligence-support
+  kind: command
+  operations:
+  - mgmt:operation/due-diligence-support/approve-due-diligence-release
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/due-diligence-support/decline-due-diligence-release
+  capability: mgmt:capability/due-diligence-support
+  kind: command
+  operations:
+  - mgmt:operation/due-diligence-support/decline-due-diligence-release
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/due-diligence-support/issue-due-diligence-answer
+  capability: mgmt:capability/due-diligence-support
+  kind: command
+  operations:
+  - mgmt:operation/due-diligence-support/issue-due-diligence-answer
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/employee-hr-enquiries/record-enquiry
+  capability: mgmt:capability/employee-hr-enquiries
+  kind: command
+  operations:
+  - mgmt:operation/employee-hr-enquiries/record-enquiry
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/employee-hr-enquiries/issue-answer
+  capability: mgmt:capability/employee-hr-enquiries
+  kind: command
+  operations:
+  - mgmt:operation/employee-hr-enquiries/issue-answer
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/employee-hr-enquiries/hand-over-enquiry
+  capability: mgmt:capability/employee-hr-enquiries
+  kind: command
+  operations:
+  - mgmt:operation/employee-hr-enquiries/hand-over-enquiry
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/employee-hr-enquiries/hand-over-complaint
+  capability: mgmt:capability/employee-hr-enquiries
+  kind: command
+  operations:
+  - mgmt:operation/employee-hr-enquiries/hand-over-complaint
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/employee-hr-enquiries/read-enquiry
+  capability: mgmt:capability/employee-hr-enquiries
+  kind: query
+  operations:
+  - mgmt:operation/employee-hr-enquiries/read-enquiry
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/employee-record-keeping/record-new-employee
   capability: mgmt:capability/employee-record-keeping
   kind: command
@@ -1086,6 +1406,56 @@ permissions:
   ai_agent: with_person
   description: May send an approved investment case to Capital planning as the portfolio's single message.
   described: true
+- id: mgmt:permission/investor-reporting/propose-investor-report
+  capability: mgmt:capability/investor-reporting
+  kind: command
+  operations:
+  - mgmt:operation/investor-reporting/propose-investor-report
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/investor-reporting/approve-investor-report
+  capability: mgmt:capability/investor-reporting
+  kind: command
+  operations:
+  - mgmt:operation/investor-reporting/approve-investor-report
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/investor-reporting/decline-investor-report
+  capability: mgmt:capability/investor-reporting
+  kind: command
+  operations:
+  - mgmt:operation/investor-reporting/decline-investor-report
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/investor-reporting/issue-investor-report
+  capability: mgmt:capability/investor-reporting
+  kind: command
+  operations:
+  - mgmt:operation/investor-reporting/issue-investor-report
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/investor-reporting/read-investor-report
+  capability: mgmt:capability/investor-reporting
+  kind: query
+  operations:
+  - mgmt:operation/investor-reporting/read-investor-report
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/ip-ownership-and-assignment-approval/read-ip-assignment-decision
   capability: mgmt:capability/ip-ownership-and-assignment-approval
   kind: query
@@ -1996,6 +2366,36 @@ permissions:
   ai_agent: with_person
   description: Send the profit participation rules in force, or a change to them, to Business Support to apply in its calculations.
   described: true
+- id: mgmt:permission/renewal-and-licence-tracking/check-licence-availability
+  capability: mgmt:capability/renewal-and-licence-tracking
+  kind: query
+  operations:
+  - mgmt:operation/renewal-and-licence-tracking/check-licence-availability
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/renewal-and-licence-tracking/record-licence-use
+  capability: mgmt:capability/renewal-and-licence-tracking
+  kind: command
+  operations:
+  - mgmt:operation/renewal-and-licence-tracking/record-licence-use
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/renewal-and-licence-tracking/record-licence-need
+  capability: mgmt:capability/renewal-and-licence-tracking
+  kind: command
+  operations:
+  - mgmt:operation/renewal-and-licence-tracking/record-licence-need
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/responsibility-coverage-review/propose-coverage-findings
   capability: mgmt:capability/responsibility-coverage-review
   kind: command
@@ -2146,6 +2546,126 @@ permissions:
   ai_agent: none
   description: May approve or decline drafted competencies, so that they stand as what the role requires. A person only; never an AI agent.
   described: true
+- id: mgmt:permission/shareholder-vote-administration/propose-voting-materials
+  capability: mgmt:capability/shareholder-vote-administration
+  kind: command
+  operations:
+  - mgmt:operation/shareholder-vote-administration/propose-voting-materials
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/shareholder-vote-administration/approve-voting-materials
+  capability: mgmt:capability/shareholder-vote-administration
+  kind: command
+  operations:
+  - mgmt:operation/shareholder-vote-administration/approve-voting-materials
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/shareholder-vote-administration/decline-voting-materials
+  capability: mgmt:capability/shareholder-vote-administration
+  kind: command
+  operations:
+  - mgmt:operation/shareholder-vote-administration/decline-voting-materials
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/shareholder-vote-administration/issue-vote-notice
+  capability: mgmt:capability/shareholder-vote-administration
+  kind: command
+  operations:
+  - mgmt:operation/shareholder-vote-administration/issue-vote-notice
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/shareholder-vote-administration/record-vote-count
+  capability: mgmt:capability/shareholder-vote-administration
+  kind: command
+  operations:
+  - mgmt:operation/shareholder-vote-administration/record-vote-count
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/shareholder-vote-administration/approve-vote-outcome
+  capability: mgmt:capability/shareholder-vote-administration
+  kind: command
+  operations:
+  - mgmt:operation/shareholder-vote-administration/approve-vote-outcome
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/shareholder-vote-administration/read-vote-outcome
+  capability: mgmt:capability/shareholder-vote-administration
+  kind: query
+  operations:
+  - mgmt:operation/shareholder-vote-administration/read-vote-outcome
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/signing-authority-register/check-signing-authority
+  capability: mgmt:capability/signing-authority-register
+  kind: query
+  operations:
+  - mgmt:operation/signing-authority-register/check-signing-authority
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/signing-authority-register/read-signing-authority-register
+  capability: mgmt:capability/signing-authority-register
+  kind: query
+  operations:
+  - mgmt:operation/signing-authority-register/read-signing-authority-register
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/signing-authority-register/propose-signing-authority-change
+  capability: mgmt:capability/signing-authority-register
+  kind: command
+  operations:
+  - mgmt:operation/signing-authority-register/propose-signing-authority-change
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/signing-authority-register/approve-signing-authority-change
+  capability: mgmt:capability/signing-authority-register
+  kind: command
+  operations:
+  - mgmt:operation/signing-authority-register/approve-signing-authority-change
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/signing-authority-register/decline-signing-authority-change
+  capability: mgmt:capability/signing-authority-register
+  kind: command
+  operations:
+  - mgmt:operation/signing-authority-register/decline-signing-authority-change
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/strategic-theme-setting/read-themes-and-goals
   capability: mgmt:capability/strategic-theme-setting
   kind: query
@@ -2186,6 +2706,36 @@ permissions:
   ai_agent: with_person
   description: May pass the corporate themes and goals that are set to Product portfolio management, Capital planning and the Product Teams.
   described: true
+- id: mgmt:permission/team-and-consolidated-bookkeeping/record-book-entry
+  capability: mgmt:capability/team-and-consolidated-bookkeeping
+  kind: command
+  operations:
+  - mgmt:operation/team-and-consolidated-bookkeeping/record-book-entry
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/team-and-consolidated-bookkeeping/read-team-books
+  capability: mgmt:capability/team-and-consolidated-bookkeeping
+  kind: query
+  operations:
+  - mgmt:operation/team-and-consolidated-bookkeeping/read-team-books
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/team-and-consolidated-bookkeeping/check-team-accounts
+  capability: mgmt:capability/team-and-consolidated-bookkeeping
+  kind: query
+  operations:
+  - mgmt:operation/team-and-consolidated-bookkeeping/check-team-accounts
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/team-decision-recording/propose-decision-record
   capability: mgmt:capability/team-decision-recording
   kind: command
@@ -2386,6 +2936,96 @@ permissions:
   ai_agent: with_person
   description: Lets the holder record that a termination has been carried out and pass the person on to offboarding.
   described: true
+- id: mgmt:permission/time-recording/record-time-worked
+  capability: mgmt:capability/time-recording
+  kind: command
+  operations:
+  - mgmt:operation/time-recording/record-time-worked
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/time-recording/check-time-record-against-rules
+  capability: mgmt:capability/time-recording
+  kind: query
+  operations:
+  - mgmt:operation/time-recording/check-time-record-against-rules
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/time-recording/hand-over-time-worked-for-pay-period
+  capability: mgmt:capability/time-recording
+  kind: command
+  operations:
+  - mgmt:operation/time-recording/hand-over-time-worked-for-pay-period
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/time-recording/read-time-record
+  capability: mgmt:capability/time-recording
+  kind: query
+  operations:
+  - mgmt:operation/time-recording/read-time-record
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/tmlu-procedure-stewardship/read-procedures
+  capability: mgmt:capability/tmlu-procedure-stewardship
+  kind: query
+  operations:
+  - mgmt:operation/tmlu-procedure-stewardship/read-procedures
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/tmlu-procedure-stewardship/propose-procedure-change
+  capability: mgmt:capability/tmlu-procedure-stewardship
+  kind: command
+  operations:
+  - mgmt:operation/tmlu-procedure-stewardship/propose-procedure-change
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/tmlu-procedure-stewardship/approve-procedure-change
+  capability: mgmt:capability/tmlu-procedure-stewardship
+  kind: command
+  operations:
+  - mgmt:operation/tmlu-procedure-stewardship/approve-procedure-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/tmlu-procedure-stewardship/record-original-custody
+  capability: mgmt:capability/tmlu-procedure-stewardship
+  kind: command
+  operations:
+  - mgmt:operation/tmlu-procedure-stewardship/record-original-custody
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/tmlu-procedure-stewardship/hand-over-original
+  capability: mgmt:capability/tmlu-procedure-stewardship
+  kind: command
+  operations:
+  - mgmt:operation/tmlu-procedure-stewardship/hand-over-original
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/venture-establishment/read-establishment-status
   capability: mgmt:capability/venture-establishment
   kind: query
@@ -2566,3 +3206,93 @@ permissions:
   ai_agent: unattended
   description: Record in the asset register that company software is no longer held by a person who is leaving.
   described: true
+- id: mgmt:permission/workplace-health-and-safety/record-health-and-safety-report
+  capability: mgmt:capability/workplace-health-and-safety
+  kind: command
+  operations:
+  - mgmt:operation/workplace-health-and-safety/record-health-and-safety-report
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/workplace-health-and-safety/record-follow-up
+  capability: mgmt:capability/workplace-health-and-safety
+  kind: command
+  operations:
+  - mgmt:operation/workplace-health-and-safety/record-follow-up
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/workplace-health-and-safety/hand-over-incident-facts
+  capability: mgmt:capability/workplace-health-and-safety
+  kind: command
+  operations:
+  - mgmt:operation/workplace-health-and-safety/hand-over-incident-facts
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/workplace-health-and-safety/read-health-and-safety-record
+  capability: mgmt:capability/workplace-health-and-safety
+  kind: query
+  operations:
+  - mgmt:operation/workplace-health-and-safety/read-health-and-safety-record
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/workplace-health-and-safety/read-trends-in-aggregate
+  capability: mgmt:capability/workplace-health-and-safety
+  kind: query
+  operations:
+  - mgmt:operation/workplace-health-and-safety/read-trends-in-aggregate
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/workplace-user-support/record-support-request
+  capability: mgmt:capability/workplace-user-support
+  kind: command
+  operations:
+  - mgmt:operation/workplace-user-support/record-support-request
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/workplace-user-support/record-support-resolution
+  capability: mgmt:capability/workplace-user-support
+  kind: command
+  operations:
+  - mgmt:operation/workplace-user-support/record-support-resolution
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/workplace-user-support/hand-over-support-request
+  capability: mgmt:capability/workplace-user-support
+  kind: command
+  operations:
+  - mgmt:operation/workplace-user-support/hand-over-support-request
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/workplace-user-support/check-support-request
+  capability: mgmt:capability/workplace-user-support
+  kind: query
+  operations:
+  - mgmt:operation/workplace-user-support/check-support-request
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false

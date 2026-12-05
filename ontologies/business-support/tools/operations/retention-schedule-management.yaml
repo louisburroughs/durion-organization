@@ -14,8 +14,8 @@ contract: "bss:catalog/contract/retention-schedule-management"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
 
 operations:
   - id: "bss:operation/retention-schedule-management/propose-retention-period"

@@ -1,0 +1,120 @@
+---
+id: bss:catalog/contract/legal-hold-handling
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: bss:capability/legal-hold-handling
+graph_nodes: [bss:capability/legal-hold-handling]
+sources:
+  - bss:catalog/capability/legal-hold-handling
+  - bss:catalog/specification/legal-hold-handling
+  - bss:catalog/policy/who-may-request-a-legal-hold
+  - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - bss:catalog/contract/retention-schedule-management
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+---
+
+# Legal hold handling: capability contract
+
+Promises those who may request a legal hold, and whoever holds the records, that a hold is placed and lifted only with the Records manager's approval, that each holder is told what to suspend, that suspending stays with the holder, and that a holder can find out whether a hold covers its records. Written for one journey: recovering technology from a leaver (`mgmt:journey/workplace-leaver-recovery`, stage 4), where the records are the workplace mail and chat of a departing person, run in the Management Team's Workplace technology & support.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The legal hold request | That a matter needs records preserved, and which records. What a request must hold is not recorded (open question 5) | Regulatory & compliance advisory (Legal domain), Disputes & claims or Compliance (context maps: "Legal hold requests"); Tax & statutory filings through Compliance | Open: yes where the request names a person whose records are to be preserved; held in Records management & retention | to place a hold |
+| The holders of the records in scope | Which team or subdomain holds each kind of record the hold covers; here Workplace technology & support, for workplace mail and chat (graph) | Open. No data inventory row reaches this subdomain; within the domain, Data governance & stewardship (journey `bss:journey/legal-hold`, stage 2) | no | to place a hold |
+| The Records manager's approval of what the hold covers | That the Records manager approved the proposed scope, or did not | Records manager | no | before a hold is placed |
+| That the matter has ended, with the request to lift the hold | That the matter the hold serves is over and lifting is asked for | Open beyond the Legal domain (open question 4) | no | to lift a hold |
+| The Records manager's approval of the release | That the Records manager approved lifting the hold, or did not | Records manager | no | before a hold is lifted |
+| The records asked about | Whose workplace mail and chat, or which kind of record, a holder asks about | Open. For this journey, Workplace technology & support (Management Team); no context-map row carries it (open question 2) | yes: the departing person's identity; held in Employment & separation and, for the accounts, Workplace technology & support | for a check |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The proposed scope of the hold | Which kinds of record, held where, the hold would cover | Records manager | Open: yes where it names a person |
+| The notice to suspend disposal | That a hold covers records the holder holds, and which | Whoever holds the records; here Workplace technology & support. Open: no context-map row carries it (open question 2) | yes where it names the person whose mailbox and chat are covered |
+| Whether a hold covers the records asked about | That a hold covers them, or that none does. Never the matter behind the hold | The holder that asked; here the Workplace technology administrator | yes: it concerns a named person's records |
+| The notice that the hold is lifted | That disposal is no longer suspended and the retention schedule applies again | Each holder that was told to suspend | yes where it names a person |
+| The record of the hold | Its request, approved scope, holders told, approvals and release | Held in Records management & retention | yes where the scope names a person |
+
+The mailbox and chat themselves never enter this capability; they stay in Workplace technology & support. This file names kinds of fact only and holds no personal data.
+
+## Preconditions
+
+1. To place a hold: a legal hold request has been received from the Legal domain, Disputes & claims or Compliance (`bss:catalog/policy/who-may-request-a-legal-hold`; scenarios "A legal hold is placed only once the Records manager has approved what it covers" and "A need for a hold in Tax & statutory filings comes through Compliance").
+2. To place a hold: the holders of the records in scope are known (Inputs; graph `relates_to` edges; scenario "A hold that covers a leaver's mailbox and chat is carried out where they are held", Given).
+3. To lift a hold: the hold is in place, the matter has ended and lifting has been asked for (graph description; scenario "A legal hold is lifted only when the matter has ended and the Records manager approves", Given).
+4. For a check: the records asked about are named (scenario "Where no hold covers the leaver's mailbox and chat, the retention schedule alone applies", When).
+
+## Guarantees
+
+1. A hold is placed, and a holder told to suspend disposal, only once the Records manager has approved what the hold covers ("A legal hold is placed only once the Records manager has approved what it covers").
+2. Only a request from the Legal domain, Disputes & claims or Compliance is received as a legal hold request; a need in Tax & statutory filings is received through Compliance ("A need for a hold in Tax & statutory filings comes through Compliance").
+3. Once a hold is placed, each holder of records it covers is told which records to suspend disposal of; suspending is carried out where the records are held, and no record is preserved, kept or disposed of here ("A hold that covers a leaver's mailbox and chat is carried out where they are held").
+4. A hold stays in place until it is lifted; a person's departure lifts none, and neither does the retention schedule (same scenario; `bss:catalog/contract/retention-schedule-management`, guarantee 5).
+5. A holder that asks learns whether a hold covers the records named; where none does, the retention schedule alone applies ("Where no hold covers the leaver's mailbox and chat, the retention schedule alone applies").
+6. A hold is lifted only when the matter has ended and the Records manager has approved the release; the holders are then told and the records return to the retention schedule ("A legal hold is lifted only when the matter has ended and the Records manager approves").
+7. A check discloses whether a hold applies and never the matter behind it (*Proposed* shape, no scenario covers it).
+8. The record of a hold (request, approved scope, holders told, approvals, release) can be read afterwards (Outputs; *Proposed* shape, no scenario covers it).
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A hold is asked for by anyone other than the Legal domain, Disputes & claims or Compliance | `bss.not-permitted.legal-hold-requester-not-recognised` | No hold is proposed or placed (guarantee 2) | Takes the need to Legal, Disputes & claims or Compliance; Tax & statutory filings goes through Compliance |
+| A scope is proposed and the Records manager has not yet approved it | `bss.not-ready.legal-hold-scope-not-approved` | No hold is placed and no holder is told (guarantee 1) | Waits for the approval |
+| The Records manager does not accept the proposed scope | `bss.declined.legal-hold-scope-not-accepted` | No hold is placed; a hold already in place stays as it is | Proposes a changed scope |
+| The holder of a kind of record in scope cannot be told | `bss.not-found.record-holder-not-identified` | No scope is proposed with an assumed holder | Names the holder, with Data governance & stewardship |
+| A hold named for release or reading is not recorded | `bss.not-found.no-legal-hold-recorded` | Nothing is changed | Checks which hold is meant |
+| Release is proposed and the Records manager has not yet approved it | `bss.not-ready.legal-hold-release-not-approved` | The hold stays in place (guarantee 6) | Waits for the approval |
+| The Records manager does not accept the release | `bss.declined.legal-hold-release-not-accepted` | The hold stays in place | Waits until the matter has ended, then asks again |
+| Lifting is asked for by someone other than the Legal domain, and it is not decided who may ask | `bss.undecided.legal-hold-release-requester` | The hold stays in place | Stops and raises the open question (open question 4) |
+| A notice, a check or its answer is to pass between Records management & retention and a holder and no hand-over is defined | `bss.undecided.legal-hold-notice-handover-message` | The hold is recorded as approved; nothing is reported as told to the holder | Stops and raises the open question (open question 2) |
+| It is asked whether a holder has in fact suspended disposal | `bss.undecided.legal-hold-holder-confirmation` | Only that the holder was told is stated | Stops and raises the open question (open question 3) |
+| A departure is put forward as the reason for a new hold and no request from a recognised requester exists | `bss.undecided.legal-hold-on-departure` | No hold is placed on the departure alone | Stops and raises the open question (open question 1) |
+
+`bss.declined.records-under-legal-hold` (existing) is raised by the capabilities that hold and dispose of records, not here.
+
+## Rules enforced
+
+- `bss:catalog/policy/who-may-request-a-legal-hold`: precondition 1; guarantee 2 and its error.
+- `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: guarantee 3; workplace mail and chat are within a hold's reach.
+- The graph's mode (AI-led and human-approved, candidate): guarantees 1 and 6.
+
+## Related capabilities
+
+Edges to capabilities of this journey only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Legal hold handling | parallel_with | Retention schedule management (`bss:capability/retention-schedule-management`) | Both are used at stage 4; no source orders them. One says how long the mail and chat are kept, the other whether disposal is suspended |
+| Legal hold handling | parallel_with | Company software administration (`mgmt:capability/company-software-administration`) | Both are used at stage 4; no source orders them |
+
+Not reported, because the sources do not show it: `Company software administration requires Legal hold handling` (the decision that the holder carries a hold out points that way, but no context-map row carries the notice or the check to Workplace technology & support); any edge with Access revocation or Joiner and leaver setup (stage 2), or with Renewal and licence tracking (stage 6), although removing an account or releasing a licence could destroy what a hold covers (open question 6).
+
+## Links
+
+- Capability entry: [`../capabilities/legal-hold-handling.md`](../capabilities/legal-hold-handling.md)
+- Specification: [`../specifications/legal-hold-handling.feature`](../specifications/legal-hold-handling.feature)
+- Rules: [`../policies/who-may-request-a-legal-hold.md`](../policies/who-may-request-a-legal-hold.md), [`../policies/retention-schedule-and-legal-holds-reach-everything.md`](../policies/retention-schedule-and-legal-holds-reach-everything.md)
+- Decisions: Business Support and Management domain maps, Decisions from review, "Who may request a legal hold?" and "How far do legal holds and the retention schedule reach?"
+- Cross-domain contracts it relies on: none. Context-map rows carry "Legal hold requests" into Records management & retention from Regulatory & compliance advisory, Disputes & claims and Compliance; this journey makes no request, and no cross-domain contract for those rows was written here (open question 7). No row carries anything to or from Workplace technology & support (open question 2).
+
+## Open questions
+
+1. Whether stage 4 only checks for a hold or can lead to a new one (entry, open question 1). The contract covers the check and the general placing and lifting; a hold on a departure alone is not placed.
+2. No context-map row carries the notice to suspend disposal, the check or its answer between Records management & retention and Workplace technology & support (entry, open question 2). Needs agreement from `mgmt-shared-operations`.
+3. How a holder confirms that it has suspended disposal (entry, open question 3).
+4. Who may ask for a hold to be lifted (entry, open question 5).
+5. What a request and a scope contain, including what they record about a person, and who may read it (entry, open question 6). Needs a privacy requirement from Privacy & data protection (same domain).
+6. How the check is ordered against the closing of accounts (stage 2) and the release of licences (stage 6) (entry, open question 4). Needs agreement from `mgmt-shared-operations`.
+7. Whether the cross-domain contracts for the "Legal hold requests" rows are written on the requesters' side (they own the request) or here (Records management & retention owns the hold). Not decided; none exists yet.
+8. What the law requires to be preserved, in the US (federal and the states involved) and in Canada: no source in the RAG (entry, open question 7).
+9. Whether more than the Records manager's approval is needed (entry, open question 8).

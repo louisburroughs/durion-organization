@@ -1,0 +1,248 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/contract-ending-and-transfer-support.
+
+id: "bss:tools/operations/contract-ending-and-transfer-support"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/contract-ending-and-transfer-support"
+contract: "bss:catalog/contract/contract-ending-and-transfer-support"
+
+mode: "ai-led-human-approved"
+provider: "third-party"
+
+realization: provider_handover
+realization_note: "The analysis and the preparation are handed to the third-party expert service; the operations describe the hand-over, the hand-back and the Contract counsel's approval."
+
+operations:
+  - id: "bss:operation/contract-ending-and-transfer-support/hand-over-contract-ending-instruction"
+    purpose: "Instruct the third-party expert service to analyse the affected contracts and prepare a notice, termination or assignment for each."
+    kind: command
+    when_to_use: >-
+      Use it when the Management Team has decided to retire, sell or spin off a product and
+      the customer and vendor contracts the decision affects have been listed.
+    when_not_to_use: >-
+      Do not use it to decide which contracts are affected: the lists come from the teams
+      that hold the contracts and are input facts. Do not use it for the product's
+      intellectual property, which is IP assignment preparation. It gives no notice and
+      ends no contract.
+    inputs:
+      - fact: "The portfolio decision"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: always
+        note: "Open: no context-map row carries it."
+      - fact: "The affected customer contracts"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: conditional
+        note: "When customer contracts are affected. Personal data where a customer is a person or a contact is named. Open: no context-map row."
+      - fact: "The affected vendor contracts"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: true
+        required: conditional
+        note: "When vendor contracts are affected. Open: no context-map row."
+      - fact: "The terms of the transfer"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: conditional
+        note: "For a sale or spin-off. Open: how a buyer or spin-off entity is identified."
+    outputs:
+      - fact: "The instruction to the outside service"
+        to: "external party: third-party legal expert service"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [2, 6]
+    errors:
+      - "bss.not-ready.portfolio-decision-not-received"
+      - "bss.not-ready.affected-contracts-not-listed"
+      - "bss.undecided.contract-ending-outside-product-ending"
+      - "bss.undecided.contract-support-handover-message"
+      - "bss.undecided.personal-data-to-legal-expert-service"
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+    permission: "bss:permission/contract-ending-and-transfer-support/hand-over-contract-ending-instruction"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/contract-counsel"
+      moment: before_effect
+      what_is_approved: "That the instruction, with the listed contracts, goes to the third-party expert service."
+    open: true
+    open_note: "No context-map row carries the decision or the lists in; whether preparation for a sale may start before the transaction is signed, and what may go to the service when a contract names a person, are open (contract open questions 1, 2 and 5)."
+
+  - id: "bss:operation/contract-ending-and-transfer-support/record-service-ending-documents"
+    purpose: "Record the analysis and the notices, terminations and assignments the third-party expert service returns."
+    kind: command
+    when_to_use: >-
+      Use it when the service returns what it prepared for the affected contracts.
+    when_not_to_use: >-
+      Do not use it to hand anything to the Product Team or the Management Team: a recorded
+      document is not handed over until the Contract counsel has approved it.
+    inputs:
+      - fact: "The outside service's prepared documents"
+        from: "external party: third-party legal expert service"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The prepared documents, held where the capability sits"
+        to: "bss:subdomain/contract-support"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [2]
+    errors:
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+    permission: "bss:permission/contract-ending-and-transfer-support/record-service-ending-documents"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/contract-counsel"
+      moment: before_effect
+      what_is_approved: "That what is recorded is what the service prepared for these contracts."
+    open: true
+    open_note: "Whether the prepared documents are kept, where and for how long is open (entry open question 9)."
+
+  - id: "bss:operation/contract-ending-and-transfer-support/propose-contract-ending-documents"
+    purpose: "Put the prepared notices, terminations and assignments, checked against the lists of affected contracts, before the Contract counsel."
+    kind: command
+    when_to_use: >-
+      Use it when the service's documents are recorded and every listed contract is to be
+      checked for a prepared document. Nothing is handed over until a person approves it.
+    when_not_to_use: >-
+      Do not use it to add a contract that was not listed, or to prepare an assignment of
+      intellectual property.
+    inputs:
+      - fact: "The outside service's prepared documents"
+        from: "bss:subdomain/contract-support"
+        personal_data: true
+        required: always
+      - fact: "The affected customer contracts"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: conditional
+      - fact: "The affected vendor contracts"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: true
+        required: conditional
+    outputs:
+      - fact: "The proposed notices, terminations and assignments, awaiting the Contract counsel's approval"
+        to: "bss:role/contract-counsel"
+        personal_data: true
+      - fact: "The need for an IP assignment"
+        to: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 5]
+    errors:
+      - "bss.not-ready.affected-contracts-not-listed"
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+    permission: "bss:permission/contract-ending-and-transfer-support/propose-contract-ending-documents"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+        - "bss:role/ip-recorder"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/contract-counsel"
+      moment: before_effect
+      what_is_approved: "The prepared notices, terminations and assignments, before they are handed over."
+    open: false
+    open_note: ""
+
+  - id: "bss:operation/contract-ending-and-transfer-support/approve-contract-ending-documents"
+    purpose: "Approve the prepared notices, terminations and assignments so that they are handed over to be signed where needed and carried out."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Contract counsel role has reviewed what was prepared
+      for each affected contract.
+    when_not_to_use: >-
+      An AI agent never calls it. It gives no notice, ends or transfers no contract and
+      signs nothing: terminations and assignments go to the check against the delegated
+      signature limits, and the Product Team or the Management Team carries them out.
+    inputs:
+      - fact: "The proposed notices, terminations and assignments, awaiting the Contract counsel's approval"
+        from: "bss:subdomain/contract-support"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The prepared notices, terminations and assignments"
+        to: "pt:subdomain/product-succession-continuity"
+        personal_data: true
+      - fact: "The record of the Contract counsel's approval"
+        to: "bss:subdomain/contract-support"
+        personal_data: false
+    preconditions: [1, 2, 4]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "bss.declined.contract-ending-document-not-accepted"
+      - "bss.not-permitted.contract-ending-carried-out-elsewhere"
+      - "bss.not-permitted.signing-outside-signature-authority"
+      - "bss.undecided.delegated-limit-values"
+      - "bss.undecided.contract-support-handover-message"
+      - "mgmt.withdrawn.product-sale-abandoned"
+    permission: "bss:permission/contract-ending-and-transfer-support/approve-contract-ending-documents"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/contract-counsel"
+      moment: before_effect
+      what_is_approved: "The prepared notices, terminations and assignments, before they are handed over."
+    open: true
+    open_note: "No context-map row carries the prepared documents to the Product Team or the Management Team; the receiving subdomain is the one the graph names for a retirement. Who signs and whether the limits apply are open (contract open questions 1 and 4)."
+
+  - id: "bss:operation/contract-ending-and-transfer-support/read-contract-ending-documents"
+    purpose: "Read the approved notices, terminations and assignments for a product's affected contracts."
+    kind: query
+    when_to_use: >-
+      Use it when the role that carries out the retirement or transfer, the Delegated
+      contract signatory or the Contract counsel needs the prepared documents.
+    when_not_to_use: >-
+      It never returns a document the Contract counsel has not approved, and it does not
+      say whether a notice was given or a contract ended.
+    inputs:
+      - fact: "The portfolio decision"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The prepared notices, terminations and assignments"
+        to: "pt:role/retirement-coordinator"
+        personal_data: true
+    preconditions: [4]
+    guarantees: [1, 2, 3]
+    errors:
+      - "bss.not-ready.contract-ending-document-not-approved"
+    permission: "bss:permission/contract-ending-and-transfer-support/read-contract-ending-documents"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+        - "bss:role/delegated-contract-signatory"
+        - "bss:role/ip-recorder"
+        - "pt:role/retirement-coordinator"
+        - "pt:role/continuity-steward"
+        - "mgmt:role/portfolio-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which roles may read the documents of a sale negotiated in confidence is open; the roles listed are those the two journeys name."
+
+open_questions:
+  - "No context-map row and no cross-domain contract carries the decision in, the lists of affected contracts in or the prepared documents out (contract open question 1), so no event is defined."
+  - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
+  - "Whether the capability serves journeys where no product ends (contract open question 3); the operations are written for a product's retirement, sale or spin-off only."
+  - "What follows an abandoned sale is open; no withdraw operation is designed."
+  - "Facts are marked personal data because customer contracts may name a person; to be reviewed by Data Management & Security."

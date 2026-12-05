@@ -1,0 +1,249 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/contract-drafting.
+
+id: "bss:tools/operations/contract-drafting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/contract-drafting"
+contract: "bss:catalog/contract/contract-drafting"
+
+mode: "ai-led-human-approved"
+provider: "third-party"
+
+realization: provider_handover
+realization_note: "The drafting is handed to the third-party expert service; the operations describe the hand-over, the hand-back and the Contract counsel's approval."
+
+operations:
+  - id: "bss:operation/contract-drafting/hand-over-drafting-instruction"
+    purpose: "Instruct the third-party expert service to draft a contract on the deal facts a team gave."
+    kind: command
+    when_to_use: >-
+      Use it when a team has asked for a contract for a deal, partnership or purchase and has
+      given the deal facts, with the regulatory terms the contract must carry where there
+      are any.
+    when_not_to_use: >-
+      Do not use it to decide the deal or its commercial terms: those are the team's and
+      arrive as input facts, never as something this operation approves. Do not use it for
+      the transaction contracts of a sale or spin-off until the open question on scope is
+      settled.
+    inputs:
+      - fact: "The contract request and the deal facts"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+        note: "The subdomain of the team that asks: Sales & customer contracts or the Management Team's Procurement where a context-map row carries it; open for a sale or spin-off and for other requesters. Personal data where the counterparty or a named signatory is a person."
+      - fact: "The regulatory terms"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: conditional
+        note: "When the contract must carry them."
+      - fact: "The vendor contract facts"
+        from: "bss:subdomain/sourcing-purchasing"
+        personal_data: false
+        required: conditional
+        note: "For a vendor contract."
+    outputs:
+      - fact: "The drafting instruction"
+        to: "external party: third-party legal expert service"
+        personal_data: true
+    preconditions: [1, 2, 4]
+    guarantees: [2, 6]
+    errors:
+      - "bss.not-ready.contract-deal-facts-not-given"
+      - "bss.undecided.transaction-contract-support-scope"
+      - "bss.undecided.personal-data-to-legal-expert-service"
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+    permission: "bss:permission/contract-drafting/hand-over-drafting-instruction"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/contract-counsel"
+      moment: before_effect
+      what_is_approved: "That the instruction, as worded, goes to the third-party expert service."
+    open: true
+    open_note: "Whether the capability covers a sale's transaction contracts, whether the service is the context map's External law firms party, and what may go to the service when a draft names a person are open (contract open questions 1, 3 and 6)."
+
+  - id: "bss:operation/contract-drafting/record-service-draft"
+    purpose: "Record the contract the third-party expert service drafted for an instruction that was handed over."
+    kind: command
+    when_to_use: >-
+      Use it when the service returns its drafted contract.
+    when_not_to_use: >-
+      Do not use it to hand anything to the team: a recorded draft is not handed over until
+      the Contract counsel has approved it.
+    inputs:
+      - fact: "The outside service's drafted contract"
+        from: "external party: third-party legal expert service"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The drafted contract, held where the capability sits"
+        to: "bss:subdomain/contract-support"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2]
+    errors:
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+    permission: "bss:permission/contract-drafting/record-service-draft"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/contract-counsel"
+      moment: before_effect
+      what_is_approved: "That what is recorded is the service's draft for this instruction."
+    open: true
+    open_note: "Whether a draft is kept, where and for how long is open (entry open question 10)."
+
+  - id: "bss:operation/contract-drafting/propose-contract-draft"
+    purpose: "Put the drafted contract, in Durion's terms and checked against the deal facts and the regulatory terms, before the Contract counsel."
+    kind: command
+    when_to_use: >-
+      Use it when the service's draft is recorded and is to be prepared for the team.
+      Nothing reaches the team until a person approves it.
+    when_not_to_use: >-
+      Do not use it to change a commercial term the team gave, or to add a legal term the
+      service did not draft.
+    inputs:
+      - fact: "The outside service's drafted contract"
+        from: "bss:subdomain/contract-support"
+        personal_data: true
+        required: always
+      - fact: "The contract request and the deal facts"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+        note: "The subdomain of the team that asked."
+    outputs:
+      - fact: "The proposed draft contract, awaiting the Contract counsel's approval"
+        to: "bss:role/contract-counsel"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 2, 4]
+    errors:
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+    permission: "bss:permission/contract-drafting/propose-contract-draft"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+        - "bss:role/regulatory-advisor"
+        - "bss:role/ip-recorder"
+        - "bss:role/vendor-relationship-advisor"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/contract-counsel"
+      moment: before_effect
+      what_is_approved: "The draft contract, before it is handed to the team."
+    open: false
+    open_note: ""
+
+  - id: "bss:operation/contract-drafting/approve-contract-draft"
+    purpose: "Approve a proposed draft so that it is handed to the team that asked, and its IP clauses are made known to Intellectual property support."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Contract counsel role has reviewed the proposed draft
+      against the service's draft and the deal facts.
+    when_not_to_use: >-
+      An AI agent never calls it. It signs nothing and binds nobody, and it does not approve
+      the team's deal.
+    inputs:
+      - fact: "The proposed draft contract, awaiting the Contract counsel's approval"
+        from: "bss:subdomain/contract-support"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The approved draft contract"
+        to: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+      - fact: "The IP clauses"
+        to: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+      - fact: "The record of the Contract counsel's approval"
+        to: "bss:subdomain/contract-support"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [1, 2, 3, 4, 5, 6]
+    errors:
+      - "bss.declined.contract-draft-not-accepted"
+      - "bss.not-permitted.signing-outside-signature-authority"
+      - "bss.undecided.contract-support-handover-message"
+    permission: "bss:permission/contract-drafting/approve-contract-draft"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/contract-counsel"
+      moment: before_effect
+      what_is_approved: "The draft contract, before it is handed to the team."
+    open: true
+    open_note: "What the approval covers is open (contract open question 5). The receiving subdomain is the one that asked; for requesters with no context-map row the hand-over is open (open question 2)."
+
+  - id: "bss:operation/contract-drafting/read-contract-draft"
+    purpose: "Read the approved draft contract for a request a team made."
+    kind: query
+    when_to_use: >-
+      Use it when the team that asked, or the Contract counsel, needs the approved draft.
+    when_not_to_use: >-
+      It never returns a draft the Contract counsel has not approved, and what it returns is
+      never a signed contract.
+    inputs:
+      - fact: "The contract request and the deal facts"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+        note: "The subdomain of the team that asked."
+    outputs:
+      - fact: "The approved draft contract"
+        to: "pt:role/account-executive"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [1, 2, 3]
+    errors:
+      - "bss.not-ready.contract-draft-not-approved"
+    permission: "bss:permission/contract-drafting/read-contract-draft"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+        - "pt:role/account-executive"
+        - "mgmt:role/corporate-buyer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which roles of the other requesting teams may read a draft is not designed here; a draft for a sale or spin-off is negotiated in confidence and who may read it is open (entry open question 11)."
+
+events:
+  - id: "bss:event/contract-drafting/contract-draft-for-deal"
+    direction: emits
+    fact: "The approved draft contract"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals"
+    counterpart: "pt:subdomain/sales-customer-contracts"
+    operation: "bss:operation/contract-drafting/approve-contract-draft"
+  - id: "bss:event/contract-drafting/shared-vendor-contract-draft"
+    direction: emits
+    fact: "The approved draft contract"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/contract-support-to-procurement-contract-drafting-for-shared-vendors"
+    counterpart: "mgmt:subdomain/procurement"
+    operation: "bss:operation/contract-drafting/approve-contract-draft"
+
+open_questions:
+  - "Whether the capability covers the transaction contracts of a product's sale or spin-off (contract open question 1); no operation or event is designed for that hand-over."
+  - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
+  - "The inputs and outputs name Sales & customer contracts because a context-map row carries that hand-over; the capability is used by journeys of all four teams whose requesting subdomains have no row."
+  - "What happens when the service cannot deliver, the draft is not accepted or the request is withdrawn is open; no decline or withdraw operation is designed."
+  - "Facts are marked personal data because a draft may name a person; to be reviewed by Data Management & Security."

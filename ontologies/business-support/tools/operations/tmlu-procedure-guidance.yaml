@@ -1,0 +1,191 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/tmlu-procedure-guidance, for
+# tech:journey/first-tmlu-agreement, stage 2.
+# Kept visible: guidance is a service a team asks for and never a gate. The team's question
+# is an input fact. The approval blocks below are the TMLU facilitator's review AFTER the
+# effect, of the explanation only, never of the team's TMLU.
+
+id: "bss:tools/operations/tmlu-procedure-guidance"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/tmlu-procedure-guidance"
+contract: "bss:catalog/contract/tmlu-procedure-guidance"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/tmlu-procedure-guidance/check-procedures-received"
+    purpose: "See whether the TMLU procedures have reached TMLU facilitation from Governance."
+    kind: query
+    when_to_use: >-
+      Use it before any explanation is given, and when a team asks why none can be given.
+    when_not_to_use: >-
+      It says nothing about what the procedures require; it tells only whether they have
+      been received.
+    inputs:
+      - fact: "TMLU procedures"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+        note: "Content not recorded (contract open question 1)."
+    outputs:
+      - fact: "That the TMLU procedures have, or have not, been received"
+        to: "bss:role/tmlu-facilitator"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "bss.not-ready.tmlu-procedures-not-received"
+    permission: "bss:permission/tmlu-procedure-guidance/check-procedures-received"
+    callers:
+      roles:
+        - "bss:role/tmlu-facilitator"
+        - "pt:role/tmlu-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "bss:operation/tmlu-procedure-guidance/issue-procedure-explanation"
+    purpose: "Give a team an explanation of what the TMLU procedures say on its question."
+    kind: command
+    when_to_use: >-
+      Use it when a team has asked what the TMLU procedures require or how to apply them,
+      and the procedures have been received from Governance. The explanation states only
+      what the procedures say; where they do not answer, it says so.
+    when_not_to_use: >-
+      Do not use it when the procedures have not been received, or for an unusual case: that
+      goes to the TMLU facilitator. It never changes or waives a procedure, never approves a
+      TMLU and never records a commitment.
+    inputs:
+      - fact: "The team's question"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "An input fact, not something approved. How it arrives is open (contract open question 2)."
+      - fact: "TMLU procedures"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+        note: "Content not recorded (contract open question 1)."
+    outputs:
+      - fact: "Explanation"
+        to: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+      - fact: "That the procedures do not answer the question"
+        to: "pt:subdomain/responsibilities-tmlus"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 5, 6]
+    errors:
+      - "bss.not-ready.tmlu-procedures-not-received"
+      - "bss.not-found.tmlu-procedures-silent-on-question"
+      - "bss.declined.tmlu-procedures-stay-with-governance"
+      - "bss.declined.tmlu-procedure-guidance-is-not-approval"
+      - "bss.not-permitted.tmlu-record-not-held-in-business-support"
+      - "bss.undecided.tmlu-procedure-explanation-record"
+      - "bss.undecided.tmlu-procedure-change-after-explanation"
+      - "bss.undecided.tmlu-facilitation-for-team-without-link"
+      - "bss.undecided.tmlu-facilitation-of-own-team"
+      - "mgmt.undecided.management-tmlu-not-ratified"
+    permission: "bss:permission/tmlu-procedure-guidance/issue-procedure-explanation"
+    callers:
+      roles:
+        - "bss:role/tmlu-facilitator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/tmlu-facilitator"
+      moment: after_effect
+      what_is_approved: "The explanation given, reviewed afterwards against the TMLU procedures; never the team's TMLU."
+    open: true
+    open_note: "The procedures are not recorded (contract open question 1); whether an explanation may reach a team before a person has seen it is open (contract open question 8); what is kept of it is open (contract open question 6); the Technical Team has no context-map row (contract open question 5)."
+
+  - id: "bss:operation/tmlu-procedure-guidance/request-facilitator-help"
+    purpose: "Pass an unusual case to the TMLU facilitator, who helps the team apply the procedures."
+    kind: command
+    when_to_use: >-
+      Use it when a team's question is recognised as an unusual case, or when it cannot be
+      told whether it is one.
+    when_not_to_use: >-
+      Do not use it for a question the procedures do not answer at all: that is one for
+      Governance. The facilitator helps the team apply the procedures and decides nothing
+      about the team's TMLU.
+    inputs:
+      - fact: "The team's question"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "An unusual case, passed to a person"
+        to: "bss:role/tmlu-facilitator"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [4]
+    errors:
+      - "bss.not-ready.tmlu-procedures-not-received"
+      - "bss.undecided.tmlu-procedure-unusual-case"
+    permission: "bss:permission/tmlu-procedure-guidance/request-facilitator-help"
+    callers:
+      roles:
+        - "bss:role/tmlu-facilitator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/tmlu-facilitator"
+      moment: after_effect
+      what_is_approved: "That the case was rightly passed on as unusual, reviewed when the facilitator takes it up."
+    open: true
+    open_note: "What makes a case unusual is not recorded (contract open question 4)."
+
+  - id: "bss:operation/tmlu-procedure-guidance/read-procedure-explanation"
+    purpose: "Read an explanation that was given to the team that asked."
+    kind: query
+    when_to_use: >-
+      Use it when the team that asked, or the TMLU facilitator reviewing afterwards, wants to
+      see an explanation again.
+    when_not_to_use: >-
+      A team other than the one that asked does not use it for another team's question. It
+      returns no TMLU and no commitment.
+    inputs:
+      - fact: "The team's question"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "Explanation"
+        to: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [1, 6]
+    errors:
+      - "bss.undecided.tmlu-procedure-explanation-record"
+    permission: "bss:permission/tmlu-procedure-guidance/read-procedure-explanation"
+    callers:
+      roles:
+        - "bss:role/tmlu-facilitator"
+        - "pt:role/tmlu-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether explanations are kept at all is open (contract open question 6)."
+
+events: []
+
+open_questions:
+  - "The TMLU procedures are not in a catalog or the RAG, so no explanation can be given today (contract open question 1)."
+  - "No cross-domain contract carries the TMLU procedures from Governance; it is Governance's to write, so no event is defined."
+  - "No context-map row carries a question the procedures do not answer back to Governance (contract open question 3)."
+  - "The facilitator's own help with an unusual case has no operation: the mode makes every command unattended, and the secondary mode (AI-assisted) cannot be expressed in this file."
+  - "No context-map row carries TMLU facilitation to the Technical Team, so no Technical Team caller is defined, though this design was written for its journey (contract open question 5)."
+  - "Whether explanations and questions are kept, where and for how long is not decided (contract open question 6)."

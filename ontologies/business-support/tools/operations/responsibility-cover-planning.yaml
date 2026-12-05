@@ -1,0 +1,212 @@
+# Tool design for the capability "Responsibility cover planning" (Business Support Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/responsibility-cover-planning, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here administers a leave, holds the reason for an absence,
+# states a staffing need, opens a vacancy, changes an employment or grants access.
+
+id: "bss:tools/operations/responsibility-cover-planning"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/responsibility-cover-planning"
+contract: "bss:catalog/contract/responsibility-cover-planning"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/responsibility-cover-planning/list-single-member-dependencies"
+    purpose: "List the responsibilities of the Business Support Team that only one member can carry."
+    kind: query
+    when_to_use: >-
+      Use it at a review of key-person dependencies, when members or services change, or when a member is
+      or will be on long absence, to see what has no second member able to cover it.
+    when_not_to_use: >-
+      It changes nothing and proposes no cover. It does not show why a member is absent, and it is not a
+      view of any other team's dependencies: each team manages its own.
+    inputs:
+      - fact: "Which member carries which of the team's responsibilities"
+        from: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "Which of the team's work only one member does"
+        from: "bss:subdomain/project-management"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "Which published service levels depend on the responsibility"
+        from: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+        required: open
+        note: "No context-map row carries it (contract open question 1)."
+    outputs:
+      - fact: "Which responsibilities only one member can carry"
+        to: "bss:role/bss-tmlu-record-keeper"
+        personal_data: true
+      - fact: "Which responsibilities only one member can carry"
+        to: "bss:role/bss-work-coordinator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [6]
+    errors:
+      - "bss.not-ready.own-responsibilities-not-allocated"
+    permission: "bss:permission/responsibility-cover-planning/list-single-member-dependencies"
+    callers:
+      roles:
+        - "bss:role/bss-tmlu-record-keeper"
+        - "bss:role/bss-work-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "bss:operation/responsibility-cover-planning/propose-cover-arrangement"
+    purpose: "Propose which member could cover a responsibility only one member can carry, for good or for a long absence."
+    kind: command
+    when_to_use: >-
+      Use it to prepare a cover arrangement for the Business Support TMLU record keeper, for a
+      single-member dependency or for what only a member on long absence can carry.
+    when_not_to_use: >-
+      It records nothing as agreed: the member who would cover must agree and the record keeper must
+      approve. Never use it to take in the reason for an absence, to hand over work in progress, or for an
+      absence no source calls a long one.
+    inputs:
+      - fact: "Which responsibilities only one member can carry"
+        from: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "That a member is, or will be, on long absence and, if known, until when; never the reason"
+        from: "mgmt:subdomain/payroll-benefits"
+        personal_data: true
+        required: conditional
+        note: "When a long absence starts the work. No context-map row carries it; what the team is told is open (contract open question 1)."
+    outputs:
+      - fact: "The proposed cover arrangement"
+        to: "bss:role/bss-tmlu-record-keeper"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 3, 4]
+    errors:
+      - "bss.not-ready.own-responsibilities-not-allocated"
+      - "bss.not-permitted.employment-side-not-handled-in-team"
+      - "bss.undecided.own-long-absence-not-defined"
+      - "bss.undecided.departure-or-absence-notice-to-team"
+      - "bss.undecided.own-cover-and-departure-handover-split"
+    permission: "bss:permission/responsibility-cover-planning/propose-cover-arrangement"
+    callers:
+      roles:
+        - "bss:role/bss-tmlu-record-keeper"
+        - "bss:role/bss-work-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/bss-tmlu-record-keeper"
+      moment: before_effect
+      what_is_approved: "The proposed cover arrangement, once the member who would cover has agreed."
+    open: true
+    open_note: "What counts as a long absence, how its notice reaches the team, and the split with Member departure handover are open (contract open questions 1, 2 and 4)."
+
+  - id: "bss:operation/responsibility-cover-planning/approve-cover-arrangement"
+    purpose: "Approve a proposed cover arrangement that the covering member has agreed to, so that it is recorded."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Business Support TMLU record keeper role confirms a proposed cover
+      arrangement the covering member has agreed to.
+    when_not_to_use: >-
+      Never called by an AI agent, and never without the covering member's agreement. It revises no TMLU,
+      grants no access and changes nothing of the team's work plan. It does not end cover on a member's
+      return: that is not decided.
+    inputs:
+      - fact: "The proposed cover arrangement"
+        from: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "That the member who would cover agrees to cover"
+        from: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "The member's own agreement; no role in the graph stands for a member."
+    outputs:
+      - fact: "Which member has agreed to cover which responsibility, and whether for an absence"
+        to: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+      - fact: "Which member has agreed to cover which responsibility, and whether for an absence"
+        to: "bss:role/bss-work-coordinator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 2, 3, 6]
+    errors:
+      - "bss.not-ready.own-cover-member-not-agreed"
+      - "bss.not-ready.own-cover-not-approved"
+      - "bss.undecided.return-from-long-absence"
+    permission: "bss:permission/responsibility-cover-planning/approve-cover-arrangement"
+    callers:
+      roles:
+        - "bss:role/bss-tmlu-record-keeper"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/bss-tmlu-record-keeper"
+      moment: before_effect
+      what_is_approved: "That the cover arrangement is recorded as the covering member agreed to it."
+    open: true
+    open_note: "What the approval covers beyond the member's agreement, and whether it is wanted at all, are open (contract open question 3)."
+
+  - id: "bss:operation/responsibility-cover-planning/record-dependency-without-cover"
+    purpose: "Record that a responsibility only one member can carry has no member able to cover it, so that it stays visible."
+    kind: command
+    when_to_use: >-
+      Use it when no cover arrangement can be recorded for a single-member dependency or for what only an
+      absent member can carry, so that the work coordinator sees it for the team's risk reporting.
+    when_not_to_use: >-
+      It states no staffing need, opens no vacancy and reports no risk itself. Do not use it while a member
+      who could cover has only not yet been asked.
+    inputs:
+      - fact: "Which responsibility has no member able to cover it"
+        from: "bss:subdomain/responsibilities-tmlus"
+        personal_data: false
+        required: always
+        note: "Names the responsibility, not the holder (proposed)."
+    outputs:
+      - fact: "Which responsibility has no member able to cover it"
+        to: "bss:role/bss-work-coordinator"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 3, 5]
+    errors:
+      - "bss.not-ready.own-responsibilities-not-allocated"
+      - "bss.not-ready.own-cover-not-approved"
+      - "bss.undecided.own-cover-no-member-able"
+    permission: "bss:permission/responsibility-cover-planning/record-dependency-without-cover"
+    callers:
+      roles:
+        - "bss:role/bss-tmlu-record-keeper"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/bss-tmlu-record-keeper"
+      moment: before_effect
+      what_is_approved: "That the responsibility is recorded as having no member able to cover it."
+    open: true
+    open_note: "What follows a dependency without cover (a staffing need, outside help, a reported risk only) is open (contract open question 5)."
+
+events: []
+
+open_questions:
+  - "No event is written: no cross-domain contract or context-map row carries the notice of a long absence from Payroll & benefits, the service levels from Service catalog & service levels, or the view of single-member work (contract open question 1)."
+  - "The mode's rule asks that approving be its own approve- operation; record-dependency-without-cover carries its approval in its own block only, as the Technical Team's record-cover-gap does. Whether a propose and approve pair is wanted is for the method and the steward."
+  - "No operation ends a cover arrangement on the member's return or revises a TMLU: neither is in the contract (open questions 6 and 7)."
+  - "No operation records that the member asked did not agree, or that approval was withheld: the grounds and the consequence are open (contract open questions 3 and 5)."
+  - "That a member is on long absence is personal data that crosses a team boundary with no agreed message; no review of the personal-data flags by Data Management & Security has been done."

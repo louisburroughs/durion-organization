@@ -226,6 +226,146 @@ permissions:
   ai_agent: none
   description: See whether a matter is a decision of the Business Support Team or still undecided, without seeing any member's position.
   described: true
+- id: bss:permission/contract-drafting/hand-over-drafting-instruction
+  capability: bss:capability/contract-drafting
+  kind: command
+  operations:
+  - bss:operation/contract-drafting/hand-over-drafting-instruction
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/contract-drafting/record-service-draft
+  capability: bss:capability/contract-drafting
+  kind: command
+  operations:
+  - bss:operation/contract-drafting/record-service-draft
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/contract-drafting/propose-contract-draft
+  capability: bss:capability/contract-drafting
+  kind: command
+  operations:
+  - bss:operation/contract-drafting/propose-contract-draft
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/contract-drafting/approve-contract-draft
+  capability: bss:capability/contract-drafting
+  kind: command
+  operations:
+  - bss:operation/contract-drafting/approve-contract-draft
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/contract-drafting/read-contract-draft
+  capability: bss:capability/contract-drafting
+  kind: query
+  operations:
+  - bss:operation/contract-drafting/read-contract-draft
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/contract-ending-and-transfer-support/hand-over-contract-ending-instruction
+  capability: bss:capability/contract-ending-and-transfer-support
+  kind: command
+  operations:
+  - bss:operation/contract-ending-and-transfer-support/hand-over-contract-ending-instruction
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/contract-ending-and-transfer-support/record-service-ending-documents
+  capability: bss:capability/contract-ending-and-transfer-support
+  kind: command
+  operations:
+  - bss:operation/contract-ending-and-transfer-support/record-service-ending-documents
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/contract-ending-and-transfer-support/propose-contract-ending-documents
+  capability: bss:capability/contract-ending-and-transfer-support
+  kind: command
+  operations:
+  - bss:operation/contract-ending-and-transfer-support/propose-contract-ending-documents
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/contract-ending-and-transfer-support/approve-contract-ending-documents
+  capability: bss:capability/contract-ending-and-transfer-support
+  kind: command
+  operations:
+  - bss:operation/contract-ending-and-transfer-support/approve-contract-ending-documents
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/contract-ending-and-transfer-support/read-contract-ending-documents
+  capability: bss:capability/contract-ending-and-transfer-support
+  kind: query
+  operations:
+  - bss:operation/contract-ending-and-transfer-support/read-contract-ending-documents
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/contract-negotiation-support/hand-over-negotiation-question
+  capability: bss:capability/contract-negotiation-support
+  kind: command
+  operations:
+  - bss:operation/contract-negotiation-support/hand-over-negotiation-question
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/contract-negotiation-support/record-service-position
+  capability: bss:capability/contract-negotiation-support
+  kind: command
+  operations:
+  - bss:operation/contract-negotiation-support/record-service-position
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/contract-negotiation-support/issue-negotiation-position
+  capability: bss:capability/contract-negotiation-support
+  kind: command
+  operations:
+  - bss:operation/contract-negotiation-support/issue-negotiation-position
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/contract-negotiation-support/read-negotiation-positions
+  capability: bss:capability/contract-negotiation-support
+  kind: query
+  operations:
+  - bss:operation/contract-negotiation-support/read-negotiation-positions
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/cost-allocation/record-cost-allocation
   capability: bss:capability/cost-allocation
   kind: command
@@ -426,6 +566,56 @@ permissions:
   ai_agent: unattended
   description: See whether a person has an identity to which access can be granted, or whether it is retired.
   described: true
+- id: bss:permission/ip-assignment-preparation/hand-over-ip-assignment-instruction
+  capability: bss:capability/ip-assignment-preparation
+  kind: command
+  operations:
+  - bss:operation/ip-assignment-preparation/hand-over-ip-assignment-instruction
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/ip-assignment-preparation/record-drafted-ip-assignment
+  capability: bss:capability/ip-assignment-preparation
+  kind: command
+  operations:
+  - bss:operation/ip-assignment-preparation/record-drafted-ip-assignment
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/ip-assignment-preparation/propose-prepared-ip-assignment
+  capability: bss:capability/ip-assignment-preparation
+  kind: command
+  operations:
+  - bss:operation/ip-assignment-preparation/propose-prepared-ip-assignment
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/ip-assignment-preparation/approve-prepared-ip-assignment
+  capability: bss:capability/ip-assignment-preparation
+  kind: command
+  operations:
+  - bss:operation/ip-assignment-preparation/approve-prepared-ip-assignment
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/ip-assignment-preparation/read-prepared-ip-assignment
+  capability: bss:capability/ip-assignment-preparation
+  kind: query
+  operations:
+  - bss:operation/ip-assignment-preparation/read-prepared-ip-assignment
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/legal-constraint-explanation/hand-over-legal-question
   capability: bss:capability/legal-constraint-explanation
   kind: command
@@ -476,6 +666,56 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read an approved explanation of the legal constraints on a question their team asked.
   described: true
+- id: bss:permission/legal-hold-handling/check-legal-hold
+  capability: bss:capability/legal-hold-handling
+  kind: query
+  operations:
+  - bss:operation/legal-hold-handling/check-legal-hold
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/legal-hold-handling/propose-hold-scope
+  capability: bss:capability/legal-hold-handling
+  kind: command
+  operations:
+  - bss:operation/legal-hold-handling/propose-hold-scope
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/legal-hold-handling/approve-hold-scope
+  capability: bss:capability/legal-hold-handling
+  kind: command
+  operations:
+  - bss:operation/legal-hold-handling/approve-hold-scope
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/legal-hold-handling/propose-hold-release
+  capability: bss:capability/legal-hold-handling
+  kind: command
+  operations:
+  - bss:operation/legal-hold-handling/propose-hold-release
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/legal-hold-handling/approve-hold-release
+  capability: bss:capability/legal-hold-handling
+  kind: command
+  operations:
+  - bss:operation/legal-hold-handling/approve-hold-release
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/member-departure-handover/list-open-responsibilities-and-work
   capability: bss:capability/member-departure-handover
   kind: query
@@ -996,6 +1236,46 @@ permissions:
   ai_agent: none
   description: TODO
   described: false
+- id: bss:permission/responsibility-cover-planning/list-single-member-dependencies
+  capability: bss:capability/responsibility-cover-planning
+  kind: query
+  operations:
+  - bss:operation/responsibility-cover-planning/list-single-member-dependencies
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/responsibility-cover-planning/propose-cover-arrangement
+  capability: bss:capability/responsibility-cover-planning
+  kind: command
+  operations:
+  - bss:operation/responsibility-cover-planning/propose-cover-arrangement
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/responsibility-cover-planning/approve-cover-arrangement
+  capability: bss:capability/responsibility-cover-planning
+  kind: command
+  operations:
+  - bss:operation/responsibility-cover-planning/approve-cover-arrangement
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/responsibility-cover-planning/record-dependency-without-cover
+  capability: bss:capability/responsibility-cover-planning
+  kind: command
+  operations:
+  - bss:operation/responsibility-cover-planning/record-dependency-without-cover
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/retention-schedule-management/propose-retention-period
   capability: bss:capability/retention-schedule-management
   kind: command
@@ -1426,6 +1706,36 @@ permissions:
   ai_agent: with_person
   description: 'Allows reading an issued usage report: a team reads its own, and the Service demand analyst reads the reports it has issued.'
   described: true
+- id: bss:permission/team-work-planning/read-work-plan
+  capability: bss:capability/team-work-planning
+  kind: query
+  operations:
+  - bss:operation/team-work-planning/read-work-plan
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/team-work-planning/propose-work-plan
+  capability: bss:capability/team-work-planning
+  kind: command
+  operations:
+  - bss:operation/team-work-planning/propose-work-plan
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/team-work-planning/approve-work-plan
+  capability: bss:capability/team-work-planning
+  kind: command
+  operations:
+  - bss:operation/team-work-planning/approve-work-plan
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/tmlu-commitment-negotiation-support/request-facilitation
   capability: bss:capability/tmlu-commitment-negotiation-support
   kind: command
@@ -1466,6 +1776,46 @@ permissions:
   ai_agent: with_person
   description: Lets the TMLU facilitator and the requesting team's TMLU steward see whether a requested facilitation has been received, is under way or has ended; never any content.
   described: true
+- id: bss:permission/tmlu-needs-identification/request-support
+  capability: bss:capability/tmlu-needs-identification
+  kind: command
+  operations:
+  - bss:operation/tmlu-needs-identification/request-support
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/tmlu-needs-identification/propose-needs-list-draft
+  capability: bss:capability/tmlu-needs-identification
+  kind: command
+  operations:
+  - bss:operation/tmlu-needs-identification/propose-needs-list-draft
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/tmlu-needs-identification/record-support-ended
+  capability: bss:capability/tmlu-needs-identification
+  kind: command
+  operations:
+  - bss:operation/tmlu-needs-identification/record-support-ended
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/tmlu-needs-identification/read-support-status
+  capability: bss:capability/tmlu-needs-identification
+  kind: query
+  operations:
+  - bss:operation/tmlu-needs-identification/read-support-status
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/tmlu-negotiation/read-negotiation-status
   capability: bss:capability/tmlu-negotiation
   kind: query
@@ -1496,6 +1846,106 @@ permissions:
   ai_agent: none
   description: Record that a Business Support Team member and the rest of the team have reached negotiated commitments and pass them on to the team's own TMLU records. People only; no AI agent.
   described: true
+- id: bss:permission/tmlu-procedure-guidance/check-procedures-received
+  capability: bss:capability/tmlu-procedure-guidance
+  kind: query
+  operations:
+  - bss:operation/tmlu-procedure-guidance/check-procedures-received
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/tmlu-procedure-guidance/issue-procedure-explanation
+  capability: bss:capability/tmlu-procedure-guidance
+  kind: command
+  operations:
+  - bss:operation/tmlu-procedure-guidance/issue-procedure-explanation
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/tmlu-procedure-guidance/request-facilitator-help
+  capability: bss:capability/tmlu-procedure-guidance
+  kind: command
+  operations:
+  - bss:operation/tmlu-procedure-guidance/request-facilitator-help
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/tmlu-procedure-guidance/read-procedure-explanation
+  capability: bss:capability/tmlu-procedure-guidance
+  kind: query
+  operations:
+  - bss:operation/tmlu-procedure-guidance/read-procedure-explanation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/tmlu-record-keeping/record-negotiated-tmlu
+  capability: bss:capability/tmlu-record-keeping
+  kind: command
+  operations:
+  - bss:operation/tmlu-record-keeping/record-negotiated-tmlu
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/tmlu-record-keeping/read-tmlu-record
+  capability: bss:capability/tmlu-record-keeping
+  kind: query
+  operations:
+  - bss:operation/tmlu-record-keeping/read-tmlu-record
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/tmlu-record-keeping/check-tmlu-record
+  capability: bss:capability/tmlu-record-keeping
+  kind: query
+  operations:
+  - bss:operation/tmlu-record-keeping/check-tmlu-record
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/tmlu-record-keeping/record-tmlu-record-closed
+  capability: bss:capability/tmlu-record-keeping
+  kind: command
+  operations:
+  - bss:operation/tmlu-record-keeping/record-tmlu-record-closed
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/tmlu-record-keeping/record-legal-hold
+  capability: bss:capability/tmlu-record-keeping
+  kind: command
+  operations:
+  - bss:operation/tmlu-record-keeping/record-legal-hold
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/tmlu-record-keeping/dispose-tmlu-record
+  capability: bss:capability/tmlu-record-keeping
+  kind: command
+  operations:
+  - bss:operation/tmlu-record-keeping/dispose-tmlu-record
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/vacancy-definition/propose-role-description
   capability: bss:capability/vacancy-definition
   kind: command
@@ -1536,3 +1986,33 @@ permissions:
   ai_agent: unattended
   description: 'See the Business Support Team''s vacancy: its published role, its approved role description and whether it is opened. Holds nothing about candidates.'
   described: true
+- id: bss:permission/work-to-commitment-matching/list-unmatched-work
+  capability: bss:capability/work-to-commitment-matching
+  kind: query
+  operations:
+  - bss:operation/work-to-commitment-matching/list-unmatched-work
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/work-to-commitment-matching/propose-work-match
+  capability: bss:capability/work-to-commitment-matching
+  kind: command
+  operations:
+  - bss:operation/work-to-commitment-matching/propose-work-match
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/work-to-commitment-matching/approve-work-match
+  capability: bss:capability/work-to-commitment-matching
+  kind: command
+  operations:
+  - bss:operation/work-to-commitment-matching/approve-work-match
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false

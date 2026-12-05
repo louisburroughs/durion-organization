@@ -273,6 +273,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "Applying one agreed allocation method is programmable; a person with AI help is needed only when the method itself is revised."
+    sources: ["bss:catalog/capability/cost-allocation", "bss:catalog/contract/cost-allocation"]
   - id: bss:capability/profit-participation-calculation
     type: Capability
     label: "Profit participation calculation"
@@ -375,6 +376,7 @@ nodes:
       mode: ai-led-human-approved
       provider: third-party
       mode_reason: "Drafting contract terms is legal judgement, so the outside legal service drafts; a role holder supplies deal facts and approves each contract."
+    sources: ["bss:catalog/capability/contract-drafting", "bss:catalog/contract/contract-drafting"]
   - id: bss:capability/contract-negotiation-support
     type: Capability
     label: "Contract negotiation support"
@@ -385,6 +387,7 @@ nodes:
       mode: ai-assisted
       provider: third-party
       mode_reason: "Positions on terms are legal judgement from the outside service; a role holder works closely with it and the team throughout."
+    sources: ["bss:catalog/capability/contract-negotiation-support", "bss:catalog/contract/contract-negotiation-support"]
   - id: bss:capability/signature-routing
     type: Capability
     label: "Signature routing"
@@ -426,6 +429,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: third-party
       mode_reason: "The outside service prepares notices and assignments for approval; a sale or spin-off needs a role holder working closely with it."
+    sources: ["bss:catalog/capability/contract-ending-and-transfer-support", "bss:catalog/contract/contract-ending-and-transfer-support"]
   - id: bss:capability/off-boarding-process-development
     type: Capability
     label: "Off-boarding process development"
@@ -543,6 +547,7 @@ nodes:
       mode: ai-led-human-approved
       provider: third-party
       mode_reason: "Drafting an assignment is legal judgement by the outside service; a role holder checks it before Management Team approval."
+    sources: ["bss:catalog/capability/ip-assignment-preparation", "bss:catalog/contract/ip-assignment-preparation"]
   - id: bss:capability/ip-registration-preparation
     type: Capability
     label: "IP registration preparation"
@@ -596,6 +601,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "A person must read the team's dynamics and hold its trust; AI helps prepare sessions and materials."
+    sources: ["bss:catalog/capability/team-coaching", "bss:catalog/contract/team-coaching"]
   - id: bss:capability/external-coach-engagement
     type: Capability
     label: "External coach engagement"
@@ -726,6 +732,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "A person helps the team surface its real needs; AI helps with structure, prompts and drafting the list the team keeps."
+    sources: ["bss:catalog/capability/tmlu-needs-identification", "bss:catalog/contract/tmlu-needs-identification"]
   - id: bss:capability/tmlu-commitment-negotiation-support
     type: Capability
     label: "TMLU commitment negotiation support"
@@ -761,6 +768,7 @@ nodes:
       mode_reason: "Explaining Management's published TMLU procedures is question answering from a fixed source; a person helps with unusual cases."
 
   # Capabilities of People-practice training & materials
+    sources: ["bss:catalog/capability/tmlu-procedure-guidance", "bss:catalog/contract/tmlu-procedure-guidance"]
   - id: bss:capability/hiring-and-interviewing-training
     type: Capability
     label: "Hiring and interviewing training and materials"
@@ -1043,6 +1051,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Limits and budgets are published rules that can be checked by code; AI explains how a purchase fits within them."
+    sources: ["bss:catalog/capability/budget-and-limit-guidance", "bss:catalog/contract/budget-and-limit-guidance"]
   - id: bss:capability/purchase-requirements-definition
     type: Capability
     label: "Purchase requirements definition"
@@ -1263,6 +1272,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI can map a hold's scope and notify holders, but a role approves scope and release; suspending disposal is then rule-driven."
+    sources: ["bss:catalog/capability/legal-hold-handling", "bss:catalog/contract/legal-hold-handling"]
   - id: bss:capability/subscription-end-data-handling
     type: Capability
     label: "Subscription-end data handling"
@@ -1327,6 +1337,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "AI can explain approved policy and answer team questions unattended; a role approves new awareness material and reviews outcomes."
+    sources: ["bss:catalog/capability/security-awareness-guidance", "bss:catalog/contract/security-awareness-guidance"]
   - id: bss:capability/security-testing
     type: Capability
     label: "Security testing"
@@ -1589,6 +1600,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "Members commit themselves to responsibilities by agreement; AI can only show the current spread and gaps."
+    sources: ["bss:catalog/capability/responsibility-allocation", "bss:catalog/contract/responsibility-allocation"]
   - id: bss:capability/tmlu-negotiation
     type: Capability
     label: "TMLU negotiation"
@@ -1621,6 +1633,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "Storage, access and retention follow fixed rules; applying or lifting a legal hold needs a role holder's approval."
+    sources: ["bss:catalog/capability/tmlu-record-keeping", "bss:catalog/contract/tmlu-record-keeping"]
   - id: bss:capability/member-departure-handover
     type: Capability
     label: "Member departure handover"
@@ -1644,6 +1657,7 @@ nodes:
       mode_reason: "AI can find responsibilities held by one member only; a second member must agree to cover each."
 
   # Capabilities of Project management
+    sources: ["bss:catalog/capability/responsibility-cover-planning", "bss:catalog/contract/responsibility-cover-planning"]
   - id: bss:capability/team-work-planning
     type: Capability
     label: "Team work planning"
@@ -1654,6 +1668,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft and maintain the plan from service demand and commitments; the team approves it."
+    sources: ["bss:catalog/capability/team-work-planning", "bss:catalog/contract/team-work-planning"]
   - id: bss:capability/work-to-commitment-matching
     type: Capability
     label: "Work-to-commitment matching"
@@ -1664,6 +1679,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "Matching work to recorded commitments is analysable by AI; each member confirms the work assigned against their TMLU."
+    sources: ["bss:catalog/capability/work-to-commitment-matching", "bss:catalog/contract/work-to-commitment-matching"]
   - id: bss:capability/progress-tracking
     type: Capability
     label: "Progress tracking"
@@ -6901,6 +6917,318 @@ nodes:
       status: draft
       glossary: bss:catalog/glossary
     sources: ["bss:catalog/glossary"]
+  - id: bss:policy/business-support-team-keeps-its-own-tmlu-records
+    type: Rule
+    label: "The Business Support Team keeps its own TMLU records"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["bss:catalog/policy/business-support-team-keeps-its-own-tmlu-records"]
+  - id: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: Rule
+    label: "Coaching content stays behind the confidentiality wall"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall"]
+  - id: bss:policy/contract-signature-by-delegated-authority-or-the-management-team
+    type: Rule
+    label: "Contract support prepares; a contract is signed under delegated authority within the limits, and by the Management Team above them"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team"]
+  - id: bss:policy/procurement-advice-is-advisory
+    type: Rule
+    label: "Procurement advice is advisory: the team buys"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["bss:catalog/policy/procurement-advice-is-advisory"]
+  - id: bss:policy/who-may-request-a-legal-hold
+    type: Rule
+    label: "Who may request a legal hold"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["bss:catalog/policy/who-may-request-a-legal-hold"]
+  - id: bss:specification/budget-and-limit-guidance
+    type: Document
+    label: "Budget and limit guidance (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/budget-and-limit-guidance"]
+  - id: bss:specification/cost-allocation
+    type: Document
+    label: "Cost allocation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/cost-allocation"]
+  - id: bss:specification/ip-assignment-preparation
+    type: Document
+    label: "IP assignment preparation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/ip-assignment-preparation"]
+  - id: bss:specification/legal-hold-handling
+    type: Document
+    label: "Legal hold handling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/legal-hold-handling"]
+  - id: bss:specification/responsibility-allocation
+    type: Document
+    label: "Responsibility allocation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/responsibility-allocation"]
+  - id: bss:specification/security-awareness-guidance
+    type: Document
+    label: "Security awareness guidance (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/security-awareness-guidance"]
+  - id: bss:specification/team-coaching
+    type: Document
+    label: "Team coaching (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/team-coaching"]
+  - id: bss:specification/tmlu-needs-identification
+    type: Document
+    label: "TMLU needs identification (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/tmlu-needs-identification"]
+  - id: bss:specification/tmlu-record-keeping
+    type: Document
+    label: "TMLU record keeping (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/tmlu-record-keeping"]
+  - id: bss:contract/budget-and-limit-guidance
+    type: Document
+    label: "Budget and limit guidance: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/budget-and-limit-guidance"]
+  - id: bss:contract/cost-allocation
+    type: Document
+    label: "Cost allocation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/cost-allocation"]
+  - id: bss:contract/ip-assignment-preparation
+    type: Document
+    label: "IP assignment preparation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/ip-assignment-preparation"]
+  - id: bss:contract/responsibility-allocation
+    type: Document
+    label: "Responsibility allocation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/responsibility-allocation"]
+  - id: bss:contract/security-awareness-guidance
+    type: Document
+    label: "Security awareness guidance: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/security-awareness-guidance"]
+  - id: bss:contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
+    type: Document
+    label: "Sourcing & purchasing advice to Purchasing & outside services, sourcing and vendor advice: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice"]
+  - id: bss:contract/team-coaching
+    type: Document
+    label: "Team coaching: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/team-coaching"]
+  - id: bss:contract/intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval
+    type: Document
+    label: "Intellectual property support to Product portfolio management, IP assignments for approval: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval"]
+  - id: bss:contract/legal-hold-handling
+    type: Document
+    label: "Legal hold handling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/legal-hold-handling"]
+  - id: bss:contract/tmlu-needs-identification
+    type: Document
+    label: "TMLU needs identification: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/tmlu-needs-identification"]
+  - id: bss:contract/tmlu-record-keeping
+    type: Document
+    label: "TMLU record keeping: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/tmlu-record-keeping"]
+  - id: bss:specification/contract-drafting
+    type: Document
+    label: "Contract drafting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/contract-drafting"]
+  - id: bss:specification/team-work-planning
+    type: Document
+    label: "Team work planning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/team-work-planning"]
+  - id: bss:specification/tmlu-procedure-guidance
+    type: Document
+    label: "TMLU procedure guidance (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/tmlu-procedure-guidance"]
+  - id: bss:contract/contract-drafting
+    type: Document
+    label: "Contract drafting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/contract-drafting"]
+  - id: bss:contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals
+    type: Document
+    label: "Contract support to Sales & customer contracts, contract drafts for deals: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals"]
+  - id: bss:contract/contract-support-to-procurement-contract-drafting-for-shared-vendors
+    type: Document
+    label: "Contract support to Procurement, contract drafting for vendors every product depends on: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/contract-support-to-procurement-contract-drafting-for-shared-vendors"]
+  - id: bss:contract/team-work-planning
+    type: Document
+    label: "Team work planning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/team-work-planning"]
+  - id: bss:contract/tmlu-procedure-guidance
+    type: Document
+    label: "TMLU procedure guidance: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/tmlu-procedure-guidance"]
+  - id: bss:specification/contract-negotiation-support
+    type: Document
+    label: "Contract negotiation support (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/contract-negotiation-support"]
+  - id: bss:specification/work-to-commitment-matching
+    type: Document
+    label: "Work-to-commitment matching (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/work-to-commitment-matching"]
+  - id: bss:contract/contract-negotiation-support
+    type: Document
+    label: "Contract negotiation support: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/contract-negotiation-support"]
+  - id: bss:contract/work-to-commitment-matching
+    type: Document
+    label: "Work-to-commitment matching: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/work-to-commitment-matching"]
+  - id: bss:specification/contract-ending-and-transfer-support
+    type: Document
+    label: "Contract ending and transfer support (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/contract-ending-and-transfer-support"]
+  - id: bss:contract/contract-ending-and-transfer-support
+    type: Document
+    label: "Contract ending and transfer support: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/contract-ending-and-transfer-support"]
+  - id: bss:specification/responsibility-cover-planning
+    type: Document
+    label: "Responsibility cover planning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/responsibility-cover-planning"]
+  - id: bss:contract/responsibility-cover-planning
+    type: Document
+    label: "Responsibility cover planning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/responsibility-cover-planning"]
 
 edges:
   - from: bss:domain/service-management
@@ -19210,3 +19538,255 @@ edges:
     props:
       basis: "bss:catalog/contract/new-member-onboarding guarantees 1 and 2; ontologies/business-support/domain-models/journey-map.md, 'Onboarding a new Business Support Team member'"
       note: "Onboarding introduces the new member and passes the member on for the first TMLU; both are in stage 6 of the transfer journey, and bss:journey/new-member-onboarding puts onboarding at stage 2 and negotiation at stage 4. Not requires: the precondition holds for a first TMLU only."
+  - from: bss:subdomain/responsibilities-tmlus
+    to: bss:policy/business-support-team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: bss:capability/tmlu-record-keeping
+    to: bss:policy/business-support-team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: bss:domain/coaching-mediation
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: bss:subdomain/team-individual-coaching
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: bss:capability/team-coaching
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: bss:subdomain/contract-support
+    to: bss:policy/contract-signature-by-delegated-authority-or-the-management-team
+    type: governed_by
+  - from: bss:capability/contract-drafting
+    to: bss:policy/contract-signature-by-delegated-authority-or-the-management-team
+    type: governed_by
+  - from: bss:capability/contract-negotiation-support
+    to: bss:policy/contract-signature-by-delegated-authority-or-the-management-team
+    type: governed_by
+  - from: bss:capability/contract-ending-and-transfer-support
+    to: bss:policy/contract-signature-by-delegated-authority-or-the-management-team
+    type: governed_by
+  - from: bss:capability/signature-routing
+    to: bss:policy/contract-signature-by-delegated-authority-or-the-management-team
+    type: governed_by
+  - from: bss:domain/procurement-vendors
+    to: bss:policy/procurement-advice-is-advisory
+    type: governed_by
+  - from: bss:capability/budget-and-limit-guidance
+    to: bss:policy/procurement-advice-is-advisory
+    type: governed_by
+  - from: bss:subdomain/records-management-retention
+    to: bss:policy/who-may-request-a-legal-hold
+    type: governed_by
+  - from: bss:capability/legal-hold-handling
+    to: bss:policy/who-may-request-a-legal-hold
+    type: governed_by
+  - from: bss:capability/budget-and-limit-guidance
+    to: bss:policy/alternatives-when-a-plan-does-not-fit
+    type: governed_by
+  - from: bss:capability/budget-and-limit-guidance
+    to: bss:policy/financial-advice-is-advisory
+    type: governed_by
+  - from: bss:capability/budget-and-limit-guidance
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/budget-and-limit-guidance
+    to: bss:specification/budget-and-limit-guidance
+    type: documented_by
+  - from: bss:capability/cost-allocation
+    to: bss:policy/financial-advice-is-advisory
+    type: governed_by
+  - from: bss:capability/cost-allocation
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: bss:capability/cost-allocation
+    to: bss:specification/cost-allocation
+    type: documented_by
+  - from: bss:capability/ip-assignment-preparation
+    to: bss:policy/legal-advice-from-third-party-expert-service
+    type: governed_by
+  - from: bss:capability/ip-assignment-preparation
+    to: mgmt:policy/ip-assignment-reserved-to-the-management-team
+    type: governed_by
+  - from: bss:capability/ip-assignment-preparation
+    to: mgmt:policy/product-level-and-company-level-moves
+    type: governed_by
+  - from: bss:capability/ip-assignment-preparation
+    to: bss:specification/ip-assignment-preparation
+    type: documented_by
+  - from: bss:capability/legal-hold-handling
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: bss:capability/legal-hold-handling
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: bss:capability/legal-hold-handling
+    to: bss:specification/legal-hold-handling
+    type: documented_by
+  - from: bss:capability/responsibility-allocation
+    to: bss:policy/access-follows-access-policy
+    type: governed_by
+  - from: bss:capability/responsibility-allocation
+    to: bss:specification/responsibility-allocation
+    type: documented_by
+  - from: bss:capability/security-awareness-guidance
+    to: mgmt:policy/workplace-technology-within-security-and-access-policies
+    type: governed_by
+  - from: bss:capability/security-awareness-guidance
+    to: bss:policy/access-follows-access-policy
+    type: governed_by
+  - from: bss:capability/security-awareness-guidance
+    to: bss:specification/security-awareness-guidance
+    type: documented_by
+  - from: bss:capability/team-coaching
+    to: bss:specification/team-coaching
+    type: documented_by
+  - from: bss:capability/tmlu-needs-identification
+    to: bss:policy/tmlu-facilitation-holds-no-tmlu-record
+    type: governed_by
+  - from: bss:capability/tmlu-needs-identification
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: bss:capability/tmlu-needs-identification
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: bss:capability/tmlu-needs-identification
+    to: bss:specification/tmlu-needs-identification
+    type: documented_by
+  - from: bss:capability/tmlu-record-keeping
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: bss:capability/tmlu-record-keeping
+    to: bss:policy/tmlu-facilitation-holds-no-tmlu-record
+    type: governed_by
+  - from: bss:capability/tmlu-record-keeping
+    to: bss:specification/tmlu-record-keeping
+    type: documented_by
+  - from: bss:capability/budget-and-limit-guidance
+    to: bss:contract/budget-and-limit-guidance
+    type: documented_by
+  - from: bss:capability/cost-allocation
+    to: bss:contract/cost-allocation
+    type: documented_by
+  - from: bss:capability/ip-assignment-preparation
+    to: bss:contract/ip-assignment-preparation
+    type: documented_by
+  - from: bss:capability/responsibility-allocation
+    to: bss:contract/responsibility-allocation
+    type: documented_by
+  - from: bss:capability/security-awareness-guidance
+    to: bss:contract/security-awareness-guidance
+    type: documented_by
+  - from: bss:subdomain/sourcing-purchasing
+    to: bss:contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
+    type: documented_by
+  - from: bss:capability/team-coaching
+    to: bss:contract/team-coaching
+    type: documented_by
+  - from: bss:subdomain/intellectual-property-support
+    to: bss:contract/intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval
+    type: documented_by
+  - from: bss:capability/legal-hold-handling
+    to: bss:contract/legal-hold-handling
+    type: documented_by
+  - from: bss:capability/tmlu-needs-identification
+    to: bss:contract/tmlu-needs-identification
+    type: documented_by
+  - from: bss:capability/tmlu-record-keeping
+    to: bss:contract/tmlu-record-keeping
+    type: documented_by
+  - from: bss:subdomain/product-economics-profit-participation
+    to: mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-team-books-and-actuals
+    type: documented_by
+  - from: bss:capability/contract-drafting
+    to: bss:policy/legal-advice-from-third-party-expert-service
+    type: governed_by
+  - from: bss:capability/contract-drafting
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: bss:capability/contract-drafting
+    to: bss:specification/contract-drafting
+    type: documented_by
+  - from: bss:capability/team-work-planning
+    to: bss:specification/team-work-planning
+    type: documented_by
+  - from: bss:capability/tmlu-procedure-guidance
+    to: bss:policy/tmlu-facilitation-holds-no-tmlu-record
+    type: governed_by
+  - from: bss:capability/tmlu-procedure-guidance
+    to: bss:specification/tmlu-procedure-guidance
+    type: documented_by
+  - from: bss:capability/contract-drafting
+    to: bss:contract/contract-drafting
+    type: documented_by
+  - from: bss:subdomain/contract-support
+    to: bss:contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals
+    type: documented_by
+  - from: bss:subdomain/contract-support
+    to: bss:contract/contract-support-to-procurement-contract-drafting-for-shared-vendors
+    type: documented_by
+  - from: bss:capability/team-work-planning
+    to: bss:contract/team-work-planning
+    type: documented_by
+  - from: bss:capability/tmlu-procedure-guidance
+    to: bss:contract/tmlu-procedure-guidance
+    type: documented_by
+  - from: bss:capability/contract-negotiation-support
+    to: bss:policy/legal-advice-from-third-party-expert-service
+    type: governed_by
+  - from: bss:capability/contract-negotiation-support
+    to: bss:specification/contract-negotiation-support
+    type: documented_by
+  - from: bss:capability/work-to-commitment-matching
+    to: bss:policy/business-support-team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: bss:capability/work-to-commitment-matching
+    to: bss:specification/work-to-commitment-matching
+    type: documented_by
+  - from: bss:capability/contract-negotiation-support
+    to: bss:contract/contract-negotiation-support
+    type: documented_by
+  - from: bss:capability/work-to-commitment-matching
+    to: bss:contract/work-to-commitment-matching
+    type: documented_by
+  - from: bss:capability/contract-ending-and-transfer-support
+    to: bss:policy/legal-advice-from-third-party-expert-service
+    type: governed_by
+  - from: bss:capability/contract-ending-and-transfer-support
+    to: mgmt:policy/product-succession-and-retirement-reserved-to-the-management-team
+    type: governed_by
+  - from: bss:capability/contract-ending-and-transfer-support
+    to: mgmt:policy/product-level-and-company-level-moves
+    type: governed_by
+  - from: bss:capability/contract-ending-and-transfer-support
+    to: mgmt:policy/ip-assignment-reserved-to-the-management-team
+    type: governed_by
+  - from: bss:capability/contract-ending-and-transfer-support
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: bss:capability/contract-ending-and-transfer-support
+    to: bss:specification/contract-ending-and-transfer-support
+    type: documented_by
+  - from: bss:capability/contract-ending-and-transfer-support
+    to: bss:contract/contract-ending-and-transfer-support
+    type: documented_by
+  - from: bss:capability/responsibility-cover-planning
+    to: pt:policy/team-manages-its-own-key-person-dependency
+    type: governed_by
+  - from: bss:capability/responsibility-cover-planning
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: bss:subdomain/tmlu-facilitation
+    to: mgmt:contract/governance-to-tmlu-facilitation-tmlu-procedures
+    type: documented_by
+  - from: bss:capability/responsibility-cover-planning
+    to: bss:specification/responsibility-cover-planning
+    type: documented_by
+  - from: bss:capability/responsibility-cover-planning
+    to: bss:contract/responsibility-cover-planning
+    type: documented_by
+  - from: bss:capability/responsibility-cover-planning
+    to: bss:policy/emergency-access-not-held-in-identity-access-management
+    type: governed_by
+  - from: bss:capability/responsibility-cover-planning
+    to: bss:policy/access-follows-access-policy
+    type: governed_by

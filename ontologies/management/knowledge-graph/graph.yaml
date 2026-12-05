@@ -366,6 +366,7 @@ nodes:
       mode_reason: "Report intake and tracking are programmable; following up hazards, injuries and illness needs a person's judgement and care."
 
   # Capabilities of Payroll & benefits
+    sources: ["mgmt:catalog/capability/workplace-health-and-safety", "mgmt:catalog/contract/workplace-health-and-safety"]
   - id: mgmt:capability/payroll-processing
     type: Capability
     label: "Payroll processing"
@@ -423,6 +424,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "Most pay, benefits and employment questions can be answered from records and policy; sensitive or disputed ones go to a person."
+    sources: ["mgmt:catalog/capability/employee-hr-enquiries", "mgmt:catalog/contract/employee-hr-enquiries"]
   - id: mgmt:capability/time-recording
     type: Capability
     label: "Time recording"
@@ -433,6 +435,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Capturing time worked and supplying it to payroll is a system function with no judgement."
+    sources: ["mgmt:catalog/capability/time-recording", "mgmt:catalog/contract/time-recording"]
   - id: mgmt:capability/leave-administration
     type: Capability
     label: "Leave administration"
@@ -534,6 +537,7 @@ nodes:
       mode: human-only
       provider: in-house
       mode_reason: "Deciding a consequence for a person's conduct is an accountable judgement that a person must make and own."
+    sources: ["mgmt:catalog/capability/corrective-outcome-decisions", "mgmt:catalog/contract/corrective-outcome-decisions"]
   - id: mgmt:capability/employee-record-keeping
     type: Capability
     label: "Employee record keeping"
@@ -651,6 +655,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can compile the assessment from operational, financial and risk data; a role holder approves it before strategy relies on it."
+    sources: ["mgmt:catalog/capability/internal-capability-assessment", "mgmt:catalog/contract/internal-capability-assessment"]
   - id: mgmt:capability/corporate-performance-measurement
     type: Capability
     label: "Corporate performance measurement"
@@ -716,6 +721,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can review the contract against rules and flag issues; an authorized person must decide and sign each one."
+    sources: ["mgmt:catalog/capability/above-limit-contract-signature", "mgmt:catalog/contract/above-limit-contract-signature"]
   - id: mgmt:capability/escalated-deadlock-resolution
     type: Capability
     label: "Escalated deadlock resolution"
@@ -738,6 +744,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI can draft procedure updates for approval; holding confidential originals is rule-based custody with restricted access."
+    sources: ["mgmt:catalog/capability/tmlu-procedure-stewardship"]
   - id: mgmt:capability/disclosure-policy
     type: Capability
     label: "Disclosure policy"
@@ -748,6 +755,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Deciding what may leave the company weighs confidentiality, investors and legal exposure, so people decide with AI drafting."
+    sources: ["mgmt:catalog/capability/disclosure-policy", "mgmt:catalog/contract/disclosure-policy"]
   - id: mgmt:capability/board-reporting
     type: Capability
     label: "Board reporting"
@@ -802,6 +810,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI can draft minutes and update registers, but an officer must approve corporate records; filing and mail routing follow rules."
+    sources: ["mgmt:catalog/capability/corporate-records-keeping", "mgmt:catalog/contract/corporate-records-keeping"]
   - id: mgmt:capability/signing-authority-register
     type: Capability
     label: "Signing authority register"
@@ -813,6 +822,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "The register updates by rule from role and membership changes; changes to the bank mandate need an authorized person's approval."
+    sources: ["mgmt:catalog/capability/signing-authority-register", "mgmt:catalog/contract/signing-authority-register"]
   - id: mgmt:capability/code-of-conduct-stewardship
     type: Capability
     label: "Code of conduct stewardship"
@@ -1011,6 +1021,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft outside communications; each speaks in the company's name, so a role holder approves it against the disclosure policy."
+    sources: ["mgmt:catalog/capability/corporate-communications", "mgmt:catalog/contract/corporate-communications"]
   - id: mgmt:capability/internal-corporate-announcements
     type: Capability
     label: "Internal corporate announcements"
@@ -1306,6 +1317,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Scheduling against the cash plan follows rules; releasing money needs an authorised role holder's approval each run."
+    sources: ["mgmt:catalog/capability/payment-run-planning", "mgmt:catalog/contract/payment-run-planning"]
   - id: mgmt:capability/treasury-controls-administration
     type: Capability
     label: "Treasury controls administration"
@@ -1338,6 +1350,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can find and draft the answers; a role holder must approve each release because disclosure is confidential and binding."
+    sources: ["mgmt:catalog/capability/due-diligence-support", "mgmt:catalog/contract/due-diligence-support"]
   - id: mgmt:capability/term-sheet-negotiation
     type: Capability
     label: "Term sheet negotiation"
@@ -1370,6 +1383,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI drafts reports from the books and portfolio data; a role holder approves each one under the disclosure policy."
+    sources: ["mgmt:catalog/capability/investor-reporting", "mgmt:catalog/contract/investor-reporting"]
   - id: mgmt:capability/shareholder-vote-administration
     type: Capability
     label: "Shareholder vote administration"
@@ -1381,6 +1395,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Notices, counting and records follow rules; a role holder approves the materials and certifies the outcome."
+    sources: ["mgmt:catalog/capability/shareholder-vote-administration", "mgmt:catalog/contract/shareholder-vote-administration"]
   - id: mgmt:capability/investor-feedback-handling
     type: Capability
     label: "Investor feedback handling"
@@ -1498,6 +1513,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Most entries post by rule from billing, payables and payroll; AI codes the rest, reviewed at the close."
+    sources: ["mgmt:catalog/capability/team-and-consolidated-bookkeeping", "mgmt:catalog/contract/team-and-consolidated-bookkeeping"]
   - id: mgmt:capability/period-close
     type: Capability
     label: "Period close"
@@ -1876,6 +1892,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Routine administration can be scripted, but changes to access on payroll, finance and billing systems need a role holder's approval."
+    sources: ["mgmt:catalog/capability/company-software-administration", "mgmt:catalog/contract/company-software-administration"]
   - id: mgmt:capability/workplace-user-support
     type: Capability
     label: "Workplace user support"
@@ -1887,6 +1904,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "AI can resolve most support requests within set limits; a person takes the cases it cannot, and outcomes are reviewed afterwards."
+    sources: ["mgmt:catalog/capability/workplace-user-support", "mgmt:catalog/contract/workplace-user-support"]
   - id: mgmt:capability/joiner-and-leaver-setup
     type: Capability
     label: "Joiner and leaver setup"
@@ -1910,6 +1928,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Emergency access to critical accounts must rest with accountable, trusted people; only its storage and logging can be automated."
+    sources: ["mgmt:catalog/capability/break-glass-access-custody", "mgmt:catalog/contract/break-glass-access-custody"]
   - id: mgmt:capability/workplace-asset-register
     type: Capability
     label: "Workplace asset register"
@@ -1998,6 +2017,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "Dates and reminders are tracked by rule; the decision to renew, renegotiate or end is prepared by AI and approved by a person."
+    sources: ["mgmt:catalog/capability/renewal-and-licence-tracking", "mgmt:catalog/contract/renewal-and-licence-tracking"]
   - id: mgmt:capability/shared-vendor-contract-ownership
     type: Capability
     label: "Shared vendor contract ownership"
@@ -2190,6 +2210,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Missing or stale cover can be detected by rule, but a deputy must agree and be able to step in."
+    sources: ["mgmt:catalog/capability/responsibility-deputy-cover", "mgmt:catalog/contract/responsibility-deputy-cover"]
   - id: mgmt:capability/member-departure-handover
     type: Capability
     label: "Member departure handover"
@@ -9031,6 +9052,409 @@ nodes:
       status: draft
       glossary: mgmt:catalog/glossary
     sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:policy/books-kept-per-team-and-consolidated
+    type: Rule
+    label: "The Management Team keeps the books, per team and consolidated"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/books-kept-per-team-and-consolidated"]
+  - id: mgmt:policy/contracts-above-delegated-limits-signed-in-governance
+    type: Rule
+    label: "Contracts above a delegated signature limit are signed in Governance"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance"]
+  - id: mgmt:policy/signing-authority-kept-in-governance
+    type: Rule
+    label: "The list of who may bind the company is kept in Governance; the bank controls are operated in Capital planning"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/signing-authority-kept-in-governance"]
+  - id: mgmt:specification/above-limit-contract-signature
+    type: Document
+    label: "Above-limit contract signature (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/above-limit-contract-signature"]
+  - id: mgmt:specification/break-glass-access-custody
+    type: Document
+    label: "Break-glass access custody (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/break-glass-access-custody"]
+  - id: mgmt:specification/corporate-records-keeping
+    type: Document
+    label: "Corporate records keeping (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/corporate-records-keeping"]
+  - id: mgmt:specification/internal-capability-assessment
+    type: Document
+    label: "Internal capability assessment (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/internal-capability-assessment"]
+  - id: mgmt:specification/payment-run-planning
+    type: Document
+    label: "Payment run planning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/payment-run-planning"]
+  - id: mgmt:specification/responsibility-deputy-cover
+    type: Document
+    label: "Responsibility deputy cover (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/responsibility-deputy-cover"]
+  - id: mgmt:specification/signing-authority-register
+    type: Document
+    label: "Signing authority register (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/signing-authority-register"]
+  - id: mgmt:specification/team-and-consolidated-bookkeeping
+    type: Document
+    label: "Team and consolidated bookkeeping (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/team-and-consolidated-bookkeeping"]
+  - id: mgmt:specification/time-recording
+    type: Document
+    label: "Time recording (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/time-recording"]
+  - id: mgmt:contract/break-glass-access-custody
+    type: Document
+    label: "Break-glass access custody: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/break-glass-access-custody"]
+  - id: mgmt:contract/corporate-records-keeping
+    type: Document
+    label: "Corporate records keeping: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/corporate-records-keeping"]
+  - id: mgmt:contract/internal-capability-assessment
+    type: Document
+    label: "Internal capability assessment: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/internal-capability-assessment"]
+  - id: mgmt:contract/payment-run-planning
+    type: Document
+    label: "Payment run planning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/payment-run-planning"]
+  - id: mgmt:contract/responsibility-deputy-cover
+    type: Document
+    label: "Responsibility deputy cover: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/responsibility-deputy-cover"]
+  - id: mgmt:contract/time-recording
+    type: Document
+    label: "Time recording: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/time-recording"]
+  - id: mgmt:specification/corrective-outcome-decisions
+    type: Document
+    label: "Corrective outcome decisions (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/corrective-outcome-decisions"]
+  - id: mgmt:contract/above-limit-contract-signature
+    type: Document
+    label: "Above-limit contract signature: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/above-limit-contract-signature"]
+  - id: mgmt:contract/governance-to-capital-planning-signing-authority-and-the-bank-mandate
+    type: Document
+    label: "Signing authority and the bank mandate: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/governance-to-capital-planning-signing-authority-and-the-bank-mandate"]
+  - id: mgmt:contract/signing-authority-register
+    type: Document
+    label: "Signing authority register: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/signing-authority-register"]
+  - id: mgmt:contract/team-and-consolidated-bookkeeping
+    type: Document
+    label: "Team and consolidated bookkeeping: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/team-and-consolidated-bookkeeping"]
+  - id: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: Rule
+    label: "What leaves the company passes the disclosure gate"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company"]
+  - id: mgmt:specification/company-software-administration
+    type: Document
+    label: "Company software administration (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/company-software-administration"]
+  - id: mgmt:specification/disclosure-policy
+    type: Document
+    label: "Disclosure policy (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/disclosure-policy"]
+  - id: mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-team-books-and-actuals
+    type: Document
+    label: "Team books and actuals: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-team-books-and-actuals"]
+  - id: mgmt:contract/corrective-outcome-decisions
+    type: Document
+    label: "Corrective outcome decisions: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/corrective-outcome-decisions"]
+  - id: mgmt:contract/company-software-administration
+    type: Document
+    label: "Company software administration: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/company-software-administration"]
+  - id: mgmt:contract/disclosure-policy
+    type: Document
+    label: "Disclosure policy: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/disclosure-policy"]
+  - id: mgmt:contract/governance-to-existing-investor-relations-disclosure-policy
+    type: Document
+    label: "Disclosure policy: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/governance-to-existing-investor-relations-disclosure-policy"]
+  - id: mgmt:policy/outside-communications-in-the-corporations-name
+    type: Rule
+    label: "Communications in the corporation's name sit in Brand & corporate communications"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/outside-communications-in-the-corporations-name"]
+  - id: mgmt:specification/corporate-communications
+    type: Document
+    label: "Corporate communications (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/corporate-communications"]
+  - id: mgmt:specification/due-diligence-support
+    type: Document
+    label: "Due diligence support (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/due-diligence-support"]
+  - id: mgmt:specification/employee-hr-enquiries
+    type: Document
+    label: "Employee HR enquiries (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/employee-hr-enquiries"]
+  - id: mgmt:specification/renewal-and-licence-tracking
+    type: Document
+    label: "Renewal and licence tracking (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/renewal-and-licence-tracking"]
+  - id: mgmt:contract/due-diligence-support
+    type: Document
+    label: "Due diligence support: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/due-diligence-support"]
+  - id: mgmt:contract/brand-corporate-communications-to-customer-support-emergency-messages
+    type: Document
+    label: "Approved outside messages in a declared emergency: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/brand-corporate-communications-to-customer-support-emergency-messages"]
+  - id: mgmt:contract/corporate-communications
+    type: Document
+    label: "Corporate communications: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/corporate-communications"]
+  - id: mgmt:contract/employee-hr-enquiries
+    type: Document
+    label: "Employee HR enquiries: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/employee-hr-enquiries"]
+  - id: mgmt:contract/renewal-and-licence-tracking
+    type: Document
+    label: "Renewal and licence tracking: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/renewal-and-licence-tracking"]
+  - id: mgmt:specification/investor-reporting
+    type: Document
+    label: "Investor reporting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/investor-reporting"]
+  - id: mgmt:specification/workplace-health-and-safety
+    type: Document
+    label: "Workplace health and safety (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/workplace-health-and-safety"]
+  - id: mgmt:specification/workplace-user-support
+    type: Document
+    label: "Workplace user support (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/workplace-user-support"]
+  - id: mgmt:contract/investor-reporting
+    type: Document
+    label: "Investor reporting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/investor-reporting"]
+  - id: mgmt:contract/workplace-user-support
+    type: Document
+    label: "Workplace user support: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/workplace-user-support"]
+  - id: mgmt:specification/shareholder-vote-administration
+    type: Document
+    label: "Shareholder vote administration (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/shareholder-vote-administration"]
+  - id: mgmt:contract/workplace-health-and-safety
+    type: Document
+    label: "Workplace health and safety: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/workplace-health-and-safety"]
+  - id: mgmt:policy/tmlu-procedures-and-originals-sit-in-governance
+    type: Rule
+    label: "The TMLU procedures, and the original TMLUs for termination cases, sit in Governance"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/tmlu-procedures-and-originals-sit-in-governance"]
+  - id: mgmt:contract/shareholder-vote-administration
+    type: Document
+    label: "Shareholder vote administration: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/shareholder-vote-administration"]
+  - id: mgmt:specification/tmlu-procedure-stewardship
+    type: Document
+    label: "TMLU procedure stewardship (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/tmlu-procedure-stewardship"]
+  - id: mgmt:contract/governance-to-tmlu-facilitation-tmlu-procedures
+    type: Document
+    label: "TMLU procedures: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/governance-to-tmlu-facilitation-tmlu-procedures"]
+  - id: mgmt:contract/governance-to-employment-separation-original-tmlus
+    type: Document
+    label: "Original TMLUs for termination cases: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/governance-to-employment-separation-original-tmlus"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -26042,3 +26466,312 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
+  - from: mgmt:capability/team-and-consolidated-bookkeeping
+    to: mgmt:policy/books-kept-per-team-and-consolidated
+    type: governed_by
+  - from: mgmt:subdomain/accounting-financial-reporting
+    to: mgmt:policy/books-kept-per-team-and-consolidated
+    type: governed_by
+  - from: mgmt:capability/above-limit-contract-signature
+    to: mgmt:policy/contracts-above-delegated-limits-signed-in-governance
+    type: governed_by
+  - from: mgmt:capability/delegated-limit-setting
+    to: mgmt:policy/contracts-above-delegated-limits-signed-in-governance
+    type: governed_by
+  - from: mgmt:capability/signing-authority-register
+    to: mgmt:policy/contracts-above-delegated-limits-signed-in-governance
+    type: governed_by
+  - from: mgmt:subdomain/governance
+    to: mgmt:policy/contracts-above-delegated-limits-signed-in-governance
+    type: governed_by
+  - from: mgmt:capability/signing-authority-register
+    to: mgmt:policy/signing-authority-kept-in-governance
+    type: governed_by
+  - from: mgmt:capability/treasury-controls-administration
+    to: mgmt:policy/signing-authority-kept-in-governance
+    type: governed_by
+  - from: mgmt:subdomain/governance
+    to: mgmt:policy/signing-authority-kept-in-governance
+    type: governed_by
+  - from: mgmt:subdomain/capital-planning
+    to: mgmt:policy/signing-authority-kept-in-governance
+    type: governed_by
+  - from: mgmt:capability/above-limit-contract-signature
+    to: mgmt:policy/product-level-and-company-level-moves
+    type: governed_by
+  - from: mgmt:capability/above-limit-contract-signature
+    to: mgmt:policy/ip-assignment-reserved-to-the-management-team
+    type: governed_by
+  - from: mgmt:capability/above-limit-contract-signature
+    to: mgmt:specification/above-limit-contract-signature
+    type: documented_by
+  - from: mgmt:capability/break-glass-access-custody
+    to: bss:policy/emergency-access-not-held-in-identity-access-management
+    type: governed_by
+  - from: mgmt:capability/break-glass-access-custody
+    to: mgmt:policy/workplace-technology-within-security-and-access-policies
+    type: governed_by
+  - from: mgmt:capability/break-glass-access-custody
+    to: bss:policy/access-follows-access-policy
+    type: governed_by
+  - from: mgmt:capability/break-glass-access-custody
+    to: mgmt:specification/break-glass-access-custody
+    type: documented_by
+  - from: mgmt:capability/corporate-records-keeping
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: mgmt:capability/corporate-records-keeping
+    to: mgmt:specification/corporate-records-keeping
+    type: documented_by
+  - from: mgmt:capability/internal-capability-assessment
+    to: mgmt:policy/product-level-and-company-level-moves
+    type: governed_by
+  - from: mgmt:capability/internal-capability-assessment
+    to: mgmt:specification/internal-capability-assessment
+    type: documented_by
+  - from: mgmt:capability/payment-run-planning
+    to: mgmt:specification/payment-run-planning
+    type: documented_by
+  - from: mgmt:capability/responsibility-deputy-cover
+    to: mgmt:policy/workplace-technology-within-security-and-access-policies
+    type: governed_by
+  - from: mgmt:capability/responsibility-deputy-cover
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/responsibility-deputy-cover
+    to: mgmt:specification/responsibility-deputy-cover
+    type: documented_by
+  - from: mgmt:capability/signing-authority-register
+    to: mgmt:policy/product-level-and-company-level-moves
+    type: governed_by
+  - from: mgmt:capability/signing-authority-register
+    to: mgmt:specification/signing-authority-register
+    type: documented_by
+  - from: mgmt:capability/team-and-consolidated-bookkeeping
+    to: mgmt:policy/spend-reported-back-to-each-team
+    type: governed_by
+  - from: mgmt:capability/team-and-consolidated-bookkeeping
+    to: mgmt:specification/team-and-consolidated-bookkeeping
+    type: documented_by
+  - from: mgmt:capability/time-recording
+    to: mgmt:policy/employment-and-payroll-records-kept
+    type: governed_by
+  - from: mgmt:capability/time-recording
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/time-recording
+    to: mgmt:specification/time-recording
+    type: documented_by
+  - from: mgmt:capability/break-glass-access-custody
+    to: mgmt:contract/break-glass-access-custody
+    type: documented_by
+  - from: mgmt:capability/corporate-records-keeping
+    to: mgmt:contract/corporate-records-keeping
+    type: documented_by
+  - from: mgmt:capability/internal-capability-assessment
+    to: mgmt:contract/internal-capability-assessment
+    type: documented_by
+  - from: mgmt:capability/payment-run-planning
+    to: mgmt:contract/payment-run-planning
+    type: documented_by
+  - from: mgmt:capability/responsibility-deputy-cover
+    to: mgmt:contract/responsibility-deputy-cover
+    type: documented_by
+  - from: mgmt:capability/time-recording
+    to: mgmt:contract/time-recording
+    type: documented_by
+  - from: mgmt:capability/corrective-outcome-decisions
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/corrective-outcome-decisions
+    to: mgmt:specification/corrective-outcome-decisions
+    type: documented_by
+  - from: mgmt:capability/above-limit-contract-signature
+    to: mgmt:contract/above-limit-contract-signature
+    type: documented_by
+  - from: mgmt:subdomain/governance
+    to: mgmt:contract/governance-to-capital-planning-signing-authority-and-the-bank-mandate
+    type: documented_by
+  - from: mgmt:subdomain/capital-planning
+    to: mgmt:contract/governance-to-capital-planning-signing-authority-and-the-bank-mandate
+    type: documented_by
+  - from: mgmt:capability/signing-authority-register
+    to: mgmt:contract/signing-authority-register
+    type: documented_by
+  - from: mgmt:capability/team-and-consolidated-bookkeeping
+    to: mgmt:contract/team-and-consolidated-bookkeeping
+    type: documented_by
+  - from: mgmt:subdomain/product-portfolio-management
+    to: bss:contract/intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval
+    type: documented_by
+  - from: mgmt:capability/disclosure-policy
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/outbound-disclosure-compliance-check
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:subdomain/governance
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:subdomain/compliance
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/company-software-administration
+    to: mgmt:policy/workplace-technology-within-security-and-access-policies
+    type: governed_by
+  - from: mgmt:capability/company-software-administration
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: mgmt:capability/company-software-administration
+    to: bss:policy/access-follows-access-policy
+    type: governed_by
+  - from: mgmt:capability/company-software-administration
+    to: mgmt:specification/company-software-administration
+    type: documented_by
+  - from: mgmt:capability/disclosure-policy
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/disclosure-policy
+    to: mgmt:specification/disclosure-policy
+    type: documented_by
+  - from: mgmt:subdomain/accounting-financial-reporting
+    to: mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-team-books-and-actuals
+    type: documented_by
+  - from: mgmt:capability/corrective-outcome-decisions
+    to: mgmt:contract/corrective-outcome-decisions
+    type: documented_by
+  - from: mgmt:capability/company-software-administration
+    to: mgmt:contract/company-software-administration
+    type: documented_by
+  - from: mgmt:capability/disclosure-policy
+    to: mgmt:contract/disclosure-policy
+    type: documented_by
+  - from: mgmt:subdomain/governance
+    to: mgmt:contract/governance-to-existing-investor-relations-disclosure-policy
+    type: documented_by
+  - from: mgmt:subdomain/existing-investor-relations
+    to: mgmt:contract/governance-to-existing-investor-relations-disclosure-policy
+    type: documented_by
+  - from: mgmt:capability/corporate-communications
+    to: mgmt:policy/outside-communications-in-the-corporations-name
+    type: governed_by
+  - from: mgmt:subdomain/brand-corporate-communications
+    to: mgmt:policy/outside-communications-in-the-corporations-name
+    type: governed_by
+  - from: mgmt:capability/corporate-communications
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/corporate-communications
+    to: mgmt:specification/corporate-communications
+    type: documented_by
+  - from: mgmt:capability/due-diligence-support
+    to: mgmt:policy/product-level-and-company-level-moves
+    type: governed_by
+  - from: mgmt:capability/due-diligence-support
+    to: mgmt:specification/due-diligence-support
+    type: documented_by
+  - from: mgmt:capability/employee-hr-enquiries
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/employee-hr-enquiries
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/employee-hr-enquiries
+    to: mgmt:specification/employee-hr-enquiries
+    type: documented_by
+  - from: mgmt:capability/renewal-and-licence-tracking
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: mgmt:capability/renewal-and-licence-tracking
+    to: mgmt:policy/workplace-technology-within-security-and-access-policies
+    type: governed_by
+  - from: mgmt:capability/renewal-and-licence-tracking
+    to: mgmt:specification/renewal-and-licence-tracking
+    type: documented_by
+  - from: mgmt:capability/due-diligence-support
+    to: mgmt:contract/due-diligence-support
+    type: documented_by
+  - from: mgmt:subdomain/procurement
+    to: bss:contract/contract-support-to-procurement-contract-drafting-for-shared-vendors
+    type: documented_by
+  - from: mgmt:capability/investor-reporting
+    to: mgmt:policy/portfolio-capital-apart-from-corporate-own-spending
+    type: governed_by
+  - from: mgmt:subdomain/brand-corporate-communications
+    to: mgmt:contract/brand-corporate-communications-to-customer-support-emergency-messages
+    type: documented_by
+  - from: mgmt:capability/corporate-communications
+    to: mgmt:contract/corporate-communications
+    type: documented_by
+  - from: mgmt:capability/employee-hr-enquiries
+    to: mgmt:contract/employee-hr-enquiries
+    type: documented_by
+  - from: mgmt:capability/renewal-and-licence-tracking
+    to: mgmt:contract/renewal-and-licence-tracking
+    type: documented_by
+  - from: mgmt:capability/investor-reporting
+    to: mgmt:specification/investor-reporting
+    type: documented_by
+  - from: mgmt:capability/workplace-health-and-safety
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/workplace-health-and-safety
+    to: mgmt:specification/workplace-health-and-safety
+    type: documented_by
+  - from: mgmt:capability/workplace-user-support
+    to: mgmt:policy/workplace-technology-within-security-and-access-policies
+    type: governed_by
+  - from: mgmt:capability/workplace-user-support
+    to: bss:policy/access-follows-access-policy
+    type: governed_by
+  - from: mgmt:capability/workplace-user-support
+    to: mgmt:specification/workplace-user-support
+    type: documented_by
+  - from: mgmt:capability/investor-reporting
+    to: mgmt:contract/investor-reporting
+    type: documented_by
+  - from: mgmt:capability/workplace-user-support
+    to: mgmt:contract/workplace-user-support
+    type: documented_by
+  - from: mgmt:capability/shareholder-vote-administration
+    to: mgmt:policy/product-level-and-company-level-moves
+    type: governed_by
+  - from: mgmt:capability/shareholder-vote-administration
+    to: mgmt:specification/shareholder-vote-administration
+    type: documented_by
+  - from: mgmt:capability/workplace-health-and-safety
+    to: mgmt:contract/workplace-health-and-safety
+    type: documented_by
+  - from: mgmt:capability/tmlu-procedure-stewardship
+    to: mgmt:policy/tmlu-procedures-and-originals-sit-in-governance
+    type: governed_by
+  - from: mgmt:subdomain/governance
+    to: mgmt:policy/tmlu-procedures-and-originals-sit-in-governance
+    type: governed_by
+  - from: mgmt:subdomain/employment-separation
+    to: mgmt:policy/tmlu-procedures-and-originals-sit-in-governance
+    type: governed_by
+  - from: mgmt:capability/shareholder-vote-administration
+    to: mgmt:contract/shareholder-vote-administration
+    type: documented_by
+  - from: mgmt:capability/tmlu-procedure-stewardship
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: mgmt:capability/tmlu-procedure-stewardship
+    to: bss:policy/tmlu-facilitation-holds-no-tmlu-record
+    type: governed_by
+  - from: mgmt:capability/tmlu-procedure-stewardship
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/tmlu-procedure-stewardship
+    to: mgmt:specification/tmlu-procedure-stewardship
+    type: documented_by
+  - from: mgmt:subdomain/governance
+    to: mgmt:contract/governance-to-tmlu-facilitation-tmlu-procedures
+    type: documented_by
+  - from: mgmt:subdomain/governance
+    to: mgmt:contract/governance-to-employment-separation-original-tmlus
+    type: documented_by
+  - from: mgmt:subdomain/employment-separation
+    to: mgmt:contract/governance-to-employment-separation-original-tmlus
+    type: documented_by

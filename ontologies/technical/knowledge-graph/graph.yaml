@@ -181,6 +181,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "Relationships with universities and researchers rest on trust between people; AI only helps prepare material and follow-ups."
+    sources: ["tech:catalog/capability/research-partnership-coordination", "tech:catalog/contract/research-partnership-coordination"]
   - id: tech:capability/research-agenda-setting
     type: Capability
     label: "Research agenda setting"
@@ -1727,6 +1728,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Reviewing a member against their commitments is a confidential conversation between people; AI can only gather evidence of what was agreed."
+    sources: ["tech:catalog/capability/tmlu-review", "tech:catalog/contract/tmlu-review"]
   - id: tech:capability/responsibility-cover-planning
     type: Capability
     label: "Responsibility cover planning"
@@ -5964,6 +5966,36 @@ nodes:
       status: draft
       glossary: tech:catalog/glossary
     sources: ["tech:catalog/glossary"]
+  - id: tech:specification/research-partnership-coordination
+    type: Document
+    label: "Research partnership coordination (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/research-partnership-coordination"]
+  - id: tech:specification/tmlu-review
+    type: Document
+    label: "TMLU review (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/tmlu-review"]
+  - id: tech:contract/research-partnership-coordination
+    type: Document
+    label: "Research partnership coordination: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/research-partnership-coordination"]
+  - id: tech:contract/tmlu-review
+    type: Document
+    label: "TMLU review: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/tmlu-review"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -16143,3 +16175,30 @@ edges:
     props:
       basis: "ontologies/technical/knowledge-catalog/contracts/team-work-planning.md (Related capabilities); graph edge tech:role/work-coordinator relates_to tech:capability/staffing-needs-planning"
       note: "Both in stage 5; the Work coordinator contributes the workload view from the planned work to Staffing needs planning. No fixed order: tech:journey/staffing-plan-review puts Staffing needs planning first."
+  - from: tech:capability/research-partnership-coordination
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/research-partnership-coordination
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/research-partnership-coordination
+    to: tech:specification/research-partnership-coordination
+    type: documented_by
+  - from: tech:capability/tmlu-review
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: tech:capability/tmlu-review
+    to: bss:policy/tmlu-facilitation-holds-no-tmlu-record
+    type: governed_by
+  - from: tech:capability/tmlu-review
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: tech:capability/tmlu-review
+    to: tech:specification/tmlu-review
+    type: documented_by
+  - from: tech:capability/research-partnership-coordination
+    to: tech:contract/research-partnership-coordination
+    type: documented_by
+  - from: tech:capability/tmlu-review
+    to: tech:contract/tmlu-review
+    type: documented_by
