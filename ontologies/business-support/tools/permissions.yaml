@@ -146,6 +146,36 @@ permissions:
   ai_agent: with_person
   description: See which applications and partner-sourced candidates have been received for a role, including the candidates' personal data.
   described: true
+- id: bss:permission/budget-and-limit-guidance/check-fit-within-budget-and-limits
+  capability: bss:capability/budget-and-limit-guidance
+  kind: query
+  operations:
+  - bss:operation/budget-and-limit-guidance/check-fit-within-budget-and-limits
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/budget-and-limit-guidance/issue-budget-and-limit-guidance
+  capability: bss:capability/budget-and-limit-guidance
+  kind: command
+  operations:
+  - bss:operation/budget-and-limit-guidance/issue-budget-and-limit-guidance
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/budget-and-limit-guidance/list-budget-and-limit-guidance
+  capability: bss:capability/budget-and-limit-guidance
+  kind: query
+  operations:
+  - bss:operation/budget-and-limit-guidance/list-budget-and-limit-guidance
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/budget-planning-advice/propose-budget-advice
   capability: bss:capability/budget-planning-advice
   kind: command
@@ -1296,6 +1326,46 @@ permissions:
   ai_agent: unattended
   description: See the approved capacity balance and any shortfall it shows; no member's commitments are shown.
   described: true
+- id: bss:permission/team-coaching/request-team-coaching
+  capability: bss:capability/team-coaching
+  kind: command
+  operations:
+  - bss:operation/team-coaching/request-team-coaching
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/team-coaching/propose-session-plan
+  capability: bss:capability/team-coaching
+  kind: command
+  operations:
+  - bss:operation/team-coaching/propose-session-plan
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/team-coaching/record-coaching-given
+  capability: bss:capability/team-coaching
+  kind: command
+  operations:
+  - bss:operation/team-coaching/record-coaching-given
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/team-coaching/read-coaching-status
+  capability: bss:capability/team-coaching
+  kind: query
+  operations:
+  - bss:operation/team-coaching/read-coaching-status
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/team-decision-log/propose-decision-entry
   capability: bss:capability/team-decision-log
   kind: command

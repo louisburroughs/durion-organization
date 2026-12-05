@@ -20,6 +20,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Hiring and interviewing training and materials](hiring-and-interviewing-training.md) | Trains teams in how to hire and interview, and publishes the materials they use, so they can run their own hiring. | draft |
 | [Hiring under corporate procedures](hiring-under-corporate-procedures.md) | Carrying a selected candidate through hiring within corporate personnel and budget procedures. | draft |
 | [Identity lifecycle management](identity-lifecycle-management.md) | Creates, maintains and retires the identities of people, services and agents that access is granted to. | draft |
+| [IP assignment preparation](ip-assignment-preparation.md) | Prepares IP assignments for Management Team approval, including those the sale or spin-off of a product needs. | draft |
 | [Legal constraint explanation](legal-constraint-explanation.md) | Explains to a team which legal constraints apply to what it wants to do, and why. | draft |
 | [Member departure handover](member-departure-handover.md) | Reallocating a departing or long-absent member's responsibilities and commitments among the remaining members, planning cover for a long absence and handing over the work in progress. | draft |
 | [Member selection](member-selection.md) | Choosing who joins the Business Support Team, with the team making the selection decision. | draft |
@@ -51,4 +52,5 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Team usage reporting](team-usage-reporting.md) | Reporting each team's service usage back to it transparently. | draft |
 | [TMLU commitment negotiation support](tmlu-commitment-negotiation-support.md) | Facilitates the negotiation of TMLU commitments between a member and the team; the team keeps the record. | draft |
 | [TMLU negotiation](tmlu-negotiation.md) | Negotiating each member's Team Member Letter of Understanding (TMLU) with the rest of the team. | draft |
+| [TMLU record keeping](tmlu-record-keeping.md) | Keeping the Business Support Team's own TMLU records, outside this repository, and carrying out the retention rules and legal holds that apply to them. | draft |
 | [Vacancy definition](vacancy-definition.md) | Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |

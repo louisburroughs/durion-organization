@@ -69,6 +69,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Responsibility deputy cover](responsibility-deputy-cover.md) | Naming, for each responsibility a Management Team member holds, who steps in when that member is suddenly unavailable, and keeping that cover current. | draft |
 | [Role and pay frameworks](role-and-pay-frameworks.md) | Determines the roles and their base pay rates, based on the South Carolina market in the US and the corporate headquarters' market in each other country or region, and publishes them on the company intranet for teams to hire within. | draft |
 | [Role competency definition](role-competency-definition.md) | Defines the competencies each published role requires, as part of the role frameworks teams hire within. | draft |
+| [Signing authority register](signing-authority-register.md) | Maintains the list of who may sign for or bind the company, including the bank mandate, and keeps it current as people and roles change. | draft |
 | [Strategic theme setting](strategic-theme-setting.md) | Sets the corporate themes and goals that the product portfolio and capital follow. | draft |
 | [Team decision recording](team-decision-recording.md) | Keeping a record of the Management Team's own decisions and the reasoning behind them so members and later work can rely on them. | draft |
 | [Team hiring within procedures](team-hiring-within-procedures.md) | Hiring the Management Team's selected members within corporate personnel and budget procedures. | draft |

@@ -20,6 +20,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Hiring and interviewing training and materials](hiring-and-interviewing-training.feature) | 4 scenarios. | draft |
 | [Hiring under corporate procedures](hiring-under-corporate-procedures.feature) | 6 scenarios. | draft |
 | [Identity lifecycle management](identity-lifecycle-management.feature) | 5 scenarios. | draft |
+| [IP assignment preparation](ip-assignment-preparation.feature) | 5 scenarios. | draft |
 | [Legal constraint explanation](legal-constraint-explanation.feature) | 5 scenarios. | draft |
 | [Member departure handover](member-departure-handover.feature) | 4 scenarios. | draft |
 | [Member selection](member-selection.feature) | 6 scenarios. | draft |
@@ -51,4 +52,5 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Team usage reporting](team-usage-reporting.feature) | 5 scenarios. | draft |
 | [TMLU commitment negotiation support](tmlu-commitment-negotiation-support.feature) | 4 scenarios. | draft |
 | [TMLU negotiation](tmlu-negotiation.feature) | 5 scenarios. | draft |
+| [TMLU record keeping](tmlu-record-keeping.feature) | 4 scenarios. | draft |
 | [Vacancy definition](vacancy-definition.feature) | 6 scenarios. | draft |

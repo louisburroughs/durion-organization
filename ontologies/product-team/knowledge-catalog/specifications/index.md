@@ -13,6 +13,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Consensus decision-making](consensus-decision-making.feature) | 8 scenarios. | draft |
 | [Customer discovery research](customer-discovery-research.feature) | 4 scenarios. | draft |
 | [Key dependency tracking](key-dependency-tracking.feature) | 5 scenarios. | draft |
+| [Long-absence cover](long-absence-cover.feature) | 5 scenarios. | draft |
 | [Market and competitor analysis](market-and-competitor-analysis.feature) | 4 scenarios. | draft |
 | [Member departure handling](member-departure-handling.feature) | 4 scenarios. | draft |
 | [Member exchange](member-exchange.feature) | 5 scenarios. | draft |

@@ -64,6 +64,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/pricing-and-budget-advisor
+- id: bss:access/budget-and-limit-guidance
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/budget-and-limit-guidance/check-fit-within-budget-and-limits
+  - bss:permission/budget-and-limit-guidance/issue-budget-and-limit-guidance
+  - bss:permission/budget-and-limit-guidance/list-budget-and-limit-guidance
+  basis: owned_by
+  roles:
+  - bss:role/sourcing-advisor
 - id: bss:access/candidate-intake-and-records
   label: Receive applications and keep the applicant record
   description: Receives and files applications and partner shortlists for a team's open role, keeps the record of screening steps and outcomes, and can look up what is held.
@@ -882,6 +893,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/bss-work-coordinator
+- id: bss:access/team-coaching
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/team-coaching/request-team-coaching
+  - bss:permission/team-coaching/propose-session-plan
+  - bss:permission/team-coaching/record-coaching-given
+  - bss:permission/team-coaching/read-coaching-status
+  basis: owned_by
+  roles:
+  - bss:role/self-management-coach
 - id: bss:access/team-decision-log-keeping
   label: Keep the team's decision log
   description: Draft entries for decisions the team reached by consensus, confirm their wording, read the log and dispose of the record under the retention schedule.
