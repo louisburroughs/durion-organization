@@ -456,6 +456,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/product-economics-analyst
+- id: bss:access/credit-and-refund-advice
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/credit-and-refund-advice/issue-financial-effect-advice
+  - bss:permission/credit-and-refund-advice/read-financial-effect-advice
+  - bss:permission/credit-and-refund-advice/list-financial-effect-advice
+  basis: owned_by
+  roles:
+  - bss:role/service-credit-financial-advisor
 - id: bss:access/delegated-limits-publishing
   label: Publishing the delegated limits
   description: Keeping the service catalog's delegated limits identical to what the Management Team has set.
@@ -614,6 +625,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/tmlu-facilitator
+- id: bss:access/external-training-programme-sourcing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/external-training-programme-sourcing/record-training-gap
+  - bss:permission/external-training-programme-sourcing/record-provider-comparison
+  - bss:permission/external-training-programme-sourcing/record-fit-judgment
+  - bss:permission/external-training-programme-sourcing/propose-adapted-programme
+  - bss:permission/external-training-programme-sourcing/list-outside-programmes
+  basis: owned_by
+  roles:
+  - bss:role/people-practice-trainer
 - id: bss:access/facilitate-a-teams-consensus-discussion
   label: Facilitate a team's consensus discussion
   description: Prepare a facilitated discussion, record that it took place and see where a requested facilitation stands.
@@ -1712,6 +1736,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/records-manager
+- id: bss:access/records-production
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/records-production/propose-records-hand-over
+  - bss:permission/records-production/approve-records-hand-over
+  - bss:permission/records-production/read-hand-over-record
+  basis: owned_by
+  roles:
+  - bss:role/records-manager
 - id: bss:access/recruiting-partner-results-tracking
   label: Track how engaged recruiting partners perform
   description: Collect each engaged partner's results, keep its performance summary up to date, and look over the summaries in the periodic review.
@@ -2195,6 +2230,17 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/membership-coordinator
+- id: bss:access/tmlu-commitment-mediation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/tmlu-commitment-mediation/request-commitment-conflict-coaching
+  - bss:permission/tmlu-commitment-mediation/record-commitment-conflict-coaching-given
+  - bss:permission/tmlu-commitment-mediation/read-commitment-conflict-coaching-status
+  basis: owned_by
+  roles:
+  - bss:role/mediator
 - id: bss:access/tmlu-negotiation-facilitation
   label: Facilitate a TMLU negotiation
   description: 'The work of facilitating a negotiation of TMLU commitments a team asked to have facilitated: offering wording options, recording that the facilitation has ended and seeing where a facilitation stands.'
@@ -2269,6 +2315,16 @@ access_capabilities:
   - bss:permission/contract-obligation-advice/propose-obligation-advice
   - bss:permission/contract-obligation-advice/read-obligation-advice
   basis: contributes
+  roles:
+  - bss:role/vendor-relationship-advisor
+- id: bss:access/vendor-performance-review-guidance
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/vendor-performance-review-guidance/issue-vendor-performance-review-guidance
+  - bss:permission/vendor-performance-review-guidance/list-vendor-performance-review-guidance
+  basis: owned_by
   roles:
   - bss:role/vendor-relationship-advisor
 - id: bss:access/vendor-security-assessment-preparation

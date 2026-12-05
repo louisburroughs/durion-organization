@@ -24,6 +24,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Contract template maintenance](contract-template-maintenance.md) | Keeps standard contract templates and clauses that teams can start from, with outside counsel's drafting translated at the edge. | draft |
 | [Cost allocation](cost-allocation.md) | Applies one consistent method for assigning shared and direct costs to products so that product results compare like with like. | draft |
 | [Cost driver analysis](cost-driver-analysis.md) | Identifies and measures what drives a product's costs, so the team can see which activities and resources move its results. | draft |
+| [Credit and refund advice](credit-and-refund-advice.md) | Advises a team on the financial effect of the service credits and refunds it is considering or has promised within the team pricing limit, leaving the decision to the team. | draft |
 | [Data protection impact checks](data-protection-impact-checks.md) | Checks a planned product feature, process or vendor for privacy impact and helps the team design a compliant path. | draft |
 | [Delegated limits publication](delegated-limits-publication.md) | Publishing in the service catalog the limits the Management Team sets for outside buying, delegated contract signature and team pricing, the last of which also covers service credits and refunds. | draft |
 | [Demand and capacity planning](demand-and-capacity-planning.md) | Turning usage into a view of demand so Business Support can plan where its capacity is needed. | draft |
@@ -33,6 +34,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Escalation to Management Team](escalation-to-management-team.md) | Taking an issue the Business Support Team cannot resolve by consensus to the Management Team for resolution, and referring to it an issue that crosses teams or cannot wait for consensus. | draft |
 | [Expense advice](expense-advice.md) | Advises a team on planned and recurring expenses and how they affect its product economics and budget. | draft |
 | [External coach engagement](external-coach-engagement.md) | Brings in an outside coaching provider when a need exceeds in-house coaching, translating the provider's terms at the edge. | draft |
+| [External training programme sourcing](external-training-programme-sourcing.md) | Brings in programmes and materials from outside training providers and adapts them to Durion's practices. | draft |
 | [Funding and phasing options](funding-and-phasing-options.md) | Works out funding, phasing or lower-cost alternatives when a team's plan does not fit its budget, so the team has a viable path forward. | draft |
 | [Goal and measure-setting methods](goal-and-measure-setting-methods.md) | Provides the method teams use to choose their own goals, measures, baselines and targets, and to review performance against them, without setting any goal or target for them. | draft |
 | [Hiring and interviewing training and materials](hiring-and-interviewing-training.md) | Trains teams in how to hire and interview, and publishes the materials they use, so they can run their own hiring. | draft |
@@ -48,6 +50,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Member selection](member-selection.md) | Choosing who joins the Business Support Team, with the team making the selection decision. | draft |
 | [New member onboarding](new-member-onboarding.md) | Bringing a new member into the team's ways of working and first responsibilities. | draft |
 | [Non-hire record disposal](non-hire-record-disposal.md) | Retains the records of candidates who were not hired for the period the retention schedule sets and then disposes of them in an evidenced way. | draft |
+| [Off-boarding process development](off-boarding-process-development.md) | Develops and maintains the customer off-boarding process that Product Teams carry out when a subscription ends, in step with what the customer contract provides for its ending. | draft |
 | [Onboarding and feedback training and materials](onboarding-and-feedback-materials.md) | Trains teams in onboarding new members and giving each other feedback, and publishes the materials they use to do both. | draft |
 | [Open-source licence advice](open-source-licence-advice.md) | Advises teams on the licence terms of third-party and open-source components they want to use. | draft |
 | [Operating budget management](operating-budget-management.md) | Setting and managing the Business Support Team's own operating budget. | draft |
@@ -63,6 +66,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Purchase requirements definition](purchase-requirements-definition.md) | Helps a team turn a need into clear requirements and a request it can send to vendors. | draft |
 | [Quote comparison](quote-comparison.md) | Helping a team compare vendor quotes on a like-for-like basis before it chooses. | draft |
 | [Records disposal](records-disposal.md) | Sets how records are disposed of at the end of their retention period in a controlled, evidenced way, and disposes of the records it holds itself, while whoever holds any other record carries out its disposal. | draft |
+| [Records production](records-production.md) | Finds and hands over, from the retained records and restricted repositories, the company records that a government inquiry, an audit or a dispute calls for, and keeps a record of what was handed over. | draft |
 | [Recruiting partner engagement support](recruiting-partner-engagement-support.md) | Helps a team engage a chosen recruiting partner, including getting terms and a contract in place. | draft |
 | [Recruiting partner performance review](recruiting-partner-performance-review.md) | Tracks how engaged recruiting partners perform, so that later recommendations to teams are grounded in results. | draft |
 | [Recruiting partner search](recruiting-partner-search.md) | Finds outside recruiting partners and agencies that fit a team's hiring need, so the team can choose one. | draft |
@@ -91,6 +95,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Team risk reporting](team-risk-reporting.md) | Identifying the risks to the Business Support Team's own delivery and budget and reporting them to the Management Team's enterprise risk owner. | draft |
 | [Team usage reporting](team-usage-reporting.md) | Reporting each team's service usage back to it transparently. | draft |
 | [Team work planning](team-work-planning.md) | Planning and coordinating the Business Support Team's own work. | draft |
+| [TMLU commitment conflict coaching](tmlu-commitment-mediation.md) | Coaches and advises the people concerned when a TMLU commitment is not fulfilled, after direct discussion and renegotiation, so they settle it themselves. | draft |
 | [TMLU commitment negotiation support](tmlu-commitment-negotiation-support.md) | Facilitates the negotiation of TMLU commitments between a member and the team; the team keeps the record. | draft |
 | [TMLU needs identification](tmlu-needs-identification.md) | Supports a team in identifying the needs its members' TMLUs must cover. | draft |
 | [TMLU negotiation](tmlu-negotiation.md) | Negotiating each member's Team Member Letter of Understanding (TMLU) with the rest of the team. | draft |
@@ -99,6 +104,8 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Trade compliance advice](trade-compliance-advice.md) | Advises the Management Team's compliance owner and Product Teams on the sanctions and export-control constraints that apply, including how a team classifies its own product. | draft |
 | [Unresolved issue handover](unresolved-issue-handover.md) | Passes a collective issue that the people could not settle with conflict coaching on to consensus facilitation, without passing on what was said. | draft |
 | [Vacancy definition](vacancy-definition.md) | Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |
+| [Vendor dependency advice](vendor-dependency-advice.md) | Advising a Product Team on spotting the vendors its product cannot run without and on preparing for the loss of one: a fallback source, the return of its data and a planned way out. | draft |
+| [Vendor performance review guidance](vendor-performance-review-guidance.md) | Guidance on how a team tracks and reviews how well its vendors are performing. | draft |
 | [Vendor security requirements guidance](vendor-security-requirements-guidance.md) | Explains the security requirements vendors must meet and helps a team check a vendor against them. | draft |
 | [Vendor security requirements](vendor-security-requirements.md) | Defines the security requirements vendors must meet and helps assess vendors against them. | draft |
 | [Vendor selection guidance](vendor-selection-guidance.md) | Guidance on the criteria and steps a team uses to choose a vendor. | draft |

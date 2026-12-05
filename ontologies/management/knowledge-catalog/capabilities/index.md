@@ -68,6 +68,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Financial statement preparation](financial-statement-preparation.md) | Produces the company's financial statements and supports their audit by external auditors. | draft |
 | [Fixed-asset accounting](fixed-asset-accounting.md) | Keeps the financial register of the corporation's assets and records their acquisition, depreciation, capitalisation and disposal in the books. | draft |
 | [Funding envelope accounting](funding-envelope-accounting.md) | Tracks each product's and team's spending and results against its funding envelope in the books, giving capital planning and investor reporting the use of capital and returns. | draft |
+| [Government inquiry response](government-inquiry-response.md) | Leads the corporation's response to any government inquiry or audit as its single point of contact, gathering facts and records from the subdomain that knows the subject and requesting a legal hold directly from Records management &... | draft |
 | [Hiring procedures](hiring-procedures.md) | Defines and publishes the hiring procedures every team follows when it selects and hires its own members. | draft |
 | [HR/payroll system configuration](hr-payroll-system-configuration.md) | Owns the configuration and the data of the corporation's HR/payroll system, on the platform administered in Workplace technology & support. | draft |
 | [Internal capability assessment](internal-capability-assessment.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed; no domain map names it. | draft |
@@ -98,6 +99,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Organization ontology stewardship](organization-ontology-stewardship.md) | Maintains the operating rules, the proposed constitution and the `durion-organization` ontology repository with its tooling. | draft |
 | [Outbound disclosure compliance check](outbound-disclosure-compliance-check.md) | Checks material leaving the company against legal and regulatory obligations, as the compliance half of the disclosure gate shared with Governance. | draft |
 | [Outplacement support](outplacement-support.md) | Arranges help for departing employees to find their next work. | draft |
+| [Outside auditor arrangement](outside-auditor-arrangement.md) | Arranges the independent audit of Durion's books and controls by an outside auditor who reports to the board. | draft |
 | [Own-deadlock handling](own-deadlock-handling.md) | Recognizing when the Management Team cannot reach consensus, taking the matter first to Business Support for coaching through it, and, if that does not resolve it, to the CEO or the CTO to decide, by the domain the matter belongs to and... | draft |
 | [Pay and reward decisions](pay-and-reward-decisions.md) | Decides pay and rewards for employees within the published pay rates, including the yearly inflation adjustment. | draft |
 | [Payment run planning](payment-run-planning.md) | Schedules and releases payment runs so that payments are made within the cash plan. | draft |
@@ -124,6 +126,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Risk insight sharing](risk-insight-sharing.md) | Shares what the enterprise risk picture shows back with the domains and teams that reported into it, so they can act on risks that reach them from elsewhere. | draft |
 | [Role and pay frameworks](role-and-pay-frameworks.md) | Determines the roles and their base pay rates, based on the South Carolina market in the US and the corporate headquarters' market in each other country or region, and publishes them on the company intranet for teams to hire within. | draft |
 | [Role competency definition](role-competency-definition.md) | Defines the competencies each published role requires, as part of the role frameworks teams hire within. | draft |
+| [Sales tax oversight](sales-tax-oversight.md) | Checks that the sales tax the billing provider handles is reflected correctly in the corporation's tax position. | draft |
 | [Sanctions and export screening](sanctions-and-export-screening.md) | Screens the parties the corporation deals with, and the transactions the trade-compliance programme covers, against sanctions and export restrictions, and decides what follows a match. | draft |
 | [Shared vendor contract ownership](shared-vendor-contract-ownership.md) | Holds the contract and owns the relationship with each vendor that every product depends on, such as the billing provider. | draft |
 | [Shareholder vote administration](shareholder-vote-administration.md) | Organizes shareholder and investor votes and records their outcomes. | draft |
@@ -155,5 +158,6 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Workforce planning](workforce-planning.md) | Plans the numbers and kinds of roles the company as a whole will need, and adjusts the role frameworks and hiring procedures to match. | draft |
 | [Workplace asset register](workplace-asset-register.md) | Keeping the record of the corporation's devices and company software: what exists, who holds it and what state it is in. | draft |
 | [Workplace health and safety](workplace-health-and-safety.md) | Runs workplace health and safety day to day for a remote workforce, including receiving and following up reports of hazards, injuries and illness. | draft |
+| [Workplace service management](workplace-service-management.md) | Defining how workplace technology support is offered, requested and resolved, and measuring its performance and cost. | draft |
 | [Workplace technology planning](workplace-technology-planning.md) | Gathering what the corporation's people and functions need from workplace technology and the company's internal systems, turning it into a plan for the devices and systems to add, refresh, maintain and retire, and reviewing the internal... | draft |
 | [Workplace user support](workplace-user-support.md) | Helping the people who use the corporation's devices, software and services when something goes wrong or they need assistance. | draft |

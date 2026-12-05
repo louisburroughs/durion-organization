@@ -24,6 +24,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Contract template maintenance](contract-template-maintenance.feature) | 4 scenarios. | draft |
 | [Cost allocation](cost-allocation.feature) | 4 scenarios. | draft |
 | [Cost driver analysis](cost-driver-analysis.feature) | 4 scenarios. | draft |
+| [Credit and refund advice](credit-and-refund-advice.feature) | 5 scenarios. | draft |
 | [Data protection impact checks](data-protection-impact-checks.feature) | 4 scenarios. | draft |
 | [Delegated limits publication](delegated-limits-publication.feature) | 4 scenarios. | draft |
 | [Demand and capacity planning](demand-and-capacity-planning.feature) | 5 scenarios. | draft |
@@ -33,6 +34,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Escalation to Management Team](escalation-to-management-team.feature) | 5 scenarios. | draft |
 | [Expense advice](expense-advice.feature) | 4 scenarios. | draft |
 | [External coach engagement](external-coach-engagement.feature) | 4 scenarios. | draft |
+| [External training programme sourcing](external-training-programme-sourcing.feature) | 5 scenarios. | draft |
 | [Funding and phasing options](funding-and-phasing-options.feature) | 4 scenarios. | draft |
 | [Goal and measure-setting methods](goal-and-measure-setting-methods.feature) | 4 scenarios. | draft |
 | [Hiring and interviewing training and materials](hiring-and-interviewing-training.feature) | 4 scenarios. | draft |
@@ -48,6 +50,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Member selection](member-selection.feature) | 6 scenarios. | draft |
 | [New member onboarding](new-member-onboarding.feature) | 3 scenarios. | draft |
 | [Non-hire record disposal](non-hire-record-disposal.feature) | 4 scenarios. | draft |
+| [Off-boarding process development](off-boarding-process-development.feature) | 5 scenarios. | draft |
 | [Onboarding and feedback training and materials](onboarding-and-feedback-materials.feature) | 5 scenarios. | draft |
 | [Open-source licence advice](open-source-licence-advice.feature) | 5 scenarios. | draft |
 | [Operating budget management](operating-budget-management.feature) | 6 scenarios. | draft |
@@ -63,6 +66,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Purchase requirements definition](purchase-requirements-definition.feature) | 4 scenarios. | draft |
 | [Quote comparison](quote-comparison.feature) | 4 scenarios. | draft |
 | [Records disposal](records-disposal.feature) | 5 scenarios. | draft |
+| [Records production](records-production.feature) | 4 scenarios. | draft |
 | [Recruiting partner engagement support](recruiting-partner-engagement-support.feature) | 4 scenarios. | draft |
 | [Recruiting partner performance review](recruiting-partner-performance-review.feature) | 5 scenarios. | draft |
 | [Recruiting partner search](recruiting-partner-search.feature) | 3 scenarios. | draft |
@@ -91,6 +95,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Team risk reporting](team-risk-reporting.feature) | 4 scenarios. | draft |
 | [Team usage reporting](team-usage-reporting.feature) | 5 scenarios. | draft |
 | [Team work planning](team-work-planning.feature) | 4 scenarios. | draft |
+| [TMLU commitment conflict coaching](tmlu-commitment-mediation.feature) | 5 scenarios. | draft |
 | [TMLU commitment negotiation support](tmlu-commitment-negotiation-support.feature) | 4 scenarios. | draft |
 | [TMLU needs identification](tmlu-needs-identification.feature) | 4 scenarios. | draft |
 | [TMLU negotiation](tmlu-negotiation.feature) | 5 scenarios. | draft |
@@ -99,6 +104,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Trade compliance advice](trade-compliance-advice.feature) | 5 scenarios. | draft |
 | [Unresolved issue handover](unresolved-issue-handover.feature) | 4 scenarios. | draft |
 | [Vacancy definition](vacancy-definition.feature) | 6 scenarios. | draft |
+| [Vendor performance review guidance](vendor-performance-review-guidance.feature) | 4 scenarios. | draft |
 | [Vendor security requirements guidance](vendor-security-requirements-guidance.feature) | 4 scenarios. | draft |
 | [Vendor security requirements](vendor-security-requirements.feature) | 4 scenarios. | draft |
 | [Vendor selection guidance](vendor-selection-guidance.feature) | 4 scenarios. | draft |

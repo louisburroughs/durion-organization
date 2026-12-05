@@ -11,6 +11,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Build-or-buy evaluation](build-or-buy-evaluation.md) | Decides, for a technical component, whether to source it or build it. | draft |
 | [Capability assessment](capability-assessment.md) | Assesses what a new hire or developing employee can already do and where they need to grow. | draft |
 | [Commitment matching](commitment-matching.md) | Matching planned work to the commitments members have made in their TMLUs. | draft |
+| [Component maintenance and release](component-maintenance-and-release.md) | Maintains, versions and releases the shared frameworks and components that products embed. | draft |
 | [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.md) | Applying the code of conduct and the conflict-of-interest rule in the Technical Team's own consensus decisions, including a member declaring an interest and standing aside. | draft |
 | [Consensus decision-making](consensus-decision-making.md) | Making the Technical Team's own collective decisions by consensus among its members. | draft |
 | [Development planning](development-planning.md) | Turns an assessment into a development plan that mentoring then works from. | draft |
@@ -22,8 +23,10 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Membership change handling](membership-change-handling.md) | Receiving a member's resignation and passing it to Employment & separation, and adjusting the Technical Team's membership when a member leaves or is selected by another team. | draft |
 | [Mentor capacity monitoring](mentor-capacity-monitoring.md) | Tracks whether the team has enough experienced mentors for the people it is developing and raises shortfalls. | draft |
 | [Mentor matching](mentor-matching.md) | Pairs each developing member with an experienced mentor suited to their development plan. | draft |
+| [Model provider watch](model-provider-watch.md) | Watches AI model providers for model changes and end of support, and tells the teams when a model they depend on changes or is ending. | draft |
 | [New-hire onboarding](new-hire-onboarding.md) | Welcomes new hires and developing employees placed in the Technical Team and gets them working in its lab environment. | draft |
 | [Operating budget planning](operating-budget-planning.md) | Preparing and agreeing the Technical Team's operating budget. | draft |
+| [Product Team innovation intake](product-team-innovation-intake.md) | Receiving innovations that Product Teams discover locally and investigating them through experiments. | draft |
 | [Profit-share allocation](profit-share-allocation.md) | Allocating the Technical Team's agreed percentage of total company profits among its members. | draft |
 | [Readiness review](readiness-review.md) | Judges a member's readiness to advance or transfer against the published criteria, using the growth shown through mentoring. | draft |
 | [Research partnership coordination](research-partnership-coordination.md) | Working with universities and the research community on shared research questions and experiments. | draft |

@@ -82,6 +82,6 @@ Nothing.
 - `generate_agents --check`: passed
 - `generate_capability_maps --check`: passed
 - `validate_catalog`: FAILED
-- `generate_catalog_index --check`: passed
-- `validate_tools`: FAILED
+- `generate_catalog_index --check`: FAILED
+- `validate_tools`: passed
 - `generate_tools --check`: passed

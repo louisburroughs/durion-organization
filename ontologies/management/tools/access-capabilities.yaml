@@ -670,10 +670,20 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/brand-communications-steward
-- id: mgmt:access/corporate-capital-spending-planning
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/corporate-capital-item-decision-facilitation
+  label: Facilitating decisions on capital items
+  description: Reading the capital spending plan and recording the team's consensus decision on a routine capital item.
+  described: true
+  permissions:
+  - mgmt:permission/corporate-capital-spending-planning/read-capital-spending-plan
+  - mgmt:permission/corporate-capital-spending-planning/record-routine-item-decision
+  basis: contributes
+  roles:
+  - mgmt:role/management-consensus-facilitator
+- id: mgmt:access/corporate-capital-spending-plan-keeping
+  label: Keeping the corporation's own capital spending plan
+  description: Preparing cases for capital items, recording the team's decisions on routine items, putting larger items to the board and recording what the board decided.
+  described: true
   permissions:
   - mgmt:permission/corporate-capital-spending-planning/read-capital-spending-plan
   - mgmt:permission/corporate-capital-spending-planning/propose-capital-item-case
@@ -1419,6 +1429,20 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/treasurer
+- id: mgmt:access/government-inquiry-response
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/government-inquiry-response/record-inquiry
+  - mgmt:permission/government-inquiry-response/request-legal-hold
+  - mgmt:permission/government-inquiry-response/request-facts-and-records
+  - mgmt:permission/government-inquiry-response/issue-response
+  - mgmt:permission/government-inquiry-response/record-inquiry-outcome
+  - mgmt:permission/government-inquiry-response/read-inquiry
+  basis: owned_by
+  roles:
+  - mgmt:role/compliance-officer
 - id: mgmt:access/handle-personal-stakes-in-team-decisions
   label: Handle personal stakes in the Management Team's decisions
   description: Record a member's personal stake in a matter before the team, see the stakes recorded against it, and record that the member's part in the decision was handled under Governance's conflict-of-interest rule. Confidential; no AI agent.
@@ -2175,6 +2199,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/employment-and-separation-officer
+- id: mgmt:access/outside-auditor-arrangement
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/outside-auditor-arrangement/check-auditor-arranged
+  - mgmt:permission/outside-auditor-arrangement/record-auditor-selection
+  - mgmt:permission/outside-auditor-arrangement/hand-over-audit-engagement
+  - mgmt:permission/outside-auditor-arrangement/record-auditor-report
+  basis: owned_by
+  roles:
+  - mgmt:role/corporate-secretary
 - id: mgmt:access/own-deadlock-executive-decision
   label: Deciding a referred Management Team deadlock
   description: Recording the decision the CEO or the CTO takes on a deadlocked matter referred after coaching.
@@ -2746,6 +2782,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/people-and-pay-framework-steward
+- id: mgmt:access/sales-tax-oversight
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/sales-tax-oversight/record-sales-tax-check
+  - mgmt:permission/sales-tax-oversight/issue-sales-tax-difference
+  - mgmt:permission/sales-tax-oversight/list-sales-tax-checks
+  basis: owned_by
+  roles:
+  - mgmt:role/financial-controller
 - id: mgmt:access/selected-hire-hand-over
   label: Handing over the person a team has selected
   description: Passing the person a team has selected by consensus, and the published role, to the Management Team to be taken on as an employee.
@@ -2928,10 +2975,21 @@ access_capabilities:
   roles:
   - mgmt:role/well-being-and-safety-coordinator
   - mgmt:role/trade-compliance-officer
-- id: mgmt:access/supplier-invoice-processing
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/supplier-invoice-hand-off-and-follow-up
+  label: Handing off and following the corporation's supplier invoices
+  description: Hand an invoice for a corporate order to Payables, and see whether invoices for the corporation's orders are matched or need attention.
+  described: true
+  permissions:
+  - mgmt:permission/supplier-invoice-processing/record-supplier-invoice
+  - mgmt:permission/supplier-invoice-processing/list-unmatched-invoices
+  - mgmt:permission/supplier-invoice-processing/check-invoice-match
+  basis: contributes
+  roles:
+  - mgmt:role/corporate-buyer
+- id: mgmt:access/supplier-invoice-matching
+  label: Receiving and matching supplier invoices
+  description: Record the invoices suppliers send, match them to the purchases they belong to, review the matches made automatically and take up those that did not match.
+  described: true
   permissions:
   - mgmt:permission/supplier-invoice-processing/record-supplier-invoice
   - mgmt:permission/supplier-invoice-processing/record-invoice-match
@@ -3524,6 +3582,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/workplace-technology-administrator
+- id: mgmt:access/workplace-service-management
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/workplace-service-management/read-support-performance
+  - mgmt:permission/workplace-service-management/propose-support-offering
+  - mgmt:permission/workplace-service-management/approve-support-offering
+  - mgmt:permission/workplace-service-management/decline-support-offering
+  - mgmt:permission/workplace-service-management/read-support-offering
+  basis: owned_by
+  roles:
+  - mgmt:role/workplace-support-agent
 - id: mgmt:access/workplace-support
   label: Resolve workplace support requests
   description: The work of taking up a person's support request, resolving it or passing it on, recording the resolution and reviewing afterwards what was resolved without a person.

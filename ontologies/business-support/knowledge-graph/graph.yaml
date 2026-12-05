@@ -372,6 +372,7 @@ nodes:
       mode_reason: "The financial effect of a credit or refund within the limit is largely computed, and the team decides; a role reviews outcomes afterwards."
 
   # Capabilities of Contract support
+    sources: ["bss:catalog/capability/credit-and-refund-advice", "bss:catalog/contract/credit-and-refund-advice"]
   - id: bss:capability/contract-drafting
     type: Capability
     label: "Contract drafting"
@@ -681,6 +682,7 @@ nodes:
       mode: human-only
       provider: in-house
       mode_reason: "A last step before escalation, it depends on trust, judgement and confidentiality that need a person."
+    sources: ["bss:catalog/capability/tmlu-commitment-mediation", "bss:catalog/contract/tmlu-commitment-mediation"]
   - id: bss:capability/unresolved-issue-handover
     type: Capability
     label: "Unresolved issue handover"
@@ -836,6 +838,7 @@ nodes:
       mode_reason: "A person judges provider quality and fit and deals with providers; AI helps with search, comparison and adapting the material."
 
   # Capabilities of Candidate screening support
+    sources: ["bss:catalog/capability/external-training-programme-sourcing", "bss:catalog/contract/external-training-programme-sourcing"]
   - id: bss:capability/preliminary-candidate-screening
     type: Capability
     label: "Preliminary candidate screening"
@@ -1112,6 +1115,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Guidance on measures and review cadence is repeatable; AI tailors it and tracking against agreed measures can be programmed."
+    sources: ["bss:catalog/capability/vendor-performance-review-guidance", "bss:catalog/contract/vendor-performance-review-guidance"]
   - id: bss:capability/renewal-and-exit-advice
     type: Capability
     label: "Renewal and exit advice"
@@ -1329,6 +1333,7 @@ nodes:
       mode_reason: "AI can search and assemble the records; a role approves each hand-over because of confidentiality and legal exposure."
 
   # Capabilities of Security policy & risk
+    sources: ["bss:catalog/capability/records-production", "bss:catalog/contract/records-production"]
   - id: bss:capability/security-policy-and-standards
     type: Capability
     label: "Security policy and standards"
@@ -9024,6 +9029,81 @@ nodes:
       status: draft
       glossary: bss:catalog/glossary
     sources: ["bss:catalog/glossary"]
+  - id: bss:specification/vendor-performance-review-guidance
+    type: Document
+    label: "Vendor performance review guidance (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/vendor-performance-review-guidance"]
+  - id: bss:specification/credit-and-refund-advice
+    type: Document
+    label: "Credit and refund advice (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/credit-and-refund-advice"]
+  - id: bss:specification/external-training-programme-sourcing
+    type: Document
+    label: "External training programme sourcing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/external-training-programme-sourcing"]
+  - id: bss:specification/records-production
+    type: Document
+    label: "Records production (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/records-production"]
+  - id: bss:specification/tmlu-commitment-mediation
+    type: Document
+    label: "TMLU commitment conflict coaching (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/tmlu-commitment-mediation"]
+  - id: bss:contract/credit-and-refund-advice
+    type: Document
+    label: "Credit and refund advice: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/credit-and-refund-advice"]
+  - id: bss:contract/external-training-programme-sourcing
+    type: Document
+    label: "External training programme sourcing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/external-training-programme-sourcing"]
+  - id: bss:contract/records-production
+    type: Document
+    label: "Records production: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/records-production"]
+  - id: bss:contract/tmlu-commitment-mediation
+    type: Document
+    label: "TMLU commitment conflict coaching: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/tmlu-commitment-mediation"]
+  - id: bss:contract/vendor-performance-review-guidance
+    type: Document
+    label: "Vendor performance review guidance: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/vendor-performance-review-guidance"]
 
 edges:
   - from: bss:domain/service-management
@@ -23402,3 +23482,75 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
+  - from: bss:capability/records-production
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: bss:capability/records-production
+    to: bss:policy/access-follows-access-policy
+    type: governed_by
+  - from: bss:capability/records-production
+    to: bss:policy/who-may-request-a-legal-hold
+    type: governed_by
+  - from: bss:capability/records-production
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: bss:capability/records-production
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: bss:capability/tmlu-commitment-mediation
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: bss:capability/tmlu-commitment-mediation
+    to: bss:policy/tmlu-facilitation-holds-no-tmlu-record
+    type: governed_by
+  - from: bss:capability/tmlu-commitment-mediation
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: bss:capability/vendor-performance-review-guidance
+    to: bss:policy/procurement-advice-is-advisory
+    type: governed_by
+  - from: bss:capability/vendor-performance-review-guidance
+    to: bss:policy/legal-advice-from-third-party-expert-service
+    type: governed_by
+  - from: bss:capability/vendor-performance-review-guidance
+    to: bss:specification/vendor-performance-review-guidance
+    type: documented_by
+  - from: bss:capability/credit-and-refund-advice
+    to: bss:policy/financial-advice-is-advisory
+    type: governed_by
+  - from: bss:capability/credit-and-refund-advice
+    to: bss:policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
+    type: governed_by
+  - from: bss:capability/credit-and-refund-advice
+    to: bss:specification/credit-and-refund-advice
+    type: documented_by
+  - from: bss:capability/external-training-programme-sourcing
+    to: bss:policy/people-practice-materials-follow-management-frameworks
+    type: governed_by
+  - from: bss:capability/external-training-programme-sourcing
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: bss:capability/external-training-programme-sourcing
+    to: bss:specification/external-training-programme-sourcing
+    type: documented_by
+  - from: bss:capability/records-production
+    to: bss:specification/records-production
+    type: documented_by
+  - from: bss:capability/tmlu-commitment-mediation
+    to: bss:specification/tmlu-commitment-mediation
+    type: documented_by
+  - from: bss:capability/credit-and-refund-advice
+    to: bss:contract/credit-and-refund-advice
+    type: documented_by
+  - from: bss:capability/external-training-programme-sourcing
+    to: bss:contract/external-training-programme-sourcing
+    type: documented_by
+  - from: bss:capability/records-production
+    to: bss:contract/records-production
+    type: documented_by
+  - from: bss:capability/tmlu-commitment-mediation
+    to: bss:contract/tmlu-commitment-mediation
+    type: documented_by
+  - from: bss:capability/vendor-performance-review-guidance
+    to: bss:contract/vendor-performance-review-guidance
+    type: documented_by

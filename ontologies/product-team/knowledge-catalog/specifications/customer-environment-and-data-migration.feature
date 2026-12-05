@@ -1,0 +1,41 @@
+# id: pt:catalog/specification/customer-environment-and-data-migration
+# status: draft
+# steward: TBD
+# capability: pt:capability/customer-environment-and-data-migration
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; bss:catalog/policy/access-follows-access-policy
+# Roles are candidates from the Product Team graph. No times or thresholds are stated because none is recorded.
+# The approval by the Delivery engineer rests on the graph's candidate mode (AI-led and human-approved) and its reason.
+# Not specified because undecided: what the capability does when a team vendor is exited (pt:journey/team-vendor-exit,
+#          stage 4); the data handling rules for migrated customer data; a failed or partial migration; a customer
+#          that does not accept the setup; whether customer user accounts fall under Identity & access management.
+Feature: Customer environment and data migration
+  Setting up a new customer's environment in the product and migrating the
+  customer's data into it as part of customer-specific setup.
+
+  # Journey: pt:journey/customer-environment-setup, stages 1 to 3 and 6. Context map: Customer onboarding & education to DevOps.
+  Scenario: A new customer's environment is set up, its data migrated and the result handed back for acceptance
+    Given Customer onboarding has stated the customer-specific setup a new customer needs
+    When the customer's environment is set up and the customer's data is migrated into it
+    And the Delivery engineer approves the result
+    Then the environment with the migrated data is handed back to Customer onboarding for the customer's acceptance
+
+  # Graph, mode reason: "a role approves the result because each customer's data differs".
+  Scenario: A migration result is not handed back until the Delivery engineer has approved it
+    Given a customer's environment has been set up and its data migrated
+    And the Delivery engineer has not approved the result
+    Then the environment is not handed back for the customer's acceptance
+    When the Delivery engineer declines the result
+    Then the result does not stand and nothing is handed back
+
+  # Decisions from review: "Where does customer-specific setup sit when a new customer starts?"
+  Scenario: The setup is led, and accepted by the customer, in Customer onboarding and not here
+    Given a customer's environment with its migrated data has been handed back
+    Then the customer's acceptance of the setup is led by the Onboarding specialist
+    And Customer environment and data migration records no acceptance by the customer
+    And the integrations the customer needs are built in Product engineering
+
+  # Rule: bss policies/access-follows-access-policy. Journey: pt:journey/customer-environment-setup, stage 2.
+  Scenario: Access to a customer's environment is not granted here
+    Given a customer's environment has been set up
+    When access to it is needed
+    Then no access is granted within Customer environment and data migration

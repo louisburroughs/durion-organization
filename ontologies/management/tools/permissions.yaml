@@ -1104,8 +1104,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the corporation's own planned capital items and whether each is decided inside the team, put to the board, approved or not approved.
+  described: true
 - id: mgmt:permission/corporate-capital-spending-planning/propose-capital-item-case
   capability: mgmt:capability/corporate-capital-spending-planning
   kind: command
@@ -1114,8 +1114,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Prepare the case for a capital item the corporation needs for itself and place it in the capital spending plan; it decides nothing.
+  described: true
 - id: mgmt:permission/corporate-capital-spending-planning/record-routine-item-decision
   capability: mgmt:capability/corporate-capital-spending-planning
   kind: command
@@ -1124,8 +1124,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record what the Management Team decided on a routine capital item and pass an agreed item on to be bought.
+  described: true
 - id: mgmt:permission/corporate-capital-spending-planning/request-board-approval
   capability: mgmt:capability/corporate-capital-spending-planning
   kind: command
@@ -1134,8 +1134,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Put a larger capital item, with its case, forward for the board's approval.
+  described: true
 - id: mgmt:permission/corporate-capital-spending-planning/record-board-outcome
   capability: mgmt:capability/corporate-capital-spending-planning
   kind: command
@@ -1144,8 +1144,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record the board's decision on a larger capital item as the board gave it and pass an approved item on to be bought.
+  described: true
 - id: mgmt:permission/corporate-communications/propose-communication
   capability: mgmt:capability/corporate-communications
   kind: command
@@ -2246,6 +2246,66 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see, inside Finance & Investor Relations, how much of each funding envelope a product and team has used and the results against it for a closed period. No personal data.
   described: true
+- id: mgmt:permission/government-inquiry-response/record-inquiry
+  capability: mgmt:capability/government-inquiry-response
+  kind: command
+  operations:
+  - mgmt:operation/government-inquiry-response/record-inquiry
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/government-inquiry-response/request-legal-hold
+  capability: mgmt:capability/government-inquiry-response
+  kind: command
+  operations:
+  - mgmt:operation/government-inquiry-response/request-legal-hold
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/government-inquiry-response/request-facts-and-records
+  capability: mgmt:capability/government-inquiry-response
+  kind: command
+  operations:
+  - mgmt:operation/government-inquiry-response/request-facts-and-records
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/government-inquiry-response/issue-response
+  capability: mgmt:capability/government-inquiry-response
+  kind: command
+  operations:
+  - mgmt:operation/government-inquiry-response/issue-response
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/government-inquiry-response/record-inquiry-outcome
+  capability: mgmt:capability/government-inquiry-response
+  kind: command
+  operations:
+  - mgmt:operation/government-inquiry-response/record-inquiry-outcome
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/government-inquiry-response/read-inquiry
+  capability: mgmt:capability/government-inquiry-response
+  kind: query
+  operations:
+  - mgmt:operation/government-inquiry-response/read-inquiry
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/hiring-procedures/read-hiring-procedures
   capability: mgmt:capability/hiring-procedures
   kind: query
@@ -3366,6 +3426,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder record what the outplacement provider reports back about one departing employee.
   described: true
+- id: mgmt:permission/outside-auditor-arrangement/check-auditor-arranged
+  capability: mgmt:capability/outside-auditor-arrangement
+  kind: query
+  operations:
+  - mgmt:operation/outside-auditor-arrangement/check-auditor-arranged
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/outside-auditor-arrangement/record-auditor-selection
+  capability: mgmt:capability/outside-auditor-arrangement
+  kind: command
+  operations:
+  - mgmt:operation/outside-auditor-arrangement/record-auditor-selection
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/outside-auditor-arrangement/hand-over-audit-engagement
+  capability: mgmt:capability/outside-auditor-arrangement
+  kind: command
+  operations:
+  - mgmt:operation/outside-auditor-arrangement/hand-over-audit-engagement
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/outside-auditor-arrangement/record-auditor-report
+  capability: mgmt:capability/outside-auditor-arrangement
+  kind: command
+  operations:
+  - mgmt:operation/outside-auditor-arrangement/record-auditor-report
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/own-deadlock-handling/record-deadlock
   capability: mgmt:capability/own-deadlock-handling
   kind: command
@@ -4386,6 +4486,36 @@ permissions:
   ai_agent: none
   description: May approve or decline drafted competencies, so that they stand as what the role requires. A person only; never an AI agent.
   described: true
+- id: mgmt:permission/sales-tax-oversight/record-sales-tax-check
+  capability: mgmt:capability/sales-tax-oversight
+  kind: command
+  operations:
+  - mgmt:operation/sales-tax-oversight/record-sales-tax-check
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/sales-tax-oversight/issue-sales-tax-difference
+  capability: mgmt:capability/sales-tax-oversight
+  kind: command
+  operations:
+  - mgmt:operation/sales-tax-oversight/issue-sales-tax-difference
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/sales-tax-oversight/list-sales-tax-checks
+  capability: mgmt:capability/sales-tax-oversight
+  kind: query
+  operations:
+  - mgmt:operation/sales-tax-oversight/list-sales-tax-checks
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/sanctions-and-export-screening/record-party-screening
   capability: mgmt:capability/sanctions-and-export-screening
   kind: command
@@ -4664,8 +4794,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder record that a supplier's invoice has been received; a supplier may be an individual.
+  described: true
 - id: mgmt:permission/supplier-invoice-processing/record-invoice-match
   capability: mgmt:capability/supplier-invoice-processing
   kind: command
@@ -4674,8 +4804,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder match a supplier's invoice to the purchase it belongs to; it pays nobody and changes no order.
+  described: true
 - id: mgmt:permission/supplier-invoice-processing/list-unmatched-invoices
   capability: mgmt:capability/supplier-invoice-processing
   kind: query
@@ -4684,8 +4814,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder see the supplier invoices that could not be matched to a purchase and need a person.
+  described: true
 - id: mgmt:permission/supplier-invoice-processing/check-invoice-match
   capability: mgmt:capability/supplier-invoice-processing
   kind: query
@@ -4694,8 +4824,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder see whether a supplier's invoice has been received and matched.
+  described: true
 - id: mgmt:permission/supplier-payment/record-payment-due
   capability: mgmt:capability/supplier-payment
   kind: command
@@ -5606,6 +5736,56 @@ permissions:
   ai_agent: with_person
   description: See health and safety trends in aggregate, with nothing about any one person.
   described: true
+- id: mgmt:permission/workplace-service-management/read-support-performance
+  capability: mgmt:capability/workplace-service-management
+  kind: query
+  operations:
+  - mgmt:operation/workplace-service-management/read-support-performance
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/workplace-service-management/propose-support-offering
+  capability: mgmt:capability/workplace-service-management
+  kind: command
+  operations:
+  - mgmt:operation/workplace-service-management/propose-support-offering
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/workplace-service-management/approve-support-offering
+  capability: mgmt:capability/workplace-service-management
+  kind: command
+  operations:
+  - mgmt:operation/workplace-service-management/approve-support-offering
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/workplace-service-management/decline-support-offering
+  capability: mgmt:capability/workplace-service-management
+  kind: command
+  operations:
+  - mgmt:operation/workplace-service-management/decline-support-offering
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/workplace-service-management/read-support-offering
+  capability: mgmt:capability/workplace-service-management
+  kind: query
+  operations:
+  - mgmt:operation/workplace-service-management/read-support-offering
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/workplace-technology-planning/propose-system-requirements
   capability: mgmt:capability/workplace-technology-planning
   kind: command

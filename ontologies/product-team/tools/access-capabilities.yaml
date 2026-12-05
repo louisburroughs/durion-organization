@@ -223,6 +223,16 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/team-finance-steward
+- id: pt:access/commercial-results-reporting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/commercial-results-reporting/record-commercial-results-report
+  - pt:permission/commercial-results-reporting/read-commercial-results-report
+  basis: owned_by
+  roles:
+  - pt:role/business-analyst
 - id: pt:access/commitment-match-consultation
   label: Consulting the matches of work to commitments
   description: See which planned work is matched to which member's commitment, to keep the map of who holds which responsibility current.
@@ -547,6 +557,17 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/membership-coordinator
+- id: pt:access/innovation-sharing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/innovation-sharing/propose-innovation-write-up
+  - pt:permission/innovation-sharing/approve-innovation-write-up
+  - pt:permission/innovation-sharing/read-innovation-sharing
+  basis: owned_by
+  roles:
+  - pt:role/innovation-liaison
 - id: pt:access/keep-the-team-vendor-record
   label: Keep the team vendor record
   description: File signed vendor contracts, approve or decline drafted entries, read the team's vendors and dispose of records under the retention rules.
@@ -1184,6 +1205,18 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/team-finance-steward
+- id: pt:access/reliability-monitoring
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/reliability-monitoring/record-reliability-measurement
+  - pt:permission/reliability-monitoring/record-detected-degradation
+  - pt:permission/reliability-monitoring/record-reliability-review
+  - pt:permission/reliability-monitoring/read-reliability-record
+  basis: owned_by
+  roles:
+  - pt:role/site-reliability-engineer
 - id: pt:access/renewal-and-expansion-register-entries
   label: Bringing renewals and expansions to the register
   description: Prepare register entries for renewed or expanded contracts for the Account executive to confirm, read entries and promised service levels for account reviews, and read the terms agreed for a renewal.
@@ -1381,6 +1414,18 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/membership-coordinator
+- id: pt:access/service-credit-and-refund-decisions
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/service-credit-and-refund-decisions/propose-credit-or-refund-decision
+  - pt:permission/service-credit-and-refund-decisions/approve-credit-or-refund-decision
+  - pt:permission/service-credit-and-refund-decisions/decline-credit-or-refund-recommendation
+  - pt:permission/service-credit-and-refund-decisions/read-credit-or-refund-case
+  basis: owned_by
+  roles:
+  - pt:role/customer-success-partner
 - id: pt:access/set-a-purchase-need-against-the-budget
   label: Set a purchase need against the budget
   description: Read the budget comparison, state a need for a purchase the budget may not cover and check it against what remains.
@@ -1906,6 +1951,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/venture-proposer
+- id: pt:access/work-planning
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/work-planning/read-planned-work
+  - pt:permission/work-planning/propose-work-plan
+  - pt:permission/work-planning/approve-work-plan
+  basis: owned_by
+  roles:
+  - pt:role/work-coordinator
 - id: pt:access/work-to-commitment-matching
   label: Matching the team's planned work to members' commitments
   description: Prepare, confirm and consult the matches between the team's planned work and what members have committed to, without changing any TMLU or allocation.

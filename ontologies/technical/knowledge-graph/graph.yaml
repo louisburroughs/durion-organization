@@ -170,6 +170,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Understanding a Product Team's innovation depends on conversation and trust with that team; AI helps record and investigate it."
+    sources: ["tech:catalog/capability/product-team-innovation-intake", "tech:catalog/contract/product-team-innovation-intake"]
   - id: tech:capability/research-partnership-coordination
     type: Capability
     label: "Research partnership coordination"
@@ -882,6 +883,7 @@ nodes:
       mode_reason: "Watching provider announcements and notifying dependent teams is routine within set limits; a role reviews missed or false alerts afterwards."
 
   # Capabilities of Reference architectures & patterns
+    sources: ["tech:catalog/capability/model-provider-watch"]
   - id: tech:capability/reference-architecture-publication
     type: Capability
     label: "Reference architecture publication"
@@ -1055,6 +1057,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Agents can make changes and pipelines can version and build; a role approves each release because products embed it."
+    sources: ["tech:catalog/capability/component-maintenance-and-release"]
   - id: tech:capability/standard-billing-integration
     type: Capability
     label: "Standard billing integration"
@@ -6382,6 +6385,36 @@ nodes:
       status: draft
       glossary: tech:catalog/glossary
     sources: ["tech:catalog/glossary"]
+  - id: tech:policy/model-providers-watched-in-automation-agent-tooling
+    type: Rule
+    label: "AI model providers are watched in Automation & agent tooling, which tells the teams; each Product Team reports its own agents' risk"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["tech:catalog/policy/model-providers-watched-in-automation-agent-tooling"]
+  - id: tech:specification/component-maintenance-and-release
+    type: Document
+    label: "Component maintenance and release (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/component-maintenance-and-release"]
+  - id: tech:specification/product-team-innovation-intake
+    type: Document
+    label: "Product Team innovation intake (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/product-team-innovation-intake"]
+  - id: tech:contract/product-team-innovation-intake
+    type: Document
+    label: "Product Team innovation intake: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/product-team-innovation-intake"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -16869,3 +16902,36 @@ edges:
     props:
       basis: "ontologies/technical/knowledge-catalog/contracts/team-risk-reporting.md (Related capabilities); mgmt:journey/enterprise-risk-reporting-cycle stages 1 and 2"
       note: "Stage 1 (collection of risk reports) before stage 2 (translation into the taxonomy); the reported risk is what the register takes in. Not triggers or requires: no context-map row carries the report and the register draws from every domain and team."
+  - from: tech:capability/model-provider-watch
+    to: tech:policy/model-providers-watched-in-automation-agent-tooling
+    type: governed_by
+  - from: tech:subdomain/automation-agent-tooling
+    to: tech:policy/model-providers-watched-in-automation-agent-tooling
+    type: governed_by
+  - from: tech:capability/component-maintenance-and-release
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/component-maintenance-and-release
+    to: tech:policy/one-standard-billing-service-for-every-product
+    type: governed_by
+  - from: tech:capability/component-maintenance-and-release
+    to: tech:specification/component-maintenance-and-release
+    type: documented_by
+  - from: tech:capability/model-provider-watch
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/product-team-innovation-intake
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/product-team-innovation-intake
+    to: mgmt:policy/ip-assignment-reserved-to-the-management-team
+    type: governed_by
+  - from: tech:capability/product-team-innovation-intake
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/product-team-innovation-intake
+    to: tech:specification/product-team-innovation-intake
+    type: documented_by
+  - from: tech:capability/product-team-innovation-intake
+    to: tech:contract/product-team-innovation-intake
+    type: documented_by

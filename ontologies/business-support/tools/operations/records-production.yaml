@@ -1,0 +1,168 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/records-production, for one journey only:
+# responding to a government inquiry or audit (mgmt:journey/government-inquiry-response, stage 3).
+#
+# Kept visible: a production request from Compliance is an input fact, not a command
+# Compliance must have approved. The Records manager approves each hand-over, never
+# whether Compliance may ask.
+
+id: "bss:tools/operations/records-production"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/records-production"
+contract: "bss:catalog/contract/records-production"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/records-production/propose-records-hand-over"
+    purpose: "Search the retained records and restricted repositories for the records a production request calls for and assemble a proposed hand-over."
+    kind: command
+    when_to_use: >-
+      Use it when Compliance, leading a government inquiry or audit, has asked for company
+      records. It puts forward what was found and what was not. Nothing is handed over
+      until a person approves the proposal.
+    when_not_to_use: >-
+      Do not use it to collect records from another holder on an assumed route, or to
+      reach a restricted repository without access granted in Identity & access
+      management. It does not judge what must or need not be handed over, and it places
+      and lifts no legal hold.
+    inputs:
+      - fact: "The production request"
+        from: "mgmt:role/compliance-officer"
+        personal_data: true
+        required: always
+        note: "An input fact, not a request to be approved. Personal data where it names a person whose records are called for. No context-map row carries it (contract open question 1)."
+      - fact: "That access to the restricted records is granted"
+        from: "bss:subdomain/identity-access-management"
+        personal_data: false
+        required: conditional
+        note: "When a record called for is held in a restricted repository."
+      - fact: "Advice on what must and need not be handed over"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: open
+        note: "Whether it is needed before every hand-over is not recorded (contract open question 5)."
+    outputs:
+      - fact: "The proposed hand-over"
+        to: "bss:role/records-manager"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 5, 6, 7]
+    errors:
+      - "bss.not-ready.restricted-record-access-not-granted"
+      - "bss.not-found.no-records-found-for-production-request"
+      - "bss.undecided.records-collection-from-other-holders"
+      - "bss.undecided.records-production-requester"
+    permission: "bss:permission/records-production/propose-records-hand-over"
+    callers:
+      roles:
+        - "bss:role/records-manager"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/records-manager"
+      moment: before_effect
+      what_is_approved: "The hand-over: exactly which records go to Compliance, before anything is handed over."
+    open: true
+    open_note: "Which records come through this capability, and how records held by other holders are collected, are open (contract open questions 2 and 3). What a request contains is open (6)."
+
+  - id: "bss:operation/records-production/approve-records-hand-over"
+    purpose: "Approve a proposed hand-over, so that the records are handed to Compliance and the hand-over is recorded."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has reviewed the proposed hand-over
+      against the production request.
+    when_not_to_use: >-
+      An AI agent never calls it. It hands nothing to a government agency: Compliance is
+      the single point of contact and responds to the agency. It lifts no legal hold and
+      disposes of no record. It is not a judgement of whether Compliance may ask.
+    inputs:
+      - fact: "The proposed hand-over"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: true
+        required: always
+      - fact: "The Records manager's approval of the hand-over"
+        from: "bss:role/records-manager"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The records handed over"
+        to: "mgmt:role/compliance-officer"
+        personal_data: true
+      - fact: "The record of the hand-over"
+        to: "bss:subdomain/records-management-retention"
+        personal_data: true
+    preconditions: [1, 3]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "bss.declined.records-hand-over-not-accepted"
+      - "bss.not-permitted.records-hand-over-not-to-compliance"
+      - "bss.undecided.records-production-handover-message"
+      - "bss.undecided.review-before-records-hand-over"
+    permission: "bss:permission/records-production/approve-records-hand-over"
+    callers:
+      roles:
+        - "bss:role/records-manager"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/records-manager"
+      moment: before_effect
+      what_is_approved: "The hand-over: exactly which records go to Compliance, before anything is handed over."
+    open: true
+    open_note: "No context-map row carries the records to Compliance (contract open question 1). Whether a review for personal data or legal advice must come first is open (4, 5). Whether more than this role's approval is needed is open (8)."
+
+  - id: "bss:operation/records-production/read-hand-over-record"
+    purpose: "Read the record of exactly what was handed over for a production request."
+    kind: query
+    when_to_use: >-
+      Use it to find out what was handed to Compliance for an inquiry, or whether a
+      proposed hand-over still awaits approval.
+    when_not_to_use: >-
+      It does not return the records themselves and is not a way to obtain them again.
+      It says nothing about what Compliance then sent to the agency.
+    inputs:
+      - fact: "The production request"
+        from: "mgmt:role/compliance-officer"
+        personal_data: true
+        required: always
+        note: "Names the request whose hand-over is asked about."
+    outputs:
+      - fact: "The record of the hand-over"
+        to: "bss:role/records-manager"
+        personal_data: true
+    preconditions: [4]
+    guarantees: [3]
+    errors:
+      - "bss.not-found.no-records-hand-over-recorded"
+      - "bss.not-ready.records-hand-over-not-approved"
+    permission: "bss:permission/records-production/read-hand-over-record"
+    callers:
+      roles:
+        - "bss:role/records-manager"
+        - "mgmt:role/compliance-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the requester may read the record, what it holds about a person and how long it is kept are open (contract open question 6)."
+
+events: []
+
+open_questions:
+  - "No event is defined: no context-map row and no cross-domain contract carries the production request into Records management & retention or the records out to Compliance (contract open question 1)."
+  - "No operation receives a production request as its own step: the request is an input fact to propose-records-hand-over. Whether receipt is acknowledged to the requester is not recorded."
+  - "No decline or withdraw operation is designed: a decline is the approver not approving (bss.declined.records-hand-over-not-accepted); what follows a disagreement with Compliance is open (contract open question 8)."
+  - "No operation asks for or removes the time-limited access: that is done in Identity & access management (Access provisioning, Access revocation); how it is asked for and removed for a production is open (contract open question 9)."
+  - "No operation asks another holder for records: the route is not described (contract open question 3)."
+  - "No operation records a review for personal data before a hand-over: whether one is required is open (contract open question 4)."
+  - "The outputs name Compliance because the design was written for the government inquiry journey; production for a dispute, an audit or another journey is outside it."
+  - "Facts are marked as personal data where a request, a proposed hand-over, the records or the record of a hand-over concern a person. This has not been reviewed against a privacy requirement."

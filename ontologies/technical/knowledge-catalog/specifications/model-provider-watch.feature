@@ -1,0 +1,46 @@
+# id: tech:catalog/specification/model-provider-watch
+# status: draft
+# steward: TBD
+# capability: tech:capability/model-provider-watch
+# sources: ontologies/technical/domain-models/domain-map.md (Automation & agent tooling; Decisions from review,
+#          "Who watches the risk from AI agents and from the AI model providers they depend on?"; scope
+#          decision "Production operations"),
+#          ontologies/technical/domain-models/context-map.md (Product Teams, "Notice when an AI model provider
+#          changes a model or ends support"),
+#          ontologies/product-team/domain-models/context-map.md (Technical Team, Product engineering),
+#          ontologies/technical/domain-models/journey-map.md (Notice of a model change or end of support),
+#          ontologies/product-team/domain-models/journey-map.md (Exiting or replacing a team vendor)
+# rules: tech:catalog/policy/model-providers-watched-in-automation-agent-tooling
+# Not covered, because undecided: how it is known which team depends on which model beyond the register of
+# adopted integrations; whether the notice also reaches Purchasing & outside services for a vendor exit; the
+# limits within which notice is given unattended; how soon a team is told and whether migration guidance is
+# part of the notice; what follows a missed or false alert found at the review; receivers outside Product
+# engineering; what happens when a provider's announcements cannot be read.
+# See Open questions in capabilities/model-provider-watch.md.
+Feature: Model provider watch
+
+  Scenario: A team known to depend on a model is told when the provider announces that the model is ending
+    Given an AI model provider has announced the end of support of a model
+    And a Product Team is known to depend on that model
+    When the provider's announcement is detected
+    Then the Product Team is given a model change notice, in Product engineering
+    And the notice says which model is affected and what the provider announced
+
+  Scenario: Notice is given without waiting for a person, and the Model provider watcher reviews afterwards
+    Given an AI model provider has announced a change to a model
+    And a Product Team is known to depend on that model
+    When the model change notice is given to the Product Team
+    Then no person's approval was waited for
+    And the Model provider watcher can review afterwards which announcements were detected and which notices were given
+
+  Scenario: A notice changes nothing in a product and decides nothing for the team
+    Given a Product Team has been given a model change notice
+    When the Product Team considers the notice
+    Then nothing in the product has been changed by the notice
+    And whether to adapt the product, replace the model or exit the provider is decided by the Product Team
+
+  Scenario: A notice does not replace the Product Team's own report of its agents' risk
+    Given a Product Team has been given a model change notice
+    When the risk of the Product Team's AI agents is reported to Enterprise risk
+    Then the report is the Product Team's own
+    And the model provider watch has reported no Product Team's agent risk in its place

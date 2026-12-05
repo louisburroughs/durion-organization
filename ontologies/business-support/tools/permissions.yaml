@@ -656,6 +656,36 @@ permissions:
   ai_agent: unattended
   description: May read the reviewed cost driver analysis of a product, to ground pricing, expense or budget advice.
   described: true
+- id: bss:permission/credit-and-refund-advice/issue-financial-effect-advice
+  capability: bss:capability/credit-and-refund-advice
+  kind: command
+  operations:
+  - bss:operation/credit-and-refund-advice/issue-financial-effect-advice
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/credit-and-refund-advice/read-financial-effect-advice
+  capability: bss:capability/credit-and-refund-advice
+  kind: query
+  operations:
+  - bss:operation/credit-and-refund-advice/read-financial-effect-advice
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/credit-and-refund-advice/list-financial-effect-advice
+  capability: bss:capability/credit-and-refund-advice
+  kind: query
+  operations:
+  - bss:operation/credit-and-refund-advice/list-financial-effect-advice
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/data-protection-impact-checks/propose-privacy-check-result
   capability: bss:capability/data-protection-impact-checks
   kind: command
@@ -956,6 +986,56 @@ permissions:
   ai_agent: with_person
   description: Lets the Self-management coach and the Business Support work coordinator see whether a need was handed to an outside provider and whether coaching was given; it shows nothing that was said.
   described: true
+- id: bss:permission/external-training-programme-sourcing/record-training-gap
+  capability: bss:capability/external-training-programme-sourcing
+  kind: command
+  operations:
+  - bss:operation/external-training-programme-sourcing/record-training-gap
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/external-training-programme-sourcing/record-provider-comparison
+  capability: bss:capability/external-training-programme-sourcing
+  kind: command
+  operations:
+  - bss:operation/external-training-programme-sourcing/record-provider-comparison
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/external-training-programme-sourcing/record-fit-judgment
+  capability: bss:capability/external-training-programme-sourcing
+  kind: command
+  operations:
+  - bss:operation/external-training-programme-sourcing/record-fit-judgment
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/external-training-programme-sourcing/propose-adapted-programme
+  capability: bss:capability/external-training-programme-sourcing
+  kind: command
+  operations:
+  - bss:operation/external-training-programme-sourcing/propose-adapted-programme
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/external-training-programme-sourcing/list-outside-programmes
+  capability: bss:capability/external-training-programme-sourcing
+  kind: query
+  operations:
+  - bss:operation/external-training-programme-sourcing/list-outside-programmes
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: bss:permission/funding-and-phasing-options/propose-alternatives
   capability: bss:capability/funding-and-phasing-options
   kind: command
@@ -1976,6 +2056,36 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read the evidence that records of a kind were disposed of (kinds of record, not their content).
   described: true
+- id: bss:permission/records-production/propose-records-hand-over
+  capability: bss:capability/records-production
+  kind: command
+  operations:
+  - bss:operation/records-production/propose-records-hand-over
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/records-production/approve-records-hand-over
+  capability: bss:capability/records-production
+  kind: command
+  operations:
+  - bss:operation/records-production/approve-records-hand-over
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/records-production/read-hand-over-record
+  capability: bss:capability/records-production
+  kind: query
+  operations:
+  - bss:operation/records-production/read-hand-over-record
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/recruiting-partner-engagement-support/request-engagement-support
   capability: bss:capability/recruiting-partner-engagement-support
   kind: command
@@ -2946,6 +3056,36 @@ permissions:
   ai_agent: none
   description: Approve a drafted or revised work plan so that it becomes the Business Support Team's current plan.
   described: true
+- id: bss:permission/tmlu-commitment-mediation/request-commitment-conflict-coaching
+  capability: bss:capability/tmlu-commitment-mediation
+  kind: command
+  operations:
+  - bss:operation/tmlu-commitment-mediation/request-commitment-conflict-coaching
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/tmlu-commitment-mediation/record-commitment-conflict-coaching-given
+  capability: bss:capability/tmlu-commitment-mediation
+  kind: command
+  operations:
+  - bss:operation/tmlu-commitment-mediation/record-commitment-conflict-coaching-given
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/tmlu-commitment-mediation/read-commitment-conflict-coaching-status
+  capability: bss:capability/tmlu-commitment-mediation
+  kind: query
+  operations:
+  - bss:operation/tmlu-commitment-mediation/read-commitment-conflict-coaching-status
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/tmlu-commitment-negotiation-support/request-facilitation
   capability: bss:capability/tmlu-commitment-negotiation-support
   kind: command
@@ -3266,6 +3406,26 @@ permissions:
   ai_agent: unattended
   description: 'See the Business Support Team''s vacancy: its published role, its approved role description and whether it is opened. Holds nothing about candidates.'
   described: true
+- id: bss:permission/vendor-performance-review-guidance/issue-vendor-performance-review-guidance
+  capability: bss:capability/vendor-performance-review-guidance
+  kind: command
+  operations:
+  - bss:operation/vendor-performance-review-guidance/issue-vendor-performance-review-guidance
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/vendor-performance-review-guidance/list-vendor-performance-review-guidance
+  capability: bss:capability/vendor-performance-review-guidance
+  kind: query
+  operations:
+  - bss:operation/vendor-performance-review-guidance/list-vendor-performance-review-guidance
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/vendor-security-requirements-guidance/read-applicable-vendor-security-requirements
   capability: bss:capability/vendor-security-requirements-guidance
   kind: query

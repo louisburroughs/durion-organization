@@ -145,6 +145,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/work-coordinator
+- id: tech:access/component-maintenance-and-release
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/component-maintenance-and-release/propose-component-release
+  - tech:permission/component-maintenance-and-release/approve-component-release
+  - tech:permission/component-maintenance-and-release/decline-component-release
+  - tech:permission/component-maintenance-and-release/publish-component-release
+  - tech:permission/component-maintenance-and-release/read-component-release
+  basis: owned_by
+  roles:
+  - tech:role/component-maintainer
 - id: tech:access/conduct-and-conflict-of-interest-recording
   label: Record declared interests in a team decision
   description: Read the code and the rule Governance sets, record that a member has declared an interest or stood aside in a matter the Technical Team is deciding, and see the declarations for that matter. Touches personal data about members and, in hiring, may bear on a candidate. No AI agent may hold it.
@@ -394,6 +407,18 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/work-coordinator
+- id: tech:access/product-team-innovation-intake
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/product-team-innovation-intake/record-innovation-received
+  - tech:permission/product-team-innovation-intake/record-early-generalization-view
+  - tech:permission/product-team-innovation-intake/read-received-innovation
+  - tech:permission/product-team-innovation-intake/list-received-innovations
+  basis: owned_by
+  roles:
+  - tech:role/technology-researcher
 - id: tech:access/profit-share-allocation-consensus-facilitation
   label: Facilitating the team's consensus on the allocation
   description: 'The work of the role that facilitates the team''s consensus on the allocation: seeing where the allocation stands and recording that the members have agreed it.'

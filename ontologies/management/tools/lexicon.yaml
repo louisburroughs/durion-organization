@@ -446,10 +446,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/capital-need
+  terms:
+    en:
+    - Capital need
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/capital-plan
   terms:
     en:
     - Capital plan
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/capital-spending-plan
+  terms:
+    en:
+    - Capital spending plan
   capabilities: []
   rules: []
   operations: []
@@ -1783,6 +1801,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/larger-item
+  terms:
+    en:
+    - Larger item
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/leave-entitlement
   terms:
     en:
@@ -1950,6 +1977,15 @@ entries:
   terms:
     en:
     - Membership need
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/mismatched-invoice
+  terms:
+    en:
+    - Mismatched invoice
   capabilities: []
   rules: []
   operations: []
@@ -3104,6 +3140,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/routine-item
+  terms:
+    en:
+    - Routine item
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/rules-in-force
   terms:
     en:
@@ -3377,6 +3422,15 @@ entries:
   terms:
     en:
     - Supplier risk position
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/supplier-s-invoice
+  terms:
+    en:
+    - Supplier's invoice
   capabilities: []
   rules: []
   operations: []

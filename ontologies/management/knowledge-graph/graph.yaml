@@ -868,6 +868,7 @@ nodes:
       mode: ai-assisted
       provider: third-party
       mode_reason: "The audit needs independent outside expertise; a Durion role holder selects and engages the auditor and works with them, with AI help."
+    sources: ["mgmt:catalog/capability/outside-auditor-arrangement", "mgmt:catalog/contract/outside-auditor-arrangement"]
   - id: mgmt:capability/management-member-complaint-intake
     type: Capability
     label: "Management member complaint intake"
@@ -1253,6 +1254,7 @@ nodes:
       mode_secondary: [human-only]
       provider: in-house
       mode_reason: "The single point of contact must be an accountable person dealing with officials; AI helps gather records and draft responses."
+    sources: ["mgmt:catalog/capability/government-inquiry-response"]
   - id: mgmt:capability/health-and-safety-obligation-tracking
     type: Capability
     label: "Health and safety obligation tracking"
@@ -1776,6 +1778,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Reconciling the provider's sales tax figures to the books is a rule; AI flags differences for periodic review."
+    sources: ["mgmt:catalog/capability/sales-tax-oversight", "mgmt:catalog/contract/sales-tax-oversight"]
   - id: mgmt:capability/tax-planning
     type: Capability
     label: "Tax planning"
@@ -2010,6 +2013,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI can design the support offer and performance and cost are measured by rule; a role holder approves how support is offered."
+    sources: ["mgmt:catalog/capability/workplace-service-management", "mgmt:catalog/contract/workplace-service-management"]
   - id: mgmt:capability/equipment-disposal
     type: Capability
     label: "Equipment disposal"
@@ -12059,6 +12063,116 @@ nodes:
       status: draft
       glossary: mgmt:catalog/glossary
     sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/supplier-s-invoice
+    type: Concept
+    label: "Supplier's invoice"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/mismatched-invoice
+    type: Concept
+    label: "Mismatched invoice"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/capital-spending-plan
+    type: Concept
+    label: "Capital spending plan"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/routine-item
+    type: Concept
+    label: "Routine item"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/larger-item
+    type: Concept
+    label: "Larger item"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/capital-need
+    type: Concept
+    label: "Capital need"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:policy/outside-audit-arranged-in-governance
+    type: Rule
+    label: "The outside audit is arranged in Governance, and the auditor reports to the board"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/outside-audit-arranged-in-governance"]
+  - id: mgmt:specification/workplace-service-management
+    type: Document
+    label: "Workplace service management (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/workplace-service-management"]
+  - id: mgmt:policy/compliance-leads-every-government-inquiry
+    type: Rule
+    label: "Compliance leads every government inquiry or audit as the single point of contact"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/compliance-leads-every-government-inquiry"]
+  - id: mgmt:specification/government-inquiry-response
+    type: Document
+    label: "Government inquiry response (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/government-inquiry-response"]
+  - id: mgmt:specification/outside-auditor-arrangement
+    type: Document
+    label: "Outside auditor arrangement (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/outside-auditor-arrangement"]
+  - id: mgmt:specification/sales-tax-oversight
+    type: Document
+    label: "Sales tax oversight (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/sales-tax-oversight"]
+  - id: mgmt:contract/outside-auditor-arrangement
+    type: Document
+    label: "Outside auditor arrangement: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/outside-auditor-arrangement"]
+  - id: mgmt:contract/sales-tax-oversight
+    type: Document
+    label: "Sales tax oversight: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/sales-tax-oversight"]
+  - id: mgmt:contract/workplace-service-management
+    type: Document
+    label: "Workplace service management: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/workplace-service-management"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -31681,3 +31795,114 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md (Deciding the succession, transfer or retirement of a product); mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team"
       note: "Stage 2 before stage 4. Not requires: off-boarding's precondition 1 also holds for a cancellation or non-renewal."
+  - from: mgmt:capability/supplier-invoice-processing
+    to: mgmt:capability/corporate-purchasing
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/procurement-to-payables-purchases-for-payment.md"
+      note: "An invoice of the corporation can be matched only to a purchase corporate purchasing passed on for payment (precondition 2; its guarantee 3); stage 4 to stage 6."
+  - from: mgmt:capability/supplier-payment
+    to: mgmt:capability/supplier-invoice-processing
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/supplier-payment.md precondition 2"
+      note: "Supplier payment's precondition 2 (the invoice has been matched) holds only because of this capability's guarantee 1; both in stage 6."
+  - from: mgmt:capability/workplace-asset-register
+    to: mgmt:capability/supplier-invoice-processing
+    type: precedes
+    props:
+      basis: "Management journey map, Buying for the corporation"
+      note: "Order only: stage 5 before stage 6; whether receipt is a condition of the match is open."
+  - from: mgmt:capability/renewal-and-licence-tracking
+    to: mgmt:capability/supplier-invoice-processing
+    type: precedes
+    props:
+      basis: "Management journey map, Buying for the corporation"
+      note: "Order only: stage 5 before stage 6."
+  - from: mgmt:capability/corporate-capital-spending-planning
+    to: mgmt:capability/vendor-sourcing-and-selection
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (corporate-purchase)"
+      note: "Confirmation of need and budget (stage 1) comes before the choice of supplier (stage 2). Mere order."
+  - from: mgmt:capability/corporate-capital-spending-planning
+    to: mgmt:capability/corporate-purchasing
+    type: precedes
+    props:
+      basis: "ontologies/management/knowledge-graph/graph.yaml; mgmt:catalog/contract/corporate-capital-spending-planning guarantee 4"
+      note: "What the plan provides for is bought in Procurement (graph relation), stage 1 before stage 4. Not requires: corporate purchasing's contract leaves 'that the need and budget are confirmed' as an open input."
+  - from: mgmt:capability/outside-auditor-arrangement
+    to: mgmt:policy/outside-audit-arranged-in-governance
+    type: governed_by
+  - from: mgmt:subdomain/governance
+    to: mgmt:policy/outside-audit-arranged-in-governance
+    type: governed_by
+  - from: mgmt:role/outside-auditor
+    to: mgmt:policy/outside-audit-arranged-in-governance
+    type: governed_by
+  - from: mgmt:capability/workplace-service-management
+    to: mgmt:policy/workplace-technology-within-security-and-access-policies
+    type: governed_by
+  - from: mgmt:capability/workplace-service-management
+    to: bss:policy/access-follows-access-policy
+    type: governed_by
+  - from: mgmt:capability/workplace-service-management
+    to: mgmt:specification/workplace-service-management
+    type: documented_by
+  - from: mgmt:subdomain/compliance
+    to: mgmt:policy/compliance-leads-every-government-inquiry
+    type: governed_by
+  - from: mgmt:capability/government-inquiry-response
+    to: mgmt:policy/compliance-leads-every-government-inquiry
+    type: governed_by
+  - from: mgmt:capability/government-inquiry-response
+    to: bss:policy/who-may-request-a-legal-hold
+    type: governed_by
+  - from: mgmt:capability/government-inquiry-response
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: mgmt:capability/government-inquiry-response
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/government-inquiry-response
+    to: mgmt:policy/people-risk-reported-in-aggregate-only
+    type: governed_by
+  - from: mgmt:capability/government-inquiry-response
+    to: mgmt:specification/government-inquiry-response
+    type: documented_by
+  - from: mgmt:capability/outside-auditor-arrangement
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: mgmt:capability/outside-auditor-arrangement
+    to: mgmt:policy/signing-authority-kept-in-governance
+    type: governed_by
+  - from: mgmt:capability/outside-auditor-arrangement
+    to: mgmt:policy/contracts-above-delegated-limits-signed-in-governance
+    type: governed_by
+  - from: mgmt:capability/outside-auditor-arrangement
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/outside-auditor-arrangement
+    to: mgmt:specification/outside-auditor-arrangement
+    type: documented_by
+  - from: mgmt:capability/sales-tax-oversight
+    to: mgmt:policy/billing-and-collection-through-the-standard-billing-service
+    type: governed_by
+  - from: mgmt:capability/sales-tax-oversight
+    to: mgmt:policy/books-kept-per-team-and-consolidated
+    type: governed_by
+  - from: mgmt:capability/sales-tax-oversight
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/sales-tax-oversight
+    to: mgmt:specification/sales-tax-oversight
+    type: documented_by
+  - from: mgmt:capability/outside-auditor-arrangement
+    to: mgmt:contract/outside-auditor-arrangement
+    type: documented_by
+  - from: mgmt:capability/sales-tax-oversight
+    to: mgmt:contract/sales-tax-oversight
+    type: documented_by
+  - from: mgmt:capability/workplace-service-management
+    to: mgmt:contract/workplace-service-management
+    type: documented_by

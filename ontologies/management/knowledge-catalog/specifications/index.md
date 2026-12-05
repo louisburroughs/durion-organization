@@ -67,6 +67,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Financial statement preparation](financial-statement-preparation.feature) | 5 scenarios. | draft |
 | [Fixed-asset accounting](fixed-asset-accounting.feature) | 5 scenarios. | draft |
 | [Funding envelope accounting](funding-envelope-accounting.feature) | 5 scenarios. | draft |
+| [Government inquiry response](government-inquiry-response.feature) | 5 scenarios. | draft |
 | [Hiring procedures](hiring-procedures.feature) | 4 scenarios. | draft |
 | [HR/payroll system configuration](hr-payroll-system-configuration.feature) | 5 scenarios. | draft |
 | [Internal capability assessment](internal-capability-assessment.feature) | 4 scenarios. | draft |
@@ -94,6 +95,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Organization ontology stewardship](organization-ontology-stewardship.feature) | 5 scenarios. | draft |
 | [Outbound disclosure compliance check](outbound-disclosure-compliance-check.feature) | 5 scenarios. | draft |
 | [Outplacement support](outplacement-support.feature) | 4 scenarios. | draft |
+| [Outside auditor arrangement](outside-auditor-arrangement.feature) | 4 scenarios. | draft |
 | [Own-deadlock handling](own-deadlock-handling.feature) | 5 scenarios. | draft |
 | [Pay and reward decisions](pay-and-reward-decisions.feature) | 5 scenarios. | draft |
 | [Payment run planning](payment-run-planning.feature) | 4 scenarios. | draft |
@@ -120,6 +122,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Risk insight sharing](risk-insight-sharing.feature) | 5 scenarios. | draft |
 | [Role and pay frameworks](role-and-pay-frameworks.feature) | 5 scenarios. | draft |
 | [Role competency definition](role-competency-definition.feature) | 4 scenarios. | draft |
+| [Sales tax oversight](sales-tax-oversight.feature) | 4 scenarios. | draft |
 | [Sanctions and export screening](sanctions-and-export-screening.feature) | 5 scenarios. | draft |
 | [Shared vendor contract ownership](shared-vendor-contract-ownership.feature) | 5 scenarios. | draft |
 | [Shareholder vote administration](shareholder-vote-administration.feature) | 5 scenarios. | draft |
@@ -150,5 +153,6 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Workforce planning](workforce-planning.feature) | 5 scenarios. | draft |
 | [Workplace asset register](workplace-asset-register.feature) | 4 scenarios. | draft |
 | [Workplace health and safety](workplace-health-and-safety.feature) | 5 scenarios. | draft |
+| [Workplace service management](workplace-service-management.feature) | 4 scenarios. | draft |
 | [Workplace technology planning](workplace-technology-planning.feature) | 4 scenarios. | draft |
 | [Workplace user support](workplace-user-support.feature) | 5 scenarios. | draft |

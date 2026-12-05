@@ -386,6 +386,26 @@ permissions:
   ai_agent: none
   description: Lets the holder dispose of catalog history once the retention schedule allows it and no legal hold covers it. No period is set yet, so nothing can be disposed of.
   described: true
+- id: pt:permission/commercial-results-reporting/record-commercial-results-report
+  capability: pt:capability/commercial-results-reporting
+  kind: command
+  operations:
+  - pt:operation/commercial-results-reporting/record-commercial-results-report
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/commercial-results-reporting/read-commercial-results-report
+  capability: pt:capability/commercial-results-reporting
+  kind: query
+  operations:
+  - pt:operation/commercial-results-reporting/read-commercial-results-report
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/commitment-and-capacity-matching/read-commitment-matches
   capability: pt:capability/commitment-and-capacity-matching
   kind: query
@@ -886,6 +906,36 @@ permissions:
   ai_agent: with_person
   description: Pass the team's approved financial risk report outside the team, to Enterprise risk, once a link is agreed.
   described: true
+- id: pt:permission/innovation-sharing/propose-innovation-write-up
+  capability: pt:capability/innovation-sharing
+  kind: command
+  operations:
+  - pt:operation/innovation-sharing/propose-innovation-write-up
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/innovation-sharing/approve-innovation-write-up
+  capability: pt:capability/innovation-sharing
+  kind: command
+  operations:
+  - pt:operation/innovation-sharing/approve-innovation-write-up
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/innovation-sharing/read-innovation-sharing
+  capability: pt:capability/innovation-sharing
+  kind: query
+  operations:
+  - pt:operation/innovation-sharing/read-innovation-sharing
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/key-dependency-tracking/propose-key-dependency-findings
   capability: pt:capability/key-dependency-tracking
   kind: command
@@ -2066,6 +2116,46 @@ permissions:
   ai_agent: unattended
   description: See which of the team's purchases have been passed to Payables for payment.
   described: true
+- id: pt:permission/reliability-monitoring/record-reliability-measurement
+  capability: pt:capability/reliability-monitoring
+  kind: command
+  operations:
+  - pt:operation/reliability-monitoring/record-reliability-measurement
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/reliability-monitoring/record-detected-degradation
+  capability: pt:capability/reliability-monitoring
+  kind: command
+  operations:
+  - pt:operation/reliability-monitoring/record-detected-degradation
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/reliability-monitoring/record-reliability-review
+  capability: pt:capability/reliability-monitoring
+  kind: command
+  operations:
+  - pt:operation/reliability-monitoring/record-reliability-review
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/reliability-monitoring/read-reliability-record
+  capability: pt:capability/reliability-monitoring
+  kind: query
+  operations:
+  - pt:operation/reliability-monitoring/read-reliability-record
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/renewal-management/list-upcoming-renewals
   capability: pt:capability/renewal-management
   kind: query
@@ -2256,6 +2346,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see the product's agreed roadmap and any prioritization proposal, with whether the team has agreed it; it changes nothing.
   described: true
+- id: pt:permission/service-credit-and-refund-decisions/propose-credit-or-refund-decision
+  capability: pt:capability/service-credit-and-refund-decisions
+  kind: command
+  operations:
+  - pt:operation/service-credit-and-refund-decisions/propose-credit-or-refund-decision
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/service-credit-and-refund-decisions/approve-credit-or-refund-decision
+  capability: pt:capability/service-credit-and-refund-decisions
+  kind: command
+  operations:
+  - pt:operation/service-credit-and-refund-decisions/approve-credit-or-refund-decision
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/service-credit-and-refund-decisions/decline-credit-or-refund-recommendation
+  capability: pt:capability/service-credit-and-refund-decisions
+  kind: command
+  operations:
+  - pt:operation/service-credit-and-refund-decisions/decline-credit-or-refund-recommendation
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/service-credit-and-refund-decisions/read-credit-or-refund-case
+  capability: pt:capability/service-credit-and-refund-decisions
+  kind: query
+  operations:
+  - pt:operation/service-credit-and-refund-decisions/read-credit-or-refund-case
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/strategic-domain-modeling/propose-domain-model-draft
   capability: pt:capability/strategic-domain-modeling
   kind: command
@@ -2756,3 +2886,33 @@ permissions:
   ai_agent: unattended
   description: See the team's insights on how customers use the product.
   described: true
+- id: pt:permission/work-planning/read-planned-work
+  capability: pt:capability/work-planning
+  kind: query
+  operations:
+  - pt:operation/work-planning/read-planned-work
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/work-planning/propose-work-plan
+  capability: pt:capability/work-planning
+  kind: command
+  operations:
+  - pt:operation/work-planning/propose-work-plan
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/work-planning/approve-work-plan
+  capability: pt:capability/work-planning
+  kind: command
+  operations:
+  - pt:operation/work-planning/approve-work-plan
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false

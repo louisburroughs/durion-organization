@@ -1,0 +1,241 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/workplace-service-management.
+# Scope: measuring the performance and cost of workplace technology support for the review of
+# current systems and service performance, and the approval that makes how support is offered
+# stand (journey mgmt:journey/workplace-technology-planning-cycle, stage 2).
+id: "mgmt:tools/operations/workplace-service-management"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/workplace-service-management"
+contract: "mgmt:catalog/contract/workplace-service-management"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/workplace-service-management/read-support-performance"
+    purpose: "Give the support performance summary for a period: the performance and cost of workplace technology support against the support offering, and recurring problems and needs by kind."
+    kind: query
+    when_to_use: >-
+      Use it when the review of current systems and service performance needs to know how
+      workplace technology support has performed and what it has cost, or what problems recur.
+    when_not_to_use: >-
+      It changes nothing and approves nothing. It never gives a measure by person, and it never
+      measures against a support offering that has not been approved. Do not use it to find out
+      where one support request stands; that is Workplace user support.
+    inputs:
+      - fact: "That a review is due"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: false
+        required: always
+      - fact: "The support requests of the period"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+        required: always
+        note: "Used to measure; passed on by kind only. Open: what is kept about a support request and for how long."
+      - fact: "The cost of support"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: where the cost is held is not recorded and no context-map row carries it."
+      - fact: "The measures of performance"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Open: not recorded."
+    outputs:
+      - fact: "The support performance summary"
+        to: "mgmt:role/workplace-technology-planner"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "mgmt.not-found.support-offering-not-stated"
+      - "mgmt.not-ready.support-offering-not-approved"
+      - "mgmt.undecided.support-performance-measures-not-defined"
+      - "mgmt.undecided.support-cost-source-not-defined"
+      - "mgmt.not-found.support-requests-not-found-for-period"
+      - "mgmt.not-permitted.support-measure-by-person"
+      - "mgmt.not-permitted.plan-change-sits-in-workplace-technology-planning"
+    permission: "mgmt:permission/workplace-service-management/read-support-performance"
+    callers:
+      roles:
+        - "mgmt:role/workplace-support-agent"
+        - "mgmt:role/workplace-technology-planner"
+        - "mgmt:role/workplace-technology-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "The measures, the period and the source of the cost are not defined (contract open questions 2 and 3), so what the summary holds cannot be designed yet."
+
+  - id: "mgmt:operation/workplace-service-management/propose-support-offering"
+    purpose: "Draft how workplace technology support is offered, requested and resolved, or a change to it, for the Workplace support agent to approve."
+    kind: command
+    when_to_use: >-
+      Use it when no support offering stands yet, or when the support performance summary or
+      the workplace technology plan shows that how support is offered should change.
+    when_not_to_use: >-
+      It makes no support offering stand. Do not use it to change the workplace technology plan,
+      to resolve a support request, or to have support grant access.
+    inputs:
+      - fact: "The security and access policies"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+        note: "Open: no context-map row carries them to the Management Team."
+      - fact: "The fit with the workplace technology plan"
+        from: "mgmt:role/workplace-technology-planner"
+        personal_data: false
+        required: open
+    outputs:
+      - fact: "The drafted support offering"
+        to: "mgmt:role/workplace-support-agent"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [3, 4, 5]
+    errors:
+      - "mgmt.undecided.security-and-access-policies-not-defined"
+      - "mgmt.undecided.support-limits-not-set"
+      - "mgmt.not-permitted.access-granted-in-identity-access-management"
+      - "mgmt.not-permitted.plan-change-sits-in-workplace-technology-planning"
+      - "mgmt.undecided.support-performance-shortfall-follow-up"
+    permission: "mgmt:permission/workplace-service-management/propose-support-offering"
+    callers:
+      roles:
+        - "mgmt:role/workplace-support-agent"
+        - "mgmt:role/workplace-technology-planner"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/workplace-support-agent"
+      moment: before_effect
+      what_is_approved: "The support offering: how workplace technology support is offered, requested and resolved."
+    open: true
+    open_note: "What the support offering contains, and whether the limits set for AI are part of it, are open (contract open question 1)."
+
+  - id: "mgmt:operation/workplace-service-management/approve-support-offering"
+    purpose: "Approve a drafted support offering, so that it stands and support is measured against it."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role accepts the drafted support offering.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves no change to the workplace technology plan, no
+      purchase and no access.
+    inputs:
+      - fact: "The drafted support offering"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: false
+        required: always
+      - fact: "The security and access policies"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+        note: "Open: no context-map row carries them to the Management Team."
+    outputs:
+      - fact: "The support offering"
+        to: "mgmt:subdomain/workplace-technology-support"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [3, 4]
+    errors:
+      - "mgmt.not-found.support-offering-not-stated"
+      - "mgmt.undecided.security-and-access-policies-not-defined"
+      - "mgmt.not-permitted.access-granted-in-identity-access-management"
+    permission: "mgmt:permission/workplace-service-management/approve-support-offering"
+    callers:
+      roles:
+        - "mgmt:role/workplace-support-agent"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/workplace-support-agent"
+      moment: before_effect
+      what_is_approved: "That this support offering stands for workplace technology support."
+    open: true
+    open_note: "Whether the approver is the Workplace support agent, and whether the Workplace technology planner must accept the fit with the plan, are open (contract open question 4); the approver is the capability's candidate owner."
+
+  - id: "mgmt:operation/workplace-service-management/decline-support-offering"
+    purpose: "Decline a drafted support offering, so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role does not accept the drafted support
+      offering. An earlier approved support offering still stands.
+    when_not_to_use: >-
+      Never called by an AI agent. Do not use it to end a support offering already approved.
+    inputs:
+      - fact: "The drafted support offering"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The drafted support offering"
+        to: "mgmt:subdomain/workplace-technology-support"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [3]
+    errors:
+      - "mgmt.declined.support-offering-not-accepted"
+      - "mgmt.not-found.support-offering-not-stated"
+    permission: "mgmt:permission/workplace-service-management/decline-support-offering"
+    callers:
+      roles:
+        - "mgmt:role/workplace-support-agent"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/workplace-support-agent"
+      moment: before_effect
+      what_is_approved: "That the drafted support offering is declined and does not stand."
+    open: true
+    open_note: "On what grounds a support offering is declined is not recorded (contract, error behaviour)."
+
+  - id: "mgmt:operation/workplace-service-management/read-support-offering"
+    purpose: "Give the approved support offering, or tell that none stands yet."
+    kind: query
+    when_to_use: >-
+      Use it to learn how workplace technology support is offered, requested and resolved, or
+      whether a support offering is drafted, approved or declined.
+    when_not_to_use: >-
+      It changes nothing. It never gives a draft as the approved support offering.
+    inputs:
+      - fact: "The drafted support offering"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: false
+        required: conditional
+        note: "When one has been drafted."
+    outputs:
+      - fact: "The support offering"
+        to: "open"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [3]
+    errors:
+      - "mgmt.not-found.support-offering-not-stated"
+      - "mgmt.not-ready.support-offering-not-approved"
+    permission: "mgmt:permission/workplace-service-management/read-support-offering"
+    callers:
+      roles:
+        - "mgmt:role/workplace-support-agent"
+        - "mgmt:role/workplace-technology-planner"
+        - "mgmt:role/workplace-technology-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "The measure is a query, not a command: the graph has performance and cost measured by rule and names only how support is offered as approved, so nothing in the measure is approved by a person."
+  - "The measures of performance, the period and the source of the cost of support are not defined (contract open questions 2 and 3)."
+  - "No event is defined: the summary goes to Workplace technology planning in the same subdomain; the cost of support and the security and access policies would cross a boundary with no context-map row and no cross-domain contract."
+  - "The people who use workplace technology hold no role in a graph, so no operation names them as callers of the support offering; how they learn of it is open."
+  - "Only the planning review is designed. Intake of a support request and the closure and measurement of one request (mgmt:journey/workplace-support-request, stages 1 and 5) have no contract yet."

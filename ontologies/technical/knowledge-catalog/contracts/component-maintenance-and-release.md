@@ -1,0 +1,119 @@
+---
+id: tech:catalog/contract/component-maintenance-and-release
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/component-maintenance-and-release
+graph_nodes: [tech:capability/component-maintenance-and-release]
+sources:
+  - tech:catalog/capability/component-maintenance-and-release
+  - tech:catalog/specification/component-maintenance-and-release
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - tech:catalog/policy/one-standard-billing-service-for-every-product
+  - tech:catalog/contract/standard-billing-integration
+  - tech:catalog/contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/context-map.md
+---
+
+# Component maintenance and release: capability contract
+
+Promises every Product Team that a release of a shared framework or component is available only once the Component maintainer has approved it, and under its own version; and promises that the Technical Team embeds, deploys and runs it in no product and that a release by itself requires nothing of any team. Written for `tech:journey/billing-service-sourcing-and-integration`, stage 5. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The component to be released | Which shared framework or component, in the maintained reusable set | Reusable frameworks & components, same subdomain (Component intake; context-map rows "reusable components" and "sourced or built components") | no | always |
+| A drafted release | What the release is to contain, drafted with AI, and the version it is to carry | Reusable frameworks & components, same subdomain | no | always |
+| The approval or the decline of the release | The Component maintainer's decision on the drafted release | Component maintainer (`tech:role/component-maintainer`) | no | always, before a release is available |
+| That a corrected release is needed | That a released component was found faulty | Reusable frameworks & components, same subdomain (Component advisory and withdrawal) | no | when a release corrects a fault |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The drafted release, awaiting approval | The draft | Component maintainer | no |
+| A release of the shared component | The component as products may embed it, identified by its version | Product engineering, Product Teams (context-map row "frameworks, standard billing integration", out to the team) | no |
+| That a drafted release is not available | That the draft was declined or is not approved | Whoever drafted or asked for the release | no |
+
+Data of a product's customers is neither an input nor an output: the Technical Team runs the component nowhere.
+
+## Preconditions
+
+1. The component is in the maintained reusable set (specification, first scenario, Given; graph description of Component intake: "Taking packaged innovations and sourced or built components into the maintained reusable set").
+2. A release of the component has been drafted (first scenario, Given).
+3. For a release to be available: the Component maintainer has approved it (first scenario; rests on the capability's candidate mode).
+
+## Guarantees
+
+1. A release is available to Product Teams only once the Component maintainer has approved it ("A release of a shared component is available only once the Component maintainer has approved it").
+2. A release that is available is identified by its own version (same scenario; graph description, "versioning"). What a version means is open (open question 3).
+3. A drafted release that is not approved is available to no team, and every product keeps the release it embeds ("A drafted release that is not approved is not available").
+4. A declined release does not stand and the releases already available are unchanged ("A declined release does not stand").
+5. A release is available to every Product Team for embedding (first scenario; context-map row "frameworks, standard billing integration").
+6. Components are provided, not run: the Technical Team embeds, deploys and runs nothing in a product ("Shared components are provided to Product Teams and run by them"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1).
+7. A release changes no product by itself: a product changes only by its own team's embedding of the release (same scenario).
+8. A release requires nothing of a team: where no approved standard requires the component, a team that does not embed it is asked for nothing, and the release stays available ("A release binds no team"; Technical domain map, "Demonstrate, don't police").
+
+It promises nothing about what was checked before approval, about what may change between versions, or about how and when adopting teams learn of a release (open questions 2 to 4).
+
+## Error behaviour
+
+All codes are new and are proposed in this run's notes. No scenario covers the `undecided` and `not-found` rows.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A release is to be drafted or published for something that is not in the maintained reusable set | `tech.not-found.component-not-in-reusable-set` | Nothing is released (precondition 1) | Has the component taken in through Component intake |
+| A release is to be published, or is asked for as available, and the Component maintainer has not approved it | `tech.not-ready.component-release-not-approved` | The release is available to no team (guarantee 3) | Takes the draft to the Component maintainer |
+| The Component maintainer declines a drafted release | `tech.declined.component-release-not-accepted` | The release is available to no team; releases already available are unchanged (guarantee 4) | Changes the draft and proposes it again |
+| A drafted release is asked about, approved or declined and none exists | `tech.not-found.component-release-draft-not-found` | Nothing is changed | Has the release drafted |
+| A release of a component is asked for and none has been published | `tech.not-found.no-component-release-published` | Nothing is returned as a release; a draft is not returned in its place | Waits for, or asks for, a release |
+| The capability is asked to embed, deploy or run a component in a product, or to make a team take a release | `tech.declined.components-are-provided-not-run` | None of it is done here (guarantees 6 to 8) | The Product Team embeds and runs by its own choice; a requirement on every team comes only from an approved standard |
+| The capability is asked to withdraw a release, or to warn the teams that adopted it | `tech.declined.component-withdrawal-sits-in-advisory-and-withdrawal` | No release is withdrawn here; a corrected release can still be drafted | Component advisory and withdrawal (same subdomain) |
+| A release is to be approved and it is needed what must be checked first (approved standards, security and privacy policy, licence clearance, testing) | `tech.undecided.component-release-checks` | Nothing is treated as checked by assumption | Stops and raises the open question (entry, open question 2) |
+| It is needed what a version means, what may change between versions, or how long an earlier release stays available | `tech.undecided.component-versioning-scheme` | Releases keep the versions they carry; nothing is promised between versions | Stops and raises the open question (entry, open question 3) |
+| It is needed how adopting teams are told of a release, or whether or by when a team must take one | `tech.undecided.component-release-notice-and-uptake` | The release stays available; no product is changed (guarantee 7) | Stops and raises the open question (entry, open question 4) |
+| It is needed whether something is released here at all: the standard billing integration, or tooling and assets products do not embed | `tech.undecided.component-release-scope` | Nothing is released on an assumption | Stops and raises the open question (entry, open questions 1 and 5) |
+
+## Rules enforced
+
+- [tech:catalog/policy/tools-development-sandboxes-are-non-production](../policies/tools-development-sandboxes-are-non-production.md) (point 1): guarantee 6 and the "provided, not run" error.
+- `tech:catalog/policy/one-standard-billing-service-for-every-product`: the one recorded limit on guarantee 8 (billing is not a team's free choice). Nothing in this contract enforces it; Standard billing integration's contract does.
+- The Technical domain map's purpose rule "Demonstrate, don't police": guarantees 7 and 8. A domain-map statement, not yet a catalog rule.
+- The capability's candidate mode (graph: "a role approves each release because products embed it"): precondition 3, guarantees 1, 3 and 4. A candidate, not a rule.
+
+## Related capabilities
+
+Edges to other capabilities of `tech:journey/billing-service-sourcing-and-integration`. Report only; proposed.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Component maintenance and release | parallel_with | Standard billing integration (`tech:capability/standard-billing-integration`) | Same stage (5); no source makes one wait for the other, and how they divide the work is open (entry, open question 1) |
+| Component maintenance and release | precedes | Recommendation and adoption register (`tech:capability/recommendation-and-adoption-register`) | Order only: stage 5 before stage 7. Whether a release is itself entered in the register is open (entry, open question 7) |
+| Component maintenance and release | precedes | Billing integration operation (`pt:capability/billing-integration-operation`) | Order only: stage 5 before stage 7. That capability's `requires` edge is to Standard billing integration, reported in that contract |
+
+No edge to Shared vendor contract ownership, Contract drafting or Billing provider management (stage 4) is reported from this side: no source shows any of them giving this capability anything. No edge to the two Billing service configuration capabilities (stage 6) is reported: no source shows a release waiting for, or feeding, configuration.
+
+## Links
+
+- Capability entry: [`../capabilities/component-maintenance-and-release.md`](../capabilities/component-maintenance-and-release.md)
+- Specification: [`../specifications/component-maintenance-and-release.feature`](../specifications/component-maintenance-and-release.feature)
+- Rules: [`../policies/tools-development-sandboxes-are-non-production.md`](../policies/tools-development-sandboxes-are-non-production.md); [`../policies/one-standard-billing-service-for-every-product.md`](../policies/one-standard-billing-service-for-every-product.md)
+- Decisions: Technical domain map, purpose ("Practices and tooling, not execution"; "Demonstrate, don't police"), scope decision "Production operations".
+- Cross-domain contracts it relies on: [`reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration.md`](reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration.md) (draft; its "Frameworks" row is still marked open there).
+
+## Open questions
+
+1. How the work divides with Standard billing integration, whose contract already approves each change to, and publishes each release of, the integration (entry, open question 1).
+2. What is checked before a release is approved (entry, open question 2).
+3. What a version means and how long an earlier release stays available (entry, open question 3).
+4. How adopting teams are told of a release, and whether a team must ever take one (entry, open question 4).
+5. Whether tooling and assets products do not embed are released here (entry, open question 5).
+6. Planned retirement of a healthy component has no capability (entry, open question 6).
+7. The cross-domain contract for the row "frameworks, standard billing integration" states nothing yet for frameworks; it is not rewritten here.
+8. No law is stated. Licence terms that attach to a component released for others to embed (US: federal copyright law and the contract law of the states involved, not listed; Canada differs federally and by province) have no source in the RAG.

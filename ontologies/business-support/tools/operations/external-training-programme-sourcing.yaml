@@ -1,0 +1,237 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/external-training-programme-sourcing, for
+# bss:journey/external-training-programme-adoption, stages 1, 2 and 5.
+# Kept visible: no operation checks a provider, signs a contract, buys or pays, and none
+# holds anything about an individual.
+
+id: "bss:tools/operations/external-training-programme-sourcing"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/external-training-programme-sourcing"
+contract: "bss:catalog/contract/external-training-programme-sourcing"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/external-training-programme-sourcing/record-training-gap"
+    purpose: "Record the people-practice training gap that in-house material does not cover."
+    kind: command
+    when_to_use: >-
+      Use it when the people-practice trainer has found that training asked for is not
+      covered by in-house material. It is the first step: nothing is compared or judged
+      until a gap is stated.
+    when_not_to_use: >-
+      It decides nothing about adopting an outside programme and asks no provider for
+      anything. It records nothing about an individual. What counts as a gap is not
+      defined: the gap is recorded as the trainer stated it.
+    inputs:
+      - fact: "Training gap"
+        from: "bss:role/people-practice-trainer"
+        personal_data: false
+        required: always
+        note: "The demand view behind it has no context-map row to this subdomain (contract open question 4)."
+    outputs:
+      - fact: "Stated training gap"
+        to: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+    preconditions: []
+    guarantees: [7]
+    errors:
+      - "bss.undecided.training-gap-not-defined"
+      - "bss.undecided.outside-programme-beyond-people-practice"
+    permission: "bss:permission/external-training-programme-sourcing/record-training-gap"
+    callers:
+      roles:
+        - "bss:role/people-practice-trainer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What a training gap is, and how the demand view reaches this subdomain, are open (contract open question 4)."
+
+  - id: "bss:operation/external-training-programme-sourcing/record-provider-comparison"
+    purpose: "Record the training providers and programmes searched and compared against the stated gap."
+    kind: command
+    when_to_use: >-
+      Use it when providers and their programmes have been searched and set side by side
+      against the gap. AI may help with the search and the comparison in a session a
+      person is driving.
+    when_not_to_use: >-
+      It is not a judgment of fit and brings no programme in. It sends no request for a
+      quote and commits Durion to nothing. For sourcing routes or a like-for-like
+      comparison of quotes, the sourcing advice capabilities are used.
+    inputs:
+      - fact: "Stated training gap"
+        from: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Provider's programmes and materials"
+        from: "external party: training provider"
+        personal_data: false
+        required: always
+        note: "What providers offer, translated at the edge."
+      - fact: "Sourcing options and comparison of quotes"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Held in Sourcing & purchasing advice; no context-map row carries them to this subdomain (contract open question 5)."
+    outputs:
+      - fact: "Comparison of providers and programmes"
+        to: "bss:role/people-practice-trainer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [6, 7]
+    errors:
+      - "bss.not-ready.training-gap-not-stated"
+      - "bss.undecided.outside-programme-beyond-people-practice"
+      - "bss.undecided.participant-data-for-outside-programme"
+    permission: "bss:permission/external-training-programme-sourcing/record-provider-comparison"
+    callers:
+      roles:
+        - "bss:role/people-practice-trainer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How sourcing advice and the quote comparison reach this subdomain is open (contract open question 5); whether marketing and analytics programmes are covered is open (contract open question 9)."
+
+  - id: "bss:operation/external-training-programme-sourcing/record-fit-judgment"
+    purpose: "Record the people-practice trainer's judgment that a provider's programme fits the gap, or that none does."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the people-practice trainer role has judged the
+      provider's quality and fit from the comparison. A judgment that nothing fits is
+      recorded as the decision not to adopt.
+    when_not_to_use: >-
+      An AI agent never calls it: the judgment is a person's. It signs no contract and
+      buys nothing. Who decides that a programme is adopted is not settled, so it records
+      a judgment only.
+    inputs:
+      - fact: "Comparison of providers and programmes"
+        from: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Judgment of fit"
+        to: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [4, 5, 6]
+    errors:
+      - "bss.not-ready.training-gap-not-stated"
+      - "bss.declined.training-programme-purchase-not-made-here"
+      - "bss.undecided.outside-training-adoption-decision"
+      - "bss.undecided.outside-training-buyer-and-budget"
+    permission: "bss:permission/external-training-programme-sourcing/record-fit-judgment"
+    callers:
+      roles:
+        - "bss:role/people-practice-trainer"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    open: true
+    open_note: "Who decides to adopt or not to adopt, and who buys, are open (contract open questions 2 and 3). No hand-over of the judgment to the checking, contracting and budget capabilities is designed: no context-map row carries it."
+
+  - id: "bss:operation/external-training-programme-sourcing/propose-adapted-programme"
+    purpose: "Hand the provider's programme, adapted to Durion's practices and frameworks, to the people-practice training that teams receive."
+    kind: command
+    when_to_use: >-
+      Use it when the programme has been obtained from the provider, the trainer has
+      judged that it fits, and it has been put into Durion's practices. AI may help adapt
+      the material in a session a person is driving.
+    when_not_to_use: >-
+      It releases nothing to teams: the people-practice training capabilities release
+      materials on their own approval. It states no role or pay rate the published
+      framework does not state, and it does not change a provider's material where what
+      the provider permits is not known.
+    inputs:
+      - fact: "Judgment of fit"
+        from: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Provider's programmes and materials"
+        from: "external party: training provider"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the programme has been obtained"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "The buyer is not decided (contract open question 3)."
+      - fact: "Published role and pay frameworks"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Shared training approach"
+        from: "bss:subdomain/marketing-methods-training"
+        personal_data: false
+        required: conditional
+        note: "Context-map row 'training approach', both ways; no cross-domain contract exists for it."
+    outputs:
+      - fact: "Adapted programme and materials"
+        to: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+    preconditions: [1, 3, 4, 5]
+    guarantees: [1, 2, 3, 7]
+    errors:
+      - "bss.not-ready.training-provider-fit-not-judged"
+      - "bss.not-ready.outside-training-programme-not-obtained"
+      - "bss.not-ready.frameworks-not-published"
+      - "bss.undecided.vendor-check-required"
+      - "bss.undecided.adaptation-rights-in-provider-materials"
+      - "bss.undecided.participant-data-for-outside-programme"
+      - "bss.undecided.outside-training-programme-not-delivered"
+    permission: "bss:permission/external-training-programme-sourcing/propose-adapted-programme"
+    callers:
+      roles:
+        - "bss:role/people-practice-trainer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the provider's check and the contract are conditions, what the provider permits Durion to change, and how an adapted programme is released to teams are open (contract open questions 6, 7 and 8)."
+
+  - id: "bss:operation/external-training-programme-sourcing/list-outside-programmes"
+    purpose: "List the outside programmes that have been brought in."
+    kind: query
+    when_to_use: >-
+      Use it to see which outside programmes Business Support has already brought in,
+      for example before a new gap is stated.
+    when_not_to_use: >-
+      It shows no programme that was only compared or judged. It is not the released
+      training materials: those are read from the people-practice training capabilities.
+    inputs: []
+    outputs:
+      - fact: "Programmes brought in"
+        to: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+    preconditions: []
+    guarantees: [7]
+    errors:
+      - "bss.not-found.no-outside-training-programme-recorded"
+      - "bss.undecided.programmes-offered-to-technical-team"
+      - "bss.undecided.outside-programme-beyond-people-practice"
+    permission: "bss:permission/external-training-programme-sourcing/list-outside-programmes"
+    callers:
+      roles:
+        - "bss:role/people-practice-trainer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Roles of Marketing methods & training and of the Technical Team use this capability in their own journeys, and no context-map row carries the list to either (contract open question 9); they are not listed as callers."
+
+events: []
+
+open_questions:
+  - "No event is written: no cross-domain contract carries anything this capability hands over."
+  - "One capability or three (gap, search, adaptation): the answer would regroup these operations (contract open question 1)."
+  - "Who decides to adopt and who buys are not decided; no operation records an adoption decision or a purchase (contract open questions 2 and 3)."
+  - "Nothing passes the stated gap to Sourcing & purchasing advice or the judgment of fit to the checking and contracting capabilities: no context-map row (contract open question 5)."
+  - "The exchange with a training provider is an external-party link through an anti-corruption layer; what flows out to a provider is not listed, so no hand-over operation is designed."

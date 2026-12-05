@@ -1,0 +1,167 @@
+# Tool design for the capability "Innovation sharing". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/innovation-sharing, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: sharing hands an innovation to the Technical Team as the team knows it.
+# No operation here generalizes anything, assigns intellectual property or asks the
+# Technical Team to approve anything.
+
+id: "pt:tools/operations/innovation-sharing"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/innovation-sharing"
+contract: "pt:catalog/contract/innovation-sharing"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/innovation-sharing/propose-innovation-write-up"
+    purpose: "Draft the write-up of an innovation held in Local innovation, for handing to the Technical Team."
+    kind: command
+    when_to_use: >-
+      Use it when an innovation held in Local innovation is to be shared with the Technical Team, in the ordinary course or as the harvest when a product is retired, and a write-up is to be drafted or revised.
+      The write-up is in the team's own terms; the Technical Team generalizes at its own boundary.
+      The draft hands nothing over until the Innovation liaison approves it.
+    when_not_to_use: >-
+      Do not use it to pass an innovation on as a new product idea: that is New product idea referral.
+      Do not use it to record an innovation for the first time: that is Innovation capture.
+      It names no person and no customer, and assigns no intellectual property.
+    inputs:
+      - fact: "The innovation"
+        from: "pt:subdomain/local-innovation"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the product is being retired"
+        from: "pt:subdomain/product-succession-continuity"
+        personal_data: false
+        required: conditional
+        note: "Only when the sharing is the harvest at a retirement. Open: what it changes (contract open question 6)."
+    outputs:
+      - fact: "The drafted write-up, awaiting the Innovation liaison's decision"
+        to: "pt:role/innovation-liaison"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "pt.not-found.innovation-not-found"
+      - "pt.undecided.innovation-sharing-prior-steps"
+      - "pt.undecided.innovation-write-up-content-undefined"
+      - "pt.undecided.retirement-harvest-scope-undefined"
+    permission: "pt:permission/innovation-sharing/propose-innovation-write-up"
+    callers:
+      roles:
+        - "pt:role/innovation-liaison"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/innovation-liaison"
+      moment: before_effect
+      what_is_approved: "What is shared and that it is worth sharing, before anything reaches the Technical Team."
+    open: true
+    open_note: "Contract open questions 1, 2, 3 and 6: whether a trial or the recording of IP comes first, what a write-up must contain, and what the harvest at a retirement covers."
+
+  - id: "pt:operation/innovation-sharing/approve-innovation-write-up"
+    purpose: "Decide to hand the drafted write-up over, so that the innovation is with the Technical Team; or decline it."
+    kind: command
+    when_to_use: >-
+      Use it when the drafted write-up has been read and the Innovation liaison decides whether the innovation is shared.
+      On approval the innovation is handed to Technology research & experiments in the Technical Team.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It hands the innovation over only: it assigns no intellectual property and asks the Technical Team to approve nothing.
+    inputs:
+      - fact: "The drafted write-up"
+        from: "pt:subdomain/local-innovation"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the accountable role approves or declines handing the drafted write-up over"
+        from: "pt:role/innovation-liaison"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The shared innovation: the approved write-up, in the team's own terms"
+        to: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+      - fact: "A write-up not handed over: that the accountable role declined it"
+        to: "pt:subdomain/local-innovation"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "pt.not-found.innovation-write-up-not-found"
+      - "pt.declined.innovation-sharing-not-accepted"
+      - "pt.not-permitted.sharing-assigns-no-intellectual-property"
+      - "pt.undecided.innovation-write-up-content-undefined"
+    permission: "pt:permission/innovation-sharing/approve-innovation-write-up"
+    callers:
+      roles:
+        - "pt:role/innovation-liaison"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/innovation-liaison"
+      moment: before_effect
+      what_is_approved: "What is shared and that it is worth sharing, before anything reaches the Technical Team."
+    open: true
+    open_note: "Contract open questions 4, 5 and 7: whether the team agrees by consensus what is shared, whether the Technical Team may decline, and which Technical subdomain receives it."
+
+  - id: "pt:operation/innovation-sharing/read-innovation-sharing"
+    purpose: "Read the write-up of an innovation and whether it has been approved and handed over."
+    kind: query
+    when_to_use: >-
+      Use it to find whether an innovation has been shared with the Technical Team, for example before the intake of the innovation or when a retirement's harvest is checked.
+    when_not_to_use: >-
+      It changes nothing.
+      A draft that is not approved is not returned as a shared innovation.
+    inputs:
+      - fact: "The innovation asked about"
+        from: "pt:subdomain/local-innovation"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The write-up, and whether it is approved and handed over"
+        to: "pt:role/innovation-liaison"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.innovation-write-up-not-found"
+      - "pt.not-ready.innovation-sharing-not-approved"
+    permission: "pt:permission/innovation-sharing/read-innovation-sharing"
+    callers:
+      roles:
+        - "pt:role/innovation-liaison"
+        - "tech:role/technology-researcher"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "pt:event/innovation-sharing/innovation-shared"
+    direction: emits
+    fact: "The shared innovation: the approved write-up of an innovation discovered in the team, in the team's own terms"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/local-innovation-to-technology-research-experiments-innovations-discovered-locally"
+    counterpart: "tech:subdomain/technology-research-experiments"
+    operation: "pt:operation/innovation-sharing/approve-innovation-write-up"
+
+open_questions:
+  - "No operation records the Technical Team taking an innovation in, declining it or reporting back: whether any of that crosses this link is open (contract open question 5)."
+  - "No operation harvests reusable knowledge that is not an innovation held in Local innovation: what the harvest at a retirement covers is open (contract open question 6)."
+  - "The Technology researcher is a caller of the read operation because the Technical Team's intake receives what is shared; the graph gives the role no edge to this capability."
+  - "The personal-data flags assume a write-up names no person and no customer; this is a proposal and has not been reviewed by Data Management & Security."
+  - "The counterpart follows both context maps; the Product Team graph's edge names Generalization & validation (contract open question 7)."

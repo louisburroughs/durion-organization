@@ -6,6 +6,8 @@ Rules Durion has chosen. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
+| [AI model providers are watched in Automation & agent tooling, which tells the teams; each Product Team reports its own agents' risk](model-providers-watched-in-automation-agent-tooling.md) | Watching AI model providers for model changes and end of support sits in the Technical Team, and the teams are told. | draft |
+| [The Technical Team keeps one register of what it has recommended and who adopted it](one-register-of-recommendations-and-adoptions.md) | There is one register of what the Technical Team has recommended and which teams adopted it. | draft |
 | [There is one standard billing service for every product; the Technical Team sources it and provides the integration](one-standard-billing-service-for-every-product.md) | Billing is standardized across products. | draft |
 | [A vendor every product depends on is selected in Component sourcing; its contract is held in Procurement](shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md) | The Technical Team keeps selecting the vendor for a component every product depends on. | draft |
 | [Tools-development sandboxes are non-production and are for the Technical Team's tools development](tools-development-sandboxes-are-non-production.md) | The Technical Team's sandboxes are non-production environments for developing and testing its tools. | draft |

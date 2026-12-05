@@ -373,6 +373,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Telemetry and alert rules run continuously with AI triaging signals; a role reviews reliability against targets afterwards."
+    sources: ["pt:catalog/capability/reliability-monitoring", "pt:catalog/contract/reliability-monitoring"]
   - id: pt:capability/incident-response
     type: Capability
     label: "Incident response"
@@ -742,6 +743,7 @@ nodes:
       mode_secondary: [ai-autonomous]
       provider: in-house
       mode_reason: "The figures must be computed the same way every time for collective decisions; AI adds commentary that the team reads critically."
+    sources: ["pt:catalog/capability/commercial-results-reporting", "pt:catalog/contract/commercial-results-reporting"]
   - id: pt:capability/marketing-effectiveness-analysis
     type: Capability
     label: "Marketing effectiveness analysis"
@@ -938,6 +940,7 @@ nodes:
       mode_reason: "AI can assess the case and recommend within the pricing limit, but giving up revenue needs an accountable person's approval."
 
   # Capabilities of Customer feedback & discovery
+    sources: ["pt:catalog/capability/service-credit-and-refund-decisions", "pt:catalog/contract/service-credit-and-refund-decisions"]
   - id: pt:capability/feedback-collection-and-consolidation
     type: Capability
     label: "Feedback collection and consolidation"
@@ -1573,6 +1576,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can break roadmap items into planned work; members approve each plan because they commit to delivering it."
+    sources: ["pt:catalog/capability/work-planning", "pt:catalog/contract/work-planning"]
   - id: pt:capability/commitment-and-capacity-matching
     type: Capability
     label: "Commitment and capacity matching"
@@ -1880,6 +1884,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can write up an innovation for the Technical Team; a role holder approves what is shared and that it is worth sharing."
+    sources: ["pt:catalog/capability/innovation-sharing", "pt:catalog/contract/innovation-sharing"]
   - id: pt:capability/local-innovation-trials
     type: Capability
     label: "Local innovation trials"
@@ -8311,6 +8316,89 @@ nodes:
       status: draft
       glossary: pt:catalog/glossary
     sources: ["pt:catalog/glossary"]
+  - id: pt:policy/team-decides-service-credits-and-refunds
+    type: Rule
+    label: "The team decides its customers' service credits and refunds, within the team pricing limit; central billing issues them"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["pt:catalog/policy/team-decides-service-credits-and-refunds"]
+  - id: pt:specification/commercial-results-reporting
+    type: Document
+    label: "Commercial results reporting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/commercial-results-reporting"]
+  - id: pt:specification/innovation-sharing
+    type: Document
+    label: "Innovation sharing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/innovation-sharing"]
+  - id: pt:specification/reliability-monitoring
+    type: Document
+    label: "Reliability monitoring (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/reliability-monitoring"]
+  - id: pt:specification/service-credit-and-refund-decisions
+    type: Document
+    label: "Service credit and refund decisions (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/service-credit-and-refund-decisions"]
+  - id: pt:specification/work-planning
+    type: Document
+    label: "Work planning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/work-planning"]
+  - id: pt:contract/commercial-results-reporting
+    type: Document
+    label: "Commercial results reporting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/commercial-results-reporting"]
+  - id: pt:contract/innovation-sharing
+    type: Document
+    label: "Innovation sharing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/innovation-sharing"]
+  - id: pt:contract/reliability-monitoring
+    type: Document
+    label: "Reliability monitoring: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/reliability-monitoring"]
+  - id: pt:contract/service-credit-and-refund-decisions
+    type: Document
+    label: "Service credit and refund decisions: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/service-credit-and-refund-decisions"]
+  - id: pt:contract/work-planning
+    type: Document
+    label: "Work planning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/work-planning"]
 
 edges:
   - from: pt:domain/product-development
@@ -23403,3 +23491,75 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md"
       note: "Stage 1 before stage 2; mere order."
+  - from: pt:capability/service-credit-and-refund-decisions
+    to: pt:policy/team-decides-service-credits-and-refunds
+    type: governed_by
+  - from: pt:subdomain/customer-success-accounts
+    to: pt:policy/team-decides-service-credits-and-refunds
+    type: governed_by
+  - from: pt:capability/commercial-results-reporting
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/commercial-results-reporting
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: pt:capability/commercial-results-reporting
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: pt:capability/commercial-results-reporting
+    to: pt:specification/commercial-results-reporting
+    type: documented_by
+  - from: pt:capability/innovation-sharing
+    to: mgmt:policy/ip-assignment-reserved-to-the-management-team
+    type: governed_by
+  - from: pt:capability/innovation-sharing
+    to: pt:specification/innovation-sharing
+    type: documented_by
+  - from: pt:capability/reliability-monitoring
+    to: pt:policy/team-keeps-its-customer-contract-register
+    type: governed_by
+  - from: pt:capability/reliability-monitoring
+    to: pt:specification/reliability-monitoring
+    type: documented_by
+  - from: pt:capability/service-credit-and-refund-decisions
+    to: pt:policy/prices-and-plans-within-the-team-pricing-limit
+    type: governed_by
+  - from: pt:capability/service-credit-and-refund-decisions
+    to: pt:policy/team-keeps-its-customer-contract-register
+    type: governed_by
+  - from: pt:capability/service-credit-and-refund-decisions
+    to: bss:policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
+    type: governed_by
+  - from: pt:capability/service-credit-and-refund-decisions
+    to: bss:policy/financial-advice-is-advisory
+    type: governed_by
+  - from: pt:capability/service-credit-and-refund-decisions
+    to: pt:specification/service-credit-and-refund-decisions
+    type: documented_by
+  - from: pt:capability/work-planning
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/work-planning
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: pt:capability/work-planning
+    to: mgmt:policy/product-succession-and-retirement-reserved-to-the-management-team
+    type: governed_by
+  - from: pt:capability/work-planning
+    to: pt:specification/work-planning
+    type: documented_by
+  - from: pt:capability/commercial-results-reporting
+    to: pt:contract/commercial-results-reporting
+    type: documented_by
+  - from: pt:capability/innovation-sharing
+    to: pt:contract/innovation-sharing
+    type: documented_by
+  - from: pt:capability/reliability-monitoring
+    to: pt:contract/reliability-monitoring
+    type: documented_by
+  - from: pt:capability/service-credit-and-refund-decisions
+    to: pt:contract/service-credit-and-refund-decisions
+    type: documented_by
+  - from: pt:capability/work-planning
+    to: pt:contract/work-planning
+    type: documented_by
