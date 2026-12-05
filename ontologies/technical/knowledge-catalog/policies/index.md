@@ -6,5 +6,6 @@ Rules Durion has chosen. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
+| [A vendor every product depends on is selected in Component sourcing; its contract is held in Procurement](shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md) | The Technical Team keeps selecting the vendor for a component every product depends on. | draft |
 | [Tools-development sandboxes are non-production and are for the Technical Team's tools development](tools-development-sandboxes-are-non-production.md) | The Technical Team's sandboxes are non-production environments for developing and testing its tools. | draft |
 | [A transfer needs selection by the receiving team](transfer-needs-selection-by-the-receiving-team.md) | A Technical Team member moves to another team only when that team selects the member. | draft |

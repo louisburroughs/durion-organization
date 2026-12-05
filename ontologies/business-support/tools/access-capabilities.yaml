@@ -410,6 +410,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/self-management-coach
+- id: bss:access/escalation-readiness-guidance
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/escalation-readiness-guidance/issue-remaining-steps
+  - bss:permission/escalation-readiness-guidance/request-facilitator-conversation
+  - bss:permission/escalation-readiness-guidance/read-remaining-steps
+  basis: owned_by
+  roles:
+  - bss:role/consensus-facilitator
 - id: bss:access/expense-advice-review-support
   label: Supporting the review of expense advice
   description: See the expense advice given, to check the effect on product economics it stated.
@@ -1357,6 +1368,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/security-risk-architect
+- id: bss:access/security-risk-assessment
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/security-risk-assessment/propose-security-risk-assessment
+  - bss:permission/security-risk-assessment/approve-security-risk-assessment
+  - bss:permission/security-risk-assessment/read-security-risk-assessment
+  basis: owned_by
+  roles:
+  - bss:role/security-risk-architect
 - id: bss:access/service-catalog-reading-by-teams
   label: Find a Business Support service
   description: Reading the published service catalog to find a service and how to ask for it. Needs no approval and carries no charge.
@@ -1675,3 +1697,13 @@ access_capabilities:
   - bss:role/privacy-officer
   - bss:role/vendor-relationship-advisor
   - bss:role/contract-counsel
+- id: bss:access/vendor-selection-guidance
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/vendor-selection-guidance/issue-vendor-selection-guidance
+  - bss:permission/vendor-selection-guidance/list-vendor-selection-guidance
+  basis: owned_by
+  roles:
+  - bss:role/vendor-relationship-advisor

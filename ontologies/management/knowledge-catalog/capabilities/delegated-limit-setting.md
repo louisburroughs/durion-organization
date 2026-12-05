@@ -1,0 +1,91 @@
+---
+id: mgmt:catalog/capability/delegated-limit-setting
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/delegated-limit-setting]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Governance row; Responsibilities confirmed in review; Decisions from review, service credits and refunds)
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - mgmt:rag/organizational-operating-model
+  - mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
+  - bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
+---
+
+# Delegated limit setting
+
+Sets the limits for outside buying, delegated contract signature and team pricing that every team works within. The team pricing limit also covers service credits and refunds. (Graph description, meaning unchanged.)
+
+No limit has a value yet: the operating model lists the values under "To define", and `CLAUDE.md` records them as a known gap. This entry describes how a limit comes to be set, not what any limit is.
+
+## Where it sits
+
+Governance subdomain, Strategy & Governance domain, Management Team (Management domain map, Governance row; "Responsibilities confirmed in review": "Setting limits for outside buying, delegated contract signature and team pricing | Governance"). A subdomain says where the responsibility lives; it does not act.
+
+Publishing the limits does not sit here: Business Support publishes them in its service catalog, in Service catalog & service levels ([Business Support policy](../../../business-support/knowledge-catalog/policies/delegated-limits-set-by-the-management-team-published-in-the-service-catalog.md)).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Governance rules steward (`mgmt:role/governance-rules-steward`).
+- Contributing: Chief executive officer (`mgmt:role/chief-executive-officer`), "agreement of the limits within the Management Team".
+- In the journey *Setting and revising delegated limits*: the Enterprise risk officer and the Treasurer give risk and capital input (stage 2); the Chief technology officer and the Management consensus facilitator take part in the decision (stage 4); Business Support's Service catalog owner publishes (stage 5).
+
+## How it is done
+
+Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: setting the limits is a reserved decision by people; AI models the effect of candidate limits on teams and risk.
+
+## Starts when
+
+Limits are first needed, are due for review, or a team or Finance shows that a limit no longer fits (trigger of `mgmt:journey/delegated-limit-setting`; candidate).
+
+## Ends when
+
+The decided limits are in force and have been passed to Business Support's Service catalog & service levels for publication (context-map row "Delegated limits for outside buying, contract signature and team pricing | Out to the team"). The journey's outcome goes further (publication, guidance to teams, recording as operating rules); those steps belong to other capabilities.
+
+## Exceptions
+
+Settled by a recorded decision:
+
+- A separate limit for service credits and refunds is asked for: none is set. Credits and refunds fall under the team pricing limit (Management domain map, Decisions from review, "Is there a separate delegated limit for service credits and refunds?").
+
+Not settled; each is an open question:
+
+- The Management Team does not reach a decision on a drafted limit.
+- A limit is changed while a team's price, purchase or contract made under the earlier limit is still running.
+- A "spending" limit is asked for (see open question 3).
+
+## Rules it depends on
+
+- [The Management Team sets the delegated limits; Business Support publishes them in the service catalog](../../../business-support/knowledge-catalog/policies/delegated-limits-set-by-the-management-team-published-in-the-service-catalog.md) (Business Support Team, draft). The rule is Governance's; the entry was written in Business Support's catalog. No second entry was written here.
+- [Contracts above a delegated signature limit are signed in Governance](../policies/contracts-above-delegated-limits-signed-in-governance.md) (Management Team, draft), point 3.
+- Operating model, Product Teams and decision rights (evidence, not policy): a team decides "pricing and its own purchases and vendors within limits". No catalog entry.
+
+No external constraint is stated. Whether Delaware (US) law or the corporate documents fix who may delegate authority to sign or to bind the company, and whether the board must act, is not in the RAG. Canada is not covered.
+
+## Used by
+
+- `mgmt:journey/delegated-limit-setting`, stage 3, "Drafting of the limits".
+- Also, per the graphs: `bss:journey/pricing-advice`, `bss:journey/profit-rule-or-limit-change-impact`, `bss:journey/buying-rule-change-propagation`, `bss:journey/delegated-limits-publication`; `pt:journey/product-purchase-to-payment`, `pt:journey/price-and-plan-change`, `pt:journey/pricing-limit-change`.
+
+## Specification
+
+[`../specifications/delegated-limit-setting.feature`](../specifications/delegated-limit-setting.feature)
+
+## Contract
+
+[`../contracts/delegated-limit-setting.md`](../contracts/delegated-limit-setting.md) (draft). Cross-domain: [`../contracts/governance-to-service-catalog-service-levels-delegated-limits.md`](../contracts/governance-to-service-catalog-service-levels-delegated-limits.md) (draft).
+
+## Open questions
+
+1. The values of the limits are not defined, nor whether a limit differs by team, by product or by kind of contract or purchase.
+2. Who decides a limit. The journey has the Management Team decide by consensus (stage 4, candidate) and records as a gap that "whether the board must approve the limits is not decided". Whether setting a limit is on the list of decisions that belong to the CEO or the CTO is also not recorded (Management domain map, open question 6).
+3. The Management context map's row to Product Teams reads "Pricing, spending, outside-buying and signature limits out". The Governance row, the Business Support row and both domain maps name three limits and no "spending" limit. Whether there is a fourth limit is not recorded.
+4. The same row sends the limits to Product Teams directly; the decisions say Business Support publishes them in the service catalog. Which of the two a team relies on is not recorded.
+5. What evidence a limit must rest on. The journey collects spend, pricing advice and guidance (stage 1) and risk and capital input (stage 2); no source says any of it is required, and no context-map row carries it to Governance, apart from "Risk appetite reporting" from Enterprise risk.
+6. When a new limit takes effect, and what happens to commitments made under the earlier one.
+7. Whether the Management, Business Support and Technical Teams work within the same limits as Product Teams. The graph description says "every team"; the context-map rows name Product Teams and Business Support's catalog.
+8. How often the limits are reviewed. The journey is a cycle; no interval is recorded.

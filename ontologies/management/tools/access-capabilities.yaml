@@ -299,6 +299,18 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/financial-controller
+- id: mgmt:access/central-revenue-collection
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/central-revenue-collection/record-collected-revenue
+  - mgmt:permission/central-revenue-collection/hand-over-revenue-by-team
+  - mgmt:permission/central-revenue-collection/hand-over-cash-receipts
+  - mgmt:permission/central-revenue-collection/read-collected-revenue
+  basis: owned_by
+  roles:
+  - mgmt:role/billing-operations-specialist
 - id: mgmt:access/check-outbound-material-against-obligations
   label: Check outbound material against obligations
   description: 'Run Compliance''s half of the disclosure gate: check material against the published obligations, then clear it or return or stop it.'
@@ -2599,3 +2611,15 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/workplace-technology-administrator
+- id: mgmt:access/workplace-technology-planning
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/workplace-technology-planning/propose-system-requirements
+  - mgmt:permission/workplace-technology-planning/approve-system-requirements
+  - mgmt:permission/workplace-technology-planning/decline-system-requirements
+  - mgmt:permission/workplace-technology-planning/read-system-requirements
+  basis: owned_by
+  roles:
+  - mgmt:role/workplace-technology-planner

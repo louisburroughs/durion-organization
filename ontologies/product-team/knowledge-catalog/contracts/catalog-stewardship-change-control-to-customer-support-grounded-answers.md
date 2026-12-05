@@ -1,0 +1,79 @@
+---
+id: pt:catalog/contract/catalog-stewardship-change-control-to-customer-support-grounded-answers
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: pt:subdomain/catalog-stewardship-change-control
+  to: pt:subdomain/customer-support
+  carries: grounded answers
+  maps: [ontologies/product-team/domain-models/context-map.md]
+graph_nodes: [pt:subdomain/catalog-stewardship-change-control, pt:subdomain/customer-support]
+sources: [ontologies/product-team/domain-models/context-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/product-team/knowledge-graph/graph.yaml, pt:catalog/capability/approved-knowledge-publishing, pt:catalog/specification/approved-knowledge-publishing, pt:catalog/contract/approved-knowledge-publishing]
+---
+
+# Catalog stewardship & change control to Customer support, grounded answers: cross-domain contract
+
+Promises Customer support (Product Team, Customer Experience domain) that the published language it answers from is the approved catalog, unchanged, and nothing else. The link is inside one team but between two of its domains (Product Ontology and Customer Experience), so only an agreed message crosses.
+
+## Context-map link realized
+
+- Product Team context map, section 1, Subdomain connections: "Catalog stewardship & change control | Customer support | grounded answers | Support answers from the approved catalog" (`ontologies/product-team/domain-models/context-map.md`).
+- The same map, between domains: "Product Ontology → Go-to-Market and Customer Experience | **Published language** | Marketing and support speak the product's approved language, so what is sold and supported matches what is built."
+
+The graph gives the same link as the capability's relation to Customer support: "answers from the approved catalog".
+
+## Owner
+
+Catalog stewardship & change control (Product Team, Product Ontology) owns the meaning of what is exposed. Customer support is its customer. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| The published language | The approved catalog, as the product's language | no | When an entry is approved and its version recorded (`pt:catalog/contract/approved-knowledge-publishing`, preconditions 1 and 2, guarantee 1) |
+| That the published language has changed | A fact about the published language | no | When approved meaning changes (the same contract, guarantee 4) |
+
+## Required
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+| Open | The map shows nothing flowing this way. Questions and complaints go from Customer support to Customer feedback & discovery, not to the catalog (question 2) | no | Open |
+
+## Permitted interactions
+
+A **published language**, as the context map names the pattern.
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| Catalog stewardship & change control | Make the approved catalog available as the published language | Publish an entry that is not approved; add, reword or correct meaning in publishing (capability contract, guarantees 2 and 3) |
+| Customer support | Interpret customers' questions and answer from the published language | Treat evidence, a proposal or a draft as a rule of the product; change the meaning of an entry. A meaning it finds wrong goes to Catalog stewardship & change control; by what route is Open (question 2) |
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| Approved catalog | Product Team | Proposed term; not yet in a glossary (reported in the run's notes) |
+| Published language | Product Team | Proposed term; not yet in a glossary (reported in the run's notes) |
+
+## Error behaviour
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| A term or rule is looked for in the published language and it is not there | `pt.not-found.published-language-entry-not-found` | Checks whether the entry is approved; rests no answer on unapproved material as a rule |
+| An entry has not been approved | `pt.not-ready.entry-not-approved-for-publishing` | Waits; the entry is evidence or a proposal |
+
+## Links
+
+- Capability contracts on each side: [`approved-knowledge-publishing.md`](approved-knowledge-publishing.md). No capability contract exists yet on the receiving side (Ontology-grounded answering is used at the same journey stage and has no catalog entry).
+- Specifications: [`../specifications/approved-knowledge-publishing.feature`](../specifications/approved-knowledge-publishing.feature)
+- Rules: none in a catalog. Product ontology guidelines, rules 2 and 3 (Established).
+- Decisions: none.
+
+## Open questions
+
+1. Whether the product's own AI agent, when it answers customers, is on this link or on another; not examined.
+2. How Customer support reports a meaning it finds wrong or missing. The map carries "questions & complaints" to Customer feedback & discovery only; no row runs back to Catalog stewardship & change control.
+3. The row carries "grounded answers"; what is exposed is the published language answers are grounded in. The answers themselves are Customer support's.

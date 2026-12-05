@@ -6,7 +6,9 @@ What the business can do. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
+| [Approved knowledge publishing](approved-knowledge-publishing.md) | Making the approved catalog available as the product's published language for support, marketing and customer education. | draft |
 | [Authorized venture handover](authorized-venture-handover.md) | Passes the proposal, the drafted ontology and what the proposing team learned to whoever takes up the venture once the Management Team has authorized it, including the first members it forms for a new Product Team. | draft |
+| [Billing integration operation](billing-integration-operation.md) | Embedding the standard billing service in the product and keeping the integration running. | draft |
 | [Bonus structure design](bonus-structure-design.md) | Setting the team's bonus structure within corporate rules and sending the resulting bonus allocations to be paid. | draft |
 | [Budget tracking and variance](budget-tracking-and-variance.md) | Comparing actual spend and revenue with the budget, including the expense and company-card spend reported back from Payables and the cost of service credits and refunds, and flagging variances for the team to decide on. | draft |
 | [Capacity and cost planning](capacity-and-cost-planning.md) | Forecasting production load, planning the infrastructure capacity to meet it and tracking what that capacity costs. | draft |
@@ -17,6 +19,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Customer contract register](customer-contract-register.md) | Keeps the register of the team's signed customer contracts, what each one obliges the team to do and the service levels promised to each customer. | draft |
 | [Customer discovery research](customer-discovery-research.md) | Actively explores customer problems through interviews, surveys and observation, beyond what arrives as feedback. | draft |
 | [Customer terms negotiation](customer-terms-negotiation.md) | Agrees commercial terms with a customer on the plans and prices the team has set. | draft |
+| [Facilitation, coaching and advice requests](facilitation-and-mediation-requests.md) | Asking Business Support for consensus facilitation, coaching or advice when the team cannot reach consensus or settle a disagreement on its own. | draft |
 | [Key dependency tracking](key-dependency-tracking.md) | Managing the team's own key-person dependency: identifying where the product's operation, knowledge or critical access rests with a single holder, and reducing those dependencies before they threaten support of the product. | draft |
 | [Long-absence cover](long-absence-cover.md) | Reallocating an absent member's responsibilities and planning cover when a member is away for a long period. | draft |
 | [Market and competitor analysis](market-and-competitor-analysis.md) | Studies the product's market, its size and competing or substitute products to inform positioning and pricing. | draft |
@@ -34,7 +37,9 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Outside service contracting](outside-service-contracting.md) | Agreeing terms with outside service providers, with contract support, and routing anything above the delegated limits for signature. | draft |
 | [Product business model outline](product-business-model-outline.md) | Sets out, as part of a new product proposal, how the proposed product would earn and what it would need before it pays for itself. | draft |
 | [Product handover](product-handover.md) | Passing the product and its knowledge to successors or a receiving team once the Management Team has decided on a transfer, or to whoever the Management Team arranges as cover when the team cannot run its product. | draft |
+| [Product purchasing](product-purchasing.md) | Selecting and ordering goods and outside services for the product within the team's buying limits and budget. | draft |
 | [Product results reporting](product-results-reporting.md) | Reporting product results to the Management Team and taking in its portfolio decisions, funding and capacity. | draft |
+| [Product retirement execution](product-retirement-execution.md) | Carrying out a retirement the Management Team has decided: giving customers notice, returning or deleting their data, ending contracts and switching the product off. | draft |
 | [Profit share allocation](profit-share-allocation.md) | Deciding how the team's share of net subscription profits is split between marketing, bonuses and R&D. | draft |
 | [Proposed ontology drafting](proposed-ontology-drafting.md) | Outlining the proposed ontology that a new product would start from. | draft |
 | [Responsibility allocation](responsibility-allocation.md) | Allocating the team's responsibilities among its members and surfacing gaps, overlaps and responsibilities held by one member only. | draft |

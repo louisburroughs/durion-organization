@@ -406,6 +406,46 @@ permissions:
   ai_agent: with_person
   description: Report a funding gap or a commitment shown by the approved cash forecast to Enterprise risk.
   described: true
+- id: mgmt:permission/central-revenue-collection/record-collected-revenue
+  capability: mgmt:capability/central-revenue-collection
+  kind: command
+  operations:
+  - mgmt:operation/central-revenue-collection/record-collected-revenue
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/central-revenue-collection/hand-over-revenue-by-team
+  capability: mgmt:capability/central-revenue-collection
+  kind: command
+  operations:
+  - mgmt:operation/central-revenue-collection/hand-over-revenue-by-team
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/central-revenue-collection/hand-over-cash-receipts
+  capability: mgmt:capability/central-revenue-collection
+  kind: command
+  operations:
+  - mgmt:operation/central-revenue-collection/hand-over-cash-receipts
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/central-revenue-collection/read-collected-revenue
+  capability: mgmt:capability/central-revenue-collection
+  kind: query
+  operations:
+  - mgmt:operation/central-revenue-collection/read-collected-revenue
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/code-of-conduct-stewardship/propose-code-change
   capability: mgmt:capability/code-of-conduct-stewardship
   kind: command
@@ -4166,6 +4206,46 @@ permissions:
   ai_agent: with_person
   description: See health and safety trends in aggregate, with nothing about any one person.
   described: true
+- id: mgmt:permission/workplace-technology-planning/propose-system-requirements
+  capability: mgmt:capability/workplace-technology-planning
+  kind: command
+  operations:
+  - mgmt:operation/workplace-technology-planning/propose-system-requirements
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/workplace-technology-planning/approve-system-requirements
+  capability: mgmt:capability/workplace-technology-planning
+  kind: command
+  operations:
+  - mgmt:operation/workplace-technology-planning/approve-system-requirements
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/workplace-technology-planning/decline-system-requirements
+  capability: mgmt:capability/workplace-technology-planning
+  kind: command
+  operations:
+  - mgmt:operation/workplace-technology-planning/decline-system-requirements
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/workplace-technology-planning/read-system-requirements
+  capability: mgmt:capability/workplace-technology-planning
+  kind: query
+  operations:
+  - mgmt:operation/workplace-technology-planning/read-system-requirements
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/workplace-user-support/record-support-request
   capability: mgmt:capability/workplace-user-support
   kind: command

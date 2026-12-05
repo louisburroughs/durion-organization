@@ -1,0 +1,100 @@
+---
+id: pt:catalog/contract/approved-knowledge-publishing
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/approved-knowledge-publishing
+graph_nodes: [pt:capability/approved-knowledge-publishing]
+sources:
+  - pt:catalog/capability/approved-knowledge-publishing
+  - pt:catalog/specification/approved-knowledge-publishing
+  - pt:catalog/capability/catalog-version-history
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - guidelines/product-ontology/README.md
+  - guidelines/product-ontology/03-knowledge-authority.md
+---
+
+# Approved knowledge publishing: capability contract
+
+Promises Customer support, Marketing and Customer onboarding & education that the published language they work from is the approved catalog, unchanged, and nothing else. It promises the team that publishing approves, adds and corrects no meaning. It sits in **Catalog stewardship & change control** (Product Team, Product Ontology domain). The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The approved entries of the catalog | Terms, policies, invariants, state models and specifications whose meaning has been approved | Catalog stewardship & change control (Meaning approval, `pt:capability/meaning-approval`) | no (Open: nothing states that the catalog holds none; open question 6) | always |
+| The recorded version of each approved entry | Which version of the entry is the approved one | Catalog stewardship & change control (Catalog version history, `pt:capability/catalog-version-history`) | no | always |
+| That approved meaning has changed | A fact about the catalog | Catalog stewardship & change control (Catalog change control, `pt:capability/catalog-change-control`) | no | when an entry already published is changed |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The published language | The approved catalog, as the product's language | Customer support ("grounded answers"), Marketing ("accurate positioning") and Customer onboarding & education ("approved knowledge"): the three context-map rows | no |
+| That the published language has changed | A fact about the published language, with the catalog version it was published from (*Proposed* shape) | The same three subdomains; Catalog steward | no |
+| The published language, for a receiving team or successors | Open (open question 1) | Open: no context-map row carries it | Open |
+
+## Preconditions
+
+1. The entry's meaning has been approved in the catalog (scenarios "An approved entry becomes part of the published language" and "An entry that is not approved is not published"; guidelines rule 2).
+2. The version of the approved entry has been recorded in the catalog version history (scenario "An approved entry becomes part of the published language"; `pt:journey/meaning-approval`, stage 5 before stage 6; open question 3).
+
+## Guarantees
+
+1. Every approved entry whose version is recorded is part of the published language, and the published language is available to Customer support, Marketing and Customer onboarding & education (scenario "An approved entry becomes part of the published language").
+2. Nothing that is not approved is published: no evidence, proposal or draft (scenario "An entry that is not approved is not published").
+3. The published language states the approved meaning unchanged; publishing approves, adds and corrects nothing (scenario "Publishing adds no meaning"; rests on the capability's candidate mode).
+4. When approved meaning changes, the published language states the changed meaning, and the three subdomains can tell that it has changed (scenario "The published language follows a change of approved meaning").
+5. It makes the catalog available to the three subdomains of the team only. It is not a decision to publish catalog content outside the team (capability entry, Exceptions; guidelines rule 15; no scenario).
+
+## Error behaviour
+
+Codes marked (new) are reported in the run's notes for `errors.md`.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| An entry is to be published and its meaning has not been approved | `pt.not-ready.entry-not-approved-for-publishing` (new) | The entry is not published (guarantee 2) | Take the entry to Meaning approval, or leave it as evidence or a proposal |
+| An approved entry is to be published and its version has not been recorded | `pt.not-ready.catalog-version-not-recorded` (new) | The entry is not published (precondition 2) | Have the version recorded in the catalog version history |
+| Publishing is asked to add to, reword or correct the meaning of an entry | `pt.not-permitted.publishing-changes-no-meaning` (new) | The published language is unchanged (guarantee 3) | Take the change to Catalog change control, or the error to Catalog error correction |
+| A term or rule is looked for in the published language and it is not there | `pt.not-found.published-language-entry-not-found` (new) | Nothing is changed | Check whether the entry is approved; if not, it is evidence or a proposal and no answer may rest on it as a rule |
+| Catalog content is to be published outside the team | `pt.undecided.publication-outside-the-team` (new) | Nothing is published outside the team (guarantee 5) | Stop and raise the open question (open question 2) |
+| The published language is to be made available to a receiving team or successors by this capability | `pt.undecided.published-language-in-product-transfer` (new) | Open: the ontology passes by Product handover | Stop and raise the open question (open question 1) |
+
+## Rules enforced
+
+No policy or invariant in a catalog governs this capability. The contract rests on, and adds nothing to:
+
+- Product ontology guidelines, rule 2 (Established): precondition 1 and guarantee 2.
+- Product ontology guidelines, rule 3 (Established): guarantees 3 and 4.
+- Product ontology guidelines, rule 15 (Established): guarantee 5.
+
+## Related capabilities
+
+Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/product-transfer` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/approved-knowledge-publishing` | requires | `pt:capability/catalog-version-history` | Precondition 2: the recorded version of an approved entry is produced by Catalog version history. Rests on the order of `pt:journey/meaning-approval` (stages 5 and 6); `pt:journey/product-transfer` uses both at stage 2 and states no order (open question 3) |
+| `pt:capability/approved-knowledge-publishing` | parallel_with | `pt:capability/product-handover` | Both at stage 2 of `pt:journey/product-transfer`, Transfer of the ontology and product knowledge; no source states an order or a dependency |
+
+## Links
+
+- Capability entry: [`../capabilities/approved-knowledge-publishing.md`](../capabilities/approved-knowledge-publishing.md)
+- Specification: [`../specifications/approved-knowledge-publishing.feature`](../specifications/approved-knowledge-publishing.feature)
+- Rules: none in a catalog.
+- Decisions: none.
+- Cross-domain contracts it relies on: [`catalog-stewardship-change-control-to-customer-support-grounded-answers.md`](catalog-stewardship-change-control-to-customer-support-grounded-answers.md), [`catalog-stewardship-change-control-to-marketing-accurate-positioning.md`](catalog-stewardship-change-control-to-marketing-accurate-positioning.md), [`catalog-stewardship-change-control-to-customer-onboarding-education-approved-knowledge.md`](catalog-stewardship-change-control-to-customer-onboarding-education-approved-knowledge.md) (all draft, owned by Catalog stewardship & change control).
+
+## Open questions
+
+1. What the capability does at stage 2 of `pt:journey/product-transfer`: a receiving team or successors are not among the three audiences the graph names, and no context-map row carries the published language to them.
+2. Who makes an explicit decision to publish catalog content outside the team, and for what content (guidelines rule 15; the operating model lists publication boundaries among the decisions to ratify).
+3. Whether precondition 2 holds in every journey: only `pt:journey/meaning-approval` orders version recording before publication.
+4. What becomes of answers, marketing material and guides already written from an entry that is later corrected or retired.
+5. Whether the product's own AI agent reads the published language unattended when it answers customers; not examined.
+6. Whether the approved catalog may hold personal data. Nothing in the repository states a rule; no legal point is stated here.
+7. Guarantee 5 has no scenario.

@@ -1,0 +1,113 @@
+---
+id: tech:catalog/contract/shared-vendor-selection
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/shared-vendor-selection
+graph_nodes: [tech:capability/shared-vendor-selection]
+sources:
+  - tech:catalog/capability/shared-vendor-selection
+  - tech:catalog/specification/shared-vendor-selection
+  - tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+  - mgmt:catalog/policy/corporate-buying-sits-in-procurement
+  - mgmt:catalog/contract/shared-vendor-contract-ownership
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+---
+
+# Shared vendor selection: capability contract
+
+Promises Procurement, and every team whose product will depend on the vendor, that a vendor handed over for contracting was decided on by the Sourcing analyst in Component sourcing; and promises that selecting holds no contract, drafts and signs nothing, owns no relationship with the vendor and runs no change. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The need for a shared component's vendor | That products need a component every product depends on, and which. Open: what makes a component one every product depends on (entry, open question 1) | Open; Component sourcing (build or buy). For the standard billing service: the billing requirements, from the Management Team (context map, "billing requirements ⇄ standard billing service") | no | always |
+| The requirements the vendor must meet | What the vendor's service must do for every product. Open: what a selection is chosen against (entry, open question 7) | Component sourcing (build or buy); for integration, the Component maintainer (`tech:role/component-maintainer`, graph: "Integration requirements for the selected vendor's service") | no | always |
+| An analysis of candidate vendors | How candidate vendors compare against the requirements, prepared with AI | Component sourcing (build or buy), same subdomain | no | always |
+| That a vendor must be replaced | That the vendor of a shared component fails, ends the service, changes terms or no longer meets requirements. Open: who decides it (entry, open question 4) | Open: `tech:journey/shared-vendor-reselection`, stage 1, names the Sourcing analyst and the Corporate buyer; no context-map row carries it from Procurement | no | when a vendor is reselected |
+| The Sourcing analyst's decision | Which vendor every product is to depend on | Sourcing analyst (`tech:role/sourcing-analyst`) | no | always |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The shared vendor selection | Which vendor every product is to depend on, for which component. Open: what else it holds (entry, open question 7) | Component sourcing (build or buy) | no; yes where the vendor is a sole trader or a contact person is named, held in Component sourcing |
+| The selection, handed over for contracting | The selection of the vendor | Procurement (Management Team), by the context-map row "Selection of vendors every product depends on"; first input of `mgmt:catalog/contract/shared-vendor-contract-ownership` | as above; once handed over, held in Procurement |
+| The selected vendor's service, for integration | Which vendor's service the integration is to be provided to | Reusable frameworks & components, same domain (context-map row "sourced or built components"); Component maintainer | no |
+| That nothing was selected | That the request was for a team's own vendor, or that no decision stands | Whoever asked | no |
+
+## Preconditions
+
+1. A need for the vendor of a component every product depends on is stated, with the requirements the vendor must meet (specification, first scenario, Given). Open: what makes a vendor one every product depends on (entry, open question 1); until it is defined, a doubtful case stops on `tech.undecided.shared-vendor-not-defined`.
+2. For a reselection: it is recognised that the vendor must be replaced (specification, "A replacement vendor is selected when the vendor of a shared component must be replaced", Given; `tech:journey/shared-vendor-reselection`, stage 1). Open: who decides it (entry, open question 4).
+3. The Sourcing analyst has decided which vendor every product is to depend on (graph mode reason; specification, "Analysis of vendors is not a selection until the Sourcing analyst has decided").
+
+## Guarantees
+
+1. A vendor is selected only by the Sourcing analyst's decision; an analysis of candidate vendors, however complete, selects nothing and nothing is handed over on it ("Analysis of vendors is not a selection until the Sourcing analyst has decided").
+2. A decided selection is recorded in Component sourcing and handed over to Procurement for contracting ("The vendor for a component every product depends on is selected and the choice handed over for contracting"; context-map row "Selection of vendors every product depends on").
+3. Selecting holds no contract: the Technical Team holds no contract with the vendor, drafts and signs none and owns no relationship with it; the contract is held in Procurement ("Selecting a vendor holds no contract and runs no change"; `tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement`, points 2 and 3).
+4. Selecting runs no change: a mandatory change that follows from the choice is tracked by the Management Team (same scenario; same policy, point 4).
+5. When a vendor must be replaced, the replacement is selected and handed over in the same way, and reselecting closes no contract: the earlier contract stays held in Procurement until it is closed there ("A replacement vendor is selected when the vendor of a shared component must be replaced").
+6. A Product Team's own outside service provider is never selected here ("A Product Team's own outside service provider is not selected here"; `mgmt:catalog/policy/corporate-buying-sits-in-procurement`, point 2).
+7. The selected vendor's service is made known for integration in Reusable frameworks & components (first scenario; context-map row "sourced or built components").
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A selection is to be recorded, read as standing or handed over, and the Sourcing analyst has not decided | `tech.not-ready.vendor-selection-not-decided` | No vendor is selected and nothing is handed over (guarantee 1) | Puts the analysis to the Sourcing analyst |
+| A selection is asked for and no need, or no requirements the vendor must meet, is stated | `tech.not-ready.shared-component-requirements-not-stated` | Nothing is selected | States the need and the requirements; for the billing service, the Management Team's billing requirements |
+| A selection is asked about and none has been made for the component | `tech.not-found.no-shared-vendor-selected` | Nothing is returned as a selection; an analysis is not returned in its place | Asks for a selection; the Management side's code for the same absence is `mgmt.not-ready.shared-vendor-not-selected` |
+| The capability is asked to draft, sign or hold a contract, own the vendor relationship, assess supplier risk, or run or track a change | `tech.declined.selection-holds-no-contract-and-runs-no-change` | Nothing of it is done here (guarantees 3 and 4) | Procurement for the contract and relationship; Business Support's Contract support for drafting; Shared services management for a mandatory change |
+| The capability is asked to choose a Product Team's own vendor | `tech.declined.not-a-shared-component-vendor` | No vendor is selected (guarantee 6) | The Product Team selects and manages its own vendor, with Business Support's advice |
+| It is in doubt whether a vendor is one every product depends on, and no rule says | `tech.undecided.shared-vendor-not-defined` | Nothing is selected on an assumption | Stops and raises the open question (entry, open question 1). The Management side's code is `mgmt.undecided.shared-vendor-not-defined` |
+| A selection is to stand and it is needed whether anyone besides the Sourcing analyst must agree it | `tech.undecided.vendor-selection-agreement-not-defined` | Open | Stops and raises the open question (entry, open question 2) |
+| A selected vendor does not pass a check made after selection (security requirements, screening, supplier risk), and no rule says what follows | `tech.undecided.selected-vendor-fails-later-check` | The selection stays as recorded; nothing new is selected on an assumption | Stops and raises the open question (entry, open question 3) |
+| A reselection is asked for and it is needed who decides that the vendor must be replaced | `tech.undecided.vendor-replacement-decision-not-defined` | The earlier selection stays as recorded | Stops and raises the open question (entry, open question 4; gap, `mgmt:journey/supplier-exit`, stage 4) |
+| A Product Team asks, in checking for an existing corporate vendor contract, which vendors have been selected | `tech.undecided.selection-notice-to-product-teams` | Nothing is told on this contract; contracts with shared vendors are made known by Procurement | Stops and raises the open question (entry, open question 5); asks Procurement for the contract |
+| The selected vendor withdraws, or the selection is withdrawn, before a contract is signed | `tech.withdrawn.vendor-selection-withdrawn` | The selection no longer stands. Open: how Procurement is told | Asks for a reselection |
+
+## Rules enforced
+
+- `tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement`: guarantees 2 to 5 and the first declined error.
+- `mgmt:catalog/policy/corporate-buying-sits-in-procurement` (point 2): guarantee 6.
+
+## Related capabilities
+
+Edges to other capabilities of `pt:journey/outside-service-contracting` only. Report only; proposed.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Shared vendor contract ownership (`mgmt:capability/shared-vendor-contract-ownership`) | requires | Shared vendor selection | Its contract's precondition 1 ("The vendor is one every product depends on and was selected in the Technical Team's Component sourcing") holds only because of guarantee 2 here; its error `mgmt.not-ready.shared-vendor-not-selected` |
+
+No edge to Corporate vendor management (`mgmt:capability/corporate-vendor-management`), in the same stage, is reported: its contract takes a supplier chosen in Procurement's own vendor sourcing and selection, not this selection. No edge to Vendor security requirements, Security risk assessment, Vendor selection guidance, Contract drafting, Contract negotiation support, Outside service contracting, Signature routing, Above-limit contract signature, Retention schedule management, Corporate records keeping or Team vendor management is reported: in this journey they serve a Product Team's own provider, and no source shows them giving this capability anything or taking anything from it.
+
+## Links
+
+- Capability entry: [`../capabilities/shared-vendor-selection.md`](../capabilities/shared-vendor-selection.md)
+- Specification: [`../specifications/shared-vendor-selection.feature`](../specifications/shared-vendor-selection.feature)
+- Rules: [`../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md`](../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md); [`corporate-buying-sits-in-procurement`](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md) (Management Team)
+- Decisions: Technical domain map, Decisions from review, "Does the Technical Team run a mandatory cross-team change, hold a shared vendor's contract, or operate a product whose team cannot?"; Management domain map, Decisions from review, "Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider?"
+- Cross-domain contracts it relies on: [`component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on.md`](component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on.md) (draft, written with this contract). On the holding side: [`shared-vendor-contract-ownership`](../../../management/knowledge-catalog/contracts/shared-vendor-contract-ownership.md) (Management Team).
+
+## Open questions
+
+1. What makes a vendor one every product depends on (entry, open question 1): precondition 1 and guarantee 6 rest on it.
+2. Whether the Sourcing analyst's decision is enough for a selection to stand (entry, open question 2).
+3. What follows when a selected vendor fails a later check or cannot be contracted, and how Procurement learns that a selection no longer stands (entry, open question 3).
+4. Who decides that a vendor must be replaced; the fourth input has no recorded source (entry, open question 4).
+5. `pt:journey/outside-service-contracting`, stage 1, uses this capability, and nothing here promises a Product Team anything: no context-map row runs from Component sourcing to a Product Team for selections (entry, open question 5).
+6. The graph relates the capability to Contract support for the drafting of the vendor contract; no context-map row runs between the two, so nothing is handed to Contract support under this contract (entry, open question 6).
+7. Vendor security requirements and supplier risk findings reach the selection on no context-map row (entry, open question 6).
+8. What a selection holds beyond the vendor chosen (entry, open question 7).
+9. No law is stated. Card-data and sales-tax rules that bear on choosing a billing provider (US: federal and the states involved, not listed; Canada differs federally and by province) have no source in the RAG.

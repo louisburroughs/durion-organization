@@ -18,10 +18,12 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Contract drafting](contract-drafting.md) | Drafts customer, partner and vendor contracts for a team's deals and purchases, and the contracts with vendors every product depends on that are held in the Management Team's Procurement. | draft |
 | [Contract ending and transfer support](contract-ending-and-transfer-support.md) | Prepares the notices, terminations and assignments of customer and vendor contracts when a product is retired, sold or spun off, for the Product Team or the Management Team to carry out. | draft |
 | [Contract negotiation support](contract-negotiation-support.md) | Supports a team through negotiation of contract terms with customers, partners and vendors. | draft |
+| [Contract obligation advice](contract-obligation-advice.md) | Advises a team on what a signed contract obliges Durion and the other party to do, including notice, service level, credit, refund and liability terms. | draft |
 | [Contract template maintenance](contract-template-maintenance.md) | Keeps standard contract templates and clauses that teams can start from, with outside counsel's drafting translated at the edge. | draft |
 | [Cost allocation](cost-allocation.md) | Applies one consistent method for assigning shared and direct costs to products so that product results compare like with like. | draft |
 | [Delegated limits publication](delegated-limits-publication.md) | Publishing in the service catalog the limits the Management Team sets for outside buying, delegated contract signature and team pricing, the last of which also covers service credits and refunds. | draft |
 | [Demand and capacity planning](demand-and-capacity-planning.md) | Turning usage into a view of demand so Business Support can plan where its capacity is needed. | draft |
+| [Escalation readiness guidance](escalation-readiness-guidance.md) | Helps a deadlocked team check which resolution steps remain before it escalates to the Management Team. | draft |
 | [Expense advice](expense-advice.md) | Advises a team on planned and recurring expenses and how they affect its product economics and budget. | draft |
 | [External coach engagement](external-coach-engagement.md) | Brings in an outside coaching provider when a need exceeds in-house coaching, translating the provider's terms at the edge. | draft |
 | [Funding and phasing options](funding-and-phasing-options.md) | Works out funding, phasing or lower-cost alternatives when a team's plan does not fit its budget, so the team has a viable path forward. | draft |
@@ -56,6 +58,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Role and pay framework alignment](role-and-pay-framework-alignment.md) | Keeps training and materials consistent with the Management Team's role and pay frameworks, so that what a team reads about roles and pay when it hires matches what the Management Team has published. | draft |
 | [Screening criteria definition](screening-criteria-definition.md) | Agrees with the requesting team the criteria candidates are filtered against before screening starts. | draft |
 | [Security awareness guidance](security-awareness-guidance.md) | Explains the security policies to teams through guidance and awareness material so they can meet them. | draft |
+| [Security risk assessment](security-risk-assessment.md) | Identifies and rates security risks to Durion's data, systems and products and recommends treatment. | draft |
 | [Service catalog publication](service-catalog-publication.md) | Publishing and maintaining the single list of Business Support services that every team can find and use in its own terms. | draft |
 | [Service level performance reporting](service-level-performance-reporting.md) | Measuring how each service performs against its published service level and reporting the result. | draft |
 | [Service request intake](service-request-intake.md) | Receiving a team's request for a service, recording it and routing it to the Business Support domain that provides it. | draft |
@@ -76,4 +79,5 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Trade compliance advice](trade-compliance-advice.md) | Advises the Management Team's compliance owner and Product Teams on the sanctions and export-control constraints that apply, including how a team classifies its own product. | draft |
 | [Vacancy definition](vacancy-definition.md) | Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |
 | [Vendor security requirements](vendor-security-requirements.md) | Defines the security requirements vendors must meet and helps assess vendors against them. | draft |
+| [Vendor selection guidance](vendor-selection-guidance.md) | Guidance on the criteria and steps a team uses to choose a vendor. | draft |
 | [Work-to-commitment matching](work-to-commitment-matching.md) | Matching the Business Support Team's planned work to what members have committed to in their TMLUs. | draft |

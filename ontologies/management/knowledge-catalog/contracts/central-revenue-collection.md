@@ -1,0 +1,106 @@
+---
+id: mgmt:catalog/contract/central-revenue-collection
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/central-revenue-collection
+graph_nodes: [mgmt:capability/central-revenue-collection]
+sources:
+  - mgmt:catalog/capability/central-revenue-collection
+  - mgmt:catalog/specification/central-revenue-collection
+  - mgmt:catalog/policy/books-kept-per-team-and-consolidated
+  - mgmt:catalog/contract/cash-flow-and-treasury-management
+  - mgmt:catalog/contract/team-and-consolidated-bookkeeping
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/management/knowledge-graph/graph.yaml
+---
+
+# Central revenue collection: capability contract
+
+Promises Accounting & financial reporting and Capital planning that product revenue collected through the standard billing service is collected centrally, attributed to the team that earned it and passed on as revenue by team and as cash receipts, and promises a Product Team that attribution never reopens its prices. Written for `mgmt:journey/cash-and-payment-run-cycle`, stage 1. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The billing data | Billing data from each product's embedded billing: which product and which subscription a fee belongs to (context map, Product Teams and Revenue collection & billing operations) | Pricing & subscriptions (Product Team); held in the billing service, in Revenue collection & billing operations | yes where the customer is an individual | always, for attribution |
+| The collected payment | That a customer's card payment or prepayment was collected (context map: "Invoicing, card payments, sales tax") | Billing service provider (external party, through an anti-corruption layer) | as above | always |
+| The bank's receipts | That collected cash has reached the corporation's bank account (context map: "Receipts") | Banks & lenders (external party, through an anti-corruption layer) | no | Open: whether cash receipts are supplied as collected or as settled (entry, open question 4) |
+| The team's accounts in the books | That the team has its own accounts | Accounting & financial reporting (same domain) | no | always, before revenue by team is passed on |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| Revenue by team | Revenue collected centrally, with the team that earned it (context map: "Revenue by team"). Open: what it contains (entry, open question 2) | Accounting & financial reporting (same domain) | no |
+| Cash receipts | The cash collected centrally (Management glossary, "Cash receipts") | Capital planning (same domain) | no |
+| The collected revenue of a product | What has been collected and attributed for a product. *Proposed:* shape only, for those who work in this domain | Revenue collection & billing operations; Accounting & financial reporting; Capital planning | no |
+
+## Preconditions
+
+1. A customer's payment for a product has been collected through the standard billing service ("Revenue collected for a product is attributed to the team that earned it", Given).
+2. The billing data names the product and the subscription the payment belongs to (graph, mode reason; same scenario, When).
+3. For passing revenue by team on: the team has its accounts in the books (domain map, Accounting & financial reporting; made true by `mgmt:capability/team-and-consolidated-bookkeeping`).
+
+## Guarantees
+
+1. Revenue collected for a product is attributed to the Product Team that earned it and passed on as revenue by team, to be recorded in that team's books ("Revenue collected for a product is attributed to the team that earned it").
+2. All product revenue is collected centrally; a Product Team does not collect its own product's revenue ("All product revenue is collected centrally").
+3. The cash collected is supplied to Capital planning as cash receipts ("Collected cash is supplied to the cash plan").
+4. Attribution never changes a team's prices, plans or budget ("Attributing revenue does not reopen the team's prices").
+5. No receipt is attributed to a team by assumption: a receipt that cannot be attributed is held, and is in no team's revenue, until the open question is answered (entry, open question 1; no scenario).
+6. Nothing here records revenue in the books or builds the cash forecast: those are the receiving capabilities' (entry, Where it sits; no scenario).
+
+## Error behaviour
+
+Codes marked *new* are proposed in this run's notes and are not in `errors.md` yet. No scenario covers the `undecided`, `not-found` and `provider-unavailable` ones.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A collected payment arrives with no billing data to attribute it by | `mgmt.not-ready.billing-data-not-supplied` (*new*) | Nothing is attributed (guarantee 5) | Obtains the billing data from the product's embedded billing, then starts again |
+| A receipt carries no product or subscription identifier, or one that matches no team | `mgmt.undecided.receipt-not-attributable-to-a-team` (*new*) | The receipt is in no team's revenue (guarantee 5). Whether it is still supplied as cash receipts is open | Stops and raises the open question (entry, open question 1) |
+| It must be settled whether a refund, a service credit, a chargeback or sales tax collected is taken out of what is attributed | `mgmt.undecided.revenue-by-team-content-not-defined` (*new*) | Nothing is netted by assumption | Stops and raises the open question (entry, open question 2) |
+| Revenue by team is to reach the finance system and no rule says how | `mgmt.undecided.billing-to-finance-system-interface-not-defined` (*new*) | Nothing is posted by this capability (guarantee 6) | Stops and raises the open question (entry, open question 3) |
+| Cash receipts are asked for and no rule says whether collected or settled cash is meant, or how often they are supplied | `mgmt.undecided.cash-receipts-content-not-defined` (*new*) | Nothing is assumed | Stops and raises the open question (entry, open questions 4 and 5) |
+| The team has no accounts in the books | `mgmt.not-ready.team-accounts-not-opened` | Revenue is not passed on to a guessed team | Has the accounts opened, then starts again |
+| The billing service provider has not reported the payments collected | `mgmt.provider-unavailable.collected-payments-not-reported` (*new*) | Nothing is treated as collected | Asks the provider again; Open |
+| Collected revenue is asked about for a product for which nothing has been collected | `mgmt.not-found.collected-revenue-not-found` (*new*) | Nothing is returned as revenue | Checks the product and the period |
+
+## Rules enforced
+
+- Management domain map, Revenue collection & billing operations, "collecting all revenue centrally" (no catalog entry): guarantee 2.
+- `mgmt:catalog/policy/books-kept-per-team-and-consolidated`: precondition 3, guarantee 1 (point 3) and guarantee 4 (point 5).
+- Management context map, section 1, "Cash receipts": "Collected cash funds the cash-flow plan" (no catalog entry): guarantee 3.
+- Management domain map, Decisions from review, "Is the standard billing service part of the finance system?" (no catalog entry): guarantee 6; the billing data is held in the billing service, apart from the finance system.
+
+## Related capabilities
+
+Edges to other capabilities of the journey *Managing cash and releasing payment runs* (`mgmt:journey/cash-and-payment-run-cycle`).
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Cash flow and treasury management (`mgmt:capability/cash-flow-and-treasury-management`) | requires | Central revenue collection | Its input "The cash receipts" is supplied only by this capability's guarantee 3 (its contract, Inputs; `mgmt.not-ready.cash-receipts-or-actuals-missing`); both are in stage 1 |
+| Central revenue collection | triggers | Team and consolidated bookkeeping (`mgmt:capability/team-and-consolidated-bookkeeping`) | Revenue by team is passed on for recording (context map: "Every product's revenue lands in its team's books"); stage 1 to stage 5 |
+
+No edge is reported to the payables capabilities of stage 2, to payment run planning or to credit facility management: no source shows that any of them takes anything from this capability.
+
+## Links
+
+- Capability entry: [`../capabilities/central-revenue-collection.md`](../capabilities/central-revenue-collection.md)
+- Specification: [`../specifications/central-revenue-collection.feature`](../specifications/central-revenue-collection.feature)
+- Rules: [`../policies/books-kept-per-team-and-consolidated.md`](../policies/books-kept-per-team-and-consolidated.md)
+- Decisions: Management domain map, Decisions from review, "Is the standard billing service part of the finance system?"
+- Cross-domain contracts it relies on: none written. The links to Accounting & financial reporting and to Capital planning are inside Finance & Investor Relations. The row "Product Teams, Revenue collection & billing operations: Billing data from each product's embedded billing" is the Product Team's to write, as the owner of what is exposed.
+
+## Open questions
+
+1. A receipt that cannot be attributed (entry, open question 1). Guarantee 5 holds until it is decided.
+2. What revenue by team and cash receipts contain, and when and how often they are supplied (entry, open questions 2, 4 and 5).
+3. The interface between the billing service and the finance system (entry, open question 3): guarantee 1 says the revenue is passed on, not how.
+4. The output "The collected revenue of a product" is *Proposed* shape; whether a Product Team may read it has no row behind it (entry, open question 6).
+5. How this capability and billing operations (`mgmt:capability/billing-operations`, no contract yet) divide the charge and the collection is not stated in the sources.

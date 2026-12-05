@@ -556,6 +556,36 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read the approved view of where demand for Business Support's services needs capacity.
   described: true
+- id: bss:permission/escalation-readiness-guidance/issue-remaining-steps
+  capability: bss:capability/escalation-readiness-guidance
+  kind: command
+  operations:
+  - bss:operation/escalation-readiness-guidance/issue-remaining-steps
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/escalation-readiness-guidance/request-facilitator-conversation
+  capability: bss:capability/escalation-readiness-guidance
+  kind: command
+  operations:
+  - bss:operation/escalation-readiness-guidance/request-facilitator-conversation
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/escalation-readiness-guidance/read-remaining-steps
+  capability: bss:capability/escalation-readiness-guidance
+  kind: query
+  operations:
+  - bss:operation/escalation-readiness-guidance/read-remaining-steps
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/expense-advice/issue-expense-advice
   capability: bss:capability/expense-advice
   kind: command
@@ -1746,6 +1776,36 @@ permissions:
   ai_agent: with_person
   description: See what security guidance was given and from which policy, without names, to review whether it matched the policies.
   described: true
+- id: bss:permission/security-risk-assessment/propose-security-risk-assessment
+  capability: bss:capability/security-risk-assessment
+  kind: command
+  operations:
+  - bss:operation/security-risk-assessment/propose-security-risk-assessment
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/security-risk-assessment/approve-security-risk-assessment
+  capability: bss:capability/security-risk-assessment
+  kind: command
+  operations:
+  - bss:operation/security-risk-assessment/approve-security-risk-assessment
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/security-risk-assessment/read-security-risk-assessment
+  capability: bss:capability/security-risk-assessment
+  kind: query
+  operations:
+  - bss:operation/security-risk-assessment/read-security-risk-assessment
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/service-catalog-publication/propose-catalog-change
   capability: bss:capability/service-catalog-publication
   kind: command
@@ -2496,6 +2556,26 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read the published vendor security requirements, the ones that bear on a vendor contract, and approved assessment results; never a draft.
   described: true
+- id: bss:permission/vendor-selection-guidance/issue-vendor-selection-guidance
+  capability: bss:capability/vendor-selection-guidance
+  kind: command
+  operations:
+  - bss:operation/vendor-selection-guidance/issue-vendor-selection-guidance
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/vendor-selection-guidance/list-vendor-selection-guidance
+  capability: bss:capability/vendor-selection-guidance
+  kind: query
+  operations:
+  - bss:operation/vendor-selection-guidance/list-vendor-selection-guidance
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/work-to-commitment-matching/list-unmatched-work
   capability: bss:capability/work-to-commitment-matching
   kind: query

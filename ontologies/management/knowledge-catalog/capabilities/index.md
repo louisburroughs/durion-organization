@@ -16,6 +16,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Break-glass access custody](break-glass-access-custody.md) | Holding emergency access to critical accounts that one person or one team otherwise controls, and using it to recover them when the holder is unavailable. | draft |
 | [Capital allocation](capital-allocation.md) | Allocates capital across the product portfolio and sets the funding envelope for each product and team. | draft |
 | [Cash flow and treasury management](cash-flow-and-treasury-management.md) | Forecasts and manages the corporation's cash position, tracking the plan against receipts and actuals. | draft |
+| [Central revenue collection](central-revenue-collection.md) | Collects all product revenue centrally and attributes it to the team that earned it. | draft |
 | [Code of conduct stewardship](code-of-conduct-stewardship.md) | Sets and maintains the code of conduct that every team applies. | draft |
 | [Collective separation measures](collective-separation-measures.md) | Plans and carries out the measures needed when many people leave at once, including the notices and consultation that apply. | draft |
 | [Consensus decision-making (common)](common-consensus-decision-making.md) | The team reaches a decision by consensus, never by voting. | draft |
@@ -37,6 +38,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Corrective outcome decisions](corrective-outcome-decisions.md) | Decides and applies the outcome of an investigated complaint where it falls short of termination. | draft |
 | [Credit facility management](credit-facility-management.md) | Arranges and maintains credit facilities with banks and lenders, including covenant reporting. | draft |
 | [Decision conflict handling](decision-conflict-handling.md) | Recognizing when a Management Team member has a personal stake in one of the team's own decisions and handling that member's part in the decision under the conflict-of-interest rule set in Governance. | draft |
+| [Delegated limit setting](delegated-limit-setting.md) | Sets the limits for outside buying, delegated contract signature and team pricing that every team works within. | draft |
 | [Device provisioning and lifecycle](device-provisioning-and-lifecycle.md) | Issuing, maintaining, replacing and recovering the workplace devices of a remote workforce. | draft |
 | [Disclosure policy](disclosure-policy.md) | Defines what information may leave the company and to whom. | draft |
 | [Due diligence support](due-diligence-support.md) | Answers prospective investors' due diligence requests with information cleared for release. | draft |

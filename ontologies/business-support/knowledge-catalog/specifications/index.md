@@ -18,10 +18,12 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Contract drafting](contract-drafting.feature) | 5 scenarios. | draft |
 | [Contract ending and transfer support](contract-ending-and-transfer-support.feature) | 5 scenarios. | draft |
 | [Contract negotiation support](contract-negotiation-support.feature) | 4 scenarios. | draft |
+| [Contract obligation advice](contract-obligation-advice.feature) | 4 scenarios. | draft |
 | [Contract template maintenance](contract-template-maintenance.feature) | 4 scenarios. | draft |
 | [Cost allocation](cost-allocation.feature) | 4 scenarios. | draft |
 | [Delegated limits publication](delegated-limits-publication.feature) | 4 scenarios. | draft |
 | [Demand and capacity planning](demand-and-capacity-planning.feature) | 5 scenarios. | draft |
+| [Escalation readiness guidance](escalation-readiness-guidance.feature) | 5 scenarios. | draft |
 | [Expense advice](expense-advice.feature) | 4 scenarios. | draft |
 | [External coach engagement](external-coach-engagement.feature) | 4 scenarios. | draft |
 | [Funding and phasing options](funding-and-phasing-options.feature) | 4 scenarios. | draft |
@@ -56,6 +58,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Role and pay framework alignment](role-and-pay-framework-alignment.feature) | 3 scenarios. | draft |
 | [Screening criteria definition](screening-criteria-definition.feature) | 4 scenarios. | draft |
 | [Security awareness guidance](security-awareness-guidance.feature) | 4 scenarios. | draft |
+| [Security risk assessment](security-risk-assessment.feature) | 3 scenarios. | draft |
 | [Service catalog publication](service-catalog-publication.feature) | 4 scenarios. | draft |
 | [Service level performance reporting](service-level-performance-reporting.feature) | 4 scenarios. | draft |
 | [Service request intake](service-request-intake.feature) | 5 scenarios. | draft |
@@ -76,4 +79,5 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Trade compliance advice](trade-compliance-advice.feature) | 5 scenarios. | draft |
 | [Vacancy definition](vacancy-definition.feature) | 6 scenarios. | draft |
 | [Vendor security requirements](vendor-security-requirements.feature) | 4 scenarios. | draft |
+| [Vendor selection guidance](vendor-selection-guidance.feature) | 4 scenarios. | draft |
 | [Work-to-commitment matching](work-to-commitment-matching.feature) | 3 scenarios. | draft |

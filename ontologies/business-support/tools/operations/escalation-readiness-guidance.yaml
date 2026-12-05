@@ -1,0 +1,183 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/escalation-readiness-guidance, for
+# bss:journey/consensus-facilitation, stage 6. The capability is a proposal in the graph.
+# Kept visible: guidance is a service a team asks for and never a gate. The team's request is
+# an input fact. The approval blocks below are the Consensus facilitator's review AFTER the
+# effect, of the guidance only, never of the team's decision to escalate. No operation stores
+# or reads anything that was said in coaching or in a facilitated discussion.
+
+id: "bss:tools/operations/escalation-readiness-guidance"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/escalation-readiness-guidance"
+contract: "bss:catalog/contract/escalation-readiness-guidance"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/escalation-readiness-guidance/issue-remaining-steps"
+    purpose: "Tell a team that cannot reach consensus which of the named resolution steps remain before it escalates."
+    kind: command
+    when_to_use: >-
+      Use it when a team that cannot reach consensus on a matter has asked which resolution
+      steps remain and has said which steps it has taken. It checks the team's account
+      against the steps the recorded sources name and, for a hiring decision, names
+      consensus facilitation where none has taken place.
+    when_not_to_use: >-
+      Do not use it to decide whether the team escalates or to escalate for it. It presents
+      no step the sources do not name and treats no step as required beyond the decided
+      order for a hiring decision. Do not give it anything said in coaching or in a
+      facilitated discussion, or the content of the matter.
+    inputs:
+      - fact: "Request for a check of remaining steps"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "An input fact, not something approved. No context-map row carries it (contract open question 2)."
+      - fact: "The kind of matter"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "Never the matter's content; whether the team's wording may hold personal data is open (contract open question 4)."
+      - fact: "The steps the team says it has taken"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: "Proposed shape; never what was said in a step."
+      - fact: "That an engagement took place"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "Whether a fact Coaching & Advice holds may be used towards the team before an escalation is open (contract open question 3)."
+      - fact: "The named steps"
+        from: "bss:subdomain/consensus-facilitation-escalation-support"
+        personal_data: false
+        required: always
+        note: "No escalation path is published (contract open question 1)."
+    outputs:
+      - fact: "The steps that remain"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+      - fact: "That the sources name no step for the matter"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5, 7]
+    errors:
+      - "bss.not-ready.escalation-readiness-check-not-requested"
+      - "bss.declined.escalation-decision-stays-with-team"
+      - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
+      - "bss.undecided.escalation-path-not-published"
+      - "pt.undecided.persistent-deadlock-criteria"
+      - "bss.undecided.engagement-fact-shown-to-team-before-escalation"
+      - "bss.undecided.escalation-readiness-guidance-for-team-without-link"
+      - "bss.undecided.escalation-readiness-guidance-record-and-review"
+    permission: "bss:permission/escalation-readiness-guidance/issue-remaining-steps"
+    callers:
+      roles:
+        - "bss:role/consensus-facilitator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/consensus-facilitator"
+      moment: after_effect
+      what_is_approved: "The guidance given, reviewed afterwards against the named steps; never the team's decision whether to escalate."
+    open: true
+    open_note: "No escalation path is published (contract open question 1); no context-map row carries the guidance (contract open question 2); where the steps taken are learned is open (contract open question 3); whether guidance may reach a team before a person has seen it is open (contract open question 4)."
+
+  - id: "bss:operation/escalation-readiness-guidance/request-facilitator-conversation"
+    purpose: "Pass a team that wants to talk its remaining steps through with a person to the Consensus facilitator."
+    kind: command
+    when_to_use: >-
+      Use it when a team that has asked which steps remain says it wants a person, or when
+      it cannot be told which named steps apply to the team's matter.
+    when_not_to_use: >-
+      It is not a request for consensus facilitation or for conflict coaching; those are
+      asked for as services of their own. The Consensus facilitator decides nothing for the
+      team.
+    inputs:
+      - fact: "Request for a check of remaining steps"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The kind of matter"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "A request to talk it through with a person"
+        to: "bss:role/consensus-facilitator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [3, 6]
+    errors:
+      - "bss.not-ready.escalation-readiness-check-not-requested"
+      - "bss.declined.escalation-decision-stays-with-team"
+      - "bss.undecided.escalation-readiness-guidance-for-team-without-link"
+    permission: "bss:permission/escalation-readiness-guidance/request-facilitator-conversation"
+    callers:
+      roles:
+        - "bss:role/consensus-facilitator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/consensus-facilitator"
+      moment: after_effect
+      what_is_approved: "That the team was rightly passed to a person, reviewed when the Consensus facilitator takes it up."
+    open: true
+    open_note: "What the Consensus facilitator does beyond the same check is not recorded (contract open question 5)."
+
+  - id: "bss:operation/escalation-readiness-guidance/read-remaining-steps"
+    purpose: "Read the guidance on remaining steps that was given to the team that asked."
+    kind: query
+    when_to_use: >-
+      Use it when the team that asked, or the Consensus facilitator reviewing afterwards,
+      wants to see the guidance again.
+    when_not_to_use: >-
+      A team other than the one that asked does not use it. The Management Team does not use
+      it: after an escalation it asks for the steps already taken, which is another
+      capability. It returns nothing that was said.
+    inputs:
+      - fact: "Request for a check of remaining steps"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The steps that remain"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 5]
+    errors:
+      - "bss.not-ready.escalation-readiness-check-not-requested"
+      - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
+      - "bss.undecided.escalation-readiness-guidance-record-and-review"
+    permission: "bss:permission/escalation-readiness-guidance/read-remaining-steps"
+    callers:
+      roles:
+        - "bss:role/consensus-facilitator"
+        - "pt:role/consensus-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether guidance is kept at all is open (contract open question 4)."
+
+events: []
+
+open_questions:
+  - "No escalation path is published; the escalation procedure and the criteria for persistent deadlock are still to define, so the check covers only the steps the domain maps name (contract open question 1)."
+  - "No context-map row carries this guidance to any team, so no cross-domain contract and no event exist (contract open question 2)."
+  - "Whether a fact about an engagement of only some members may be shown to the whole team before an escalation is not decided; the operations use the team's own account (contract open question 3)."
+  - "The Consensus facilitator's own conversation with the team has no operation: the mode makes every command unattended, and the secondary mode (AI-assisted) cannot be expressed in this file."
+  - "Callers in the Technical, Business Support and Management Teams are not defined; their journeys are not covered (contract open question 6)."

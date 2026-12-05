@@ -16,6 +16,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Break-glass access custody](break-glass-access-custody.feature) | 4 scenarios. | draft |
 | [Capital allocation](capital-allocation.feature) | 5 scenarios. | draft |
 | [Cash flow and treasury management](cash-flow-and-treasury-management.feature) | 5 scenarios. | draft |
+| [Central revenue collection](central-revenue-collection.feature) | 4 scenarios. | draft |
 | [Code of conduct stewardship](code-of-conduct-stewardship.feature) | 4 scenarios. | draft |
 | [Collective separation measures](collective-separation-measures.feature) | 5 scenarios. | draft |
 | [Consensus decision-making (common)](common-consensus-decision-making.feature) | 9 scenarios. | draft |
@@ -36,6 +37,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Corrective outcome decisions](corrective-outcome-decisions.feature) | 5 scenarios. | draft |
 | [Credit facility management](credit-facility-management.feature) | 5 scenarios. | draft |
 | [Decision conflict handling](decision-conflict-handling.feature) | 5 scenarios. | draft |
+| [Delegated limit setting](delegated-limit-setting.feature) | 4 scenarios. | draft |
 | [Device provisioning and lifecycle](device-provisioning-and-lifecycle.feature) | 3 scenarios. | draft |
 | [Disclosure policy](disclosure-policy.feature) | 5 scenarios. | draft |
 | [Due diligence support](due-diligence-support.feature) | 5 scenarios. | draft |
