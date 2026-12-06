@@ -22,7 +22,7 @@ Check the knowledge graphs with `python3 scripts/validate_graphs.py` and the gen
 
 ![Durion core principles: three threads (customers, investors and team members) run through fifteen principles in five groups: keep moving; build what lasts; know what is true; decide and work together; stand behind our work and share its reward.](poster/principles-v1/durion-core-principles-v1.png)
 
-The principles are in [`principles/principles.md`](principles/principles.md) (draft). They are for the whole enterprise and face inward. The graphic is printed at 27 × 30 in: [PDF](poster/principles-v1/durion-core-principles-v1-27x30.pdf). Its source is `poster/principles-v1/source/principles.html` (2592 × 2880 px, the poster's fonts and logo); which threads a group serves is a proposal.
+The principles are in [`principles/principles.md`](principles/principles.md) (draft). The founder's intentions, which sharpen them, are in [`principles/founder-intentions.md`](principles/founder-intentions.md). They are for the whole enterprise and face inward. The graphic is printed at 27 × 30 in: [PDF](poster/principles-v1/durion-core-principles-v1-27x30.pdf). Its source is `poster/principles-v1/source/principles.html` (2592 × 2880 px, the poster's fonts and logo); which threads a group serves is a proposal.
 
 ## Organization & Product Ontology poster
 

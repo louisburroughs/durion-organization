@@ -52,7 +52,8 @@ scripts/generate_tools.py   assembles each team's permissions.yaml, access-capab
   README.md                 index of agents, skills and the research allow-list (generated)
   research-sources.yaml     every external site agents may research, per agent
   topics.yaml               topics shared across teams, and which agents cover each
-  agents/                   29 domain agents (generated) + 4 support agents (hand-written)
+  agents/                   29 domain agents (generated) + 5 support agents (hand-written)
+  agent-memory/durion-founder/MEMORY.md  the founder agent's working notes (committed)
   skills/                   workflow skills
 ```
 
@@ -92,11 +93,12 @@ Don't skip steps. In particular, **don't change a `graph.yaml` to reflect a draf
 
 ## Agents, skills and the invention rule
 
-There is one **domain agent** per domain (for example `mgmt-finance-investor-relations` or `pt-product-development`), generated from the domain maps. There are also four **support agents** (`research-librarian`, `context-map-cartographer`, `ontology-consistency-reviewer`, `knowledge-steward`) and a set of workflow **skills**. The full list is in [`.claude/README.md`](.claude/README.md).
+There is one **domain agent** per domain (for example `mgmt-finance-investor-relations` or `pt-product-development`), generated from the domain maps. There are also five **support agents** (`research-librarian`, `context-map-cartographer`, `ontology-consistency-reviewer`, `knowledge-steward`, `durion-founder`) and a set of workflow **skills**. The full list is in [`.claude/README.md`](.claude/README.md).
 
 - **Only domain agents may use imagination and invention**, only to answer the question put to them, and only inside their own domain. They label invented material as **Proposals**, kept apart from facts and cited evidence.
 - **Everyone else works only from the repository and cited sources:** the main session, the support agents and every skill. When something is missing, report it as an open question. For a design question, use the `route-to-domain-agent` skill to send it to the agent that owns it.
 - Nobody invents facts, figures, laws, citations or decisions. A proposal becomes a decision only when it is recorded in a "Decisions from review" table.
+- **The `durion-founder` agent** answers the steward's questions from the recorded decisions, the founder's intentions ([`principles/founder-intentions.md`](principles/founder-intentions.md)) and the [core principles](principles/principles.md). Where these don't settle a question, it asks the founder, and it adds only the founder's own answers to the intentions file. Its answers are proposals until the founder confirms them. Use the `answer-survey` skill to work through the steward survey with it.
 - **Agents on the same topic cross-reference each other.** `.claude/topics.yaml` groups agents from different teams that cover the same topic (money and books, pricing limits, billing, people, security and others). Each agent checks the others before it answers and reports contradictions as **Cross-team conflicts** instead of resolving them. For a topic question, consult every agent in the topic.
 - External research uses only the hosts in `.claude/research-sources.yaml`.
 - After changing a domain map, run `python3 scripts/generate_agents.py`. Never hand-edit a generated agent.
