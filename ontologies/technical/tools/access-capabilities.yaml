@@ -72,18 +72,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/innovation-disseminator
-- id: tech:access/adr-and-ddr-practice
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - tech:permission/adr-and-ddr-practice/propose-decision-record-practice
-  - tech:permission/adr-and-ddr-practice/approve-decision-record-practice
-  - tech:permission/adr-and-ddr-practice/decline-decision-record-practice
-  - tech:permission/adr-and-ddr-practice/read-decision-record-practice
-  basis: owned_by
-  roles:
-  - tech:role/specification-practice-coach
 - id: tech:access/advancement-and-transfer-outcome-reading
   label: Reading reported advancement and transfer outcomes
   description: The work of taking an approved report in for pay and reward decisions on the Management side, or feeding it back into the Technical Team's talent practices.
@@ -202,6 +190,52 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/tmlu-steward
+- id: tech:access/api-contract-tooling-inputs-view
+  label: See the generator inputs on offer
+  description: See which releases of the OpenAPI generation and permissions file tooling exist, to build the MCP generators on them.
+  described: true
+  permissions:
+  - tech:permission/openapi-specification-generation/list-openapi-generation-tooling
+  - tech:permission/permissions-file-tooling/list-permissions-file-tooling
+  basis: contributes
+  roles:
+  - tech:role/mcp-generator-maintainer
+- id: tech:access/api-contract-tooling-pipeline-run
+  label: Run the API contract tooling as pipeline steps
+  description: Run the OpenAPI generation and the permissions file check unattended in the team's own delivery pipeline.
+  described: true
+  permissions:
+  - tech:permission/openapi-specification-generation/issue-openapi-document
+  - tech:permission/permissions-file-tooling/check-permissions-file
+  basis: cross-team-caller
+  roles:
+  - pt:role/delivery-engineer
+- id: tech:access/api-contract-tooling-release
+  label: Release the API contract tooling
+  description: Build, test and release the OpenAPI generation and permissions file tooling, and see what is released.
+  described: true
+  permissions:
+  - tech:permission/openapi-specification-generation/publish-openapi-generation-tooling
+  - tech:permission/openapi-specification-generation/list-openapi-generation-tooling
+  - tech:permission/permissions-file-tooling/publish-permissions-file-tooling
+  - tech:permission/permissions-file-tooling/list-permissions-file-tooling
+  basis: owned_by
+  roles:
+  - tech:role/api-contract-steward
+- id: tech:access/api-contract-tooling-team-use
+  label: Use the API contract tooling in the team's own pipeline
+  description: Generate the product's OpenAPI document, check the permissions file against it and have entries drafted for new operations, all on the team's own files.
+  described: true
+  permissions:
+  - tech:permission/openapi-specification-generation/issue-openapi-document
+  - tech:permission/openapi-specification-generation/list-openapi-generation-tooling
+  - tech:permission/permissions-file-tooling/check-permissions-file
+  - tech:permission/permissions-file-tooling/propose-permissions-file-entries
+  - tech:permission/permissions-file-tooling/list-permissions-file-tooling
+  basis: cross-team-caller
+  roles:
+  - pt:role/contract-and-tool-curator
+  - pt:role/product-engineer
 - id: tech:access/approve-learning-adjustments
   label: Approving changes to how members learn
   description: Approve or decline proposed changes to a member's learning approach and read the findings they rest on.
@@ -289,18 +323,6 @@ access_capabilities:
   roles:
   - tech:role/component-maintainer
   - tech:role/reference-architect
-- id: tech:access/capability-and-cross-domain-contract-method
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - tech:permission/capability-and-cross-domain-contract-method/propose-contract-method
-  - tech:permission/capability-and-cross-domain-contract-method/approve-contract-method
-  - tech:permission/capability-and-cross-domain-contract-method/decline-contract-method
-  - tech:permission/capability-and-cross-domain-contract-method/read-contract-method
-  basis: owned_by
-  roles:
-  - tech:role/specification-practice-coach
 - id: tech:access/check-member-progress
   label: Checking a member's progress against the plan
   description: Read a member's learning and evidence of growth, prepare and judge the comparison with the plan, record the progress finding and propose adjustments.
@@ -334,6 +356,16 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/consensus-facilitator
+- id: tech:access/coaching-model-pointers
+  label: Point coached teams to registered models
+  description: Read method guidance and coaching engagements in order to point a coached team to registered models that may fit.
+  described: true
+  permissions:
+  - tech:permission/ontology-method-coaching/read-method-guidance
+  - tech:permission/ontology-method-coaching/read-coaching-engagement
+  basis: contributes
+  roles:
+  - tech:role/semantic-registry-curator
 - id: tech:access/commitment-match-reading
   label: See how planned work matches members' commitments
   description: Read which planned work is matched to which member's commitment and which is unmatched, as the source of members' current TMLU commitments.
@@ -484,6 +516,16 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/ontology-methodologist
+- id: tech:access/contract-method-tooling-alignment
+  label: Align contract tooling with the contract method
+  description: Contribute what contract tooling needs to read in a contract and read the approved contract method, so documentation and compatibility tooling work from the same form.
+  described: true
+  permissions:
+  - tech:permission/capability-and-cross-domain-contract-method/propose-contract-method
+  - tech:permission/capability-and-cross-domain-contract-method/read-contract-method
+  basis: manual
+  roles:
+  - tech:role/api-contract-steward
 - id: tech:access/contribute-observations-to-an-assessment
   label: Contribute observations to an assessment
   description: Record what a Mentor has observed of a person's work, for the Capability assessor to judge.
@@ -544,6 +586,50 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/portability-method-steward
+- id: tech:access/decision-and-contract-method-contribution
+  label: Contribute the modeling side of decision records and contracts
+  description: Contribute the domain decision side of the decision record practice and the context-mapping rules behind contracts between domains, and read what is approved.
+  described: true
+  permissions:
+  - tech:permission/adr-and-ddr-practice/propose-decision-record-practice
+  - tech:permission/adr-and-ddr-practice/read-decision-record-practice
+  - tech:permission/capability-and-cross-domain-contract-method/propose-contract-method
+  - tech:permission/capability-and-cross-domain-contract-method/read-contract-method
+  basis: contributes
+  roles:
+  - tech:role/ontology-methodologist
+- id: tech:access/decomposition-method-consistency-contribution
+  label: Contributing domain-decomposition consistency to the story method
+  description: Drafting revisions of the story-to-capability method so that capabilities stay consistent with the domain decomposition.
+  described: true
+  permissions:
+  - tech:permission/story-to-capability-decomposition-method/propose-method-revision
+  basis: contributes
+  roles:
+  - tech:role/ontology-methodologist
+- id: tech:access/decomposition-method-stewardship
+  label: Keeping the story-to-capability method
+  description: Drafting, approving or declining revisions of the method and templates for turning user stories into capabilities, and reading the approved method.
+  described: true
+  permissions:
+  - tech:permission/story-to-capability-decomposition-method/propose-method-revision
+  - tech:permission/story-to-capability-decomposition-method/approve-method-revision
+  - tech:permission/story-to-capability-decomposition-method/decline-method-revision
+  - tech:permission/story-to-capability-decomposition-method/read-approved-method
+  basis: owned_by
+  roles:
+  - tech:role/specification-practice-coach
+- id: tech:access/decomposition-method-use
+  label: Using the story-to-capability method in a product
+  description: Reading the approved method and templates while organizing a product's capabilities.
+  described: true
+  permissions:
+  - tech:permission/story-to-capability-decomposition-method/read-approved-method
+  basis: cross-team-caller
+  roles:
+  - pt:role/contract-and-tool-curator
+  - pt:role/domain-modeler
+  - pt:role/product-engineer
 - id: tech:access/dependency-watch-in-own-pipeline
   label: Watching what the product ships
   description: Run the dependency watch in the team's own pipeline, receive its findings and have upgrades drafted for the team's own decision.
@@ -587,10 +673,20 @@ access_capabilities:
   roles:
   - pt:role/product-designer
   - pt:role/product-engineer
-- id: tech:access/domain-modeling-and-context-mapping-method
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/domain-modeling-method-agent-alignment
+  label: Align domain agents with the modeling method
+  description: Contribute the agent side of a revised modeling method and read the method set, so domain agents follow the lifecycle.
+  described: true
+  permissions:
+  - tech:permission/domain-modeling-and-context-mapping-method/propose-method-revision
+  - tech:permission/domain-modeling-and-context-mapping-method/read-method
+  basis: contributes
+  roles:
+  - tech:role/agent-methods-engineer
+- id: tech:access/domain-modeling-method-stewardship
+  label: Keep the domain modeling and context mapping method
+  description: Draft revisions of the domain-first modeling method with AI help, set them as the method offered to Product Teams, and read it.
+  described: true
   permissions:
   - tech:permission/domain-modeling-and-context-mapping-method/propose-method-revision
   - tech:permission/domain-modeling-and-context-mapping-method/publish-method
@@ -598,6 +694,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/ontology-methodologist
+- id: tech:access/domain-modeling-method-use
+  label: Use the domain modeling method in a product
+  description: Read the domain modeling and context mapping method to draw a product's domain map and context map.
+  described: true
+  permissions:
+  - tech:permission/domain-modeling-and-context-mapping-method/read-method
+  basis: cross-team-caller
+  roles:
+  - pt:role/domain-modeler
+  - pt:role/catalog-steward
+  - pt:role/product-engineer
 - id: tech:access/draft-and-approve-development-plans
   label: Draft and approve development plans
   description: Draft a person's development plan from the assessment, approve it once the person and a Mentor have agreed, and read it.
@@ -645,6 +752,28 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/consensus-facilitator
+- id: tech:access/existing-product-artifact-supply
+  label: Run drafting on the team's own artifacts
+  description: Run the reverse engineering tooling on the team's own product artifacts for the Domain modeler to review.
+  described: true
+  permissions:
+  - tech:permission/reverse-engineer-existing-product/propose-ontology-drafts
+  - tech:permission/reverse-engineer-existing-product/read-method
+  basis: cross-team-caller
+  roles:
+  - pt:role/product-engineer
+  - pt:role/practitioner-researcher
+- id: tech:access/existing-product-drafting
+  label: Draft an existing product's ontology from its artifacts
+  description: Run the reverse engineering tooling on the team's own product and accept or decline the drafts into the team's working drafts.
+  described: true
+  permissions:
+  - tech:permission/reverse-engineer-existing-product/propose-ontology-drafts
+  - tech:permission/reverse-engineer-existing-product/approve-ontology-drafts
+  - tech:permission/reverse-engineer-existing-product/read-method
+  basis: cross-team-caller
+  roles:
+  - pt:role/domain-modeler
 - id: tech:access/facilitate-the-teams-side-of-allocation-and-tmlus
   label: Facilitate the team's side of allocations and TMLU negotiations
   description: See the allocation, its load and gaps, and whether a member's TMLU negotiation is open or concluded, to facilitate the team's consensus on an allocation and the team's side of a negotiation. No change to either.
@@ -676,18 +805,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/mcp-generator-maintainer
-- id: tech:access/gherkin-acceptance-criteria-method
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - tech:permission/gherkin-acceptance-criteria-method/propose-gherkin-practice
-  - tech:permission/gherkin-acceptance-criteria-method/approve-gherkin-practice
-  - tech:permission/gherkin-acceptance-criteria-method/decline-gherkin-practice
-  - tech:permission/gherkin-acceptance-criteria-method/read-gherkin-practice
-  basis: owned_by
-  roles:
-  - tech:role/specification-practice-coach
 - id: tech:access/give-early-view-of-generalization
   label: Give an early view of how general a received innovation could become
   description: Reading the innovations Product Teams have shared and recording a first judgement of how far each could be generalized, before any generalization work starts.
@@ -811,18 +928,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/tmlu-steward
-- id: tech:access/knowledge-graph-and-catalog-method
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - tech:permission/knowledge-graph-and-catalog-method/propose-method-revision
-  - tech:permission/knowledge-graph-and-catalog-method/approve-method-revision
-  - tech:permission/knowledge-graph-and-catalog-method/decline-method-revision
-  - tech:permission/knowledge-graph-and-catalog-method/read-method
-  basis: owned_by
-  roles:
-  - tech:role/ontology-methodologist
 - id: tech:access/licence-record-keeping
   label: Keep licence records
   description: Keep the approved licence assessments behind recommended components, show them on request and dispose of them under the retention rules.
@@ -895,6 +1000,28 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/talent-pathway-steward
+- id: tech:access/mcp-generator-release
+  label: Maintain and release MCP generators
+  description: Write and test MCP generator versions, approve or decline their release, and read released versions.
+  described: true
+  permissions:
+  - tech:permission/mcp-tool-catalog-generation/propose-generator-version
+  - tech:permission/mcp-tool-catalog-generation/approve-generator-release
+  - tech:permission/mcp-tool-catalog-generation/decline-generator-release
+  - tech:permission/mcp-tool-catalog-generation/read-released-generator
+  basis: owned_by
+  roles:
+  - tech:role/mcp-generator-maintainer
+- id: tech:access/mcp-generator-use
+  label: Take a released MCP generator
+  description: Read a released MCP generator version and what it produces, to generate the team's own MCP tool catalog.
+  described: true
+  permissions:
+  - tech:permission/mcp-tool-catalog-generation/read-released-generator
+  basis: cross-team-caller
+  roles:
+  - pt:role/contract-and-tool-curator
+  - pt:role/product-engineer
 - id: tech:access/mcp-specification-change-reading
   label: Reading MCP specification changes for agent tooling
   description: Check for and read MCP specification changes and their effect assessments, to judge their bearing on agent frameworks and model integration.
@@ -913,18 +1040,6 @@ access_capabilities:
   - tech:permission/mcp-specification-tracking/check-mcp-specification
   - tech:permission/mcp-specification-tracking/propose-generator-update
   - tech:permission/mcp-specification-tracking/list-specification-changes
-  basis: owned_by
-  roles:
-  - tech:role/mcp-generator-maintainer
-- id: tech:access/mcp-tool-catalog-generation
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - tech:permission/mcp-tool-catalog-generation/propose-generator-version
-  - tech:permission/mcp-tool-catalog-generation/approve-generator-release
-  - tech:permission/mcp-tool-catalog-generation/decline-generator-release
-  - tech:permission/mcp-tool-catalog-generation/read-released-generator
   basis: owned_by
   roles:
   - tech:role/mcp-generator-maintainer
@@ -1088,6 +1203,39 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/product-engineer
+- id: tech:access/model-compatibility-assessment
+  label: Run the model reuse compatibility method
+  description: Keep the compatibility method, flag meaning differences, record and read a team's compatibility judgement with it.
+  described: true
+  permissions:
+  - tech:permission/model-reuse-compatibility-assessment/check-meaning-differences
+  - tech:permission/model-reuse-compatibility-assessment/record-compatibility-judgement
+  - tech:permission/model-reuse-compatibility-assessment/read-compatibility-judgement
+  - tech:permission/model-reuse-compatibility-assessment/publish-compatibility-method
+  basis: owned_by
+  roles:
+  - tech:role/semantic-registry-curator
+- id: tech:access/model-compatibility-criteria
+  label: Advise on compatibility of meaning
+  description: Compare meanings and read compatibility judgements to supply the domain-modeling criteria the method uses.
+  described: true
+  permissions:
+  - tech:permission/model-reuse-compatibility-assessment/check-meaning-differences
+  - tech:permission/model-reuse-compatibility-assessment/read-compatibility-judgement
+  basis: contributes
+  roles:
+  - tech:role/ontology-methodologist
+- id: tech:access/model-compatibility-judging
+  label: Judge whether a registered model fits the team's product
+  description: Compare a registered model with the team's terms and record and read the team's compatibility judgement.
+  described: true
+  permissions:
+  - tech:permission/model-reuse-compatibility-assessment/check-meaning-differences
+  - tech:permission/model-reuse-compatibility-assessment/record-compatibility-judgement
+  - tech:permission/model-reuse-compatibility-assessment/read-compatibility-judgement
+  basis: cross-team-caller
+  roles:
+  - pt:role/domain-modeler
 - id: tech:access/model-dependency-identification
   label: Identifying the integrations and teams an affected model touches
   description: Seeing which teams are known to depend on a model through an adopted integration, and what has been announced and told about it.
@@ -1140,18 +1288,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/model-provider-watcher
-- id: tech:access/model-reuse-compatibility-assessment
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - tech:permission/model-reuse-compatibility-assessment/check-meaning-differences
-  - tech:permission/model-reuse-compatibility-assessment/record-compatibility-judgement
-  - tech:permission/model-reuse-compatibility-assessment/read-compatibility-judgement
-  - tech:permission/model-reuse-compatibility-assessment/publish-compatibility-method
-  basis: owned_by
-  roles:
-  - tech:role/semantic-registry-curator
 - id: tech:access/new-hire-onboarding-guide
   label: Onboard a person placed in the Technical Team
   description: Receive a person handed to the team, check that the lab environment is ready, record the welcome and pass the person on to capability assessment.
@@ -1263,14 +1399,44 @@ access_capabilities:
   roles:
   - tech:role/ontology-quality-toolsmith
 - id: tech:access/ontology-method-coaching
-  label: TODO
-  description: TODO
-  described: false
+  label: Coach Product Teams on the ontology methods
+  description: Record coaching engagements, give what an approved method says, record method lessons and read past engagements.
+  described: true
   permissions:
   - tech:permission/ontology-method-coaching/record-coaching-engagement
   - tech:permission/ontology-method-coaching/read-method-guidance
   - tech:permission/ontology-method-coaching/record-method-lesson
   - tech:permission/ontology-method-coaching/read-coaching-engagement
+  basis: owned_by
+  roles:
+  - tech:role/ontology-methodologist
+  - tech:role/specification-practice-coach
+- id: tech:access/ontology-method-contribution
+  label: Contribute to the ontology engineering methods
+  description: Draft revisions of the methods in one's own part (quality criteria, recovering specifications, artifacts as evidence) and read the approved versions; approving stays with the Ontology methodologist.
+  described: true
+  permissions:
+  - tech:permission/knowledge-graph-and-catalog-method/propose-method-revision
+  - tech:permission/knowledge-graph-and-catalog-method/read-method
+  - tech:permission/reverse-engineer-existing-product/propose-method-revision
+  - tech:permission/reverse-engineer-existing-product/read-method
+  basis: contributes
+  roles:
+  - tech:role/ontology-quality-toolsmith
+  - tech:role/specification-practice-coach
+  - tech:role/practitioner-research-methodologist
+- id: tech:access/ontology-method-stewardship
+  label: Steward the ontology engineering methods
+  description: Draft, approve and decline revisions of the knowledge graph and catalog method and of the reverse engineering method and tooling, and read the approved versions.
+  described: true
+  permissions:
+  - tech:permission/knowledge-graph-and-catalog-method/propose-method-revision
+  - tech:permission/knowledge-graph-and-catalog-method/approve-method-revision
+  - tech:permission/knowledge-graph-and-catalog-method/decline-method-revision
+  - tech:permission/knowledge-graph-and-catalog-method/read-method
+  - tech:permission/reverse-engineer-existing-product/propose-method-revision
+  - tech:permission/reverse-engineer-existing-product/approve-method-revision
+  - tech:permission/reverse-engineer-existing-product/read-method
   basis: owned_by
   roles:
   - tech:role/ontology-methodologist
@@ -1283,17 +1449,6 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/catalog-steward
-- id: tech:access/openapi-specification-generation
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - tech:permission/openapi-specification-generation/publish-openapi-generation-tooling
-  - tech:permission/openapi-specification-generation/issue-openapi-document
-  - tech:permission/openapi-specification-generation/list-openapi-generation-tooling
-  basis: owned_by
-  roles:
-  - tech:role/api-contract-steward
 - id: tech:access/own-ontology-consistency-checking
   label: Checking our own ontology for consistency
   description: Running the consistency checks and contradiction flagging on the team's own product ontology, in catalog work or the team's pipeline, and reading the report.
@@ -1341,18 +1496,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/reference-architect
-- id: tech:access/permissions-file-tooling
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - tech:permission/permissions-file-tooling/publish-permissions-file-tooling
-  - tech:permission/permissions-file-tooling/check-permissions-file
-  - tech:permission/permissions-file-tooling/propose-permissions-file-entries
-  - tech:permission/permissions-file-tooling/list-permissions-file-tooling
-  basis: owned_by
-  roles:
-  - tech:role/api-contract-steward
 - id: tech:access/pipeline-ontology-check-packaging
   label: Packaging ontology checks as pipeline steps
   description: See which ontology checks are released, to turn them into pipeline steps for Product Teams.
@@ -1458,6 +1601,20 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/practitioner-research-methodologist
+- id: tech:access/product-team-ontology-method-use
+  label: Use the ontology methods in a Product Team
+  description: Read the approved methods and get method guidance while building the team's own ontology.
+  described: true
+  permissions:
+  - tech:permission/knowledge-graph-and-catalog-method/read-method
+  - tech:permission/ontology-method-coaching/read-method-guidance
+  - tech:permission/reverse-engineer-existing-product/read-method
+  basis: cross-team-caller
+  roles:
+  - pt:role/domain-modeler
+  - pt:role/catalog-steward
+  - pt:role/product-engineer
+  - pt:role/practitioner-researcher
 - id: tech:access/profit-share-allocation-consensus-facilitation
   label: Facilitating the team's consensus on the allocation
   description: 'The work of the role that facilitates the team''s consensus on the allocation: seeing where the allocation stands and recording that the members have agreed it.'
@@ -1657,19 +1814,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/tmlu-steward
-- id: tech:access/reverse-engineer-existing-product
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - tech:permission/reverse-engineer-existing-product/propose-method-revision
-  - tech:permission/reverse-engineer-existing-product/approve-method-revision
-  - tech:permission/reverse-engineer-existing-product/read-method
-  - tech:permission/reverse-engineer-existing-product/propose-ontology-drafts
-  - tech:permission/reverse-engineer-existing-product/approve-ontology-drafts
-  basis: owned_by
-  roles:
-  - tech:role/ontology-methodologist
 - id: tech:access/review-and-work-from-development-plans
   label: Review and work from development plans
   description: Help draft a plan by reviewing its fit with available experiments and mentoring, and read the agreed plan to mentor from it.
@@ -1680,10 +1824,31 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/mentor
-- id: tech:access/rule-proposal-for-stewards
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/rule-proposal-method-drafting-help
+  label: Help draft the rule-proposal method
+  description: Contribute drafts of the rule-proposal method for fit with the ontology lifecycle, and read the approved method.
+  described: true
+  permissions:
+  - tech:permission/rule-proposal-for-stewards/propose-rule-proposal-method
+  - tech:permission/rule-proposal-for-stewards/read-rule-proposal-method
+  basis: contributes
+  roles:
+  - tech:role/ontology-methodologist
+- id: tech:access/rule-proposal-method-reading
+  label: Apply the rule-proposal method
+  description: Read the approved rule-proposal method to apply it to the team's own ontology work.
+  described: true
+  permissions:
+  - tech:permission/rule-proposal-for-stewards/read-rule-proposal-method
+  basis: cross-team-caller
+  roles:
+  - pt:role/catalog-steward
+  - pt:role/domain-modeler
+  - pt:role/practitioner-researcher
+- id: tech:access/rule-proposal-method-upkeep
+  label: Keep the rule-proposal method
+  description: Draft, approve or decline versions of the method by which domain agents put candidate rules to human stewards, and read the approved one.
+  described: true
   permissions:
   - tech:permission/rule-proposal-for-stewards/propose-rule-proposal-method
   - tech:permission/rule-proposal-for-stewards/approve-rule-proposal-method
@@ -1774,10 +1939,10 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/mentor
-- id: tech:access/shared-model-adoption-support
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/shared-model-adoption-help
+  label: Helping teams find and adopt shared models
+  description: Searching the registry for a team, recording adoption help and referrals to governing teams, handing difficult cases to a person and reviewing what the agent recorded.
+  described: true
   permissions:
   - tech:permission/shared-model-adoption-support/record-candidate-models
   - tech:permission/shared-model-adoption-support/record-adoption-help
@@ -1787,6 +1952,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/semantic-registry-curator
+- id: tech:access/shared-model-search-for-a-product-team
+  label: Looking for and adopting a shared model for a product
+  description: A Product Team's domain modeler searching the registry, getting adoption help for a model the team decided to adopt, and being referred to a model's governing team.
+  described: true
+  permissions:
+  - tech:permission/shared-model-adoption-support/record-candidate-models
+  - tech:permission/shared-model-adoption-support/record-adoption-help
+  - tech:permission/shared-model-adoption-support/record-governing-team-referral
+  basis: cross-team-caller
+  roles:
+  - pt:role/domain-modeler
 - id: tech:access/shared-vendor-integration-preparation
   label: Preparing the integration to a selected vendor's service
   description: Stating integration requirements against the candidates and seeing which vendor was selected, so the integration can be provided.
@@ -1829,6 +2005,40 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/tmlu-steward
+- id: tech:access/specification-method-stewardship
+  label: Keep the specification and contract templates
+  description: Draft, approve, decline and read the Gherkin practice, the decision record practice and the contract method offered to Product Teams.
+  described: true
+  permissions:
+  - tech:permission/gherkin-acceptance-criteria-method/propose-gherkin-practice
+  - tech:permission/gherkin-acceptance-criteria-method/approve-gherkin-practice
+  - tech:permission/gherkin-acceptance-criteria-method/decline-gherkin-practice
+  - tech:permission/gherkin-acceptance-criteria-method/read-gherkin-practice
+  - tech:permission/adr-and-ddr-practice/propose-decision-record-practice
+  - tech:permission/adr-and-ddr-practice/approve-decision-record-practice
+  - tech:permission/adr-and-ddr-practice/decline-decision-record-practice
+  - tech:permission/adr-and-ddr-practice/read-decision-record-practice
+  - tech:permission/capability-and-cross-domain-contract-method/propose-contract-method
+  - tech:permission/capability-and-cross-domain-contract-method/approve-contract-method
+  - tech:permission/capability-and-cross-domain-contract-method/decline-contract-method
+  - tech:permission/capability-and-cross-domain-contract-method/read-contract-method
+  basis: owned_by
+  roles:
+  - tech:role/specification-practice-coach
+- id: tech:access/specification-method-use
+  label: Use the specification and contract templates in a product
+  description: Read the approved Gherkin practice, decision record practice and contract method to write a product's specifications, decision records and contracts.
+  described: true
+  permissions:
+  - tech:permission/gherkin-acceptance-criteria-method/read-gherkin-practice
+  - tech:permission/adr-and-ddr-practice/read-decision-record-practice
+  - tech:permission/capability-and-cross-domain-contract-method/read-contract-method
+  basis: cross-team-caller
+  roles:
+  - pt:role/contract-and-tool-curator
+  - pt:role/catalog-steward
+  - pt:role/domain-modeler
+  - pt:role/product-engineer
 - id: tech:access/standard-billing-integration
   label: Maintain and release the standard billing integration
   description: Draft changes to the integration, approve or decline them, publish a release for Product Teams to embed and read the current release.
@@ -1914,18 +2124,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/tmlu-steward
-- id: tech:access/story-to-capability-decomposition-method
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - tech:permission/story-to-capability-decomposition-method/propose-method-revision
-  - tech:permission/story-to-capability-decomposition-method/approve-method-revision
-  - tech:permission/story-to-capability-decomposition-method/decline-method-revision
-  - tech:permission/story-to-capability-decomposition-method/read-approved-method
-  basis: owned_by
-  roles:
-  - tech:role/specification-practice-coach
 - id: tech:access/team-decision-record-keeping
   label: Keeping the team's decision record
   description: Record the Technical Team's consensus decisions, review entries afterwards, find and read them, and carry out holds and disposal on the record.

@@ -94,8 +94,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a new or revised practice for recording ADRs and DDRs, for the Specification practice coach to approve; a draft is offered to no team.
+  described: true
 - id: tech:permission/adr-and-ddr-practice/approve-decision-record-practice
   capability: tech:capability/adr-and-ddr-practice
   kind: command
@@ -104,8 +104,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted decision record practice so that it is offered to every Product Team; only a person holding the Specification practice coach role.
+  described: true
 - id: tech:permission/adr-and-ddr-practice/decline-decision-record-practice
   capability: tech:capability/adr-and-ddr-practice
   kind: command
@@ -114,8 +114,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted decision record practice so that it does not stand; only a person holding the Specification practice coach role.
+  described: true
 - id: tech:permission/adr-and-ddr-practice/read-decision-record-practice
   capability: tech:capability/adr-and-ddr-practice
   kind: query
@@ -124,8 +124,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the approved practice for recording architecture and domain decisions, to record a product's decisions.
+  described: true
 - id: tech:permission/advancement-and-transfer-reporting/list-outcomes-to-report
   capability: tech:capability/advancement-and-transfer-reporting
   kind: query
@@ -414,8 +414,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a new or revised contract method, template or error scheme for the Specification practice coach to approve; a draft is offered to no team.
+  described: true
 - id: tech:permission/capability-and-cross-domain-contract-method/approve-contract-method
   capability: tech:capability/capability-and-cross-domain-contract-method
   kind: command
@@ -424,8 +424,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted contract method or template so that it is offered to every Product Team and to contract tooling; only a person holding the Specification practice coach role.
+  described: true
 - id: tech:permission/capability-and-cross-domain-contract-method/decline-contract-method
   capability: tech:capability/capability-and-cross-domain-contract-method
   kind: command
@@ -434,8 +434,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted contract method or template so that it does not stand; only a person holding the Specification practice coach role.
+  described: true
 - id: tech:permission/capability-and-cross-domain-contract-method/read-contract-method
   capability: tech:capability/capability-and-cross-domain-contract-method
   kind: query
@@ -444,8 +444,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the approved contract method, templates and error scheme, to write a product's contracts or build contract tooling that reads them.
+  described: true
 - id: tech:permission/capability-assessment/check-assessment-readiness
   capability: tech:capability/capability-assessment
   kind: query
@@ -1004,8 +1004,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft a new or revised domain modeling and context mapping method, with AI help in a session a person drives; a draft is offered to no team.
+  described: true
 - id: tech:permission/domain-modeling-and-context-mapping-method/publish-method
   capability: tech:capability/domain-modeling-and-context-mapping-method
   kind: command
@@ -1014,8 +1014,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Set a drafted revision as the domain modeling and context mapping method offered to every Product Team; only a person holding the Ontology methodologist role, never an AI agent.
+  described: true
 - id: tech:permission/domain-modeling-and-context-mapping-method/read-method
   capability: tech:capability/domain-modeling-and-context-mapping-method
   kind: query
@@ -1024,8 +1024,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the domain modeling and context mapping method that has been set, to model a product's domains or align domain agents with it.
+  described: true
 - id: tech:permission/emergency-referral-and-response/propose-emergency-referral
   capability: tech:capability/emergency-referral-and-response
   kind: command
@@ -1164,8 +1164,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a new or revised Gherkin acceptance criteria practice or template for the Specification practice coach to approve; a draft is offered to no team.
+  described: true
 - id: tech:permission/gherkin-acceptance-criteria-method/approve-gherkin-practice
   capability: tech:capability/gherkin-acceptance-criteria-method
   kind: command
@@ -1174,8 +1174,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted Gherkin practice or template so that it is offered to every Product Team; only a person holding the Specification practice coach role.
+  described: true
 - id: tech:permission/gherkin-acceptance-criteria-method/decline-gherkin-practice
   capability: tech:capability/gherkin-acceptance-criteria-method
   kind: command
@@ -1184,8 +1184,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted Gherkin practice or template so that it does not stand; only a person holding the Specification practice coach role.
+  described: true
 - id: tech:permission/gherkin-acceptance-criteria-method/read-gherkin-practice
   capability: tech:capability/gherkin-acceptance-criteria-method
   kind: query
@@ -1194,8 +1194,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the approved Gherkin acceptance criteria practice and templates, to write a product's acceptance criteria.
+  described: true
 - id: tech:permission/graduate-intake/record-graduate-received
   capability: tech:capability/graduate-intake
   kind: command
@@ -1364,8 +1364,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a change to the method for moving agreed meaning into the knowledge graph and catalog, for the Ontology methodologist to approve; it changes no team's ontology.
+  described: true
 - id: tech:permission/knowledge-graph-and-catalog-method/approve-method-revision
   capability: tech:capability/knowledge-graph-and-catalog-method
   kind: command
@@ -1374,8 +1374,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted revision so it becomes the method version offered to Product Teams; a person only, never an AI agent.
+  described: true
 - id: tech:permission/knowledge-graph-and-catalog-method/decline-method-revision
   capability: tech:capability/knowledge-graph-and-catalog-method
   kind: command
@@ -1384,8 +1384,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted revision so that the last approved method stays in use; a person only.
+  described: true
 - id: tech:permission/knowledge-graph-and-catalog-method/read-method
   capability: tech:capability/knowledge-graph-and-catalog-method
   kind: query
@@ -1394,8 +1394,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the approved knowledge graph and catalog method and what each version changed.
+  described: true
 - id: tech:permission/learning-effectiveness-review/check-progress-against-plan
   capability: tech:capability/learning-effectiveness-review
   kind: query
@@ -1594,8 +1594,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Write or update an MCP generator version and test it in a tools-development sandbox, for the MCP generator maintainer to approve its release.
+  described: true
 - id: tech:permission/mcp-tool-catalog-generation/approve-generator-release
   capability: tech:capability/mcp-tool-catalog-generation
   kind: command
@@ -1604,8 +1604,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve the release of a tested MCP generator version to Product Teams; held by a person, never an AI agent.
+  described: true
 - id: tech:permission/mcp-tool-catalog-generation/decline-generator-release
   capability: tech:capability/mcp-tool-catalog-generation
   kind: command
@@ -1614,8 +1614,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline the release of an MCP generator version so that it is not released; held by a person, never an AI agent.
+  described: true
 - id: tech:permission/mcp-tool-catalog-generation/read-released-generator
   capability: tech:capability/mcp-tool-catalog-generation
   kind: query
@@ -1624,8 +1624,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read a released MCP generator version and what it reads and produces, so a Product Team can run it on its own files.
+  described: true
 - id: tech:permission/member-transfer-handover/propose-hand-over-summary
   capability: tech:capability/member-transfer-handover
   kind: command
@@ -1904,8 +1904,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Have an AI agent compare a registered model's definitions with a product's terms and flag where they differ, for a person to judge.
+  described: true
 - id: tech:permission/model-reuse-compatibility-assessment/record-compatibility-judgement
   capability: tech:capability/model-reuse-compatibility-assessment
   kind: command
@@ -1914,8 +1914,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the adopting team's judgement whether a registered model fits its product; it adopts nothing and authorizes no reuse.
+  described: true
 - id: tech:permission/model-reuse-compatibility-assessment/read-compatibility-judgement
   capability: tech:capability/model-reuse-compatibility-assessment
   kind: query
@@ -1924,8 +1924,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the compatibility judgement recorded for a registered model and a product.
+  described: true
 - id: tech:permission/model-reuse-compatibility-assessment/publish-compatibility-method
   capability: tech:capability/model-reuse-compatibility-assessment
   kind: command
@@ -1934,8 +1934,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Make a version of the compatibility method available to Product Teams once its criteria are written.
+  described: true
 - id: tech:permission/new-hire-onboarding/record-handover-received
   capability: tech:capability/new-hire-onboarding
   kind: command
@@ -2134,8 +2134,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that a Product Team asked to be coached on an approved ontology method, and on which problem; no personal data.
+  described: true
 - id: tech:permission/ontology-method-coaching/read-method-guidance
   capability: tech:capability/ontology-method-coaching
   kind: query
@@ -2144,8 +2144,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Get what an approved ontology method says about a team's question, to apply in the team's own ontology; it decides nothing for the team.
+  described: true
 - id: tech:permission/ontology-method-coaching/record-method-lesson
   capability: tech:capability/ontology-method-coaching
   kind: command
@@ -2154,8 +2154,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record what a coaching engagement showed about the method itself, kept free of the team's ontology content.
+  described: true
 - id: tech:permission/ontology-method-coaching/read-coaching-engagement
   capability: tech:capability/ontology-method-coaching
   kind: query
@@ -2164,8 +2164,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read a coaching engagement record and the method lessons drawn from it.
+  described: true
 - id: tech:permission/openapi-specification-generation/publish-openapi-generation-tooling
   capability: tech:capability/openapi-specification-generation
   kind: command
@@ -2174,8 +2174,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Release a new version of the OpenAPI generation tooling, after it has been tested in a tools-development sandbox, so MCP tool generation and the teams can use it.
+  described: true
 - id: tech:permission/openapi-specification-generation/issue-openapi-document
   capability: tech:capability/openapi-specification-generation
   kind: command
@@ -2184,8 +2184,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Run the OpenAPI generation in a Product Team's own pipeline to produce that product's OpenAPI document from its API source.
+  described: true
 - id: tech:permission/openapi-specification-generation/list-openapi-generation-tooling
   capability: tech:capability/openapi-specification-generation
   kind: query
@@ -2194,8 +2194,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which releases of the OpenAPI generation tooling exist and what each produces.
+  described: true
 - id: tech:permission/pattern-catalog-curation/propose-catalog-pattern
   capability: tech:capability/pattern-catalog-curation
   kind: command
@@ -2244,8 +2244,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Release a new version of the permissions file tooling, after it has been tested in a tools-development sandbox, stating what it checks.
+  described: true
 - id: tech:permission/permissions-file-tooling/check-permissions-file
   capability: tech:capability/permissions-file-tooling
   kind: query
@@ -2254,8 +2254,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Check, in a Product Team's own pipeline, where the product's permissions file and OpenAPI document are out of step, without changing either.
+  described: true
 - id: tech:permission/permissions-file-tooling/propose-permissions-file-entries
   capability: tech:capability/permissions-file-tooling
   kind: command
@@ -2264,8 +2264,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Have the tooling draft permissions-file entries for operations that have none, for the team's Contract and tool curator to complete and approve.
+  described: true
 - id: tech:permission/permissions-file-tooling/list-permissions-file-tooling
   capability: tech:capability/permissions-file-tooling
   kind: query
@@ -2274,8 +2274,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which releases of the permissions file tooling exist and what each checks.
+  described: true
 - id: tech:permission/pipeline-ontology-checks/publish-pipeline-ontology-checks
   capability: tech:capability/pipeline-ontology-checks
   kind: command
@@ -2844,8 +2844,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a change to the method and tooling for turning an existing product's artifacts into ontology drafts, for the Ontology methodologist to approve.
+  described: true
 - id: tech:permission/reverse-engineer-existing-product/approve-method-revision
   capability: tech:capability/reverse-engineer-existing-product
   kind: command
@@ -2854,8 +2854,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve or decline a drafted revision of the reverse engineering method and tooling; a person only.
+  described: true
 - id: tech:permission/reverse-engineer-existing-product/read-method
   capability: tech:capability/reverse-engineer-existing-product
   kind: query
@@ -2864,8 +2864,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the approved reverse engineering method and tooling.
+  described: true
 - id: tech:permission/reverse-engineer-existing-product/propose-ontology-drafts
   capability: tech:capability/reverse-engineer-existing-product
   kind: command
@@ -2874,8 +2874,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Run the approved tooling on a product's named code, decision records, stories and business-rule documents and put the drafts to the team's Domain modeler; the artifacts may hold personal data.
+  described: true
 - id: tech:permission/reverse-engineer-existing-product/approve-ontology-drafts
   capability: tech:capability/reverse-engineer-existing-product
   kind: command
@@ -2884,8 +2884,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Accept or decline recovered drafts into the team's own working drafts, still as drafts; a person in the Product Team only.
+  described: true
 - id: tech:permission/rule-proposal-for-stewards/propose-rule-proposal-method
   capability: tech:capability/rule-proposal-for-stewards
   kind: command
@@ -2894,8 +2894,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a new or revised version of the method domain agents follow to put candidate rules to human stewards, for the Agent methods engineer to approve.
+  described: true
 - id: tech:permission/rule-proposal-for-stewards/approve-rule-proposal-method
   capability: tech:capability/rule-proposal-for-stewards
   kind: command
@@ -2904,8 +2904,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted version of the rule-proposal method so that Product Teams may apply it; held by a person, never an AI agent.
+  described: true
 - id: tech:permission/rule-proposal-for-stewards/decline-rule-proposal-method
   capability: tech:capability/rule-proposal-for-stewards
   kind: command
@@ -2914,8 +2914,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted version of the rule-proposal method so that it does not stand; held by a person, never an AI agent.
+  described: true
 - id: tech:permission/rule-proposal-for-stewards/read-rule-proposal-method
   capability: tech:capability/rule-proposal-for-stewards
   kind: query
@@ -2924,8 +2924,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the approved rule-proposal method, for a Product Team applying it or a Technical Team member building tooling from it.
+  described: true
 - id: tech:permission/sandbox-provisioning/issue-sandbox
   capability: tech:capability/sandbox-provisioning
   kind: command
@@ -2964,8 +2964,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Search the shared semantic model registry for models that may fit part of a team's domain and record the result for the team; changes no model and no team's ontology.
+  described: true
 - id: tech:permission/shared-model-adoption-support/record-adoption-help
   capability: tech:capability/shared-model-adoption-support
   kind: command
@@ -2974,8 +2974,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record help given to a team adopting a registered model it has decided to adopt, after the model's compatibility was judged; records no adoption.
+  described: true
 - id: tech:permission/shared-model-adoption-support/record-governing-team-referral
   capability: tech:capability/shared-model-adoption-support
   kind: command
@@ -2984,8 +2984,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record that a team asking for a change to a registered model was referred to the team that governs it; changes nothing in the model.
+  described: true
 - id: tech:permission/shared-model-adoption-support/request-curator-help
   capability: tech:capability/shared-model-adoption-support
   kind: command
@@ -2994,8 +2994,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Hand a difficult model adoption to the Semantic registry curator, once a rule says what is difficult.
+  described: true
 - id: tech:permission/shared-model-adoption-support/list-adoption-help
   capability: tech:capability/shared-model-adoption-support
   kind: query
@@ -3004,8 +3004,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the searches and adoption help recorded, by model and team, for review; changes nothing.
+  described: true
 - id: tech:permission/shared-vendor-selection/check-vendor-candidates
   capability: tech:capability/shared-vendor-selection
   kind: query
@@ -3184,8 +3184,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft a new or revised method and template for turning user stories into capabilities and put it forward for the Specification practice coach's approval.
+  described: true
 - id: tech:permission/story-to-capability-decomposition-method/approve-method-revision
   capability: tech:capability/story-to-capability-decomposition-method
   kind: command
@@ -3194,8 +3194,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a proposed revision of the story-to-capability method, which then replaces the method approved before and is offered to the Product Teams; binds no team.
+  described: true
 - id: tech:permission/story-to-capability-decomposition-method/decline-method-revision
   capability: tech:capability/story-to-capability-decomposition-method
   kind: command
@@ -3204,8 +3204,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a proposed revision of the story-to-capability method, with the reason; the method approved before stands.
+  described: true
 - id: tech:permission/story-to-capability-decomposition-method/read-approved-method
   capability: tech:capability/story-to-capability-decomposition-method
   kind: query
@@ -3214,8 +3214,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the approved method and templates for turning user stories into capabilities; changes nothing.
+  described: true
 - id: tech:permission/team-decision-record-keeping/record-team-decision
   capability: tech:capability/team-decision-record-keeping
   kind: command

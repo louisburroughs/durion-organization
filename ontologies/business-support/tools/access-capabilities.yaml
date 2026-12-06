@@ -1019,10 +1019,20 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/ip-recorder
-- id: bss:access/ip-recording
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/ip-record-reference-for-contracts
+  label: Looking up IP assets for contract work
+  description: Check an asset's origin against contract IP clauses and read its entry, while drafting or advising on contracts that decide who owns what.
+  described: true
+  permissions:
+  - bss:permission/ip-recording/check-ip-asset-origin
+  - bss:permission/ip-recording/read-ip-record-entry
+  basis: contributes
+  roles:
+  - bss:role/contract-counsel
+- id: bss:access/ip-recording-work
+  label: Recording Durion's IP assets
+  description: Record new IP assets with their origin, check which of the origin is third-party, read entries and review what was recorded.
+  described: true
   permissions:
   - bss:permission/ip-recording/record-ip-asset
   - bss:permission/ip-recording/check-ip-asset-origin

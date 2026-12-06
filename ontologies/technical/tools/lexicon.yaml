@@ -21,7 +21,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry
   related: []
 - key: tech:term/adoption
   terms:
@@ -170,6 +171,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/api-source
+  terms:
+    en:
+    - API source
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/approved-off-boarding-tools
   terms:
     en:
@@ -188,6 +198,7 @@ entries:
   operations: []
   documents:
   - tech:contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk
+  - tech:contract/specification-contract-methods-to-catalog-stewardship-change-control-specification-contract-templates
   related: []
 - key: tech:term/assembled-package
   terms:
@@ -290,10 +301,38 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/coaching-engagement-ontology-methods
+  terms:
+    en:
+    - Coaching engagement (ontology methods)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/coaching-request
+  terms:
+    en:
+    - Coaching request
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching
+  related: []
 - key: tech:term/commitment-match
   terms:
     en:
     - Commitment match
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/compatibility-judgement
+  terms:
+    en:
+    - Compatibility judgement
   capabilities: []
   rules: []
   operations: []
@@ -363,6 +402,16 @@ entries:
   operations: []
   documents:
   - tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling
+  related: []
+- key: tech:term/contract-method
+  terms:
+    en:
+    - Contract method
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/specification-contract-methods-to-api-documentation-contract-tooling-capability-cross-domain-contracts
   related: []
 - key: tech:term/contradiction-flag
   terms:
@@ -456,6 +505,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/decision-record-practice
+  terms:
+    en:
+    - Decision record practice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/declaration-of-interest
   terms:
     en:
@@ -540,7 +598,28 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods
+  related: []
+- key: tech:term/domain-decision-record
+  terms:
+    en:
+    - Domain decision record
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/specification-contract-methods-to-catalog-stewardship-change-control-specification-contract-templates
+  related: []
+- key: tech:term/domain-modeling-and-context-mapping-method
+  terms:
+    en:
+    - Domain modeling and context mapping method
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching
   related: []
 - key: tech:term/drafted-criteria-and-paths
   terms:
@@ -672,6 +751,15 @@ entries:
   documents:
   - tech:contract/technical-standards-to-standards-retirement-proposals-and-exception-advice
   related: []
+- key: tech:term/existing-product-artifacts
+  terms:
+    en:
+    - Existing product artifacts
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/experienced-mentor
   terms:
     en:
@@ -755,6 +843,34 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: tech:term/generator-version
+  terms:
+    en:
+    - Generator version
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/gherkin-acceptance-criteria-practice
+  terms:
+    en:
+    - Gherkin acceptance criteria practice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/governing-team
+  terms:
+    en:
+    - Governing team
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry
   related: []
 - key: tech:term/graduate-hire
   terms:
@@ -873,6 +989,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/knowledge-graph-and-catalog-method
+  terms:
+    en:
+    - Knowledge graph and catalog method
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/lab-environment
   terms:
     en:
@@ -983,10 +1108,29 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/mcp-generator
+  terms:
+    en:
+    - MCP generator
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/mcp-tool-generation-to-contracts-mcp-tool-catalog-mcp-generators
+  related: []
 - key: tech:term/mcp-specification
   terms:
     en:
     - MCP specification
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/meaning-difference
+  terms:
+    en:
+    - Meaning difference
   capabilities: []
   rules: []
   operations: []
@@ -1040,6 +1184,25 @@ entries:
   documents:
   - tech:contract/technology-portability-migration-methods-to-product-engineering-technology-transfer-support
   - tech:contract/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change
+  related: []
+- key: tech:term/method-lesson
+  terms:
+    en:
+    - Method lesson
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/method-revision
+  terms:
+    en:
+    - Method revision
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching
   related: []
 - key: tech:term/method-tooling
   terms:
@@ -1180,6 +1343,16 @@ entries:
   documents:
   - tech:contract/ontology-quality-validation-tooling-to-ci-cd-practices-pipeline-tooling-ontology-checks
   related: []
+- key: tech:term/ontology-draft
+  terms:
+    en:
+    - Ontology draft
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching
+  related: []
 - key: tech:term/ontology-validation-tooling
   terms:
     en:
@@ -1190,6 +1363,16 @@ entries:
   documents:
   - tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling
   - tech:contract/ontology-quality-validation-tooling-to-ci-cd-practices-pipeline-tooling-ontology-checks
+  related: []
+- key: tech:term/openapi-document
+  terms:
+    en:
+    - OpenAPI document
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/api-documentation-contract-tooling-to-mcp-tool-generation-openapi-yaml-permissions-yaml
   related: []
 - key: tech:term/origin-team
   terms:
@@ -1261,6 +1444,25 @@ entries:
   terms:
     en:
     - Pattern catalog
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/permissions-file
+  terms:
+    en:
+    - Permissions file
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/api-documentation-contract-tooling-to-mcp-tool-generation-openapi-yaml-permissions-yaml
+  related: []
+- key: tech:term/permissions-file-findings
+  terms:
+    en:
+    - Permissions file findings
   capabilities: []
   rules: []
   operations: []
@@ -1358,7 +1560,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching
   related: []
 - key: tech:term/profit-share-technical-team
   terms:
@@ -1410,6 +1613,15 @@ entries:
   terms:
     en:
     - Proposed match
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/proposed-permission-entry
+  terms:
+    en:
+    - Proposed permission entry
   capabilities: []
   rules: []
   operations: []
@@ -1713,6 +1925,25 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/rule-proposal
+  terms:
+    en:
+    - Rule proposal
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods
+  related: []
+- key: tech:term/rule-proposal-method
+  terms:
+    en:
+    - Rule-proposal method
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/sandbox-definition
   terms:
     en:
@@ -1758,6 +1989,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/shared-model-adoption-help
+  terms:
+    en:
+    - Shared model adoption help
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/shared-research-question
   terms:
     en:
@@ -1775,6 +2015,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: tech:term/shared-semantic-model
+  terms:
+    en:
+    - Shared semantic model
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry
   related: []
 - key: tech:term/shared-vendor
   terms:
@@ -1822,6 +2072,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: tech:term/specification-contract-templates
+  terms:
+    en:
+    - Specification & contract templates
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/specification-contract-methods-to-catalog-stewardship-change-control-specification-contract-templates
   related: []
 - key: tech:term/staffing-need
   terms:
@@ -1874,6 +2134,15 @@ entries:
   terms:
     en:
     - Steps already taken
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/story-to-capability-decomposition-method
+  terms:
+    en:
+    - Story-to-capability decomposition method
   capabilities: []
   rules: []
   operations: []

@@ -1226,10 +1226,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/ip-asset
+  terms:
+    en:
+    - IP asset
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/ip-clauses
   terms:
     en:
     - IP clauses
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/ip-record
+  terms:
+    en:
+    - IP record
   capabilities: []
   rules: []
   operations: []
@@ -1674,6 +1692,15 @@ entries:
   terms:
     en:
     - Operating budget (Business Support Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/origin-of-an-ip-asset
+  terms:
+    en:
+    - Origin (of an IP asset)
   capabilities: []
   rules: []
   operations: []

@@ -1634,8 +1634,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting for the IP recorder with no person present, record an asset that may be Durion intellectual property with its origin, for the IP recorder's review afterwards. It assigns nothing and decides no ownership.
+  described: true
 - id: bss:permission/ip-recording/check-ip-asset-origin
   capability: bss:capability/ip-recording
   kind: query
@@ -1644,8 +1644,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder see which material in an asset's origin is of third-party origin, from contract IP clauses, licence clearance records and the licences of a team's reference material. It changes nothing.
+  described: true
 - id: bss:permission/ip-recording/read-ip-record-entry
   capability: bss:capability/ip-recording
   kind: query
@@ -1654,8 +1654,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: 'Lets the holder read the entry for one recorded IP asset: the asset, its origin and its third-party material.'
+  described: true
 - id: bss:permission/ip-recording/list-ip-record-entries-for-review
   capability: bss:capability/ip-recording
   kind: query
@@ -1664,8 +1664,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the IP recorder list the entries recorded since the last review, to review them after they were recorded.
+  described: true
 - id: bss:permission/legal-awareness-training/hand-over-training-content
   capability: bss:capability/legal-awareness-training
   kind: command

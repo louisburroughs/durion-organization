@@ -10711,6 +10711,412 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["pt:catalog/contract/shared-asset-dependency-tracking"]
+  - id: pt:term/bounded-context
+    type: Concept
+    label: "Bounded context"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/context-map
+    type: Concept
+    label: "Context map"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/persona
+    type: Concept
+    label: "Persona"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/access-role
+    type: Concept
+    label: "Access role"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/journey-of-the-product-s-domain
+    type: Concept
+    label: "Journey (of the product's domain)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/competency-question
+    type: Concept
+    label: "Competency question"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/ontology-bundle
+    type: Concept
+    label: "Ontology bundle"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/exposure-decision
+    type: Concept
+    label: "Exposure decision"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/approved-ai-standards
+    type: Concept
+    label: "Approved AI standards"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/existing-knowledge-inventory
+    type: Concept
+    label: "Existing knowledge inventory"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/artifact-authority
+    type: Concept
+    label: "Artifact authority"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/artifact-currency
+    type: Concept
+    label: "Artifact currency"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/generated-artifact
+    type: Concept
+    label: "Generated artifact"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/provenance
+    type: Concept
+    label: "Provenance"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/evidence-package
+    type: Concept
+    label: "Evidence package"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/traceability-record
+    type: Concept
+    label: "Traceability record"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/specification
+    type: Concept
+    label: "Specification"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/acceptance-criteria
+    type: Concept
+    label: "Acceptance criteria"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/domain-agent
+    type: Concept
+    label: "Domain agent"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/agent-contract-of-a-domain-agent
+    type: Concept
+    label: "Agent contract (of a domain agent)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/term-entry
+    type: Concept
+    label: "Term entry"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/owner-domain
+    type: Concept
+    label: "Owner domain"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/identifier-format
+    type: Concept
+    label: "Identifier format"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/terms-by-language
+    type: Concept
+    label: "Terms by language"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/knowledge-graph-product
+    type: Concept
+    label: "Knowledge graph (product)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/graph-change
+    type: Concept
+    label: "Graph change"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/concept-node
+    type: Concept
+    label: "Concept node"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/graph-only-node
+    type: Concept
+    label: "Graph-only node"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/generation-result-mcp-catalog
+    type: Concept
+    label: "Generation result (MCP catalog)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/permission-entry
+    type: Concept
+    label: "Permission entry"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/proposed-entry-catalog
+    type: Concept
+    label: "Proposed entry (catalog)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/model-decision-record
+    type: Concept
+    label: "Model decision record"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/modeling-choice
+    type: Concept
+    label: "Modeling choice"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/prefix-of-an-ontology
+    type: Concept
+    label: "Prefix (of an ontology)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/decision-rights-over-the-ontology
+    type: Concept
+    label: "Decision rights (over the ontology)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/layer-status
+    type: Concept
+    label: "Layer status"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/permissions-record
+    type: Concept
+    label: "Permissions record"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/research-question-practitioner-research
+    type: Concept
+    label: "Research question (practitioner research)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/findings-practitioner-research
+    type: Concept
+    label: "Findings (practitioner research)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/candidate-interpretation
+    type: Concept
+    label: "Candidate interpretation"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/rule-kind
+    type: Concept
+    label: "Rule kind"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/external-constraint
+    type: Concept
+    label: "External constraint"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/domain-invariant
+    type: Concept
+    label: "Domain invariant"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/application-policy
+    type: Concept
+    label: "Application policy"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/configurable-policy
+    type: Concept
+    label: "Configurable policy"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/state-model
+    type: Concept
+    label: "State model"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/rule-draft
+    type: Concept
+    label: "Rule draft"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/technical-choice
+    type: Concept
+    label: "Technical choice"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/rules-needing-evidence
+    type: Concept
+    label: "Rules needing evidence"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/shared-semantic-model
+    type: Concept
+    label: "Shared semantic model"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/governing-team-of-a-shared-model
+    type: Concept
+    label: "Governing team (of a shared model)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/compatibility-judgement
+    type: Concept
+    label: "Compatibility judgement"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/adopted-model
+    type: Concept
+    label: "Adopted model"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/model-offer
+    type: Concept
+    label: "Model offer"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/shared-asset
+    type: Concept
+    label: "Shared asset"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/dependency-record-of-shared-assets
+    type: Concept
+    label: "Dependency record (of shared assets)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/dependency-response
+    type: Concept
+    label: "Dependency response"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/permissions-yaml
+    type: Concept
+    label: "permissions.yaml"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
 
 edges:
   - from: pt:domain/product-development
@@ -28035,3 +28441,351 @@ edges:
   - from: pt:capability/shared-asset-dependency-tracking
     to: pt:contract/shared-asset-dependency-tracking
     type: documented_by
+  - from: pt:capability/strategic-domain-modeling
+    to: pt:capability/bounded-context-mapping
+    type: precedes
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/bounded-context-mapping.md"
+      note: "Stage 7 before stage 8; guide 2 step 1 before step 2. Not requires: the lifecycle is iterative and a draft model suffices."
+  - from: pt:capability/bounded-context-mapping
+    to: pt:capability/model-decision-record
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/bounded-context-mapping.md"
+      note: "Both at stage 8; the record holds reasons for context-boundary choices, including a design-rule departure's reason."
+  - from: pt:capability/bounded-context-mapping
+    to: pt:capability/consensus-decision-making
+    type: precedes
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/bounded-context-mapping.md"
+      note: "The map drawn at stage 8 is agreed at stage 15, Team agreement of the model."
+  - from: pt:capability/glossary-drafting
+    to: pt:capability/actor-role-and-journey-modeling
+    type: precedes
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/actor-role-and-journey-modeling.md"
+      note: "Order only: stage 10 before stage 11."
+  - from: pt:capability/actor-role-and-journey-modeling
+    to: pt:capability/capability-and-specification-writing
+    type: precedes
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/actor-role-and-journey-modeling.md"
+      note: "Stage 11 before stage 12; the missing capabilities the journeys find are passed on (guarantee 4)."
+  - from: pt:capability/agent-tool-exposure
+    to: pt:capability/contract-definition
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/agent-tool-exposure.md"
+      note: "Precondition 1 (an approved contract) holds only because Contract definition produced it."
+  - from: pt:capability/agent-tool-exposure
+    to: pt:capability/mcp-catalog-generation
+    type: precedes
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/agent-tool-exposure.md"
+      note: "Exposure at stages 1-2 and generation at stage 5 of pt:journey/agent-tool-exposure-request; both at stage 20 of this journey."
+  - from: pt:capability/domain-agent-scoping
+    to: pt:capability/bundle-indexing-and-competency-testing
+    type: precedes
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/bundle-indexing-and-competency-testing.md"
+      note: "Order only: stage 21 before stage 22."
+  - from: pt:capability/bundle-indexing-and-competency-testing
+    to: pt:capability/delivery-pipeline-operation
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/bundle-indexing-and-competency-testing.md"
+      note: "Both at stage 22; the checks run in the product's own pipelines (graph relation to DevOps)."
+  - from: pt:capability/bundle-indexing-and-competency-testing
+    to: tech:capability/pipeline-ontology-checks
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/bundle-indexing-and-competency-testing.md; tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies"
+      note: "Both at stage 22; not requires, since the packaged checks are adopted by the team's choice."
+  - from: pt:capability/bundle-indexing-and-competency-testing
+    to: pt:capability/shared-asset-dependency-tracking
+    type: precedes
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/bundle-indexing-and-competency-testing.md"
+      note: "Order only: stage 22 before stage 23."
+  - from: pt:capability/ontology-bundle-setup
+    to: pt:capability/existing-knowledge-inventory
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; guidelines/product-ontology/08-how-to-build.md"
+      note: "Stage 4 before stage 5; guide 8 step 2 before step 3. Order only."
+  - from: pt:capability/existing-knowledge-inventory
+    to: pt:capability/rag-source-curation
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Both at stage 5 with no order given."
+  - from: pt:capability/existing-knowledge-inventory
+    to: tech:capability/reverse-engineer-existing-product
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Both at stage 5 with no order given."
+  - from: pt:capability/existing-knowledge-inventory
+    to: pt:capability/catalog-version-history
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; graph relation of existing-knowledge-inventory to catalog stewardship"
+      note: "Both at stage 6; no source says the history waits on the currency judgements."
+  - from: pt:capability/existing-knowledge-inventory
+    to: pt:capability/strategic-domain-modeling
+    type: precedes
+    props:
+      basis: "guidelines/product-ontology/08-how-to-build.md; pt:catalog/contract/existing-knowledge-inventory"
+      note: "Stage 6 before stage 7; guide 8 step 3: list every existing artifact before writing anything."
+  - from: pt:capability/rag-source-curation
+    to: pt:capability/evidence-handoff
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/rag-source-curation; pt:catalog/contract/evidence-handoff"
+      note: "A source is held before it is handed over; RAG source curation's contract names Evidence handoff as the way its evidence reaches the catalog. Not requires: the handoff also takes research findings."
+  - from: pt:capability/practitioner-interviews-and-observation
+    to: pt:capability/evidence-handoff
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Interviews and observation (stage 5) before preparation of evidence (stage 6) in pt:journey/practitioner-research-round; both at stage 14 here."
+  - from: pt:capability/evidence-handoff
+    to: pt:capability/research-privacy-safeguards
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Both at stage 14 with no order given."
+  - from: pt:capability/evidence-handoff
+    to: pt:capability/meaning-approval
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 14 before stage 16; stage 1 before stage 4 in pt:journey/meaning-approval."
+  - from: pt:capability/capability-and-specification-writing
+    to: tech:capability/story-to-capability-decomposition-method
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Both at stage 12 with no order given."
+  - from: pt:capability/capability-and-specification-writing
+    to: tech:capability/gherkin-acceptance-criteria-method
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Both at stage 12 with no order given."
+  - from: pt:capability/capability-and-specification-writing
+    to: tech:capability/reverse-engineer-existing-product
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Both at stage 12 with no order given."
+  - from: pt:capability/capability-and-specification-writing
+    to: pt:capability/rule-classification-and-state-modeling
+    type: precedes
+    props:
+      basis: "guidelines/product-ontology/08-how-to-build.md"
+      note: "Stage 12 before stage 13; guide 8 step 15 item 4: rules a scenario depends on go to step 16."
+  - from: pt:capability/domain-agent-scoping
+    to: pt:capability/strategic-domain-modeling
+    type: requires
+    props:
+      basis: "pt:catalog/contract/domain-agent-scoping; graph description; pt:catalog/contract/strategic-domain-modeling"
+      note: "Precondition 1: each scope is taken from the agreed domain map, which Strategic domain modeling produces."
+  - from: pt:capability/domain-agent-scoping
+    to: tech:capability/agent-tooling-from-methods
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Both at stage 21 with no order given."
+  - from: pt:capability/glossary-drafting
+    to: pt:capability/strategic-domain-modeling
+    type: requires
+    props:
+      basis: "pt:catalog/contract/glossary-drafting precondition 1; guide 8, step 8"
+      note: "A term is put forward only once its owner domain exists in the agreed domain model, which only Strategic domain modeling produces."
+  - from: pt:capability/shared-model-registration
+    to: pt:capability/glossary-drafting
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product)"
+      note: "Stage 9 before stage 10. Order only."
+  - from: pt:capability/glossary-drafting
+    to: pt:capability/meaning-approval
+    type: precedes
+    props:
+      basis: "graph relation of pt:capability/glossary-drafting ('Destination of drafted terms for approval'); pt:catalog/contract/glossary-drafting"
+      note: "Term entries put forward go to Meaning approval; not requires, since Meaning approval also approves entries drafted elsewhere."
+  - from: pt:capability/knowledge-graph-authoring
+    to: tech:capability/ontology-consistency-checking
+    type: requires
+    props:
+      basis: "pt:catalog/contract/knowledge-graph-authoring precondition 2; graph relation 'Source of graph validation and consistency checks'"
+      note: "A graph change is merged only after it is checked with the tooling that capability provides."
+  - from: pt:capability/meaning-approval
+    to: pt:capability/knowledge-graph-authoring
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/knowledge-graph-authoring (Related capabilities, open question 2)"
+      note: "Stage 16 before stage 17; not requires, since whether the graph holds only approved entries is open."
+  - from: pt:capability/knowledge-graph-authoring
+    to: pt:capability/contract-definition
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product)"
+      note: "Stage 17 before stage 18. Order only."
+  - from: pt:capability/mcp-catalog-generation
+    to: pt:capability/api-documentation
+    type: requires
+    props:
+      basis: "pt:catalog/contract/mcp-catalog-generation precondition 1; pt:catalog/contract/api-documentation (outputs name MCP catalog generation); guide 5"
+      note: "The catalog is generated from the current API documentation, which comes only from API documentation."
+  - from: pt:capability/mcp-catalog-generation
+    to: pt:capability/permissions-catalog-maintenance
+    type: requires
+    props:
+      basis: "pt:catalog/contract/mcp-catalog-generation precondition 2; guide 5"
+      note: "The catalog is generated from permissions.yaml, kept by Permissions catalog maintenance."
+  - from: pt:capability/mcp-catalog-generation
+    to: tech:capability/mcp-tool-catalog-generation
+    type: requires
+    props:
+      basis: "pt:catalog/contract/mcp-catalog-generation precondition 3; context-map row 'MCP generators'"
+      note: "The generators come from the Technical Team's MCP tool catalog generation."
+  - from: pt:capability/consensus-decision-making
+    to: pt:capability/meaning-approval
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/meaning-approval (Related capabilities, open question 2)"
+      note: "Stage 15 before stage 16; not requires, since whether the team's agreement is a condition of approval is open."
+  - from: pt:capability/catalog-version-history
+    to: pt:capability/meaning-approval
+    type: requires
+    props:
+      basis: "pt:catalog/contract/catalog-version-history (error pt.not-ready.meaning-not-approved-for-version); pt:catalog/contract/meaning-approval"
+      note: "A version is recorded only of approved meaning, which only Meaning approval produces."
+  - from: pt:capability/model-decision-record
+    to: pt:capability/strategic-domain-modeling
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/model-decision-record"
+      note: "Both at stage 7 with no order given"
+  - from: pt:capability/model-decision-record
+    to: pt:capability/bounded-context-mapping
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/model-decision-record"
+      note: "Both at stage 8 with no order given"
+  - from: pt:capability/model-decision-record
+    to: pt:capability/rule-classification-and-state-modeling
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/model-decision-record"
+      note: "Both at stage 13 with no order given; whether business-rule decisions are recorded here is open"
+  - from: pt:capability/ontology-bundle-setup
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "graph relation pt:capability/ontology-bundle-setup to pt:subdomain/consensus-decisions-escalation; pt:catalog/contract/ontology-bundle-setup"
+      note: "Precondition 1: name, prefix and decision rights are the team's consensus decision"
+  - from: pt:capability/ontology-bundle-setup
+    to: pt:capability/responsibility-allocation
+    type: requires
+    props:
+      basis: "graph relation pt:capability/ontology-bundle-setup to pt:subdomain/responsibilities-tmlus; pt:catalog/contract/ontology-bundle-setup"
+      note: "Precondition 2: the bundle records the stewardship allocated there"
+  - from: pt:capability/ontology-bundle-setup
+    to: bss:capability/ip-recording
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/ontology-bundle-setup"
+      note: "Both at stage 4 with no order given; no context-map row links them"
+  - from: pt:capability/permissions-catalog-maintenance
+    to: pt:capability/contract-definition
+    type: requires
+    props:
+      basis: "graph mode reason of pt:capability/permissions-catalog-maintenance; pt:catalog/contract/permissions-catalog-maintenance"
+      note: "Precondition 1: permissions are recorded only for operations of an approved contract; derived from the contracts"
+  - from: pt:capability/permissions-catalog-maintenance
+    to: pt:capability/api-documentation
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/permissions-catalog-maintenance"
+      note: "Both at stage 19 with no order given"
+  - from: pt:capability/permissions-catalog-maintenance
+    to: tech:capability/permissions-file-tooling
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/permissions-catalog-maintenance"
+      note: "Both at stage 19 with no order given"
+  - from: pt:capability/practitioner-interviews-and-observation
+    to: pt:capability/research-privacy-safeguards
+    type: requires
+    props:
+      basis: "pt:catalog/contract/research-privacy-safeguards (Outputs); pt:catalog/contract/practitioner-interviews-and-observation"
+      note: "Precondition 2: the safeguards applied to the research are that capability's output"
+  - from: pt:capability/practitioner-interviews-and-observation
+    to: pt:capability/rag-source-curation
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/practitioner-interviews-and-observation"
+      note: "Both at stage 14 with no order given"
+  - from: pt:capability/rule-classification-and-state-modeling
+    to: pt:capability/meaning-approval
+    type: precedes
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/rule-classification-and-state-modeling.md"
+      note: "Rules are drafted 'for approval'; stage 13 comes before stage 16, with the team's agreement (stage 15) between, so only order is shown."
+  - from: pt:capability/rule-classification-and-state-modeling
+    to: pt:capability/rag-source-curation
+    type: triggers
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/rule-classification-and-state-modeling.md; pt:catalog/contract/rag-source-curation"
+      note: "An external constraint or invariant with no held source is listed as needing evidence; stage 14 gathers evidence for unsupported rules, and RAG source curation takes 'Where evidence is short' from the Domain modeler."
+  - from: pt:capability/rule-classification-and-state-modeling
+    to: pt:capability/model-decision-record
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/knowledge-graph/graph.yaml (pt:journey/existing-product-ontology-build stage 13)"
+      note: "Both at stage 13; whether rule decisions go to Model decision record is the stage's gap."
+  - from: pt:capability/rule-classification-and-state-modeling
+    to: tech:capability/rule-proposal-for-stewards
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/knowledge-graph/graph.yaml"
+      note: "Both at stage 13; the graph names Domain agent methods as the source of the method for agents' candidate rules."
+  - from: pt:capability/shared-model-registration
+    to: tech:capability/model-reuse-compatibility-assessment
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/shared-model-registration.md; guide 2 'Reuse across products' (Established)"
+      note: "Adoption holds only on a compatibility judgement made with that method (precondition 3); in tech:journey/shared-model-reuse assessment (stage 2) precedes adoption (stage 3)."
+  - from: pt:capability/shared-model-registration
+    to: tech:capability/shared-model-adoption-support
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/knowledge-graph/graph.yaml (pt:journey/existing-product-ontology-build stage 9)"
+      note: "Both at stage 9, 'Reuse of shared semantic models'."
+  - from: pt:capability/shared-asset-dependency-tracking
+    to: pt:capability/shared-model-registration
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/shared-asset-dependency-tracking.md"
+      note: "A dependency on a shared model is recorded only for an adoption approved in Shared model registration (precondition 1); tech:journey/shared-model-reuse records the dependency (stage 4) after adoption (stage 3)."
+  - from: pt:capability/shared-asset-dependency-tracking
+    to: pt:capability/mcp-catalog-generation
+    type: triggers
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/shared-asset-dependency-tracking.md (guarantee 5)"
+      note: "An approved response to a changed generator is passed to Contracts & MCP tool catalog for regeneration; graph role 'regeneration of the MCP catalog when a generator changes'."
+  - from: pt:capability/work-planning
+    to: tech:capability/ontology-method-coaching
+    type: precedes
+    props:
+      basis: "tech:catalog/contract/ontology-method-coaching"
+      note: "Journey order, stage 2 then stage 3"
+  - from: pt:capability/bounded-context-mapping
+    to: tech:capability/model-reuse-compatibility-assessment
+    type: precedes
+    props:
+      basis: "tech:catalog/contract/model-reuse-compatibility-assessment"
+      note: "Journey order, stage 8 then stage 9"

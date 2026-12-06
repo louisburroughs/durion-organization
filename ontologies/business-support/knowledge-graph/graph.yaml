@@ -10621,6 +10621,27 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["bss:catalog/contract/ip-recording"]
+  - id: bss:term/ip-asset
+    type: Concept
+    label: "IP asset"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/ip-record
+    type: Concept
+    label: "IP record"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/origin-of-an-ip-asset
+    type: Concept
+    label: "Origin (of an IP asset)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
 
 edges:
   - from: bss:domain/service-management
@@ -26796,3 +26817,9 @@ edges:
   - from: bss:capability/ip-recording
     to: bss:contract/ip-recording
     type: documented_by
+  - from: bss:capability/ip-recording
+    to: pt:capability/existing-knowledge-inventory
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product)"
+      note: "Stage 4 before stage 5 of pt:journey/existing-product-ontology-build. Order only, and questioned: the inventory gathers the material that is the bundle's origin."

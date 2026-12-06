@@ -114,8 +114,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft the product's actors, personas, roles and journeys, with the gaps the journeys show, for the Domain modeler to confirm.
+  described: true
 - id: pt:permission/actor-role-and-journey-modeling/approve-description
   capability: pt:capability/actor-role-and-journey-modeling
   kind: command
@@ -124,8 +124,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Confirm that a drafted description of the product's actors, roles and journeys matches the real domain.
+  described: true
 - id: pt:permission/actor-role-and-journey-modeling/decline-description
   capability: pt:capability/actor-role-and-journey-modeling
   kind: command
@@ -134,8 +134,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted description of the product's actors, roles and journeys.
+  described: true
 - id: pt:permission/actor-role-and-journey-modeling/read-description
   capability: pt:capability/actor-role-and-journey-modeling
   kind: query
@@ -144,8 +144,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the product's actors, personas, roles and journeys and whether each is confirmed.
+  described: true
 - id: pt:permission/agent-tool-exposure/list-candidate-tools
   capability: pt:capability/agent-tool-exposure
   kind: query
@@ -154,8 +154,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which contract capabilities could become tools for the product's AI agent, and how each fares against the AI standards.
+  described: true
 - id: pt:permission/agent-tool-exposure/record-exposure-decision
   capability: pt:capability/agent-tool-exposure
   kind: command
@@ -164,8 +164,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that a capability is exposed to the product's AI agent, with the permissions its tool requires.
+  described: true
 - id: pt:permission/agent-tool-exposure/decline-exposure-request
   capability: pt:capability/agent-tool-exposure
   kind: command
@@ -174,8 +174,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that a request to give the product's AI agent a tool is declined, with the reasons.
+  described: true
 - id: pt:permission/agent-tool-exposure/request-standards-exception
   capability: pt:capability/agent-tool-exposure
   kind: command
@@ -184,8 +184,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Ask Standards for an exception when a wanted tool falls outside the approved AI standards.
+  described: true
 - id: pt:permission/agent-tool-exposure/read-exposure-decision
   capability: pt:capability/agent-tool-exposure
   kind: query
@@ -194,8 +194,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See whether a capability is exposed to the product's AI agent and which permissions its tool requires.
+  described: true
 - id: pt:permission/analytics-data-preparation/record-analysis-question
   capability: pt:capability/analytics-data-preparation
   kind: command
@@ -634,8 +634,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Put forward a drafted map of the product's bounded contexts and the links between them, for the Domain modeler to weigh.
+  described: true
 - id: pt:permission/bounded-context-mapping/check-context-map
   capability: pt:capability/bounded-context-mapping
   kind: query
@@ -644,8 +644,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Check a drafted context map against the context-mapping design rules and see each departure as a finding.
+  described: true
 - id: pt:permission/bounded-context-mapping/record-context-map-agreed
   capability: pt:capability/bounded-context-mapping
   kind: command
@@ -654,8 +654,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that the team has agreed the product's context map, making it part of the agreed model.
+  described: true
 - id: pt:permission/bounded-context-mapping/read-context-map
   capability: pt:capability/bounded-context-mapping
   kind: query
@@ -664,8 +664,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the product's context map and whether it is agreed or a draft.
+  described: true
 - id: pt:permission/budget-tracking-and-variance/record-budget-comparison
   capability: pt:capability/budget-tracking-and-variance
   kind: command
@@ -714,8 +714,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Regenerate every index of the product's ontology bundle from its entries.
+  described: true
 - id: pt:permission/bundle-indexing-and-competency-testing/check-bundle
   capability: pt:capability/bundle-indexing-and-competency-testing
   kind: query
@@ -724,8 +724,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Run the bundle's format and ontology checks and see what they find.
+  described: true
 - id: pt:permission/bundle-indexing-and-competency-testing/propose-competency-question
   capability: pt:capability/bundle-indexing-and-competency-testing
   kind: command
@@ -734,8 +734,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a question a domain's ontology must answer, for the Catalog steward to approve.
+  described: true
 - id: pt:permission/bundle-indexing-and-competency-testing/approve-competency-question
   capability: pt:capability/bundle-indexing-and-competency-testing
   kind: command
@@ -744,8 +744,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted question as one of a domain's competency questions.
+  described: true
 - id: pt:permission/bundle-indexing-and-competency-testing/decline-competency-question
   capability: pt:capability/bundle-indexing-and-competency-testing
   kind: command
@@ -754,8 +754,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted competency question.
+  described: true
 - id: pt:permission/bundle-indexing-and-competency-testing/record-competency-test-result
   capability: pt:capability/bundle-indexing-and-competency-testing
   kind: command
@@ -764,8 +764,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record how the bundle answered each competency question before a release, and the gaps it shows.
+  described: true
 - id: pt:permission/campaign-management/propose-campaign-plan
   capability: pt:capability/campaign-management
   kind: command
@@ -834,8 +834,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Propose a capability grouped from the product's stories, with its traceability record, for the Contract and tool curator to approve.
+  described: true
 - id: pt:permission/capability-and-specification-writing/propose-specification
   capability: pt:capability/capability-and-specification-writing
   kind: command
@@ -844,8 +844,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Propose a capability's specification with acceptance criteria in Gherkin.
+  described: true
 - id: pt:permission/capability-and-specification-writing/approve-acceptance-criteria
   capability: pt:capability/capability-and-specification-writing
   kind: command
@@ -854,8 +854,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a specification's acceptance criteria so it goes forward for approval as meaning.
+  described: true
 - id: pt:permission/capability-and-specification-writing/decline-acceptance-criteria
   capability: pt:capability/capability-and-specification-writing
   kind: command
@@ -864,8 +864,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a specification's acceptance criteria so it stays a draft.
+  described: true
 - id: pt:permission/capability-and-specification-writing/read-capability-record
   capability: pt:capability/capability-and-specification-writing
   kind: query
@@ -874,8 +874,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read a capability's traceability record and specification.
+  described: true
 - id: pt:permission/capacity-and-cost-planning/propose-capacity-plan
   capability: pt:capability/capacity-and-cost-planning
   kind: command
@@ -1844,8 +1844,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Propose a domain agent's scope and contract from the agreed domain map.
+  described: true
 - id: pt:permission/domain-agent-scoping/approve-agent-contract
   capability: pt:capability/domain-agent-scoping
   kind: command
@@ -1854,8 +1854,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a domain agent's scope, contract and escalation limits so the agent may work under it.
+  described: true
 - id: pt:permission/domain-agent-scoping/decline-agent-contract
   capability: pt:capability/domain-agent-scoping
   kind: command
@@ -1864,8 +1864,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted domain agent scope or contract.
+  described: true
 - id: pt:permission/domain-agent-scoping/read-agent-contract
   capability: pt:capability/domain-agent-scoping
   kind: query
@@ -1874,8 +1874,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read a domain agent's scope and contract and whether it is approved.
+  described: true
 - id: pt:permission/emergency-referral-and-response/propose-referral
   capability: pt:capability/emergency-referral-and-response
   kind: command
@@ -1924,8 +1924,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Gather held evidence for a rule, term or gap into a package with the provenance of each piece.
+  described: true
 - id: pt:permission/evidence-handoff/hand-over-evidence-package
   capability: pt:capability/evidence-handoff
   kind: command
@@ -1934,8 +1934,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Hand an evidence package to Catalog stewardship & change control for the catalog to consider.
+  described: true
 - id: pt:permission/evidence-handoff/read-evidence-package
   capability: pt:capability/evidence-handoff
   kind: query
@@ -1944,8 +1944,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read an evidence package, its provenance and whether the Catalog steward has reviewed it.
+  described: true
 - id: pt:permission/existing-knowledge-inventory/propose-inventory
   capability: pt:capability/existing-knowledge-inventory
   kind: command
@@ -1954,8 +1954,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Propose the list of a product's existing artifacts, with each one's kind, target in the ontology and whether it is generated, for the Practitioner researcher to approve.
+  described: true
 - id: pt:permission/existing-knowledge-inventory/record-artifact-judgement
   capability: pt:capability/existing-knowledge-inventory
   kind: command
@@ -1964,8 +1964,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the confirmed authority and currency of an existing artifact in the inventory.
+  described: true
 - id: pt:permission/existing-knowledge-inventory/approve-inventory
   capability: pt:capability/existing-knowledge-inventory
   kind: command
@@ -1974,8 +1974,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a product's inventory of existing artifacts so its currency judgements pass to Catalog stewardship to be marked.
+  described: true
 - id: pt:permission/existing-knowledge-inventory/decline-inventory
   capability: pt:capability/existing-knowledge-inventory
   kind: command
@@ -1984,8 +1984,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a product's inventory of existing artifacts as incomplete or wrong.
+  described: true
 - id: pt:permission/existing-knowledge-inventory/read-inventory
   capability: pt:capability/existing-knowledge-inventory
   kind: query
@@ -1994,8 +1994,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the inventory of a product's existing artifacts and how far each can be relied on.
+  described: true
 - id: pt:permission/facilitation-and-mediation-requests/read-help-request
   capability: pt:capability/facilitation-and-mediation-requests
   kind: query
@@ -2184,8 +2184,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a glossary term entry (definition, what it is not, owner domain, synonyms) for the Domain modeler to review; nothing goes forward until reviewed.
+  described: true
 - id: pt:permission/glossary-drafting/approve-term-entry
   capability: pt:capability/glossary-drafting
   kind: command
@@ -2194,8 +2194,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Accept a reviewed term entry and put it forward to Meaning approval; this does not approve the term's meaning.
+  described: true
 - id: pt:permission/glossary-drafting/decline-term-entry
   capability: pt:capability/glossary-drafting
   kind: command
@@ -2204,8 +2204,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Return a drafted term entry so that it does not go forward to Meaning approval.
+  described: true
 - id: pt:permission/glossary-drafting/list-term-entries
   capability: pt:capability/glossary-drafting
   kind: query
@@ -2214,8 +2214,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which glossary terms are drafted, returned or waiting for Meaning approval.
+  described: true
 - id: pt:permission/improvement-outcome-review/propose-outcome-conclusion
   capability: pt:capability/improvement-outcome-review
   kind: command
@@ -2464,8 +2464,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Prepare a change to the product's knowledge graph (nodes and typed edges) for the Domain modeler's approval; nothing is merged until approved.
+  described: true
 - id: pt:permission/knowledge-graph-authoring/check-graph-change
   capability: pt:capability/knowledge-graph-authoring
   kind: query
@@ -2474,8 +2474,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Run the validation tooling on a prepared change to the knowledge graph and see the result.
+  described: true
 - id: pt:permission/knowledge-graph-authoring/approve-graph-change
   capability: pt:capability/knowledge-graph-authoring
   kind: command
@@ -2484,8 +2484,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a checked change so that it is merged into the product's knowledge graph.
+  described: true
 - id: pt:permission/knowledge-graph-authoring/decline-graph-change
   capability: pt:capability/knowledge-graph-authoring
   kind: command
@@ -2494,8 +2494,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a prepared change to the knowledge graph; the graph stays as it is.
+  described: true
 - id: pt:permission/knowledge-graph-authoring/read-knowledge-graph
   capability: pt:capability/knowledge-graph-authoring
   kind: query
@@ -2504,8 +2504,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: 'Read the product''s knowledge graph: a concept''s node and the typed edges to and from it.'
+  described: true
 - id: pt:permission/lead-generation/record-lead
   capability: pt:capability/lead-generation
   kind: command
@@ -2864,8 +2864,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Run the generators that build the product's MCP tool catalog from its API documentation and permissions.yaml, and make it available to Product engineering; this grants no access to any tool.
+  described: true
 - id: pt:permission/mcp-catalog-generation/check-mcp-catalog-inputs
   capability: pt:capability/mcp-catalog-generation
   kind: query
@@ -2874,8 +2874,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Check that every operation has complete API documentation and a permissions.yaml entry before or after generating the MCP tool catalog.
+  described: true
 - id: pt:permission/mcp-catalog-generation/read-mcp-tool-catalog
   capability: pt:capability/mcp-catalog-generation
   kind: query
@@ -2884,8 +2884,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the generated MCP tool catalog and whether it was given as complete.
+  described: true
 - id: pt:permission/meaning-approval/list-proposed-entries
   capability: pt:capability/meaning-approval
   kind: query
@@ -2894,8 +2894,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the proposed terms, policies, invariants, state models and specifications waiting for approval.
+  described: true
 - id: pt:permission/meaning-approval/check-proposed-entry
   capability: pt:capability/meaning-approval
   kind: query
@@ -2904,8 +2904,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the consistency checks and evidence summary prepared for a proposed catalog entry; this approves nothing.
+  described: true
 - id: pt:permission/meaning-approval/approve-proposed-entry
   capability: pt:capability/meaning-approval
   kind: command
@@ -2914,8 +2914,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a proposed entry so that it becomes part of the product's authoritative catalog; a person's decision, never an AI agent's.
+  described: true
 - id: pt:permission/meaning-approval/decline-proposed-entry
   capability: pt:capability/meaning-approval
   kind: command
@@ -2924,8 +2924,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a proposed entry so that it does not become part of the product's catalog.
+  described: true
 - id: pt:permission/member-departure-handling/record-resignation
   capability: pt:capability/member-departure-handling
   kind: command
@@ -3064,8 +3064,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a record of the reasons behind a modeling or context-boundary choice, for the people who made it to confirm; nothing stands until confirmed.
+  described: true
 - id: pt:permission/model-decision-record/approve-record
   capability: pt:capability/model-decision-record
   kind: command
@@ -3074,8 +3074,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Confirm, for the people who made a modeling choice, that a drafted record states their reasons, so that it stands and is filed with the agreed model.
+  described: true
 - id: pt:permission/model-decision-record/decline-record
   capability: pt:capability/model-decision-record
   kind: command
@@ -3084,8 +3084,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that a drafted model decision record does not state the reasons of the people who made the choice, so that it does not stand.
+  described: true
 - id: pt:permission/model-decision-record/read-record
   capability: pt:capability/model-decision-record
   kind: query
@@ -3094,8 +3094,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read why a modeling or context-boundary choice was made.
+  described: true
 - id: pt:permission/model-decision-record/list-records
   capability: pt:capability/model-decision-record
   kind: query
@@ -3104,8 +3104,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See which modeling choices have a confirmed decision record.
+  described: true
 - id: pt:permission/new-account-handover/hand-over-new-account
   capability: pt:capability/new-account-handover
   kind: command
@@ -3294,8 +3294,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See whether the team has decided the ontology's name, prefix and decision rights and allocated each domain's stewardship, and what is missing.
+  described: true
 - id: pt:permission/ontology-bundle-setup/record-bundle-setup
   capability: pt:capability/ontology-bundle-setup
   kind: command
@@ -3304,8 +3304,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: 'Set up the product''s ontology bundle from the team''s consensus decisions: name, permanent prefix, licence, stewards, decision rights and layer statuses.'
+  described: true
 - id: pt:permission/ontology-bundle-setup/record-layer-status
   capability: pt:capability/ontology-bundle-setup
   kind: command
@@ -3314,8 +3314,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record whether a layer of the ontology bundle is empty, drafted or in use.
+  described: true
 - id: pt:permission/ontology-bundle-setup/read-bundle
   capability: pt:capability/ontology-bundle-setup
   kind: query
@@ -3324,8 +3324,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: 'Read the ontology bundle''s root index: name, prefix, routing description, licence, stewards, decision rights and layer statuses.'
+  described: true
 - id: pt:permission/operating-budget-planning/check-hire-budget-fit
   capability: pt:capability/operating-budget-planning
   kind: query
@@ -3524,8 +3524,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Propose, from an approved contract, the permissions its operations require or a change to them, for the Contract and tool curator to approve.
+  described: true
 - id: pt:permission/permissions-catalog-maintenance/approve-permissions-change
   capability: pt:capability/permissions-catalog-maintenance
   kind: command
@@ -3534,8 +3534,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a proposed change to the product's permissions record (permissions.yaml); this grants nobody access.
+  described: true
 - id: pt:permission/permissions-catalog-maintenance/decline-permissions-change
   capability: pt:capability/permissions-catalog-maintenance
   kind: command
@@ -3544,8 +3544,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a proposed change to the product's permissions record, leaving it unchanged.
+  described: true
 - id: pt:permission/permissions-catalog-maintenance/check-permission-entries
   capability: pt:capability/permissions-catalog-maintenance
   kind: query
@@ -3554,8 +3554,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See which operations have no permissions entry or an entry out of step with a changed contract.
+  described: true
 - id: pt:permission/permissions-catalog-maintenance/read-permissions
   capability: pt:capability/permissions-catalog-maintenance
   kind: query
@@ -3564,8 +3564,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the permissions an operation requires, with their descriptions.
+  described: true
 - id: pt:permission/plan-and-subscription-design/record-plan-definition
   capability: pt:capability/plan-and-subscription-design
   kind: command
@@ -3644,8 +3644,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: 'See whether a round of practitioner research may start: a framed question, recorded safeguards, and what is still undefined.'
+  described: true
 - id: pt:permission/practitioner-interviews-and-observation/record-session
   capability: pt:capability/practitioner-interviews-and-observation
   kind: command
@@ -3654,8 +3654,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record what practitioners said and were observed doing in a session; this holds personal data in the research records.
+  described: true
 - id: pt:permission/practitioner-interviews-and-observation/record-findings
   capability: pt:capability/practitioner-interviews-and-observation
   kind: command
@@ -3664,8 +3664,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the findings drawn from research sessions, as evidence with provenance and without practitioners' personal details; this reads research records that hold personal data.
+  described: true
 - id: pt:permission/practitioner-interviews-and-observation/list-findings
   capability: pt:capability/practitioner-interviews-and-observation
   kind: query
@@ -3674,8 +3674,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See the findings of a round of practitioner research; never the research records or practitioners' personal details.
+  described: true
 - id: pt:permission/price-setting/record-price-proposal
   capability: pt:capability/price-setting
   kind: command
@@ -5014,8 +5014,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Classify a rule found in the product's knowledge by its kind and propose a draft policy, invariant or state model, which goes nowhere until the Catalog steward accepts it.
+  described: true
 - id: pt:permission/rule-classification-and-state-modeling/approve-rule-draft
   capability: pt:capability/rule-classification-and-state-modeling
   kind: command
@@ -5024,8 +5024,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Accept a classified rule and its draft as fit to go forward for the team's agreement and approval of meaning; this does not approve the meaning.
+  described: true
 - id: pt:permission/rule-classification-and-state-modeling/decline-rule-draft
   capability: pt:capability/rule-classification-and-state-modeling
   kind: command
@@ -5034,8 +5034,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a proposed classification or rule draft so that it does not go forward.
+  described: true
 - id: pt:permission/rule-classification-and-state-modeling/record-technical-choice
   capability: pt:capability/rule-classification-and-state-modeling
   kind: command
@@ -5044,8 +5044,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Set apart a rule found that concerns how the software is built, so it is not drafted as a catalog rule.
+  described: true
 - id: pt:permission/rule-classification-and-state-modeling/list-rules-needing-evidence
   capability: pt:capability/rule-classification-and-state-modeling
   kind: query
@@ -5054,8 +5054,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See which rules classified as external constraints or invariants still lack a supporting source.
+  described: true
 - id: pt:permission/rule-classification-and-state-modeling/read-rule-draft
   capability: pt:capability/rule-classification-and-state-modeling
   kind: query
@@ -5064,8 +5064,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read classified rules and rule drafts with their kinds and sources; drafts are not approved meaning.
+  described: true
 - id: pt:permission/sales-target-setting/propose-sales-targets
   capability: pt:capability/sales-target-setting
   kind: command
@@ -5234,8 +5234,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record or update which shared models, generators and validation tooling versions the product ontology depends on.
+  described: true
 - id: pt:permission/shared-asset-dependency-tracking/check-asset-notice
   capability: pt:capability/shared-asset-dependency-tracking
   kind: query
@@ -5244,8 +5244,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Match a notice about a changed, withdrawn or faulty shared asset to the dependency record and see what it affects.
+  described: true
 - id: pt:permission/shared-asset-dependency-tracking/propose-dependency-response
   capability: pt:capability/shared-asset-dependency-tracking
   kind: command
@@ -5254,8 +5254,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Propose how the team responds to a notice about a shared asset; nothing is carried out until the Domain modeler approves.
+  described: true
 - id: pt:permission/shared-asset-dependency-tracking/approve-dependency-response
   capability: pt:capability/shared-asset-dependency-tracking
   kind: command
@@ -5264,8 +5264,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve the team's response to a notice about a shared asset, including passing a changed generator on for regeneration.
+  described: true
 - id: pt:permission/shared-asset-dependency-tracking/decline-dependency-response
   capability: pt:capability/shared-asset-dependency-tracking
   kind: command
@@ -5274,8 +5274,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a proposed response to a notice about a shared asset.
+  described: true
 - id: pt:permission/shared-asset-dependency-tracking/list-asset-dependencies
   capability: pt:capability/shared-asset-dependency-tracking
   kind: query
@@ -5284,8 +5284,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See the shared assets the product ontology depends on and their versions.
+  described: true
 - id: pt:permission/shared-model-registration/list-reusable-models
   capability: pt:capability/shared-model-registration
   kind: query
@@ -5294,8 +5294,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See registered shared models that might serve part of the product's domain, with their governing team and version.
+  described: true
 - id: pt:permission/shared-model-registration/propose-model-adoption
   capability: pt:capability/shared-model-registration
   kind: command
@@ -5304,8 +5304,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Propose adopting a registered shared model judged compatible with the product; nothing is adopted until the Domain modeler approves.
+  described: true
 - id: pt:permission/shared-model-registration/approve-model-adoption
   capability: pt:capability/shared-model-registration
   kind: command
@@ -5314,8 +5314,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve the adoption of a registered shared model into the product's model.
+  described: true
 - id: pt:permission/shared-model-registration/propose-model-offer
   capability: pt:capability/shared-model-registration
   kind: command
@@ -5324,8 +5324,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Prepare the offer of a model the team built to the shared registry, naming the team as its governing team; nothing is offered until approved.
+  described: true
 - id: pt:permission/shared-model-registration/approve-model-offer
   capability: pt:capability/shared-model-registration
   kind: command
@@ -5334,8 +5334,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve handing a model the team built to the Technical Team's registry, with the team as its governing team.
+  described: true
 - id: pt:permission/shared-model-registration/decline-shared-model-proposal
   capability: pt:capability/shared-model-registration
   kind: command
@@ -5344,8 +5344,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a proposed adoption, offer or change of a shared model.
+  described: true
 - id: pt:permission/shared-model-registration/record-model-change-decision
   capability: pt:capability/shared-model-registration
   kind: command
@@ -5354,8 +5354,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the team's decision, as governing team, on a change to a shared model it built.
+  described: true
 - id: pt:permission/shipped-component-inventory/record-shipped-components
   capability: pt:capability/shipped-component-inventory
   kind: command

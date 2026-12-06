@@ -8490,6 +8490,202 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["tech:catalog/contract/reverse-engineer-existing-product"]
+  - id: tech:term/rule-proposal
+    type: Concept
+    label: "Rule proposal"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/rule-proposal-method
+    type: Concept
+    label: "Rule-proposal method"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/mcp-generator
+    type: Concept
+    label: "MCP generator"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/generator-version
+    type: Concept
+    label: "Generator version"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/openapi-document
+    type: Concept
+    label: "OpenAPI document"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/permissions-file
+    type: Concept
+    label: "Permissions file"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/api-source
+    type: Concept
+    label: "API source"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/permissions-file-findings
+    type: Concept
+    label: "Permissions file findings"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/proposed-permission-entry
+    type: Concept
+    label: "Proposed permission entry"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/domain-modeling-and-context-mapping-method
+    type: Concept
+    label: "Domain modeling and context mapping method"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/specification-contract-templates
+    type: Concept
+    label: "Specification & contract templates"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/gherkin-acceptance-criteria-practice
+    type: Concept
+    label: "Gherkin acceptance criteria practice"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/decision-record-practice
+    type: Concept
+    label: "Decision record practice"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/domain-decision-record
+    type: Concept
+    label: "Domain decision record"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/contract-method
+    type: Concept
+    label: "Contract method"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/method-revision
+    type: Concept
+    label: "Method revision"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/knowledge-graph-and-catalog-method
+    type: Concept
+    label: "Knowledge graph and catalog method"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/coaching-request
+    type: Concept
+    label: "Coaching request"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/coaching-engagement-ontology-methods
+    type: Concept
+    label: "Coaching engagement (ontology methods)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/method-lesson
+    type: Concept
+    label: "Method lesson"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/ontology-draft
+    type: Concept
+    label: "Ontology draft"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/existing-product-artifacts
+    type: Concept
+    label: "Existing product artifacts"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/meaning-difference
+    type: Concept
+    label: "Meaning difference"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/compatibility-judgement
+    type: Concept
+    label: "Compatibility judgement"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/shared-semantic-model
+    type: Concept
+    label: "Shared semantic model"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/governing-team
+    type: Concept
+    label: "Governing team"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/shared-model-adoption-help
+    type: Concept
+    label: "Shared model adoption help"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/story-to-capability-decomposition-method
+    type: Concept
+    label: "Story-to-capability decomposition method"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -20942,3 +21138,336 @@ edges:
   - from: tech:capability/reverse-engineer-existing-product
     to: tech:contract/reverse-engineer-existing-product
     type: documented_by
+  - from: tech:capability/knowledge-graph-and-catalog-method
+    to: pt:capability/ontology-bundle-setup
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/ontology-bundle-setup"
+      note: "Stage 3 before stage 4; order only"
+  - from: tech:capability/rule-proposal-for-stewards
+    to: pt:capability/rule-classification-and-state-modeling
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/rule-proposal-for-stewards.md; pt journey-map stage 13"
+      note: "Both in stage 13; the team classifies its rules and drafts policies for approval while applying the method; not requires, the method is applied by choice"
+  - from: tech:capability/rule-proposal-for-stewards
+    to: tech:capability/reverse-engineer-existing-product
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/rule-proposal-for-stewards.md guarantee 3; Technical domain map, Decisions from review (Reverse engineer existing product)"
+      note: "Both in stage 13; rules drawn from the existing product are put to stewards as proposals"
+  - from: tech:capability/rule-proposal-for-stewards
+    to: pt:capability/meaning-approval
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/rule-proposal-for-stewards.md guarantee 3"
+      note: "Stage 13 before stage 16; proposals become meaning only at approval; also paired in tech:journey/domain-agent-method-release stage 5"
+  - from: tech:capability/mcp-tool-catalog-generation
+    to: tech:capability/openapi-specification-generation
+    type: requires
+    props:
+      basis: "Technical context map row 'OpenAPI.yaml, permissions.yaml'; ontologies/technical/knowledge-catalog/contracts/mcp-tool-catalog-generation.md"
+      note: "Precondition 1: the OpenAPI.yaml format the generator reads holds only because that tooling produced it"
+  - from: tech:capability/mcp-tool-catalog-generation
+    to: tech:capability/permissions-file-tooling
+    type: requires
+    props:
+      basis: "graph description of tech:capability/permissions-file-tooling; ontologies/technical/knowledge-catalog/contracts/mcp-tool-catalog-generation.md"
+      note: "Precondition 1: permissions.yaml is kept by that tooling 'as input to MCP tool generation'"
+  - from: tech:capability/mcp-tool-catalog-generation
+    to: pt:capability/agent-tool-exposure
+    type: parallel_with
+    props:
+      basis: "pt journey-map stage 20; ontologies/technical/knowledge-catalog/contracts/mcp-tool-catalog-generation.md"
+      note: "Both in stage 20; which tools the agent gets is the team's decision; how it reaches the generator is open"
+  - from: tech:capability/openapi-specification-generation
+    to: pt:capability/api-documentation
+    type: parallel_with
+    props:
+      basis: "pt:catalog/contract/api-documentation (input 'The documentation tooling'); ontologies/product-team/domain-models/journey-map.md stage 19"
+      note: "Both in stage 19; the team's API documentation uses the documentation tooling"
+  - from: tech:capability/openapi-specification-generation
+    to: tech:capability/permissions-file-tooling
+    type: parallel_with
+    props:
+      basis: "graph description of tech:capability/permissions-file-tooling; journey maps"
+      note: "Both in stage 19 and together in four journeys; the permissions file is kept alongside the OpenAPI document"
+  - from: tech:capability/openapi-specification-generation
+    to: pt:capability/mcp-catalog-generation
+    type: precedes
+    props:
+      basis: "guidelines/product-ontology/05-contracts-and-tools.md; tech:catalog/contract/openapi-specification-generation"
+      note: "Journey order 19 then 20; OpenAPI.yaml is an input for generating the tool catalog. Not requires: a team may produce the document another way"
+  - from: tech:capability/permissions-file-tooling
+    to: pt:capability/permissions-catalog-maintenance
+    type: parallel_with
+    props:
+      basis: "tech:catalog/contract/permissions-file-tooling guarantee 3"
+      note: "Both in stage 19; the team decides and approves its permissions there with the tooling's findings and proposed entries"
+  - from: tech:capability/permissions-file-tooling
+    to: pt:capability/mcp-catalog-generation
+    type: precedes
+    props:
+      basis: "guidelines/product-ontology/05-contracts-and-tools.md; tech:catalog/contract/permissions-file-tooling"
+      note: "Journey order 19 then 20; permissions.yaml is an input for generating the tool catalog. Not requires: the catalog uses the team's file, not the tooling's output"
+  - from: tech:capability/domain-modeling-and-context-mapping-method
+    to: pt:capability/strategic-domain-modeling
+    type: parallel_with
+    props:
+      basis: "pt:journey/existing-product-ontology-build stage 7; pt:catalog/contract/strategic-domain-modeling"
+      note: "Both at stage 7, Drawing of the domain map, with no order given; the Product Team contract leaves the methods open as a condition, so not requires."
+  - from: tech:capability/domain-modeling-and-context-mapping-method
+    to: pt:capability/model-decision-record
+    type: parallel_with
+    props:
+      basis: "pt:journey/existing-product-ontology-build stage 7"
+      note: "Both at stage 7, with no order given."
+  - from: tech:capability/domain-modeling-and-context-mapping-method
+    to: tech:capability/gherkin-acceptance-criteria-method
+    type: precedes
+    props:
+      basis: "Technical context map, section 1, row 'specification practice'; tech:catalog/contract/domain-modeling-and-context-mapping-method"
+      note: "Specifications follow from the domain model; stage 7, then stage 12."
+  - from: tech:capability/gherkin-acceptance-criteria-method
+    to: pt:capability/capability-and-specification-writing
+    type: parallel_with
+    props:
+      basis: "pt:journey/existing-product-ontology-build stage 12; tech:catalog/contract/gherkin-acceptance-criteria-method guarantee 4"
+      note: "Both at stage 12, with no order given; the practice binds no team, so not requires."
+  - from: tech:capability/gherkin-acceptance-criteria-method
+    to: tech:capability/story-to-capability-decomposition-method
+    type: parallel_with
+    props:
+      basis: "pt:journey/existing-product-ontology-build stage 12"
+      note: "Both at stage 12, with no order given."
+  - from: tech:capability/gherkin-acceptance-criteria-method
+    to: tech:capability/capability-and-cross-domain-contract-method
+    type: precedes
+    props:
+      basis: "pt:journey/existing-product-ontology-build stages 12 and 18; guidelines/product-ontology/05-contracts-and-tools.md"
+      note: "Stage 12, then stage 18; a contract's guarantees cite the specification's scenarios."
+  - from: tech:capability/adr-and-ddr-practice
+    to: pt:capability/model-decision-record
+    type: parallel_with
+    props:
+      basis: "pt:journey/existing-product-ontology-build stage 13; tech:catalog/contract/adr-and-ddr-practice guarantee 4"
+      note: "Both at stage 13, with no order given; the practice binds no team, so not requires."
+  - from: tech:capability/adr-and-ddr-practice
+    to: pt:capability/rule-classification-and-state-modeling
+    type: parallel_with
+    props:
+      basis: "pt:journey/existing-product-ontology-build stage 13"
+      note: "Both at stage 13, with no order given."
+  - from: tech:capability/adr-and-ddr-practice
+    to: tech:capability/rule-proposal-for-stewards
+    type: parallel_with
+    props:
+      basis: "pt:journey/existing-product-ontology-build stage 13"
+      note: "Both at stage 13, with no order given."
+  - from: tech:capability/capability-and-cross-domain-contract-method
+    to: pt:capability/contract-definition
+    type: parallel_with
+    props:
+      basis: "pt:journey/existing-product-ontology-build stage 18; pt:catalog/contract/contract-definition open question 1"
+      note: "Both at stage 18, with no order given; whether the template binds is open, so not requires."
+  - from: tech:capability/capability-and-cross-domain-contract-method
+    to: tech:capability/openapi-specification-generation
+    type: precedes
+    props:
+      basis: "Technical context map, section 1, row 'capability & cross-domain contracts'; tech:catalog/contract/capability-and-cross-domain-contract-method"
+      note: "Contracts become documented APIs; stage 18, then stage 19."
+  - from: tech:capability/knowledge-graph-and-catalog-method
+    to: tech:capability/ontology-method-coaching
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (stage 3); tech:catalog/contract/knowledge-graph-and-catalog-method"
+      note: "Both used at stage 3, 'Coaching in the ontology methods', with no order given"
+  - from: tech:capability/knowledge-graph-and-catalog-method
+    to: pt:capability/knowledge-graph-authoring
+    type: precedes
+    props:
+      basis: "tech:catalog/contract/knowledge-graph-and-catalog-method"
+      note: "Journey order, stage 3 then stage 17; no Product Team precondition is recorded as resting on the method"
+  - from: tech:capability/ontology-method-coaching
+    to: pt:capability/ontology-bundle-setup
+    type: precedes
+    props:
+      basis: "tech:catalog/contract/ontology-method-coaching guarantee 3"
+      note: "Journey order, stage 3 then stage 4; coaching is no condition of the team's work"
+  - from: tech:capability/shared-model-adoption-support
+    to: tech:capability/model-reuse-compatibility-assessment
+    type: requires
+    props:
+      basis: "tech:catalog/contract/shared-model-adoption-support; tech:catalog/contract/model-reuse-compatibility-assessment"
+      note: "Adoption help's precondition 3 holds only because the compatibility judgement has been made; the same edge is reported by tech-knowledge-engineering-3"
+  - from: tech:capability/reverse-engineer-existing-product
+    to: pt:capability/existing-knowledge-inventory
+    type: parallel_with
+    props:
+      basis: "tech:catalog/contract/reverse-engineer-existing-product"
+      note: "Both at stage 5, 'Inventory of existing artifacts'"
+  - from: tech:capability/reverse-engineer-existing-product
+    to: pt:capability/strategic-domain-modeling
+    type: parallel_with
+    props:
+      basis: "tech:catalog/contract/reverse-engineer-existing-product"
+      note: "Both at stage 7, 'Drawing of the domain map'"
+  - from: tech:capability/reverse-engineer-existing-product
+    to: pt:capability/bounded-context-mapping
+    type: parallel_with
+    props:
+      basis: "tech:catalog/contract/reverse-engineer-existing-product"
+      note: "Both at stage 8, 'Drawing of the context map'"
+  - from: tech:capability/reverse-engineer-existing-product
+    to: pt:capability/capability-and-specification-writing
+    type: parallel_with
+    props:
+      basis: "tech:catalog/contract/reverse-engineer-existing-product"
+      note: "Both at stage 12, 'Organization of capabilities and writing of specifications'"
+  - from: tech:capability/reverse-engineer-existing-product
+    to: pt:capability/rule-classification-and-state-modeling
+    type: parallel_with
+    props:
+      basis: "tech:catalog/contract/reverse-engineer-existing-product"
+      note: "Both at stage 13, 'Classification of rules, decision records and state models'"
+  - from: tech:capability/story-to-capability-decomposition-method
+    to: tech:capability/gherkin-acceptance-criteria-method
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Releasing specification and contract methods, stage 2); pt:journey/existing-product-ontology-build stage 12"
+      note: "Drafted together in specification method release stage 2 and used together in stage 12 of this journey."
+  - from: tech:contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods
+    to: tech:term/domain-agent-method
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods
+    to: tech:term/rule-proposal
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods
+    to: pt:term/approved-catalog
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/mcp-tool-generation-to-contracts-mcp-tool-catalog-mcp-generators
+    to: pt:term/mcp-tool-catalog
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/mcp-tool-generation-to-contracts-mcp-tool-catalog-mcp-generators
+    to: tech:term/mcp-generator
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/mcp-tool-generation-to-contracts-mcp-tool-catalog-mcp-generators
+    to: pt:term/api-documentation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/mcp-tool-generation-to-contracts-mcp-tool-catalog-mcp-generators
+    to: pt:term/permissions-yaml
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/api-documentation-contract-tooling-to-mcp-tool-generation-openapi-yaml-permissions-yaml
+    to: tech:term/openapi-document
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/api-documentation-contract-tooling-to-mcp-tool-generation-openapi-yaml-permissions-yaml
+    to: tech:term/permissions-file
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/api-documentation-contract-tooling-to-mcp-tool-generation-openapi-yaml-permissions-yaml
+    to: pt:term/mcp-tool-catalog
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching
+    to: pt:term/ontology-methods-and-coaching
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching
+    to: tech:term/domain-modeling-and-context-mapping-method
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching
+    to: tech:term/product-ontology
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/specification-contract-methods-to-catalog-stewardship-change-control-specification-contract-templates
+    to: tech:term/specification-contract-templates
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/specification-contract-methods-to-catalog-stewardship-change-control-specification-contract-templates
+    to: pt:term/capability-contract
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/specification-contract-methods-to-catalog-stewardship-change-control-specification-contract-templates
+    to: pt:term/cross-domain-contract
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/specification-contract-methods-to-catalog-stewardship-change-control-specification-contract-templates
+    to: tech:term/architecture-decision-record
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/specification-contract-methods-to-catalog-stewardship-change-control-specification-contract-templates
+    to: tech:term/domain-decision-record
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/specification-contract-methods-to-api-documentation-contract-tooling-capability-cross-domain-contracts
+    to: pt:term/capability-contract
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/specification-contract-methods-to-api-documentation-contract-tooling-capability-cross-domain-contracts
+    to: pt:term/cross-domain-contract
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/specification-contract-methods-to-api-documentation-contract-tooling-capability-cross-domain-contracts
+    to: tech:term/contract-method
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching
+    to: tech:term/method-revision
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching
+    to: tech:term/coaching-request
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching
+    to: tech:term/ontology-draft
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry
+    to: tech:term/shared-semantic-model
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry
+    to: tech:term/governing-team
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry
+    to: tech:term/adopting-team
+    type: relates_to
+    props:
+      role: "shared-meaning"

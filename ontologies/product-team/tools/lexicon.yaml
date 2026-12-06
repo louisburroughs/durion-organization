@@ -14,6 +14,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/acceptance-criteria
+  terms:
+    en:
+    - Acceptance criteria
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/access-role
+  terms:
+    en:
+    - Access role
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/accessibility-barrier
   terms:
     en:
@@ -51,10 +69,28 @@ entries:
   documents:
   - pt:contract/sre-to-enterprise-risk-risk-from-own-ai-agents
   related: []
+- key: pt:term/adopted-model
+  terms:
+    en:
+    - Adopted model
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/affected-customers
   terms:
     en:
     - Affected customers
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/agent-contract-of-a-domain-agent
+  terms:
+    en:
+    - Agent contract (of a domain agent)
   capabilities: []
   rules: []
   operations: []
@@ -150,6 +186,25 @@ entries:
   capabilities: []
   rules: []
   operations: []
+  documents:
+  - tech:contract/mcp-tool-generation-to-contracts-mcp-tool-catalog-mcp-generators
+  related: []
+- key: pt:term/application-policy
+  terms:
+    en:
+    - Application policy
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/approved-ai-standards
+  terms:
+    en:
+    - Approved AI standards
+  capabilities: []
+  rules: []
+  operations: []
   documents: []
   related: []
 - key: pt:term/approved-backup-and-recovery-requirements
@@ -173,6 +228,7 @@ entries:
   - pt:contract/catalog-stewardship-change-control-to-customer-support-grounded-answers
   - pt:contract/catalog-stewardship-change-control-to-marketing-accurate-positioning
   - pt:contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog
+  - tech:contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods
   - tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling
   related: []
 - key: pt:term/approved-contract
@@ -200,6 +256,24 @@ entries:
   terms:
     en:
     - Architecture decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/artifact-authority
+  terms:
+    en:
+    - Artifact authority
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/artifact-currency
+  terms:
+    en:
+    - Artifact currency
   capabilities: []
   rules: []
   operations: []
@@ -300,6 +374,15 @@ entries:
   - pt:contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations
   - pt:contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure
   related: []
+- key: pt:term/bounded-context
+  terms:
+    en:
+    - Bounded context
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/budget-comparison
   terms:
     en:
@@ -373,6 +456,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/candidate-interpretation
+  terms:
+    en:
+    - Candidate interpretation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/candidate-person
   terms:
     en:
@@ -392,6 +484,8 @@ entries:
   operations: []
   documents:
   - pt:contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog
+  - tech:contract/specification-contract-methods-to-api-documentation-contract-tooling-capability-cross-domain-contracts
+  - tech:contract/specification-contract-methods-to-catalog-stewardship-change-control-specification-contract-templates
   related: []
 - key: pt:term/capacity-plan
   terms:
@@ -539,6 +633,42 @@ entries:
   documents:
   - pt:contract/profit-participation-allocation-to-product-roadmap-improvement-r-d-fund
   related: []
+- key: pt:term/compatibility-judgement
+  terms:
+    en:
+    - Compatibility judgement
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/competency-question
+  terms:
+    en:
+    - Competency question
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/concept-node
+  terms:
+    en:
+    - Concept node
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/configurable-policy
+  terms:
+    en:
+    - Configurable policy
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/conflict-coaching-and-advice
   terms:
     en:
@@ -567,6 +697,15 @@ entries:
   documents:
   - bss:contract/people-practice-training-materials-to-membership-hiring-training
   - bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
+  related: []
+- key: pt:term/context-map
+  terms:
+    en:
+    - Context map
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: pt:term/continuity-concern
   terms:
@@ -641,6 +780,8 @@ entries:
   operations: []
   documents:
   - pt:contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog
+  - tech:contract/specification-contract-methods-to-api-documentation-contract-tooling-capability-cross-domain-contracts
+  - tech:contract/specification-contract-methods-to-catalog-stewardship-change-control-specification-contract-templates
   related: []
 - key: pt:term/current-tmlu
   terms:
@@ -794,6 +935,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/decision-rights-over-the-ontology
+  terms:
+    en:
+    - Decision rights (over the ontology)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/declared-interest
   terms:
     en:
@@ -849,6 +999,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/dependency-record-of-shared-assets
+  terms:
+    en:
+    - Dependency record (of shared assets)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/dependency-response
+  terms:
+    en:
+    - Dependency response
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/deployment-record
   terms:
     en:
@@ -889,6 +1057,24 @@ entries:
   terms:
     en:
     - Dispute referral
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/domain-agent
+  terms:
+    en:
+    - Domain agent
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/domain-invariant
+  terms:
+    en:
+    - Domain invariant
   capabilities: []
   rules: []
   operations: []
@@ -1038,6 +1224,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/evidence-package
+  terms:
+    en:
+    - Evidence package
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/exception-to-an-approved-standard
   terms:
     en:
@@ -1062,6 +1257,15 @@ entries:
   terms:
     en:
     - Exchanged member
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/existing-knowledge-inventory
+  terms:
+    en:
+    - Existing knowledge inventory
   capabilities: []
   rules: []
   operations: []
@@ -1098,6 +1302,24 @@ entries:
   terms:
     en:
     - Expansion signals
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/exposure-decision
+  terms:
+    en:
+    - Exposure decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/external-constraint
+  terms:
+    en:
+    - External constraint
   capabilities: []
   rules: []
   operations: []
@@ -1148,6 +1370,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/findings-practitioner-research
+  terms:
+    en:
+    - Findings (practitioner research)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/first-commitments
   terms:
     en:
@@ -1190,6 +1421,51 @@ entries:
   terms:
     en:
     - Formed member
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/generated-artifact
+  terms:
+    en:
+    - Generated artifact
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/generation-result-mcp-catalog
+  terms:
+    en:
+    - Generation result (MCP catalog)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/governing-team-of-a-shared-model
+  terms:
+    en:
+    - Governing team (of a shared model)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/graph-change
+  terms:
+    en:
+    - Graph change
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/graph-only-node
+  terms:
+    en:
+    - Graph-only node
   capabilities: []
   rules: []
   operations: []
@@ -1276,6 +1552,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/identifier-format
+  terms:
+    en:
+    - Identifier format
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/impact-report
   terms:
     en:
@@ -1351,6 +1636,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/journey-of-the-product-s-domain
+  terms:
+    en:
+    - Journey (of the product's domain)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/key-dependency-finding
   terms:
     en:
@@ -1364,6 +1658,15 @@ entries:
   terms:
     en:
     - Key-person dependency
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/knowledge-graph-product
+  terms:
+    en:
+    - Knowledge graph (product)
   capabilities: []
   rules: []
   operations: []
@@ -1400,6 +1703,15 @@ entries:
   terms:
     en:
     - Launch review
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/layer-status
+  terms:
+    en:
+    - Layer status
   capabilities: []
   rules: []
   operations: []
@@ -1542,6 +1854,8 @@ entries:
   operations: []
   documents:
   - pt:contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog
+  - tech:contract/api-documentation-contract-tooling-to-mcp-tool-generation-openapi-yaml-permissions-yaml
+  - tech:contract/mcp-tool-generation-to-contracts-mcp-tool-catalog-mcp-generators
   related: []
 - key: pt:term/member-available-for-selection
   terms:
@@ -1584,6 +1898,33 @@ entries:
   terms:
     en:
     - Migration result
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/model-decision-record
+  terms:
+    en:
+    - Model decision record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/model-offer
+  terms:
+    en:
+    - Model offer
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/modeling-choice
+  terms:
+    en:
+    - Modeling choice
   capabilities: []
   rules: []
   operations: []
@@ -1701,6 +2042,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/ontology-bundle
+  terms:
+    en:
+    - Ontology bundle
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/ontology-methods-and-coaching
   terms:
     en:
@@ -1708,7 +2058,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching
   related: []
 - key: pt:term/ontology-outline
   terms:
@@ -1798,10 +2149,56 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/owner-domain
+  terms:
+    en:
+    - Owner domain
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/passing-on-for-referral
   terms:
     en:
     - Passing on for referral
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/permission-entry
+  terms:
+    en:
+    - Permission entry
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/permissions-record
+  terms:
+    en:
+    - Permissions record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/permissions-yaml
+  terms:
+    en:
+    - permissions.yaml
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/mcp-tool-generation-to-contracts-mcp-tool-catalog-mcp-generators
+  related: []
+- key: pt:term/persona
+  terms:
+    en:
+    - Persona
   capabilities: []
   rules: []
   operations: []
@@ -1939,6 +2336,15 @@ entries:
   terms:
     en:
     - Practitioner
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/prefix-of-an-ontology
+  terms:
+    en:
+    - Prefix (of an ontology)
   capabilities: []
   rules: []
   operations: []
@@ -2167,6 +2573,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/proposed-entry-catalog
+  terms:
+    en:
+    - Proposed entry (catalog)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/proposed-entry-customer-contract
   terms:
     en:
@@ -2218,6 +2633,15 @@ entries:
   terms:
     en:
     - Prospect
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/provenance
+  terms:
+    en:
+    - Provenance
   capabilities: []
   rules: []
   operations: []
@@ -2549,6 +2973,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/research-question-practitioner-research
+  terms:
+    en:
+    - Research question (practitioner research)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/research-records
   terms:
     en:
@@ -2706,6 +3139,33 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/rule-draft
+  terms:
+    en:
+    - Rule draft
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/rule-kind
+  terms:
+    en:
+    - Rule kind
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/rules-needing-evidence
+  terms:
+    en:
+    - Rules needing evidence
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/runbook
   terms:
     en:
@@ -2839,10 +3299,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/shared-asset
+  terms:
+    en:
+    - Shared asset
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/shared-innovation
   terms:
     en:
     - Shared innovation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/shared-semantic-model
+  terms:
+    en:
+    - Shared semantic model
   capabilities: []
   rules: []
   operations: []
@@ -2871,6 +3349,15 @@ entries:
   terms:
     en:
     - Signature route
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/specification
+  terms:
+    en:
+    - Specification
   capabilities: []
   rules: []
   operations: []
@@ -2905,6 +3392,15 @@ entries:
   operations: []
   documents:
   - tech:contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
+  related: []
+- key: pt:term/state-model
+  terms:
+    en:
+    - State model
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: pt:term/stated-need
   terms:
@@ -3072,6 +3568,33 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/technical-choice
+  terms:
+    en:
+    - Technical choice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/term-entry
+  terms:
+    en:
+    - Term entry
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/terms-by-language
+  terms:
+    en:
+    - Terms by language
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/test-result
   terms:
     en:
@@ -3120,6 +3643,15 @@ entries:
   - mgmt:contract/governance-to-employment-separation-original-tmlus
   - mgmt:contract/governance-to-tmlu-facilitation-tmlu-procedures
   - pt:contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure
+  related: []
+- key: pt:term/traceability-record
+  terms:
+    en:
+    - Traceability record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: pt:term/trade-off
   terms:
