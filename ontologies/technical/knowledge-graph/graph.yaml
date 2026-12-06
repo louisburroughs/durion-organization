@@ -10498,6 +10498,34 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["tech:catalog/contract/business-decision-traceability"]
+  - id: tech:term/business-decision
+    type: Concept
+    label: "Business decision"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/decision-link
+    type: Concept
+    label: "Decision link"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/not-linked-report
+    type: Concept
+    label: "Not-linked report"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/capacity-planning-practice
+    type: Concept
+    label: "Capacity planning practice"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -25099,3 +25127,27 @@ edges:
   - from: tech:capability/business-decision-traceability
     to: tech:contract/business-decision-traceability
     type: documented_by
+  - from: tech:capability/business-decision-traceability
+    to: tech:capability/decision-input-to-standards
+    type: precedes
+    props:
+      basis: "tech:journey/architecture-decision-recording stages 3 and 4; tech:catalog/capability/decision-input-to-standards (Starts when); tech:catalog/contract/decision-input-to-standards precondition 1"
+      note: "Stage 3 before stage 4; decision input's entry starts on a decision 'recorded and linked to its business decision'. Not requires: its precondition 1 asks only that the decision be recorded."
+  - from: tech:capability/capacity-planning-practice
+    to: pt:capability/capacity-and-cost-planning
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/capacity-planning-practice.md, Related capabilities"
+      note: "Stage 1 before stage 2; a team uses a practice by choice and the Product Team contract lists no input from this capability, so not requires."
+  - from: tech:capability/design-system-maintenance
+    to: pt:capability/product-design-system-upkeep
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/product-design-system-upkeep, Related capabilities; graph journey stages"
+      note: "Stage 1 before stage 2 of pt:journey/design-system-upkeep; order only, as an update can also start from drift"
+  - from: tech:capability/accessibility-practice-guidance
+    to: pt:capability/product-design-system-upkeep
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/product-design-system-upkeep, Related capabilities; graph journey stages"
+      note: "Stage 1 before stage 2; order only"

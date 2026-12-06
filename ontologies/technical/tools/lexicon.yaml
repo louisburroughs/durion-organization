@@ -449,6 +449,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/business-decision
+  terms:
+    en:
+    - Business decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/candidate-agent-framework-or-automation-tool
   terms:
     en:
@@ -471,6 +480,15 @@ entries:
   terms:
     en:
     - Candidate topic
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/capacity-planning-practice
+  terms:
+    en:
+    - Capacity planning practice
   capabilities: []
   rules: []
   operations: []
@@ -784,6 +802,15 @@ entries:
   terms:
     en:
     - Decision entry (Technical Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/decision-link
+  terms:
+    en:
+    - Decision link
   capabilities: []
   rules: []
   operations: []
@@ -1858,6 +1885,15 @@ entries:
   - tech:operation/new-hire-onboarding/check-readiness
   - tech:operation/new-hire-onboarding/record-welcome
   - tech:operation/new-hire-onboarding/hand-over-to-assessment
+  documents: []
+  related: []
+- key: tech:term/not-linked-report
+  terms:
+    en:
+    - Not-linked report
+  capabilities: []
+  rules: []
+  operations: []
   documents: []
   related: []
 - key: tech:term/notice-that-a-sandbox-is-no-longer-needed

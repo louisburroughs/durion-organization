@@ -10839,6 +10839,55 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["bss:catalog/contract/data-quality-management"]
+  - id: bss:term/anonymised-pattern
+    type: Concept
+    label: "Anonymised pattern"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/recurring-theme
+    type: Concept
+    label: "Recurring theme"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/quality-expectation
+    type: Concept
+    label: "Quality expectation"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/data-quality-problem
+    type: Concept
+    label: "Data quality problem"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/assessment-of-impact-and-cause
+    type: Concept
+    label: "Assessment of impact and cause"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/fix-at-source
+    type: Concept
+    label: "Fix at source"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/users-of-the-data
+    type: Concept
+    label: "Users of the data"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
 
 edges:
   - from: bss:domain/service-management
@@ -27243,3 +27292,39 @@ edges:
   - from: bss:capability/data-quality-management
     to: bss:contract/data-quality-management
     type: documented_by
+  - from: bss:capability/complaint-route-signposting
+    to: mgmt:capability/complaint-intake
+    type: precedes
+    props:
+      basis: "bss:catalog/contract/complaint-route-signposting Outputs; mgmt:journey/conduct-complaint stages 1 and 2; bss:journey/complaint-signposting stages 3 and 4"
+      note: "Order only: signposting at stage 1 hands nothing over; the person reports, or does not."
+  - from: bss:capability/anonymised-pattern-sharing
+    to: mgmt:capability/retention-risk-review
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; mgmt:catalog/contract/retention-risk-review open question 4"
+      note: "Stage 3 before stage 4 of mgmt:journey/engagement-and-retention-review; not requires, because whether the review draws on patterns is open on both sides."
+  - from: bss:capability/data-quality-management
+    to: bss:capability/business-data-ownership-assignment
+    type: requires
+    props:
+      basis: "bss:catalog/contract/data-quality-management; bss:catalog/contract/business-data-ownership-assignment guarantee 3"
+      note: "Putting a problem to its owner (precondition 3) holds only because ownership was recorded there (stage 2)."
+  - from: bss:capability/data-quality-management
+    to: bss:capability/data-catalog-maintenance
+    type: requires
+    props:
+      basis: "bss:catalog/contract/data-quality-management precondition 1"
+      note: "Approving an expectation or assessing a problem (precondition 1) holds only because the catalog describes the asset."
+  - from: bss:capability/data-quality-management
+    to: pt:capability/catalog-error-correction
+    type: precedes
+    props:
+      basis: "graph journey bss:journey/data-quality-issue stages 3 and 4"
+      note: "The assessment (stage 3) comes before the fix in a product's catalog (stage 4); mere order."
+  - from: bss:capability/data-quality-management
+    to: pt:capability/live-product-maintenance
+    type: precedes
+    props:
+      basis: "graph journey bss:journey/data-quality-issue stages 3 and 4"
+      note: "The assessment (stage 3) comes before the fix in the product (stage 4); mere order."

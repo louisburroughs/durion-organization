@@ -128,10 +128,10 @@ access_capabilities:
   roles:
   - pt:role/business-analyst
   - mgmt:role/portfolio-steward
-- id: bss:access/anonymised-pattern-sharing
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/anonymised-pattern-distillation
+  label: Distil and share anonymised coaching patterns
+  description: Turn recurring coaching themes into patterns that identify nobody, and share them between the two kinds of coaching.
+  described: true
   permissions:
   - bss:permission/anonymised-pattern-sharing/propose-pattern-wording
   - bss:permission/anonymised-pattern-sharing/record-anonymised-pattern
@@ -140,6 +140,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/self-management-coach
+- id: bss:access/anonymised-pattern-exchange
+  label: Exchange anonymised patterns from conflict coaching
+  description: Contribute patterns from conflict coaching and read those shared by self-management coaching, without case content.
+  described: true
+  permissions:
+  - bss:permission/anonymised-pattern-sharing/propose-pattern-wording
+  - bss:permission/anonymised-pattern-sharing/record-anonymised-pattern
+  - bss:permission/anonymised-pattern-sharing/hand-over-anonymised-pattern
+  - bss:permission/anonymised-pattern-sharing/list-anonymised-patterns
+  basis: contributes
+  roles:
+  - bss:role/mediator
 - id: bss:access/applicant-records-for-retention-and-privacy
   label: Find applicant records for retention, holds and privacy requests
   description: Finds which applicant records Candidate screening support holds so that the retention schedule, a legal hold or a candidate's privacy request can be carried out; the records manager can also see a record produced under a hold.
@@ -687,10 +699,10 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/site-reliability-engineer
-- id: bss:access/data-quality-management
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/data-quality-stewardship
+  label: Steward business data quality
+  description: Draft and approve quality expectations, check data against them, assess reported problems, put them to the data's owners and record the follow-up.
+  described: true
   permissions:
   - bss:permission/data-quality-management/propose-quality-expectation
   - bss:permission/data-quality-management/approve-quality-expectation

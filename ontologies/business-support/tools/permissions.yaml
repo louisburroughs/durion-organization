@@ -234,8 +234,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets a coach, with AI help, get suggested wording for a recurring theme the coach has already stripped of what was said and of anything naming people.
+  described: true
 - id: bss:permission/anonymised-pattern-sharing/record-anonymised-pattern
   capability: bss:capability/anonymised-pattern-sharing
   kind: command
@@ -244,8 +244,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a coach record a pattern they have judged cannot identify anyone, or record that a pattern was withheld; never anything said in coaching.
+  described: true
 - id: bss:permission/anonymised-pattern-sharing/hand-over-anonymised-pattern
   capability: bss:capability/anonymised-pattern-sharing
   kind: command
@@ -254,8 +254,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets a coach share a recorded anonymised pattern between self-management coaching and conflict coaching.
+  described: true
 - id: bss:permission/anonymised-pattern-sharing/list-anonymised-patterns
   capability: bss:capability/anonymised-pattern-sharing
   kind: query
@@ -264,8 +264,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets a coach see the anonymised patterns the other kind of coaching has shared; no engagement, case note or person.
+  described: true
 - id: bss:permission/applicant-record-keeping/record-screening-step
   capability: bss:capability/applicant-record-keeping
   kind: command
@@ -1124,8 +1124,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets an agent or the Data steward draft a quality expectation for a catalogued business data asset; nothing stands until the Data steward approves it.
+  described: true
 - id: bss:permission/data-quality-management/approve-quality-expectation
   capability: bss:capability/data-quality-management
   kind: command
@@ -1134,8 +1134,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Data steward approve a drafted quality expectation so that checks may run against it; never granted to an AI agent.
+  described: true
 - id: bss:permission/data-quality-management/check-data-quality
   capability: bss:capability/data-quality-management
   kind: query
@@ -1144,8 +1144,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets an agent or the Data steward check an asset's data against its approved expectations and see what fails, which may include examples of affected records.
+  described: true
 - id: bss:permission/data-quality-management/propose-quality-assessment
   capability: bss:capability/data-quality-management
   kind: command
@@ -1154,8 +1154,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets an agent or the Data steward take in a reported data quality problem and draft its assessment of impact and cause, which may include examples of affected records.
+  described: true
 - id: bss:permission/data-quality-management/approve-quality-assessment
   capability: bss:capability/data-quality-management
   kind: command
@@ -1164,8 +1164,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Data steward approve an assessment so the problem is put to the data's recorded owner or handed on as a non-breach data loss; never granted to an AI agent.
+  described: true
 - id: bss:permission/data-quality-management/record-quality-follow-up
   capability: bss:capability/data-quality-management
   kind: command
@@ -1174,8 +1174,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Data steward, with an agent's help, record that a data quality problem has been fixed at source by its owner.
+  described: true
 - id: bss:permission/delegated-limits-publication/publish-limits
   capability: bss:capability/delegated-limits-publication
   kind: command

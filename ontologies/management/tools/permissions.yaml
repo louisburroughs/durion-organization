@@ -884,8 +884,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person record, in the Management Team's own confidential records, a conduct concern about the team's work, a decision or a member, measured against Governance's code of conduct.
+  described: true
 - id: mgmt:permission/code-of-conduct-application/hand-over-complaint-referral
   capability: mgmt:capability/code-of-conduct-application
   kind: command
@@ -894,8 +894,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person refer a complaint about a Management Team member from the team to Governance, where such complaints are received; it gives no right to investigate or decide the complaint.
+  described: true
 - id: mgmt:permission/code-of-conduct-application/record-in-team-handling
   capability: mgmt:capability/code-of-conduct-application
   kind: command
@@ -904,8 +904,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person record that a conduct concern was handled within the Management Team short of a complaint; not usable until what the team may handle itself is decided.
+  described: true
 - id: mgmt:permission/code-of-conduct-stewardship/propose-code-change
   capability: mgmt:capability/code-of-conduct-stewardship
   kind: command
@@ -1204,8 +1204,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Check whether a conduct or wage complaint brought to intake is received in Employment & separation or belongs in Governance or governance report handling; sees the complaint, which is personal data.
+  described: true
 - id: mgmt:permission/complaint-intake/record-complaint
   capability: mgmt:capability/complaint-intake
   kind: command
@@ -1214,8 +1214,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that a person has received a conduct or wage complaint; writes personal data about the person who raised it and the person it is about.
+  described: true
 - id: mgmt:permission/complaint-intake/hand-over-complaint
   capability: mgmt:capability/complaint-intake
   kind: command
@@ -1224,8 +1224,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Pass a recorded complaint on for investigation inside Employment & separation.
+  described: true
 - id: mgmt:permission/complaint-intake/hand-over-complainant
   capability: mgmt:capability/complaint-intake
   kind: command
@@ -1234,8 +1234,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Hand the person who raised a complaint over to Organizational well-being for protection and support.
+  described: true
 - id: mgmt:permission/complaint-intake/read-complaint
   capability: mgmt:capability/complaint-intake
   kind: query
@@ -1244,8 +1244,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read a recorded complaint and whether it has been passed on and its complainant handed over; inside Human Resources only.
+  described: true
 - id: mgmt:permission/complaint-investigation/check-investigator-independence
   capability: mgmt:capability/complaint-investigation
   kind: query
@@ -3164,8 +3164,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that a report about Governance, naming the person reporting and the person concerned, has been received in Human Resources.
+  described: true
 - id: mgmt:permission/governance-report-handling/check-report-route
   capability: mgmt:capability/governance-report-handling
   kind: query
@@ -3174,8 +3174,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See whether a received report about Governance is for the board or may be investigated in Human Resources, and whether the intended investigator is its subject.
+  described: true
 - id: mgmt:permission/governance-report-handling/hand-over-report-for-investigation
   capability: mgmt:capability/governance-report-handling
   kind: command
@@ -3184,8 +3184,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Pass a report about Governance on for investigation in Human Resources and hand the person reporting over for protection and support.
+  described: true
 - id: mgmt:permission/governance-report-handling/hand-over-report-to-board
   capability: mgmt:capability/governance-report-handling
   kind: command
@@ -3194,8 +3194,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Take a report about Governance that concerns a C-level executive to the board, once a route is agreed.
+  described: true
 - id: mgmt:permission/governance-report-handling/hand-over-findings-to-decider
   capability: mgmt:capability/governance-report-handling
   kind: command
@@ -3204,8 +3204,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Pass the findings on a report about Governance to whoever decides the outcome, once a route is agreed.
+  described: true
 - id: mgmt:permission/government-inquiry-response/record-inquiry
   capability: mgmt:capability/government-inquiry-response
   kind: command
@@ -3384,8 +3384,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record the corporation's relationships with industry analysts and its participation in trade and industry groups, including the contact details of analysts and representatives.
+  described: true
 - id: mgmt:permission/industry-and-analyst-relations/propose-briefing
   capability: mgmt:capability/industry-and-analyst-relations
   kind: command
@@ -3394,8 +3394,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Prepare a briefing for industry analysts or an industry group, before it goes to the disclosure gate.
+  described: true
 - id: mgmt:permission/industry-and-analyst-relations/publish-briefing
   capability: mgmt:capability/industry-and-analyst-relations
   kind: command
@@ -3404,8 +3404,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Give analysts or an industry group a briefing in the corporation's name once it has passed the disclosure gate, and record it.
+  described: true
 - id: mgmt:permission/industry-and-analyst-relations/withdraw-briefing
   capability: mgmt:capability/industry-and-analyst-relations
   kind: command
@@ -3414,8 +3414,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Withhold a prepared briefing with reasons so that it is not given.
+  described: true
 - id: mgmt:permission/industry-and-analyst-relations/record-market-intelligence
   capability: mgmt:capability/industry-and-analyst-relations
   kind: command
@@ -3424,8 +3424,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record what industry analysts and associations tell Durion, in Durion's terms, as market intelligence for Strategy.
+  described: true
 - id: mgmt:permission/industry-and-analyst-relations/list-relationships
   capability: mgmt:capability/industry-and-analyst-relations
   kind: query
@@ -3434,8 +3434,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: See the corporation's relationships with analysts and industry groups and the briefings given, including contact details.
+  described: true
 - id: mgmt:permission/insurance-programme-management/hand-over-claim-notification
   capability: mgmt:capability/insurance-programme-management
   kind: command

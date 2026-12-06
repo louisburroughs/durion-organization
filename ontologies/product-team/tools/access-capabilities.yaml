@@ -755,10 +755,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/customer-success-partner
-- id: pt:access/customer-account-reviews
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/customer-account-review-evidence-preparation
+  label: Preparing evidence for account reviews
+  description: Gather usage and customer evidence for an account review; journey evidence only, no graph edge.
+  described: true
+  permissions:
+  - pt:permission/customer-account-reviews/check-review-evidence
+  basis: cross-team-caller
+  roles:
+  - pt:role/business-analyst
+- id: pt:access/customer-account-review-holding
+  label: Holding account reviews and diagnoses
+  description: Prepare, hold and record reviews with customers and the diagnosis of accounts at risk.
+  described: true
   permissions:
   - pt:permission/customer-account-reviews/check-review-evidence
   - pt:permission/customer-account-reviews/record-review-outcome
@@ -767,6 +776,25 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/customer-success-partner
+- id: pt:access/customer-account-review-signal-intake
+  label: Taking in signals from account reviews
+  description: Read review outcomes and diagnosed causes to take their signals into the body of feedback.
+  described: true
+  permissions:
+  - pt:permission/customer-account-reviews/read-account-review
+  basis: contributes
+  roles:
+  - pt:role/customer-insight-steward
+- id: pt:access/customer-account-review-support
+  label: Supporting the diagnosis of an at-risk account
+  description: Bring support history to a diagnosis and read its recorded cause; journey evidence only, no graph edge.
+  described: true
+  permissions:
+  - pt:permission/customer-account-reviews/check-review-evidence
+  - pt:permission/customer-account-reviews/read-account-review
+  basis: cross-team-caller
+  roles:
+  - pt:role/support-specialist
 - id: pt:access/customer-base-analysis
   label: Analyse the customer base
   description: Run customer analysis on prepared data, record the findings and review them afterwards.
@@ -916,10 +944,31 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/delivery-engineer
-- id: pt:access/customer-experience-design
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/customer-experience-alignment
+  label: Align the product's interface with the customer experience
+  description: Record, with the Customer success partner, whether an interface change fits the agreed customer experience, and read the design.
+  described: true
+  permissions:
+  - pt:permission/customer-experience-design/record-alignment
+  - pt:permission/customer-experience-design/read-design
+  basis: contributes
+  roles:
+  - pt:role/product-designer
+- id: pt:access/customer-experience-design-contribution
+  label: Contribute to the customer experience design
+  description: Help draft the customer experience design from customer needs or the onboarding experience, and read it.
+  described: true
+  permissions:
+  - pt:permission/customer-experience-design/propose-design
+  - pt:permission/customer-experience-design/read-design
+  basis: contributes
+  roles:
+  - pt:role/customer-insight-steward
+  - pt:role/onboarding-specialist
+- id: pt:access/customer-experience-design-lead
+  label: Lead the customer experience design
+  description: Draft the customer experience design and improvement plan, record them once the team agrees them, align interface changes with them and read them.
+  described: true
   permissions:
   - pt:permission/customer-experience-design/propose-design
   - pt:permission/customer-experience-design/record-agreed-design
@@ -928,6 +977,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/customer-success-partner
+- id: pt:access/customer-experience-design-reading
+  label: Deliver the agreed customer experience in support
+  description: Read the agreed customer experience design and improvement plan to deliver the support part of it.
+  described: true
+  permissions:
+  - pt:permission/customer-experience-design/read-design
+  basis: contributes
+  roles:
+  - pt:role/support-specialist
 - id: pt:access/customer-feedback-contributing
   label: Passing customer feedback on
   description: Passing questions, complaints and account signals into the team's body of customer feedback.
@@ -993,9 +1051,9 @@ access_capabilities:
   - pt:role/customer-insight-steward
   - pt:role/customer-success-partner
 - id: pt:access/customer-integration-building
-  label: TODO
-  description: TODO
-  described: false
+  label: Building a new customer's integrations
+  description: Build the integrations a new customer's setup needs and approve or decline them before they are handed back for the customer's acceptance.
+  described: true
   permissions:
   - pt:permission/customer-integration-building/propose-customer-integration
   - pt:permission/customer-integration-building/approve-customer-integration
@@ -1004,6 +1062,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/product-engineer
+- id: pt:access/customer-integration-following
+  label: Following a new customer's integrations
+  description: Follow how far a new customer's integrations have come, to coordinate the setup or the environment they run in.
+  described: true
+  permissions:
+  - pt:permission/customer-integration-building/read-customer-integrations
+  basis: contributes
+  roles:
+  - pt:role/onboarding-specialist
+  - pt:role/delivery-engineer
 - id: pt:access/customer-migration-preparation
   label: Preparing a customer's migration
   description: Supplying the migration tooling and preparing a migration result for the Delivery engineer's approval, and following its progress.
@@ -1046,10 +1114,21 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/support-specialist
-- id: pt:access/customer-onboarding
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/customer-onboarding-follow
+  label: Follow a customer's onboarding
+  description: See where a customer's onboarding stands, to take over the relationship, answer for the agreed terms or prepare training.
+  described: true
+  permissions:
+  - pt:permission/customer-onboarding/read-onboarding
+  basis: contributes
+  roles:
+  - pt:role/customer-success-partner
+  - pt:role/account-executive
+  - pt:role/education-content-author
+- id: pt:access/customer-onboarding-lead
+  label: Lead a customer's onboarding
+  description: Plan a customer's setup, ask DevOps and Product engineering for their parts, configure the product, put the setup to the customer and hand the customer over to customer success.
+  described: true
   permissions:
   - pt:permission/customer-onboarding/record-onboarding-plan
   - pt:permission/customer-onboarding/request-setup-work
@@ -1103,10 +1182,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/account-executive
-- id: pt:access/customer-training-delivery
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/customer-training-authoring
+  label: Design and approve customer training
+  description: Draft, check and approve the course material customers are trained from, record training delivered and see the training held.
+  described: true
   permissions:
   - pt:permission/customer-training-delivery/propose-course-material
   - pt:permission/customer-training-delivery/approve-course-material
@@ -1115,6 +1194,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/education-content-author
+- id: pt:access/customer-training-leading
+  label: Lead customer training
+  description: Use approved course material to train a customer's users and record that the training was delivered.
+  described: true
+  permissions:
+  - pt:permission/customer-training-delivery/record-training-delivered
+  - pt:permission/customer-training-delivery/read-training
+  basis: contributes
+  roles:
+  - pt:role/onboarding-specialist
 - id: pt:access/deadlock-escalation-preparation
   label: Preparing an escalation
   description: 'Preparing the team''s case when consensus has failed: drafting the escalation and the record of steps already taken, and following where it stands.'
@@ -2528,10 +2617,20 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/product-marketer
-- id: pt:access/product-design-system-upkeep
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/product-design-system-implementation
+  label: Implementing the product's design system
+  description: See the product's current design system and check the interface against it, to implement its components in the product.
+  described: true
+  permissions:
+  - pt:permission/product-design-system-upkeep/check-design-system-consistency
+  - pt:permission/product-design-system-upkeep/read-product-design-system
+  basis: contributes
+  roles:
+  - pt:role/product-engineer
+- id: pt:access/product-design-system-keeping
+  label: Keeping the product's design system
+  description: Find inconsistencies, draft changes to the product's design system, and approve or decline them so that only approved changes become current.
+  described: true
   permissions:
   - pt:permission/product-design-system-upkeep/check-design-system-consistency
   - pt:permission/product-design-system-upkeep/propose-design-system-change
@@ -3505,10 +3604,10 @@ access_capabilities:
   roles:
   - pt:role/product-marketer
   - pt:role/account-executive
-- id: pt:access/sales-channel-selection
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/sales-channel-choice
+  label: Choose the team's sales channels
+  description: Propose the sales channels to the team and, once the team has agreed them by consensus, make them stand as the team's channels.
+  described: true
   permissions:
   - pt:permission/sales-channel-selection/propose-sales-channels
   - pt:permission/sales-channel-selection/publish-agreed-sales-channels
@@ -3516,6 +3615,26 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/account-executive
+- id: pt:access/sales-channel-contribution
+  label: Contribute to and use the team's sales channels
+  description: Help prepare a channel proposal with marketing alignment or channel findings, and read the agreed channels to align marketing or analyse them.
+  described: true
+  permissions:
+  - pt:permission/sales-channel-selection/propose-sales-channels
+  - pt:permission/sales-channel-selection/read-sales-channels
+  basis: contributes
+  roles:
+  - pt:role/product-marketer
+  - pt:role/business-analyst
+- id: pt:access/sales-channel-reading
+  label: Read the team's sales channels for its decision
+  description: Read a channel proposal, and the channels the team has agreed, while facilitating the team's consensus.
+  described: true
+  permissions:
+  - pt:permission/sales-channel-selection/read-sales-channels
+  basis: contributes
+  roles:
+  - pt:role/consensus-facilitator
 - id: pt:access/sales-opportunity-working
   label: Working sales opportunities
   description: Qualify leads, close opportunities as won or lost and ask Business Support for a contract for a deal.
@@ -3954,9 +4073,9 @@ access_capabilities:
   roles:
   - pt:role/continuity-steward
 - id: pt:access/support-demand-planning
-  label: TODO
-  description: TODO
-  described: false
+  label: Plan support demand
+  description: Forecast support request volume, compare it with what happened and record the support effort needed, for the team's review.
+  described: true
   permissions:
   - pt:permission/support-demand-planning/record-forecast
   - pt:permission/support-demand-planning/record-comparison
@@ -3965,6 +4084,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/support-specialist
+- id: pt:access/support-effort-reading
+  label: Read the support effort needed
+  description: Read forecasts and the support effort needed when matching support effort to members' commitments.
+  described: true
+  permissions:
+  - pt:permission/support-demand-planning/list-forecasts
+  basis: cross-team-caller
+  roles:
+  - pt:role/work-coordinator
 - id: pt:access/support-issue-pattern-recording
   label: Recording recurring support questions and complaints
   description: Recording what recurs across customer support requests as patterns, and reading them back, as part of running customer support.
@@ -4008,9 +4136,9 @@ access_capabilities:
   roles:
   - pt:role/customer-insight-steward
 - id: pt:access/support-service-design
-  label: TODO
-  description: TODO
-  described: false
+  label: Design the support service
+  description: Propose the support service's channels, hours, priorities, escalation and tools, record what the team agreed, and read the design in force.
+  described: true
   permissions:
   - pt:permission/support-service-design/propose-design
   - pt:permission/support-service-design/record-agreed-design
@@ -4018,6 +4146,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/support-specialist
+- id: pt:access/support-service-design-contribution
+  label: Contribute to the support service design
+  description: Contribute escalation alignment with incident handling, or help content as the self-service channel, to a proposed support service design, and read the design in force.
+  described: true
+  permissions:
+  - pt:permission/support-service-design/propose-design
+  - pt:permission/support-service-design/read-design
+  basis: contributes
+  roles:
+  - pt:role/incident-coordinator
+  - pt:role/education-content-author
 - id: pt:access/take-in-reasons-for-leaving
   label: Take in reasons for leaving
   description: Record and read the reasons departing customers give, as customer signals.

@@ -14325,6 +14325,48 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["mgmt:catalog/contract/industry-and-analyst-relations"]
+  - id: mgmt:term/conduct-complaint
+    type: Concept
+    label: "Conduct complaint"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/complaint-record
+    type: Concept
+    label: "Complaint record"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/industry-briefing
+    type: Concept
+    label: "Industry briefing"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/relationship-record
+    type: Concept
+    label: "Relationship record"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/conduct-concern
+    type: Concept
+    label: "Conduct concern"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/person-reporting
+    type: Concept
+    label: "Person reporting"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -36317,3 +36359,51 @@ edges:
   - from: mgmt:capability/industry-and-analyst-relations
     to: mgmt:contract/industry-and-analyst-relations
     type: documented_by
+  - from: mgmt:capability/complaint-intake
+    to: mgmt:capability/complaint-investigation
+    type: triggers
+    props:
+      basis: "mgmt:catalog/contract/complaint-intake; mgmt:catalog/contract/complaint-investigation"
+      note: "A recorded complaint is passed on for investigation (intake contract guarantee 2; investigation contract precondition 1; journey stages 2 and 4). Who passes it is a parked role question."
+  - from: mgmt:capability/complaint-intake
+    to: mgmt:capability/complainant-protection-and-support
+    type: triggers
+    props:
+      basis: "mgmt:catalog/contract/complaint-intake; mgmt:catalog/contract/complainant-protection-and-support"
+      note: "Handing over the complainant at intake starts protection (intake guarantee 3; protection contract preconditions 1 and 2; graph role edge 'Hand-off of complainants needing protection from intake and investigation'; journey stages 2 and 3)."
+  - from: mgmt:capability/industry-and-analyst-relations
+    to: mgmt:capability/disclosure-policy
+    type: requires
+    props:
+      basis: "mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company points 2 and 3; graph relates_to Governance ('the disclosure policy that briefings must pass')"
+      note: "A briefing is given only once it has passed the disclosure gate, whose Governance half is the check against the disclosure policy (precondition 2)."
+  - from: mgmt:capability/industry-and-analyst-relations
+    to: mgmt:capability/outbound-disclosure-compliance-check
+    type: requires
+    props:
+      basis: "mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company point 2"
+      note: "The gate is in Governance and Compliance; Compliance's half is this check (precondition 2). How the halves combine is open."
+  - from: mgmt:capability/code-of-conduct-application
+    to: mgmt:capability/code-of-conduct-stewardship
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/code-of-conduct-application; Management domain map, Decisions from review (code of conduct set in Governance)"
+      note: "Precondition 2: the code applied is the one stewardship sets and keeps in force."
+  - from: mgmt:capability/code-of-conduct-application
+    to: mgmt:capability/management-member-complaint-intake
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, mgmt-code-of-conduct-in-team"
+      note: "Stage 1 before stage 2 (referral of a complaint about a member); mere order, since intake also receives complaints raised by anyone."
+  - from: mgmt:capability/governance-report-handling
+    to: mgmt:capability/complaint-investigation
+    type: triggers
+    props:
+      basis: "mgmt:catalog/contract/governance-report-handling guarantee 3; mgmt:catalog/contract/complaint-investigation precondition 1; journey stages 1 and 4"
+      note: "Passing a report not about a C-level executive on for investigation starts the investigation; the complaint investigation contract's precondition 1 names governance report handling as a source."
+  - from: mgmt:capability/governance-report-handling
+    to: mgmt:capability/complainant-protection-and-support
+    type: triggers
+    props:
+      basis: "mgmt:catalog/contract/governance-report-handling guarantee 4; mgmt:catalog/contract/complainant-protection-and-support inputs; graph relates_to organizational-well-being; journey stage 3"
+      note: "Handing the person reporting over starts protection and support; the protection contract's inputs name governance report handling."

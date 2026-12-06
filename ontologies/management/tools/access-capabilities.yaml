@@ -559,17 +559,6 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/enterprise-risk-officer
-- id: mgmt:access/code-of-conduct-application
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/code-of-conduct-application/record-conduct-concern
-  - mgmt:permission/code-of-conduct-application/hand-over-complaint-referral
-  - mgmt:permission/code-of-conduct-application/record-in-team-handling
-  basis: owned_by
-  roles:
-  - mgmt:role/management-consensus-facilitator
 - id: mgmt:access/collect-and-attribute-revenue
   label: Collect and attribute product revenue
   description: Record the payments collected through the billing service, attribute them to the earning team and pass revenue by team and cash receipts on.
@@ -726,10 +715,10 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/employment-and-separation-officer
-- id: mgmt:access/complaint-intake
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/complaint-intake-receiving
+  label: Receiving and passing on complaints
+  description: Take in conduct and wage complaints from employees, record them, pass them on for investigation and hand the complainant over for protection.
+  described: true
   permissions:
   - mgmt:permission/complaint-intake/check-complaint-route
   - mgmt:permission/complaint-intake/record-complaint
@@ -1923,9 +1912,9 @@ access_capabilities:
   roles:
   - mgmt:role/treasurer
 - id: mgmt:access/governance-report-handling
-  label: TODO
-  description: TODO
-  described: false
+  label: Handle reports about Governance
+  description: Receive a report about Governance in Human Resources, settle whether it goes to the board or to investigation, hand the person reporting over for protection, and pass the findings to whoever decides.
+  described: true
   permissions:
   - mgmt:permission/governance-report-handling/record-report-received
   - mgmt:permission/governance-report-handling/check-report-route
@@ -2146,10 +2135,21 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/payroll-and-benefits-administrator
-- id: mgmt:access/industry-and-analyst-relations
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/industry-and-analyst-briefing-preparation
+  label: Prepare briefings for analysts and industry groups
+  description: Prepare briefings in the corporation's name for analysts and industry groups and keep the relationship record, without giving a briefing.
+  described: true
+  permissions:
+  - mgmt:permission/industry-and-analyst-relations/record-relationship
+  - mgmt:permission/industry-and-analyst-relations/propose-briefing
+  - mgmt:permission/industry-and-analyst-relations/list-relationships
+  basis: contributes
+  roles:
+  - mgmt:role/brand-communications-steward
+- id: mgmt:access/industry-and-analyst-relations-holding
+  label: Hold the corporation's industry and analyst relationships
+  description: Keep the relationships with analysts and industry groups, take in what they say as market intelligence, and give or withhold the corporation's briefings.
+  described: true
   permissions:
   - mgmt:permission/industry-and-analyst-relations/record-relationship
   - mgmt:permission/industry-and-analyst-relations/propose-briefing
@@ -2160,6 +2160,20 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/chief-executive-officer
+- id: mgmt:access/industry-and-analyst-technical-briefing
+  label: Brief analysts and industry groups on technology
+  description: Give technical briefings to analysts and industry groups, and record the relationships and what they say about the market.
+  described: true
+  permissions:
+  - mgmt:permission/industry-and-analyst-relations/record-relationship
+  - mgmt:permission/industry-and-analyst-relations/propose-briefing
+  - mgmt:permission/industry-and-analyst-relations/publish-briefing
+  - mgmt:permission/industry-and-analyst-relations/withdraw-briefing
+  - mgmt:permission/industry-and-analyst-relations/record-market-intelligence
+  - mgmt:permission/industry-and-analyst-relations/list-relationships
+  basis: contributes
+  roles:
+  - mgmt:role/chief-technology-officer
 - id: mgmt:access/insurance-claim-reading-for-disputes
   label: Follow the insurance claim beside the defence
   description: Read the cover in force and where an insurance claim stands while directing the defence of the same claim.
@@ -2666,6 +2680,26 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/management-budget-steward
+- id: mgmt:access/management-team-conduct-concerns
+  label: Apply the code of conduct within the Management Team
+  description: Record conduct concerns in the Management Team's own work and decisions, refer complaints about members to Governance, and record handling within the team once that is defined.
+  described: true
+  permissions:
+  - mgmt:permission/code-of-conduct-application/record-conduct-concern
+  - mgmt:permission/code-of-conduct-application/hand-over-complaint-referral
+  - mgmt:permission/code-of-conduct-application/record-in-team-handling
+  basis: owned_by
+  roles:
+  - mgmt:role/management-consensus-facilitator
+- id: mgmt:access/management-team-membership-conduct-concerns
+  label: Raise conduct concerns on membership matters
+  description: Record a conduct concern that arises in the Management Team's own membership matters.
+  described: true
+  permissions:
+  - mgmt:permission/code-of-conduct-application/record-conduct-concern
+  basis: contributes
+  roles:
+  - mgmt:role/management-membership-steward
 - id: mgmt:access/management-tmlu-status-for-planning
   label: Seeing whether a member's TMLU is agreed
   description: See whether a Management Team member's TMLU is agreed, so planned work can be matched to commitments, without seeing its content.

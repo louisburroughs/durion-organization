@@ -1002,6 +1002,15 @@ entries:
   documents:
   - mgmt:contract/governance-to-employment-separation-complaints-about-management-team-members
   related: []
+- key: mgmt:term/complaint-record
+  terms:
+    en:
+    - Complaint record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/complaint-trends
   terms:
     en:
@@ -1015,6 +1024,24 @@ entries:
   terms:
     en:
     - Concentration thresholds
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/conduct-complaint
+  terms:
+    en:
+    - Conduct complaint
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/conduct-concern
+  terms:
+    en:
+    - Conduct concern
   capabilities: []
   rules: []
   operations: []
@@ -2303,6 +2330,15 @@ entries:
   documents:
   - mgmt:contract/compliance-to-organizational-well-being-health-and-safety-obligations
   related: []
+- key: mgmt:term/industry-briefing
+  terms:
+    en:
+    - Industry briefing
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/instruction-to-counsel
   terms:
     en:
@@ -3272,6 +3308,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/person-reporting
+  terms:
+    en:
+    - Person reporting
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/personal-stake
   terms:
     en:
@@ -3862,6 +3907,15 @@ entries:
   terms:
     en:
     - Reimbursement
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/relationship-record
+  terms:
+    en:
+    - Relationship record
   capabilities: []
   rules: []
   operations: []

@@ -175,6 +175,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/anonymised-pattern
+  terms:
+    en:
+    - Anonymised pattern
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/applicant-record
   terms:
     en:
@@ -188,6 +197,15 @@ entries:
   terms:
     en:
     - Application
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/assessment-of-impact-and-cause
+  terms:
+    en:
+    - Assessment of impact and cause
   capabilities: []
   rules: []
   operations: []
@@ -750,6 +768,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/data-quality-problem
+  terms:
+    en:
+    - Data quality problem
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/data-return-and-exit-expectations
   terms:
     en:
@@ -1165,6 +1192,15 @@ entries:
   terms:
     en:
     - First TMLU
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/fix-at-source
+  terms:
+    en:
+    - Fix at source
   capabilities: []
   rules: []
   operations: []
@@ -2227,6 +2263,15 @@ entries:
   documents:
   - bss:contract/sourcing-purchasing-to-contract-support-vendor-contracts
   related: []
+- key: bss:term/quality-expectation
+  terms:
+    en:
+    - Quality expectation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/quote-comparison
   terms:
     en:
@@ -2312,6 +2357,15 @@ entries:
   terms:
     en:
     - Recurring question (legal)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/recurring-theme
+  terms:
+    en:
+    - Recurring theme
   capabilities: []
   rules: []
   operations: []
@@ -3514,6 +3568,15 @@ entries:
   operations: []
   documents:
   - bss:contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports
+  related: []
+- key: bss:term/users-of-the-data
+  terms:
+    en:
+    - Users of the data
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: bss:term/vendor
   terms:

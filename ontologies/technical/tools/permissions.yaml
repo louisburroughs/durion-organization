@@ -1174,8 +1174,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Link a recorded architecture decision in the Technical Team's own decision records to the recorded business decision it implements; an AI agent may do this unattended, and the Reference architect reviews a sample afterwards. Changes neither decision.
+  described: true
 - id: tech:permission/business-decision-traceability/check-decision-links
   capability: tech:capability/business-decision-traceability
   kind: query
@@ -1184,8 +1184,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Run the check that shows which architecture decision records carry a link that resolves to a business decision and which are not linked. Changes nothing.
+  described: true
 - id: tech:permission/business-decision-traceability/read-decision-link
   capability: tech:capability/business-decision-traceability
   kind: query
@@ -1194,8 +1194,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the link of one architecture decision record and the business decision it resolves to. Changes nothing.
+  described: true
 - id: tech:permission/capability-and-cross-domain-contract-method/propose-contract-method
   capability: tech:capability/capability-and-cross-domain-contract-method
   kind: command
@@ -1284,8 +1284,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft or revise a capacity planning practice and its tooling, including with an AI agent; the draft reaches no team until the Reliability practice engineer approves it.
+  described: true
 - id: tech:permission/capacity-planning-practice/approve-capacity-planning-practice
   capability: tech:capability/capacity-planning-practice
   kind: command
@@ -1294,8 +1294,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted capacity planning practice so that it and its tooling are offered to every Product Team; it changes nothing in any product or budget.
+  described: true
 - id: tech:permission/capacity-planning-practice/decline-capacity-planning-practice
   capability: tech:capability/capacity-planning-practice
   kind: command
@@ -1304,8 +1304,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted capacity planning practice so that no team is offered it; practices already offered are unchanged.
+  described: true
 - id: tech:permission/capacity-planning-practice/list-capacity-planning-practices
   capability: tech:capability/capacity-planning-practice
   kind: query
@@ -1314,8 +1314,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which capacity planning practices and tooling are on offer to Product Teams; no product's forecast, plan or cost is shown.
+  described: true
 - id: tech:permission/commitment-matching/read-commitment-matches
   capability: tech:capability/commitment-matching
   kind: query

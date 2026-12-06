@@ -751,10 +751,10 @@ access_capabilities:
   roles:
   - tech:role/component-maintainer
   - tech:role/reference-architect
-- id: tech:access/business-decision-traceability
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/business-decision-link-keeping
+  label: Keeping architecture decisions linked to business decisions
+  description: Link the Technical Team's recorded architecture decisions to the business decisions they implement, check the links, and review a sample of them afterwards.
+  described: true
   permissions:
   - tech:permission/business-decision-traceability/record-decision-link
   - tech:permission/business-decision-traceability/check-decision-links
@@ -762,10 +762,31 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/reference-architect
-- id: tech:access/capacity-planning-practice
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/business-decision-link-to-ddr-support
+  label: Supporting links from architecture decisions to decision records
+  description: Help link architecture decisions to the DDR records of the business decisions they implement, and check and read those links.
+  described: true
+  permissions:
+  - tech:permission/business-decision-traceability/record-decision-link
+  - tech:permission/business-decision-traceability/check-decision-links
+  - tech:permission/business-decision-traceability/read-decision-link
+  basis: contributes
+  roles:
+  - tech:role/specification-practice-coach
+- id: tech:access/capacity-planning-practice-contribution
+  label: Contribute to capacity planning practice
+  description: Help draft a capacity planning practice, in particular its load and usage metrics tooling, and see what is on offer.
+  described: true
+  permissions:
+  - tech:permission/capacity-planning-practice/propose-capacity-planning-practice
+  - tech:permission/capacity-planning-practice/list-capacity-planning-practices
+  basis: contributes
+  roles:
+  - tech:role/observability-tooling-engineer
+- id: tech:access/capacity-planning-practice-stewardship
+  label: Steward capacity planning practice
+  description: Draft, approve or decline the capacity planning practices offered to Product Teams, and see what is on offer.
+  described: true
   permissions:
   - tech:permission/capacity-planning-practice/propose-capacity-planning-practice
   - tech:permission/capacity-planning-practice/approve-capacity-planning-practice
@@ -774,6 +795,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/reliability-practice-engineer
+- id: tech:access/capacity-planning-practice-use
+  label: Find capacity planning practice
+  description: A Product Team looks up the capacity planning practices and tooling on offer when it plans growth, a launch or a cost review.
+  described: true
+  permissions:
+  - tech:permission/capacity-planning-practice/list-capacity-planning-practices
+  basis: cross-team-caller
+  roles:
+  - pt:role/site-reliability-engineer
+  - pt:role/delivery-engineer
 - id: tech:access/catalog-refresh-step-lookup-for-teams
   label: Finding a catalog refresh step for a team's pipeline
   description: See which catalog refresh steps are available and which generator version each runs, before taking one into the team's own pipeline.

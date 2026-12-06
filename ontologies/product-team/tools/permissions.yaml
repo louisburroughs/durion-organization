@@ -1374,8 +1374,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Gather an account's health, usage evidence, any at-risk flag, support history and contract obligations to prepare a review or diagnosis with the customer; changes nothing.
+  described: true
 - id: pt:permission/customer-account-reviews/record-review-outcome
   capability: pt:capability/customer-account-reviews
   kind: command
@@ -1384,8 +1384,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record what a customer said in an account review and the follow-up actions agreed, and pass the resulting signals to Customer feedback & discovery.
+  described: true
 - id: pt:permission/customer-account-reviews/record-diagnosed-cause
   capability: pt:capability/customer-account-reviews
   kind: command
@@ -1394,8 +1394,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record why an at-risk account is at risk, as diagnosed with the customer, and pass the cause on as a customer signal.
+  described: true
 - id: pt:permission/customer-account-reviews/read-account-review
   capability: pt:capability/customer-account-reviews
   kind: query
@@ -1404,8 +1404,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read an account's review outcomes, follow-up actions and diagnosed causes; changes nothing.
+  described: true
 - id: pt:permission/customer-analysis/record-customer-findings
   capability: pt:capability/customer-analysis
   kind: command
@@ -1714,8 +1714,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft or revise the team's customer experience design and improvement plan, with AI help, from stated customer needs and support measures; a draft is not the team's design.
+  described: true
 - id: pt:permission/customer-experience-design/record-agreed-design
   capability: pt:capability/customer-experience-design
   kind: command
@@ -1724,8 +1724,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a customer experience design and improvement plan as agreed, once the team has reached consensus on them, so support, onboarding and success can deliver them.
+  described: true
 - id: pt:permission/customer-experience-design/record-alignment
   capability: pt:capability/customer-experience-design
   kind: command
@@ -1734,8 +1734,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record whether an update to the product's design system or interface fits the agreed customer experience, with the differences found; it changes no design.
+  described: true
 - id: pt:permission/customer-experience-design/read-design
   capability: pt:capability/customer-experience-design
   kind: query
@@ -1744,8 +1744,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the team's customer experience design and improvement plan, drafts and alignments; changes nothing.
+  described: true
 - id: pt:permission/customer-integration-building/propose-customer-integration
   capability: pt:capability/customer-integration-building
   kind: command
@@ -1754,8 +1754,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Build an integration a new customer's setup needs in the customer's environment and put it to the Product engineer for approval; hands nothing back on its own.
+  described: true
 - id: pt:permission/customer-integration-building/approve-customer-integration
   capability: pt:capability/customer-integration-building
   kind: command
@@ -1764,8 +1764,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a built customer integration so that it is handed back to Customer onboarding for the customer's acceptance.
+  described: true
 - id: pt:permission/customer-integration-building/decline-customer-integration
   capability: pt:capability/customer-integration-building
   kind: command
@@ -1774,8 +1774,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a built customer integration so that it does not stand and nothing is handed back.
+  described: true
 - id: pt:permission/customer-integration-building/read-customer-integrations
   capability: pt:capability/customer-integration-building
   kind: query
@@ -1784,8 +1784,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See which integrations a customer's setup needs and which are built, approved or not built, without seeing the customer's data.
+  described: true
 - id: pt:permission/customer-need-synthesis/propose-stated-need
   capability: pt:capability/customer-need-synthesis
   kind: command
@@ -1894,8 +1894,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the onboarding plan and setup requirements a customer's agreed terms call for, and pass the training need on.
+  described: true
 - id: pt:permission/customer-onboarding/request-setup-work
   capability: pt:capability/customer-onboarding
   kind: command
@@ -1904,8 +1904,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Ask DevOps for a customer's environment and data migration, and Product engineering for its integrations, as the recorded setup states.
+  described: true
 - id: pt:permission/customer-onboarding/record-configuration
   capability: pt:capability/customer-onboarding
   kind: command
@@ -1914,8 +1914,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that the product has been configured for a customer as its setup requirements state.
+  described: true
 - id: pt:permission/customer-onboarding/record-customer-acceptance
   capability: pt:capability/customer-onboarding
   kind: command
@@ -1924,8 +1924,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that a customer's completed setup was put to it for acceptance, and the customer's answer.
+  described: true
 - id: pt:permission/customer-onboarding/hand-over-to-customer-success
   capability: pt:capability/customer-onboarding
   kind: command
@@ -1934,8 +1934,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that a customer's onboarding has ended and pass the ongoing relationship to Customer success & accounts.
+  described: true
 - id: pt:permission/customer-onboarding/read-onboarding
   capability: pt:capability/customer-onboarding
   kind: query
@@ -1944,8 +1944,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: 'See where a customer''s onboarding stands: its plan, what was asked and handed back, and the customer''s answer.'
+  described: true
 - id: pt:permission/customer-screening-referral/request-screening
   capability: pt:capability/customer-screening-referral
   kind: command
@@ -2024,8 +2024,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft course material for a stated training need from the approved catalog, for the Education content author's check.
+  described: true
 - id: pt:permission/customer-training-delivery/approve-course-material
   capability: pt:capability/customer-training-delivery
   kind: command
@@ -2034,8 +2034,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve or decline drafted course material before it is used to train customers.
+  described: true
 - id: pt:permission/customer-training-delivery/record-training-delivered
   capability: pt:capability/customer-training-delivery
   kind: command
@@ -2044,8 +2044,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that training was delivered to a customer's users from approved material, and what delivering it showed.
+  described: true
 - id: pt:permission/customer-training-delivery/read-training
   capability: pt:capability/customer-training-delivery
   kind: query
@@ -2054,8 +2054,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: 'See the training for a need: its course material, whether it is approved, and whether it was delivered.'
+  described: true
 - id: pt:permission/deadlock-escalation/propose-escalation
   capability: pt:capability/deadlock-escalation
   kind: command
@@ -4234,8 +4234,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Run checks that find where the product's interface or design system departs from the product's design system or a shared release being taken in; changes nothing.
+  described: true
 - id: pt:permission/product-design-system-upkeep/propose-design-system-change
   capability: pt:capability/product-design-system-upkeep
   kind: command
@@ -4244,8 +4244,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a change to the product's design system, with AI help, for the Product designer to approve or decline.
+  described: true
 - id: pt:permission/product-design-system-upkeep/approve-design-system-change
   capability: pt:capability/product-design-system-upkeep
   kind: command
@@ -4254,8 +4254,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted change so that it becomes part of the product's design system and goes to Product engineering to implement.
+  described: true
 - id: pt:permission/product-design-system-upkeep/decline-design-system-change
   capability: pt:capability/product-design-system-upkeep
   kind: command
@@ -4264,8 +4264,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted change so that the product's design system stays as it was.
+  described: true
 - id: pt:permission/product-design-system-upkeep/read-product-design-system
   capability: pt:capability/product-design-system-upkeep
   kind: query
@@ -4274,8 +4274,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the product's current design system and the drafted changes still awaiting the Product designer.
+  described: true
 - id: pt:permission/product-handover/propose-product-handover-material
   capability: pt:capability/product-handover
   kind: command
@@ -5624,8 +5624,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets a person record the sales channels proposed for the team to agree, with an AI agent helping in a session that person drives; it does not make them the team's channels.
+  described: true
 - id: pt:permission/sales-channel-selection/publish-agreed-sales-channels
   capability: pt:capability/sales-channel-selection
   kind: command
@@ -5634,8 +5634,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Account executive make the sales channels the team has agreed by consensus stand as the team's channels, for Marketing to align to.
+  described: true
 - id: pt:permission/sales-channel-selection/read-sales-channels
   capability: pt:capability/sales-channel-selection
   kind: query
@@ -5644,8 +5644,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets a person or an AI agent read the team's sales channels, or a proposal marked as one; it changes nothing.
+  described: true
 - id: pt:permission/sales-target-setting/propose-sales-targets
   capability: pt:capability/sales-target-setting
   kind: command
@@ -6204,8 +6204,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets an AI agent, acting for the Support specialist and with no person present, forecast how many support requests to expect for a period and record the forecast for later review.
+  described: true
 - id: pt:permission/support-demand-planning/record-comparison
   capability: pt:capability/support-demand-planning
   kind: command
@@ -6214,8 +6214,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets an AI agent, acting for the Support specialist and with no person present, compare actual support request volume with the forecast for a past period and record the comparison.
+  described: true
 - id: pt:permission/support-demand-planning/record-effort-needed
   capability: pt:capability/support-demand-planning
   kind: command
@@ -6224,8 +6224,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets an AI agent, acting for the Support specialist and with no person present, record the support effort a forecast points to, for the team to review afterwards.
+  described: true
 - id: pt:permission/support-demand-planning/list-forecasts
   capability: pt:capability/support-demand-planning
   kind: query
@@ -6234,8 +6234,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the Support specialist or the Work coordinator read the recorded support demand forecasts, comparisons and effort needed; it changes nothing.
+  described: true
 - id: pt:permission/support-issue-pattern-capture/record-pattern
   capability: pt:capability/support-issue-pattern-capture
   kind: command
@@ -6374,8 +6374,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Support specialist, the Incident coordinator or the Education content author, helped by AI, propose the support service's channels, hours, priorities, escalation and tools for the team to agree.
+  described: true
 - id: pt:permission/support-service-design/record-agreed-design
   capability: pt:capability/support-service-design
   kind: command
@@ -6384,8 +6384,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Support specialist record a support service design the team has agreed by consensus as the way the product's support works.
+  described: true
 - id: pt:permission/support-service-design/read-design
   capability: pt:capability/support-service-design
   kind: query
@@ -6394,8 +6394,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the Support specialist, the Incident coordinator or the Education content author read the support service design in force or a proposed one; it changes nothing.
+  described: true
 - id: pt:permission/team-decision-record/propose-decision-entry
   capability: pt:capability/team-decision-record
   kind: command
