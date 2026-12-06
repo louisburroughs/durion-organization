@@ -16,7 +16,7 @@ sources: [mgmt:rag/organizational-operating-model]
 7. Perform the smallest experiments we can to learn something new.
 8. **The ontology is at the core of every team.** What a team knows is kept apart from how it is built, so people can come and go and the knowledge stays. The catalog is updated before business behavior changes.
 9. **Freedom to create value, responsibility to sustain it.** Teams own their product from end to end, with no managers, inside clear guardrails. Decisions are decentralized; corporate responsibility is not.
-10. **Consensus, never voting.** Teams decide together without majority votes or tie-breakers. When consensus cannot be reached, the matter is escalated, not forced.
+10. **Consensus builds a meritocracy of ideas and logic.** The best idea wins because its reasoning holds, not because of who holds it or how many back it. So we decide together by consensus, never by voting, and there are no tie-breakers. When consensus cannot be reached, the matter is escalated, not forced.
 11. **Enable, don't gate.** Shared expertise is a service, not a management layer. If a path is blocked, we help find a viable one. We demonstrate rather than police.
 12. **Accountability is a commitment to the team.** Each person negotiates what they will contribute to the team's outcomes. A commitment to the team is not a job description.
 13. **People stay accountable for what AI does.** AI-generated work remains subject to human accountability, and AI does not make consequential decisions about people.
