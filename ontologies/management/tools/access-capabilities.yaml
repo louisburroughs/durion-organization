@@ -415,6 +415,30 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/compliance-officer
+- id: mgmt:access/claim-intake-work
+  label: Take in lawsuits and claims
+  description: Prepare and confirm the record of a lawsuit or claim by or against the corporation, request the legal hold it needs and read claim records.
+  described: true
+  permissions:
+  - mgmt:permission/lawsuit-and-claim-intake/propose-claim-record
+  - mgmt:permission/lawsuit-and-claim-intake/approve-claim-record
+  - mgmt:permission/lawsuit-and-claim-intake/propose-legal-hold-request
+  - mgmt:permission/lawsuit-and-claim-intake/approve-legal-hold-request
+  - mgmt:permission/lawsuit-and-claim-intake/read-claim
+  basis: owned_by
+  roles:
+  - mgmt:role/disputes-and-claims-coordinator
+- id: mgmt:access/claims-and-cases-reading-for-risk
+  label: Follow claims and cases for insurance and risk
+  description: Read claim records, case records and dispute outcomes so the insurance claim and the risk register follow the defence.
+  described: true
+  permissions:
+  - mgmt:permission/lawsuit-and-claim-intake/read-claim
+  - mgmt:permission/defence-direction/read-case
+  - mgmt:permission/dispute-settlement-and-resolution/read-dispute-outcome
+  basis: contributes
+  roles:
+  - mgmt:role/enterprise-risk-officer
 - id: mgmt:access/collect-and-attribute-revenue
   label: Collect and attribute product revenue
   description: Record the payments collected through the billing service, attribute them to the earning team and pass revenue by team and cash receipts on.
@@ -933,10 +957,10 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/management-consensus-facilitator
-- id: mgmt:access/defence-direction
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/defence-direction-work
+  label: Direct the defence of a claim
+  description: Give outside counsel the corporation's direction on a case, record what counsel advises and reports, ask Business Support for case support and read the case.
+  described: true
   permissions:
   - mgmt:permission/defence-direction/hand-over-case-direction
   - mgmt:permission/defence-direction/record-counsel-report
@@ -1074,10 +1098,10 @@ access_capabilities:
   - mgmt:role/investor-relations-officer
   - mgmt:role/compliance-officer
   - mgmt:role/chief-executive-officer
-- id: mgmt:access/dispute-settlement-and-resolution
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/dispute-ending-work
+  label: Bring a dispute to its end
+  description: Record a decision to settle or withdraw, record how a dispute ended and what is owed, and pass it to Enterprise risk.
+  described: true
   permissions:
   - mgmt:permission/dispute-settlement-and-resolution/record-settlement-decision
   - mgmt:permission/dispute-settlement-and-resolution/record-dispute-outcome
@@ -1452,10 +1476,19 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/treasurer
-- id: mgmt:access/government-inquiry-response
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/government-inquiry-following
+  label: Following an inquiry that overlaps a dispute
+  description: Reads where an inquiry stands so that a dispute or a legal hold already in place can be coordinated with it.
+  described: true
+  permissions:
+  - mgmt:permission/government-inquiry-response/read-inquiry
+  basis: contributes
+  roles:
+  - mgmt:role/disputes-and-claims-coordinator
+- id: mgmt:access/government-inquiry-leading
+  label: Leading the response to a government inquiry
+  description: Records an inquiry or audit, requests the legal hold, asks the subject's owner for facts and records, gives responses to the agency and records the outcome.
+  described: true
   permissions:
   - mgmt:permission/government-inquiry-response/record-inquiry
   - mgmt:permission/government-inquiry-response/request-legal-hold
@@ -1633,10 +1666,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/payroll-and-benefits-administrator
-- id: mgmt:access/insurance-programme-management
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/insurance-claim-reading-for-disputes
+  label: Follow the insurance claim beside the defence
+  description: Read the cover in force and where an insurance claim stands while directing the defence of the same claim.
+  described: true
+  permissions:
+  - mgmt:permission/insurance-programme-management/read-insurance-claim
+  basis: contributes
+  roles:
+  - mgmt:role/disputes-and-claims-coordinator
+- id: mgmt:access/insurance-programme-work
+  label: Run the corporation's insurance claims
+  description: Notify the insurer of a claim, record the insurer's answer and the cover in force, and read where an insurance claim stands.
+  described: true
   permissions:
   - mgmt:permission/insurance-programme-management/hand-over-claim-notification
   - mgmt:permission/insurance-programme-management/record-insurer-answer
@@ -1799,19 +1841,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/financial-controller
-- id: mgmt:access/lawsuit-and-claim-intake
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/lawsuit-and-claim-intake/propose-claim-record
-  - mgmt:permission/lawsuit-and-claim-intake/approve-claim-record
-  - mgmt:permission/lawsuit-and-claim-intake/propose-legal-hold-request
-  - mgmt:permission/lawsuit-and-claim-intake/approve-legal-hold-request
-  - mgmt:permission/lawsuit-and-claim-intake/read-claim
-  basis: owned_by
-  roles:
-  - mgmt:role/disputes-and-claims-coordinator
 - id: mgmt:access/leave-administration
   label: Administer leave
   description: Record employees' leave and long absences, work out entitlement from the published rules, and read the leave record.
@@ -2247,10 +2276,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/employment-and-separation-officer
-- id: mgmt:access/outside-auditor-arrangement
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/outside-audit-arrangement
+  label: Arranging the outside audit
+  description: Selecting and engaging the outside auditor for the audit of Durion's books and controls, and recording what the auditor reports for the board.
+  described: true
   permissions:
   - mgmt:permission/outside-auditor-arrangement/check-auditor-arranged
   - mgmt:permission/outside-auditor-arrangement/record-auditor-selection
@@ -2259,10 +2288,21 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/corporate-secretary
-- id: mgmt:access/outside-counsel-instruction
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/outside-audit-arrangement-status
+  label: Checking that an outside auditor is arranged
+  description: Checking, before supporting an audit or taking in the auditor's testing, that Governance has arranged an outside auditor.
+  described: true
+  permissions:
+  - mgmt:permission/outside-auditor-arrangement/check-auditor-arranged
+  basis: contributes
+  roles:
+  - mgmt:role/chief-executive-officer
+  - mgmt:role/financial-controller
+  - mgmt:role/compliance-officer
+- id: mgmt:access/outside-counsel-work
+  label: Choose, instruct and oversee outside counsel for a dispute
+  description: Compare firms and draft the instruction, instruct the chosen counsel for a claim, review its bills and read the engagement.
+  described: true
   permissions:
   - mgmt:permission/outside-counsel-instruction/propose-counsel-instruction
   - mgmt:permission/outside-counsel-instruction/issue-counsel-instruction
@@ -2492,10 +2532,19 @@ access_capabilities:
   - mgmt:role/billing-operations-specialist
   - mgmt:role/payables-specialist
   - mgmt:role/treasurer
-- id: mgmt:access/periodic-regulatory-disclosure
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/periodic-disclosure-financial-content
+  label: Supply the financial content of a periodic disclosure
+  description: Take part in instructing the outside securities service by supplying the financial content a periodic disclosure needs.
+  described: true
+  permissions:
+  - mgmt:permission/periodic-regulatory-disclosure/hand-over-disclosure-instruction
+  basis: contributes
+  roles:
+  - mgmt:role/financial-controller
+- id: mgmt:access/periodic-disclosure-preparation-and-submission
+  label: Prepare, approve and submit periodic disclosures
+  description: Instruct the outside securities service, record what it hands back, approve or decline the prepared disclosure and submit the approved one to the securities regulators.
+  described: true
   permissions:
   - mgmt:permission/periodic-regulatory-disclosure/hand-over-disclosure-instruction
   - mgmt:permission/periodic-regulatory-disclosure/record-prepared-disclosure
@@ -2702,10 +2751,10 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/chief-executive-officer
-- id: mgmt:access/regulator-relationship-management
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/regulator-history-keeping
+  label: Keeping the regulator history
+  description: Records dealings with regulators, reads the history and reviews what was recorded.
+  described: true
   permissions:
   - mgmt:permission/regulator-relationship-management/record-dealing
   - mgmt:permission/regulator-relationship-management/read-regulator-history
@@ -2713,6 +2762,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/compliance-officer
+- id: mgmt:access/regulator-history-trade-dealings
+  label: Recording dealings with trade authorities
+  description: Records and reads dealings with sanctions and export-control authorities in the regulator history.
+  described: true
+  permissions:
+  - mgmt:permission/regulator-relationship-management/record-dealing
+  - mgmt:permission/regulator-relationship-management/read-regulator-history
+  basis: contributes
+  roles:
+  - mgmt:role/trade-compliance-officer
 - id: mgmt:access/release-controls-and-fraud-controls-alignment
   label: Align the release controls with the fraud controls
   description: Check the controls, help prepare a change to a release control, and record capital received for the books.
@@ -2866,10 +2925,20 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/people-and-pay-framework-steward
-- id: mgmt:access/sales-tax-oversight
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/sales-tax-figures-supply
+  label: Supply the provider's sales tax figures and see the checks
+  description: Start a check by supplying the billing provider's sales tax reports, and see what the checks found.
+  described: true
+  permissions:
+  - mgmt:permission/sales-tax-oversight/record-sales-tax-check
+  - mgmt:permission/sales-tax-oversight/list-sales-tax-checks
+  basis: contributes
+  roles:
+  - mgmt:role/billing-operations-specialist
+- id: mgmt:access/sales-tax-oversight-operation
+  label: Check the sales tax the billing provider handles
+  description: Run and review the comparison of the billing provider's sales tax figures with the books, and flag differences for review.
+  described: true
   permissions:
   - mgmt:permission/sales-tax-oversight/record-sales-tax-check
   - mgmt:permission/sales-tax-oversight/issue-sales-tax-difference
@@ -3162,10 +3231,21 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/financial-controller
-- id: mgmt:access/tax-assessment-handling
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/tax-assessment-records-contribution
+  label: Contribute records to a tax assessment supply
+  description: Add the payment, expense, billing or sales tax records a tax authority has asked for to what is being assembled, and see where the supply stands.
+  described: true
+  permissions:
+  - mgmt:permission/tax-assessment-handling/propose-assessment-supply
+  - mgmt:permission/tax-assessment-handling/read-assessment-supply
+  basis: contributes
+  roles:
+  - mgmt:role/payables-specialist
+  - mgmt:role/billing-operations-specialist
+- id: mgmt:access/tax-assessment-supply-approval
+  label: Approve and supply facts and records for a tax assessment
+  description: Review what was assembled for a tax assessment, enquiry or audit, approve or decline it, supply it to Compliance and make the need for a legal hold known.
+  described: true
   permissions:
   - mgmt:permission/tax-assessment-handling/propose-assessment-supply
   - mgmt:permission/tax-assessment-handling/approve-assessment-supply
@@ -3680,19 +3760,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/workplace-technology-administrator
-- id: mgmt:access/workplace-service-management
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/workplace-service-management/read-support-performance
-  - mgmt:permission/workplace-service-management/propose-support-offering
-  - mgmt:permission/workplace-service-management/approve-support-offering
-  - mgmt:permission/workplace-service-management/decline-support-offering
-  - mgmt:permission/workplace-service-management/read-support-offering
-  basis: owned_by
-  roles:
-  - mgmt:role/workplace-support-agent
 - id: mgmt:access/workplace-support
   label: Resolve workplace support requests
   description: The work of taking up a person's support request, resolving it or passing it on, recording the resolution and reviewing afterwards what was resolved without a person.
@@ -3715,3 +3782,45 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/workplace-technology-administrator
+- id: mgmt:access/workplace-support-offering-approval
+  label: Approve the support offering
+  description: Deciding whether a drafted support offering stands.
+  described: true
+  permissions:
+  - mgmt:permission/workplace-service-management/approve-support-offering
+  - mgmt:permission/workplace-service-management/decline-support-offering
+  basis: owned_by
+  roles:
+  - mgmt:role/workplace-support-agent
+- id: mgmt:access/workplace-support-offering-design
+  label: Design the support offering
+  description: Drafting how workplace technology support is offered, requested and resolved, and reading what stands and how support has performed.
+  described: true
+  permissions:
+  - mgmt:permission/workplace-service-management/propose-support-offering
+  - mgmt:permission/workplace-service-management/read-support-offering
+  - mgmt:permission/workplace-service-management/read-support-performance
+  basis: owned_by
+  roles:
+  - mgmt:role/workplace-support-agent
+- id: mgmt:access/workplace-support-performance-reading
+  label: Read support performance in the systems review
+  description: Reading the performance and cost of support and the support offering while reviewing the current systems.
+  described: true
+  permissions:
+  - mgmt:permission/workplace-service-management/read-support-performance
+  - mgmt:permission/workplace-service-management/read-support-offering
+  basis: contributes
+  roles:
+  - mgmt:role/workplace-technology-administrator
+- id: mgmt:access/workplace-support-performance-review
+  label: Review support performance for planning
+  description: Using the performance and cost of support, and the support offering, in the review of current systems and service performance, and proposing a change where the offering does not fit the plan.
+  described: true
+  permissions:
+  - mgmt:permission/workplace-service-management/read-support-performance
+  - mgmt:permission/workplace-service-management/read-support-offering
+  - mgmt:permission/workplace-service-management/propose-support-offering
+  basis: contributes
+  roles:
+  - mgmt:role/workplace-technology-planner

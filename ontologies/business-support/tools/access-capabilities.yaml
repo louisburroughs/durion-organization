@@ -456,10 +456,29 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/product-economics-analyst
-- id: bss:access/credit-and-refund-advice
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/credit-and-refund-advice-contributing
+  label: Reading credit and refund advice to contribute to it
+  description: Reads advice given on a service credit or refund, for the fit within the team pricing limit and budget and for the effect on profit participation.
+  described: true
+  permissions:
+  - bss:permission/credit-and-refund-advice/read-financial-effect-advice
+  basis: contributes
+  roles:
+  - bss:role/pricing-and-budget-advisor
+  - bss:role/profit-participation-calculator
+- id: bss:access/credit-and-refund-advice-reading-by-the-team
+  label: Reading the advice on the team's own credit or refund
+  description: Reads the advice Business Support gave on the financial effect of a service credit or refund the team is considering or has promised.
+  described: true
+  permissions:
+  - bss:permission/credit-and-refund-advice/read-financial-effect-advice
+  basis: cross-team-caller
+  roles:
+  - pt:role/customer-success-partner
+- id: bss:access/credit-and-refund-financial-advising
+  label: Advising on the financial effect of service credits and refunds
+  description: Gives teams advice on what a service credit or refund does financially and reviews the advice afterwards. Decides, issues and records nothing.
+  described: true
   permissions:
   - bss:permission/credit-and-refund-advice/issue-financial-effect-advice
   - bss:permission/credit-and-refund-advice/read-financial-effect-advice
@@ -560,10 +579,30 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/privacy-officer
-- id: bss:access/dispute-case-support
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/dispute-case-history-supply
+  label: Supply contract history for a dispute
+  description: Record the contract and negotiation history a case needs, hand it over with the case support and read what was supplied.
+  described: true
+  permissions:
+  - bss:permission/dispute-case-support/record-case-history
+  - bss:permission/dispute-case-support/hand-over-case-support
+  - bss:permission/dispute-case-support/read-case-support
+  basis: contributes
+  roles:
+  - bss:role/contract-counsel
+- id: bss:access/dispute-case-support-reading
+  label: Read the case support for a dispute one runs
+  description: Read the legal analysis, contract history and earlier advice the Legal domain handed over for a dispute or claim.
+  described: true
+  permissions:
+  - bss:permission/dispute-case-support/read-case-support
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/disputes-and-claims-coordinator
+- id: bss:access/dispute-case-support-work
+  label: Support a dispute or claim with legal analysis
+  description: Gather a case's history, put its legal question to the outside legal expert service, record what comes back and hand the case support to Disputes & claims.
+  described: true
   permissions:
   - bss:permission/dispute-case-support/record-case-history
   - bss:permission/dispute-case-support/hand-over-case-question
@@ -638,19 +677,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/tmlu-facilitator
-- id: bss:access/external-training-programme-sourcing
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - bss:permission/external-training-programme-sourcing/record-training-gap
-  - bss:permission/external-training-programme-sourcing/record-provider-comparison
-  - bss:permission/external-training-programme-sourcing/record-fit-judgment
-  - bss:permission/external-training-programme-sourcing/propose-adapted-programme
-  - bss:permission/external-training-programme-sourcing/list-outside-programmes
-  basis: owned_by
-  roles:
-  - bss:role/people-practice-trainer
 - id: bss:access/facilitate-a-teams-consensus-discussion
   label: Facilitate a team's consensus discussion
   description: Prepare a facilitated discussion, record that it took place and see where a requested facilitation stands.
@@ -1022,10 +1048,20 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/records-manager
-- id: bss:access/off-boarding-process-development
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/off-boarding-process-contribution
+  label: Contribute to the off-boarding process and read it
+  description: Help draft the process where legal constraints, data rules or privacy requirements shape a step, and read the current process.
+  described: true
+  permissions:
+  - bss:permission/off-boarding-process-development/propose-off-boarding-process
+  - bss:permission/off-boarding-process-development/read-off-boarding-process
+  basis: contributes
+  roles:
+  - bss:role/regulatory-advisor
+- id: bss:access/off-boarding-process-design
+  label: Design and publish the customer off-boarding process
+  description: Draft, revise and publish the process Product Teams carry out when a subscription ends, and record what teams say about it in use.
+  described: true
   permissions:
   - bss:permission/off-boarding-process-development/propose-off-boarding-process
   - bss:permission/off-boarding-process-development/publish-off-boarding-process
@@ -1034,6 +1070,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/contract-counsel
+- id: bss:access/off-boarding-process-reading
+  label: Read the current off-boarding process
+  description: Read the process a Product Team carries out when a customer's subscription ends, to carry it out, to supply its data rules or to build the tools that automate it.
+  described: true
+  permissions:
+  - bss:permission/off-boarding-process-development/read-off-boarding-process
+  basis: cross-team-caller
+  roles:
+  - bss:role/records-manager
+  - bss:role/privacy-officer
+  - pt:role/customer-success-partner
+  - pt:role/site-reliability-engineer
+  - tech:role/off-boarding-automation-engineer
 - id: bss:access/onboard-own-team-member
   label: Onboard a new Business Support Team member
   description: Confirm a new member has been handed to the team, record the introduction to the team's ways of working, and pass the member on for first responsibilities and the first TMLU.
@@ -1091,6 +1140,19 @@ access_capabilities:
   roles:
   - bss:role/contract-counsel
   - bss:role/ip-recorder
+- id: bss:access/outside-training-programme-sourcing
+  label: Bringing in and adapting an outside training programme
+  description: State a training gap, compare outside providers and programmes, record the judgment of fit and hand over the adapted programme.
+  described: true
+  permissions:
+  - bss:permission/external-training-programme-sourcing/record-training-gap
+  - bss:permission/external-training-programme-sourcing/record-provider-comparison
+  - bss:permission/external-training-programme-sourcing/record-fit-judgment
+  - bss:permission/external-training-programme-sourcing/propose-adapted-programme
+  - bss:permission/external-training-programme-sourcing/list-outside-programmes
+  basis: owned_by
+  roles:
+  - bss:role/people-practice-trainer
 - id: bss:access/own-budget-comparison-reading
   label: Reading the team's spend against its budget
   description: Having the team's spend against its budget to hand when the work plan is revised or the team's risks are identified.
@@ -1761,17 +1823,35 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/records-manager
-- id: bss:access/records-production
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/records-production-approval
+  label: Approve a records hand-over
+  description: Approve each hand-over of company records before anything goes to the requester, and read the record of what was handed over.
+  described: true
   permissions:
-  - bss:permission/records-production/propose-records-hand-over
   - bss:permission/records-production/approve-records-hand-over
   - bss:permission/records-production/read-hand-over-record
   basis: owned_by
   roles:
   - bss:role/records-manager
+- id: bss:access/records-production-preparation
+  label: Prepare a records hand-over
+  description: Search for the records a production request calls for and assemble a proposed hand-over for approval.
+  described: true
+  permissions:
+  - bss:permission/records-production/propose-records-hand-over
+  - bss:permission/records-production/read-hand-over-record
+  basis: owned_by
+  roles:
+  - bss:role/records-manager
+- id: bss:access/records-production-requester-view
+  label: See what was handed over for an inquiry
+  description: Read the record of what Records management & retention handed over for a production request the role made.
+  described: true
+  permissions:
+  - bss:permission/records-production/read-hand-over-record
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/compliance-officer
 - id: bss:access/recruiting-partner-results-tracking
   label: Track how engaged recruiting partners perform
   description: Collect each engaged partner's results, keep its performance summary up to date, and look over the summaries in the periodic review.
@@ -2255,17 +2335,26 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/membership-coordinator
-- id: bss:access/tmlu-commitment-mediation
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/tmlu-commitment-conflict-coaching-conduct
+  label: Give conflict coaching over an unfulfilled TMLU commitment
+  description: The Conflict coach coaches the people concerned and keeps only the fact that the coaching took place, so that an escalation can show it as a step already taken. Nothing said, no outcome and no TMLU content is kept.
+  described: true
   permissions:
-  - bss:permission/tmlu-commitment-mediation/request-commitment-conflict-coaching
   - bss:permission/tmlu-commitment-mediation/record-commitment-conflict-coaching-given
   - bss:permission/tmlu-commitment-mediation/read-commitment-conflict-coaching-status
   basis: owned_by
   roles:
   - bss:role/mediator
+- id: bss:access/tmlu-commitment-conflict-coaching-request
+  label: Ask for conflict coaching over an unfulfilled TMLU commitment
+  description: A team's own role asks Business Support for conflict coaching for the people concerned once direct discussion and renegotiation have not settled a commitment. It asks for a service; nothing is approved and no TMLU is passed.
+  described: true
+  permissions:
+  - bss:permission/tmlu-commitment-mediation/request-commitment-conflict-coaching
+  basis: cross-team-caller
+  roles:
+  - pt:role/consensus-facilitator
+  - pt:role/tmlu-steward
 - id: bss:access/tmlu-negotiation-facilitation
   label: Facilitate a TMLU negotiation
   description: 'The work of facilitating a negotiation of TMLU commitments a team asked to have facilitated: offering wording options, recording that the facilitation has ended and seeing where a facilitation stands.'
@@ -2321,6 +2410,15 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/contract-counsel
+- id: bss:access/unfulfilled-commitment-hand-over
+  label: Hand an unfulfilled commitment over to conflict coaching
+  description: The TMLU facilitator passes on that a commitment was not settled in a facilitated renegotiation, without the TMLU record and without anything said in the negotiation.
+  described: true
+  permissions:
+  - bss:permission/tmlu-commitment-mediation/request-commitment-conflict-coaching
+  basis: contributes
+  roles:
+  - bss:role/tmlu-facilitator
 - id: bss:access/usage-report-issuing
   label: Issue and review teams' usage reports
   description: Issue each team's usage report from recorded service usage and have the issued reports to hand when Business Support compares demand with its capacity.
@@ -2342,10 +2440,10 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/vendor-relationship-advisor
-- id: bss:access/vendor-dependency-advice
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/vendor-dependency-advice-approval
+  label: Preparing and approving vendor dependency advice
+  description: Prepares advice for a Product Team on a vendor its product depends on, and approves or declines it before it reaches the team.
+  described: true
   permissions:
   - bss:permission/vendor-dependency-advice/propose-vendor-dependency-advice
   - bss:permission/vendor-dependency-advice/approve-vendor-dependency-advice
@@ -2354,16 +2452,36 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/vendor-relationship-advisor
-- id: bss:access/vendor-performance-review-guidance
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/vendor-dependency-advice-contribution
+  label: Contributing to vendor dependency advice
+  description: Adds fallback sources, or data-return and exit expectations, to advice being prepared, and reads approved advice.
+  described: true
+  permissions:
+  - bss:permission/vendor-dependency-advice/propose-vendor-dependency-advice
+  - bss:permission/vendor-dependency-advice/read-vendor-dependency-advice
+  basis: contributes
+  roles:
+  - bss:role/sourcing-advisor
+  - bss:role/vendor-security-liaison
+- id: bss:access/vendor-performance-review-guidance-giving
+  label: Giving and reviewing vendor performance review guidance
+  description: Hands teams guidance on tracking and reviewing their vendors and reviews afterwards the guidance that was given.
+  described: true
   permissions:
   - bss:permission/vendor-performance-review-guidance/issue-vendor-performance-review-guidance
   - bss:permission/vendor-performance-review-guidance/list-vendor-performance-review-guidance
   basis: owned_by
   roles:
   - bss:role/vendor-relationship-advisor
+- id: bss:access/vendor-review-template-upkeep
+  label: Keeping the vendor review template current
+  description: Reads the guidance handed to teams to see what the vendor review template should cover.
+  described: true
+  permissions:
+  - bss:permission/vendor-performance-review-guidance/list-vendor-performance-review-guidance
+  basis: contributes
+  roles:
+  - bss:role/procurement-guidance-curator
 - id: bss:access/vendor-security-assessment-preparation
   label: Preparing vendor requirements and assessments
   description: The work of drafting vendor security requirements, reviewing a vendor's evidence against the published ones and identifying those that bear on a vendor contract, without approving anything.

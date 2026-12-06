@@ -5,6 +5,24 @@ id: tech:tools/lexicon
 status: draft
 language_default: en
 entries:
+- key: tech:term/adopting-team
+  terms:
+    en:
+    - Adopting team
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/adoption
+  terms:
+    en:
+    - Adoption
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/advancement-of-a-member
   terms:
     en:
@@ -31,6 +49,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: tech:term/ai-model-provider
+  terms:
+    en:
+    - AI model provider
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/automation-agent-tooling-to-product-engineering-model-change-notice
   related: []
 - key: tech:term/allocated-commitments
   terms:
@@ -63,6 +91,15 @@ entries:
   terms:
     en:
     - Analysis of candidate vendors
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/approved-off-boarding-tools
+  terms:
+    en:
+    - Approved off-boarding tools
   capabilities: []
   rules: []
   operations: []
@@ -111,6 +148,24 @@ entries:
   terms:
     en:
     - Build-or-buy outcome
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/built-off-boarding-tools-awaiting-approval
+  terms:
+    en:
+    - Built off-boarding tools (awaiting approval)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/candidate-topic
+  terms:
+    en:
+    - Candidate topic
   capabilities: []
   rules: []
   operations: []
@@ -214,6 +269,25 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: tech:term/early-view-of-generalization
+  terms:
+    en:
+    - Early view of generalization
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/end-of-support-of-a-model
+  terms:
+    en:
+    - End of support (of a model)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/automation-agent-tooling-to-product-engineering-model-change-notice
   related: []
 - key: tech:term/escalation-to-the-management-team
   terms:
@@ -383,6 +457,15 @@ entries:
   documents:
   - tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
   related: []
+- key: tech:term/maintained-reusable-set
+  terms:
+    en:
+    - Maintained reusable set
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/mandatory-cross-team-change
   terms:
     en:
@@ -439,6 +522,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/model-change-notice
+  terms:
+    en:
+    - Model change notice
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/automation-agent-tooling-to-product-engineering-model-change-notice
+  related: []
 - key: tech:term/move-date
   terms:
     en:
@@ -480,6 +573,16 @@ entries:
   - tech:operation/new-hire-onboarding/hand-over-to-assessment
   documents: []
   related: []
+- key: tech:term/off-boarding-tools
+  terms:
+    en:
+    - Off-boarding tools
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
+  related: []
 - key: tech:term/onboarded-person
   terms:
     en:
@@ -490,6 +593,15 @@ entries:
   documents: []
   related:
   - tech:journey/new-hire-onboarding-and-assessment
+- key: tech:term/origin-team
+  terms:
+    en:
+    - Origin team
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/outcome-report
   terms:
     en:
@@ -553,10 +665,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/promising-results
+  terms:
+    en:
+    - Promising results
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/proposed-match
   terms:
     en:
     - Proposed match
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/provider-announcement
+  terms:
+    en:
+    - Provider announcement
   capabilities: []
   rules: []
   operations: []
@@ -609,6 +739,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/received-innovation
+  terms:
+    en:
+    - Received innovation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/receiving-team
   terms:
     en:
@@ -627,6 +766,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/recommendation-and-adoption-register
+  terms:
+    en:
+    - Recommendation and adoption register
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/recommendation-technical-team
+  terms:
+    en:
+    - Recommendation (Technical Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/recorded-commitments
   terms:
     en:
@@ -640,6 +797,15 @@ entries:
   terms:
     en:
     - Referral (of an unresolved issue)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/release-of-a-shared-component
+  terms:
+    en:
+    - Release (of a shared component)
   capabilities: []
   rules: []
   operations: []
@@ -776,6 +942,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/shared-component
+  terms:
+    en:
+    - Shared component
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/shared-research-question
   terms:
     en:
@@ -869,6 +1044,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/team-known-to-depend-on-a-model
+  terms:
+    en:
+    - Team known to depend on a model
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/automation-agent-tooling-to-product-engineering-model-change-notice
+  related: []
 - key: tech:term/team-membership-technical-team
   terms:
     en:
@@ -959,7 +1144,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
   related: []
 - key: tech:term/transfer-hand-over
   terms:
@@ -993,6 +1179,15 @@ entries:
   terms:
     en:
     - Vendor and licence assessment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/version-of-a-release
+  terms:
+    en:
+    - Version (of a release)
   capabilities: []
   rules: []
   operations: []

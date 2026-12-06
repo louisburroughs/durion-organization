@@ -119,6 +119,24 @@ entries:
   documents:
   - mgmt:contract/brand-corporate-communications-to-customer-support-emergency-messages
   related: []
+- key: mgmt:term/arranged-auditor
+  terms:
+    en:
+    - Arranged auditor
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/assessment-supply
+  terms:
+    en:
+    - Assessment supply
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/asset-judgement
   terms:
     en:
@@ -141,6 +159,24 @@ entries:
   terms:
     en:
     - Audit and control findings
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/audit-engagement
+  terms:
+    en:
+    - Audit engagement
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/auditor-s-report
+  terms:
+    en:
+    - Auditor's report
   capabilities: []
   rules: []
   operations: []
@@ -259,6 +295,15 @@ entries:
   terms:
     en:
     - Benefits programme
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/bill-review-outside-counsel
+  terms:
+    en:
+    - Bill review (outside counsel)
   capabilities: []
   rules: []
   operations: []
@@ -427,6 +472,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/call-for-an-audit
+  terms:
+    en:
+    - Call for an audit
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/capacity-portfolio
   terms:
     en:
@@ -568,6 +622,24 @@ entries:
   terms:
     en:
     - Chosen supplier
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/claim
+  terms:
+    en:
+    - Claim
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/claim-record
+  terms:
+    en:
+    - Claim record
   capabilities: []
   rules: []
   operations: []
@@ -963,6 +1035,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/coverage-in-force
+  terms:
+    en:
+    - Coverage in force
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/credit-facility
   terms:
     en:
@@ -1000,6 +1081,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/dealing-with-a-regulator
+  terms:
+    en:
+    - Dealing (with a regulator)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/decided-credit-or-refund
   terms:
     en:
@@ -1007,7 +1097,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - pt:contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided
   related: []
 - key: mgmt:term/decision-on-a-match
   terms:
@@ -1149,6 +1240,15 @@ entries:
   operations: []
   documents:
   - mgmt:contract/talent-acquisition-to-onboarding-capability-assessment-placed-people
+  related: []
+- key: mgmt:term/direction-of-the-defence
+  terms:
+    en:
+    - Direction of the defence
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: mgmt:term/direction-outcome-of-an-escalation
   terms:
@@ -1406,6 +1506,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/facts-and-records-for-a-government-inquiry
+  terms:
+    en:
+    - Facts and records (for a government inquiry)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/tax-statutory-filings-to-compliance-facts-and-records-for-a-government-inquiry
+  related: []
 - key: mgmt:term/failed-payment
   terms:
     en:
@@ -1419,6 +1529,15 @@ entries:
   terms:
     en:
     - Finance system
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/financial-content-of-a-disclosure
+  terms:
+    en:
+    - Financial content (of a disclosure)
   capabilities: []
   rules: []
   operations: []
@@ -1546,6 +1665,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/government-inquiry-or-audit
+  terms:
+    en:
+    - Government inquiry or audit
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/tax-statutory-filings-to-compliance-facts-and-records-for-a-government-inquiry
+  related: []
 - key: mgmt:term/handover-inventory
   terms:
     en:
@@ -1648,6 +1777,24 @@ entries:
   terms:
     en:
     - Incident facts
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/instruction-to-counsel
+  terms:
+    en:
+    - Instruction to counsel
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/insurance-claim
+  terms:
+    en:
+    - Insurance claim
   capabilities: []
   rules: []
   operations: []
@@ -1846,6 +1993,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/legal-hold-request
+  terms:
+    en:
+    - Legal hold request
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/licence
   terms:
     en:
@@ -1999,6 +2155,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: mgmt:term/need-for-a-legal-hold
+  terms:
+    en:
+    - Need for a legal hold
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/tax-statutory-filings-to-compliance-the-need-for-a-legal-hold
   related: []
 - key: mgmt:term/need-for-a-new-member
   terms:
@@ -2209,6 +2375,15 @@ entries:
   documents:
   - mgmt:contract/governance-to-employment-separation-original-tmlus
   related: []
+- key: mgmt:term/outcome-of-a-dispute
+  terms:
+    en:
+    - Outcome of a dispute
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/outcome-of-coaching
   terms:
     en:
@@ -2236,6 +2411,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/outside-auditor
+  terms:
+    en:
+    - Outside auditor
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/outside-buying-limit
   terms:
     en:
@@ -2245,6 +2429,24 @@ entries:
   operations: []
   documents:
   - mgmt:contract/governance-to-service-catalog-service-levels-delegated-limits
+  related: []
+- key: mgmt:term/outside-counsel-for-a-dispute
+  terms:
+    en:
+    - Outside counsel (for a dispute)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/outside-securities-service
+  terms:
+    en:
+    - Outside securities service
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: mgmt:term/overcommitted-member
   terms:
@@ -2396,6 +2598,15 @@ entries:
   terms:
     en:
     - Performance review (vendor)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/periodic-disclosure
+  terms:
+    en:
+    - Periodic disclosure
   capabilities: []
   rules: []
   operations: []
@@ -2660,6 +2871,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/provider-s-sales-tax-figures
+  terms:
+    en:
+    - Provider's sales tax figures
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/provision
   terms:
     en:
@@ -2790,6 +3010,24 @@ entries:
   terms:
     en:
     - Record entry
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/record-of-the-case
+  terms:
+    en:
+    - Record of the case
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/record-of-the-engagement
+  terms:
+    en:
+    - Record of the engagement
   capabilities: []
   rules: []
   operations: []
@@ -2926,6 +3164,15 @@ entries:
   terms:
     en:
     - Resignation (of a team member)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/response-to-an-agency
+  terms:
+    en:
+    - Response (to an agency)
   capabilities: []
   rules: []
   operations: []
@@ -3167,6 +3414,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/sales-tax-check
+  terms:
+    en:
+    - Sales tax check
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/sales-tax-difference
+  terms:
+    en:
+    - Sales tax difference
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/screening-result
   terms:
     en:
@@ -3197,6 +3462,15 @@ entries:
   terms:
     en:
     - Sensitive or disputed question
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/settlement
+  terms:
+    en:
+    - Settlement
   capabilities: []
   rules: []
   operations: []
@@ -3257,6 +3531,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: mgmt:term/single-point-of-contact
+  terms:
+    en:
+    - Single point of contact
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/tax-statutory-filings-to-compliance-facts-and-records-for-a-government-inquiry
   related: []
 - key: mgmt:term/slot
   terms:
@@ -3339,6 +3623,7 @@ entries:
   rules: []
   operations: []
   documents:
+  - pt:contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided
   - tech:contract/component-sourcing-build-or-buy-to-revenue-collection-billing-operations-standard-billing-service
   related: []
 - key: mgmt:term/steps-already-taken
@@ -3378,6 +3663,15 @@ entries:
   operations: []
   documents:
   - mgmt:contract/existing-investor-relations-to-strategy-investor-feedback
+  related: []
+- key: mgmt:term/subject-s-owner
+  terms:
+    en:
+    - Subject's owner
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: mgmt:term/succession-case
   terms:
@@ -3436,6 +3730,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/support-offering
+  terms:
+    en:
+    - Support offering
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/support-performance-summary
+  terms:
+    en:
+    - Support performance summary
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/support-request
   terms:
     en:
@@ -3458,6 +3770,25 @@ entries:
   terms:
     en:
     - Take-up (of a well-being programme)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/tax-assessment-enquiry-or-audit
+  terms:
+    en:
+    - Tax assessment, enquiry or audit
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/tax-statutory-filings-to-compliance-facts-and-records-for-a-government-inquiry
+  related: []
+- key: mgmt:term/tax-position
+  terms:
+    en:
+    - Tax position
   capabilities: []
   rules: []
   operations: []
@@ -3519,6 +3850,7 @@ entries:
   operations: []
   documents:
   - mgmt:contract/governance-to-service-catalog-service-levels-delegated-limits
+  - pt:contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided
   related: []
 - key: mgmt:term/team-purchase
   terms:

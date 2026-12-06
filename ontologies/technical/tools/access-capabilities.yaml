@@ -145,19 +145,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/work-coordinator
-- id: tech:access/component-maintenance-and-release
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - tech:permission/component-maintenance-and-release/propose-component-release
-  - tech:permission/component-maintenance-and-release/approve-component-release
-  - tech:permission/component-maintenance-and-release/decline-component-release
-  - tech:permission/component-maintenance-and-release/publish-component-release
-  - tech:permission/component-maintenance-and-release/read-component-release
-  basis: owned_by
-  roles:
-  - tech:role/component-maintainer
 - id: tech:access/conduct-and-conflict-of-interest-recording
   label: Record declared interests in a team decision
   description: Read the code and the rule Governance sets, record that a member has declared an interest or stood aside in a matter the Technical Team is deciding, and see the declarations for that matter. Touches personal data about members and, in hiring, may bear on a candidate. No AI agent may hold it.
@@ -201,18 +188,6 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/work-coordinator
-- id: tech:access/customer-off-boarding-automation-tooling
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - tech:permission/customer-off-boarding-automation-tooling/propose-off-boarding-tools
-  - tech:permission/customer-off-boarding-automation-tooling/approve-off-boarding-tools
-  - tech:permission/customer-off-boarding-automation-tooling/decline-off-boarding-tools
-  - tech:permission/customer-off-boarding-automation-tooling/read-approved-off-boarding-tools
-  basis: owned_by
-  roles:
-  - tech:role/off-boarding-automation-engineer
 - id: tech:access/draft-and-approve-development-plans
   label: Draft and approve development plans
   description: Draft a person's development plan from the assessment, approve it once the person and a Mentor have agreed, and read it.
@@ -257,6 +232,18 @@ access_capabilities:
   roles:
   - tech:role/membership-coordinator
   - tech:role/talent-pathway-steward
+- id: tech:access/give-early-view-of-generalization
+  label: Give an early view of how general a received innovation could become
+  description: Reading the innovations Product Teams have shared and recording a first judgement of how far each could be generalized, before any generalization work starts.
+  described: true
+  permissions:
+  - tech:permission/product-team-innovation-intake/record-early-generalization-view
+  - tech:permission/product-team-innovation-intake/read-received-innovation
+  - tech:permission/product-team-innovation-intake/list-received-innovations
+  basis: contributes
+  roles:
+  - tech:role/innovation-generalizer
+  - tech:role/technology-researcher
 - id: tech:access/graduate-initial-assessment-scheduling
   label: Scheduling a graduate hire's initial assessment
   description: The work of agreeing when a received graduate hire's initial assessment takes place and seeing who is waiting for one.
@@ -291,6 +278,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/membership-coordinator
+- id: tech:access/keep-the-recommendation-and-adoption-register
+  label: Keep the recommendation and adoption register
+  description: 'Keeping the one register true: entering recommendations and adoptions, finding the teams that adopted an item, and disposing of entries under the retention rules.'
+  described: true
+  permissions:
+  - tech:permission/recommendation-and-adoption-register/record-recommendation
+  - tech:permission/recommendation-and-adoption-register/record-adoption
+  - tech:permission/recommendation-and-adoption-register/list-adopting-teams
+  - tech:permission/recommendation-and-adoption-register/read-register-entry
+  - tech:permission/recommendation-and-adoption-register/dispose-register-entry
+  basis: owned_by
+  roles:
+  - tech:role/component-maintainer
 - id: tech:access/keeping-tmlu-records
   label: Keeping the team's TMLU records
   description: Recording agreed TMLUs, reading them inside the team, and closing the record of a member who leaves the team's membership.
@@ -303,6 +303,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/tmlu-steward
+- id: tech:access/look-up-shared-component-releases
+  label: Look up shared component releases
+  description: Seeing which releases of a shared component are available, in order to embed one in a product or to design around it.
+  described: true
+  permissions:
+  - tech:permission/component-maintenance-and-release/read-component-release
+  basis: cross-team-caller
+  roles:
+  - tech:role/sourcing-analyst
+  - pt:role/product-engineer
+  - pt:role/delivery-engineer
 - id: tech:access/match-mentors
   label: Match mentors to people in development
   description: See suited mentors, propose and approve pairings, read who has a mentor, and read the development plan a match is made from.
@@ -398,10 +409,29 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/talent-pathway-steward
-- id: tech:access/model-provider-watch
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/model-change-notice-reading
+  label: Reading what was announced about a model the product depends on
+  description: Seeing the model change notices given about a model, to act on them in the team's own product.
+  described: true
+  permissions:
+  - tech:permission/model-provider-watch/list-model-change-notices
+  basis: cross-team-caller
+  roles:
+  - pt:role/product-engineer
+- id: tech:access/model-dependency-identification
+  label: Identifying the integrations and teams an affected model touches
+  description: Seeing which teams are known to depend on a model through an adopted integration, and what has been announced and told about it.
+  described: true
+  permissions:
+  - tech:permission/model-provider-watch/list-teams-known-to-depend-on-model
+  - tech:permission/model-provider-watch/list-model-change-notices
+  basis: contributes
+  roles:
+  - tech:role/agent-tooling-engineer
+- id: tech:access/model-provider-watching
+  label: Watching model providers and telling the teams
+  description: Recording what AI model providers announce about their models, finding the teams known to depend on an affected model, telling them, and reviewing afterwards what was detected and told.
+  described: true
   permissions:
   - tech:permission/model-provider-watch/record-provider-announcement
   - tech:permission/model-provider-watch/list-teams-known-to-depend-on-model
@@ -422,6 +452,39 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/onboarding-guide
+- id: tech:access/off-boarding-tools-approval
+  label: Building and approving the off-boarding tools
+  description: Putting forward off-boarding tools built to Business Support's process, approving or declining them before any Product Team can use them, and seeing what is currently approved.
+  described: true
+  permissions:
+  - tech:permission/customer-off-boarding-automation-tooling/propose-off-boarding-tools
+  - tech:permission/customer-off-boarding-automation-tooling/approve-off-boarding-tools
+  - tech:permission/customer-off-boarding-automation-tooling/decline-off-boarding-tools
+  - tech:permission/customer-off-boarding-automation-tooling/read-approved-off-boarding-tools
+  basis: owned_by
+  roles:
+  - tech:role/off-boarding-automation-engineer
+- id: tech:access/off-boarding-tools-building
+  label: Building off-boarding tools on the team's automation frameworks
+  description: Putting forward built off-boarding tools for approval and seeing what is approved; no approval.
+  described: true
+  permissions:
+  - tech:permission/customer-off-boarding-automation-tooling/propose-off-boarding-tools
+  - tech:permission/customer-off-boarding-automation-tooling/read-approved-off-boarding-tools
+  basis: contributes
+  roles:
+  - tech:role/agent-tooling-engineer
+- id: tech:access/off-boarding-tools-use
+  label: Finding the off-boarding tools to run on the team's own product
+  description: Finding the approved off-boarding tools and the process they follow, so that a Product Team can run them itself when a customer leaves.
+  described: true
+  permissions:
+  - tech:permission/customer-off-boarding-automation-tooling/read-approved-off-boarding-tools
+  basis: cross-team-caller
+  roles:
+  - pt:role/customer-success-partner
+  - pt:role/delivery-engineer
+  - pt:role/site-reliability-engineer
 - id: tech:access/plan-work-against-the-allocation
   label: Plan work against the allocation
   description: See which member has taken which responsibility, to plan and coordinate the team's work. No change to the allocation.
@@ -431,18 +494,6 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/work-coordinator
-- id: tech:access/product-team-innovation-intake
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - tech:permission/product-team-innovation-intake/record-innovation-received
-  - tech:permission/product-team-innovation-intake/record-early-generalization-view
-  - tech:permission/product-team-innovation-intake/read-received-innovation
-  - tech:permission/product-team-innovation-intake/list-received-innovations
-  basis: owned_by
-  roles:
-  - tech:role/technology-researcher
 - id: tech:access/profit-share-allocation-consensus-facilitation
   label: Facilitating the team's consensus on the allocation
   description: 'The work of the role that facilitates the team''s consensus on the allocation: seeing where the allocation stands and recording that the members have agreed it.'
@@ -496,19 +547,53 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/capability-assessor
-- id: tech:access/recommendation-and-adoption-register
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/receive-product-team-innovations
+  label: Receive innovations from Product Teams
+  description: Receiving what a Product Team shares, confirming and recording it with its origin team, and looking through what has been received when candidate topics for the research agenda are collected.
+  described: true
+  permissions:
+  - tech:permission/product-team-innovation-intake/record-innovation-received
+  - tech:permission/product-team-innovation-intake/read-received-innovation
+  - tech:permission/product-team-innovation-intake/list-received-innovations
+  basis: owned_by
+  roles:
+  - tech:role/technology-researcher
+- id: tech:access/release-shared-components
+  label: Release shared components
+  description: Drafting, deciding on and publishing releases of the shared frameworks and components products embed.
+  described: true
+  permissions:
+  - tech:permission/component-maintenance-and-release/propose-component-release
+  - tech:permission/component-maintenance-and-release/approve-component-release
+  - tech:permission/component-maintenance-and-release/decline-component-release
+  - tech:permission/component-maintenance-and-release/publish-component-release
+  - tech:permission/component-maintenance-and-release/read-component-release
+  basis: owned_by
+  roles:
+  - tech:role/component-maintainer
+- id: tech:access/report-packaged-innovations-and-adoptions
+  label: Report packaged innovations and their adoptions
+  description: Passing recommended packaged innovations and the teams that adopted them to the one register, and looking up what it shows. The Innovation disseminator is named with the register in journeys, not as a contributing role in the graph.
+  described: true
   permissions:
   - tech:permission/recommendation-and-adoption-register/record-recommendation
   - tech:permission/recommendation-and-adoption-register/record-adoption
   - tech:permission/recommendation-and-adoption-register/list-adopting-teams
   - tech:permission/recommendation-and-adoption-register/read-register-entry
-  - tech:permission/recommendation-and-adoption-register/dispose-register-entry
-  basis: owned_by
+  basis: contributes
   roles:
-  - tech:role/component-maintainer
+  - tech:role/innovation-disseminator
+- id: tech:access/report-recommendations-to-the-register
+  label: Report recommendations to the register
+  description: Entering a sourcing recommendation in the register and looking up what is recommended and who adopted it.
+  described: true
+  permissions:
+  - tech:permission/recommendation-and-adoption-register/record-recommendation
+  - tech:permission/recommendation-and-adoption-register/list-adopting-teams
+  - tech:permission/recommendation-and-adoption-register/read-register-entry
+  basis: contributes
+  roles:
+  - tech:role/sourcing-analyst
 - id: tech:access/research-partnership-coordination
   label: Coordinate research partnerships
   description: 'Keep the Technical Team''s working relationships with universities and the research community: record a partnership and its shared research question, what has passed between the partner and the team, and the shared results. Work for people only; it makes no contract and tells a partner nothing about a person.'

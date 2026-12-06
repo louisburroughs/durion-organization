@@ -1554,8 +1554,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Disputes and claims coordinator hand outside counsel the direction decided for a case and record it with the claim; confidential.
+  described: true
 - id: mgmt:permission/defence-direction/record-counsel-report
   capability: mgmt:capability/defence-direction
   kind: command
@@ -1564,8 +1564,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record with the claim what outside counsel advises and reports on a case; confidential.
+  described: true
 - id: mgmt:permission/defence-direction/request-case-support
   capability: mgmt:capability/defence-direction
   kind: command
@@ -1574,8 +1574,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder ask Business Support's Legal domain for the analysis, contract history or earlier advice a case needs, or ask for records; it hands no direction of the case over.
+  described: true
 - id: mgmt:permission/defence-direction/read-case
   capability: mgmt:capability/defence-direction
   kind: query
@@ -1584,8 +1584,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: 'Lets the holder read the record of a case: directions given, counsel''s advice and reports, and where it stands; confidential and may identify the other party.'
+  described: true
 - id: mgmt:permission/delegated-limit-setting/propose-limits
   capability: mgmt:capability/delegated-limit-setting
   kind: command
@@ -1714,8 +1714,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Disputes and claims coordinator record a person's decision that the corporation settles a dispute on stated terms or withdraws; never used by an AI agent.
+  described: true
 - id: mgmt:permission/dispute-settlement-and-resolution/record-dispute-outcome
   capability: mgmt:capability/dispute-settlement-and-resolution
   kind: command
@@ -1724,8 +1724,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Disputes and claims coordinator record how a dispute ended and what is owed, and pass that to Enterprise risk; never used by an AI agent.
+  described: true
 - id: mgmt:permission/dispute-settlement-and-resolution/read-dispute-outcome
   capability: mgmt:capability/dispute-settlement-and-resolution
   kind: query
@@ -1734,8 +1734,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder read how a dispute ended and what the corporation owes or is owed under it; it may identify the other party.
+  described: true
 - id: mgmt:permission/due-diligence-support/propose-due-diligence-answer
   capability: mgmt:capability/due-diligence-support
   kind: command
@@ -2324,8 +2324,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that a government agency has opened an inquiry or audit, with Compliance as the single point of contact.
+  described: true
 - id: mgmt:permission/government-inquiry-response/request-legal-hold
   capability: mgmt:capability/government-inquiry-response
   kind: command
@@ -2334,8 +2334,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Ask Records management & retention to place a legal hold for an inquiry, also on behalf of Tax & statutory filings.
+  described: true
 - id: mgmt:permission/government-inquiry-response/request-facts-and-records
   capability: mgmt:capability/government-inquiry-response
   kind: command
@@ -2344,8 +2344,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Ask the subdomain that knows the subject of an inquiry for the facts and records the response needs.
+  described: true
 - id: mgmt:permission/government-inquiry-response/issue-response
   capability: mgmt:capability/government-inquiry-response
   kind: command
@@ -2354,8 +2354,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Give the corporation's response to a government agency in an inquiry or audit. A person's decision; no AI agent.
+  described: true
 - id: mgmt:permission/government-inquiry-response/record-inquiry-outcome
   capability: mgmt:capability/government-inquiry-response
   kind: command
@@ -2364,8 +2364,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record what the agency concluded or required and pass the outcome on to be carried out.
+  described: true
 - id: mgmt:permission/government-inquiry-response/read-inquiry
   capability: mgmt:capability/government-inquiry-response
   kind: query
@@ -2374,8 +2374,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read where a government inquiry or audit stands, including what was asked and answered; may show personal data the notice contains.
+  described: true
 - id: mgmt:permission/hiring-procedures/read-hiring-procedures
   capability: mgmt:capability/hiring-procedures
   kind: query
@@ -2454,8 +2454,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Enterprise risk officer send the insurer the notification of a claim against the corporation and record it.
+  described: true
 - id: mgmt:permission/insurance-programme-management/record-insurer-answer
   capability: mgmt:capability/insurance-programme-management
   kind: command
@@ -2464,8 +2464,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record what the insurer answers on a notified claim and tell the Disputes and claims coordinator.
+  described: true
 - id: mgmt:permission/insurance-programme-management/record-coverage-in-force
   capability: mgmt:capability/insurance-programme-management
   kind: command
@@ -2474,8 +2474,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record the insurance cover the corporation holds as arranged; it binds no cover.
+  described: true
 - id: mgmt:permission/insurance-programme-management/read-insurance-claim
   capability: mgmt:capability/insurance-programme-management
   kind: query
@@ -2484,8 +2484,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder read the cover in force and where an insurance claim stands.
+  described: true
 - id: mgmt:permission/internal-capability-assessment/read-capability-assessment
   capability: mgmt:capability/internal-capability-assessment
   kind: query
@@ -2874,8 +2874,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent on their behalf, prepare the record of a lawsuit or claim for the Disputes and claims coordinator to confirm; it records nothing and may identify the other party.
+  described: true
 - id: mgmt:permission/lawsuit-and-claim-intake/approve-claim-record
   capability: mgmt:capability/lawsuit-and-claim-intake
   kind: command
@@ -2884,8 +2884,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Disputes and claims coordinator confirm a prepared claim record, which records the claim, tells Enterprise risk and starts its handling.
+  described: true
 - id: mgmt:permission/lawsuit-and-claim-intake/propose-legal-hold-request
   capability: mgmt:capability/lawsuit-and-claim-intake
   kind: command
@@ -2894,8 +2894,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent on their behalf, prepare a legal hold request for a recorded claim; it sends nothing.
+  described: true
 - id: mgmt:permission/lawsuit-and-claim-intake/approve-legal-hold-request
   capability: mgmt:capability/lawsuit-and-claim-intake
   kind: command
@@ -2904,8 +2904,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Disputes and claims coordinator confirm a legal hold request, which sends it directly to Business Support's Records management & retention.
+  described: true
 - id: mgmt:permission/lawsuit-and-claim-intake/read-claim
   capability: mgmt:capability/lawsuit-and-claim-intake
   kind: query
@@ -2914,8 +2914,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: 'Lets the holder read a claim record: who claims what, how it arrived and where its handling stands; it may identify the other party.'
+  described: true
 - id: mgmt:permission/leave-administration/record-leave
   capability: mgmt:capability/leave-administration
   kind: command
@@ -3594,8 +3594,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder check whether an outside auditor has been arranged for the audit of Durion's books and controls; it shows no findings and changes nothing.
+  described: true
 - id: mgmt:permission/outside-auditor-arrangement/record-auditor-selection
   capability: mgmt:capability/outside-auditor-arrangement
   kind: command
@@ -3604,8 +3604,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record which outside firm has been selected as the auditor; recording a selection engages nobody.
+  described: true
 - id: mgmt:permission/outside-auditor-arrangement/hand-over-audit-engagement
   capability: mgmt:capability/outside-auditor-arrangement
   kind: command
@@ -3614,8 +3614,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder hand the audit engagement to the selected outside auditor, after which that auditor stands as arranged and reports to the board.
+  described: true
 - id: mgmt:permission/outside-auditor-arrangement/record-auditor-report
   capability: mgmt:capability/outside-auditor-arrangement
   kind: command
@@ -3624,8 +3624,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record the outside auditor's findings and management letters as coming from the auditor, so that they are available for the board's reporting.
+  described: true
 - id: mgmt:permission/outside-counsel-instruction/propose-counsel-instruction
   capability: mgmt:capability/outside-counsel-instruction
   kind: command
@@ -3634,8 +3634,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Disputes and claims coordinator, with AI help, compare firms for a claim and draft the instruction to counsel; it instructs nobody and the draft may carry facts of the claim.
+  described: true
 - id: mgmt:permission/outside-counsel-instruction/issue-counsel-instruction
   capability: mgmt:capability/outside-counsel-instruction
   kind: command
@@ -3644,8 +3644,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Disputes and claims coordinator instruct the chosen outside counsel to act for the corporation in a claim and record the engagement; confidential.
+  described: true
 - id: mgmt:permission/outside-counsel-instruction/record-counsel-bill-review
   capability: mgmt:capability/outside-counsel-instruction
   kind: command
@@ -3654,8 +3654,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Disputes and claims coordinator record a review of a bill from outside counsel; it pays and approves nothing.
+  described: true
 - id: mgmt:permission/outside-counsel-instruction/read-counsel-engagement
   capability: mgmt:capability/outside-counsel-instruction
   kind: query
@@ -3664,8 +3664,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder read which outside counsel is instructed for a claim, on what, and the reviews of its bills.
+  described: true
 - id: mgmt:permission/own-deadlock-handling/record-deadlock
   capability: mgmt:capability/own-deadlock-handling
   kind: command
@@ -3924,8 +3924,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder instruct the outside securities service to prepare a periodic disclosure and hand it the information for it, which may include facts about investors; nothing reaches a regulator.
+  described: true
 - id: mgmt:permission/periodic-regulatory-disclosure/record-prepared-disclosure
   capability: mgmt:capability/periodic-regulatory-disclosure
   kind: command
@@ -3934,8 +3934,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record the prepared disclosure the outside securities service hands back, for the Investor relations officer's review.
+  described: true
 - id: mgmt:permission/periodic-regulatory-disclosure/approve-periodic-disclosure
   capability: mgmt:capability/periodic-regulatory-disclosure
   kind: command
@@ -3944,8 +3944,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder, a person only, approve that a prepared periodic disclosure may be submitted to the securities regulators.
+  described: true
 - id: mgmt:permission/periodic-regulatory-disclosure/decline-periodic-disclosure
   capability: mgmt:capability/periodic-regulatory-disclosure
   kind: command
@@ -3954,8 +3954,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder, a person only, decline a prepared periodic disclosure so that it is not submitted.
+  described: true
 - id: mgmt:permission/periodic-regulatory-disclosure/issue-periodic-disclosure
   capability: mgmt:capability/periodic-regulatory-disclosure
   kind: command
@@ -3964,8 +3964,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder submit to the securities regulators a periodic disclosure that is approved and has passed the disclosure gate.
+  described: true
 - id: mgmt:permission/pre-employment-background-check/hand-over-check-request
   capability: mgmt:capability/pre-employment-background-check
   kind: command
@@ -4324,8 +4324,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Add a filing, inspection or inquiry to the history of dealings with a regulator, for review afterwards.
+  described: true
 - id: mgmt:permission/regulator-relationship-management/read-regulator-history
   capability: mgmt:capability/regulator-relationship-management
   kind: query
@@ -4334,8 +4334,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read which regulators the corporation deals with and the history of dealings with each.
+  described: true
 - id: mgmt:permission/regulator-relationship-management/list-entries-awaiting-review
   capability: mgmt:capability/regulator-relationship-management
   kind: query
@@ -4344,8 +4344,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: List entries in the regulator history that the Compliance officer has not yet reviewed.
+  described: true
 - id: mgmt:permission/regulatory-filings-and-inspections/propose-filing
   capability: mgmt:capability/regulatory-filings-and-inspections
   kind: command
@@ -4774,8 +4774,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting unattended for them, compare the billing provider's sales tax figures with the books and record whether they agree; it changes neither the books nor the billing service.
+  described: true
 - id: mgmt:permission/sales-tax-oversight/issue-sales-tax-difference
   capability: mgmt:capability/sales-tax-oversight
   kind: command
@@ -4784,8 +4784,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting unattended for them, flag a difference between the provider's sales tax figures and the books for the Financial controller's review; a flag corrects nothing.
+  described: true
 - id: mgmt:permission/sales-tax-oversight/list-sales-tax-checks
   capability: mgmt:capability/sales-tax-oversight
   kind: query
@@ -4794,8 +4794,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder see the sales tax checks recorded for a period, their results and the differences flagged.
+  described: true
 - id: mgmt:permission/sanctions-and-export-screening/record-party-screening
   capability: mgmt:capability/sanctions-and-export-screening
   kind: command
@@ -5204,8 +5204,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder assemble the facts and records asked for in a tax assessment, enquiry or audit, and any need for a legal hold, for the Financial controller's approval; nothing goes to Compliance or the tax authority.
+  described: true
 - id: mgmt:permission/tax-assessment-handling/approve-assessment-supply
   capability: mgmt:capability/tax-assessment-handling
   kind: command
@@ -5214,8 +5214,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder, a person only, approve that assembled facts and records, or a need for a legal hold, may go to Compliance.
+  described: true
 - id: mgmt:permission/tax-assessment-handling/decline-assessment-supply
   capability: mgmt:capability/tax-assessment-handling
   kind: command
@@ -5224,8 +5224,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder, a person only, decline assembled facts and records or a need for a legal hold, so that nothing goes to Compliance.
+  described: true
 - id: mgmt:permission/tax-assessment-handling/hand-over-facts-and-records
   capability: mgmt:capability/tax-assessment-handling
   kind: command
@@ -5234,8 +5234,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder supply approved facts and records of a tax matter, which may include personal data, to Compliance for the response it leads.
+  described: true
 - id: mgmt:permission/tax-assessment-handling/hand-over-legal-hold-need
   capability: mgmt:capability/tax-assessment-handling
   kind: command
@@ -5244,8 +5244,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder make known to Compliance that records concerned in a tax matter need preserving, so that Compliance can request a legal hold.
+  described: true
 - id: mgmt:permission/tax-assessment-handling/read-assessment-supply
   capability: mgmt:capability/tax-assessment-handling
   kind: query
@@ -5254,8 +5254,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder see what has been assembled, approved and supplied for a tax matter, which may include personal data.
+  described: true
 - id: mgmt:permission/team-and-consolidated-bookkeeping/record-book-entry
   capability: mgmt:capability/team-and-consolidated-bookkeeping
   kind: command
@@ -6084,8 +6084,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See how workplace technology support has performed and what it has cost over a period, and which problems recur, by kind and never by person.
+  described: true
 - id: mgmt:permission/workplace-service-management/propose-support-offering
   capability: mgmt:capability/workplace-service-management
   kind: command
@@ -6094,8 +6094,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft how workplace technology support is offered, requested and resolved, or a change to it, for a person to approve.
+  described: true
 - id: mgmt:permission/workplace-service-management/approve-support-offering
   capability: mgmt:capability/workplace-service-management
   kind: command
@@ -6104,8 +6104,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted support offering so that it stands and support is measured against it.
+  described: true
 - id: mgmt:permission/workplace-service-management/decline-support-offering
   capability: mgmt:capability/workplace-service-management
   kind: command
@@ -6114,8 +6114,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted support offering so that it does not stand.
+  described: true
 - id: mgmt:permission/workplace-service-management/read-support-offering
   capability: mgmt:capability/workplace-service-management
   kind: query
@@ -6124,8 +6124,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See how workplace technology support is offered, requested and resolved, and whether a draft is waiting for approval.
+  described: true
 - id: mgmt:permission/workplace-technology-planning/propose-system-requirements
   capability: mgmt:capability/workplace-technology-planning
   kind: command

@@ -394,8 +394,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder have the product's commercial results for a period computed from prepared data and recorded as the team's commercial results report; it changes no budget, target, price or roadmap.
+  described: true
 - id: pt:permission/commercial-results-reporting/read-commercial-results-report
   capability: pt:capability/commercial-results-reporting
   kind: query
@@ -404,8 +404,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder read the team's commercial results report for a period, the figures and the commentary; it changes nothing.
+  described: true
 - id: pt:permission/commitment-and-capacity-matching/read-commitment-matches
   capability: pt:capability/commitment-and-capacity-matching
   kind: query
@@ -664,8 +664,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent, set up a new customer's environment and migrate the customer's data into it as a result awaiting approval; touches the customer's data, which may hold personal data.
+  described: true
 - id: pt:permission/customer-environment-and-data-migration/approve-migration-result
   capability: pt:capability/customer-environment-and-data-migration
   kind: command
@@ -674,8 +674,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder approve a migration result so that the environment and data are handed back for the customer's acceptance; a person only.
+  described: true
 - id: pt:permission/customer-environment-and-data-migration/decline-migration-result
   capability: pt:capability/customer-environment-and-data-migration
   kind: command
@@ -684,8 +684,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder decline a migration result so that it does not stand; a person only.
+  described: true
 - id: pt:permission/customer-environment-and-data-migration/read-customer-environment-setup
   capability: pt:capability/customer-environment-and-data-migration
   kind: query
@@ -694,8 +694,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder see whether a customer's environment is in place and how far its migration has come; returns none of the customer's data.
+  described: true
 - id: pt:permission/customer-environment-closure/propose-environment-closure
   capability: pt:capability/customer-environment-closure
   kind: command
@@ -704,8 +704,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent, prepare the closure of a departing customer's environment (what will be returned, kept, deleted and closed) for approval; changes nothing by itself.
+  described: true
 - id: pt:permission/customer-environment-closure/approve-environment-closure
   capability: pt:capability/customer-environment-closure
   kind: command
@@ -714,8 +714,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder approve a prepared closure, on which the customer's data is returned or irreversibly deleted and its environment and access are closed; a person only.
+  described: true
 - id: pt:permission/customer-environment-closure/decline-environment-closure
   capability: pt:capability/customer-environment-closure
   kind: command
@@ -724,8 +724,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder decline a prepared closure so that it does not stand; a person only.
+  described: true
 - id: pt:permission/customer-environment-closure/record-closure-confirmation
   capability: pt:capability/customer-environment-closure
   kind: command
@@ -734,8 +734,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record that an approved closure was carried out and confirm it to Customer success, saying which data was returned, kept or deleted.
+  described: true
 - id: pt:permission/customer-environment-closure/read-environment-closure
   capability: pt:capability/customer-environment-closure
   kind: query
@@ -744,8 +744,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder see how far a customer's closure has come; names the customer and returns none of its data.
+  described: true
 - id: pt:permission/customer-off-boarding/propose-off-boarding-case
   capability: pt:capability/customer-off-boarding
   kind: command
@@ -1004,8 +1004,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting for them, draft or revise the write-up of one of the team's innovations for the Technical Team; nothing leaves the team until the write-up is approved.
+  described: true
 - id: pt:permission/innovation-sharing/approve-innovation-write-up
   capability: pt:capability/innovation-sharing
   kind: command
@@ -1014,8 +1014,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder decide whether a drafted write-up is handed to the Technical Team, or decline it; a person only, never an AI agent.
+  described: true
 - id: pt:permission/innovation-sharing/read-innovation-sharing
   capability: pt:capability/innovation-sharing
   kind: query
@@ -1024,8 +1024,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder see the write-up of an innovation and whether it has been approved and handed to the Technical Team; it changes nothing.
+  described: true
 - id: pt:permission/key-dependency-tracking/propose-key-dependency-findings
   capability: pt:capability/key-dependency-tracking
   kind: command
@@ -2214,8 +2214,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent working unattended, observe the running product and record how reliable it is against the team's own targets and the service levels promised to customers.
+  described: true
 - id: pt:permission/reliability-monitoring/record-detected-degradation
   capability: pt:capability/reliability-monitoring
   kind: command
@@ -2224,8 +2224,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent working unattended, record that the product is failing or degraded so that the detection is available for incident handling.
+  described: true
 - id: pt:permission/reliability-monitoring/record-reliability-review
   capability: pt:capability/reliability-monitoring
   kind: command
@@ -2234,8 +2234,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder record that recorded reliability measurements have been reviewed against the targets.
+  described: true
 - id: pt:permission/reliability-monitoring/read-reliability-record
   capability: pt:capability/reliability-monitoring
   kind: query
@@ -2244,8 +2244,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder read the product's recorded reliability measurements, detections and reviews; changes nothing.
+  described: true
 - id: pt:permission/renewal-management/list-upcoming-renewals
   capability: pt:capability/renewal-management
   kind: query
@@ -2444,8 +2444,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Prepare a customer's credit or refund case and recommend a decision; the recommendation changes nothing until a person approves it.
+  described: true
 - id: pt:permission/service-credit-and-refund-decisions/approve-credit-or-refund-decision
   capability: pt:capability/service-credit-and-refund-decisions
   kind: command
@@ -2454,8 +2454,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve the decision on a customer's credit or refund case, which passes a decided credit or refund to central billing to issue. Gives up revenue; a person only.
+  described: true
 - id: pt:permission/service-credit-and-refund-decisions/decline-credit-or-refund-recommendation
   capability: pt:capability/service-credit-and-refund-decisions
   kind: command
@@ -2464,8 +2464,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a recommended credit or refund decision so that the case is assessed again. A person only.
+  described: true
 - id: pt:permission/service-credit-and-refund-decisions/read-credit-or-refund-case
   capability: pt:capability/service-credit-and-refund-decisions
   kind: query
@@ -2474,8 +2474,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See a customer's credit or refund case and whether a decision has been approved and passed on. Shows customer details.
+  described: true
 - id: pt:permission/strategic-domain-modeling/propose-domain-model-draft
   capability: pt:capability/strategic-domain-modeling
   kind: command
@@ -2984,8 +2984,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See the work the team has planned for itself, including the steps of a decided retirement once planned; it shows no member's commitments and nothing of a TMLU.
+  described: true
 - id: pt:permission/work-planning/propose-work-plan
   capability: pt:capability/work-planning
   kind: command
@@ -2994,8 +2994,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a work plan from roadmap items or from the steps of a decided retirement and put it forward for approval; the draft changes nothing until approved.
+  described: true
 - id: pt:permission/work-planning/approve-work-plan
   capability: pt:capability/work-planning
   kind: command
@@ -3004,5 +3004,5 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record, as a person and for the team's members, that a drafted work plan is approved so the work in it becomes the team's planned work.
+  described: true

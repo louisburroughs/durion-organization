@@ -664,8 +664,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder give a Product Team advice on what a service credit or refund it is considering or has promised does to its revenue and product P&L; it decides and issues nothing.
+  described: true
 - id: bss:permission/credit-and-refund-advice/read-financial-effect-advice
   capability: bss:capability/credit-and-refund-advice
   kind: query
@@ -674,8 +674,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder read the advice given on the financial effect of one service credit or refund; the request may name a customer.
+  described: true
 - id: bss:permission/credit-and-refund-advice/list-financial-effect-advice
   capability: bss:capability/credit-and-refund-advice
   kind: query
@@ -684,8 +684,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder list the advice given to teams on service credits and refunds, in order to review it afterwards.
+  described: true
 - id: bss:permission/data-protection-impact-checks/propose-privacy-check-result
   capability: bss:capability/data-protection-impact-checks
   kind: command
@@ -804,8 +804,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record the contract history and the earlier advice found for a dispute or claim the Management Team runs; the history may identify a person.
+  described: true
 - id: bss:permission/dispute-case-support/hand-over-case-question
   capability: bss:capability/dispute-case-support
   kind: command
@@ -814,8 +814,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets a person holding the Regulatory advisor role put a case's legal question, with confidential history, to the outside legal expert service.
+  described: true
 - id: bss:permission/dispute-case-support/record-case-analysis
   capability: bss:capability/dispute-case-support
   kind: command
@@ -824,8 +824,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record the legal analysis the outside legal expert service returns for a case; it does not pass the analysis to anyone.
+  described: true
 - id: bss:permission/dispute-case-support/hand-over-case-support
   capability: bss:capability/dispute-case-support
   kind: command
@@ -834,8 +834,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder give the Management Team's Disputes & claims the legal analysis, contract history and earlier advice for a case it runs; it decides nothing in the dispute.
+  described: true
 - id: bss:permission/dispute-case-support/read-case-support
   capability: bss:capability/dispute-case-support
   kind: query
@@ -844,8 +844,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder read what the Legal domain handed over for a dispute or claim; confidential, and it may identify a person.
+  described: true
 - id: bss:permission/escalation-process-history/check-conflict-coaching-took-place
   capability: bss:capability/escalation-process-history
   kind: query
@@ -1044,8 +1044,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that people-practice training is asked for which in-house material does not cover.
+  described: true
 - id: bss:permission/external-training-programme-sourcing/record-provider-comparison
   capability: bss:capability/external-training-programme-sourcing
   kind: command
@@ -1054,8 +1054,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record which outside training providers and programmes were searched and compared against a stated gap.
+  described: true
 - id: bss:permission/external-training-programme-sourcing/record-fit-judgment
   capability: bss:capability/external-training-programme-sourcing
   kind: command
@@ -1064,8 +1064,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record a person's judgment that an outside provider's programme fits the gap, or that none does; it buys and signs nothing.
+  described: true
 - id: bss:permission/external-training-programme-sourcing/propose-adapted-programme
   capability: bss:capability/external-training-programme-sourcing
   kind: command
@@ -1074,8 +1074,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Hand an outside programme, adapted to Durion's practices and frameworks, to the people-practice training for release; it releases nothing itself.
+  described: true
 - id: bss:permission/external-training-programme-sourcing/list-outside-programmes
   capability: bss:capability/external-training-programme-sourcing
   kind: query
@@ -1084,8 +1084,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See which outside training programmes Business Support has brought in.
+  described: true
 - id: bss:permission/funding-and-phasing-options/propose-alternatives
   capability: bss:capability/funding-and-phasing-options
   kind: command
@@ -1634,8 +1634,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder put a drafted or revised customer off-boarding process before the Contract counsel; a proposal changes nothing for any team.
+  described: true
 - id: bss:permission/off-boarding-process-development/publish-off-boarding-process
   capability: bss:capability/off-boarding-process-development
   kind: command
@@ -1644,8 +1644,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person holding the Contract counsel role make an off-boarding process the current one for Product Teams and for those who build the tools; never an AI agent.
+  described: true
 - id: bss:permission/off-boarding-process-development/record-off-boarding-feedback
   capability: bss:capability/off-boarding-process-development
   kind: command
@@ -1654,8 +1654,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record what a team that carried out an off-boarding says about how the process works, without anything that identifies a customer or a person.
+  described: true
 - id: bss:permission/off-boarding-process-development/read-off-boarding-process
   capability: bss:capability/off-boarding-process-development
   kind: query
@@ -1664,8 +1664,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder read the current customer off-boarding process and when it was published; it shows no customer's contract or data.
+  described: true
 - id: bss:permission/onboarding-and-feedback-materials/propose-materials-release
   capability: bss:capability/onboarding-and-feedback-materials
   kind: command
@@ -2154,8 +2154,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder search the retained records and restricted repositories for what a production request calls for and put a proposed hand-over to the Records manager; it hands nothing over.
+  described: true
 - id: bss:permission/records-production/approve-records-hand-over
   capability: bss:capability/records-production
   kind: command
@@ -2164,8 +2164,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder approve a proposed hand-over, which sends the records to Compliance and records exactly what was handed over; held by a person, never an AI agent.
+  described: true
 - id: bss:permission/records-production/read-hand-over-record
   capability: bss:capability/records-production
   kind: query
@@ -2174,8 +2174,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder read the record of what was handed over for a production request, which can name people; it does not give the records themselves.
+  described: true
 - id: bss:permission/recruiting-partner-engagement-support/request-engagement-support
   capability: bss:capability/recruiting-partner-engagement-support
   kind: command
@@ -3154,8 +3154,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a team's facilitator or TMLU steward, or the TMLU facilitator handing a matter over, ask for conflict coaching for the people concerned with an unfulfilled TMLU commitment; the request shows that a named member's commitment is in dispute and never carries the TMLU.
+  described: true
 - id: bss:permission/tmlu-commitment-mediation/record-commitment-conflict-coaching-given
   capability: bss:capability/tmlu-commitment-mediation
   kind: command
@@ -3164,8 +3164,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Conflict coach record that conflict coaching over an unfulfilled TMLU commitment took place, as a fact about named people with nothing that was said, no outcome and no TMLU content.
+  described: true
 - id: bss:permission/tmlu-commitment-mediation/read-commitment-conflict-coaching-status
   capability: bss:capability/tmlu-commitment-mediation
   kind: query
@@ -3174,8 +3174,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Conflict coach see whether a requested conflict coaching engagement over an unfulfilled TMLU commitment has been received or has taken place; it shows nothing said and no outcome.
+  described: true
 - id: bss:permission/tmlu-commitment-negotiation-support/request-facilitation
   capability: bss:capability/tmlu-commitment-negotiation-support
   kind: command
@@ -3504,8 +3504,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting for the holder, prepare advice for a Product Team on a vendor its product depends on; nothing reaches the team until the advice is approved.
+  described: true
 - id: bss:permission/vendor-dependency-advice/approve-vendor-dependency-advice
   capability: bss:capability/vendor-dependency-advice
   kind: command
@@ -3514,8 +3514,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person approve prepared vendor dependency advice so that it is given to the team that asked; it approves the advice only, never the team's exit plan or decision.
+  described: true
 - id: bss:permission/vendor-dependency-advice/decline-vendor-dependency-advice
   capability: bss:capability/vendor-dependency-advice
   kind: command
@@ -3524,8 +3524,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person turn down prepared vendor dependency advice so that it is not given to the team and is prepared again.
+  described: true
 - id: bss:permission/vendor-dependency-advice/read-vendor-dependency-advice
   capability: bss:capability/vendor-dependency-advice
   kind: query
@@ -3534,8 +3534,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder read vendor dependency advice that has been approved and given to a team; it shows neither the team's exit plan nor what the team decided.
+  described: true
 - id: bss:permission/vendor-performance-review-guidance/issue-vendor-performance-review-guidance
   capability: bss:capability/vendor-performance-review-guidance
   kind: command
@@ -3544,8 +3544,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting for the holder, hand a team guidance on how to track and review one of its vendors; it does not let anyone review, rate or judge the vendor for the team.
+  described: true
 - id: bss:permission/vendor-performance-review-guidance/list-vendor-performance-review-guidance
   capability: bss:capability/vendor-performance-review-guidance
   kind: query
@@ -3554,8 +3554,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder see the vendor performance review guidance that has been handed to teams, in order to review it afterwards or to keep the review template current; it shows nothing about how a vendor performed.
+  described: true
 - id: bss:permission/vendor-security-requirements-guidance/read-applicable-vendor-security-requirements
   capability: bss:capability/vendor-security-requirements-guidance
   kind: query

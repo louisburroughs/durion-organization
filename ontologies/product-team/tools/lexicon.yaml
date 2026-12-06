@@ -72,6 +72,15 @@ entries:
   - pt:contract/catalog-stewardship-change-control-to-customer-support-grounded-answers
   - pt:contract/catalog-stewardship-change-control-to-marketing-accurate-positioning
   related: []
+- key: pt:term/baselines-commercial
+  terms:
+    en:
+    - Baselines (commercial)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/billing-data
   terms:
     en:
@@ -203,10 +212,46 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/closure-call
+  terms:
+    en:
+    - Closure call
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/closure-confirmed
+  terms:
+    en:
+    - Closure confirmed
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/collective-decision
   terms:
     en:
     - Collective decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/commercial-results
+  terms:
+    en:
+    - Commercial results
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/commercial-results-report
+  terms:
+    en:
+    - Commercial results report
   capabilities: []
   rules: []
   operations: []
@@ -304,6 +349,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/credit-or-refund-case
+  terms:
+    en:
+    - Credit or refund case
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/critical-account
   terms:
     en:
@@ -342,6 +396,15 @@ entries:
   - pt:contract/sales-customer-contracts-to-customer-success-accounts-new-accounts
   - pt:contract/sales-customer-contracts-to-sre-service-levels-promised-to-each-customer
   related: []
+- key: pt:term/customer-environment
+  terms:
+    en:
+    - Customer environment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/customer-findings
   terms:
     en:
@@ -358,7 +421,10 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/contract-support-to-automation-agent-tooling-customer-off-boarding-process
+  - bss:contract/contract-support-to-customer-success-accounts-customer-off-boarding-process
+  - tech:contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
   related: []
 - key: pt:term/customer-retirement-notice
   terms:
@@ -455,6 +521,15 @@ entries:
   terms:
     en:
     - Departing member
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/detection-of-a-failing-or-degraded-product
+  terms:
+    en:
+    - Detection (of a failing or degraded product)
   capabilities: []
   rules: []
   operations: []
@@ -696,6 +771,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/harvest-of-a-retiring-product
+  terms:
+    en:
+    - Harvest (of a retiring product)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/health-judgement
   terms:
     en:
@@ -739,7 +823,28 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - pt:contract/local-innovation-to-technology-research-experiments-innovations-discovered-locally
+  related: []
+- key: pt:term/innovation-sharing
+  terms:
+    en:
+    - Innovation sharing
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/local-innovation-to-technology-research-experiments-innovations-discovered-locally
+  related: []
+- key: pt:term/innovation-write-up
+  terms:
+    en:
+    - Innovation write-up
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/local-innovation-to-technology-research-experiments-innovations-discovered-locally
   related: []
 - key: pt:term/key-dependency-finding
   terms:
@@ -859,6 +964,15 @@ entries:
   documents: []
   related:
   - pt:journey/member-hiring
+- key: pt:term/migration-result
+  terms:
+    en:
+    - Migration result
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/negotiated-commitments-negotiated-tmlu
   terms:
     en:
@@ -939,7 +1053,10 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/contract-support-to-automation-agent-tooling-customer-off-boarding-process
+  - bss:contract/contract-support-to-customer-success-accounts-customer-off-boarding-process
+  - tech:contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
   related: []
 - key: pt:term/on-call-arrangement
   terms:
@@ -1098,7 +1215,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - pt:contract/project-management-to-product-engineering-planned-work
   related: []
 - key: pt:term/plans-and-prices
   terms:
@@ -1122,6 +1240,15 @@ entries:
   terms:
     en:
     - Possible stake
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/prepared-closure
+  terms:
+    en:
+    - Prepared closure
   capabilities: []
   rules: []
   operations: []
@@ -1409,10 +1536,48 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/refund
+  terms:
+    en:
+    - Refund
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/pricing-budgeting-expense-advisory-to-customer-success-accounts-advice-on-the-financial-effect
+  related: []
+- key: pt:term/refund-to-a-customer
+  terms:
+    en:
+    - Refund (to a customer)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided
+  related: []
 - key: pt:term/register-entry-customer-contract
   terms:
     en:
     - Register entry (customer contract)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/reliability-measurement
+  terms:
+    en:
+    - Reliability measurement
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/reliability-target-team-s-own
+  terms:
+    en:
+    - Reliability target (team's own)
   capabilities: []
   rules: []
   operations: []
@@ -1626,6 +1791,15 @@ entries:
   documents:
   - pt:contract/business-analytics-to-product-roadmap-improvement-usage-insights
   related: []
+- key: pt:term/roadmap-item
+  terms:
+    en:
+    - Roadmap item
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/runbook
   terms:
     en:
@@ -1684,6 +1858,35 @@ entries:
   - bss:contract/people-practice-training-materials-to-membership-hiring-training
   - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
   - tech:contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection
+  related: []
+- key: pt:term/service-credit
+  terms:
+    en:
+    - Service credit
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/pricing-budgeting-expense-advisory-to-customer-success-accounts-advice-on-the-financial-effect
+  - pt:contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided
+  related: []
+- key: pt:term/setup-request
+  terms:
+    en:
+    - Setup request
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/shared-innovation
+  terms:
+    en:
+    - Shared innovation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: pt:term/signature-route
   terms:
@@ -2054,4 +2257,14 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: pt:term/work-plan
+  terms:
+    en:
+    - Work plan
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/project-management-to-product-engineering-planned-work
   related: []

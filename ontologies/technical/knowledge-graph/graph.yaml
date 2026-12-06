@@ -6494,6 +6494,153 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["tech:catalog/contract/recommendation-and-adoption-register"]
+  - id: tech:term/shared-component
+    type: Concept
+    label: "Shared component"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/maintained-reusable-set
+    type: Concept
+    label: "Maintained reusable set"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/release-of-a-shared-component
+    type: Concept
+    label: "Release (of a shared component)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/version-of-a-release
+    type: Concept
+    label: "Version (of a release)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/recommendation-and-adoption-register
+    type: Concept
+    label: "Recommendation and adoption register"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/recommendation-technical-team
+    type: Concept
+    label: "Recommendation (Technical Team)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/adoption
+    type: Concept
+    label: "Adoption"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/adopting-team
+    type: Concept
+    label: "Adopting team"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/off-boarding-tools
+    type: Concept
+    label: "Off-boarding tools"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/built-off-boarding-tools-awaiting-approval
+    type: Concept
+    label: "Built off-boarding tools (awaiting approval)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/approved-off-boarding-tools
+    type: Concept
+    label: "Approved off-boarding tools"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/ai-model-provider
+    type: Concept
+    label: "AI model provider"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/provider-announcement
+    type: Concept
+    label: "Provider announcement"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/model-change-notice
+    type: Concept
+    label: "Model change notice"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/end-of-support-of-a-model
+    type: Concept
+    label: "End of support (of a model)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/team-known-to-depend-on-a-model
+    type: Concept
+    label: "Team known to depend on a model"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/received-innovation
+    type: Concept
+    label: "Received innovation"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/origin-team
+    type: Concept
+    label: "Origin team"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/candidate-topic
+    type: Concept
+    label: "Candidate topic"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/early-view-of-generalization
+    type: Concept
+    label: "Early view of generalization"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/promising-results
+    type: Concept
+    label: "Promising results"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -17065,3 +17212,109 @@ edges:
   - from: tech:subdomain/technology-research-experiments
     to: pt:contract/local-innovation-to-technology-research-experiments-innovations-discovered-locally
     type: documented_by
+  - from: tech:capability/component-maintenance-and-release
+    to: tech:capability/standard-billing-integration
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md, Sourcing and integrating the standard billing service, stage 5"
+      note: "Same stage (5); no source makes one wait for the other, and how they divide the work is open."
+  - from: tech:capability/component-maintenance-and-release
+    to: tech:capability/recommendation-and-adoption-register
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md, stages 5 and 7"
+      note: "Order only: stage 5 before stage 7."
+  - from: tech:capability/component-maintenance-and-release
+    to: pt:capability/billing-integration-operation
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md, stages 5 and 7"
+      note: "Order only: stage 5 before stage 7; that capability's requires edge is to Standard billing integration."
+  - from: tech:capability/standard-billing-integration
+    to: tech:capability/recommendation-and-adoption-register
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md, stages 5 and 7"
+      note: "Order only: stage 5 before stage 7."
+  - from: tech:capability/recommendation-and-adoption-register
+    to: pt:capability/billing-integration-operation
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md, stage 7"
+      note: "Same stage (7); no source says the embedding is reported to the register or that either waits for the other."
+  - from: tech:capability/customer-off-boarding-automation-tooling
+    to: pt:capability/customer-off-boarding
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/context-map.md (Product Teams, 'Tools that automate customer off-boarding'); pt:catalog/contract/customer-off-boarding (Inputs, open question 1)"
+      note: "Both stage 3; the approved tools are what the team runs when it carries the off-boarding out. Not requires: the Product Team's contract leaves open whether the tools are a condition."
+  - from: tech:capability/customer-off-boarding-automation-tooling
+    to: pt:capability/customer-environment-and-data-migration
+    type: parallel_with
+    props:
+      basis: "bss:journey/subscription-end-data-disposition stage 3"
+      note: "Both stage 3; no source shows either using the other's output."
+  - from: tech:contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
+    to: pt:term/off-boarding-process
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
+    to: tech:term/off-boarding-tools
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
+    to: pt:term/customer-off-boarding
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
+    to: tech:term/tools-development-sandbox
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/model-provider-watch
+    to: bss:capability/vendor-dependency-advice
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (pt:journey/team-vendor-exit)"
+      note: "Stage 1 before stage 2."
+  - from: tech:capability/model-provider-watch
+    to: pt:capability/team-vendor-exit-planning
+    type: precedes
+    props:
+      basis: "ontologies/product-team/knowledge-graph/graph.yaml (pt:journey/team-vendor-exit, hands_from and stages); pt:catalog/contract/team-vendor-exit-planning (Inputs)"
+      note: "Stage 1 before stage 2 of pt:journey/team-vendor-exit; the journey is handed from the model provider watch and the plan's contract takes the notice as an input when the vendor is a model provider. Not requires: the plan also starts on a vendor failure or non-renewal. Not triggers: whether a model ending opens a vendor exit is the team's to decide."
+  - from: tech:capability/model-provider-watch
+    to: pt:capability/reliability-monitoring
+    type: parallel_with
+    props:
+      basis: "pt:journey/team-vendor-exit stage 1"
+      note: "Both in stage 1 as sources of the notice of a vendor's failure or ending; no source shows either using the other's output."
+  - from: tech:capability/model-provider-watch
+    to: pt:capability/key-dependency-tracking
+    type: parallel_with
+    props:
+      basis: "pt:journey/team-vendor-exit stage 1"
+      note: "Both in stage 1; no source shows the watch reading or writing the team's dependency record."
+  - from: tech:contract/automation-agent-tooling-to-product-engineering-model-change-notice
+    to: tech:term/model-change-notice
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/automation-agent-tooling-to-product-engineering-model-change-notice
+    to: tech:term/ai-model-provider
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/automation-agent-tooling-to-product-engineering-model-change-notice
+    to: tech:term/end-of-support-of-a-model
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/automation-agent-tooling-to-product-engineering-model-change-notice
+    to: tech:term/team-known-to-depend-on-a-model
+    type: relates_to
+    props:
+      role: "shared-meaning"

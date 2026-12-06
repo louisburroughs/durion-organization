@@ -8455,6 +8455,160 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["pt:catalog/contract/customer-environment-closure"]
+  - id: pt:term/service-credit
+    type: Concept
+    label: "Service credit"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/refund
+    type: Concept
+    label: "Refund"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/refund-to-a-customer
+    type: Concept
+    label: "Refund (to a customer)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/credit-or-refund-case
+    type: Concept
+    label: "Credit or refund case"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/commercial-results-report
+    type: Concept
+    label: "Commercial results report"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/commercial-results
+    type: Concept
+    label: "Commercial results"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/baselines-commercial
+    type: Concept
+    label: "Baselines (commercial)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/reliability-measurement
+    type: Concept
+    label: "Reliability measurement"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/reliability-target-team-s-own
+    type: Concept
+    label: "Reliability target (team's own)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/detection-of-a-failing-or-degraded-product
+    type: Concept
+    label: "Detection (of a failing or degraded product)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/customer-environment
+    type: Concept
+    label: "Customer environment"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/setup-request
+    type: Concept
+    label: "Setup request"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/migration-result
+    type: Concept
+    label: "Migration result"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/work-plan
+    type: Concept
+    label: "Work plan"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/roadmap-item
+    type: Concept
+    label: "Roadmap item"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/closure-call
+    type: Concept
+    label: "Closure call"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/prepared-closure
+    type: Concept
+    label: "Prepared closure"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/closure-confirmed
+    type: Concept
+    label: "Closure confirmed"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/innovation-sharing
+    type: Concept
+    label: "Innovation sharing"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/innovation-write-up
+    type: Concept
+    label: "Innovation write-up"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/shared-innovation
+    type: Concept
+    label: "Shared innovation"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/harvest-of-a-retiring-product
+    type: Concept
+    label: "Harvest (of a retiring product)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
 
 edges:
   - from: pt:domain/product-development
@@ -23673,3 +23827,221 @@ edges:
   - from: pt:capability/customer-environment-closure
     to: pt:contract/customer-environment-closure
     type: documented_by
+  - from: pt:capability/tmlu-review
+    to: bss:capability/tmlu-commitment-mediation
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md; context map section 1, 'unfulfilled commitments'"
+      note: "Stage 1 (direct discussion within the team) before stages 3 and 5. Mere order: no decision makes the earlier steps a condition."
+  - from: pt:capability/tmlu-negotiation
+    to: bss:capability/tmlu-commitment-mediation
+    type: precedes
+    props:
+      basis: "graph description of bss:capability/tmlu-commitment-mediation; context map section 1"
+      note: "Stage 2 (renegotiation) before stages 3 and 5; 'after direct discussion and renegotiation'. Mere order, same reason."
+  - from: pt:capability/customer-off-boarding
+    to: bss:capability/off-boarding-process-development
+    type: requires
+    props:
+      basis: "pt:catalog/contract/customer-off-boarding precondition 2; context-map row 'The customer off-boarding process the team carries out'"
+      note: "Its precondition 2 (the off-boarding process has been supplied to the team) holds only because the process was published; the context-map row carries it."
+  - from: pt:capability/commercial-results-reporting
+    to: bss:capability/credit-and-refund-advice
+    type: precedes
+    props:
+      basis: "ontologies/product-team/knowledge-graph/graph.yaml (journey uses edges)"
+      note: "Stage 1 before stage 2; order only"
+  - from: pt:capability/service-credit-and-refund-decisions
+    to: bss:capability/credit-and-refund-advice
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (stage 2); pt:catalog/contract/service-credit-and-refund-decisions guarantee 5"
+      note: "Both are stage 2 of the journey; the advice is not a condition of the decision, so no requires."
+  - from: pt:capability/service-credit-and-refund-decisions
+    to: pt:capability/budget-tracking-and-variance
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (stages 2 and 3); pt:catalog/contract/budget-tracking-and-variance open question 3"
+      note: "Stage 2 before stage 3; mere order, since the cost input of budget tracking is open with no row behind it."
+  - from: pt:capability/commercial-results-reporting
+    to: mgmt:capability/budget-spend-tracking
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (pt:journey/budget-tracking-and-variance, stage 1)"
+      note: "Both in stage 1, 'Collection of spend and revenue reports'; no source shows either using the other's output."
+  - from: pt:capability/commercial-results-reporting
+    to: mgmt:capability/company-card-administration
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (pt:journey/budget-tracking-and-variance, stage 1)"
+      note: "Both in stage 1; neither needs the other."
+  - from: pt:capability/commercial-results-reporting
+    to: mgmt:capability/employee-expense-reimbursement
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (pt:journey/budget-tracking-and-variance, stage 1)"
+      note: "Both in stage 1; neither needs the other."
+  - from: pt:capability/commercial-results-reporting
+    to: bss:capability/team-usage-reporting
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (pt:journey/budget-tracking-and-variance, stage 1)"
+      note: "Both in stage 1; neither needs the other."
+  - from: pt:capability/commercial-results-reporting
+    to: pt:capability/budget-tracking-and-variance
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/budget-tracking-and-variance (Inputs, question 3)"
+      note: "Stage 1 before stage 3. Mere order: the budget tracking contract's preconditions do not need the report and it leaves the source of revenue actuals open."
+  - from: pt:contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided
+    to: mgmt:term/decided-credit-or-refund
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided
+    to: mgmt:term/team-pricing-limit
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided
+    to: mgmt:term/standard-billing-service
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided
+    to: pt:term/service-credit
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided
+    to: pt:term/refund-to-a-customer
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:capability/key-dependency-tracking
+    to: bss:capability/vendor-dependency-advice
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (pt:journey/team-vendor-exit)"
+      note: "Stage 1 before stage 2; the team states the dependency itself, no row carries it."
+  - from: pt:capability/reliability-monitoring
+    to: bss:capability/vendor-dependency-advice
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (pt:journey/team-vendor-exit)"
+      note: "Stage 1 before stage 2."
+  - from: pt:capability/reliability-monitoring
+    to: pt:capability/key-dependency-tracking
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Both in stage 1 of pt:journey/team-vendor-exit; no source shows either using the other's output."
+  - from: pt:capability/reliability-monitoring
+    to: tech:capability/model-provider-watch
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Both in stage 1; no source shows either using the other's output."
+  - from: pt:capability/reliability-monitoring
+    to: pt:capability/team-vendor-exit-planning
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 1 before stage 2. Mere order: no context-map row carries the notice, so not triggers."
+  - from: pt:capability/outside-service-contracting
+    to: pt:capability/customer-environment-and-data-migration
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 3 before stage 4. Mere order; weak, because what the capability does at stage 4 is open."
+  - from: pt:capability/customer-environment-and-data-migration
+    to: bss:capability/contract-ending-and-transfer-support
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Both in stage 4; no source shows either using the other's output. Weak, as above."
+  - from: pt:capability/customer-environment-and-data-migration
+    to: mgmt:capability/supplier-risk-and-exit-planning
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 4 before stage 5. Mere order; weak, as above."
+  - from: pt:capability/work-planning
+    to: pt:capability/product-retirement-execution
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/work-planning.md precondition 2; pt:catalog/contract/product-retirement-execution Outputs"
+      note: "Planning the retirement starts from the retirement plan, an output of Product retirement execution passed to the Work coordinator (both in stage 2)."
+  - from: pt:capability/work-planning
+    to: bss:capability/contract-ending-and-transfer-support
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Retiring a product)"
+      note: "Stage 2 before stage 3; mere order."
+  - from: pt:capability/work-planning
+    to: pt:capability/customer-contract-register
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Retiring a product)"
+      note: "Stage 2 before stage 3; mere order."
+  - from: pt:capability/customer-environment-closure
+    to: pt:capability/customer-off-boarding
+    type: requires
+    props:
+      basis: "pt:catalog/contract/customer-off-boarding (guarantees 2 and 4, output 'The call to close the environment'); ontologies/product-team/domain-models/journey-map.md"
+      note: "Precondition 1 (a closure call) holds only because off-boarding, with its approved case, called for the closure; both stage 4. Open for a retirement."
+  - from: pt:capability/customer-environment-closure
+    to: bss:capability/subscription-end-data-handling
+    type: requires
+    props:
+      basis: "domain map, Decisions from review ('Which subdomains hold customer off-boarding in each team?'); bss:catalog/contract/subscription-end-data-handling"
+      note: "Precondition 2 (data rules available) holds only because that capability supplied the data rules; stage 4."
+  - from: pt:capability/customer-environment-closure
+    to: pt:capability/production-infrastructure-operation
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 4 before stage 7: customers' environments are closed before the product is switched off. Mere order."
+  - from: pt:capability/innovation-sharing
+    to: tech:capability/product-team-innovation-intake
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/context-map.md and ontologies/technical/domain-models/context-map.md, row 'innovations discovered locally'; pt:catalog/contract/innovation-sharing (guarantee 1)"
+      note: "The approved hand-over is what the Technical Team's intake receives."
+  - from: pt:capability/product-retirement-execution
+    to: pt:capability/innovation-sharing
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Retiring a product)"
+      note: "Journey stage 7 before stage 8; mere order, and whether the order is right is open."
+  - from: pt:capability/innovation-sharing
+    to: pt:capability/product-results-reporting
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Retiring a product)"
+      note: "Journey stage 8 before stage 9; mere order."
+  - from: pt:contract/project-management-to-product-engineering-planned-work
+    to: pt:term/planned-work
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/project-management-to-product-engineering-planned-work
+    to: pt:term/work-plan
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/local-innovation-to-technology-research-experiments-innovations-discovered-locally
+    to: pt:term/innovation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/local-innovation-to-technology-research-experiments-innovations-discovered-locally
+    to: pt:term/innovation-write-up
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/local-innovation-to-technology-research-experiments-innovations-discovered-locally
+    to: pt:term/innovation-sharing
+    type: relates_to
+    props:
+      role: "shared-meaning"

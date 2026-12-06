@@ -50,6 +50,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/adapted-programme
+  terms:
+    en:
+    - Adapted programme
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/administrative-access
   terms:
     en:
@@ -69,6 +78,7 @@ entries:
   - bss:policy/screening-is-advisory
   operations: []
   documents:
+  - bss:contract/pricing-budgeting-expense-advisory-to-customer-success-accounts-advice-on-the-financial-effect
   - bss:contract/pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets
   - bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
   - bss:contract/sourcing-purchasing-to-contract-support-vendor-contracts
@@ -271,6 +281,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/case-support
+  terms:
+    en:
+    - Case support
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support
+  related: []
 - key: bss:term/catalog-change
   terms:
     en:
@@ -405,6 +425,24 @@ entries:
   - pt:contract/consensus-decisions-escalation-to-governance-escalations
   - tech:contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated
   related: []
+- key: bss:term/contract-ending-terms
+  terms:
+    en:
+    - Contract ending terms
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/contract-history
+  terms:
+    en:
+    - Contract history
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/contract-obligation-advice
   terms:
     en:
@@ -487,10 +525,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/credit-and-refund-advice
+  terms:
+    en:
+    - Credit and refund advice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/critical-system
   terms:
     en:
     - Critical system
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/current-off-boarding-process
+  terms:
+    en:
+    - Current off-boarding process
   capabilities: []
   rules: []
   operations: []
@@ -523,6 +579,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/data-return-and-exit-expectations
+  terms:
+    en:
+    - Data-return and exit expectations
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/data-rules-for-customer-off-boarding
   terms:
     en:
@@ -531,6 +596,7 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/contract-support-to-customer-success-accounts-customer-off-boarding-process
   - bss:contract/records-management-retention-to-customer-success-accounts-data-rules-for-customer-off-boarding
   related: []
 - key: bss:term/deal-facts
@@ -548,6 +614,15 @@ entries:
   terms:
     en:
     - Decision entry
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/decision-not-to-adopt
+  terms:
+    en:
+    - Decision not to adopt
   capabilities: []
   rules: []
   operations: []
@@ -607,6 +682,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/direct-discussion
+  terms:
+    en:
+    - Direct discussion
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/disposal-method
   terms:
     en:
@@ -635,6 +719,15 @@ entries:
   documents:
   - bss:contract/contract-support-to-procurement-contract-drafting-for-shared-vendors
   - bss:contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals
+  related: []
+- key: bss:term/earlier-advice
+  terms:
+    en:
+    - Earlier advice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: bss:term/emergency-break-glass-access
   terms:
@@ -774,6 +867,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/fallback-source
+  terms:
+    en:
+    - Fallback source
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/feedback-between-team-members
   terms:
     en:
@@ -802,6 +904,16 @@ entries:
   documents:
   - bss:contract/contract-support-to-governance-contracts-above-delegated-limits
   related: []
+- key: bss:term/financial-effect-of-a-service-credit-or-refund
+  terms:
+    en:
+    - Financial effect (of a service credit or refund)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/pricing-budgeting-expense-advisory-to-customer-success-accounts-advice-on-the-financial-effect
+  related: []
 - key: bss:term/first-responsibilities
   terms:
     en:
@@ -829,6 +941,15 @@ entries:
   operations: []
   documents:
   - bss:contract/business-analytics-methods-training-to-strategy-analytics-methods-training
+  related: []
+- key: bss:term/hand-over-of-records
+  terms:
+    en:
+    - Hand-over (of records)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: bss:term/holder-of-a-record
   terms:
@@ -867,10 +988,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/judgment-of-fit
+  terms:
+    en:
+    - Judgment of fit
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/kind-of-record
   terms:
     en:
     - Kind of record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/legal-analysis-for-a-case
+  terms:
+    en:
+    - Legal analysis (for a case)
   capabilities: []
   rules: []
   operations: []
@@ -894,6 +1033,8 @@ entries:
   operations: []
   documents:
   - bss:contract/records-management-retention-to-customer-success-accounts-data-rules-for-customer-off-boarding
+  - bss:contract/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support
+  - mgmt:contract/tax-statutory-filings-to-compliance-the-need-for-a-legal-hold
   related: []
 - key: bss:term/legal-hold-request
   terms:
@@ -902,7 +1043,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/tax-statutory-filings-to-compliance-the-need-for-a-legal-hold
   related: []
 - key: bss:term/legal-minimum-for-retention
   terms:
@@ -993,7 +1135,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support
   related: []
 - key: bss:term/member-arriving-by-transfer
   terms:
@@ -1109,6 +1252,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/off-boarding-process
+  terms:
+    en:
+    - Off-boarding process
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/onboarding-and-feedback-materials
   terms:
     en:
@@ -1182,6 +1334,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/outside-training-programme
+  terms:
+    en:
+    - Outside training programme
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/partner-performance-summary
   terms:
     en:
@@ -1204,6 +1365,15 @@ entries:
   terms:
     en:
     - Partner results
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/people-concerned
+  terms:
+    en:
+    - People concerned
   capabilities: []
   rules: []
   operations: []
@@ -1392,7 +1562,17 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/pricing-budgeting-expense-advisory-to-customer-success-accounts-advice-on-the-financial-effect
   - bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
+  related: []
+- key: bss:term/production-request
+  terms:
+    en:
+    - Production request
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: bss:term/profit-participation-statement
   terms:
@@ -1408,6 +1588,15 @@ entries:
   terms:
     en:
     - Profit share (Business Support Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/proposed-hand-over
+  terms:
+    en:
+    - Proposed hand-over
   capabilities: []
   rules: []
   operations: []
@@ -1486,6 +1675,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/record-of-a-hand-over
+  terms:
+    en:
+    - Record of a hand-over
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/records-disposal
   terms:
     en:
@@ -1517,6 +1715,15 @@ entries:
   terms:
     en:
     - Release (of people-practice materials)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/renegotiation
+  terms:
+    en:
+    - Renegotiation
   capabilities: []
   rules: []
   operations: []
@@ -1635,6 +1842,15 @@ entries:
   terms:
     en:
     - Restricted repository
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/retained-records
+  terms:
+    en:
+    - Retained records
   capabilities: []
   rules: []
   operations: []
@@ -2170,6 +2386,7 @@ entries:
   operations: []
   documents:
   - bss:contract/contract-support-to-customer-success-accounts-advice-on-what-a-contract-obliges
+  - bss:contract/pricing-budgeting-expense-advisory-to-customer-success-accounts-advice-on-the-financial-effect
   related: []
 - key: bss:term/team-risk
   terms:
@@ -2219,7 +2436,17 @@ entries:
   - bss:contract/contract-support-to-procurement-contract-drafting-for-shared-vendors
   - bss:contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals
   - bss:contract/intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval
+  - bss:contract/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support
   - bss:contract/regulatory-compliance-advisory-to-privacy-data-protection-legal-requirements
+  related: []
+- key: bss:term/time-limited-access-for-a-hand-over
+  terms:
+    en:
+    - Time-limited access (for a hand-over)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: bss:term/tmlu-commitment
   terms:
@@ -2230,6 +2457,15 @@ entries:
   operations: []
   documents:
   - bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
+  related: []
+- key: bss:term/tmlu-commitment-conflict-coaching
+  terms:
+    en:
+    - TMLU commitment conflict coaching
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: bss:term/tmlu-need
   terms:
@@ -2287,6 +2523,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/training-gap
+  terms:
+    en:
+    - Training gap
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/training-provider
+  terms:
+    en:
+    - Training provider
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/transaction-contracts
   terms:
     en:
@@ -2309,6 +2563,15 @@ entries:
   terms:
     en:
     - Translated at the edge
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/unfulfilled-tmlu-commitment
+  terms:
+    en:
+    - Unfulfilled TMLU commitment
   capabilities: []
   rules: []
   operations: []
@@ -2408,10 +2671,37 @@ entries:
   documents:
   - bss:contract/sourcing-purchasing-to-contract-support-vendor-contracts
   related: []
+- key: bss:term/vendor-dependency
+  terms:
+    en:
+    - Vendor dependency
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/vendor-dependency-advice
+  terms:
+    en:
+    - Vendor dependency advice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/vendor-held-for-every-product
   terms:
     en:
     - Vendor held for every product
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/vendor-performance-review-guidance
+  terms:
+    en:
+    - Vendor performance review guidance
   capabilities: []
   rules: []
   operations: []
@@ -2430,6 +2720,15 @@ entries:
   terms:
     en:
     - Vendor relationship up for decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/vendor-review-template
+  terms:
+    en:
+    - Vendor review template
   capabilities: []
   rules: []
   operations: []
@@ -2458,6 +2757,15 @@ entries:
   terms:
     en:
     - Vendor selection guidance
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/vendor-under-review
+  terms:
+    en:
+    - Vendor under review
   capabilities: []
   rules: []
   operations: []

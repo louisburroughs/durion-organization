@@ -2444,6 +2444,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Choosing and overseeing lawyers rests on trust, confidentiality and judgement; AI helps compare firms, draft instructions and review bills."
+    sources: ["mgmt:catalog/capability/outside-counsel-instruction", "mgmt:catalog/contract/outside-counsel-instruction"]
   - id: mgmt:capability/supplier-claim-pursuit
     type: Capability
     label: "Claim pursuit"
@@ -2465,6 +2466,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "Agreeing to settle or withdraw binds the corporation and needs an accountable person; AI only helps weigh options and hand off."
+    sources: ["mgmt:catalog/capability/dispute-settlement-and-resolution", "mgmt:catalog/contract/dispute-settlement-and-resolution"]
   - id: mgmt:capability/escalated-chargeback-takeover
     type: Capability
     label: "Escalated chargeback takeover"
@@ -12301,6 +12303,288 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["mgmt:catalog/contract/defence-direction"]
+  - id: mgmt:specification/dispute-settlement-and-resolution
+    type: Document
+    label: "Dispute settlement and resolution (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/dispute-settlement-and-resolution"]
+  - id: mgmt:specification/outside-counsel-instruction
+    type: Document
+    label: "Outside counsel instruction (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/outside-counsel-instruction"]
+  - id: mgmt:contract/dispute-settlement-and-resolution
+    type: Document
+    label: "Dispute settlement and resolution: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/dispute-settlement-and-resolution"]
+  - id: mgmt:contract/outside-counsel-instruction
+    type: Document
+    label: "Outside counsel instruction: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/outside-counsel-instruction"]
+  - id: mgmt:term/claim
+    type: Concept
+    label: "Claim"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/claim-record
+    type: Concept
+    label: "Claim record"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/direction-of-the-defence
+    type: Concept
+    label: "Direction of the defence"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/record-of-the-case
+    type: Concept
+    label: "Record of the case"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/insurance-claim
+    type: Concept
+    label: "Insurance claim"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/coverage-in-force
+    type: Concept
+    label: "Coverage in force"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/outcome-of-a-dispute
+    type: Concept
+    label: "Outcome of a dispute"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/settlement
+    type: Concept
+    label: "Settlement"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/outside-counsel-for-a-dispute
+    type: Concept
+    label: "Outside counsel (for a dispute)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/instruction-to-counsel
+    type: Concept
+    label: "Instruction to counsel"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/record-of-the-engagement
+    type: Concept
+    label: "Record of the engagement"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/bill-review-outside-counsel
+    type: Concept
+    label: "Bill review (outside counsel)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/support-offering
+    type: Concept
+    label: "Support offering"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/support-performance-summary
+    type: Concept
+    label: "Support performance summary"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/outside-auditor
+    type: Concept
+    label: "Outside auditor"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/audit-engagement
+    type: Concept
+    label: "Audit engagement"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/arranged-auditor
+    type: Concept
+    label: "Arranged auditor"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/auditor-s-report
+    type: Concept
+    label: "Auditor's report"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/call-for-an-audit
+    type: Concept
+    label: "Call for an audit"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/sales-tax-check
+    type: Concept
+    label: "Sales tax check"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/sales-tax-difference
+    type: Concept
+    label: "Sales tax difference"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/provider-s-sales-tax-figures
+    type: Concept
+    label: "Provider's sales tax figures"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/tax-position
+    type: Concept
+    label: "Tax position"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/tax-assessment-enquiry-or-audit
+    type: Concept
+    label: "Tax assessment, enquiry or audit"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/facts-and-records-for-a-government-inquiry
+    type: Concept
+    label: "Facts and records (for a government inquiry)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/need-for-a-legal-hold
+    type: Concept
+    label: "Need for a legal hold"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/assessment-supply
+    type: Concept
+    label: "Assessment supply"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/government-inquiry-or-audit
+    type: Concept
+    label: "Government inquiry or audit"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/single-point-of-contact
+    type: Concept
+    label: "Single point of contact"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/subject-s-owner
+    type: Concept
+    label: "Subject's owner"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/legal-hold-request
+    type: Concept
+    label: "Legal hold request"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/response-to-an-agency
+    type: Concept
+    label: "Response (to an agency)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/dealing-with-a-regulator
+    type: Concept
+    label: "Dealing (with a regulator)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/periodic-disclosure
+    type: Concept
+    label: "Periodic disclosure"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/outside-securities-service
+    type: Concept
+    label: "Outside securities service"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/financial-content-of-a-disclosure
+    type: Concept
+    label: "Financial content (of a disclosure)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -32157,3 +32441,374 @@ edges:
   - from: mgmt:capability/defence-direction
     to: mgmt:contract/defence-direction
     type: documented_by
+  - from: mgmt:capability/dispute-settlement-and-resolution
+    to: mgmt:policy/contracts-above-delegated-limits-signed-in-governance
+    type: governed_by
+  - from: mgmt:capability/dispute-settlement-and-resolution
+    to: mgmt:policy/signing-authority-kept-in-governance
+    type: governed_by
+  - from: mgmt:capability/dispute-settlement-and-resolution
+    to: mgmt:specification/dispute-settlement-and-resolution
+    type: documented_by
+  - from: mgmt:capability/outside-counsel-instruction
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: mgmt:capability/outside-counsel-instruction
+    to: bss:policy/legal-advice-from-third-party-expert-service
+    type: governed_by
+  - from: mgmt:capability/outside-counsel-instruction
+    to: mgmt:specification/outside-counsel-instruction
+    type: documented_by
+  - from: mgmt:capability/dispute-settlement-and-resolution
+    to: mgmt:contract/dispute-settlement-and-resolution
+    type: documented_by
+  - from: mgmt:capability/outside-counsel-instruction
+    to: mgmt:contract/outside-counsel-instruction
+    type: documented_by
+  - from: mgmt:capability/outside-counsel-instruction
+    to: bss:capability/dispute-case-support
+    type: precedes
+    props:
+      basis: "mgmt:journey/lawsuit-defence stages 5 and 6"
+      note: "Stage 5 before the stage 6 use. Mere order; how the support relates to instructed counsel is open."
+  - from: mgmt:capability/corporate-records-keeping
+    to: mgmt:capability/lawsuit-and-claim-intake
+    type: triggers
+    props:
+      basis: "mgmt:catalog/contract/corporate-records-keeping (Outputs); mgmt:catalog/contract/lawsuit-and-claim-intake"
+      note: "A lawsuit or claim served on the corporation is forwarded from Governance; no context-map row carries it."
+  - from: mgmt:capability/lawsuit-and-claim-intake
+    to: bss:capability/legal-hold-handling
+    type: triggers
+    props:
+      basis: "mgmt:catalog/contract/lawsuit-and-claim-intake guarantee 3; bss:catalog/contract/legal-hold-handling precondition 1; context-map row 'Legal hold requests'"
+      note: "The legal hold request starts the hold."
+  - from: mgmt:capability/lawsuit-and-claim-intake
+    to: mgmt:capability/insurance-programme-management
+    type: triggers
+    props:
+      basis: "mgmt:catalog/contract/lawsuit-and-claim-intake guarantee 6; mgmt:catalog/contract/insurance-programme-management precondition 1"
+      note: "Enterprise risk is told of the claim so that the insurer is notified."
+  - from: mgmt:capability/lawsuit-and-claim-intake
+    to: mgmt:capability/enterprise-risk-register
+    type: precedes
+    props:
+      basis: "mgmt:journey/lawsuit-defence stages 2 and 4"
+      note: "Order only: the exposure is recorded at stage 4."
+  - from: mgmt:capability/lawsuit-and-claim-intake
+    to: mgmt:capability/provision-and-liability-accounting
+    type: precedes
+    props:
+      basis: "mgmt:journey/lawsuit-defence stages 2 and 4"
+      note: "Order only: stage 4; no context-map row carries the claim to the books."
+  - from: mgmt:capability/insurance-programme-management
+    to: mgmt:capability/enterprise-risk-register
+    type: parallel_with
+    props:
+      basis: "mgmt:journey/lawsuit-defence stage 4"
+      note: "Both are used at stage 4; no source orders them."
+  - from: mgmt:capability/insurance-programme-management
+    to: mgmt:capability/provision-and-liability-accounting
+    type: parallel_with
+    props:
+      basis: "mgmt:journey/lawsuit-defence stage 4"
+      note: "Both are used at stage 4; no source orders them."
+  - from: mgmt:capability/insurance-programme-management
+    to: mgmt:capability/defence-direction
+    type: parallel_with
+    props:
+      basis: "graph relates_to edges (Enterprise risk officer on defence-direction); mgmt:catalog/contract/insurance-programme-management guarantee 3"
+      note: "The insurance claim runs alongside the defence."
+  - from: mgmt:capability/insurance-programme-management
+    to: mgmt:capability/outside-counsel-instruction
+    type: precedes
+    props:
+      basis: "mgmt:journey/lawsuit-defence stages 4 and 5"
+      note: "Order only: stage 4 before stage 5; whether the insurer has a say in counsel is open."
+  - from: mgmt:capability/defence-direction
+    to: mgmt:capability/lawsuit-and-claim-intake
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/defence-direction precondition 1"
+      note: "Precondition 1 (the claim is recorded) holds only because intake recorded it."
+  - from: mgmt:capability/defence-direction
+    to: mgmt:capability/outside-counsel-instruction
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/defence-direction precondition 2"
+      note: "Precondition 2 (counsel is instructed) holds only because counsel was instructed."
+  - from: mgmt:capability/defence-direction
+    to: bss:capability/dispute-case-support
+    type: parallel_with
+    props:
+      basis: "mgmt:journey/lawsuit-defence stage 6; context-map row 'Legal advice and case support on disputes and litigation'"
+      note: "Both are used at stage 6; Business Support supports the case as it runs."
+  - from: mgmt:capability/defence-direction
+    to: bss:capability/records-production
+    type: parallel_with
+    props:
+      basis: "mgmt:journey/lawsuit-defence stage 6"
+      note: "Both are used at stage 6; no context-map row carries the request or the records."
+  - from: mgmt:capability/defence-direction
+    to: mgmt:capability/dispute-settlement-and-resolution
+    type: precedes
+    props:
+      basis: "mgmt:catalog/contract/defence-direction guarantee 4; mgmt:catalog/contract/dispute-settlement-and-resolution precondition 2"
+      note: "The matter is passed on for its end. Not 'requires': in other journeys it comes from Claim pursuit."
+  - from: mgmt:capability/dispute-settlement-and-resolution
+    to: mgmt:capability/lawsuit-and-claim-intake
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/dispute-settlement-and-resolution precondition 1"
+      note: "Precondition 1 (the claim is recorded) holds only because intake recorded it."
+  - from: mgmt:capability/dispute-settlement-and-resolution
+    to: mgmt:capability/enterprise-risk-register
+    type: triggers
+    props:
+      basis: "mgmt:catalog/contract/dispute-settlement-and-resolution guarantee 4; graph relates_to role 'update of the risk register'"
+      note: "The outcome passed to Enterprise risk updates the risk register."
+  - from: mgmt:capability/dispute-settlement-and-resolution
+    to: mgmt:capability/provision-and-liability-accounting
+    type: precedes
+    props:
+      basis: "mgmt:journey/lawsuit-defence stages 7 and 8"
+      note: "Order only: stage 7 before stage 8; no context-map row carries the settlement or award."
+  - from: mgmt:capability/dispute-settlement-and-resolution
+    to: mgmt:capability/supplier-payment
+    type: precedes
+    props:
+      basis: "mgmt:journey/lawsuit-defence stages 7 and 8"
+      note: "Order only: stage 8 names supplier payment as the nearest fit for paying a settlement (journey gap)."
+  - from: mgmt:capability/dispute-settlement-and-resolution
+    to: mgmt:capability/board-reporting
+    type: precedes
+    props:
+      basis: "mgmt:journey/lawsuit-defence stages 7 and 8"
+      note: "Order only: stage 7 before stage 8; no context-map row carries the outcome to Governance."
+  - from: mgmt:capability/outside-counsel-instruction
+    to: mgmt:capability/lawsuit-and-claim-intake
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/outside-counsel-instruction precondition 1"
+      note: "Precondition 1 (the claim is recorded) holds only because intake recorded it."
+  - from: mgmt:capability/outside-counsel-instruction
+    to: mgmt:capability/corporate-purchasing
+    type: parallel_with
+    props:
+      basis: "mgmt:journey/lawsuit-defence stage 5; graph relates_to edge to mgmt:subdomain/procurement"
+      note: "Both are used at stage 5 and the graph names the engagement as handled as a corporate purchase; whether it is, and in which order, is open."
+  - from: mgmt:capability/outside-counsel-instruction
+    to: mgmt:capability/supplier-invoice-processing
+    type: precedes
+    props:
+      basis: "mgmt:journey/lawsuit-defence stages 5 and 9"
+      note: "Order only: stage 5 before stage 9, 'Payment of counsel'."
+  - from: mgmt:capability/workplace-service-management
+    to: mgmt:capability/workplace-technology-planning
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; mgmt:catalog/contract/workplace-technology-planning"
+      note: "Same stage 2, 'Review of current systems and service performance'; the planning contract takes recurring problems and needs as an input 'when there are any', so it is not a precondition and no requires is reported."
+  - from: mgmt:capability/workplace-service-management
+    to: mgmt:capability/workplace-asset-register
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Same stage 2: the register gives the state of the current systems while service management gives the performance of support."
+  - from: mgmt:capability/financial-statement-preparation
+    to: mgmt:capability/outside-auditor-arrangement
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/financial-statement-preparation.md precondition 2; domain map, Decisions from review, independent audit"
+      note: "Its precondition 2 (Governance has arranged an outside auditor) holds only because this capability produced the arranged auditor."
+  - from: mgmt:capability/control-testing
+    to: mgmt:capability/outside-auditor-arrangement
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/control-testing.md precondition 4"
+      note: "Its precondition 4 (for the outside auditor's testing, Governance has arranged the outside auditor) holds only because of this capability."
+  - from: mgmt:capability/outside-auditor-arrangement
+    to: mgmt:capability/board-reporting
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Arranging the outside audit); ontologies/management/knowledge-catalog/contracts/board-reporting.md"
+      note: "Order of the journey (stage 1, then stage 3); board reporting takes the auditor's findings as an input when the auditor has reported, not as a numbered precondition."
+  - from: mgmt:capability/sales-tax-oversight
+    to: mgmt:capability/billing-provider-management
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Setting up a product or plan in central billing, stage 5)"
+      note: "Both are in stage 5 of the journey; no source says which waits for the other."
+  - from: mgmt:capability/finance-system-configuration
+    to: mgmt:capability/sales-tax-oversight
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Setting up a product or plan in central billing, stages 4 and 5)"
+      note: "Order only: stage 4 (mapping of the plan's revenue in the finance system) before stage 5."
+  - from: mgmt:capability/budget-spend-tracking
+    to: bss:capability/credit-and-refund-advice
+    type: precedes
+    props:
+      basis: "ontologies/product-team/knowledge-graph/graph.yaml (journey uses edges)"
+      note: "Stage 1 before stage 2; order only"
+  - from: mgmt:capability/company-card-administration
+    to: bss:capability/credit-and-refund-advice
+    type: precedes
+    props:
+      basis: "ontologies/product-team/knowledge-graph/graph.yaml (journey uses edges)"
+      note: "Stage 1 before stage 2; order only"
+  - from: mgmt:capability/employee-expense-reimbursement
+    to: bss:capability/credit-and-refund-advice
+    type: precedes
+    props:
+      basis: "ontologies/product-team/knowledge-graph/graph.yaml (journey uses edges)"
+      note: "Stage 1 before stage 2; order only"
+  - from: mgmt:capability/refund-and-credit-issuance
+    to: pt:capability/service-credit-and-refund-decisions
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/refund-and-credit-issuance.md precondition 1; context-map row 'Service credits and refunds the team has decided, to be issued through central billing'"
+      note: "Issuance's precondition 1 (a Product Team has decided the credit or refund) holds only because this capability produced the decision."
+  - from: mgmt:capability/tax-assessment-handling
+    to: mgmt:capability/government-inquiry-response
+    type: requires
+    props:
+      basis: "Management domain map, Decisions from review, 'Who leads when a government agency opens an inquiry or audit?'; journey map, stages 1 and 3"
+      note: "Precondition 1 (the matter is with Compliance as the single point of contact) holds only because the notice was received and the response is led there (stage 1)."
+  - from: mgmt:capability/tax-assessment-handling
+    to: mgmt:capability/employee-record-keeping
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Responding to a government inquiry or audit, stage 3)"
+      note: "Both are in stage 3, each supplying its own subject's facts and records."
+  - from: mgmt:capability/tax-assessment-handling
+    to: bss:capability/records-production
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Responding to a government inquiry or audit, stage 3)"
+      note: "Both are in stage 3; no source makes one wait for the other."
+  - from: mgmt:capability/tax-assessment-handling
+    to: mgmt:capability/provision-and-liability-accounting
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Responding to a government inquiry or audit, stages 3 and 6)"
+      note: "Order only: stage 3 before stage 6."
+  - from: mgmt:capability/regulatory-filings-and-inspections
+    to: mgmt:capability/government-inquiry-response
+    type: triggers
+    props:
+      basis: "mgmt:catalog/contract/regulatory-filings-and-inspections, guarantee 3; journey stage 1"
+      note: "A notice that opens an inquiry or audit is passed on to the inquiry response."
+  - from: mgmt:capability/government-inquiry-response
+    to: bss:capability/legal-hold-handling
+    type: triggers
+    props:
+      basis: "Management context map, Business Support Team and Compliance, Legal hold requests; bss:catalog/contract/legal-hold-handling, precondition 1"
+      note: "The legal hold request from Compliance starts the hold."
+  - from: mgmt:capability/government-inquiry-response
+    to: mgmt:capability/outbound-disclosure-compliance-check
+    type: requires
+    props:
+      basis: "journey stage 5; mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company"
+      note: "A response is given only once it has passed Compliance's check of what leaves the company."
+  - from: mgmt:capability/government-inquiry-response
+    to: bss:capability/legal-constraint-explanation
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Order only: stage 3 before stage 4."
+  - from: mgmt:capability/government-inquiry-response
+    to: mgmt:capability/control-remediation-follow-up
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Order only: stage 5 before stage 6."
+  - from: mgmt:capability/government-inquiry-response
+    to: mgmt:capability/regulator-relationship-management
+    type: precedes
+    props:
+      basis: "mgmt:catalog/contract/government-inquiry-response, guarantee 6"
+      note: "The inquiry's record goes to the regulator history at stage 7."
+  - from: mgmt:capability/regulator-relationship-management
+    to: mgmt:capability/board-reporting
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Both at stage 7; no source orders them."
+  - from: mgmt:capability/regulator-relationship-management
+    to: mgmt:capability/enterprise-risk-register
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Both at stage 7; no source orders them."
+  - from: mgmt:contract/tax-statutory-filings-to-compliance-facts-and-records-for-a-government-inquiry
+    to: mgmt:term/tax-assessment-enquiry-or-audit
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/tax-statutory-filings-to-compliance-facts-and-records-for-a-government-inquiry
+    to: mgmt:term/facts-and-records-for-a-government-inquiry
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/tax-statutory-filings-to-compliance-facts-and-records-for-a-government-inquiry
+    to: mgmt:term/government-inquiry-or-audit
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/tax-statutory-filings-to-compliance-facts-and-records-for-a-government-inquiry
+    to: mgmt:term/single-point-of-contact
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/tax-statutory-filings-to-compliance-the-need-for-a-legal-hold
+    to: bss:term/legal-hold
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/tax-statutory-filings-to-compliance-the-need-for-a-legal-hold
+    to: bss:term/legal-hold-request
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/tax-statutory-filings-to-compliance-the-need-for-a-legal-hold
+    to: mgmt:term/need-for-a-legal-hold
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/product-succession-and-retirement
+    to: pt:capability/work-planning
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Retiring a product)"
+      note: "Stage 1 before stage 2; the decision reaches planning through Product retirement execution."
+  - from: mgmt:capability/periodic-regulatory-disclosure
+    to: mgmt:capability/outbound-disclosure-compliance-check
+    type: requires
+    props:
+      basis: "mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company point 2; journey map, stages 4 and 5"
+      note: "Precondition 4 (the disclosure has passed the disclosure gate) holds only because it was cleared against obligations, Compliance's half of the gate."
+  - from: mgmt:capability/periodic-regulatory-disclosure
+    to: mgmt:capability/disclosure-policy
+    type: requires
+    props:
+      basis: "mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company points 1 to 3; Management context map, Governance to Existing investor relations"
+      note: "Precondition 4 needs Governance's half of the gate and the policy that says what may leave."
+  - from: mgmt:capability/periodic-regulatory-disclosure
+    to: mgmt:capability/investor-reporting
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Reporting to investors and shareholders, stage 5)"
+      note: "Both are in stage 5; no source makes one wait for the other."
+  - from: mgmt:capability/financial-statement-preparation
+    to: mgmt:capability/periodic-regulatory-disclosure
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Reporting to investors and shareholders, stages 1 and 5)"
+      note: "Order only: stage 1 before stage 5. Not requires: no source says the financial content is the statements."
+  - from: mgmt:capability/periodic-regulatory-disclosure
+    to: mgmt:capability/investor-feedback-handling
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Reporting to investors and shareholders, stages 5 and 6)"
+      note: "Order only: stage 5 before stage 6."

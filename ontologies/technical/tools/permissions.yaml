@@ -204,8 +204,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent acting for the holder, draft a release of a shared framework or component for the Component maintainer to decide on; nothing becomes available to any team.
+  described: true
 - id: tech:permission/component-maintenance-and-release/approve-component-release
   capability: tech:capability/component-maintenance-and-release
   kind: command
@@ -214,8 +214,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person holding the Component maintainer role approve a drafted release so that it may be made available to Product Teams. Never an AI agent.
+  described: true
 - id: tech:permission/component-maintenance-and-release/decline-component-release
   capability: tech:capability/component-maintenance-and-release
   kind: command
@@ -224,8 +224,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person holding the Component maintainer role decline a drafted release so that it is available to no team. Never an AI agent.
+  described: true
 - id: tech:permission/component-maintenance-and-release/publish-component-release
   capability: tech:capability/component-maintenance-and-release
   kind: command
@@ -234,8 +234,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder make an approved release of a shared component available to every Product Team; it changes no product and requires no team to take it.
+  described: true
 - id: tech:permission/component-maintenance-and-release/read-component-release
   capability: tech:capability/component-maintenance-and-release
   kind: query
@@ -244,8 +244,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder see which releases of a shared component are available and which is the latest; no draft and nothing about any product is shown.
+  described: true
 - id: tech:permission/conduct-and-conflict-of-interest-application/read-conduct-code-and-rule
   capability: tech:capability/conduct-and-conflict-of-interest-application
   kind: query
@@ -294,8 +294,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent working for them, put forward off-boarding tools built to Business Support's process for approval; the tools reach no team and touch no customer data by this.
+  described: true
 - id: tech:permission/customer-off-boarding-automation-tooling/approve-off-boarding-tools
   capability: tech:capability/customer-off-boarding-automation-tooling
   kind: command
@@ -304,8 +304,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person approve built off-boarding tools so that Product Teams can obtain and run them on their own products; no AI agent may hold it.
+  described: true
 - id: tech:permission/customer-off-boarding-automation-tooling/decline-off-boarding-tools
   capability: tech:capability/customer-off-boarding-automation-tooling
   kind: command
@@ -314,8 +314,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets a person decline built off-boarding tools so that the build reaches no team; no AI agent may hold it.
+  described: true
 - id: tech:permission/customer-off-boarding-automation-tooling/read-approved-off-boarding-tools
   capability: tech:capability/customer-off-boarding-automation-tooling
   kind: query
@@ -324,8 +324,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder find the approved off-boarding tools and the process they were built to; it runs nothing and shows no customer's data.
+  described: true
 - id: tech:permission/development-planning/propose-development-plan
   capability: tech:capability/development-planning
   kind: command
@@ -624,8 +624,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent working unattended for the Model provider watcher, record that an AI model provider has announced a change to a model or the end of its support.
+  described: true
 - id: tech:permission/model-provider-watch/list-teams-known-to-depend-on-model
   capability: tech:capability/model-provider-watch
   kind: query
@@ -634,8 +634,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder see which teams are known to depend on a model an announcement affects; it shows no product's internals and no personal data.
+  described: true
 - id: tech:permission/model-provider-watch/issue-model-change-notice
   capability: tech:capability/model-provider-watch
   kind: command
@@ -644,8 +644,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent working unattended, tell a team known to depend on a model what the provider announced; it changes nothing in any product.
+  described: true
 - id: tech:permission/model-provider-watch/list-model-change-notices
   capability: tech:capability/model-provider-watch
   kind: query
@@ -654,8 +654,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder see which provider announcements were detected and which notices were given, for the review afterwards or to check what a team was told.
+  described: true
 - id: tech:permission/new-hire-onboarding/record-handover-received
   capability: tech:capability/new-hire-onboarding
   kind: command
@@ -704,8 +704,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record that an innovation a Product Team shared has been received, with the team it came from and in that team's own words.
+  described: true
 - id: tech:permission/product-team-innovation-intake/record-early-generalization-view
   capability: tech:capability/product-team-innovation-intake
   kind: command
@@ -714,8 +714,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record a first judgement of how far a received innovation could be made general; it generalizes nothing and offers nothing to other teams.
+  described: true
 - id: tech:permission/product-team-innovation-intake/read-received-innovation
   capability: tech:capability/product-team-innovation-intake
   kind: query
@@ -724,8 +724,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder read one innovation a Product Team shared, as received, with any first judgement of how general it could become.
+  described: true
 - id: tech:permission/product-team-innovation-intake/list-received-innovations
   capability: tech:capability/product-team-innovation-intake
   kind: query
@@ -734,8 +734,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder see the list of innovations Product Teams have shared and which team each came from.
+  described: true
 - id: tech:permission/profit-share-allocation/read-allocation-status
   capability: tech:capability/profit-share-allocation
   kind: query
@@ -824,8 +824,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder enter in the one register that the Technical Team recommends an item, or that a recommendation is confirmed, changed or withdrawn. No personal data.
+  described: true
 - id: tech:permission/recommendation-and-adoption-register/record-adoption
   capability: tech:capability/recommendation-and-adoption-register
   kind: command
@@ -834,8 +834,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder record that a team has adopted a recommended item. It names the team, never a person, and asks nothing of the team.
+  described: true
 - id: tech:permission/recommendation-and-adoption-register/list-adopting-teams
   capability: tech:capability/recommendation-and-adoption-register
   kind: query
@@ -844,8 +844,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder see which teams the register shows as having adopted a recommended item, in order to reach them.
+  described: true
 - id: tech:permission/recommendation-and-adoption-register/read-register-entry
   capability: tech:capability/recommendation-and-adoption-register
   kind: query
@@ -854,8 +854,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder see whether the Technical Team recommends an item, the standing of that recommendation and the teams recorded as having adopted it.
+  described: true
 - id: tech:permission/recommendation-and-adoption-register/dispose-register-entry
   capability: tech:capability/recommendation-and-adoption-register
   kind: command
@@ -864,8 +864,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the holder dispose of a register entry when the retention schedule allows it and no legal hold covers it. Never an AI agent.
+  described: true
 - id: tech:permission/research-partnership-coordination/record-research-partnership
   capability: tech:capability/research-partnership-coordination
   kind: command
