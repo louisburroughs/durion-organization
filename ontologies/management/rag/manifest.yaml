@@ -69,16 +69,17 @@ sources:
       Founders Agreement. Differs from the C-Corp playbook on Positivity, the founder split,
       vesting and the board (see governance/README.md).
   - id: mgmt:rag/c-corp-strategy-playbook
-    title: "Durion Solutions, Inc.: Clean-Slate Delaware C Corporation Playbook (rev 2, draft)"
+    title: "Delaware C corporation: formation notes (from the C-corp strategy playbook rev 2, draft)"
     kind: other
-    path: ../../../governance/Durion_C_Corp_Strategy_Playbook_rev2_Durion_owns_IP.docx.md
+    path: ../../../governance/c-corp-formation-notes.md
     area: strategy-and-governance
     owner: TBD
     licence: Internal Durion document
     reviewed: 2026-12-06
     notes: >-
-      Draft, revised 17 November 2026; general guidance, not legal or tax advice (it says so
-      itself). Delaware C corporation that owns all of the Positivity IP; capitalization and a
+      The non-personal points of a draft playbook (revised 17 November 2026; general guidance,
+      not legal or tax advice). The playbook was removed and purged from the repository
+      history on 6 December 2026 because it held personal data (founders' names and holdings). Delaware C corporation that owns all of the Positivity IP; capitalization and a
       priced round, QSBS (US federal, IRC 1202), IP transfer, Delaware franchise tax, and
       registration in South Carolina. Figures are planning assumptions to confirm with counsel.
   - id: mgmt:rag/startup-expenses-estimate

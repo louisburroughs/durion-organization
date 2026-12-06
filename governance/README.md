@@ -12,11 +12,11 @@ The company's own founding and planning documents. **Every document here is a dr
 | --- | --- | --- |
 | [Company Charter](<Durion Software Solutions — Company Charter.md>) | Vision, mission, business model ("Find → Research → Modernize → Replace"), market and product strategy, ownership, capital, governance, management, IP, data and AI, profits, exit | `mgmt:rag/company-charter` |
 | [Founders Questionnaire](<Durion Software Solutions — Founders Questionnaire.md>) | The founders' answers on ownership, structure, decision rights, vesting, time, departure, IP, products, financing and the Founders Agreement | `mgmt:rag/founders-questionnaire` |
-| [C-Corp Strategy Playbook (rev 2)](Durion_C_Corp_Strategy_Playbook_rev2_Durion_owns_IP.docx.md) | Plan to form a Delaware C corporation that owns all of the Positivity IP: capitalization, the priced round, QSBS, IP transfer, formation steps (revised 17 November 2026) | `mgmt:rag/c-corp-strategy-playbook` |
+| [C corporation formation notes](c-corp-formation-notes.md) | The non-personal points of the C-corp strategy playbook (rev 2, 17 November 2026): why a C corporation (QSBS), the capital plan, formation steps, Delaware franchise tax and open items. The playbook itself was removed on 6 December 2026, and purged from the repository history, because it held personal data | `mgmt:rag/c-corp-strategy-playbook` |
 | [Startup expenses](durion-startup-expenses.md) | Planning estimate of one-time formation and launch costs and six months of operating overhead | `mgmt:rag/startup-expenses-estimate` |
 | [Session handoff](durion-organization-handoff.md) | Notes from an earlier claude.ai working session (3 December 2026). It is a history of this repository, not a company document; where it and the repository disagree, the repository wins | — |
 
-The playbook is general guidance, not legal or tax advice, as it says itself. The figures in the playbook and the expenses estimate are planning placeholders.
+The playbook was general guidance, not legal or tax advice, as it said itself. The figures in the formation notes and the expenses estimate are planning placeholders.
 
 ## Where the drafts disagreed
 
@@ -32,4 +32,4 @@ The drafts disagreed with each other and with the repository on seven points. Th
 | Services revenue | **No conflict: a preference** for owning products. Services revenue is allowed. |
 | Jurisdiction and location | Delaware C corporation, **registered in South Carolina**. |
 
-The documents themselves are unchanged. Where one says otherwise, the decision above holds.
+The documents themselves are unchanged, except that the playbook was replaced by the formation notes. Where one says otherwise, the decision above holds.
