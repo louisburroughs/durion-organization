@@ -66,6 +66,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Exit feedback collection](exit-feedback-collection.feature) | 5 scenarios. | draft |
 | [Finance system configuration](finance-system-configuration.feature) | 5 scenarios. | draft |
 | [Financial fraud controls](financial-fraud-controls.feature) | 5 scenarios. | draft |
+| [Financial fraud investigation](financial-fraud-investigation.feature) | 5 scenarios. | draft |
 | [Financial statement preparation](financial-statement-preparation.feature) | 5 scenarios. | draft |
 | [Fixed-asset accounting](fixed-asset-accounting.feature) | 5 scenarios. | draft |
 | [Funding envelope accounting](funding-envelope-accounting.feature) | 5 scenarios. | draft |

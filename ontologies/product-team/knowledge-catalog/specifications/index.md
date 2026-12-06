@@ -23,6 +23,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Customer analysis](customer-analysis.feature) | 4 scenarios. | draft |
 | [Customer contract register](customer-contract-register.feature) | 5 scenarios. | draft |
 | [Customer discovery research](customer-discovery-research.feature) | 4 scenarios. | draft |
+| [Customer dispute referral](customer-dispute-referral.feature) | 5 scenarios. | draft |
 | [Customer environment and data migration](customer-environment-and-data-migration.feature) | 4 scenarios. | draft |
 | [Customer environment closure](customer-environment-closure.feature) | 5 scenarios. | draft |
 | [Customer off-boarding](customer-off-boarding.feature) | 5 scenarios. | draft |

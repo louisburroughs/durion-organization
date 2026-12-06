@@ -67,6 +67,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Exit feedback collection](exit-feedback-collection.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Finance system configuration](finance-system-configuration.md) | Configures the corporation's finance system and looks after the data in it, on the platform administered in Workplace technology & support. | draft |
 | [Financial fraud controls](financial-fraud-controls.md) | Operates the controls that prevent and detect financial fraud in payments, expenses, cards, billing and the books, under Compliance's fraud-prevention strategy. | draft |
+| [Financial fraud investigation](financial-fraud-investigation.md) | Investigates suspected financial fraud, establishes the facts and the loss, and reports the findings to those who must act on them. | draft |
 | [Financial statement preparation](financial-statement-preparation.md) | Produces the company's financial statements and supports their audit by external auditors. | draft |
 | [Fixed-asset accounting](fixed-asset-accounting.md) | Keeps the financial register of the corporation's assets and records their acquisition, depreciation, capitalisation and disposal in the books. | draft |
 | [Funding envelope accounting](funding-envelope-accounting.md) | Tracks each product's and team's spending and results against its funding envelope in the books, giving capital planning and investor reporting the use of capital and returns. | draft |
@@ -140,6 +141,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Signing authority register](signing-authority-register.md) | Maintains the list of who may sign for or bind the company, including the bank mandate, and keeps it current as people and roles change. | draft |
 | [Sourcing strategy and spend overview](sourcing-strategy-and-spend-overview.md) | Sets how the corporation approaches its buying categories and keeps a company-wide view of what is spent with which vendors. | draft |
 | [Strategic theme setting](strategic-theme-setting.md) | Sets the corporate themes and goals that the product portfolio and capital follow. | draft |
+| [Claim pursuit](supplier-claim-pursuit.md) | Pursues the corporation's claims against suppliers and any other party that has failed to meet what it owes the corporation. | draft |
 | [Supplier invoice processing](supplier-invoice-processing.md) | Receives supplier invoices and matches them to the purchases they belong to before payment. | draft |
 | [Supplier payment](supplier-payment.md) | Pays suppliers for the corporation's own purchases within the scheduled payment runs and records every payment. | draft |
 | [Supplier risk and exit planning](supplier-risk-and-exit-planning.md) | Assesses the risk of losing a vendor the corporation or every product depends on, and prepares how Durion would leave or replace it. | draft |

@@ -45,6 +45,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Legal constraint explanation](legal-constraint-explanation.md) | Explains to a team which legal constraints apply to what it wants to do, and why. | draft |
 | [Legal hold handling](legal-hold-handling.md) | Receives legal hold requests, sets what each hold covers across everything Durion holds, tells whoever holds the records to suspend their disposal, and lifts the hold when the matter ends. | draft |
 | [Legal obligation tracking](legal-obligation-tracking.md) | Keeps a current view of the legal obligations that bind Durion and exchanges it with the Management Team's compliance owner. | draft |
+| [Licence clearance recording](licence-clearance-recording.md) | Keeps the record of licence advice given on third-party and open-source components, so a team can show later how a component was cleared. | draft |
 | [Market and competitor research methods](market-and-competitor-research-methods.md) | Provides methods teams use to size a market and to analyse competitors and substitute products for their own product. | draft |
 | [Conflict coaching suitability check](mediation-suitability-screening.md) | Checks, before and during conflict coaching, whether the matter is a disagreement that coaching and advice can help with, or a conduct or wage complaint that belongs to Human Resources (or to Governance when it is about a Management... | draft |
 | [Member departure handover](member-departure-handover.md) | Reallocating a departing or long-absent member's responsibilities and commitments among the remaining members, planning cover for a long absence and handing over the work in progress. | draft |
@@ -102,6 +103,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [TMLU negotiation](tmlu-negotiation.md) | Negotiating each member's Team Member Letter of Understanding (TMLU) with the rest of the team. | draft |
 | [TMLU procedure guidance](tmlu-procedure-guidance.md) | Explains the Management Team's TMLU procedures to teams and helps them apply them. | draft |
 | [TMLU record keeping](tmlu-record-keeping.md) | Keeping the Business Support Team's own TMLU records, outside this repository, and carrying out the retention rules and legal holds that apply to them. | draft |
+| [TMLU review](tmlu-review.md) | Reviewing each Business Support Team member's TMLU commitments periodically and renegotiating those that no longer fit (graph description). | draft |
 | [Trade compliance advice](trade-compliance-advice.md) | Advises the Management Team's compliance owner and Product Teams on the sanctions and export-control constraints that apply, including how a team classifies its own product. | draft |
 | [Unresolved issue handover](unresolved-issue-handover.md) | Passes a collective issue that the people could not settle with conflict coaching on to consensus facilitation, without passing on what was said. | draft |
 | [Vacancy definition](vacancy-definition.md) | Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |
