@@ -117,6 +117,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/talent-pathway-steward
+- id: tech:access/agent-action-trail-tooling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/agent-action-trail-tooling/propose-agent-action-trail-tooling
+  - tech:permission/agent-action-trail-tooling/approve-agent-action-trail-tooling
+  - tech:permission/agent-action-trail-tooling/decline-agent-action-trail-tooling
+  - tech:permission/agent-action-trail-tooling/read-agent-action-trail-tooling
+  basis: owned_by
+  roles:
+  - tech:role/agent-tooling-engineer
 - id: tech:access/agent-evaluation-tooling-approval
   label: Approving agent evaluation tooling
   description: Approve or decline built evaluation tooling before any team relies on it.
@@ -158,6 +170,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/agent-tooling-engineer
+- id: tech:access/agent-led-domain-research
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/agent-led-domain-research/propose-domain-research-method
+  - tech:permission/agent-led-domain-research/approve-domain-research-method
+  - tech:permission/agent-led-domain-research/decline-domain-research-method
+  - tech:permission/agent-led-domain-research/read-domain-research-method
+  basis: owned_by
+  roles:
+  - tech:role/agent-methods-engineer
 - id: tech:access/agent-requirement-check-drafting
   label: Help define testable AI agent requirements
   description: Contribute the testable form of approved AI agent requirements to a drafted definition, and see confirmed definitions.
@@ -190,6 +214,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/tmlu-steward
+- id: tech:access/ambiguity-detection
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/ambiguity-detection/propose-ambiguity-detection-method
+  - tech:permission/ambiguity-detection/approve-ambiguity-detection-method
+  - tech:permission/ambiguity-detection/decline-ambiguity-detection-method
+  - tech:permission/ambiguity-detection/read-ambiguity-detection-method
+  basis: owned_by
+  roles:
+  - tech:role/agent-methods-engineer
 - id: tech:access/api-contract-tooling-inputs-view
   label: See the generator inputs on offer
   description: See which releases of the OpenAPI generation and permissions file tooling exist, to build the MCP generators on them.
@@ -246,6 +282,19 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/talent-pathway-steward
+- id: tech:access/architecture-demonstration
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/architecture-demonstration/record-demonstration-aim
+  - tech:permission/architecture-demonstration/propose-demonstration
+  - tech:permission/architecture-demonstration/approve-demonstration
+  - tech:permission/architecture-demonstration/decline-demonstration
+  - tech:permission/architecture-demonstration/list-demonstrations
+  basis: owned_by
+  roles:
+  - tech:role/reference-architect
 - id: tech:access/assess-a-persons-capabilities
   label: Assess a person's capabilities
   description: Check that a person can be assessed, record prepared evidence, record the assessment and read it.
@@ -516,6 +565,17 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/ontology-methodologist
+- id: tech:access/contract-compatibility-checking
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/contract-compatibility-checking/publish-compatibility-check
+  - tech:permission/contract-compatibility-checking/check-contract-versions
+  - tech:permission/contract-compatibility-checking/list-compatibility-check-releases
+  basis: owned_by
+  roles:
+  - tech:role/api-contract-steward
 - id: tech:access/contract-method-tooling-alignment
   label: Align contract tooling with the contract method
   description: Contribute what contract tooling needs to read in a contract and read the approved contract method, so documentation and compatibility tooling work from the same form.
@@ -894,6 +954,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/reliability-practice-engineer
+- id: tech:access/innovation-adoption-register
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/innovation-adoption-register/hand-over-recommendation
+  - tech:permission/innovation-adoption-register/hand-over-adoption
+  - tech:permission/innovation-adoption-register/check-report-status
+  basis: owned_by
+  roles:
+  - tech:role/innovation-disseminator
 - id: tech:access/judged-trial-reading
   label: See judged transfer trials
   description: See how a migration method has been tried, for documenting portability patterns for other teams.
@@ -1440,6 +1511,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/ontology-methodologist
+- id: tech:access/ontology-practice-assessment
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/ontology-practice-assessment/list-assessment-inputs
+  - tech:permission/ontology-practice-assessment/propose-assessment
+  - tech:permission/ontology-practice-assessment/approve-assessment
+  - tech:permission/ontology-practice-assessment/decline-assessment
+  - tech:permission/ontology-practice-assessment/read-assessment
+  basis: owned_by
+  roles:
+  - tech:role/ontology-methodologist
 - id: tech:access/ontology-validation-tooling-browsing
   label: Finding offered ontology validation tooling
   description: See which coverage tooling the Technical Team offers, to run it on the team's own ontology.
@@ -1911,6 +1995,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/sandbox-steward
+- id: tech:access/security-policy-incorporation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/security-policy-incorporation/propose-security-policy-incorporation
+  - tech:permission/security-policy-incorporation/approve-security-policy-incorporation
+  - tech:permission/security-policy-incorporation/decline-security-policy-incorporation
+  - tech:permission/security-policy-incorporation/read-security-policy-incorporation
+  basis: owned_by
+  roles:
+  - tech:role/standards-proposer
 - id: tech:access/see-and-suggest-pairings
   label: See and suggest mentor pairings
   description: Read who mentors whom; the Capability assessor may also suggest a pairing from the development plan.
@@ -1939,6 +2035,18 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/mentor
+- id: tech:access/semantic-model-registration
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/semantic-model-registration/record-model-registration
+  - tech:permission/semantic-model-registration/record-building-team-referral
+  - tech:permission/semantic-model-registration/request-entry-check
+  - tech:permission/semantic-model-registration/read-registry-entry
+  basis: owned_by
+  roles:
+  - tech:role/semantic-registry-curator
 - id: tech:access/shared-model-adoption-help
   label: Helping teams find and adopt shared models
   description: Searching the registry for a team, recording adoption help and referrals to governing teams, handing difficult cases to a person and reviewing what the agent recorded.

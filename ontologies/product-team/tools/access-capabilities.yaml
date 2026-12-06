@@ -1357,6 +1357,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/education-content-author
+- id: pt:access/help-content-currency
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/help-content-currency/check-content-currency
+  - pt:permission/help-content-currency/list-lagging-content
+  - pt:permission/help-content-currency/propose-content-update
+  - pt:permission/help-content-currency/approve-content-update
+  basis: owned_by
+  roles:
+  - pt:role/education-content-author
 - id: pt:access/help-content-launch-readiness
   label: Checking help content readiness for a launch
   description: See whether the help content for a release being launched has been approved, as part of the launch readiness check. A caller from the Go-to-Market domain of the same team; no graph edge links the role to this capability.

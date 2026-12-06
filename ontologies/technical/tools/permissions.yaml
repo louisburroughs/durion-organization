@@ -206,6 +206,46 @@ permissions:
   ai_agent: unattended
   description: Read the published advancement and transfer criteria and paths; no draft and nothing about any member.
   described: true
+- id: tech:permission/agent-action-trail-tooling/propose-agent-action-trail-tooling
+  capability: tech:capability/agent-action-trail-tooling
+  kind: command
+  operations:
+  - tech:operation/agent-action-trail-tooling/propose-agent-action-trail-tooling
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/agent-action-trail-tooling/approve-agent-action-trail-tooling
+  capability: tech:capability/agent-action-trail-tooling
+  kind: command
+  operations:
+  - tech:operation/agent-action-trail-tooling/approve-agent-action-trail-tooling
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/agent-action-trail-tooling/decline-agent-action-trail-tooling
+  capability: tech:capability/agent-action-trail-tooling
+  kind: command
+  operations:
+  - tech:operation/agent-action-trail-tooling/decline-agent-action-trail-tooling
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/agent-action-trail-tooling/read-agent-action-trail-tooling
+  capability: tech:capability/agent-action-trail-tooling
+  kind: query
+  operations:
+  - tech:operation/agent-action-trail-tooling/read-agent-action-trail-tooling
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/agent-evaluation-tooling/propose-agent-evaluation-tooling
   capability: tech:capability/agent-evaluation-tooling
   kind: command
@@ -276,6 +316,46 @@ permissions:
   ai_agent: with_person
   description: See how a candidate agent framework or automation tool was judged and why.
   described: true
+- id: tech:permission/agent-led-domain-research/propose-domain-research-method
+  capability: tech:capability/agent-led-domain-research
+  kind: command
+  operations:
+  - tech:operation/agent-led-domain-research/propose-domain-research-method
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/agent-led-domain-research/approve-domain-research-method
+  capability: tech:capability/agent-led-domain-research
+  kind: command
+  operations:
+  - tech:operation/agent-led-domain-research/approve-domain-research-method
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/agent-led-domain-research/decline-domain-research-method
+  capability: tech:capability/agent-led-domain-research
+  kind: command
+  operations:
+  - tech:operation/agent-led-domain-research/decline-domain-research-method
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/agent-led-domain-research/read-domain-research-method
+  capability: tech:capability/agent-led-domain-research
+  kind: query
+  operations:
+  - tech:operation/agent-led-domain-research/read-domain-research-method
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/agent-tooling-from-methods/record-method-selection
   capability: tech:capability/agent-tooling-from-methods
   kind: command
@@ -326,6 +406,96 @@ permissions:
   ai_agent: with_person
   description: Read the approved tooling for a method and which method it implements.
   described: true
+- id: tech:permission/ambiguity-detection/propose-ambiguity-detection-method
+  capability: tech:capability/ambiguity-detection
+  kind: command
+  operations:
+  - tech:operation/ambiguity-detection/propose-ambiguity-detection-method
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/ambiguity-detection/approve-ambiguity-detection-method
+  capability: tech:capability/ambiguity-detection
+  kind: command
+  operations:
+  - tech:operation/ambiguity-detection/approve-ambiguity-detection-method
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/ambiguity-detection/decline-ambiguity-detection-method
+  capability: tech:capability/ambiguity-detection
+  kind: command
+  operations:
+  - tech:operation/ambiguity-detection/decline-ambiguity-detection-method
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/ambiguity-detection/read-ambiguity-detection-method
+  capability: tech:capability/ambiguity-detection
+  kind: query
+  operations:
+  - tech:operation/ambiguity-detection/read-ambiguity-detection-method
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/architecture-demonstration/record-demonstration-aim
+  capability: tech:capability/architecture-demonstration
+  kind: command
+  operations:
+  - tech:operation/architecture-demonstration/record-demonstration-aim
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/architecture-demonstration/propose-demonstration
+  capability: tech:capability/architecture-demonstration
+  kind: command
+  operations:
+  - tech:operation/architecture-demonstration/propose-demonstration
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/architecture-demonstration/approve-demonstration
+  capability: tech:capability/architecture-demonstration
+  kind: command
+  operations:
+  - tech:operation/architecture-demonstration/approve-demonstration
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/architecture-demonstration/decline-demonstration
+  capability: tech:capability/architecture-demonstration
+  kind: command
+  operations:
+  - tech:operation/architecture-demonstration/decline-demonstration
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/architecture-demonstration/list-demonstrations
+  capability: tech:capability/architecture-demonstration
+  kind: query
+  operations:
+  - tech:operation/architecture-demonstration/list-demonstrations
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/billing-service-sourcing/check-billing-service-candidates
   capability: tech:capability/billing-service-sourcing
   kind: query
@@ -776,6 +946,36 @@ permissions:
   ai_agent: none
   description: See, for one matter the team is deciding, which members have declared an interest and which have stood aside. Personal data. Closed to AI agents.
   described: true
+- id: tech:permission/contract-compatibility-checking/publish-compatibility-check
+  capability: tech:capability/contract-compatibility-checking
+  kind: command
+  operations:
+  - tech:operation/contract-compatibility-checking/publish-compatibility-check
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/contract-compatibility-checking/check-contract-versions
+  capability: tech:capability/contract-compatibility-checking
+  kind: query
+  operations:
+  - tech:operation/contract-compatibility-checking/check-contract-versions
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/contract-compatibility-checking/list-compatibility-check-releases
+  capability: tech:capability/contract-compatibility-checking
+  kind: query
+  operations:
+  - tech:operation/contract-compatibility-checking/list-compatibility-check-releases
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/cross-context-validation/propose-validation-result
   capability: tech:capability/cross-context-validation
   kind: command
@@ -1316,6 +1516,36 @@ permissions:
   ai_agent: with_person
   description: See which incident handling and post-incident review practices are offered to Product Teams; shows no drafts and nothing about any product's incidents.
   described: true
+- id: tech:permission/innovation-adoption-register/hand-over-recommendation
+  capability: tech:capability/innovation-adoption-register
+  kind: command
+  operations:
+  - tech:operation/innovation-adoption-register/hand-over-recommendation
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/innovation-adoption-register/hand-over-adoption
+  capability: tech:capability/innovation-adoption-register
+  kind: command
+  operations:
+  - tech:operation/innovation-adoption-register/hand-over-adoption
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/innovation-adoption-register/check-report-status
+  capability: tech:capability/innovation-adoption-register
+  kind: query
+  operations:
+  - tech:operation/innovation-adoption-register/check-report-status
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/innovation-packaging/propose-package
   capability: tech:capability/innovation-packaging
   kind: command
@@ -2166,6 +2396,56 @@ permissions:
   ai_agent: with_person
   description: Read a coaching engagement record and the method lessons drawn from it.
   described: true
+- id: tech:permission/ontology-practice-assessment/list-assessment-inputs
+  capability: tech:capability/ontology-practice-assessment
+  kind: query
+  operations:
+  - tech:operation/ontology-practice-assessment/list-assessment-inputs
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/ontology-practice-assessment/propose-assessment
+  capability: tech:capability/ontology-practice-assessment
+  kind: command
+  operations:
+  - tech:operation/ontology-practice-assessment/propose-assessment
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/ontology-practice-assessment/approve-assessment
+  capability: tech:capability/ontology-practice-assessment
+  kind: command
+  operations:
+  - tech:operation/ontology-practice-assessment/approve-assessment
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/ontology-practice-assessment/decline-assessment
+  capability: tech:capability/ontology-practice-assessment
+  kind: command
+  operations:
+  - tech:operation/ontology-practice-assessment/decline-assessment
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/ontology-practice-assessment/read-assessment
+  capability: tech:capability/ontology-practice-assessment
+  kind: query
+  operations:
+  - tech:operation/ontology-practice-assessment/read-assessment
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: tech:permission/openapi-specification-generation/publish-openapi-generation-tooling
   capability: tech:capability/openapi-specification-generation
   kind: command
@@ -2956,6 +3236,86 @@ permissions:
   ai_agent: unattended
   description: See whether the sandbox for a stated need, or the lab environment for a person being onboarded, is ready or what it is waiting for; changes nothing.
   described: true
+- id: tech:permission/security-policy-incorporation/propose-security-policy-incorporation
+  capability: tech:capability/security-policy-incorporation
+  kind: command
+  operations:
+  - tech:operation/security-policy-incorporation/propose-security-policy-incorporation
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/security-policy-incorporation/approve-security-policy-incorporation
+  capability: tech:capability/security-policy-incorporation
+  kind: command
+  operations:
+  - tech:operation/security-policy-incorporation/approve-security-policy-incorporation
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/security-policy-incorporation/decline-security-policy-incorporation
+  capability: tech:capability/security-policy-incorporation
+  kind: command
+  operations:
+  - tech:operation/security-policy-incorporation/decline-security-policy-incorporation
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/security-policy-incorporation/read-security-policy-incorporation
+  capability: tech:capability/security-policy-incorporation
+  kind: query
+  operations:
+  - tech:operation/security-policy-incorporation/read-security-policy-incorporation
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/semantic-model-registration/record-model-registration
+  capability: tech:capability/semantic-model-registration
+  kind: command
+  operations:
+  - tech:operation/semantic-model-registration/record-model-registration
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/semantic-model-registration/record-building-team-referral
+  capability: tech:capability/semantic-model-registration
+  kind: command
+  operations:
+  - tech:operation/semantic-model-registration/record-building-team-referral
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/semantic-model-registration/request-entry-check
+  capability: tech:capability/semantic-model-registration
+  kind: command
+  operations:
+  - tech:operation/semantic-model-registration/request-entry-check
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/semantic-model-registration/read-registry-entry
+  capability: tech:capability/semantic-model-registration
+  kind: query
+  operations:
+  - tech:operation/semantic-model-registration/read-registry-entry
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/shared-model-adoption-support/record-candidate-models
   capability: tech:capability/shared-model-adoption-support
   kind: command

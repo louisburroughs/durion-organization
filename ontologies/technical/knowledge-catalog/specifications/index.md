@@ -11,6 +11,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [ADR and DDR practice](adr-and-ddr-practice.feature) | 4 scenarios. | draft |
 | [Advancement and transfer reporting](advancement-and-transfer-reporting.feature) | 5 scenarios. | draft |
 | [Advancement criteria definition](advancement-criteria-definition.feature) | 5 scenarios. | draft |
+| [Agent action observability](agent-action-observability.feature) | 5 scenarios. | draft |
 | [Agent action trail tooling](agent-action-trail-tooling.feature) | 5 scenarios. | draft |
 | [Agent evaluation tooling](agent-evaluation-tooling.feature) | 5 scenarios. | draft |
 | [Agent framework evaluation](agent-framework-evaluation.feature) | 5 scenarios. | draft |
@@ -18,6 +19,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Agent tooling from methods](agent-tooling-from-methods.feature) | 5 scenarios. | draft |
 | [AI-assisted interview method](ai-assisted-interview-method.feature) | 5 scenarios. | draft |
 | [Ambiguity detection](ambiguity-detection.feature) | 5 scenarios. | draft |
+| [API documentation standards](api-documentation-standards.feature) | 4 scenarios. | draft |
 | [Architecture demonstration](architecture-demonstration.feature) | 5 scenarios. | draft |
 | [Billing service sourcing](billing-service-sourcing.feature) | 5 scenarios. | draft |
 | [Build-or-buy evaluation](build-or-buy-evaluation.feature) | 4 scenarios. | draft |
@@ -37,6 +39,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Dependency watch tooling](dependency-watch-tooling.feature) | 4 scenarios. | draft |
 | [Design method guidance](design-method-guidance.feature) | 4 scenarios. | draft |
 | [Development planning](development-planning.feature) | 5 scenarios. | draft |
+| [Documentation and permissions checks](documentation-and-permissions-checks.feature) | 5 scenarios. | draft |
 | [Domain modeling and context mapping method](domain-modeling-and-context-mapping-method.feature) | 5 scenarios. | draft |
 | [Emergency referral and response](emergency-referral-and-response.feature) | 5 scenarios. | draft |
 | [Escalation to Management](escalation-to-management.feature) | 4 scenarios. | draft |
@@ -67,14 +70,17 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Ontology check integration](ontology-check-integration.feature) | 5 scenarios. | draft |
 | [Ontology consistency checking](ontology-consistency-checking.feature) | 5 scenarios. | draft |
 | [Ontology coverage measurement](ontology-coverage-measurement.feature) | 5 scenarios. | draft |
+| [Ontology freshness measurement](ontology-freshness-measurement.feature) | 5 scenarios. | draft |
 | [Ontology method coaching](ontology-method-coaching.feature) | 5 scenarios. | draft |
 | [Ontology practice assessment](ontology-practice-assessment.feature) | 4 scenarios. | draft |
 | [OpenAPI specification generation](openapi-specification-generation.feature) | 5 scenarios. | draft |
 | [Pattern catalog curation](pattern-catalog-curation.feature) | 5 scenarios. | draft |
 | [Permissions file tooling](permissions-file-tooling.feature) | 5 scenarios. | draft |
 | [Pipeline ontology checks](pipeline-ontology-checks.feature) | 5 scenarios. | draft |
+| [Pipeline tooling provision](pipeline-tooling-provision.feature) | 5 scenarios. | draft |
 | [Portability pattern capture](portability-pattern-capture.feature) | 5 scenarios. | draft |
 | [Practical experimentation](practical-experimentation.feature) | 4 scenarios. | draft |
+| [Practitioner observation method](practitioner-observation-method.feature) | 5 scenarios. | draft |
 | [Practitioner research safeguards](practitioner-research-safeguards.feature) | 5 scenarios. | draft |
 | [Product Team innovation intake](product-team-innovation-intake.feature) | 5 scenarios. | draft |
 | [Profit-share allocation](profit-share-allocation.feature) | 5 scenarios. | draft |
@@ -97,6 +103,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Standard billing integration](standard-billing-integration.feature) | 5 scenarios. | draft |
 | [Standards check definition](standards-check-definition.feature) | 4 scenarios. | draft |
 | [Standards exception advice](standards-exception-advice.feature) | 4 scenarios. | draft |
+| [Standards proposal drafting](standards-proposal-drafting.feature) | 5 scenarios. | draft |
 | [Story-to-capability decomposition method](story-to-capability-decomposition-method.feature) | 4 scenarios. | draft |
 | [Team decision record keeping](team-decision-record-keeping.feature) | 4 scenarios. | draft |
 | [Team risk reporting](team-risk-reporting.feature) | 5 scenarios. | draft |
@@ -109,6 +116,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [TMLU negotiation](tmlu-negotiation.feature) | 3 scenarios. | draft |
 | [TMLU record keeping](tmlu-record-keeping.feature) | 5 scenarios. | draft |
 | [TMLU review](tmlu-review.feature) | 4 scenarios. | draft |
+| [Tool-catalog refresh in pipelines](tool-catalog-refresh-in-pipelines.feature) | 4 scenarios. | draft |
 | [Tooling needs gathering](tooling-needs-gathering.feature) | 4 scenarios. | draft |
 | [Transfer candidate availability](transfer-candidate-availability.feature) | 5 scenarios. | draft |
 | [Vendor and licence assessment](vendor-and-licence-assessment.feature) | 5 scenarios. | draft |

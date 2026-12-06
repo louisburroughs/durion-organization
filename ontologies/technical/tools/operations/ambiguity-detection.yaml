@@ -1,0 +1,206 @@
+# Tool design for the capability "Ambiguity detection". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/ambiguity-detection, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/domain-agent-method-release, stage 3, and the capability contract only.
+# Kept visible: no operation here resolves an ambiguity or a conflict in a team's ontology, decides meaning,
+# runs a domain agent for a team or requires a team to apply the method.
+
+id: "tech:tools/operations/ambiguity-detection"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/ambiguity-detection"
+contract: "tech:catalog/contract/ambiguity-detection"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/ambiguity-detection/propose-ambiguity-detection-method"
+    purpose: "Draft a version of the method by which domain agents find ambiguous or conflicting terms and rules and raise them as open questions, and put it forward for approval."
+    kind: command
+    when_to_use: >-
+      Use it when domain agents need a new or revised way to find ambiguities, once the
+      knowledge-engineering method it follows is available. An AI agent may draft the version;
+      it goes nowhere until the Agent methods engineer approves it.
+    when_not_to_use: >-
+      Never use it to find or resolve ambiguities in a Product Team's own ontology: the team's agents
+      do that under the approved method. Do not draft on invented criteria while none are written.
+    inputs:
+      - fact: "The knowledge-engineering method"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+      - fact: "The criteria for ambiguous or conflicting terms and rules"
+        from: "tech:role/ontology-methodologist"
+        personal_data: false
+        required: always
+        note: "No criteria are written (contract open question 1)."
+      - fact: "The need for a new or revised method"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "From a Product Team, Knowledge Engineering or the Technical Team's experiments; no context-map row carries a Product Team's need (contract open question 3)."
+    outputs:
+      - fact: "A drafted ambiguity-detection method version, awaiting approval"
+        to: "tech:role/agent-methods-engineer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "tech.not-ready.knowledge-engineering-method-not-available"
+      - "tech.undecided.ambiguity-criteria-not-defined"
+      - "tech.declined.outside-ambiguity-detection"
+    permission: "tech:permission/ambiguity-detection/propose-ambiguity-detection-method"
+    callers:
+      roles:
+        - "tech:role/agent-methods-engineer"
+        - "tech:role/ontology-methodologist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/agent-methods-engineer"
+      moment: before_effect
+      what_is_approved: "That the drafted version raises ambiguities and conflicts as open questions, picks no winner and leaves meaning to human stewards."
+    open: true
+    open_note: "Contract open questions 1 and 3: no criteria for ambiguity are written, and no context-map row carries a Product Team's need into Domain agent methods."
+
+  - id: "tech:operation/ambiguity-detection/approve-ambiguity-detection-method"
+    purpose: "Approve a drafted version of the ambiguity-detection method so that it is available to Product Teams."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Agent methods engineer role has checked the drafted version
+      and finds that it raises ambiguities and conflicts as open questions, picks no winner, fills no gap
+      and leaves every decision of meaning to human stewards.
+    when_not_to_use: >-
+      Never called by an AI agent. It resolves no ambiguity in any team's ontology and requires no team
+      to apply the method. Do not describe the version as tested while no test is defined.
+    inputs:
+      - fact: "A drafted ambiguity-detection method version, awaiting approval"
+        from: "tech:subdomain/domain-agent-methods"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline"
+        from: "tech:role/agent-methods-engineer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved ambiguity-detection method"
+        to: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [5, 6]
+    errors:
+      - "tech.not-found.ambiguity-detection-method-not-found"
+      - "tech.undecided.ambiguity-detection-check-not-defined"
+    permission: "tech:permission/ambiguity-detection/approve-ambiguity-detection-method"
+    callers:
+      roles:
+        - "tech:role/agent-methods-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/agent-methods-engineer"
+      moment: before_effect
+      what_is_approved: "That the drafted version may be made available to Product Teams."
+    open: true
+    open_note: "Contract open questions 2, 4 and 6: no test for missed ambiguities is defined, whether the Agent methods engineer approves alone is not recorded, and the route of publication through Packaging & dissemination has no row."
+
+  - id: "tech:operation/ambiguity-detection/decline-ambiguity-detection-method"
+    purpose: "Decline a drafted version that lets an agent resolve an ambiguity, pick a winner or fill a gap, so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Agent methods engineer role finds the drafted version lets an
+      agent choose a meaning, settle a cross-team conflict or fill a gap with a plausible rule.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no version approved earlier.
+    inputs:
+      - fact: "A drafted ambiguity-detection method version, awaiting approval"
+        from: "tech:subdomain/domain-agent-methods"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline"
+        from: "tech:role/agent-methods-engineer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That no version stands"
+        to: "tech:role/agent-methods-engineer"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [5]
+    errors:
+      - "tech.not-found.ambiguity-detection-method-not-found"
+      - "tech.declined.ambiguity-detection-method-not-accepted"
+    permission: "tech:permission/ambiguity-detection/decline-ambiguity-detection-method"
+    callers:
+      roles:
+        - "tech:role/agent-methods-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/agent-methods-engineer"
+      moment: before_effect
+      what_is_approved: "That the drafted version does not stand."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/ambiguity-detection/read-ambiguity-detection-method"
+    purpose: "Read the approved ambiguity-detection method a Product Team may apply to its own ontology work."
+    kind: query
+    when_to_use: >-
+      Use it when a Product Team wants the approved method its domain agents follow in raising
+      ambiguities and conflicts as open questions, or when Automation & agent tooling builds tooling from it.
+    when_not_to_use: >-
+      It never returns a drafted version as approved. Reading it obliges no team to apply it.
+    inputs:
+      - fact: "The approved ambiguity-detection method"
+        from: "tech:subdomain/domain-agent-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved ambiguity-detection method"
+        to: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [5, 6]
+    errors:
+      - "tech.not-ready.ambiguity-detection-method-not-approved"
+      - "tech.not-ready.domain-agent-method-not-published"
+      - "tech.not-found.ambiguity-detection-method-not-found"
+    permission: "tech:permission/ambiguity-detection/read-ambiguity-detection-method"
+    callers:
+      roles:
+        - "tech:role/agent-methods-engineer"
+        - "tech:role/ontology-methodologist"
+        - "pt:role/catalog-steward"
+        - "pt:role/domain-modeler"
+        - "pt:role/practitioner-researcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "tech:event/ambiguity-detection/ambiguity-detection-method-approved"
+    direction: emits
+    fact: "That an approved version of the ambiguity-detection method is available to Product Teams"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods"
+    counterpart: "pt:subdomain/knowledge-acquisition-practitioner-research"
+    operation: "tech:operation/ambiguity-detection/approve-ambiguity-detection-method"
+
+open_questions:
+  - "No operation tests a version for missed ambiguities (contract open question 2)."
+  - "No operation re-checks open questions raised under an earlier version when the method is revised (contract open question 5)."
+  - "Publication may run through Packaging & dissemination (tech:journey/domain-agent-method-release, stage 6) rather than this row; no row carries it there."
+  - "No review of the personal-data flags by Data Management & Security has been done."

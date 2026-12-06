@@ -1,0 +1,237 @@
+# Tool design for the capability "Architecture demonstration". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/architecture-demonstration, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/innovation-adoption-by-a-team, stage 1, and the capability contract only.
+# Kept visible: an AI agent may build; nothing is shown to a team until the Reference architect confirms
+# it. Nothing runs outside a tools-development sandbox. No operation approves, requires or stops a team's
+# adoption, or records an adoption in the register. A team's request is an input fact. No personal data.
+
+id: "tech:tools/operations/architecture-demonstration"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/architecture-demonstration"
+contract: "tech:catalog/contract/architecture-demonstration"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/architecture-demonstration/record-demonstration-aim"
+    purpose: "Record what a demonstration of an item must show, as the Reference architect sets it."
+    kind: command
+    when_to_use: >-
+      Use it when an item is to be demonstrated, for example after a team asks to see a packaged
+      innovation working. A person holding the Reference architect role sets the aim before anything is
+      built.
+    when_not_to_use: >-
+      Never called by an AI agent. Do not use it for an item that is not an architecture while that is
+      undecided: stop and raise the question. It asks nothing of any team.
+    inputs:
+      - fact: "The item to demonstrate"
+        from: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+        required: always
+        note: "No context-map row carries it to this subdomain (contract open question 3)."
+      - fact: "The team's request to see it"
+        from: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+        required: conditional
+        note: "In this journey; an input fact, not a request to approve."
+    outputs:
+      - fact: "The demonstration aim"
+        to: "tech:role/reference-architect"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "tech.not-found.packaged-innovation-not-found"
+      - "tech.undecided.demonstration-scope-beyond-architectures"
+    permission: "tech:permission/architecture-demonstration/record-demonstration-aim"
+    callers:
+      roles:
+        - "tech:role/reference-architect"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/reference-architect"
+      moment: before_effect
+      what_is_approved: "What the demonstration must show."
+    open: true
+    open_note: "Contract open questions 1 and 3: items that are not architectures; no row carries the item in."
+
+  - id: "tech:operation/architecture-demonstration/propose-demonstration"
+    purpose: "Build a working demonstration to the set aim in a tools-development sandbox, for the Reference architect to confirm or decline."
+    kind: command
+    when_to_use: >-
+      Use it once the aim is set and a tools-development sandbox is ready. A coding agent may build it;
+      the Component maintainer may supply working builds of shared components. It is shown to no team
+      until confirmed.
+    when_not_to_use: >-
+      Never run it in production, in a team's product or in a Product Team's own sandbox. Place no data
+      in the sandbox while the rules for which data may enter are not stated.
+    inputs:
+      - fact: "The demonstration aim"
+        from: "tech:role/reference-architect"
+        personal_data: false
+        required: always
+      - fact: "A ready tools-development sandbox"
+        from: "tech:subdomain/tools-development-sandboxes"
+        personal_data: false
+        required: always
+        note: "No context-map row carries it to this subdomain (contract open question 3)."
+      - fact: "Working builds of shared components"
+        from: "tech:role/component-maintainer"
+        personal_data: false
+        required: conditional
+        note: "When the demonstration uses shared components."
+    outputs:
+      - fact: "A built demonstration"
+        to: "tech:role/reference-architect"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3]
+    errors:
+      - "tech.not-ready.demonstration-aim-not-set"
+      - "tech.not-ready.demonstration-sandbox-not-ready"
+      - "tech.declined.demonstration-outside-tools-development-sandbox"
+      - "tech.undecided.sandbox-data-rules-not-stated"
+    permission: "tech:permission/architecture-demonstration/propose-demonstration"
+    callers:
+      roles:
+        - "tech:role/reference-architect"
+        - "tech:role/component-maintainer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/reference-architect"
+      moment: before_effect
+      what_is_approved: "That the built demonstration may be shown to teams."
+    open: true
+    open_note: "Contract open questions 3 and 5: no row carries the sandbox in; which data may enter the sandbox."
+
+  - id: "tech:operation/architecture-demonstration/approve-demonstration"
+    purpose: "Confirm that a built demonstration honestly shows the value it was set to show, so it may be shown to teams."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Reference architect role finds the demonstration shows what the
+      aim set, honestly and without overstating the value.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves no team's adoption, requires nothing of any team and
+      records nothing in the register.
+    inputs:
+      - fact: "A built demonstration"
+        from: "tech:subdomain/reference-architectures-patterns"
+        personal_data: false
+        required: always
+      - fact: "The demonstration aim"
+        from: "tech:role/reference-architect"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The confirmed demonstration"
+        to: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [3, 4, 5]
+    errors:
+      - "tech.not-found.demonstration-not-found"
+      - "tech.declined.demonstration-is-not-an-approval-or-requirement"
+    permission: "tech:permission/architecture-demonstration/approve-demonstration"
+    callers:
+      roles:
+        - "tech:role/reference-architect"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/reference-architect"
+      moment: before_effect
+      what_is_approved: "That the demonstration honestly shows the value and may be shown to teams."
+    open: true
+    open_note: "Contract open questions 2, 3 and 4: the division with Adoption support; no row carries the demonstration out; what the confirmation checks against."
+
+  - id: "tech:operation/architecture-demonstration/decline-demonstration"
+    purpose: "Decline a built demonstration that does not honestly show the value, so that it is shown to no team."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Reference architect role finds the demonstration does not show
+      what the aim set, or overstates the value.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not decline a team's adoption or say anything to a team about
+      the item.
+    inputs:
+      - fact: "A built demonstration"
+        from: "tech:subdomain/reference-architectures-patterns"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The declined demonstration"
+        to: "tech:role/reference-architect"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [3]
+    errors:
+      - "tech.not-found.demonstration-not-found"
+    permission: "tech:permission/architecture-demonstration/decline-demonstration"
+    callers:
+      roles:
+        - "tech:role/reference-architect"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/reference-architect"
+      moment: before_effect
+      what_is_approved: "That the demonstration is shown to no team."
+    open: true
+    open_note: "Contract open question 4: what the Reference architect checks against."
+
+  - id: "tech:operation/architecture-demonstration/list-demonstrations"
+    purpose: "List the demonstrations for an item, with whether each is confirmed or declined and where a confirmed one can be seen."
+    kind: query
+    when_to_use: >-
+      Use it when Adoption support is to show a team an item working, or when the Reference architect
+      reviews what has been built.
+    when_not_to_use: >-
+      It changes nothing. A demonstration not yet confirmed, or declined, is never offered for showing,
+      and the list is not the recommendation and adoption register.
+    inputs:
+      - fact: "The confirmed demonstration"
+        from: "tech:subdomain/reference-architectures-patterns"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The confirmed demonstration"
+        to: "tech:role/innovation-disseminator"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [3, 5]
+    errors:
+      - "tech.not-found.demonstration-not-found"
+      - "tech.not-ready.demonstration-not-confirmed"
+    permission: "tech:permission/architecture-demonstration/list-demonstrations"
+    callers:
+      roles:
+        - "tech:role/reference-architect"
+        - "tech:role/component-maintainer"
+        - "tech:role/innovation-disseminator"
+        - "tech:role/technology-researcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 and 6: the division with Adoption support; how long a confirmed demonstration stays available."
+
+open_questions:
+  - "No event is emitted: no cross-domain contract carries a demonstration out of Reference architectures & patterns (contract open question 3)."
+  - "Whether an item that is not an architecture is demonstrated here is undecided; record-demonstration-aim stops on it (contract open question 1)."
+  - "The secondary mode, AI-assisted, has no operation of its own."
+  - "Other journeys use this capability; those uses are outside this design."

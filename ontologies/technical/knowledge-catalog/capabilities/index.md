@@ -11,13 +11,16 @@ What the business can do. Back to the [catalog index](../index.md).
 | [ADR and DDR practice](adr-and-ddr-practice.md) | Maintains the practice for recording architecture and domain decisions alongside specifications (graph description). | draft |
 | [Advancement and transfer reporting](advancement-and-transfer-reporting.md) | Reports advancement and transfer outcomes to the Management Team, including members who are ready but have remained unselected for a long time, so the team is seen to be neither second-class nor a holding area. | draft |
 | [Advancement criteria definition](advancement-criteria-definition.md) | Defines and publishes clear criteria and paths by which a member advances. | draft |
+| [Agent action observability](agent-action-observability.md) | Provides practices and monitoring tooling with which a Product Team keeps a trail of its product AI agent's actions and observes them in production (graph description, unchanged in meaning). | draft |
 | [Agent action trail tooling](agent-action-trail-tooling.md) | Provides tooling that records what a product's agent did, with which tool and on which ontology rule, so the Product Team can trace and review its actions (graph description). | draft |
+| [Agent-conducted practitioner interviews](agent-conducted-practitioner-interviews.md) | Adapts interview and observation methods so that agents can run structured sessions with domain practitioners (graph description, meaning unchanged). | draft |
 | [Agent evaluation tooling](agent-evaluation-tooling.md) | Provides tooling a Product Team can run to evaluate whether its agent's actions are correct, before release and while the agent is in use (graph description). | draft |
 | [Agent framework evaluation](agent-framework-evaluation.md) | Assesses and demonstrates agent frameworks and automation tools that teams could adopt. | draft |
 | [Agent-led domain research](agent-led-domain-research.md) | Defines how domain agents gather and cite evidence about a domain, following the knowledge-engineering lifecycle (graph description). | draft |
 | [Agent tooling from methods](agent-tooling-from-methods.md) | Turns the domain agent methods into reusable tooling that teams can run themselves (graph description). | draft |
 | [AI-assisted interview method](ai-assisted-interview-method.md) | Maintains the method for structured, AI-assisted interviews of domain practitioners (graph description). | draft |
 | [Ambiguity detection](ambiguity-detection.md) | Defines how domain agents find ambiguous or conflicting terms and rules and raise them as open questions (graph description). | draft |
+| [API documentation standards](api-documentation-standards.md) | The Technical Team can maintain the Swagger/OpenAPI documentation standards that say how product APIs are documented (graph description, meaning unchanged). | draft |
 | [Architecture demonstration](architecture-demonstration.md) | Builds working demonstrations of an architecture so that teams can judge it on demonstrated value rather than instruction (graph description, meaning unchanged). | draft |
 | [Billing service sourcing](billing-service-sourcing.md) | Sources the one standard billing service for every product, most likely a third party so card data and sales-tax handling stay with the provider. | draft |
 | [Build-or-buy evaluation](build-or-buy-evaluation.md) | Decides, for a technical component, whether to source it or build it. | draft |
@@ -38,6 +41,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Dependency watch tooling](dependency-watch-tooling.md) | Pipeline tooling that tells a Product Team when a component its product ships has a known vulnerability, a licence change or has reached end of support, and helps it upgrade. | draft |
 | [Design method guidance](design-method-guidance.md) | Provides design and UX methods that Product Teams can adopt (graph description). | draft |
 | [Development planning](development-planning.md) | Turns an assessment into a development plan that mentoring then works from. | draft |
+| [Documentation and permissions checks](documentation-and-permissions-checks.md) | Provide pipeline checks that reject missing or stale documentation and permissions. | draft |
 | [Domain modeling and context mapping method](domain-modeling-and-context-mapping-method.md) | Maintains the domain-first method for strategic domain modeling, decomposition into subdomains and context mapping that product ontologies follow (graph description). | draft |
 | [Emergency referral and response](emergency-referral-and-response.md) | Referring to the Management Team a matter that crosses teams or cannot wait for the Technical Team's consensus, and carrying out the binding decisions the Management Team makes in a declared emergency. | draft |
 | [Escalation to Management](escalation-to-management.md) | Taking issues the Technical Team cannot resolve by consensus to the Management Team for resolution. | draft |
@@ -77,6 +81,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Pattern catalog curation](pattern-catalog-curation.md) | Collects, describes and keeps current the patterns that have been proven in use, including portability patterns (graph description). | draft |
 | [Permissions file tooling](permissions-file-tooling.md) | Provides tooling that keeps `permissions.yaml` alongside the OpenAPI document as input to MCP tool generation. | draft |
 | [Pipeline ontology checks](pipeline-ontology-checks.md) | Packages the ontology measurements as checks that Product Teams run in their own pipelines. | draft |
+| [Pipeline tooling provision](pipeline-tooling-provision.md) | Providing pipeline tooling, templates and practices that Product Teams adopt and run in their own pipelines (graph description). | draft |
 | [Portability pattern capture](portability-pattern-capture.md) | Recording the lessons of technology transfers as portability patterns that reference architectures can use (graph description). | draft |
 | [Practical experimentation](practical-experimentation.md) | Designing and running hands-on experiments that investigate a new technology, tool or method and record what was learned. | draft |
 | [Practitioner observation method](practitioner-observation-method.md) | Maintains the method for observing domain practitioners at work and turning observations into evidence for the domain model (graph description, meaning unchanged). | draft |
@@ -103,6 +108,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Standard billing integration](standard-billing-integration.md) | Provides the integration each product embeds to use the one standard billing service. | draft |
 | [Standards check definition](standards-check-definition.md) | Defines what an approved standard requires, including the approved backup and recovery and AI agent requirements, in a form that pipeline checks and API documentation tooling can test (graph description). | draft |
 | [Standards exception advice](standards-exception-advice.md) | Advises the Management Team's Standards subdomain on the technical effect of a team's request for an exception to an approved standard, before the request is decided in Standards. | draft |
+| [Standards proposal drafting](standards-proposal-drafting.md) | Drafts architectural and coding standards, revisions to approved ones and proposals to retire one, which any team may ask for, and submits them for approval; only approved standards bind teams (graph description). | draft |
 | [Story-to-capability decomposition method](story-to-capability-decomposition-method.md) | Providing the method and templates for turning user stories into capabilities. | draft |
 | [Team decision record keeping](team-decision-record-keeping.md) | Recording the Technical Team's collective decisions so members can find and revisit them, and carrying out the retention schedule and any legal hold on those records. | draft |
 | [Team risk reporting](team-risk-reporting.md) | Identifies the risks to the Technical Team's own work, commitments and budget and reports them to the Management Team. | draft |
@@ -115,6 +121,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [TMLU negotiation](tmlu-negotiation.md) | Negotiating each member's Team Member Letter of Understanding (TMLU) with the team. | draft |
 | [TMLU record keeping](tmlu-record-keeping.md) | Keeping the Technical Team's own Team Member Letter of Understanding (TMLU) records current and accessible to the team, and carrying out the retention schedule and any legal hold on them. | draft |
 | [TMLU review](tmlu-review.md) | Reviewing each member's Team Member Letter of Understanding (TMLU) against what was agreed and revising it when responsibilities change. | draft |
+| [Tool-catalog refresh in pipelines](tool-catalog-refresh-in-pipelines.md) | Packages the generators so the MCP tool catalog is regenerated on every delivery (graph description, meaning unchanged). | draft |
 | [Tooling needs gathering](tooling-needs-gathering.md) | Finding out from the teams that use the Technical Team's research, tools and methods what they need from them, and keeping that view current (graph description). | draft |
 | [Transfer candidate availability](transfer-candidate-availability.md) | Makes members who are ready available for selection by a Product Team or the Business Support Team, which decides the transfer. | draft |
 | [Vacancy definition](vacancy-definition.md) | Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |

@@ -28,6 +28,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Capability and specification writing](capability-and-specification-writing.feature) | 5 scenarios. | draft |
 | [Capacity and cost planning](capacity-and-cost-planning.feature) | 4 scenarios. | draft |
 | [Catalog change control](catalog-change-control.feature) | 5 scenarios. | draft |
+| [Catalog error correction](catalog-error-correction.feature) | 5 scenarios. | draft |
 | [Catalog version history](catalog-version-history.feature) | 5 scenarios. | draft |
 | [Change impact tracing](change-impact-tracing.feature) | 4 scenarios. | draft |
 | [Channel performance analysis](channel-performance-analysis.feature) | 4 scenarios. | draft |
@@ -142,6 +143,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Strategic domain modeling](strategic-domain-modeling.feature) | 5 scenarios. | draft |
 | [Subscription order handling](subscription-order-handling.feature) | 5 scenarios. | draft |
 | [Succession case preparation](succession-case-preparation.feature) | 4 scenarios. | draft |
+| [Support issue pattern capture](support-issue-pattern-capture.feature) | 4 scenarios. | draft |
 | [Support request handling](support-request-handling.feature) | 5 scenarios. | draft |
 | [Team decision record](team-decision-record.feature) | 4 scenarios. | draft |
 | [Team rebuild cooperation](team-rebuild-cooperation.feature) | 4 scenarios. | draft |
