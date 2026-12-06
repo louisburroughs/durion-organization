@@ -19,8 +19,8 @@ contract: "pt:catalog/contract/customer-integration-building"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product's code repository and delivery pipeline."
 
 operations:
   - id: "pt:operation/customer-integration-building/propose-customer-integration"

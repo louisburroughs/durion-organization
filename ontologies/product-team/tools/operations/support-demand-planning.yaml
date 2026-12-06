@@ -19,7 +19,8 @@ contract: "pt:catalog/contract/support-demand-planning"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: not_decided
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer support desk."
 
 operations:
   - id: "pt:operation/support-demand-planning/record-forecast"

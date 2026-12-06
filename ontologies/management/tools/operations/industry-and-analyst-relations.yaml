@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/industry-and-analyst-relations"
 mode: "human-only"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: manual
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
 
 operations:
   - id: "mgmt:operation/industry-and-analyst-relations/record-relationship"
