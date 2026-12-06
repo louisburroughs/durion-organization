@@ -507,7 +507,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/revenue-collection-billing-operations-to-customer-support-stopped-service-status
   related: []
 - key: pt:term/catalog-update
   terms:
@@ -2064,6 +2065,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/notice-of-the-stopped-account
+  terms:
+    en:
+    - Notice of the stopped account
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/off-boarding-case
   terms:
     en:
@@ -2463,7 +2473,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/revenue-collection-billing-operations-to-customer-support-stopped-service-status
   related: []
 - key: pt:term/price-proposal
   terms:
@@ -2478,6 +2489,15 @@ entries:
   terms:
     en:
     - Prioritization proposal
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/process-change
+  terms:
+    en:
+    - Process change
   capabilities: []
   rules: []
   operations: []
@@ -2576,6 +2596,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/product-trade-classification
+  terms:
+    en:
+    - Product trade classification
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/production-access
   terms:
     en:
@@ -2633,6 +2662,15 @@ entries:
   operations: []
   documents:
   - pt:contract/sales-customer-contracts-to-sre-service-levels-promised-to-each-customer
+  related: []
+- key: pt:term/proposed-classification
+  terms:
+    en:
+    - Proposed classification
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: pt:term/proposed-commitment-of-the-r-d-fund
   terms:
@@ -3113,6 +3151,15 @@ entries:
   - pt:operation/responsibility-allocation/hand-over-allocation-finding
   documents: []
   related: []
+- key: pt:term/restoration-steps
+  terms:
+    en:
+    - Restoration steps
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/restore
   terms:
     en:
@@ -3346,6 +3393,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/satisfaction-results
+  terms:
+    en:
+    - Satisfaction results
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/scope-change
   terms:
     en:
@@ -3548,6 +3604,15 @@ entries:
   documents:
   - pt:contract/customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs
   related: []
+- key: pt:term/stopped-service-enquiry
+  terms:
+    en:
+    - Stopped-service enquiry
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/stopped-service-status
   terms:
     en:
@@ -3555,7 +3620,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/revenue-collection-billing-operations-to-customer-support-stopped-service-status
   related: []
 - key: pt:term/subscription
   terms:
@@ -3626,6 +3692,15 @@ entries:
   terms:
     en:
     - Support issue pattern
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/support-performance-results
+  terms:
+    en:
+    - Support performance results
   capabilities: []
   rules: []
   operations: []
@@ -3708,6 +3783,15 @@ entries:
   terms:
     en:
     - Team vendor record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/technical-characteristics-of-the-product
+  terms:
+    en:
+    - Technical characteristics (of the product)
   capabilities: []
   rules: []
   operations: []
@@ -3957,6 +4041,15 @@ entries:
   terms:
     en:
     - Version in force
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/walk-lesson
+  terms:
+    en:
+    - Walk lesson
   capabilities: []
   rules: []
   operations: []

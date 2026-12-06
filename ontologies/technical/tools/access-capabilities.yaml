@@ -4,10 +4,19 @@
 id: tech:tools/access-capabilities
 status: draft
 access_capabilities:
-- id: tech:access/accessibility-practice-guidance
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/accessibility-practice-reading-for-standards
+  label: Read accessibility practice for the standards path
+  description: See the accessibility practice on offer when an accessibility requirement is to be proposed as a standard.
+  described: true
+  permissions:
+  - tech:permission/accessibility-practice-guidance/list-accessibility-practice
+  basis: contributes
+  roles:
+  - tech:role/standards-proposer
+- id: tech:access/accessibility-practice-stewardship
+  label: Steward accessibility practice
+  description: Draft, approve or decline the accessibility practice offered to Product Teams, and pass requirements meant for every team to the Standards proposer.
+  described: true
   permissions:
   - tech:permission/accessibility-practice-guidance/propose-accessibility-practice
   - tech:permission/accessibility-practice-guidance/approve-accessibility-practice
@@ -17,6 +26,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/design-system-steward
+- id: tech:access/accessibility-practice-use
+  label: Use the accessibility practice on offer
+  description: See the accessibility practice the Technical Team offers, while a team reviews the accessibility of its own design or content.
+  described: true
+  permissions:
+  - tech:permission/accessibility-practice-guidance/list-accessibility-practice
+  basis: cross-team-caller
+  roles:
+  - pt:role/product-designer
+  - pt:role/education-content-author
 - id: tech:access/adopter-fault-warning-approval
   label: Approving warnings about faulty packaged innovations
   description: Decide whether a drafted warning about a faulty packaged innovation goes to the teams that adopted it, and check the warnings already sent.
@@ -1028,17 +1047,6 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/work-coordinator
-- id: tech:access/cross-team-improvement-sharing
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - tech:permission/cross-team-improvement-sharing/list-improvements-to-show
-  - tech:permission/cross-team-improvement-sharing/hand-over-improvements-for-walk
-  - tech:permission/cross-team-improvement-sharing/record-lesson-from-walk
-  basis: owned_by
-  roles:
-  - tech:role/work-coordinator
 - id: tech:access/cross-team-migration-method-management-reading
   label: Read the method for a declared change
   description: Shared services management reads the method supplied for a change it has declared and tracks.
@@ -1177,10 +1185,30 @@ access_capabilities:
   roles:
   - pt:role/product-designer
   - pt:role/product-engineer
-- id: tech:access/design-system-maintenance
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/design-system-component-contribution
+  label: Contributing shared components to the design system
+  description: Proposing changes to the design system's shared components and reading the released design system.
+  described: true
+  permissions:
+  - tech:permission/design-system-maintenance/propose-design-system-change
+  - tech:permission/design-system-maintenance/read-design-system
+  basis: contributes
+  roles:
+  - tech:role/component-maintainer
+- id: tech:access/design-system-reading
+  label: Reading the released design system
+  description: Reading the released design system a Product Team may adopt in its own product design.
+  described: true
+  permissions:
+  - tech:permission/design-system-maintenance/read-design-system
+  basis: cross-team-caller
+  roles:
+  - pt:role/product-designer
+  - pt:role/product-engineer
+- id: tech:access/design-system-release
+  label: Releasing the reusable design system
+  description: Drafting changes to the Technical Team's reusable design system and approving or declining each before it is released to Product Teams.
+  described: true
   permissions:
   - tech:permission/design-system-maintenance/propose-design-system-change
   - tech:permission/design-system-maintenance/approve-design-system-release
@@ -1354,18 +1382,6 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/domain-modeler
-- id: tech:access/external-training-and-certification
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - tech:permission/external-training-and-certification/propose-training-arrangement
-  - tech:permission/external-training-and-certification/approve-training-arrangement
-  - tech:permission/external-training-and-certification/record-training-completion
-  - tech:permission/external-training-and-certification/read-training-arrangement
-  basis: owned_by
-  roles:
-  - tech:role/mentor
 - id: tech:access/facilitate-the-teams-side-of-allocation-and-tmlus
   label: Facilitate the team's side of allocations and TMLU negotiations
   description: See the allocation, its load and gaps, and whether a member's TMLU negotiation is open or concluded, to facilitate the team's consensus on an allocation and the team's side of a negotiation. No change to either.
@@ -1639,6 +1655,17 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/innovation-disseminator
+- id: tech:access/kaizen-walk-participation
+  label: Taking part in kaizen and gemba walks for the Technical Team
+  description: Choose and show the team's agreed improvements at a walk Business Support organizes, and bring back what other teams showed as lessons for the team.
+  described: true
+  permissions:
+  - tech:permission/cross-team-improvement-sharing/list-improvements-to-show
+  - tech:permission/cross-team-improvement-sharing/hand-over-improvements-for-walk
+  - tech:permission/cross-team-improvement-sharing/record-lesson-from-walk
+  basis: owned_by
+  roles:
+  - tech:role/work-coordinator
 - id: tech:access/keep-the-recommendation-and-adoption-register
   label: Keep the recommendation and adoption register
   description: 'Keeping the one register true: entering recommendations and adoptions, finding the teams that adopted an item, and disposing of entries under the retention rules.'
@@ -1962,10 +1989,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/portability-method-steward
-- id: tech:access/model-adoption-record
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/model-adoption-record-keeping
+  label: Keeping the record of shared model adoptions
+  description: Record the adoptions teams have approved of registered models, and look up who has adopted which model and version, in the shared semantic model registry.
+  described: true
   permissions:
   - tech:permission/model-adoption-record/record-adoption
   - tech:permission/model-adoption-record/list-recorded-adopters
@@ -3701,10 +3728,10 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - mgmt:role/enterprise-risk-officer
-- id: tech:access/technical-service-offering
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/technical-service-offering-approval
+  label: Approving the Technical Team's service offering
+  description: Drafting, approving or declining the descriptions of the Technical Team's services before they go to the service catalog and the service agreements.
+  described: true
   permissions:
   - tech:permission/technical-service-offering/propose-offering-description
   - tech:permission/technical-service-offering/approve-offering-description
@@ -3713,6 +3740,29 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/innovation-disseminator
+- id: tech:access/technical-service-offering-contribution
+  label: Contributing to the Technical Team's service offering
+  description: Describing one's own part of what the Technical Team offers (research, portability methods, sandbox scope) for the Innovation disseminator's approval.
+  described: true
+  permissions:
+  - tech:permission/technical-service-offering/propose-offering-description
+  - tech:permission/technical-service-offering/read-offering-description
+  basis: contributes
+  roles:
+  - tech:role/technology-researcher
+  - tech:role/portability-method-steward
+  - tech:role/sandbox-steward
+- id: tech:access/technical-service-offering-reading
+  label: Reading the Technical Team's service offering
+  description: Looking up an approved description of a Technical Team service to list it, check it against service standards or agree its service agreement.
+  described: true
+  permissions:
+  - tech:permission/technical-service-offering/read-offering-description
+  basis: cross-team-caller
+  roles:
+  - bss:role/service-catalog-owner
+  - mgmt:role/shared-services-agreement-owner
+  - mgmt:role/standards-steward
 - id: tech:access/technical-skills-framework-contribution
   label: Contributing to the technical skills framework
   description: Read the framework and draft changes to its skills and levels from mentoring practice or from the advancement and transfer criteria, for the accountable role to approve.
@@ -3836,6 +3886,18 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/technology-researcher
+- id: tech:access/training-arrangement-mentoring
+  label: Arranging a member's outside training
+  description: The work of a Mentor who arranges a course or certification for a member's uncovered skill, approves it, notes its completion and follows it into experiments.
+  described: true
+  permissions:
+  - tech:permission/external-training-and-certification/propose-training-arrangement
+  - tech:permission/external-training-and-certification/approve-training-arrangement
+  - tech:permission/external-training-and-certification/record-training-completion
+  - tech:permission/external-training-and-certification/read-training-arrangement
+  basis: owned_by
+  roles:
+  - tech:role/mentor
 - id: tech:access/transfer-availability-stewardship
   label: Making ready members available for selection
   description: Prepare and approve the listing of members found ready to transfer, see who is still available, and end a listing. Never selects or moves a member.
@@ -3890,6 +3952,16 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/technology-researcher
+- id: tech:access/uncovered-skill-identification
+  label: Raising a skill that needs outside training
+  description: The work of a Capability assessor who finds a skill mentoring and experiments do not cover, proposes training for it and sees what was arranged.
+  described: true
+  permissions:
+  - tech:permission/external-training-and-certification/propose-training-arrangement
+  - tech:permission/external-training-and-certification/read-training-arrangement
+  basis: contributes
+  roles:
+  - tech:role/capability-assessor
 - id: tech:access/validate-innovations-beyond-origin
   label: Validate innovations beyond their origin
   description: Run validation trials of built tooling or generalized innovations in isolated Technical Team sandboxes, and approve or decline the results.

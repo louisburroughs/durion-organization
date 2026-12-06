@@ -1334,8 +1334,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which agreed process changes the team could show at a kaizen and gemba walk.
+  described: true
 - id: pt:permission/cross-team-improvement-sharing/propose-improvement-to-show
   capability: pt:capability/cross-team-improvement-sharing
   kind: command
@@ -1344,8 +1344,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Offer one of the team's agreed process changes to Business Support's walk host to show at a walk.
+  described: true
 - id: pt:permission/cross-team-improvement-sharing/record-walk-lesson
   capability: pt:capability/cross-team-improvement-sharing
   kind: command
@@ -1354,8 +1354,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Capture what the team learned from another team's improvement at a walk.
+  described: true
 - id: pt:permission/cross-team-improvement-sharing/hand-over-walk-lesson-for-decision
   capability: pt:capability/cross-team-improvement-sharing
   kind: command
@@ -1364,8 +1364,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Put a lesson brought back from a walk to the team's own consensus decision on whether to adopt it.
+  described: true
 - id: pt:permission/customer-analysis/record-customer-findings
   capability: pt:capability/customer-analysis
   kind: command
@@ -4374,8 +4374,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Prepare a trade classification of the team's product from its described technical characteristics, for the Product engineer to approve; it records nothing by itself.
+  described: true
 - id: pt:permission/product-trade-classification/approve-classification
   capability: pt:capability/product-trade-classification
   kind: command
@@ -4384,8 +4384,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a proposed trade classification and record it as the product's classification.
+  described: true
 - id: pt:permission/product-trade-classification/decline-classification
   capability: pt:capability/product-trade-classification
   kind: command
@@ -4394,8 +4394,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a proposed trade classification so that it does not stand.
+  described: true
 - id: pt:permission/product-trade-classification/hand-over-classification
   capability: pt:capability/product-trade-classification
   kind: command
@@ -4404,8 +4404,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Pass the product's approved trade classification back to the Management Team's Compliance.
+  described: true
 - id: pt:permission/product-trade-classification/read-classification
   capability: pt:capability/product-trade-classification
   kind: query
@@ -4414,8 +4414,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the product's current trade classification, what it rests on, and whether a proposal awaits approval.
+  described: true
 - id: pt:permission/production-ai-agent-oversight/propose-agent-control-change
   capability: pt:capability/production-ai-agent-oversight
   kind: command
@@ -5754,8 +5754,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See whether central billing has stopped or resumed a customer's service for non-payment.
+  described: true
 - id: pt:permission/stopped-service-customer-handling/issue-stopped-service-answer
   capability: pt:capability/stopped-service-customer-handling
   kind: command
@@ -5764,8 +5764,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Answer a customer's question about service stopped for non-payment, from the billing status, and record the answer; it cannot stop, resume or waive service.
+  described: true
 - id: pt:permission/stopped-service-customer-handling/hand-over-disputed-enquiry
   capability: pt:capability/stopped-service-customer-handling
   kind: command
@@ -5774,8 +5774,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Pass a customer's dispute of a stop for non-payment, or of the charge, to the Support specialist.
+  described: true
 - id: pt:permission/stopped-service-customer-handling/notify-stopped-account
   capability: pt:capability/stopped-service-customer-handling
   kind: event
@@ -5784,8 +5784,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Tell Customer success & accounts that an account's service has stopped or resumed for non-payment.
+  described: true
 - id: pt:permission/strategic-domain-modeling/propose-domain-model-draft
   capability: pt:capability/strategic-domain-modeling
   kind: command
@@ -5934,8 +5934,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record how satisfied a customer was with the handling and resolution of a support request or complaint; may touch a customer contact's details.
+  described: true
 - id: pt:permission/support-performance-measurement/record-results
   capability: pt:capability/support-performance-measurement
   kind: command
@@ -5944,8 +5944,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Compute the team's support handling and satisfaction measures for a period from support records and record the results; reads support records that may name customer contacts.
+  described: true
 - id: pt:permission/support-performance-measurement/list-results
   capability: pt:capability/support-performance-measurement
   kind: query
@@ -5954,8 +5954,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the team's recorded support performance and satisfaction results by measure or period.
+  described: true
 - id: pt:permission/support-performance-measurement/propose-improvement
   capability: pt:capability/support-performance-measurement
   kind: command
@@ -5964,8 +5964,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Propose, from support performance results, what in support should improve, for the team to agree.
+  described: true
 - id: pt:permission/support-request-handling/record-request
   capability: pt:capability/support-request-handling
   kind: command
@@ -6074,8 +6074,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the process changes the team has proposed or agreed and what prompted each.
+  described: true
 - id: pt:permission/team-process-improvement/propose-process-change
   capability: pt:capability/team-process-improvement
   kind: command
@@ -6084,8 +6084,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Put a proposed change to how the team works to the members, possibly drafted with AI help; it changes nothing on its own.
+  described: true
 - id: pt:permission/team-process-improvement/record-agreed-process-change
   capability: pt:capability/team-process-improvement
   kind: command
@@ -6094,8 +6094,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that the team agreed a process change by consensus and pass it to the decision record and, where it alters who does what, to Responsibilities & TMLUs.
+  described: true
 - id: pt:permission/team-process-improvement/hand-over-agreed-change-for-sharing
   capability: pt:capability/team-process-improvement
   kind: command
@@ -6104,8 +6104,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Make an agreed process change available for the team to show at a kaizen and gemba walk.
+  described: true
 - id: pt:permission/team-rebuild-cooperation/check-formation-or-rebuild
   capability: pt:capability/team-rebuild-cooperation
   kind: query

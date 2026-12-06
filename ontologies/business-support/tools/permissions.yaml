@@ -454,8 +454,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the complaint routes the Management Team has decided (where conduct and wage complaints are received), so that coaches state them consistently; shows nothing about any person.
+  described: true
 - id: bss:permission/complaint-route-signposting/check-complaint-route
   capability: bss:capability/complaint-route-signposting
   kind: query
@@ -464,8 +464,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Find which complaint route applies to a conduct or wage concern raised in a coaching session, using only whether it is about a Management Team member; records and passes on nothing.
+  described: true
 - id: bss:permission/compliant-path-design/hand-over-path-question
   capability: bss:capability/compliant-path-design
   kind: command
@@ -904,8 +904,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: See which of the Business Support Team's own process changes are adopted and carried out, and so ready to show at a kaizen and gemba walk.
+  described: true
 - id: bss:permission/cross-team-improvement-sharing/propose-improvement-for-walk
   capability: bss:capability/cross-team-improvement-sharing
   kind: command
@@ -914,8 +914,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Offer one of the Business Support Team's carried-out process changes to the walk host to show at a kaizen and gemba walk.
+  described: true
 - id: bss:permission/cross-team-improvement-sharing/record-improvement-brought-back
   capability: bss:capability/cross-team-improvement-sharing
   kind: command
@@ -924,8 +924,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record an improvement another team showed at a walk as brought back by the Business Support Team, as a starting point for a proposal; it adopts nothing.
+  described: true
 - id: bss:permission/cross-team-improvement-sharing/list-improvements-brought-back
   capability: bss:capability/cross-team-improvement-sharing
   kind: query
@@ -934,8 +934,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: See the improvements of other teams the Business Support Team brought back from walks, to start a process change proposal.
+  described: true
 - id: bss:permission/data-catalog-maintenance/record-catalog-entry
   capability: bss:capability/data-catalog-maintenance
   kind: command
@@ -1734,8 +1734,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send the third-party legal expert service an instruction to prepare an application to register one of Durion's recorded IP assets.
+  described: true
 - id: bss:permission/ip-registration-preparation/record-prepared-ip-registration-application
   capability: bss:capability/ip-registration-preparation
   kind: command
@@ -1744,8 +1744,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the registration application the outside legal service has prepared.
+  described: true
 - id: bss:permission/ip-registration-preparation/approve-prepared-ip-registration-application
   capability: bss:capability/ip-registration-preparation
   kind: command
@@ -1754,8 +1754,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a prepared registration application so that it is put forward for Management Team approval; a person only, never an AI agent.
+  described: true
 - id: bss:permission/ip-registration-preparation/hand-over-ip-registration-filing
   capability: bss:capability/ip-registration-preparation
   kind: command
@@ -1764,8 +1764,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: File an application the Management Team has approved with the patent and trademark offices.
+  described: true
 - id: bss:permission/ip-registration-preparation/record-ip-registration-outcome
   capability: bss:capability/ip-registration-preparation
   kind: command
@@ -1774,8 +1774,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record whether the offices granted or refused a registration and pass the outcome to IP recording.
+  described: true
 - id: bss:permission/ip-registration-preparation/read-prepared-ip-registration-application
   capability: bss:capability/ip-registration-preparation
   kind: query
@@ -1784,8 +1784,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See a registration application the IP recorder has approved, whether it was filed and what the offices decided.
+  described: true
 - id: bss:permission/kaizen-and-gemba-walk-organization/propose-walk-plan
   capability: bss:capability/kaizen-and-gemba-walk-organization
   kind: command
@@ -1794,8 +1794,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft, with AI help, the plan for a kaizen and gemba walk from the improvements teams have offered to show; the plan holds nothing said in coaching and decides nothing for any team.
+  described: true
 - id: bss:permission/kaizen-and-gemba-walk-organization/issue-walk-invitation
   capability: bss:capability/kaizen-and-gemba-walk-organization
   kind: command
@@ -1804,8 +1804,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send the teams an invitation to a planned kaizen and gemba walk, with its plan, so each can take part as a peer team.
+  described: true
 - id: bss:permission/kaizen-and-gemba-walk-organization/record-walk-held
   capability: bss:capability/kaizen-and-gemba-walk-organization
   kind: command
@@ -1814,8 +1814,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that a kaizen and gemba walk was held and which teams took part, never what any team adopts and never which members took part.
+  described: true
 - id: bss:permission/kaizen-and-gemba-walk-organization/list-walks
   capability: bss:capability/kaizen-and-gemba-walk-organization
   kind: query
@@ -1824,8 +1824,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the kaizen and gemba walks planned and held, with their plans and the teams that took part.
+  described: true
 - id: bss:permission/legal-awareness-training/hand-over-training-content
   capability: bss:capability/legal-awareness-training
   kind: command

@@ -694,10 +694,10 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/corporate-buyer
-- id: mgmt:access/complainant-protection-and-support
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/complainant-protection
+  label: Protecting and supporting complainants
+  description: Take up, follow up and look up the protection and support of people who raised a complaint.
+  described: true
   permissions:
   - mgmt:permission/complainant-protection-and-support/record-protection-taken-up
   - mgmt:permission/complainant-protection-and-support/record-follow-up-after-outcome
@@ -706,16 +706,26 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/well-being-and-safety-coordinator
-- id: mgmt:access/complaint-investigation
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/complaint-findings-reading
+  label: Reading complaint findings for a termination case
+  description: Read the findings of an investigated complaint when a conduct-based case goes to a termination decision.
+  described: true
+  permissions:
+  - mgmt:permission/complaint-investigation/read-findings
+  basis: contributes
+  roles:
+  - mgmt:role/employment-and-separation-officer
+- id: mgmt:access/complaint-investigation-work
+  label: Investigating complaints
+  description: Check independence, open an investigation, record findings, pass findings on for a decision and confirm a complainant has protection.
+  described: true
   permissions:
   - mgmt:permission/complaint-investigation/check-investigator-independence
   - mgmt:permission/complaint-investigation/record-investigation-opened
   - mgmt:permission/complaint-investigation/record-findings
   - mgmt:permission/complaint-investigation/hand-over-findings-to-executives
   - mgmt:permission/complaint-investigation/read-findings
+  - mgmt:permission/complainant-protection-and-support/read-protection-record
   basis: owned_by
   roles:
   - mgmt:role/employee-relations-investigator
@@ -1187,18 +1197,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/treasurer
-- id: mgmt:access/cross-team-improvement-sharing
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/cross-team-improvement-sharing/propose-improvement-to-show
-  - mgmt:permission/cross-team-improvement-sharing/hand-over-improvement-to-walk
-  - mgmt:permission/cross-team-improvement-sharing/record-improvement-taken-back
-  - mgmt:permission/cross-team-improvement-sharing/list-shared-improvements
-  basis: owned_by
-  roles:
-  - mgmt:role/management-work-coordinator
 - id: mgmt:access/decision-framing-rules
   label: Decision framing rules
   description: 'Reads the rules a consensus facilitator needs when framing a team decision: the conflict-of-interest rule, the code of conduct, and whether a matter is the team''s to decide.'
@@ -1704,6 +1702,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/payables-specialist
+- id: mgmt:access/failed-payment-follow-up
+  label: Following up failed payments
+  description: Retry customers' failed payments, remind them where that is decided, see where follow-up stands and record how it ended.
+  described: true
+  permissions:
+  - mgmt:permission/overdue-payment-follow-up/record-payment-retry
+  - mgmt:permission/overdue-payment-follow-up/record-follow-up-outcome
+  - mgmt:permission/overdue-payment-follow-up/issue-payment-reminder
+  - mgmt:permission/overdue-payment-follow-up/read-failed-payment
+  basis: owned_by
+  roles:
+  - mgmt:role/billing-operations-specialist
 - id: mgmt:access/finance-system-configuration-keeping
   label: Keeping the finance system's configuration
   description: Checking the finance system's configuration, having a change prepared, and approving or declining it.
@@ -2413,6 +2423,27 @@ access_capabilities:
   - mgmt:role/management-membership-steward
   - mgmt:role/management-responsibilities-steward
   - mgmt:role/management-budget-steward
+- id: mgmt:access/management-improvement-sharing
+  label: Sharing the Management Team's improvements at walks
+  description: Prepare and offer the team's agreed improvements for kaizen and gemba walks, record what the team brings back, and see what was shared.
+  described: true
+  permissions:
+  - mgmt:permission/cross-team-improvement-sharing/propose-improvement-to-show
+  - mgmt:permission/cross-team-improvement-sharing/hand-over-improvement-to-walk
+  - mgmt:permission/cross-team-improvement-sharing/record-improvement-taken-back
+  - mgmt:permission/cross-team-improvement-sharing/list-shared-improvements
+  basis: owned_by
+  roles:
+  - mgmt:role/management-work-coordinator
+- id: mgmt:access/management-improvements-taken-back-review
+  label: Reviewing improvements the Management Team brought back
+  description: See which other teams' improvements the team brought back from walks, to prepare the team's consensus decision on what to adopt.
+  described: true
+  permissions:
+  - mgmt:permission/cross-team-improvement-sharing/list-shared-improvements
+  basis: contributes
+  roles:
+  - mgmt:role/management-consensus-facilitator
 - id: mgmt:access/management-key-person-dependency
   label: Managing the Management Team's key-person dependency
   description: Find where the team's own work rests on one member, keep those findings in the team's records, pass each to the capability that can reduce it, and give the continuity plan the team's input on critical people.
@@ -2425,10 +2456,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/management-responsibilities-steward
-- id: mgmt:access/management-member-complaint-intake
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/management-member-complaint-receipt-and-routing
+  label: Receive and route complaints about Management Team members
+  description: Receive a complaint about a Management Team member in Governance, check its route, and pass it to Employment & separation or take it to the board.
+  described: true
   permissions:
   - mgmt:permission/management-member-complaint-intake/record-complaint
   - mgmt:permission/management-member-complaint-intake/check-complaint-route
@@ -2438,6 +2469,37 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/corporate-secretary
+- id: mgmt:access/management-process-change-facilitation
+  label: Facilitating the Management Team's decision on process changes
+  description: Seeing the measurements and the team's process changes in order to facilitate the team's consensus on which changes to adopt.
+  described: true
+  permissions:
+  - mgmt:permission/team-process-improvement/read-process-measures
+  - mgmt:permission/team-process-improvement/list-process-changes
+  basis: contributes
+  roles:
+  - mgmt:role/management-consensus-facilitator
+- id: mgmt:access/management-process-changes-for-walk
+  label: Collecting the Management Team's improvements for a walk
+  description: Seeing which process changes the Management Team has adopted, to collect improvements to show at a kaizen and gemba walk.
+  described: true
+  permissions:
+  - mgmt:permission/team-process-improvement/list-process-changes
+  basis: cross-team-caller
+  roles:
+  - bss:role/improvement-walk-host
+- id: mgmt:access/management-process-improvement-coordination
+  label: Coordinating the Management Team's process improvement
+  description: Looking at how the Management Team works, proposing changes to its own processes, recording the changes the team adopts by consensus and collecting them to show at a walk.
+  described: true
+  permissions:
+  - mgmt:permission/team-process-improvement/read-process-measures
+  - mgmt:permission/team-process-improvement/propose-process-change
+  - mgmt:permission/team-process-improvement/record-process-change
+  - mgmt:permission/team-process-improvement/list-process-changes
+  basis: owned_by
+  roles:
+  - mgmt:role/management-work-coordinator
 - id: mgmt:access/management-profit-share-board-record
   label: Recording the board's decision on the Management Team's profit share
   description: See where the allocation stands and record whether the board approved it. The role is named in the journey's board-approval stage; the graph has no contributing edge from it to this capability.
@@ -2725,10 +2787,10 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/people-and-pay-framework-steward
-- id: mgmt:access/non-payment-service-stop
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/non-payment-stop-and-resumption
+  label: Stopping and resuming service for non-payment
+  description: Stop and resume customers' service for non-payment, tell the customer and publish the status to the Product Team.
+  described: true
   permissions:
   - mgmt:permission/non-payment-service-stop/record-service-stop
   - mgmt:permission/non-payment-service-stop/record-service-resumption
@@ -2905,18 +2967,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/disputes-and-claims-coordinator
-- id: mgmt:access/overdue-payment-follow-up
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/overdue-payment-follow-up/record-payment-retry
-  - mgmt:permission/overdue-payment-follow-up/record-follow-up-outcome
-  - mgmt:permission/overdue-payment-follow-up/issue-payment-reminder
-  - mgmt:permission/overdue-payment-follow-up/read-failed-payment
-  basis: owned_by
-  roles:
-  - mgmt:role/billing-operations-specialist
 - id: mgmt:access/own-deadlock-executive-decision
   label: Deciding a referred Management Team deadlock
   description: Recording the decision the CEO or the CTO takes on a deadlocked matter referred after coaching.
@@ -3502,10 +3552,20 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/investor-relations-officer
-- id: mgmt:access/retention-risk-review
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/retention-risk-contributing
+  label: Contributing well-being signals to retention review
+  description: Start a retention-risk review from engagement and well-being signals and read approved reviews when designing programmes and benefits or compiling people risk.
+  described: true
+  permissions:
+  - mgmt:permission/retention-risk-review/propose-retention-risk-review
+  - mgmt:permission/retention-risk-review/read-retention-risk-review
+  basis: contributes
+  roles:
+  - mgmt:role/well-being-and-safety-coordinator
+- id: mgmt:access/retention-risk-reviewing
+  label: Reviewing retention risk
+  description: Compile, approve or decline, and read retention-risk reviews for the company's workforce, keeping facts about people inside Human Resources.
+  described: true
   permissions:
   - mgmt:permission/retention-risk-review/propose-retention-risk-review
   - mgmt:permission/retention-risk-review/approve-retention-risk-review
@@ -3917,6 +3977,16 @@ access_capabilities:
   - pt:role/product-engineer
   - tech:role/standards-proposer
   - bss:role/analytics-methods-steward
+- id: mgmt:access/stopped-service-status-reading
+  label: Seeing which customers are stopped for non-payment
+  description: See, for the team's own customers, whether service is stopped or has been resumed for non-payment, to know what has happened and answer customers who ask.
+  described: true
+  permissions:
+  - mgmt:permission/non-payment-service-stop/read-stopped-service-status
+  basis: cross-team-caller
+  roles:
+  - pt:role/support-specialist
+  - pt:role/customer-success-partner
 - id: mgmt:access/strategic-partnership-contribution
   label: Contribute to strategic partnership planning
   description: Bring potential partners, assess a partner's technology or portfolio fit, and shape the draft plan, without recording the decision or taking the partnership forward.
@@ -4236,18 +4306,6 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/chief-technology-officer
-- id: mgmt:access/team-process-improvement
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/team-process-improvement/read-process-measures
-  - mgmt:permission/team-process-improvement/propose-process-change
-  - mgmt:permission/team-process-improvement/record-process-change
-  - mgmt:permission/team-process-improvement/list-process-changes
-  basis: owned_by
-  roles:
-  - mgmt:role/management-work-coordinator
 - id: mgmt:access/team-purchase-passing-on
   label: Pass the team's purchases on for payment
   description: Pass a purchase the team has made on to Payables and see whether its supplier has been paid.
@@ -4448,10 +4506,39 @@ access_capabilities:
   - tech:role/tmlu-steward
   - pt:role/tmlu-steward
   - mgmt:role/management-responsibilities-steward
-- id: mgmt:access/trade-compliance-programme
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/trade-compliance-programme-advising
+  label: Advise on the trade-compliance programme
+  description: Read the published programme and its guidance to advise a Product Team or Compliance on a trade question.
+  described: true
+  permissions:
+  - mgmt:permission/trade-compliance-programme/read-programme
+  basis: cross-team-caller
+  roles:
+  - bss:role/regulatory-advisor
+- id: mgmt:access/trade-compliance-programme-alignment
+  label: Align the trade-compliance programme with the obligations register
+  description: Read the published programme and the classifications held, to keep the programme in line with the obligations register.
+  described: true
+  permissions:
+  - mgmt:permission/trade-compliance-programme/read-programme
+  - mgmt:permission/trade-compliance-programme/read-product-classification
+  basis: contributes
+  roles:
+  - mgmt:role/compliance-officer
+- id: mgmt:access/trade-compliance-programme-classifying
+  label: Classify a product under the trade-compliance programme
+  description: Read the published programme and its guidance to classify the team's own product, and check the classification Compliance holds for it.
+  described: true
+  permissions:
+  - mgmt:permission/trade-compliance-programme/read-programme
+  - mgmt:permission/trade-compliance-programme/read-product-classification
+  basis: cross-team-caller
+  roles:
+  - pt:role/product-engineer
+- id: mgmt:access/trade-compliance-programme-keeping
+  label: Keep the trade-compliance programme
+  description: Work with outside counsel on how sanctions and export rules apply, publish the programme and its classification guidance, and hold each product's classification for screening.
+  described: true
   permissions:
   - mgmt:permission/trade-compliance-programme/hand-over-counsel-question
   - mgmt:permission/trade-compliance-programme/record-counsel-identification

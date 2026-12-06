@@ -5,6 +5,24 @@ id: tech:tools/lexicon
 status: draft
 language_default: en
 entries:
+- key: tech:term/accessibility-practice
+  terms:
+    en:
+    - Accessibility practice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/accessibility-requirement-for-the-standards-path
+  terms:
+    en:
+    - Accessibility requirement for the standards path
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/adjustment-to-the-learning-approach
   terms:
     en:
@@ -58,6 +76,15 @@ entries:
   terms:
     en:
     - Adoption help
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/adoption-record-entry-of-a-shared-model
+  terms:
+    en:
+    - Adoption record entry (of a shared model)
   capabilities: []
   rules: []
   operations: []
@@ -533,6 +560,15 @@ entries:
   documents:
   - tech:contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-tooling-for-a-mandatory-change
   related: []
+- key: tech:term/completion-of-the-training
+  terms:
+    en:
+    - Completion of the training
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/component-advisory
   terms:
     en:
@@ -950,10 +986,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/drafted-design-system-change
+  terms:
+    en:
+    - Drafted design system change
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/drafted-need
   terms:
     en:
     - Drafted need
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/drafted-offering-description
+  terms:
+    en:
+    - Drafted offering description
   capabilities: []
   rules: []
   operations: []
@@ -1311,6 +1365,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/improvement-shown-technical-team
+  terms:
+    en:
+    - Improvement shown (Technical Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/incident-practice
   terms:
     en:
@@ -1475,6 +1538,15 @@ entries:
   terms:
     en:
     - Learning through experiments
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/lesson-from-another-team-s-walk
+  terms:
+    en:
+    - Lesson from another team's walk
   capabilities: []
   rules: []
   operations: []
@@ -2561,6 +2633,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/release-of-a-design-system
+  terms:
+    en:
+    - Release (of a design system)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/release-of-a-shared-component
   terms:
     en:
@@ -3148,6 +3229,15 @@ entries:
   documents:
   - tech:contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk
   related: []
+- key: tech:term/technical-service-offering-description
+  terms:
+    en:
+    - Technical service offering description
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/technical-skills-framework
   terms:
     en:
@@ -3205,6 +3295,24 @@ entries:
   - tech:contract/automation-agent-tooling-to-ci-cd-practices-pipeline-tooling-automation
   - tech:contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
   related: []
+- key: tech:term/training-arrangement
+  terms:
+    en:
+    - Training arrangement
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/training-provider
+  terms:
+    en:
+    - Training provider
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/transfer-guidance
   terms:
     en:
@@ -3256,6 +3364,15 @@ entries:
   terms:
     en:
     - Trial transfer result
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/uncovered-skill
+  terms:
+    en:
+    - Uncovered skill
   capabilities: []
   rules: []
   operations: []

@@ -303,15 +303,16 @@ access_capabilities:
   roles:
   - bss:role/self-management-coach
 - id: bss:access/complaint-route-signposting
-  label: TODO
-  description: TODO
-  described: false
+  label: Telling people the complaint route in coaching
+  description: Look up the published complaint routes and find the one that applies when a conduct or wage concern comes up in coaching or conflict coaching, without recording or passing anything on.
+  described: true
   permissions:
   - bss:permission/complaint-route-signposting/read-complaint-routes
   - bss:permission/complaint-route-signposting/check-complaint-route
   basis: owned_by
   roles:
   - bss:role/self-management-coach
+  - bss:role/mediator
 - id: bss:access/compliant-alternatives-reading
   label: Reading the compliant alternatives given to my team
   description: A team member who asked sees the compliant alternatives designed with the team.
@@ -583,18 +584,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/service-credit-financial-advisor
-- id: bss:access/cross-team-improvement-sharing
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - bss:permission/cross-team-improvement-sharing/list-improvements-to-show
-  - bss:permission/cross-team-improvement-sharing/propose-improvement-for-walk
-  - bss:permission/cross-team-improvement-sharing/record-improvement-brought-back
-  - bss:permission/cross-team-improvement-sharing/list-improvements-brought-back
-  basis: owned_by
-  roles:
-  - bss:role/bss-work-coordinator
 - id: bss:access/data-catalog-personal-data-marking
   label: Mark catalog entries that hold personal data
   description: Mark which catalog entries describe data holding personal data, for the data inventory Privacy & data protection starts from.
@@ -997,6 +986,37 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/records-manager
+- id: bss:access/improvement-walk-follow-up-view
+  label: Following up kaizen and gemba walks with coaching
+  description: See which walks were held and which teams took part, to offer follow-up coaching to a team that asks for it.
+  described: true
+  permissions:
+  - bss:permission/kaizen-and-gemba-walk-organization/list-walks
+  basis: contributes
+  roles:
+  - bss:role/self-management-coach
+- id: bss:access/improvement-walk-hosting
+  label: Hosting kaizen and gemba walks
+  description: Plan walks from the improvements teams offer, invite the teams, record that a walk was held, and see all walks.
+  described: true
+  permissions:
+  - bss:permission/kaizen-and-gemba-walk-organization/propose-walk-plan
+  - bss:permission/kaizen-and-gemba-walk-organization/issue-walk-invitation
+  - bss:permission/kaizen-and-gemba-walk-organization/record-walk-held
+  - bss:permission/kaizen-and-gemba-walk-organization/list-walks
+  basis: owned_by
+  roles:
+  - bss:role/improvement-walk-host
+- id: bss:access/improvement-walk-participation-view
+  label: Taking part in kaizen and gemba walks
+  description: See the walks planned and held, to offer the team's own improvements and take part as a peer team.
+  described: true
+  permissions:
+  - bss:permission/kaizen-and-gemba-walk-organization/list-walks
+  basis: cross-team-caller
+  roles:
+  - bss:role/bss-work-coordinator
+  - mgmt:role/management-work-coordinator
 - id: bss:access/incident-personal-data-scoping
   label: Scope the personal data in a security incident
   description: Look up which kinds of personal data a security incident touches, whose they are and under which jurisdictions, before notification duties are assessed.
@@ -1063,10 +1083,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/ip-recorder
-- id: bss:access/ip-registration-preparation
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/ip-registration-review
+  label: Reviewing IP registrations put forward for approval
+  description: See the registration applications put forward for the Management Team's approval and what became of them.
+  described: true
+  permissions:
+  - bss:permission/ip-registration-preparation/read-prepared-ip-registration-application
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/portfolio-steward
+- id: bss:access/ip-registration-work
+  label: Preparing and filing IP registrations
+  description: Instruct the outside legal service, record and approve the prepared application, file it once the Management Team has approved it, and record the offices' outcome.
+  described: true
   permissions:
   - bss:permission/ip-registration-preparation/hand-over-ip-registration-instruction
   - bss:permission/ip-registration-preparation/record-prepared-ip-registration-application
@@ -1077,18 +1106,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/ip-recorder
-- id: bss:access/kaizen-and-gemba-walk-organization
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - bss:permission/kaizen-and-gemba-walk-organization/propose-walk-plan
-  - bss:permission/kaizen-and-gemba-walk-organization/issue-walk-invitation
-  - bss:permission/kaizen-and-gemba-walk-organization/record-walk-held
-  - bss:permission/kaizen-and-gemba-walk-organization/list-walks
-  basis: owned_by
-  roles:
-  - bss:role/improvement-walk-host
 - id: bss:access/legal-awareness-training-approval
   label: Approve legal awareness training
   description: Decide which legal awareness training and notices of a change in the law teams are given, and record their delivery.
@@ -3221,6 +3238,18 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/membership-coordinator
+- id: bss:access/team-walk-participation
+  label: Take part in kaizen and gemba walks for the Business Support Team
+  description: Show the team's carried-out process changes at walks and record the other teams' improvements it brings back, for the team to consider.
+  described: true
+  permissions:
+  - bss:permission/cross-team-improvement-sharing/list-improvements-to-show
+  - bss:permission/cross-team-improvement-sharing/propose-improvement-for-walk
+  - bss:permission/cross-team-improvement-sharing/record-improvement-brought-back
+  - bss:permission/cross-team-improvement-sharing/list-improvements-brought-back
+  basis: owned_by
+  roles:
+  - bss:role/bss-work-coordinator
 - id: bss:access/tmlu-commitment-conflict-coaching-conduct
   label: Give conflict coaching over an unfulfilled TMLU commitment
   description: The Conflict coach coaches the people concerned and keeps only the fact that the coaching took place, so that an escalation can show it as a step already taken. Nothing said, no outcome and no TMLU content is kept.

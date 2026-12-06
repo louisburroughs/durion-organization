@@ -755,18 +755,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/customer-success-partner
-- id: pt:access/cross-team-improvement-sharing
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/cross-team-improvement-sharing/list-improvements-to-show
-  - pt:permission/cross-team-improvement-sharing/propose-improvement-to-show
-  - pt:permission/cross-team-improvement-sharing/record-walk-lesson
-  - pt:permission/cross-team-improvement-sharing/hand-over-walk-lesson-for-decision
-  basis: owned_by
-  roles:
-  - pt:role/work-coordinator
 - id: pt:access/customer-base-analysis
   label: Analyse the customer base
   description: Run customer analysis on prepared data, record the findings and review them afterwards.
@@ -1299,6 +1287,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/practitioner-researcher
+- id: pt:access/facilitating-process-change-agreement
+  label: Facilitating the team's agreement on process changes
+  description: Seeing proposed and agreed process changes and recording the team's consensus on them.
+  described: true
+  permissions:
+  - pt:permission/team-process-improvement/list-process-changes
+  - pt:permission/team-process-improvement/record-agreed-process-change
+  basis: contributes
+  roles:
+  - pt:role/consensus-facilitator
 - id: pt:access/facilitating-tmlu-review-decisions
   label: Facilitating the team's review decisions
   description: Sees that a review was held and which result it had, and asks Business Support for facilitation of a review; sees no content of a TMLU.
@@ -1370,6 +1368,15 @@ access_capabilities:
   roles:
   - pt:role/pricing-steward
   - pt:role/delivery-engineer
+- id: pt:access/following-process-changes-into-responsibilities
+  label: Following process changes into responsibilities
+  description: Seeing agreed process changes that may alter who does what, to update the allocation of responsibilities.
+  described: true
+  permissions:
+  - pt:permission/team-process-improvement/list-process-changes
+  basis: contributes
+  roles:
+  - pt:role/tmlu-steward
 - id: pt:access/glossary-contribution
   label: Contribute terms to the product's glossary
   description: Draft term entries from evidence of usage and see where drafted terms stand; reviewing and putting them forward stays with the Domain modeler.
@@ -1495,6 +1502,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/roadmap-steward
+- id: pt:access/improving-the-teams-processes
+  label: Improving the team's own processes
+  description: Proposing changes to how the team works, recording the ones the team agreed by consensus, and making them available to share at walks.
+  described: true
+  permissions:
+  - pt:permission/team-process-improvement/list-process-changes
+  - pt:permission/team-process-improvement/propose-process-change
+  - pt:permission/team-process-improvement/record-agreed-process-change
+  - pt:permission/team-process-improvement/hand-over-agreed-change-for-sharing
+  basis: owned_by
+  roles:
+  - pt:role/work-coordinator
 - id: pt:access/incident-coordination
   label: Coordinating a product incident
   description: 'Run a live product incident from opening to resolution: record it, record its handling, bring in security operations, and pass it on for referral when it crosses teams or cannot wait for consensus.'
@@ -2729,9 +2748,9 @@ access_capabilities:
   roles:
   - pt:role/product-engineer
 - id: pt:access/product-trade-classification
-  label: TODO
-  description: TODO
-  described: false
+  label: Classifying the team's product for trade compliance
+  description: Prepare, approve or decline the product's trade classification, keep it current and pass it back to Compliance.
+  described: true
   permissions:
   - pt:permission/product-trade-classification/propose-classification
   - pt:permission/product-trade-classification/approve-classification
@@ -2741,6 +2760,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/product-engineer
+- id: pt:access/product-trade-classification-view
+  label: Seeing a product's trade classification
+  description: See a Product Team's current approved trade classification of its product, for the trade-compliance programme and screening.
+  described: true
+  permissions:
+  - pt:permission/product-trade-classification/read-classification
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/trade-compliance-officer
 - id: pt:access/product-usage-analysis
   label: Analyse product usage
   description: Run usage analysis on prepared data, record the insights and look at them afterwards.
@@ -3668,10 +3696,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/profit-participation-steward
-- id: pt:access/stopped-service-customer-handling
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/stopped-service-enquiries
+  label: Answering stopped-service enquiries
+  description: Answer customers whose service central billing has stopped for non-payment, take their disputes, and tell customer success of stopped accounts.
+  described: true
   permissions:
   - pt:permission/stopped-service-customer-handling/read-stopped-service-status
   - pt:permission/stopped-service-customer-handling/issue-stopped-service-answer
@@ -3680,6 +3708,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/support-specialist
+- id: pt:access/stopped-service-status-view
+  label: Seeing a stopped account's status
+  description: See whether an account's service is stopped or resumed for non-payment, to follow up with the account.
+  described: true
+  permissions:
+  - pt:permission/stopped-service-customer-handling/read-stopped-service-status
+  basis: contributes
+  roles:
+  - pt:role/customer-success-partner
 - id: pt:access/stopped-service-visibility
   label: See service stopped or resumed for non-payment
   description: See what central billing has done to a customer's service for non-payment, to answer the customer.
@@ -3850,10 +3887,10 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/customer-insight-steward
-- id: pt:access/support-performance-measurement
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/support-performance-measuring
+  label: Measuring support performance
+  description: Recording customers' satisfaction responses, computing the team's support measures and proposing improvements to support.
+  described: true
   permissions:
   - pt:permission/support-performance-measurement/record-satisfaction-response
   - pt:permission/support-performance-measurement/record-results
@@ -3862,6 +3899,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/support-specialist
+- id: pt:access/support-satisfaction-signal-use
+  label: Using support satisfaction results as customer signals
+  description: Reading support performance and satisfaction results to gather customer signals and contributing to proposals for improving support.
+  described: true
+  permissions:
+  - pt:permission/support-performance-measurement/list-results
+  - pt:permission/support-performance-measurement/propose-improvement
+  basis: contributes
+  roles:
+  - pt:role/customer-insight-steward
 - id: pt:access/take-in-reasons-for-leaving
   label: Take in reasons for leaving
   description: Record and read the reasons departing customers give, as customer signals.
@@ -3872,6 +3919,18 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/customer-insight-steward
+- id: pt:access/taking-part-in-kaizen-and-gemba-walks
+  label: Taking part in kaizen and gemba walks
+  description: Preparing and offering the team's agreed improvements at walks, capturing lessons from other teams and putting them to the team's decision.
+  described: true
+  permissions:
+  - pt:permission/cross-team-improvement-sharing/list-improvements-to-show
+  - pt:permission/cross-team-improvement-sharing/propose-improvement-to-show
+  - pt:permission/cross-team-improvement-sharing/record-walk-lesson
+  - pt:permission/cross-team-improvement-sharing/hand-over-walk-lesson-for-decision
+  basis: owned_by
+  roles:
+  - pt:role/work-coordinator
 - id: pt:access/team-budget-stewardship
   label: Keeping the team's budget record for a planned hire
   description: Checking a planned hire against the budget, preparing the record of the alternative the team takes and any change to the budget, and confirming that what is recorded is what the team agreed by consensus.
@@ -3916,18 +3975,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/consensus-facilitator
-- id: pt:access/team-process-improvement
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/team-process-improvement/list-process-changes
-  - pt:permission/team-process-improvement/propose-process-change
-  - pt:permission/team-process-improvement/record-agreed-process-change
-  - pt:permission/team-process-improvement/hand-over-agreed-change-for-sharing
-  basis: owned_by
-  roles:
-  - pt:role/work-coordinator
 - id: pt:access/team-progress-tracking
   label: Track the team's progress
   description: Gather and record how the team's planned work stands, show it to the members, read it for trade-off reports, and review its accuracy afterwards.

@@ -1134,8 +1134,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that protection and support have been taken up for a person who raised a complaint; holds personal data and is never done by an AI agent.
+  described: true
 - id: mgmt:permission/complainant-protection-and-support/record-follow-up-after-outcome
   capability: mgmt:capability/complainant-protection-and-support
   kind: command
@@ -1144,8 +1144,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record the follow-up of a complainant's protection and support after the complaint's outcome is reached; personal data, people only.
+  described: true
 - id: mgmt:permission/complainant-protection-and-support/record-protection-ended
   capability: mgmt:capability/complainant-protection-and-support
   kind: command
@@ -1154,8 +1154,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that protection and support for a complainant have ended; reserved until a rule says when protection ends.
+  described: true
 - id: mgmt:permission/complainant-protection-and-support/read-protection-record
   capability: mgmt:capability/complainant-protection-and-support
   kind: query
@@ -1164,8 +1164,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Read whether and how protection and support were taken up for a complainant, inside Human Resources only.
+  described: true
 - id: mgmt:permission/complaint-investigation/check-investigator-independence
   capability: mgmt:capability/complaint-investigation
   kind: query
@@ -1174,8 +1174,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Check that a complaint may be investigated in Employment & separation and that the investigator is not the person complained about.
+  described: true
 - id: mgmt:permission/complaint-investigation/record-investigation-opened
   capability: mgmt:capability/complaint-investigation
   kind: command
@@ -1184,8 +1184,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Open an investigation of a complaint in Employment & separation and hand the complainant over for protection; personal data.
+  described: true
 - id: mgmt:permission/complaint-investigation/record-findings
   capability: mgmt:capability/complaint-investigation
   kind: command
@@ -1194,8 +1194,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the findings a person has made on an investigated complaint, including whether it is upheld; an AI agent may only help draft them.
+  described: true
 - id: mgmt:permission/complaint-investigation/hand-over-findings-to-executives
   capability: mgmt:capability/complaint-investigation
   kind: command
@@ -1204,8 +1204,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Pass findings about a Management Team member below C-level to the C-level executives for their decision; reserved until the route is agreed.
+  described: true
 - id: mgmt:permission/complaint-investigation/read-findings
   capability: mgmt:capability/complaint-investigation
   kind: query
@@ -1214,8 +1214,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the findings recorded for a complaint, inside Human Resources only, for an outcome or a termination case.
+  described: true
 - id: mgmt:permission/conditions-of-employment-publication/list-published-conditions
   capability: mgmt:capability/conditions-of-employment-publication
   kind: query
@@ -1934,8 +1934,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Prepare, with AI help, an improvement the Management Team agreed and has in use so that it can be shown at a kaizen and gemba walk; shows nothing by itself.
+  described: true
 - id: mgmt:permission/cross-team-improvement-sharing/hand-over-improvement-to-walk
   capability: mgmt:capability/cross-team-improvement-sharing
   kind: command
@@ -1944,8 +1944,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Offer a prepared Management Team improvement to a kaizen and gemba walk organized by Business Support's Team & individual coaching; it binds no other team.
+  described: true
 - id: mgmt:permission/cross-team-improvement-sharing/record-improvement-taken-back
   capability: mgmt:capability/cross-team-improvement-sharing
   kind: command
@@ -1954,8 +1954,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record another team's improvement brought back from a walk as a candidate for the Management Team's own consensus decision; never adopts it.
+  described: true
 - id: mgmt:permission/cross-team-improvement-sharing/list-shared-improvements
   capability: mgmt:capability/cross-team-improvement-sharing
   kind: query
@@ -1964,8 +1964,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which improvements the Management Team showed at walks and which it brought back; changes nothing.
+  described: true
 - id: mgmt:permission/decision-conflict-handling/record-personal-stake
   capability: mgmt:capability/decision-conflict-handling
   kind: command
@@ -3814,8 +3814,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record in Governance that a complaint about a Management Team member has been received; it holds personal data about the person who raised it and the member concerned.
+  described: true
 - id: mgmt:permission/management-member-complaint-intake/check-complaint-route
   capability: mgmt:capability/management-member-complaint-intake
   kind: query
@@ -3824,8 +3824,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Check whether a received complaint goes to Employment & separation, with the C-level executives deciding, or to the board.
+  described: true
 - id: mgmt:permission/management-member-complaint-intake/hand-over-complaint
   capability: mgmt:capability/management-member-complaint-intake
   kind: command
@@ -3834,8 +3834,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Pass a received complaint about a Management Team member below C-level, with its personal data, to Employment & separation for investigation.
+  described: true
 - id: mgmt:permission/management-member-complaint-intake/hand-over-complaint-to-board
   capability: mgmt:capability/management-member-complaint-intake
   kind: command
@@ -3844,8 +3844,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Take a received complaint about a C-level executive, with its personal data, to the board.
+  described: true
 - id: mgmt:permission/management-member-complaint-intake/read-complaint
   capability: mgmt:capability/management-member-complaint-intake
   kind: query
@@ -3854,8 +3854,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: See where a complaint about a Management Team member stands in Governance; it shows personal data but nothing of the investigation or the outcome.
+  described: true
 - id: mgmt:permission/mandatory-cross-team-change-coordination/propose-mandatory-change
   capability: mgmt:capability/mandatory-cross-team-change-coordination
   kind: command
@@ -4194,8 +4194,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Stop a customer's service for non-payment once follow-up has ended unpaid, and publish the status to the Product Team.
+  described: true
 - id: mgmt:permission/non-payment-service-stop/record-service-resumption
   capability: mgmt:capability/non-payment-service-stop
   kind: command
@@ -4204,8 +4204,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Resume a customer's stopped service once the overdue fee is collected, and publish the status to the Product Team.
+  described: true
 - id: mgmt:permission/non-payment-service-stop/issue-customer-notice
   capability: mgmt:capability/non-payment-service-stop
   kind: command
@@ -4214,8 +4214,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Tell a customer, mostly in-app, that their service has stopped or resumed for non-payment.
+  described: true
 - id: mgmt:permission/non-payment-service-stop/read-stopped-service-status
   capability: mgmt:capability/non-payment-service-stop
   kind: query
@@ -4224,8 +4224,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See whether a customer's service is stopped or has been resumed for non-payment; a Product Team sees only its own customers.
+  described: true
 - id: mgmt:permission/obligations-register-publication/hand-over-identification-request
   capability: mgmt:capability/obligations-register-publication
   kind: command
@@ -4694,8 +4694,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Retry a customer's failed card payment or prepayment draw-down and record whether the overdue fee was collected.
+  described: true
 - id: mgmt:permission/overdue-payment-follow-up/record-follow-up-outcome
   capability: mgmt:capability/overdue-payment-follow-up
   kind: command
@@ -4704,8 +4704,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that the follow-up of a failed payment has ended, paid or unpaid, and pass an unpaid one on for the service stop.
+  described: true
 - id: mgmt:permission/overdue-payment-follow-up/issue-payment-reminder
   capability: mgmt:capability/overdue-payment-follow-up
   kind: command
@@ -4714,8 +4714,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send a customer a reminder that a subscription fee is overdue during follow-up.
+  described: true
 - id: mgmt:permission/overdue-payment-follow-up/read-failed-payment
   capability: mgmt:capability/overdue-payment-follow-up
   kind: query
@@ -4724,8 +4724,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See where the follow-up of a customer's failed payment stands, including its retries and outcome.
+  described: true
 - id: mgmt:permission/own-deadlock-handling/record-deadlock
   capability: mgmt:capability/own-deadlock-handling
   kind: command
@@ -5844,8 +5844,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Compile a draft review of where people may leave and what might keep them, from engagement signals, exit feedback or the Technical Team's report, for the Reward and retention specialist to approve; nothing is passed on by this permission.
+  described: true
 - id: mgmt:permission/retention-risk-review/approve-retention-risk-review
   capability: mgmt:capability/retention-risk-review
   kind: command
@@ -5854,8 +5854,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a retention-risk review so that its suggested actions go to where pay, programmes and benefits are decided and its trends go, in aggregate, to people-risk reporting.
+  described: true
 - id: mgmt:permission/retention-risk-review/decline-retention-risk-review
   capability: mgmt:capability/retention-risk-review
   kind: command
@@ -5864,8 +5864,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a compiled retention-risk review so that nothing from it is passed on, recording why without naming anyone.
+  described: true
 - id: mgmt:permission/retention-risk-review/read-retention-risk-review
   capability: mgmt:capability/retention-risk-review
   kind: query
@@ -5874,8 +5874,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read retention-risk reviews inside Human Resources, which may hold facts about people; never for use outside Human Resources.
+  described: true
 - id: mgmt:permission/revenue-concentration-monitoring/record-concentration-thresholds
   capability: mgmt:capability/revenue-concentration-monitoring
   kind: command
@@ -7204,8 +7204,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the measurements of how the Management Team's own processes perform; never a measure that names a member.
+  described: true
 - id: mgmt:permission/team-process-improvement/propose-process-change
   capability: mgmt:capability/team-process-improvement
   kind: command
@@ -7214,8 +7214,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft a change to one of the Management Team's own processes and put it to the team's consensus decision; it puts nothing into effect.
+  described: true
 - id: mgmt:permission/team-process-improvement/record-process-change
   capability: mgmt:capability/team-process-improvement
   kind: command
@@ -7224,8 +7224,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a process change the Management Team adopted by consensus and pass the work it needs to team work planning.
+  described: true
 - id: mgmt:permission/team-process-improvement/list-process-changes
   capability: mgmt:capability/team-process-improvement
   kind: query
@@ -7234,8 +7234,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See the process changes the Management Team adopted and whether each is in use, for example to collect improvements to show at a kaizen and gemba walk.
+  described: true
 - id: mgmt:permission/team-purchase-payment/record-team-purchase-for-payment
   capability: mgmt:capability/team-purchase-payment
   kind: command
@@ -7644,8 +7644,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send outside counsel a question about how a sanctions or export rule applies to the corporation.
+  described: true
 - id: mgmt:permission/trade-compliance-programme/record-counsel-identification
   capability: mgmt:capability/trade-compliance-programme
   kind: command
@@ -7654,8 +7654,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record outside counsel's answer on how a sanctions or export rule applies to the corporation.
+  described: true
 - id: mgmt:permission/trade-compliance-programme/publish-programme-version
   capability: mgmt:capability/trade-compliance-programme
   kind: command
@@ -7664,8 +7664,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Publish a decided version of the trade-compliance programme and its classification guidance to every Product Team.
+  described: true
 - id: mgmt:permission/trade-compliance-programme/record-product-classification
   capability: mgmt:capability/trade-compliance-programme
   kind: command
@@ -7674,8 +7674,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Hold in Compliance the trade classification a Product Team hands back for its own product.
+  described: true
 - id: mgmt:permission/trade-compliance-programme/read-programme
   capability: mgmt:capability/trade-compliance-programme
   kind: query
@@ -7684,8 +7684,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the published trade-compliance programme and its classification guidance.
+  described: true
 - id: mgmt:permission/trade-compliance-programme/read-product-classification
   capability: mgmt:capability/trade-compliance-programme
   kind: query
@@ -7694,8 +7694,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the trade classification Compliance holds for a product.
+  described: true
 - id: mgmt:permission/treasury-controls-administration/check-bank-controls-against-authority
   capability: mgmt:capability/treasury-controls-administration
   kind: query

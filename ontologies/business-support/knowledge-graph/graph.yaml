@@ -10744,6 +10744,69 @@ nodes:
       kind: contract
       contract_kind: cross-domain
     sources: ["bss:catalog/contract/team-individual-coaching-to-project-management-kaizen-and-gemba-walks"]
+  - id: bss:term/complaint-route-signposting
+    type: Concept
+    label: "Complaint route signposting"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/conduct-or-wage-concern
+    type: Concept
+    label: "Conduct or wage concern"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/ip-registration
+    type: Concept
+    label: "IP registration"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/prepared-ip-registration-application
+    type: Concept
+    label: "Prepared IP registration application"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/registration-outcome
+    type: Concept
+    label: "Registration outcome"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/walk-plan
+    type: Concept
+    label: "Walk plan"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/walk-invitation
+    type: Concept
+    label: "Walk invitation"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/improvement-to-show
+    type: Concept
+    label: "Improvement to show"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/improvement-brought-back
+    type: Concept
+    label: "Improvement brought back"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
 
 edges:
   - from: bss:domain/service-management
@@ -27048,3 +27111,82 @@ edges:
   - from: bss:subdomain/team-individual-coaching
     to: bss:contract/team-individual-coaching-to-project-management-kaizen-and-gemba-walks
     type: documented_by
+  - from: bss:capability/trade-compliance-advice
+    to: pt:capability/product-trade-classification
+    type: precedes
+    props:
+      basis: "bss:journey/trade-compliance-advice stages 2 and 3; pt:journey/product-trade-classification stages 3 and 4; pt:catalog/contract/product-trade-classification"
+      note: "Advice at stage 2, classification at stage 3; the team classifies with or without advice, so not requires."
+  - from: bss:capability/complaint-route-signposting
+    to: mgmt:capability/management-member-complaint-intake
+    type: precedes
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/complaint-route-signposting.md; bss:journey/complaint-signposting stages 3 and 4"
+      note: "Both at stage 1; when the concern came up in coaching, the person is told the route before they may report to Governance. Nothing is handed over, so order only; intake does not require it."
+  - from: bss:capability/ip-registration-preparation
+    to: bss:capability/ip-recording
+    type: requires
+    props:
+      basis: "bss:catalog/contract/ip-registration-preparation; trigger of bss:journey/ip-registration ('A recorded asset is proposed for registration')"
+      note: "Precondition 1: the asset proposed for registration is in the IP record only because IP recording recorded it."
+  - from: bss:capability/external-training-programme-sourcing
+    to: tech:capability/external-training-and-certification
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md"
+      note: "Stage 2 (check of programmes Business Support already offers) before stage 3 (choice of provider and course). Open whether it serves the Technical Team."
+  - from: bss:capability/cross-team-improvement-sharing
+    to: bss:capability/kaizen-and-gemba-walk-organization
+    type: requires
+    props:
+      basis: "graph descriptions of both capabilities; bss:catalog/contract/kaizen-and-gemba-walk-organization, Related capabilities"
+      note: "Sharing is 'taking part in kaizen and gemba walks with the other teams'; the walk is organized and hosted in Kaizen and gemba walk organization (its guarantee 1)."
+  - from: bss:capability/team-process-improvement
+    to: bss:capability/kaizen-and-gemba-walk-organization
+    type: precedes
+    props:
+      basis: "bss:catalog/contract/team-process-improvement guarantee 4; bss:catalog/contract/kaizen-and-gemba-walk-organization precondition 1 and guarantee 4"
+      note: "Stage 3 before stage 4: a carried-out change is available to show at a walk. Not requires: walks show other teams' improvements too, and a change never waits for a walk."
+  - from: bss:capability/cross-team-improvement-sharing
+    to: bss:capability/team-process-improvement
+    type: requires
+    props:
+      basis: "bss:catalog/contract/cross-team-improvement-sharing precondition 1"
+      note: "Only a process change the team adopted and carried out may be shown; Team process improvement produces it (its guarantees 1 and 4). Stage 3 before stage 4."
+  - from: bss:capability/cross-team-improvement-sharing
+    to: mgmt:capability/cross-team-improvement-sharing
+    type: parallel_with
+    props:
+      basis: "bss:journey/team-process-improvement stage 4; domain maps, Decisions from review"
+      note: "Same stage (4); each team shows and brings back for itself."
+  - from: bss:contract/team-individual-coaching-to-project-management-kaizen-and-gemba-walks
+    to: bss:term/kaizen-and-gemba-walk
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/team-individual-coaching-to-project-management-kaizen-and-gemba-walks
+    to: mgmt:term/kaizen-and-gemba-walk
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/team-individual-coaching-to-project-management-kaizen-and-gemba-walks
+    to: bss:term/process-change
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/team-individual-coaching-to-project-management-kaizen-and-gemba-walks
+    to: bss:term/walk-invitation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/team-individual-coaching-to-project-management-kaizen-and-gemba-walks
+    to: bss:term/confidentiality-wall
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:capability/individual-management-coaching
+    to: mgmt:capability/retention-risk-review
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md; bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall"
+      note: "Order only: stage 4 before stage 5 of tech:journey/unselected-ready-member; nothing from coaching reaches the review."

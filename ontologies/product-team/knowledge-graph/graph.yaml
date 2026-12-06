@@ -11422,6 +11422,76 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["pt:catalog/contract/cross-team-improvement-sharing"]
+  - id: pt:term/product-trade-classification
+    type: Concept
+    label: "Product trade classification"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/technical-characteristics-of-the-product
+    type: Concept
+    label: "Technical characteristics (of the product)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/proposed-classification
+    type: Concept
+    label: "Proposed classification"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/stopped-service-enquiry
+    type: Concept
+    label: "Stopped-service enquiry"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/restoration-steps
+    type: Concept
+    label: "Restoration steps"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/notice-of-the-stopped-account
+    type: Concept
+    label: "Notice of the stopped account"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/process-change
+    type: Concept
+    label: "Process change"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/walk-lesson
+    type: Concept
+    label: "Walk lesson"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/support-performance-results
+    type: Concept
+    label: "Support performance results"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/satisfaction-results
+    type: Concept
+    label: "Satisfaction results"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
 
 edges:
   - from: pt:domain/product-development
@@ -29439,3 +29509,111 @@ edges:
   - from: pt:capability/cross-team-improvement-sharing
     to: pt:contract/cross-team-improvement-sharing
     type: documented_by
+  - from: pt:capability/product-trade-classification
+    to: mgmt:capability/trade-compliance-programme
+    type: requires
+    props:
+      basis: "mgmt:catalog/policy/trade-compliance-programme-and-screening-sit-in-compliance point 2; pt:journey/product-trade-classification stage 1 before stage 4"
+      note: "A team classifies its product under the published programme, with the guidance it publishes."
+  - from: pt:capability/product-trade-classification
+    to: mgmt:capability/sanctions-and-export-screening
+    type: precedes
+    props:
+      basis: "bss:journey/trade-compliance-advice; mgmt:catalog/contract/compliance-to-product-engineering-trade-compliance-programme-and-screening (Required)"
+      note: "Stage 3 before stage 4; the screening contract needs the product's classification but how it is used is open, so not requires."
+  - from: pt:capability/stopped-service-customer-handling
+    to: mgmt:capability/non-payment-service-stop
+    type: requires
+    props:
+      basis: "pt:catalog/contract/stopped-service-customer-handling; graph description; context-map row 'Status of service stopped or resumed for non-payment'"
+      note: "Precondition 1 (service stopped or resumed and the status visible to the team) holds only because central billing stopped or resumed it and shows the status."
+  - from: pt:capability/stopped-service-customer-handling
+    to: pt:capability/account-health-monitoring
+    type: parallel_with
+    props:
+      basis: "mgmt:journey/non-payment-stop-and-resume stage 4; pt:catalog/contract/account-health-monitoring"
+      note: "Both stage 4 of mgmt:journey/non-payment-stop-and-resume; each reads the stopped-service status and neither uses the other's output."
+  - from: pt:capability/stopped-service-customer-handling
+    to: pt:capability/customer-off-boarding
+    type: precedes
+    props:
+      basis: "mgmt:journey/non-payment-stop-and-resume stages 4 and 5; pt.undecided.off-boarding-after-non-payment"
+      note: "Stage 4 before stage 5; mere order, as when a stopped subscription passes to off-boarding is undecided."
+  - from: pt:capability/cross-team-improvement-sharing
+    to: pt:capability/team-process-improvement
+    type: requires
+    props:
+      basis: "pt:catalog/contract/cross-team-improvement-sharing; bss:journey/kaizen-gemba-walk hands_from"
+      note: "The team offers to show only process changes it agreed in Team process improvement (precondition 1)."
+  - from: pt:capability/cross-team-improvement-sharing
+    to: bss:capability/kaizen-and-gemba-walk-organization
+    type: requires
+    props:
+      basis: "Product Team domain map, Decisions from review ('Who organizes the kaizen and gemba walks'); graph description"
+      note: "The team takes part only in a walk organized in Team & individual coaching (precondition 2)."
+  - from: pt:capability/cross-team-improvement-sharing
+    to: pt:capability/consensus-decision-making
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/cross-team-improvement-sharing guarantee 3; bss:journey/kaizen-gemba-walk stages"
+      note: "Stage 3 before stage 4: a lesson brought back goes to the team's decision on what to adopt; not triggers, since no source says every lesson must be decided."
+  - from: pt:capability/cross-team-improvement-sharing
+    to: bss:capability/cross-team-improvement-sharing
+    type: parallel_with
+    props:
+      basis: "bss:journey/kaizen-gemba-walk stage 3"
+      note: "Same stage (3); each team takes part for itself."
+  - from: pt:capability/cross-team-improvement-sharing
+    to: tech:capability/cross-team-improvement-sharing
+    type: parallel_with
+    props:
+      basis: "bss:journey/kaizen-gemba-walk stage 3"
+      note: "Same stage (3); each team takes part for itself."
+  - from: pt:capability/cross-team-improvement-sharing
+    to: mgmt:capability/cross-team-improvement-sharing
+    type: parallel_with
+    props:
+      basis: "bss:journey/kaizen-gemba-walk stage 3"
+      note: "Same stage (3); each team takes part for itself."
+  - from: pt:capability/team-process-improvement
+    to: bss:capability/kaizen-and-gemba-walk-organization
+    type: parallel_with
+    props:
+      basis: "bss:journey/kaizen-gemba-walk stage 1"
+      note: "Both at stage 1, collection of improvements to show."
+  - from: pt:capability/team-process-improvement
+    to: bss:capability/team-process-improvement
+    type: parallel_with
+    props:
+      basis: "Product Team domain map, Decisions from review; bss:journey/kaizen-gemba-walk stage 1"
+      note: "Same stage (1); each team improves its own processes."
+  - from: pt:capability/team-process-improvement
+    to: tech:capability/team-process-improvement
+    type: parallel_with
+    props:
+      basis: "Product Team domain map, Decisions from review; bss:journey/kaizen-gemba-walk stage 1"
+      note: "Same stage (1); each team improves its own processes."
+  - from: pt:capability/team-process-improvement
+    to: mgmt:capability/team-process-improvement
+    type: parallel_with
+    props:
+      basis: "Product Team domain map, Decisions from review; bss:journey/kaizen-gemba-walk stage 1"
+      note: "Same stage (1); each team improves its own processes."
+  - from: pt:capability/shared-asset-dependency-tracking
+    to: tech:capability/model-adoption-record
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Reusing a shared semantic model, stages 4 and 5)"
+      note: "The journey records the dependency in the product (stage 4) before the adoption in the registry (stage 5); no precondition rests on it."
+  - from: pt:capability/support-performance-measurement
+    to: pt:capability/support-request-handling
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/support-performance-measurement.md; pt:catalog/contract/support-request-handling guarantee 1"
+      note: "Precondition 1 (recorded resolutions held in Customer support) holds only because Support request handling records them (its guarantee 1); the complaint is closed at stage 5 and measured at stage 6."
+  - from: pt:capability/support-performance-measurement
+    to: pt:capability/support-issue-pattern-capture
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Resolving a customer complaint, stage 6)"
+      note: "Both are in stage 6 of Resolving a customer complaint and each works from the recorded resolutions on its own."

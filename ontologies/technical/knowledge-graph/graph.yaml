@@ -10375,6 +10375,97 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["tech:catalog/contract/technical-service-offering"]
+  - id: tech:term/drafted-offering-description
+    type: Concept
+    label: "Drafted offering description"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/technical-service-offering-description
+    type: Concept
+    label: "Technical service offering description"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/accessibility-practice
+    type: Concept
+    label: "Accessibility practice"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/accessibility-requirement-for-the-standards-path
+    type: Concept
+    label: "Accessibility requirement for the standards path"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/release-of-a-design-system
+    type: Concept
+    label: "Release (of a design system)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/drafted-design-system-change
+    type: Concept
+    label: "Drafted design system change"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/training-provider
+    type: Concept
+    label: "Training provider"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/uncovered-skill
+    type: Concept
+    label: "Uncovered skill"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/training-arrangement
+    type: Concept
+    label: "Training arrangement"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/completion-of-the-training
+    type: Concept
+    label: "Completion of the training"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/lesson-from-another-team-s-walk
+    type: Concept
+    label: "Lesson from another team's walk"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/improvement-shown-technical-team
+    type: Concept
+    label: "Improvement shown (Technical Team)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/adoption-record-entry-of-a-shared-model
+    type: Concept
+    label: "Adoption record entry (of a shared model)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -24844,3 +24935,111 @@ edges:
   - from: tech:capability/technical-service-offering
     to: tech:contract/technical-service-offering
     type: documented_by
+  - from: tech:capability/technical-service-offering
+    to: mgmt:capability/service-standards-alignment
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/technical-service-offering.md"
+      note: "Stage 2 then stage 3; not requires, as that contract's need for the described service is open and it covers Business Support's services."
+  - from: tech:capability/technical-service-offering
+    to: mgmt:capability/service-agreement-management
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/technical-service-offering.md"
+      note: "Stage 2 then stage 4; not requires, as that contract covers Business Support's services only."
+  - from: tech:capability/technical-service-offering
+    to: bss:capability/service-catalog-publication
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/technical-service-offering.md"
+      note: "Stage 2 then stage 5; not requires, as whether the catalog lists Technical Team services is not decided."
+  - from: tech:capability/accessibility-practice-guidance
+    to: pt:capability/accessibility-design
+    type: parallel_with
+    props:
+      basis: "tech:catalog/contract/accessibility-practice-guidance (Related capabilities); pt:catalog/policy/team-designs-its-own-product; Product Team journey map"
+      note: "Both in stage 4 of pt:journey/help-content-update; the team applies the practice where it helps, so neither requires the other."
+  - from: tech:capability/design-system-maintenance
+    to: mgmt:capability/internal-corporate-announcements
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/corporate-brand-change, stage 5)"
+      note: "Both sit in stage 5, 'Publication and roll-out'; neither contract takes the other's output."
+  - from: tech:capability/external-training-and-certification
+    to: tech:capability/development-planning
+    type: requires
+    props:
+      basis: "tech:catalog/contract/external-training-and-certification; journey trigger and stage 1"
+      note: "Precondition 1 holds only because an agreed development plan was passed on to Mentoring & skill growth (development-planning guarantee 3)."
+  - from: tech:capability/learning-effectiveness-review
+    to: tech:capability/external-training-and-certification
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md; tech:catalog/capability/learning-effectiveness-review"
+      note: "Stage 1 before stage 3; the review's entry lists training among the adjustments it may propose."
+  - from: tech:capability/external-training-and-certification
+    to: bss:capability/vendor-selection-guidance
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md"
+      note: "Both used in stage 3, 'Choice of training provider and course'."
+  - from: tech:capability/external-training-and-certification
+    to: mgmt:capability/team-purchase-payment
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md; mgmt:catalog/contract/team-purchase-payment"
+      note: "Stage 3 before stage 4; not requires, because Payables' contract stops on a purchase from a team other than a Product Team."
+  - from: tech:capability/external-training-and-certification
+    to: tech:capability/experiment-based-learning
+    type: precedes
+    props:
+      basis: "tech:catalog/contract/external-training-and-certification; journey outcome"
+      note: "Stage 5 before stage 6; the noted completion is given to the Mentor for application in experiments (guarantee 4)."
+  - from: tech:capability/cross-team-improvement-sharing
+    to: bss:capability/kaizen-and-gemba-walk-organization
+    type: requires
+    props:
+      basis: "Technical domain map, Decisions from review 'Who organizes the kaizen and gemba walks'; tech:catalog/contract/cross-team-improvement-sharing"
+      note: "Precondition 1: the walk at which the team shows and learns exists only because it was organized and planned there (stage 2 before 3)."
+  - from: tech:capability/cross-team-improvement-sharing
+    to: tech:capability/team-process-improvement
+    type: requires
+    props:
+      basis: "tech:catalog/contract/team-process-improvement guarantee 4"
+      note: "Precondition 2: only an agreed change Team process improvement made available is shown (journey stage 1)."
+  - from: tech:capability/cross-team-improvement-sharing
+    to: pt:capability/cross-team-improvement-sharing
+    type: parallel_with
+    props:
+      basis: "bss graph journey kaizen-gemba-walk stage 3; Technical domain map 'Each team improves its own processes'"
+      note: "Same stage 3; each team's own side of the walk."
+  - from: tech:capability/cross-team-improvement-sharing
+    to: mgmt:capability/cross-team-improvement-sharing
+    type: parallel_with
+    props:
+      basis: "bss graph journey kaizen-gemba-walk stage 3; tech graph relates_to mgmt:subdomain/project-management"
+      note: "Same stage 3; each team's own side of the walk."
+  - from: tech:capability/cross-team-improvement-sharing
+    to: bss:capability/cross-team-improvement-sharing
+    type: parallel_with
+    props:
+      basis: "bss graph journey kaizen-gemba-walk stage 3; tech graph relates_to bss:subdomain/project-management"
+      note: "Same stage 3; each team's own side of the walk."
+  - from: tech:capability/cross-team-improvement-sharing
+    to: tech:capability/consensus-decision-making
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, Kaizen and gemba walk"
+      note: "Stage 3 before stage 4, each team's decision on what to adopt. Order only."
+  - from: tech:capability/model-adoption-record
+    to: pt:capability/shared-model-registration
+    type: requires
+    props:
+      basis: "tech:catalog/contract/model-adoption-record; pt:catalog/contract/shared-model-registration"
+      note: "An adoption is recorded only because the adopting team's Domain modeler approved it there (precondition 2); that contract's output 'An adopted model' goes to this record; stage 3 before stage 5."
+  - from: tech:capability/advancement-and-transfer-reporting
+    to: mgmt:capability/retention-risk-review
+    type: triggers
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Responding to a ready member who stays unselected, 'Leads to: Management Team: retention risk review'); tech:catalog/contract/advancement-and-transfer-reporting third output"
+      note: "The approved report of ready members long unselected starts the review; not requires, because the review also starts from engagement signals in other journeys."

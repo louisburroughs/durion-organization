@@ -564,7 +564,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/governance-to-employment-separation-complaints-about-management-team-members
   related: []
 - key: mgmt:term/call-for-an-audit
   terms:
@@ -804,6 +805,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/classification-guidance
+  terms:
+    en:
+    - Classification guidance
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-classification
+  related: []
 - key: mgmt:term/cleared-against-obligations
   terms:
     en:
@@ -962,6 +973,34 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: mgmt:term/compiled-retention-risk-review
+  terms:
+    en:
+    - Compiled retention-risk review
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/complainant
+  terms:
+    en:
+    - Complainant
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/complaint-about-a-management-team-member
+  terms:
+    en:
+    - Complaint about a Management Team member
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/governance-to-employment-separation-complaints-about-management-team-members
   related: []
 - key: mgmt:term/complaint-trends
   terms:
@@ -1845,6 +1884,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/external-investigator
+  terms:
+    en:
+    - External investigator
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/facts-and-records-for-a-government-inquiry
   terms:
     en:
@@ -1862,7 +1910,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/revenue-collection-billing-operations-to-customer-support-stopped-service-status
   related: []
 - key: mgmt:term/filing-obligation
   terms:
@@ -1973,6 +2022,15 @@ entries:
   operations: []
   documents:
   - tech:contract/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change
+  related: []
+- key: mgmt:term/follow-up-outcome
+  terms:
+    en:
+    - Follow-up outcome
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: mgmt:term/fraud-alert
   terms:
@@ -2217,6 +2275,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/improvement-taken-back
+  terms:
+    en:
+    - Improvement taken back
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/improvements-agreed-at-the-previous-review
   terms:
     en:
@@ -2392,6 +2459,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: mgmt:term/kaizen-and-gemba-walk
+  terms:
+    en:
+    - Kaizen and gemba walk
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/team-individual-coaching-to-project-management-kaizen-and-gemba-walks
   related: []
 - key: mgmt:term/key-person-dependency-finding
   terms:
@@ -2749,6 +2826,15 @@ entries:
   documents:
   - pt:contract/new-product-ontology-proposals-to-product-portfolio-management-proposals
   related: []
+- key: mgmt:term/non-payment-notice
+  terms:
+    en:
+    - Non-payment notice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/notice-and-reporting-obligations-collective-separation
   terms:
     en:
@@ -3077,6 +3163,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/payment-retry
+  terms:
+    en:
+    - Payment retry
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/payment-run
   terms:
     en:
@@ -3321,6 +3416,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/process-change-management-team
+  terms:
+    en:
+    - Process change (Management Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/process-improvement-management-team
+  terms:
+    en:
+    - Process improvement (Management Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/product-and-delivery-risk
   terms:
     en:
@@ -3389,6 +3502,16 @@ entries:
   documents:
   - mgmt:contract/product-portfolio-management-to-enterprise-risk-product-and-delivery-risk
   - pt:contract/product-roadmap-improvement-to-product-portfolio-management-product-results
+  related: []
+- key: mgmt:term/product-s-trade-classification
+  terms:
+    en:
+    - Product's trade classification
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-classification
   related: []
 - key: mgmt:term/profit-participation-rules
   terms:
@@ -3460,6 +3583,15 @@ entries:
   terms:
     en:
     - Prospective investor
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/protection-and-support-record
+  terms:
+    en:
+    - Protection and support record
   capabilities: []
   rules: []
   operations: []
@@ -3753,6 +3885,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/report-about-governance
+  terms:
+    en:
+    - Report about Governance
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/repository-checks
   terms:
     en:
@@ -3803,6 +3944,15 @@ entries:
   terms:
     en:
     - Response (to an agency)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/retention-risk-review
+  terms:
+    en:
+    - Retention-risk review
   capabilities: []
   rules: []
   operations: []
@@ -4170,6 +4320,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/service-resumption
+  terms:
+    en:
+    - Service resumption
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/service-standard
   terms:
     en:
@@ -4385,6 +4544,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/stopped-service-status
+  terms:
+    en:
+    - Stopped-service status
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/strategic-account-input
   terms:
     en:
@@ -4445,6 +4613,15 @@ entries:
   terms:
     en:
     - Succession decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/suggested-action-retention
+  terms:
+    en:
+    - Suggested action (retention)
   capabilities: []
   rules: []
   operations: []
@@ -4758,6 +4935,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/trade-compliance-programme
+  terms:
+    en:
+    - Trade-compliance programme
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-classification
+  related: []
 - key: mgmt:term/trade-screening
   terms:
     en:
@@ -4765,7 +4952,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-classification
   related: []
 - key: mgmt:term/treasury-procedures
   terms:

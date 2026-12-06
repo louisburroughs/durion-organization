@@ -14121,6 +14121,146 @@ nodes:
       kind: contract
       contract_kind: cross-domain
     sources: ["mgmt:catalog/contract/revenue-collection-billing-operations-to-customer-support-stopped-service-status"]
+  - id: mgmt:term/trade-compliance-programme
+    type: Concept
+    label: "Trade-compliance programme"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/classification-guidance
+    type: Concept
+    label: "Classification guidance"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/product-s-trade-classification
+    type: Concept
+    label: "Product's trade classification"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/stopped-service-status
+    type: Concept
+    label: "Stopped-service status"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/service-resumption
+    type: Concept
+    label: "Service resumption"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/follow-up-outcome
+    type: Concept
+    label: "Follow-up outcome"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/non-payment-notice
+    type: Concept
+    label: "Non-payment notice"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/payment-retry
+    type: Concept
+    label: "Payment retry"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/complainant
+    type: Concept
+    label: "Complainant"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/protection-and-support-record
+    type: Concept
+    label: "Protection and support record"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/external-investigator
+    type: Concept
+    label: "External investigator"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/complaint-about-a-management-team-member
+    type: Concept
+    label: "Complaint about a Management Team member"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/report-about-governance
+    type: Concept
+    label: "Report about Governance"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/kaizen-and-gemba-walk
+    type: Concept
+    label: "Kaizen and gemba walk"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/process-improvement-management-team
+    type: Concept
+    label: "Process improvement (Management Team)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/improvement-taken-back
+    type: Concept
+    label: "Improvement taken back"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/process-change-management-team
+    type: Concept
+    label: "Process change (Management Team)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/retention-risk-review
+    type: Concept
+    label: "Retention-risk review"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/compiled-retention-risk-review
+    type: Concept
+    label: "Compiled retention-risk review"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/suggested-action-retention
+    type: Concept
+    label: "Suggested action (retention)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -35824,3 +35964,238 @@ edges:
   - from: mgmt:subdomain/revenue-collection-billing-operations
     to: mgmt:contract/revenue-collection-billing-operations-to-customer-support-stopped-service-status
     type: documented_by
+  - from: mgmt:capability/sanctions-and-export-screening
+    to: mgmt:capability/trade-compliance-programme
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/sanctions-and-export-screening precondition 2; mgmt:catalog/contract/trade-compliance-programme guarantee 1"
+      note: "The screening's precondition 2 holds only because the programme says what is screened and against which restrictions."
+  - from: mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-classification
+    to: mgmt:term/trade-compliance-programme
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-classification
+    to: mgmt:term/classification-guidance
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-classification
+    to: mgmt:term/product-s-trade-classification
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-classification
+    to: bss:term/trade-compliance-advice
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-classification
+    to: mgmt:term/trade-screening
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/overdue-payment-follow-up
+    to: mgmt:capability/billing-operations
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/overdue-payment-follow-up; mgmt:catalog/contract/billing-operations"
+      note: "Follow-up's precondition 1 holds only because billing operations detects the failed payment and passes it on (its guarantee 4)."
+  - from: mgmt:capability/non-payment-service-stop
+    to: mgmt:capability/overdue-payment-follow-up
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/non-payment-service-stop"
+      note: "The stop's precondition 1 holds only because follow-up ended unpaid (follow-up guarantee 3)."
+  - from: mgmt:capability/non-payment-service-stop
+    to: pt:capability/account-health-monitoring
+    type: precedes
+    props:
+      basis: "mgmt:catalog/contract/non-payment-service-stop; pt:catalog/contract/account-health-monitoring (guarantee 4)"
+      note: "Order only: a stop is visible in account health only after it is made (stage 3 before stage 4)."
+  - from: mgmt:capability/non-payment-service-stop
+    to: mgmt:capability/central-revenue-collection
+    type: parallel_with
+    props:
+      basis: "mgmt:catalog/contract/non-payment-service-stop; journey stage 5"
+      note: "Stage 5: once the overdue fee is collected, the resumption and the attribution of the payment both follow; neither needs the other's result."
+  - from: mgmt:contract/revenue-collection-billing-operations-to-customer-support-stopped-service-status
+    to: pt:term/stopped-service-status
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/revenue-collection-billing-operations-to-customer-support-stopped-service-status
+    to: mgmt:term/failed-payment
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/revenue-collection-billing-operations-to-customer-support-stopped-service-status
+    to: pt:term/card-on-file
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/revenue-collection-billing-operations-to-customer-support-stopped-service-status
+    to: pt:term/prepayment
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/management-member-complaint-intake
+    to: mgmt:capability/complainant-protection-and-support
+    type: precedes
+    props:
+      basis: "mgmt:catalog/contract/complainant-protection-and-support precondition 1; journey-map mgmt:journey/management-member-complaint stages 1 and 2"
+      note: "Intake at stage 1 comes before protection at stage 2; order only, because the hand-over from Governance has no context-map row."
+  - from: mgmt:capability/complainant-protection-and-support
+    to: mgmt:capability/complaint-investigation
+    type: parallel_with
+    props:
+      basis: "graph description of mgmt:capability/complainant-protection-and-support; journey outcome"
+      note: "Protection lasts during and after the complaint's handling; the complainant is protected throughout."
+  - from: mgmt:capability/corrective-outcome-decisions
+    to: mgmt:capability/complainant-protection-and-support
+    type: triggers
+    props:
+      basis: "mgmt:catalog/contract/corrective-outcome-decisions guarantee 5; mgmt:catalog/contract/complainant-protection-and-support precondition 3; mgmt:journey/conduct-complaint stages 5 and 6"
+      note: "Being told an outcome is reached starts the follow-up of protection."
+  - from: mgmt:capability/management-member-complaint-intake
+    to: mgmt:capability/complaint-investigation
+    type: triggers
+    props:
+      basis: "context-map row Governance to Employment & separation 'Complaints about Management Team members, for investigation'; mgmt:catalog/contract/complaint-investigation precondition 1"
+      note: "Routing a complaint about a member below C-level passes it on for investigation."
+  - from: mgmt:capability/complaint-investigation
+    to: mgmt:capability/code-of-conduct-stewardship
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/complaint-investigation precondition 4; mgmt:catalog/contract/governance-to-employment-separation-code-of-conduct"
+      note: "Conduct is measured only against the code in force that Governance makes known."
+  - from: mgmt:capability/complaint-investigation
+    to: mgmt:capability/executive-decision-list
+    type: precedes
+    props:
+      basis: "mgmt:catalog/contract/complaint-investigation guarantee 6; journey-map mgmt:journey/management-member-complaint stages 4 and 5"
+      note: "Findings are recorded at stage 4 before the decision on the outcome at stage 5; order only, no context-map row carries the findings."
+  - from: mgmt:capability/termination-decision
+    to: mgmt:capability/complaint-investigation
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/termination-decision Inputs ('Investigation findings'); mgmt:catalog/contract/complaint-investigation Outputs"
+      note: "The termination decision takes investigation findings for a conduct-based case."
+  - from: mgmt:capability/management-member-complaint-intake
+    to: mgmt:capability/executive-decision-list
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/management-member-complaint-intake precondition 4; mgmt:catalog/contract/executive-decision-list guarantee 2; journey stage 3"
+      note: "Naming the C-level executives as deciders for a member below C-level holds only because the list in force gives them the outcome."
+  - from: mgmt:contract/governance-to-employment-separation-complaints-about-management-team-members
+    to: mgmt:term/complaint-about-a-management-team-member
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/governance-to-employment-separation-complaints-about-management-team-members
+    to: mgmt:term/c-level-executive
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/ip-ownership-and-assignment-approval
+    to: bss:capability/ip-registration-preparation
+    type: precedes
+    props:
+      basis: "ontologies/management/knowledge-graph/graph.yaml (journey stages)"
+      note: "Stage 2 before stage 4 of mgmt:journey/ip-assignment-approval. Order only: no source makes an approved assignment a condition of registering."
+  - from: mgmt:capability/above-limit-contract-signature
+    to: bss:capability/ip-registration-preparation
+    type: precedes
+    props:
+      basis: "ontologies/management/knowledge-graph/graph.yaml (journey stages)"
+      note: "Stage 3 before stage 4 of mgmt:journey/ip-assignment-approval. Order only."
+  - from: mgmt:capability/corporate-brand-stewardship
+    to: tech:capability/design-system-maintenance
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/corporate-brand-change); tech:catalog/contract/design-system-maintenance"
+      note: "The brand change is designed at stages 1 and 2 and published and rolled out at stage 5; order only, since whether a corporate change reaches the Technical Team's design systems is undecided."
+  - from: mgmt:capability/cross-team-improvement-sharing
+    to: bss:capability/kaizen-and-gemba-walk-organization
+    type: requires
+    props:
+      basis: "graph description of mgmt:capability/cross-team-improvement-sharing; bss:catalog/contract/kaizen-and-gemba-walk-organization, Related capabilities"
+      note: "It shares 'through the kaizen and gemba walks organized in Business Support's Team & individual coaching'."
+  - from: mgmt:capability/cross-team-improvement-sharing
+    to: bss:capability/cross-team-improvement-sharing
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md; Management domain map, Decisions from review, 'Who measures and improves the company's own processes'"
+      note: "Same stage 4 of bss:journey/team-process-improvement; each team shares its own improvements and takes up others' at the same walk."
+  - from: mgmt:capability/team-process-improvement
+    to: mgmt:capability/cross-team-improvement-sharing
+    type: precedes
+    props:
+      basis: "mgmt:catalog/contract/team-process-improvement guarantee 4; bss:journey/kaizen-gemba-walk stages 1 and 3"
+      note: "Stage 1 before stage 3: the team's adopted changes are what it shows at a walk. Not requires: sharing also takes up other teams' improvements."
+  - from: mgmt:capability/team-process-improvement
+    to: bss:capability/kaizen-and-gemba-walk-organization
+    type: parallel_with
+    props:
+      basis: "bss:journey/kaizen-gemba-walk stage 1; Management domain map, Decisions from review (walks in Team & individual coaching)"
+      note: "Both at stage 1; the walk host collects what the teams offer, the walk is organized there."
+  - from: mgmt:capability/team-process-improvement
+    to: bss:capability/team-process-improvement
+    type: parallel_with
+    props:
+      basis: "domain maps, Decisions from review; bss:journey/kaizen-gemba-walk stage 1"
+      note: "Same stage; each team improves its own processes."
+  - from: mgmt:capability/team-process-improvement
+    to: tech:capability/team-process-improvement
+    type: parallel_with
+    props:
+      basis: "domain maps, Decisions from review; bss:journey/kaizen-gemba-walk stage 1"
+      note: "Same stage; each team improves its own processes."
+  - from: mgmt:capability/team-process-improvement
+    to: pt:capability/team-process-improvement
+    type: parallel_with
+    props:
+      basis: "domain maps, Decisions from review; bss:journey/kaizen-gemba-walk stage 1"
+      note: "Same stage; each team improves its own processes."
+  - from: mgmt:capability/team-process-improvement
+    to: mgmt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/team-process-improvement precondition 2; mgmt:catalog/contract/common-consensus-decision-making guarantee 1"
+      note: "A change is recorded as the team's only because the team's consensus produced the decision (precondition 2); the journey uses consensus at stage 4."
+  - from: mgmt:capability/engagement-measurement
+    to: mgmt:capability/retention-risk-review
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; mgmt:catalog/contract/engagement-measurement guarantee 1"
+      note: "Stage 1 before stage 4 of mgmt:journey/engagement-and-retention-review; its shared engagement signals are one input that can meet precondition 2 (not requires, since another input also can)."
+  - from: mgmt:capability/exit-feedback-collection
+    to: mgmt:capability/retention-risk-review
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; mgmt:catalog/contract/exit-feedback-collection open question 5"
+      note: "Stage 2 before stage 4 of mgmt:journey/engagement-and-retention-review; whether the review draws on exit feedback is open."
+  - from: mgmt:capability/retention-risk-review
+    to: mgmt:capability/pay-and-reward-decisions
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; mgmt:catalog/contract/retention-risk-review guarantee 3"
+      note: "Stage 4 before stage 5 of mgmt:journey/engagement-and-retention-review; the review suggests and decides no pay."
+  - from: mgmt:capability/retention-risk-review
+    to: mgmt:capability/well-being-programmes
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Stage 4 before stage 5 of mgmt:journey/engagement-and-retention-review."
+  - from: mgmt:capability/retention-risk-review
+    to: mgmt:capability/benefits-programme-design
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Stage 4 before stage 5 of mgmt:journey/engagement-and-retention-review."
+  - from: mgmt:capability/retention-risk-review
+    to: mgmt:capability/aggregate-people-risk-reporting
+    type: precedes
+    props:
+      basis: "mgmt:catalog/contract/aggregate-people-risk-reporting (input 'Retention-risk trends'); Management glossary, Retention-risk trends"
+      note: "Its retention-risk trends are an input of aggregate people-risk reporting; not requires, since that report can be made from other signals. Both are in stage 1 of mgmt:journey/people-risk-reporting."

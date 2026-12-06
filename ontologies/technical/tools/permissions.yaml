@@ -14,8 +14,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft accessibility practice, with AI, and put it to the Design system steward; nothing is offered to any team until it is approved.
+  described: true
 - id: tech:permission/accessibility-practice-guidance/approve-accessibility-practice
   capability: tech:capability/accessibility-practice-guidance
   kind: command
@@ -24,8 +24,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve drafted accessibility practice so that it is offered to every Product Team, to apply where it helps.
+  described: true
 - id: tech:permission/accessibility-practice-guidance/decline-accessibility-practice
   capability: tech:capability/accessibility-practice-guidance
   kind: command
@@ -34,8 +34,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline drafted accessibility practice so that no team is offered it.
+  described: true
 - id: tech:permission/accessibility-practice-guidance/hand-over-accessibility-requirement
   capability: tech:capability/accessibility-practice-guidance
   kind: command
@@ -44,8 +44,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Pass an accessibility requirement judged to be needed by every team to the Standards proposer for the standards path; it makes nothing binding.
+  described: true
 - id: tech:permission/accessibility-practice-guidance/list-accessibility-practice
   capability: tech:capability/accessibility-practice-guidance
   kind: query
@@ -54,8 +54,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the accessibility practice offered to Product Teams; changes nothing.
+  described: true
 - id: tech:permission/adopter-fault-notification/propose-adopter-fault-warning
   capability: tech:capability/adopter-fault-notification
   kind: command
@@ -1614,8 +1614,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which process changes the Technical Team has agreed and could show at a kaizen and gemba walk.
+  described: true
 - id: tech:permission/cross-team-improvement-sharing/hand-over-improvements-for-walk
   capability: tech:capability/cross-team-improvement-sharing
   kind: command
@@ -1624,8 +1624,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Show the Technical Team's agreed process changes at a walk the Business Support Team has planned, as the team's own improvements.
+  described: true
 - id: tech:permission/cross-team-improvement-sharing/record-lesson-from-walk
   capability: tech:capability/cross-team-improvement-sharing
   kind: command
@@ -1634,8 +1634,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record an improvement another team showed at a walk as a lesson for the Technical Team's own process improvement; it adopts nothing.
+  described: true
 - id: tech:permission/cross-team-migration-method/propose-migration-method
   capability: tech:capability/cross-team-migration-method
   kind: command
@@ -1824,8 +1824,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a change to the Technical Team's reusable design system and put it to the Design system steward; nothing is released by it.
+  described: true
 - id: tech:permission/design-system-maintenance/approve-design-system-release
   capability: tech:capability/design-system-maintenance
   kind: command
@@ -1834,8 +1834,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted design system change for design quality and consistency, which releases a new version for Product Teams to adopt by choice.
+  described: true
 - id: tech:permission/design-system-maintenance/decline-design-system-change
   capability: tech:capability/design-system-maintenance
   kind: command
@@ -1844,8 +1844,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted design system change, so that it is not released and the released version stays as it was.
+  described: true
 - id: tech:permission/design-system-maintenance/read-design-system
   capability: tech:capability/design-system-maintenance
   kind: query
@@ -1854,8 +1854,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the released version of the Technical Team's reusable design system, for a team considering adopting it.
+  described: true
 - id: tech:permission/development-planning/propose-development-plan
   capability: tech:capability/development-planning
   kind: command
@@ -2094,8 +2094,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Propose a course or certification from an outside training provider for a skill in a member's development plan that mentoring and experiments do not cover; the proposal does nothing until a Mentor approves it.
+  described: true
 - id: tech:permission/external-training-and-certification/approve-training-arrangement
   capability: tech:capability/external-training-and-certification
   kind: command
@@ -2104,8 +2104,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve or decline a proposed training arrangement for a member, which commits the member's time to the course; only a person holding the Mentor role, never an AI agent.
+  described: true
 - id: tech:permission/external-training-and-certification/record-training-completion
   capability: tech:capability/external-training-and-certification
   kind: command
@@ -2114,8 +2114,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Note that a member completed an approved course or obtained the certification, so the Mentor can plan applying the skill in experiments.
+  described: true
 - id: tech:permission/external-training-and-certification/read-training-arrangement
   capability: tech:capability/external-training-and-certification
   kind: query
@@ -2124,8 +2124,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See a member's approved training arrangement and whether it is completed.
+  described: true
 - id: tech:permission/generator-fault-notification/propose-generator-fault-warning
   capability: tech:capability/generator-fault-notification
   kind: command
@@ -2994,8 +2994,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record in the shared semantic model registry that a team has adopted a registered model, in a version, once the team has approved the adoption; names teams, never a person.
+  described: true
 - id: tech:permission/model-adoption-record/list-recorded-adopters
   capability: tech:capability/model-adoption-record
   kind: query
@@ -3004,8 +3004,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See which teams are recorded as having adopted a registered model and in which version, for example to warn them of a fault.
+  described: true
 - id: tech:permission/model-adoption-record/read-adoption
   capability: tech:capability/model-adoption-record
   kind: query
@@ -3014,8 +3014,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Look up whether a named team is recorded as having adopted a registered model, and in which version.
+  described: true
 - id: tech:permission/model-integration/request-provider-sandbox-access
   capability: tech:capability/model-integration
   kind: command
@@ -5604,8 +5604,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a description of a Technical Team service (research, methods, sandbox scope, packaged innovations) and put it to the Innovation disseminator; nothing passes on until approved.
+  described: true
 - id: tech:permission/technical-service-offering/approve-offering-description
   capability: tech:capability/technical-service-offering
   kind: command
@@ -5614,8 +5614,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted description of a Technical Team service so that it goes to Business Support's service catalog and the Management Team's service agreements.
+  described: true
 - id: tech:permission/technical-service-offering/decline-offering-description
   capability: tech:capability/technical-service-offering
   kind: command
@@ -5624,8 +5624,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted description of a Technical Team service so that it goes nowhere.
+  described: true
 - id: tech:permission/technical-service-offering/read-offering-description
   capability: tech:capability/technical-service-offering
   kind: query
@@ -5634,8 +5634,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Look up the approved description of a Technical Team service.
+  described: true
 - id: tech:permission/technical-skills-framework/read-skills-framework
   capability: tech:capability/technical-skills-framework
   kind: query
