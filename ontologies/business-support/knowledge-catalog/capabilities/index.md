@@ -9,9 +9,11 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Access provisioning](access-provisioning.md) | Grants access to Durion systems and data on request, in line with access policy. | draft |
 | [Access review](access-review.md) | Periodically checks that each person and agent still needs the access they hold. | draft |
 | [Access revocation](access-revocation.md) | Removes access promptly when a role changes, a person leaves or a risk is found. | draft |
+| [Analytics data-use guidance](analytics-data-use-guidance.md) | Guides teams on using business data in analysis in line with the published data-governance and privacy policies. | draft |
 | [Analytics method library](analytics-method-library.md) | Publishes and maintains the shared analytics methods that Product Teams and the Management Team use to produce their own analysis. | draft |
 | [Applicant record keeping](applicant-record-keeping.md) | Keeps, for each role a team asks to have screened, the record of the applications received, the screening steps taken and their outcomes, outside this repository. | draft |
 | [Application intake](application-intake.md) | Receives applications from candidates and shortlists from recruiting partners for a team's open role. | draft |
+| [Breach notification](breach-notification.md) | Decides whether a security incident triggers notification duties and prepares the notices to authorities and affected people (graph description, candidate). | draft |
 | [Budget and limit guidance](budget-and-limit-guidance.md) | Advises a team on how to buy within its budget and the outside-buying limits the Management Team sets. | draft |
 | [Budget planning advice](budget-planning-advice.md) | Helps a team draft and review its budget against its actual product results. | draft |
 | [Budget-to-actuals tracking](budget-to-actuals-tracking.md) | Comparing the Business Support Team's spending with its operating budget and adjusting plans when they diverge. | draft |
@@ -26,6 +28,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Cost driver analysis](cost-driver-analysis.md) | Identifies and measures what drives a product's costs, so the team can see which activities and resources move its results. | draft |
 | [Credit and refund advice](credit-and-refund-advice.md) | Advises a team on the financial effect of the service credits and refunds it is considering or has promised within the team pricing limit, leaving the decision to the team. | draft |
 | [Data catalog maintenance](data-catalog-maintenance.md) | Keeps the company-wide catalog of business data assets, their meaning and where they live, without taking over product ontologies (graph description, candidate). | draft |
+| [Data classification](data-classification.md) | Assigns each data asset a classification that decides which privacy, retention and security controls apply to it (graph description, candidate). | draft |
 | [Data protection impact checks](data-protection-impact-checks.md) | Checks a planned product feature, process or vendor for privacy impact and helps the team design a compliant path. | draft |
 | [Delegated limits publication](delegated-limits-publication.md) | Publishing in the service catalog the limits the Management Team sets for outside buying, delegated contract signature and team pricing, the last of which also covers service credits and refunds. | draft |
 | [Demand and capacity planning](demand-and-capacity-planning.md) | Turning usage into a view of demand so Business Support can plan where its capacity is needed. | draft |
@@ -74,6 +77,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Recruiting partner performance review](recruiting-partner-performance-review.md) | Tracks how engaged recruiting partners perform, so that later recommendations to teams are grounded in results. | draft |
 | [Recruiting partner search](recruiting-partner-search.md) | Finds outside recruiting partners and agencies that fit a team's hiring need, so the team can choose one. | draft |
 | [Renewal and exit advice](renewal-and-exit-advice.md) | Advice on whether and how to renew, renegotiate or end a vendor relationship when its term or the team's need comes up for decision. | draft |
+| [Reporting standards definition](reporting-standards-definition.md) | Defines the reporting standards and common metric definitions so that teams report the same way and results compare like with like. | draft |
 | [Resignation receipt](resignation-receipt.md) | Receiving a member's resignation on behalf of the team and passing it to Employment & separation. | draft |
 | [Responsibility allocation](responsibility-allocation.md) | Deciding which member carries which of the Business Support Team's responsibilities. | draft |
 | [Responsibility cover planning](responsibility-cover-planning.md) | Managing the Business Support Team's own key-person dependency by identifying the responsibilities that only one member can carry and arranging a second member able to cover each. | draft |
@@ -82,6 +86,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Role and pay framework alignment](role-and-pay-framework-alignment.md) | Keeps training and materials consistent with the Management Team's role and pay frameworks, so that what a team reads about roles and pay when it hires matches what the Management Team has published. | draft |
 | [Screening criteria definition](screening-criteria-definition.md) | Agrees with the requesting team the criteria candidates are filtered against before screening starts. | draft |
 | [Security awareness guidance](security-awareness-guidance.md) | Explains the security policies to teams through guidance and awareness material so they can meet them. | draft |
+| [Security incident response](security-incident-response.md) | Coordinates containment, investigation and recovery of a security incident with the affected team and outside responders (graph description, candidate). | draft |
 | [Security risk assessment](security-risk-assessment.md) | Identifies and rates security risks to Durion's data, systems and products and recommends treatment. | draft |
 | [Service catalog publication](service-catalog-publication.md) | Publishing and maintaining the single list of Business Support services that every team can find and use in its own terms. | draft |
 | [Service level performance reporting](service-level-performance-reporting.md) | Measuring how each service performs against its published service level and reporting the result. | draft |

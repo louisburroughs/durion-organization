@@ -249,6 +249,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft documentation from the package and experiment records; a role holder checks each document is accurate and sufficient."
+    sources: ["tech:catalog/capability/adoption-documentation", "tech:catalog/contract/adoption-documentation"]
   - id: tech:capability/adoption-support
     type: Capability
     label: "Adoption support"
@@ -391,6 +392,7 @@ nodes:
       mode_reason: "Separation from production and from Product Team sandboxes is best enforced by access and network rules a role owns."
 
   # Capabilities of Ontology engineering methods
+    sources: ["tech:catalog/capability/non-production-isolation", "tech:catalog/contract/non-production-isolation"]
   - id: tech:capability/domain-modeling-and-context-mapping-method
     type: Capability
     label: "Domain modeling and context mapping method"
@@ -1080,6 +1082,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can check a candidate against intake criteria; a role accepts the lasting duty to maintain whatever is taken in."
+    sources: ["tech:catalog/capability/component-intake", "tech:catalog/contract/component-intake"]
   - id: tech:capability/component-adoption-support
     type: Capability
     label: "Component adoption support"
@@ -1182,6 +1185,7 @@ nodes:
       mode_reason: "Storing each approved assessment against its component is record keeping a system can do when the assessment is approved."
 
   # Capabilities of Design systems & UX practices
+    sources: ["tech:catalog/capability/licence-clearance-record-keeping", "tech:catalog/contract/licence-clearance-record-keeping"]
   - id: tech:capability/design-system-maintenance
     type: Capability
     label: "Design system maintenance"
@@ -1333,6 +1337,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI turns the reference-architecture patterns into usable practices and tooling; a role checks each result is faithful and practical."
+    sources: ["tech:catalog/capability/observability-pattern-adoption", "tech:catalog/contract/observability-pattern-adoption"]
   - id: tech:capability/incident-practice-guidance
     type: Capability
     label: "Incident practice guidance"
@@ -1787,6 +1792,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Status can be gathered from work systems and published without anyone acting on each item; a role reviews accuracy afterwards."
+    sources: ["tech:catalog/capability/progress-tracking", "tech:catalog/contract/progress-tracking"]
   - id: tech:capability/work-coordination
     type: Capability
     label: "Work coordination"
@@ -6641,6 +6647,104 @@ nodes:
       status: draft
       glossary: tech:catalog/glossary
     sources: ["tech:catalog/glossary"]
+  - id: tech:specification/adoption-documentation
+    type: Document
+    label: "Adoption documentation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/adoption-documentation"]
+  - id: tech:specification/component-intake
+    type: Document
+    label: "Component intake (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/component-intake"]
+  - id: tech:specification/licence-clearance-record-keeping
+    type: Document
+    label: "Licence clearance record keeping (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/licence-clearance-record-keeping"]
+  - id: tech:specification/non-production-isolation
+    type: Document
+    label: "Non-production isolation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/non-production-isolation"]
+  - id: tech:specification/observability-pattern-adoption
+    type: Document
+    label: "Observability pattern adoption (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/observability-pattern-adoption"]
+  - id: tech:specification/progress-tracking
+    type: Document
+    label: "Progress tracking (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/progress-tracking"]
+  - id: tech:contract/adoption-documentation
+    type: Document
+    label: "Adoption documentation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/adoption-documentation"]
+  - id: tech:contract/component-intake
+    type: Document
+    label: "Component intake: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/component-intake"]
+  - id: tech:contract/licence-clearance-record-keeping
+    type: Document
+    label: "Licence clearance record keeping: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/licence-clearance-record-keeping"]
+  - id: tech:contract/non-production-isolation
+    type: Document
+    label: "Non-production isolation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/non-production-isolation"]
+  - id: tech:contract/observability-pattern-adoption
+    type: Document
+    label: "Observability pattern adoption: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/observability-pattern-adoption"]
+  - id: tech:contract/progress-tracking
+    type: Document
+    label: "Progress tracking: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/progress-tracking"]
+  - id: tech:contract/reliability-observability-practices-to-sre-observability-practices-tooling
+    type: Document
+    label: "Reliability & observability practices to SRE, observability practices and tooling: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/reliability-observability-practices-to-sre-observability-practices-tooling"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -17318,3 +17422,66 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
+  - from: tech:capability/adoption-documentation
+    to: pt:policy/team-carries-out-customer-off-boarding
+    type: governed_by
+  - from: tech:capability/adoption-documentation
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/adoption-documentation
+    to: tech:specification/adoption-documentation
+    type: documented_by
+  - from: tech:capability/component-intake
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/component-intake
+    to: tech:specification/component-intake
+    type: documented_by
+  - from: tech:capability/licence-clearance-record-keeping
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/licence-clearance-record-keeping
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/licence-clearance-record-keeping
+    to: tech:specification/licence-clearance-record-keeping
+    type: documented_by
+  - from: tech:capability/non-production-isolation
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/non-production-isolation
+    to: tech:specification/non-production-isolation
+    type: documented_by
+  - from: tech:capability/observability-pattern-adoption
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/observability-pattern-adoption
+    to: tech:specification/observability-pattern-adoption
+    type: documented_by
+  - from: tech:capability/progress-tracking
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: tech:capability/progress-tracking
+    to: tech:specification/progress-tracking
+    type: documented_by
+  - from: tech:capability/adoption-documentation
+    to: tech:contract/adoption-documentation
+    type: documented_by
+  - from: tech:capability/component-intake
+    to: tech:contract/component-intake
+    type: documented_by
+  - from: tech:capability/licence-clearance-record-keeping
+    to: tech:contract/licence-clearance-record-keeping
+    type: documented_by
+  - from: tech:capability/non-production-isolation
+    to: tech:contract/non-production-isolation
+    type: documented_by
+  - from: tech:capability/observability-pattern-adoption
+    to: tech:contract/observability-pattern-adoption
+    type: documented_by
+  - from: tech:capability/progress-tracking
+    to: tech:contract/progress-tracking
+    type: documented_by
+  - from: tech:subdomain/reliability-observability-practices
+    to: tech:contract/reliability-observability-practices-to-sre-observability-practices-tooling
+    type: documented_by

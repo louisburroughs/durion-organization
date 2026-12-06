@@ -9,9 +9,11 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Access provisioning](access-provisioning.feature) | 4 scenarios. | draft |
 | [Access review](access-review.feature) | 4 scenarios. | draft |
 | [Access revocation](access-revocation.feature) | 5 scenarios. | draft |
+| [Analytics data-use guidance](analytics-data-use-guidance.feature) | 5 scenarios. | draft |
 | [Analytics method library](analytics-method-library.feature) | 4 scenarios. | draft |
 | [Applicant record keeping](applicant-record-keeping.feature) | 5 scenarios. | draft |
 | [Application intake](application-intake.feature) | 3 scenarios. | draft |
+| [Breach notification](breach-notification.feature) | 4 scenarios. | draft |
 | [Budget and limit guidance](budget-and-limit-guidance.feature) | 4 scenarios. | draft |
 | [Budget planning advice](budget-planning-advice.feature) | 4 scenarios. | draft |
 | [Budget-to-actuals tracking](budget-to-actuals-tracking.feature) | 4 scenarios. | draft |
@@ -25,6 +27,8 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Cost allocation](cost-allocation.feature) | 4 scenarios. | draft |
 | [Cost driver analysis](cost-driver-analysis.feature) | 4 scenarios. | draft |
 | [Credit and refund advice](credit-and-refund-advice.feature) | 5 scenarios. | draft |
+| [Data catalog maintenance](data-catalog-maintenance.feature) | 4 scenarios. | draft |
+| [Data classification](data-classification.feature) | 4 scenarios. | draft |
 | [Data protection impact checks](data-protection-impact-checks.feature) | 4 scenarios. | draft |
 | [Delegated limits publication](delegated-limits-publication.feature) | 4 scenarios. | draft |
 | [Demand and capacity planning](demand-and-capacity-planning.feature) | 5 scenarios. | draft |
@@ -82,6 +86,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Role and pay framework alignment](role-and-pay-framework-alignment.feature) | 3 scenarios. | draft |
 | [Screening criteria definition](screening-criteria-definition.feature) | 4 scenarios. | draft |
 | [Security awareness guidance](security-awareness-guidance.feature) | 4 scenarios. | draft |
+| [Security incident response](security-incident-response.feature) | 5 scenarios. | draft |
 | [Security risk assessment](security-risk-assessment.feature) | 3 scenarios. | draft |
 | [Service catalog publication](service-catalog-publication.feature) | 4 scenarios. | draft |
 | [Service level performance reporting](service-level-performance-reporting.feature) | 4 scenarios. | draft |

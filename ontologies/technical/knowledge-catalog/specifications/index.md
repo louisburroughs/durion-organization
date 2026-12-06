@@ -6,11 +6,13 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
+| [Adoption documentation](adoption-documentation.feature) | 4 scenarios. | draft |
 | [Advancement and transfer reporting](advancement-and-transfer-reporting.feature) | 5 scenarios. | draft |
 | [Billing service sourcing](billing-service-sourcing.feature) | 5 scenarios. | draft |
 | [Build-or-buy evaluation](build-or-buy-evaluation.feature) | 4 scenarios. | draft |
 | [Capability assessment](capability-assessment.feature) | 5 scenarios. | draft |
 | [Commitment matching](commitment-matching.feature) | 4 scenarios. | draft |
+| [Component intake](component-intake.feature) | 5 scenarios. | draft |
 | [Component maintenance and release](component-maintenance-and-release.feature) | 5 scenarios. | draft |
 | [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.feature) | 5 scenarios. | draft |
 | [Customer off-boarding automation tooling](customer-off-boarding-automation-tooling.feature) | 5 scenarios. | draft |

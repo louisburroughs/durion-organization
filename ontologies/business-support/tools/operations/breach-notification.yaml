@@ -1,0 +1,218 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/breach-notification, for one journey only:
+# advising a team when a vendor fails to deliver (bss:journey/vendor-failure-advice, stage 2).
+#
+# Kept visible: the outside expertise assesses; the Privacy officer decides. The
+# operations describe the hand-over to the outside expertise and what comes back, not its
+# work. No operation delivers a notice: delivery is open.
+
+id: "bss:tools/operations/breach-notification"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/breach-notification"
+contract: "bss:catalog/contract/breach-notification"
+
+mode: "ai-assisted"
+provider: "third-party"
+
+realization: provider_handover
+realization_note: ""
+
+operations:
+  - id: "bss:operation/breach-notification/hand-over-notification-assessment"
+    purpose: "Put the incident's facts and scope to the outside legal expertise for an assessment of whether notice duties apply, by jurisdiction."
+    kind: command
+    when_to_use: >-
+      Use it once Security incident response has handed on the breach notification
+      triggers and the kinds of personal data involved are known.
+    when_not_to_use: >-
+      Do not use it to investigate or contain the incident. Do not send a person's identity
+      to the outside expertise while what may go to it is undecided. An agent may help
+      prepare it only in a session the Privacy officer drives.
+    inputs:
+      - fact: "Breach notification triggers"
+        from: "bss:subdomain/security-operations-incident-response"
+        personal_data: true
+        required: always
+        note: "An input fact handed on by the context-map row, not a request to approve."
+      - fact: "The personal data involved"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: always
+        note: "Kinds and jurisdictions; the US states and Canadian provinces are not recorded (contract open question 1)."
+    outputs:
+      - fact: "The question put to the outside expertise"
+        to: "external party: third-party outside legal expertise"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 5]
+    errors:
+      - "bss.not-ready.breach-notification-triggers-not-received"
+      - "bss.undecided.breach-notification-jurisdictions"
+      - "bss.undecided.breach-expert-service-route"
+    permission: "bss:permission/breach-notification/hand-over-notification-assessment"
+    callers:
+      roles:
+        - "bss:role/privacy-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which outside expertise, by which route, and what may go to it about people are open (contract open questions 2 and 6)."
+
+  - id: "bss:operation/breach-notification/record-outside-assessment"
+    purpose: "Record the assessment the outside legal expertise returns."
+    kind: command
+    when_to_use: >-
+      Use it when the outside expertise delivers its assessment of the notice duties.
+    when_not_to_use: >-
+      Recording the assessment is not the decision; the Privacy officer decides with
+      record-notification-decision.
+    inputs:
+      - fact: "The outside assessment"
+        from: "external party: third-party outside legal expertise"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The outside assessment"
+        to: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 5]
+    errors:
+      - "bss.provider-unavailable.breach-expert-assessment-not-delivered"
+    permission: "bss:permission/breach-notification/record-outside-assessment"
+    callers:
+      roles:
+        - "bss:role/privacy-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What follows when the outside expertise does not deliver is not decided."
+
+  - id: "bss:operation/breach-notification/record-notification-decision"
+    purpose: "Record the Privacy officer's decision whether Durion notifies, with its reasons."
+    kind: command
+    when_to_use: >-
+      Use it when the Privacy officer has decided, on the outside assessment, whether the
+      incident triggers notification duties. A decision not to notify is recorded with its
+      reasons.
+    when_not_to_use: >-
+      No AI agent calls it: the decision is the Privacy officer's. It delivers no notice.
+    inputs:
+      - fact: "The outside assessment"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: always
+      - fact: "The Privacy officer's decision"
+        from: "bss:role/privacy-officer"
+        personal_data: false
+        required: always
+      - fact: "The terms of the contracts involved"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "When a vendor or a customer is involved; who notifies under them is open (contract open question 3)."
+    outputs:
+      - fact: "The recorded decision"
+        to: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+      - fact: "The recorded decision"
+        to: "bss:role/security-incident-responder"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 3]
+    errors:
+      - "bss.undecided.notifying-party-under-contract"
+      - "bss.undecided.breach-notification-jurisdictions"
+    permission: "bss:permission/breach-notification/record-notification-decision"
+    callers:
+      roles:
+        - "bss:role/privacy-officer"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    open: true
+    open_note: "What the record holds and who may read it are open (contract open question 7)."
+
+  - id: "bss:operation/breach-notification/propose-breach-notices"
+    purpose: "Prepare draft notices to authorities and to affected people once the Privacy officer has decided that Durion notifies."
+    kind: command
+    when_to_use: >-
+      Use it after a decision to notify is recorded. In a declared emergency the drafts go to
+      Brand & corporate communications for approval.
+    when_not_to_use: >-
+      It delivers nothing. Outside a declared emergency who approves and who delivers a
+      notice are undecided: stop and raise the question rather than send.
+    inputs:
+      - fact: "The recorded decision"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: always
+      - fact: "The emergency status"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: conditional
+        note: "When the breach is part of a declared emergency."
+    outputs:
+      - fact: "The prepared notices"
+        to: "bss:role/privacy-officer"
+        personal_data: true
+      - fact: "The prepared notices"
+        to: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: true
+    preconditions: [3, 4]
+    guarantees: [4, 6]
+    errors:
+      - "bss.not-ready.notification-decision-not-recorded"
+      - "bss.not-permitted.outside-notice-in-declared-emergency-not-approved"
+      - "bss.undecided.breach-notice-approval-and-delivery"
+      - "bss.undecided.notifying-party-under-contract"
+    permission: "bss:permission/breach-notification/propose-breach-notices"
+    callers:
+      roles:
+        - "bss:role/privacy-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row or cross-domain contract carries drafts to Brand & corporate communications; approval and delivery outside an emergency are open (contract open questions 4 and 5)."
+
+  - id: "bss:operation/breach-notification/read-notification-decision"
+    purpose: "Read the recorded decision whether Durion notifies for an incident, with its reasons."
+    kind: query
+    when_to_use: >-
+      Use it when the Privacy officer or the Security incident responder needs to know what
+      was decided for an incident.
+    when_not_to_use: >-
+      It changes nothing and is not a notice.
+    inputs:
+      - fact: "Breach notification triggers"
+        from: "bss:subdomain/security-operations-incident-response"
+        personal_data: true
+        required: always
+        note: "Names the incident asked about."
+    outputs:
+      - fact: "The recorded decision"
+        to: "bss:role/security-incident-responder"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "bss.not-found.no-notification-decision-recorded"
+    permission: "bss:permission/breach-notification/read-notification-decision"
+    callers:
+      roles:
+        - "bss:role/privacy-officer"
+        - "bss:role/security-incident-responder"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who else may read a decision (the affected team, Compliance) is not recorded (contract open question 7)."
+
+events: []
+
+open_questions:
+  - "No event is defined: no cross-domain contract carries anything from Privacy & data protection to Brand & corporate communications, Compliance or a data protection authority for a breach."
+  - "No delivery operation is designed: whether notices to authorities go from Privacy & data protection or through Compliance and the disclosure gate is a cross-team open question (contract open question 5)."
+  - "The outside expertise is not on the context map as a party of Privacy & data protection (contract open question 2); the hand-over and the hand-back are written to an unnamed external party."
+  - "The question to the outside expertise is marked as holding no personal data on the assumption that only kinds and jurisdictions go to it; to be reviewed (contract open question 6)."

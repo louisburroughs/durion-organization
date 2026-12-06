@@ -126,6 +126,36 @@ permissions:
   ai_agent: with_person
   description: See what access was removed for an employee's move between teams and what was left in place.
   described: true
+- id: bss:permission/analytics-data-use-guidance/read-data-use-guidance
+  capability: bss:capability/analytics-data-use-guidance
+  kind: query
+  operations:
+  - bss:operation/analytics-data-use-guidance/read-data-use-guidance
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/analytics-data-use-guidance/propose-data-use-guidance
+  capability: bss:capability/analytics-data-use-guidance
+  kind: command
+  operations:
+  - bss:operation/analytics-data-use-guidance/propose-data-use-guidance
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/analytics-data-use-guidance/approve-data-use-guidance
+  capability: bss:capability/analytics-data-use-guidance
+  kind: command
+  operations:
+  - bss:operation/analytics-data-use-guidance/approve-data-use-guidance
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/analytics-method-library/propose-method-release
   capability: bss:capability/analytics-method-library
   kind: command
@@ -216,6 +246,56 @@ permissions:
   ai_agent: with_person
   description: See which applications and partner-sourced candidates have been received for a role, including the candidates' personal data.
   described: true
+- id: bss:permission/breach-notification/hand-over-notification-assessment
+  capability: bss:capability/breach-notification
+  kind: command
+  operations:
+  - bss:operation/breach-notification/hand-over-notification-assessment
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/breach-notification/record-outside-assessment
+  capability: bss:capability/breach-notification
+  kind: command
+  operations:
+  - bss:operation/breach-notification/record-outside-assessment
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/breach-notification/record-notification-decision
+  capability: bss:capability/breach-notification
+  kind: command
+  operations:
+  - bss:operation/breach-notification/record-notification-decision
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/breach-notification/propose-breach-notices
+  capability: bss:capability/breach-notification
+  kind: command
+  operations:
+  - bss:operation/breach-notification/propose-breach-notices
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/breach-notification/read-notification-decision
+  capability: bss:capability/breach-notification
+  kind: query
+  operations:
+  - bss:operation/breach-notification/read-notification-decision
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/budget-and-limit-guidance/check-fit-within-budget-and-limits
   capability: bss:capability/budget-and-limit-guidance
   kind: query
@@ -686,6 +766,76 @@ permissions:
   ai_agent: with_person
   description: Lets the holder list the advice given to teams on service credits and refunds, in order to review it afterwards.
   described: true
+- id: bss:permission/data-catalog-maintenance/record-catalog-entry
+  capability: bss:capability/data-catalog-maintenance
+  kind: command
+  operations:
+  - bss:operation/data-catalog-maintenance/record-catalog-entry
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/data-catalog-maintenance/record-personal-data-marking
+  capability: bss:capability/data-catalog-maintenance
+  kind: command
+  operations:
+  - bss:operation/data-catalog-maintenance/record-personal-data-marking
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/data-catalog-maintenance/check-records-location
+  capability: bss:capability/data-catalog-maintenance
+  kind: query
+  operations:
+  - bss:operation/data-catalog-maintenance/check-records-location
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/data-catalog-maintenance/list-entries-for-review
+  capability: bss:capability/data-catalog-maintenance
+  kind: query
+  operations:
+  - bss:operation/data-catalog-maintenance/list-entries-for-review
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/data-classification/propose-classification
+  capability: bss:capability/data-classification
+  kind: command
+  operations:
+  - bss:operation/data-classification/propose-classification
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/data-classification/approve-classification
+  capability: bss:capability/data-classification
+  kind: command
+  operations:
+  - bss:operation/data-classification/approve-classification
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/data-classification/read-classification
+  capability: bss:capability/data-classification
+  kind: query
+  operations:
+  - bss:operation/data-classification/read-classification
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/data-protection-impact-checks/propose-privacy-check-result
   capability: bss:capability/data-protection-impact-checks
   kind: command
@@ -2676,6 +2826,46 @@ permissions:
   ai_agent: with_person
   description: See what security guidance was given and from which policy, without names, to review whether it matched the policies.
   described: true
+- id: bss:permission/security-incident-response/record-security-incident
+  capability: bss:capability/security-incident-response
+  kind: command
+  operations:
+  - bss:operation/security-incident-response/record-security-incident
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/security-incident-response/record-containment-and-recovery
+  capability: bss:capability/security-incident-response
+  kind: command
+  operations:
+  - bss:operation/security-incident-response/record-containment-and-recovery
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/security-incident-response/hand-over-breach-notification-triggers
+  capability: bss:capability/security-incident-response
+  kind: command
+  operations:
+  - bss:operation/security-incident-response/hand-over-breach-notification-triggers
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/security-incident-response/read-security-incident
+  capability: bss:capability/security-incident-response
+  kind: query
+  operations:
+  - bss:operation/security-incident-response/read-security-incident
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/security-risk-assessment/propose-security-risk-assessment
   capability: bss:capability/security-risk-assessment
   kind: command

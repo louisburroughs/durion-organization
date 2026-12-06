@@ -1,0 +1,198 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/health-and-safety-obligation-tracking.
+id: "mgmt:tools/operations/health-and-safety-obligation-tracking"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/health-and-safety-obligation-tracking"
+contract: "mgmt:catalog/contract/health-and-safety-obligation-tracking"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+
+operations:
+  - id: "mgmt:operation/health-and-safety-obligation-tracking/notify-health-and-safety-obligations"
+    purpose: "Make the published health and safety obligations known to Organizational well-being, as published."
+    kind: event
+    when_to_use: >-
+      Use it when a version of the health and safety obligations is published in the obligations
+      register, so that Organizational well-being runs health and safety against it.
+    when_not_to_use: >-
+      It publishes no obligation of its own and translates none; the register is the source. It
+      asks nothing of Organizational well-being and approves none of its work.
+    inputs:
+      - fact: "The health and safety obligations"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The health and safety obligations, as tracked"
+        to: "mgmt:subdomain/organizational-well-being"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 5]
+    errors:
+      - "mgmt.not-found.obligation-not-in-register"
+      - "mgmt.undecided.jurisdictions-not-listed"
+    permission: "mgmt:permission/health-and-safety-obligation-tracking/notify-health-and-safety-obligations"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "No obligation is published for any place yet, and how a new version is made known is not recorded (cross-domain contract open questions 3 and 5)."
+
+  - id: "mgmt:operation/health-and-safety-obligation-tracking/propose-health-and-safety-content"
+    purpose: "Prepare, from the incident facts Organizational well-being reported back, the health and safety content of a filing or a report to an authority, for a role holder to approve."
+    kind: command
+    when_to_use: >-
+      Use it when a routine compliance filing needs health and safety content, or a report to an
+      authority falls due under a published obligation.
+    when_not_to_use: >-
+      It makes no report and supplies nothing until approved. It never states a fact Organizational
+      well-being did not record, and it follows up no report and supports no person.
+    inputs:
+      - fact: "The health and safety obligations"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+      - fact: "The incident facts"
+        from: "mgmt:subdomain/organizational-well-being"
+        personal_data: true
+        required: always
+        note: "Open: whether they may identify a person (contract open question 1)."
+      - fact: "That a filing needs health and safety content"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: conditional
+        note: "For a routine compliance filing."
+      - fact: "Where people work"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: open
+        note: "Open: no context-map row carries it to Compliance (contract open question 4)."
+    outputs:
+      - fact: "The prepared report, for approval"
+        to: "mgmt:role/compliance-officer"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 3, 4, 5]
+    errors:
+      - "mgmt.not-found.obligation-not-in-register"
+      - "mgmt.not-ready.filing-content-not-supplied"
+      - "mgmt.declined.health-and-safety-follow-up-kept-in-organizational-well-being"
+      - "mgmt.undecided.incident-facts-identifying-a-person"
+      - "mgmt.undecided.jurisdictions-not-listed"
+      - "mgmt.undecided.workers-compensation-claim"
+    permission: "mgmt:permission/health-and-safety-obligation-tracking/propose-health-and-safety-content"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/compliance-officer"
+      moment: before_effect
+      what_is_approved: "The prepared health and safety content or report, before it is supplied for a filing or made to an authority."
+    open: true
+    open_note: "Whether incident facts may identify a person, and how where people work reaches Compliance, are open (contract open questions 1 and 4)."
+
+  - id: "mgmt:operation/health-and-safety-obligation-tracking/approve-health-and-safety-content"
+    purpose: "Approve prepared health and safety content or a report, which supplies it for the filing or releases it to be made to the authority, and record the approval."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has read the prepared content or report
+      against the incident facts reported back.
+    when_not_to_use: >-
+      Never called by an AI agent. It is not the signature of an authorized signatory, and it does
+      not decide whether a report goes from here or through Regulatory filings and inspections.
+    inputs:
+      - fact: "The prepared report, for approval"
+        from: "mgmt:subdomain/compliance"
+        personal_data: true
+        required: always
+      - fact: "The approval"
+        from: "mgmt:role/compliance-officer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The health and safety content of a filing"
+        to: "mgmt:subdomain/compliance"
+        personal_data: true
+      - fact: "The approved report"
+        to: "open"
+        personal_data: true
+      - fact: "The tracking of the obligations"
+        to: "mgmt:subdomain/compliance"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [2, 3]
+    errors:
+      - "mgmt.not-ready.health-and-safety-report-not-approved"
+      - "mgmt.declined.health-and-safety-report-not-accepted"
+      - "mgmt.undecided.health-and-safety-report-route"
+      - "mgmt.undecided.filing-signatory-not-named"
+    permission: "mgmt:permission/health-and-safety-obligation-tracking/approve-health-and-safety-content"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/compliance-officer"
+      moment: before_effect
+      what_is_approved: "That this health and safety content is supplied for the filing, or this report is made to the authority."
+    open: true
+    open_note: "The route of a report to an authority and who signs are open (contract open questions 2 and 5)."
+
+  - id: "mgmt:operation/health-and-safety-obligation-tracking/check-health-and-safety-obligations"
+    purpose: "Check which health and safety obligations apply, what reporting each requires and where its tracking stands."
+    kind: query
+    when_to_use: >-
+      Use it in Compliance to follow the obligations, and in Organizational well-being to see what
+      applies before running health and safety against it.
+    when_not_to_use: >-
+      It returns no incident fact and nothing about a person. An absence is not a statement that
+      no obligation exists.
+    inputs:
+      - fact: "Which obligation or place is asked about"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The tracking of the obligations"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 5]
+    errors:
+      - "mgmt.not-found.obligation-not-in-register"
+      - "mgmt.undecided.jurisdictions-not-listed"
+    permission: "mgmt:permission/health-and-safety-obligation-tracking/check-health-and-safety-obligations"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+        - "mgmt:role/well-being-and-safety-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+
+events:
+  - id: "mgmt:event/health-and-safety-obligation-tracking/health-and-safety-obligations-published"
+    direction: emits
+    fact: "The health and safety obligations, as published"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/compliance-to-organizational-well-being-health-and-safety-obligations"
+    counterpart: "mgmt:subdomain/organizational-well-being"
+    operation: "mgmt:operation/health-and-safety-obligation-tracking/notify-health-and-safety-obligations"
+
+open_questions:
+  - "The incident facts arrive from Organizational well-being as input facts on the same row; whether they may identify a person is open (contract open question 1)."
+  - "Whether a report to an authority is made from here or through Regulatory filings and inspections is open, so no operation submits to an external party (contract open question 2)."
+  - "Where people work has no context-map row from Employment & separation to Compliance (contract open question 4)."

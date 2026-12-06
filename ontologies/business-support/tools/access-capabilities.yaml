@@ -83,6 +83,17 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/profit-participation-calculator
+- id: bss:access/analytics-data-use-guidance
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/analytics-data-use-guidance/read-data-use-guidance
+  - bss:permission/analytics-data-use-guidance/propose-data-use-guidance
+  - bss:permission/analytics-data-use-guidance/approve-data-use-guidance
+  basis: owned_by
+  roles:
+  - bss:role/analytics-methods-steward
 - id: bss:access/analytics-methods-stewardship
   label: Keeping the shared analytics methods
   description: Draft, approve and read the shared analytics methods and the goal and measure-setting method, so that teams have sound methods for their own analysis.
@@ -148,6 +159,19 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/security-incident-responder
+- id: bss:access/breach-notification
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/breach-notification/hand-over-notification-assessment
+  - bss:permission/breach-notification/record-outside-assessment
+  - bss:permission/breach-notification/record-notification-decision
+  - bss:permission/breach-notification/propose-breach-notices
+  - bss:permission/breach-notification/read-notification-decision
+  basis: owned_by
+  roles:
+  - bss:role/privacy-officer
 - id: bss:access/budget-advice-giving
   label: Giving budget planning advice
   description: Prepares a review of a team's draft operating budget against its product results, checks the assumptions and gives the result to the team as advice.
@@ -486,6 +510,29 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/service-credit-financial-advisor
+- id: bss:access/data-catalog-maintenance
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/data-catalog-maintenance/record-catalog-entry
+  - bss:permission/data-catalog-maintenance/record-personal-data-marking
+  - bss:permission/data-catalog-maintenance/check-records-location
+  - bss:permission/data-catalog-maintenance/list-entries-for-review
+  basis: owned_by
+  roles:
+  - bss:role/data-steward
+- id: bss:access/data-classification
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/data-classification/propose-classification
+  - bss:permission/data-classification/approve-classification
+  - bss:permission/data-classification/read-classification
+  basis: owned_by
+  roles:
+  - bss:role/data-steward
 - id: bss:access/delegated-limits-publishing
   label: Publishing the delegated limits
   description: Keeping the service catalog's delegated limits identical to what the Management Team has set.
@@ -2087,6 +2134,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/security-risk-architect
+- id: bss:access/security-incident-response
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/security-incident-response/record-security-incident
+  - bss:permission/security-incident-response/record-containment-and-recovery
+  - bss:permission/security-incident-response/hand-over-breach-notification-triggers
+  - bss:permission/security-incident-response/read-security-incident
+  basis: owned_by
+  roles:
+  - bss:role/security-incident-responder
 - id: bss:access/security-risk-assessing
   label: Assessing security risk
   description: Drafting, approving and reading security risk assessments.

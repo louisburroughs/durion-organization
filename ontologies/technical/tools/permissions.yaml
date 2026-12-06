@@ -6,6 +6,46 @@ status: draft
 generated_from:
 - operations/*.yaml
 permissions:
+- id: tech:permission/adoption-documentation/propose-adoption-documentation
+  capability: tech:capability/adoption-documentation
+  kind: command
+  operations:
+  - tech:operation/adoption-documentation/propose-adoption-documentation
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/adoption-documentation/approve-adoption-documentation
+  capability: tech:capability/adoption-documentation
+  kind: command
+  operations:
+  - tech:operation/adoption-documentation/approve-adoption-documentation
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/adoption-documentation/decline-adoption-documentation
+  capability: tech:capability/adoption-documentation
+  kind: command
+  operations:
+  - tech:operation/adoption-documentation/decline-adoption-documentation
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/adoption-documentation/read-adoption-documentation
+  capability: tech:capability/adoption-documentation
+  kind: query
+  operations:
+  - tech:operation/adoption-documentation/read-adoption-documentation
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/advancement-and-transfer-reporting/list-outcomes-to-report
   capability: tech:capability/advancement-and-transfer-reporting
   kind: query
@@ -196,6 +236,46 @@ permissions:
   ai_agent: none
   description: Approve, as the Work coordinator, a proposed match that the member concerned has confirmed, so that the planned work is matched to that member's commitment.
   described: true
+- id: tech:permission/component-intake/propose-component-intake
+  capability: tech:capability/component-intake
+  kind: command
+  operations:
+  - tech:operation/component-intake/propose-component-intake
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/component-intake/approve-component-intake
+  capability: tech:capability/component-intake
+  kind: command
+  operations:
+  - tech:operation/component-intake/approve-component-intake
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/component-intake/decline-component-intake
+  capability: tech:capability/component-intake
+  kind: command
+  operations:
+  - tech:operation/component-intake/decline-component-intake
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/component-intake/check-component-intake
+  capability: tech:capability/component-intake
+  kind: query
+  operations:
+  - tech:operation/component-intake/check-component-intake
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/component-maintenance-and-release/propose-component-release
   capability: tech:capability/component-maintenance-and-release
   kind: command
@@ -764,6 +844,46 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/observability-pattern-adoption/propose-observability-practice
+  capability: tech:capability/observability-pattern-adoption
+  kind: command
+  operations:
+  - tech:operation/observability-pattern-adoption/propose-observability-practice
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/observability-pattern-adoption/approve-observability-practice
+  capability: tech:capability/observability-pattern-adoption
+  kind: command
+  operations:
+  - tech:operation/observability-pattern-adoption/approve-observability-practice
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/observability-pattern-adoption/decline-observability-practice
+  capability: tech:capability/observability-pattern-adoption
+  kind: command
+  operations:
+  - tech:operation/observability-pattern-adoption/decline-observability-practice
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/observability-pattern-adoption/list-observability-practices
+  capability: tech:capability/observability-pattern-adoption
+  kind: query
+  operations:
+  - tech:operation/observability-pattern-adoption/list-observability-practices
+  personal_data: false
+  approval: false
+  ai_agent: with_person
   description: TODO
   described: false
 - id: tech:permission/product-team-innovation-intake/record-innovation-received

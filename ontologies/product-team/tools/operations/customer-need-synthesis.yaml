@@ -1,0 +1,200 @@
+# Tool design for the capability "Customer need synthesis". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/customer-need-synthesis, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a drafted need is not a stated need until the Customer insight
+# steward confirms it, and a stated need orders nothing on the roadmap.
+
+id: "pt:tools/operations/customer-need-synthesis"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/customer-need-synthesis"
+contract: "pt:catalog/contract/customer-need-synthesis"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/customer-need-synthesis/propose-stated-need"
+    purpose: "Draft a customer need from the body of feedback or from discovery findings, with what it rests on, for the Customer insight steward to confirm."
+    kind: command
+    when_to_use: >-
+      Use it when the body of feedback or discovery findings hold something on a customer problem, for a roadmap round or as feedback accumulates.
+    when_not_to_use: >-
+      What it drafts is not a stated need and does not reach the roadmap.
+      Do not draft a need that names a person while the rule on that is open.
+    inputs:
+      - fact: "The body of feedback"
+        from: "pt:subdomain/customer-feedback-discovery"
+        personal_data: true
+        required: conditional
+        note: "Unless discovery findings are the ground."
+      - fact: "Discovery findings"
+        from: "pt:subdomain/customer-feedback-discovery"
+        personal_data: false
+        required: conditional
+        note: "When research has been done."
+    outputs:
+      - fact: "The drafted need"
+        to: "pt:role/customer-insight-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "pt.not-found.consolidated-feedback-not-found"
+      - "pt.undecided.stated-need-content"
+      - "pt.undecided.customer-feedback-personal-data"
+      - "pt.undecided.new-product-scope-boundary"
+    permission: "pt:permission/customer-need-synthesis/propose-stated-need"
+    callers:
+      roles:
+        - "pt:role/customer-insight-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/customer-insight-steward"
+      moment: before_effect
+      what_is_approved: "That the drafted need states a customer problem rightly from the feedback or findings it rests on."
+    open: true
+    open_note: "What a stated need must contain and whether it may name a person are open (contract open questions 1 and 2)."
+
+  - id: "pt:operation/customer-need-synthesis/approve-stated-need"
+    purpose: "Confirm a drafted need, so that it is a stated need available to Product roadmap & improvement."
+    kind: command
+    when_to_use: >-
+      Use it when the Customer insight steward has checked the drafted need against the feedback or findings and it is right.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      Confirming a need does not place it on the roadmap or order it; the roadmap is the team's consensus.
+    inputs:
+      - fact: "The drafted need"
+        from: "pt:subdomain/customer-feedback-discovery"
+        personal_data: false
+        required: always
+      - fact: "The confirmation of a drafted need"
+        from: "pt:role/customer-insight-steward"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The stated need"
+        to: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+      - fact: "The stated need, for the customer experience"
+        to: "pt:subdomain/customer-success-accounts"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 4, 5]
+    errors:
+      - "pt.not-ready.drafted-need-not-confirmed"
+      - "pt.not-found.stated-need-not-found"
+      - "pt.declined.analysis-findings-are-not-a-decision"
+    permission: "pt:permission/customer-need-synthesis/approve-stated-need"
+    callers:
+      roles:
+        - "pt:role/customer-insight-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/customer-insight-steward"
+      moment: before_effect
+      what_is_approved: "That this need is stated and may be taken in for the roadmap."
+    open: true
+    open_note: "Whether the Roadmap steward's intake is a check or a receipt, and what follows a disagreement, are open (contract open question 3)."
+
+  - id: "pt:operation/customer-need-synthesis/decline-stated-need"
+    purpose: "Decline a drafted need that does not state the customer problem rightly."
+    kind: command
+    when_to_use: >-
+      Use it when the Customer insight steward finds a drafted need wrong or not borne out by the feedback or findings.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It removes no feedback from the body of feedback.
+    inputs:
+      - fact: "The drafted need"
+        from: "pt:subdomain/customer-feedback-discovery"
+        personal_data: false
+        required: always
+      - fact: "The confirmation of a drafted need"
+        from: "pt:role/customer-insight-steward"
+        personal_data: false
+        required: always
+        note: "Here: declined."
+    outputs:
+      - fact: "The drafted need"
+        to: "pt:subdomain/customer-feedback-discovery"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "pt.declined.drafted-need-not-accepted"
+      - "pt.not-found.stated-need-not-found"
+    permission: "pt:permission/customer-need-synthesis/decline-stated-need"
+    callers:
+      roles:
+        - "pt:role/customer-insight-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/customer-insight-steward"
+      moment: before_effect
+      what_is_approved: "That the drafted need is not stated."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/customer-need-synthesis/list-stated-needs"
+    purpose: "List the stated needs, and the drafted needs awaiting confirmation."
+    kind: query
+    when_to_use: >-
+      Use it to gather customer needs for a roadmap round or a customer experience design, or to see which drafts await confirmation.
+    when_not_to_use: >-
+      It changes nothing.
+      A drafted need it returns is not a stated need, and no need is a roadmap decision.
+    inputs:
+      - fact: "The stated need"
+        from: "pt:subdomain/customer-feedback-discovery"
+        personal_data: false
+        required: always
+        note: "Which problem or period is asked about."
+    outputs:
+      - fact: "The stated need"
+        to: "pt:role/roadmap-steward"
+        personal_data: false
+      - fact: "The drafted need"
+        to: "pt:role/customer-insight-steward"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 5]
+    errors:
+      - "pt.not-found.stated-need-not-found"
+    permission: "pt:permission/customer-need-synthesis/list-stated-needs"
+    callers:
+      roles:
+        - "pt:role/customer-insight-steward"
+        - "pt:role/roadmap-steward"
+        - "pt:role/customer-success-partner"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "pt:event/customer-need-synthesis/need-stated"
+    direction: emits
+    fact: "The stated need"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs"
+    counterpart: "pt:subdomain/product-roadmap-improvement"
+    operation: "pt:operation/customer-need-synthesis/approve-stated-need"
+
+open_questions:
+  - "The personal-data flags are false on the Proposed shape that a stated need names no person; whether it may is open (contract open question 2). Not reviewed by Data Management & Security."
+  - "The Customer success partner reads stated needs for Customer experience design on the journey's evidence (Designing the customer experience, stage 1); the graph gives that role no edge to this capability."

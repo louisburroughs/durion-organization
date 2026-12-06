@@ -7,14 +7,19 @@ What the business can do. Back to the [catalog index](../index.md).
 | Entry | Description | Status |
 | --- | --- | --- |
 | [Account expansion](account-expansion.md) | Identifying and pursuing opportunities for an existing customer to use more of the product. | draft |
+| [Account health monitoring](account-health-monitoring.md) | Tracking how well each customer account is succeeding with the product and spotting accounts at risk. | draft |
+| [Analytics data preparation](analytics-data-preparation.md) | Frames the questions an analysis must answer, and collects and prepares the usage, customer and commercial data it needs. | draft |
 | [Approved knowledge publishing](approved-knowledge-publishing.md) | Making the approved catalog available as the product's published language for support, marketing and customer education. | draft |
+| [Architecture and framework selection](architecture-and-framework-selection.md) | Choosing and recording the product's architectures and frameworks within the approved standards, and asking for an exception to a standard where the team needs one. | draft |
 | [Authorized venture handover](authorized-venture-handover.md) | Passes the proposal, the drafted ontology and what the proposing team learned to whoever takes up the venture once the Management Team has authorized it, including the first members it forms for a new Product Team. | draft |
+| [Backup and restore operation](backup-and-restore-operation.md) | Backing up the product's production data and configuration and restoring them when needed, including after customer data is lost or corrupted, to the approved backup and recovery requirements. | draft |
 | [Billing integration operation](billing-integration-operation.md) | Embedding the standard billing service in the product and keeping the integration running. | draft |
 | [Billing service configuration (Product Team)](billing-service-configuration.md) | Keeps plans and prices correctly set up in the standard billing service embedded in the product. | draft |
 | [Bonus structure design](bonus-structure-design.md) | Setting the team's bonus structure within corporate rules and sending the resulting bonus allocations to be paid. | draft |
 | [Budget tracking and variance](budget-tracking-and-variance.md) | Comparing actual spend and revenue with the budget, including the expense and company-card spend reported back from Payables and the cost of service credits and refunds, and flagging variances for the team to decide on. | draft |
 | [Capacity and cost planning](capacity-and-cost-planning.md) | Forecasting production load, planning the infrastructure capacity to meet it and tracking what that capacity costs. | draft |
 | [Catalog version history](catalog-version-history.md) | Keeping the history of approved meaning so that the team can establish which version of a term or rule was in force at a given time and who approved it. | draft |
+| [Channel performance analysis](channel-performance-analysis.md) | Measures how each sales and marketing channel performs and reports the findings to the team. | draft |
 | [Commercial results reporting](commercial-results-reporting.md) | Reports the product's commercial results to the team for its collective decisions. | draft |
 | [Commitment and capacity matching](commitment-and-capacity-matching.md) | Matching planned work to the responsibilities and commitments members have taken on. | draft |
 | [Conflict of interest handling](conflict-of-interest-handling.md) | Recognizing when a member has a personal stake in a team decision, such as a removal, a bonus allocation or a TMLU review, and applying the conflict-of-interest rule set in Governance so the decision can still be made and stand. | draft |
@@ -26,12 +31,14 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Customer dispute referral](customer-dispute-referral.md) | Recognizes when a disagreement with a customer over a contract has become a dispute or claim, passes it to Disputes & claims and supplies the contract and the facts, leaving card chargebacks to central billing. | draft |
 | [Customer environment and data migration](customer-environment-and-data-migration.md) | Setting up a new customer's environment in the product and migrating the customer's data into it as part of customer-specific setup. | draft |
 | [Customer environment closure](customer-environment-closure.md) | Carrying out the production side of customer off-boarding: closing the customer's environment and access and returning or deleting its data in the product. | draft |
+| [Customer need synthesis](customer-need-synthesis.md) | Turning consolidated feedback into stated customer needs that the roadmap can act on. | draft |
 | [Customer off-boarding](customer-off-boarding.md) | Carrying out the end of a customer's subscription with the customer, following the off-boarding process developed in Business Support's Contract support and using the tools built in the Technical Team's Automation & agent tooling to... | draft |
 | [Customer screening referral](customer-screening-referral.md) | Passes a prospective customer's details to Compliance for trade screening before terms are agreed, and acts on the result. | draft |
 | [Customer terms negotiation](customer-terms-negotiation.md) | Agrees commercial terms with a customer on the plans and prices the team has set. | draft |
 | [Deadlock escalation](deadlock-escalation.md) | Taking an issue that stays unresolved after direct discussion, renegotiation, facilitation and conflict coaching to the Management Team. | draft |
 | [Facilitation, coaching and advice requests](facilitation-and-mediation-requests.md) | Asking Business Support for consensus facilitation, coaching or advice when the team cannot reach consensus or settle a disagreement on its own. | draft |
 | [Feedback collection and consolidation](feedback-collection-and-consolidation.md) | Gathering questions, complaints and signals from support, accounts and customers into one body of feedback. | draft |
+| [Feedback loop closure](feedback-loop-closure.md) | Telling customers what became of the feedback they gave, including what was and was not taken up. | draft |
 | [Financial risk reporting](financial-risk-reporting.md) | Identifying the financial risks in the product's budget, forecast and P&L and reporting them to the Management Team's Enterprise risk. | draft |
 | [Improvement outcome review](improvement-outcome-review.md) | Checking, after an improvement or a new release reaches customers, whether it achieved what the roadmap intended, and feeding the result back into the roadmap (graph description, unchanged in meaning). | draft |
 | [Innovation sharing](innovation-sharing.md) | Hands locally discovered innovations to the Technical Team to generalize and reuse. | draft |
@@ -39,6 +46,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Lead generation](lead-generation.md) | Turns prospect interest into leads and hands them to sales. | draft |
 | [Long-absence cover](long-absence-cover.md) | Reallocating an absent member's responsibilities and planning cover when a member is away for a long period. | draft |
 | [Market and competitor analysis](market-and-competitor-analysis.md) | Studies the product's market, its size and competing or substitute products to inform positioning and pricing. | draft |
+| [Marketing effectiveness analysis](marketing-effectiveness-analysis.md) | Measures which positioning, materials and campaigns work and feeds the insights back to marketing. | draft |
 | [Member departure handling](member-departure-handling.md) | Receiving a member's resignation and passing it to Employment & separation, and handling the team's side of the departure. | draft |
 | [Member exchange](member-exchange.md) | Arranging exchanges of members with other teams. | draft |
 | [Member removal from team](member-removal-from-team.md) | Removing a member from the team by the team's decision, which does not end their employment. | draft |
@@ -60,6 +68,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Product continuity planning](product-continuity-planning.md) | Planning how a successful product stays supported as the team and its members change. | draft |
 | [Product handover](product-handover.md) | Passing the product and its knowledge to successors or a receiving team once the Management Team has decided on a transfer, or to whoever the Management Team arranges as cover when the team cannot run its product. | draft |
 | [Product health assessment](product-health-assessment.md) | Judging from roadmap and product results whether the product and its team remain sustainable. | draft |
+| [Product P&L review](product-p-l-review.md) | Reading and interpreting the product's profit and loss from the books the Management Team keeps, so the team can act on it. | draft |
 | [Product purchasing](product-purchasing.md) | Selecting and ordering goods and outside services for the product within the team's buying limits and budget. | draft |
 | [Product results reporting](product-results-reporting.md) | Reporting product results to the Management Team and taking in its portfolio decisions, funding and capacity. | draft |
 | [Product retirement execution](product-retirement-execution.md) | Carrying out a retirement the Management Team has decided: giving customers notice, returning or deleting their data, ending contracts and switching the product off. | draft |
@@ -67,11 +76,14 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Profit share allocation](profit-share-allocation.md) | Deciding how the team's share of net subscription profits is split between marketing, bonuses and R&D. | draft |
 | [Proposed ontology drafting](proposed-ontology-drafting.md) | Outlining the proposed ontology that a new product would start from. | draft |
 | [Purchase submission for payment](purchase-submission-for-payment.md) | Confirming what was received and passing the team's purchases to the Management Team's Payables to be paid. | draft |
+| [R&D fund allocation](r-d-fund-allocation.md) | Committing part of the team's profit share to research and development for the product. | draft |
+| [Recovery exercising](recovery-exercising.md) | Rehearsing the product's recovery from backup and from loss of service, and recording whether it met the approved requirements. | draft |
 | [Reliability monitoring](reliability-monitoring.md) | Observing the running product and tracking its reliability against the team's own targets and the service levels promised to customers. | draft |
 | [Renewal management](renewal-management.md) | Preparing and carrying out customer renewals, including the renewal conversation and review with the customer. | draft |
 | [Responsibility allocation](responsibility-allocation.md) | Allocating the team's responsibilities among its members and surfacing gaps, overlaps and responsibilities held by one member only. | draft |
 | [Revenue and cost forecasting](revenue-and-cost-forecasting.md) | Projecting the product's revenue and costs, including the cost of running it in production, for the coming periods from prices, subscriptions and planned spend. | draft |
 | [Revenue expectation forecasting](revenue-expectation-forecasting.md) | Turning prices, plans and subscription numbers into revenue expectations for the team budget. | draft |
+| [Roadmap item handoff](roadmap-item-handoff.md) | Turning agreed roadmap items into defined items the team can plan into work (graph description). | draft |
 | [Roadmap prioritization](roadmap-prioritization.md) | Deciding and ordering the improvements to the product within its existing scope, as a collective team decision informed by strategy, feedback and analysis. | draft |
 | [Service credit and refund decisions](service-credit-and-refund-decisions.md) | Deciding whether a customer receives a service credit or refund, within the team pricing limit, and passing the decision to central billing to issue. | draft |
 | [Strategic domain modeling](strategic-domain-modeling.md) | Modelling the product's domain and dividing it into subdomains, using the Technical Team's ontology methods and coaching. | draft |

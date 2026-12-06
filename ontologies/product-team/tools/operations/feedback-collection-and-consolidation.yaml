@@ -1,0 +1,135 @@
+# Tool design for the capability "Feedback collection and consolidation". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/feedback-collection-and-consolidation, to the
+# template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: consolidation runs unattended; the body of feedback states no
+# need and decides nothing on the roadmap.
+
+id: "pt:tools/operations/feedback-collection-and-consolidation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/feedback-collection-and-consolidation"
+contract: "pt:catalog/contract/feedback-collection-and-consolidation"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/feedback-collection-and-consolidation/record-feedback"
+    purpose: "Take an item of feedback that has reached Customer feedback & discovery into the one body of feedback, merging it with the same problem already held and keeping its source."
+    kind: command
+    when_to_use: >-
+      Use it whenever questions and complaints, renewal and expansion signals, reasons for leaving or the cause of an at-risk account reach Customer feedback & discovery.
+    when_not_to_use: >-
+      Do not use it for feedback from a source no context-map row or recorded hand-over carries, such as straight from a customer.
+      It states no need and decides nothing on the roadmap.
+      It adds nothing that names a person while the rule on that is open.
+    inputs:
+      - fact: "Questions and complaints"
+        from: "pt:subdomain/customer-support"
+        personal_data: true
+        required: conditional
+        note: "When there are any; whether a person may be named is open (contract open question 3)."
+      - fact: "Renewal and expansion signals"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: conditional
+      - fact: "The reasons for leaving"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: conditional
+        note: "From Customer off-boarding, guarantee 7."
+      - fact: "The cause of an at-risk account"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: conditional
+      - fact: "Feedback straight from customers"
+        from: "external party: customers"
+        personal_data: true
+        required: open
+        note: "No context-map row connects customers with Customer feedback & discovery (contract open question 2)."
+    outputs:
+      - fact: "The body of feedback"
+        to: "pt:subdomain/customer-feedback-discovery"
+        personal_data: true
+      - fact: "The body of feedback, for the roadmap"
+        to: "pt:subdomain/product-roadmap-improvement"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "pt.undecided.feedback-source-not-agreed"
+      - "pt.undecided.customer-feedback-personal-data"
+    permission: "pt:permission/feedback-collection-and-consolidation/record-feedback"
+    callers:
+      roles:
+        - "pt:role/customer-insight-steward"
+        - "pt:role/support-specialist"
+        - "pt:role/customer-success-partner"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/customer-insight-steward"
+      moment: after_effect
+      what_is_approved: "The body of feedback as consolidated, looked at afterwards; whether any role reviews it is open."
+    open: true
+    open_note: "Whether a role reviews afterwards, whether feedback may name a person and how long it is kept are open (contract open questions 1, 3 and 4)."
+
+  - id: "pt:operation/feedback-collection-and-consolidation/list-feedback"
+    purpose: "List the body of feedback, by customer problem, source or period."
+    kind: query
+    when_to_use: >-
+      Use it to gather customer feedback for a roadmap round, for Customer need synthesis, or for a review of whether an improvement achieved its aim.
+    when_not_to_use: >-
+      It changes nothing.
+      What it returns is feedback, not a stated need and not a decision on the roadmap.
+    inputs:
+      - fact: "The body of feedback"
+        from: "pt:subdomain/customer-feedback-discovery"
+        personal_data: true
+        required: always
+        note: "Which problem, source or period is asked about."
+    outputs:
+      - fact: "The body of feedback"
+        to: "pt:role/customer-insight-steward"
+        personal_data: true
+      - fact: "The body of feedback, for the roadmap"
+        to: "pt:role/roadmap-steward"
+        personal_data: true
+    preconditions: []
+    guarantees: [5]
+    errors:
+      - "pt.not-found.consolidated-feedback-not-found"
+      - "pt.declined.feedback-is-not-a-stated-need"
+      - "pt.declined.analysis-findings-are-not-a-decision"
+    permission: "pt:permission/feedback-collection-and-consolidation/list-feedback"
+    callers:
+      roles:
+        - "pt:role/customer-insight-steward"
+        - "pt:role/roadmap-steward"
+        - "pt:role/business-analyst"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Whether what the Roadmap steward reads may name a person is open (contract open question 3; cross-domain contract open question 2)."
+
+events:
+  - id: "pt:event/feedback-collection-and-consolidation/feedback-consolidated"
+    direction: emits
+    fact: "The body of feedback, for the roadmap"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs"
+    counterpart: "pt:subdomain/product-roadmap-improvement"
+    operation: "pt:operation/feedback-collection-and-consolidation/record-feedback"
+
+open_questions:
+  - "The mode's rule puts a review after the effect on the recording; the graph's mode reason names no reviewing role."
+  - "The personal-data flags are set to true because feedback may name a customer contact; not reviewed by Data Management & Security."
+  - "The Business analyst reads the body of feedback on the journeys' evidence (Reviewing whether an improvement achieved its aim, stage 3); the graph gives that role no edge to this capability."

@@ -1,0 +1,115 @@
+---
+id: mgmt:catalog/contract/health-and-safety-obligation-tracking
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/health-and-safety-obligation-tracking
+graph_nodes: [mgmt:capability/health-and-safety-obligation-tracking]
+sources:
+  - mgmt:catalog/capability/health-and-safety-obligation-tracking
+  - mgmt:catalog/specification/health-and-safety-obligation-tracking
+  - mgmt:catalog/policy/obligations-published-once-for-every-domain
+  - mgmt:catalog/policy/signing-authority-kept-in-governance
+  - mgmt:catalog/contract/workplace-health-and-safety
+  - mgmt:catalog/contract/regulatory-filings-and-inspections
+  - mgmt:catalog/contract/obligations-register-publication
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/knowledge-graph/graph.yaml
+---
+
+# Health and safety obligation tracking: capability contract
+
+Promises the corporation that its workplace health and safety obligations are tracked in Compliance exactly as published, that Organizational well-being knows them, that the health and safety content of a filing or report comes only from what Organizational well-being recorded and reported back, and that nothing is reported to an authority until a role holder has approved it. It runs no day-to-day health and safety and states no law. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The health and safety obligations | The published obligations and their required controls | Compliance (`mgmt:capability/obligations-register-publication`; the obligations register) | no | always |
+| The incident facts | The facts of a health and safety incident, as recorded in Organizational well-being | Organizational well-being (context-map row "Health and safety obligations; reporting back"; `mgmt:catalog/contract/workplace-health-and-safety`, Outputs) | Open: whether they may identify a person (entry, open question 1) | for a report or for filing content |
+| That a filing needs health and safety content | Which routine compliance filing falls due and what it must state on health and safety | Compliance (`mgmt:capability/regulatory-filings-and-inspections`); same subdomain | no | for a routine filing |
+| Where people work | The places whose rules apply | Employment & separation (`mgmt:capability/employee-record-keeping`; journey stage 2). Open: no context-map row carries it to Compliance (entry, open question 4) | Open: the work location of a person is personal data; whether only places cross is not recorded | when an obligation depends on the place |
+| The approval | That the accountable role holder has approved a prepared report to an authority, or not accepted it | Compliance officer | no | before any report is made |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The health and safety obligations, as tracked | The published obligations, made known as published | Organizational well-being (context-map row; cross-domain contract `mgmt:catalog/contract/compliance-to-organizational-well-being-health-and-safety-obligations`) | no |
+| The tracking of the obligations | Which obligations apply, what reporting each requires and where it stands | Held in Compliance | no |
+| The health and safety content of a filing | What the filing states on health and safety, prepared from the incident facts | Compliance (`mgmt:capability/regulatory-filings-and-inspections`, Inputs "The content of the filing"); same subdomain | Open, as the incident facts |
+| The prepared report, for approval | A health and safety report to an authority as drafted; never the report as made | Compliance officer | Open, as the incident facts |
+| The approved report | The report the role holder approved, for making to the authority | Open: made from here or through Regulatory filings and inspections (entry, open question 2); the authority is an external party reached through Compliance's anti-corruption layer | Open, as the incident facts |
+
+## Preconditions
+
+1. The health and safety obligations are published in the obligations register (`mgmt:capability/obligations-register-publication`; policy, point 1; scenario "Health and safety obligations are tracked as Compliance has published them", Given).
+2. For filing content or a report: Organizational well-being has reported back the incident facts it recorded (`mgmt:catalog/contract/workplace-health-and-safety`, guarantee 3; scenario "The health and safety content of a routine filing comes only from what Organizational well-being has recorded", second Given).
+3. For a report made to an authority: the Compliance officer has approved it (scenario "Nothing is reported to an authority until a role holder has approved it").
+
+## Guarantees
+
+1. The health and safety obligations are tracked as published, with no version of their own, and are made known to Organizational well-being ("Health and safety obligations are tracked as Compliance has published them"; policy, points 1 and 2; context-map row).
+2. The health and safety content of a filing is prepared only from the incident facts Organizational well-being reported back and is supplied for the filing in Compliance; nothing it did not record is stated ("The health and safety content of a routine filing comes only from what Organizational well-being has recorded"; `mgmt:catalog/contract/regulatory-filings-and-inspections`, precondition 2 and guarantee 7).
+3. Nothing is reported to an authority until the accountable role holder has approved it, and the approval is recorded with the tracking; a prepared report reaches no authority ("Nothing is reported to an authority until a role holder has approved it"; graph mode reason, candidate).
+4. The follow-up of a report and the support for a person stay in Organizational well-being; this capability follows up no report ("The day-to-day running of health and safety stays in Organizational well-being"; Decisions from review, "Who owns workplace health and safety?").
+5. No obligation is applied to a place that has not been identified; no state or province is assumed (entry, open question 3). No scenario.
+
+## Error behaviour
+
+Codes are *existing* unless marked *new*; new ones are proposed in this run's notes and are not yet in the Management Team's [`errors.md`](errors.md). No scenario covers the `undecided` ones; they stop and raise the open question.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| No health and safety obligation is published for the subject and place asked about | `mgmt.not-found.obligation-not-in-register` | Nothing is tracked or reported, and the absence is not a statement that no obligation exists | Asks Compliance to have the subject identified |
+| Filing content or a report is to be prepared and Organizational well-being has not reported back the facts it needs | `mgmt.not-ready.filing-content-not-supplied` | Nothing is made up to fill the gap (guarantee 2) | Asks Organizational well-being, on the context-map row |
+| A report is to be made to an authority and the role holder has not approved it | `mgmt.not-ready.health-and-safety-report-not-approved` (*new*) | Nothing is reported (guarantee 3) | Takes the prepared report to the Compliance officer |
+| The role holder does not accept the prepared report | `mgmt.declined.health-and-safety-report-not-accepted` (*new*) | Nothing is reported; the prepared report does not stand | Changes it and proposes it again |
+| The follow-up of a report, or support for a person, is asked of this capability | `mgmt.declined.health-and-safety-follow-up-kept-in-organizational-well-being` (*new*) | Nothing is followed up here (guarantee 4) | Takes it to Organizational well-being |
+| Whether the incident facts may identify a person is to be known | `mgmt.undecided.incident-facts-identifying-a-person` | No fact that identifies a person is asked for or used | Stops and raises the open question (entry, open question 1) |
+| A report is to be made and it is not decided whether it goes from here or through Regulatory filings and inspections | `mgmt.undecided.health-and-safety-report-route` (*new*) | The report is not made on an assumed route | Stops and raises the open question (entry, open question 2) |
+| An obligation depends on a US state or a Canadian province and the places where people work are not listed | `mgmt.undecided.jurisdictions-not-listed` | No state or province is assumed (guarantee 5) | Stops and raises the open question (entry, open question 3) |
+| A report or filing must be signed and nobody is named to sign for the corporation | `mgmt.undecided.filing-signatory-not-named` | Nothing is made unsigned where a signature is needed | Stops and raises the open question with Governance, which keeps the list (entry, open question 5) |
+| A workers' compensation claim arises from what is reported back | `mgmt.undecided.workers-compensation-claim` | No claim is tracked, made or decided here | Stops and raises the open question (entry, open question 6) |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/obligations-published-once-for-every-domain`: precondition 1 and guarantee 1 (points 1 and 2).
+- `mgmt:catalog/policy/signing-authority-kept-in-governance`: the `undecided` error on a signature; who signs is open.
+- The decision on workplace health and safety (Management domain map, Decisions from review; no catalog rule): guarantee 4.
+- Guarantee 3 rests on the graph's mode and mode reason (candidate), not on a catalog rule.
+- No external constraint is enforced: no law on injury and illness recordkeeping or reporting is in the RAG.
+
+## Related capabilities
+
+Edges inside `mgmt:journey/regulatory-filing`, and only what the sources show.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Health and safety obligation tracking | requires | Obligations register publication (`mgmt:capability/obligations-register-publication`) | Precondition 1 holds only because the obligations are published (stage 1 before stage 2) |
+| Health and safety obligation tracking | parallel_with | Employee record keeping (`mgmt:capability/employee-record-keeping`) | Both at stage 2; where people work bears on the obligations, and no context-map row carries it to Compliance |
+| Health and safety obligation tracking | parallel_with | Corporate records keeping (`mgmt:capability/corporate-records-keeping`) | Both at stage 2; each supplies its own content, and no source orders them |
+| Health and safety obligation tracking | precedes | Regulatory filings and inspections (`mgmt:capability/regulatory-filings-and-inspections`) | The content is supplied at stage 2 for the submission at stage 4 (guarantee 2; that contract, precondition 2). Not `requires`: only a filing with health and safety content needs it |
+| Health and safety obligation tracking | precedes | Outbound disclosure compliance check (`mgmt:capability/outbound-disclosure-compliance-check`) | Order only: stage 2 before stage 3 |
+
+## Links
+
+- Capability entry: [`../capabilities/health-and-safety-obligation-tracking.md`](../capabilities/health-and-safety-obligation-tracking.md)
+- Specification: [`../specifications/health-and-safety-obligation-tracking.feature`](../specifications/health-and-safety-obligation-tracking.feature)
+- Rules: [`../policies/obligations-published-once-for-every-domain.md`](../policies/obligations-published-once-for-every-domain.md), [`../policies/signing-authority-kept-in-governance.md`](../policies/signing-authority-kept-in-governance.md)
+- Decisions: Management domain map, Decisions from review, "Who owns workplace health and safety?"
+- Cross-domain contracts it relies on: [`compliance-to-organizational-well-being-health-and-safety-obligations`](compliance-to-organizational-well-being-health-and-safety-obligations.md) (written in this run; Compliance owns what is exposed). Regulators and government agencies are an external party, not a domain. No context-map row carries where people work from Employment & separation to Compliance.
+
+## Open questions
+
+1. Whether incident facts may identify a person (entry, open question 1).
+2. The route of a report to an authority (entry, open question 2).
+3. The places where people work (entry, open question 3).
+4. No context-map row for where people work (entry, open question 4).
+5. Who signs (entry, open question 5).
+6. Whether a report made directly to an authority passes the disclosure gate, as a routine filing does at stage 3.
+7. Guarantee 5 has no scenario; guarantee 3 rests on a candidate mode.

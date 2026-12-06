@@ -1,0 +1,47 @@
+# id: mgmt:catalog/specification/fraud-prevention-strategy
+# status: draft
+# steward: TBD
+# capability: mgmt:capability/fraud-prevention-strategy
+# sources: ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance; Decisions from
+#          review, "Who owns employee expenses, company cards and financial fraud?"),
+#          ontologies/management/domain-models/context-map.md (Compliance to Accounting & financial reporting),
+#          ontologies/management/domain-models/journey-map.md (Investigating suspected financial fraud, stages 5
+#          and 6; Setting and revising the fraud-prevention strategy, trigger, outcome and stages 1 and 4),
+#          ontologies/management/knowledge-graph/graph.yaml (description, mode reason, edge to Enterprise risk)
+# rules: mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy
+# The Compliance officer as the one who sets the strategy rests on the candidate role graph (owned_by) and the
+# candidate mode (AI-assisted). Neither is agreed.
+# Not covered, because undecided: who agrees the strategy (the Compliance officer or the Management Team); what
+# the strategy contains and how often it is reviewed; how findings reach Compliance (no context-map row); whether
+# the strategy reaches Payables directly; who changes a fraud control; whether payroll is covered.
+# See Open questions in capabilities/fraud-prevention-strategy.md.
+Feature: Fraud-prevention strategy
+
+  Scenario: The strategy is set in Compliance and Finance operates the controls under it
+    Given the corporation needs a strategy for preventing financial fraud
+    When the Compliance officer sets the fraud-prevention strategy
+    Then the strategy reaches Accounting & financial reporting
+    And Finance operates the fraud controls under it
+    And Finance does not set or change the strategy
+
+  Scenario: A weakness a fraud case shows leads to a revision of the strategy
+    Given a financial fraud investigation has reported findings that show a weakness the strategy does not address
+    When the Compliance officer revises the fraud-prevention strategy
+    Then the revised strategy reaches Accounting & financial reporting
+    And no fraud control is changed by the revision itself
+
+  Scenario: Setting the strategy operates no control and makes no finding about a person
+    Given the fraud-prevention strategy is being set or revised
+    When a fraud control is to be operated or changed, or the facts about a suspected fraud are to be established
+    Then nothing of the kind is done by setting the strategy
+    And the controls stay with Accounting & financial reporting and the facts with financial fraud investigation
+
+  Scenario: Expenses and company cards are covered by the strategy and controlled in Accounting & financial reporting
+    Given employee expenses and company cards sit in Payables
+    When the fraud-prevention strategy covers them
+    Then their fraud controls are operated in Accounting & financial reporting under the strategy
+
+  Scenario: The fraud risk the strategy addresses reaches the enterprise risk register
+    Given the fraud-prevention strategy has been set or revised
+    When the fraud risk it addresses is reported
+    Then the fraud risk is passed to Enterprise risk for the enterprise risk register

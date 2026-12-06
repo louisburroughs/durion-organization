@@ -13,7 +13,7 @@ mode: "ai-assisted"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "The legal analysis is handed to the third-party expert service; the operations describe the hand-over, the hand-back and the hand-over of the case support to Disputes & claims."
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
 
 operations:
   - id: "bss:operation/dispute-case-support/record-case-history"

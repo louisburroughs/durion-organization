@@ -597,6 +597,7 @@ nodes:
       mode_reason: "Not legal advice: each piece of licence advice is logged automatically as it is received, with no judgement involved."
 
   # Capabilities of Team & individual coaching
+    sources: ["bss:catalog/capability/licence-clearance-recording", "bss:catalog/contract/licence-clearance-recording"]
   - id: bss:capability/individual-management-coaching
     type: Capability
     label: "Individual management coaching"
@@ -1011,6 +1012,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Common metric definitions need judgement and agreement among teams, so a person leads; agreed definitions can then be applied as rules."
+    sources: ["bss:catalog/capability/reporting-standards-definition", "bss:catalog/contract/reporting-standards-definition"]
   - id: bss:capability/analytics-training-delivery
     type: Capability
     label: "Analytics training delivery"
@@ -1033,6 +1035,7 @@ nodes:
       mode_secondary: [ai-autonomous]
       provider: in-house
       mode_reason: "AI can answer routine questions from published policies, but new or privacy-sensitive guidance needs a role holder's approval before it is issued."
+    sources: ["bss:catalog/capability/analytics-data-use-guidance", "bss:catalog/contract/analytics-data-use-guidance"]
   - id: bss:capability/goal-and-measure-setting-methods
     type: Capability
     label: "Goal and measure-setting methods"
@@ -1175,6 +1178,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI can discover and describe data assets within a set catalog format; a role samples entries afterwards."
+    sources: ["bss:catalog/capability/data-catalog-maintenance", "bss:catalog/contract/data-catalog-maintenance"]
   - id: bss:capability/data-quality-management
     type: Capability
     label: "Data quality management"
@@ -1197,6 +1201,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI proposes each classification against the scheme; a role approves because it decides which privacy, retention and security controls apply."
+    sources: ["bss:catalog/capability/data-classification", "bss:catalog/contract/data-classification"]
   - id: bss:capability/data-loss-recovery-support
     type: Capability
     label: "Data loss recovery support"
@@ -1242,6 +1247,7 @@ nodes:
       mode: ai-assisted
       provider: third-party
       mode_reason: "Whether notice duties apply across jurisdictions needs outside legal expertise; a Durion role works closely with it and carries the decision."
+    sources: ["bss:catalog/capability/breach-notification", "bss:catalog/contract/breach-notification"]
   - id: bss:capability/privacy-request-handling
     type: Capability
     label: "Privacy request handling"
@@ -1424,6 +1430,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Containment and recovery decisions under uncertainty need an accountable person coordinating teams and responders; AI helps investigate and document."
+    sources: ["bss:catalog/capability/security-incident-response", "bss:catalog/contract/security-incident-response"]
   - id: bss:capability/post-incident-review
     type: Capability
     label: "Post-incident review"
@@ -1667,6 +1674,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "AI can schedule reviews and flag commitments that no longer fit the work; members hold the review and renegotiate."
+    sources: ["bss:catalog/capability/tmlu-review", "bss:catalog/contract/tmlu-review"]
   - id: bss:capability/tmlu-record-keeping
     type: Capability
     label: "TMLU record keeping"
@@ -9423,6 +9431,158 @@ nodes:
       status: draft
       glossary: bss:catalog/glossary
     sources: ["bss:catalog/glossary"]
+  - id: bss:policy/data-catalog-leaves-product-ontologies-with-their-teams
+    type: Rule
+    label: "The data catalog leaves product ontologies with their teams"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["bss:catalog/policy/data-catalog-leaves-product-ontologies-with-their-teams"]
+  - id: bss:specification/data-catalog-maintenance
+    type: Document
+    label: "Data catalog maintenance (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/data-catalog-maintenance"]
+  - id: bss:specification/data-classification
+    type: Document
+    label: "Data classification (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/data-classification"]
+  - id: bss:specification/licence-clearance-recording
+    type: Document
+    label: "Licence clearance recording (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/licence-clearance-recording"]
+  - id: bss:specification/tmlu-review
+    type: Document
+    label: "TMLU review (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/tmlu-review"]
+  - id: bss:contract/data-catalog-maintenance
+    type: Document
+    label: "Data catalog maintenance: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/data-catalog-maintenance"]
+  - id: bss:contract/data-classification
+    type: Document
+    label: "Data classification: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/data-classification"]
+  - id: bss:contract/licence-clearance-recording
+    type: Document
+    label: "Licence clearance recording: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/licence-clearance-recording"]
+  - id: bss:contract/tmlu-review
+    type: Document
+    label: "TMLU review: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/tmlu-review"]
+  - id: bss:policy/security-incidents-coordinated-below-declared-emergency
+    type: Rule
+    label: "Security incidents are coordinated in Business Support below the level of a declared emergency"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["bss:catalog/policy/security-incidents-coordinated-below-declared-emergency"]
+  - id: bss:specification/analytics-data-use-guidance
+    type: Document
+    label: "Analytics data-use guidance (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/analytics-data-use-guidance"]
+  - id: bss:specification/reporting-standards-definition
+    type: Document
+    label: "Reporting standards definition (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/reporting-standards-definition"]
+  - id: bss:contract/analytics-data-use-guidance
+    type: Document
+    label: "Analytics data-use guidance: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/analytics-data-use-guidance"]
+  - id: bss:contract/business-analytics-methods-training-to-product-economics-profit-participation-reporting-standards
+    type: Document
+    label: "Business analytics methods & training to Product economics & profit participation, reporting standards: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/business-analytics-methods-training-to-product-economics-profit-participation-reporting-standards"]
+  - id: bss:contract/reporting-standards-definition
+    type: Document
+    label: "Reporting standards definition: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/reporting-standards-definition"]
+  - id: bss:specification/security-incident-response
+    type: Document
+    label: "Security incident response (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/security-incident-response"]
+  - id: bss:contract/security-incident-response
+    type: Document
+    label: "Security incident response: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/security-incident-response"]
+  - id: bss:contract/security-operations-incident-response-to-sre-incident-handling
+    type: Document
+    label: "Security operations & incident response to SRE, incident handling: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/security-operations-incident-response-to-sre-incident-handling"]
+  - id: bss:specification/breach-notification
+    type: Document
+    label: "Breach notification (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/breach-notification"]
+  - id: bss:contract/breach-notification
+    type: Document
+    label: "Breach notification: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/breach-notification"]
 
 edges:
   - from: bss:domain/service-management
@@ -24224,3 +24384,141 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/journey-map.md"
       note: "Stage 3 before stage 4. Mere order."
+  - from: bss:subdomain/data-governance-stewardship
+    to: bss:policy/data-catalog-leaves-product-ontologies-with-their-teams
+    type: governed_by
+  - from: bss:capability/data-catalog-maintenance
+    to: bss:policy/data-catalog-leaves-product-ontologies-with-their-teams
+    type: governed_by
+  - from: bss:capability/data-catalog-maintenance
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: bss:capability/data-catalog-maintenance
+    to: bss:policy/access-follows-access-policy
+    type: governed_by
+  - from: bss:capability/data-catalog-maintenance
+    to: bss:specification/data-catalog-maintenance
+    type: documented_by
+  - from: bss:capability/data-classification
+    to: bss:policy/procurement-advice-is-advisory
+    type: governed_by
+  - from: bss:capability/data-classification
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: bss:capability/data-classification
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: bss:capability/data-classification
+    to: bss:specification/data-classification
+    type: documented_by
+  - from: bss:capability/licence-clearance-recording
+    to: bss:policy/legal-advice-from-third-party-expert-service
+    type: governed_by
+  - from: bss:capability/licence-clearance-recording
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: bss:capability/licence-clearance-recording
+    to: bss:specification/licence-clearance-recording
+    type: documented_by
+  - from: bss:capability/tmlu-review
+    to: bss:policy/business-support-team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: bss:capability/tmlu-review
+    to: bss:policy/tmlu-facilitation-holds-no-tmlu-record
+    type: governed_by
+  - from: bss:capability/tmlu-review
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: bss:capability/tmlu-review
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: bss:capability/tmlu-review
+    to: bss:specification/tmlu-review
+    type: documented_by
+  - from: bss:capability/data-catalog-maintenance
+    to: bss:contract/data-catalog-maintenance
+    type: documented_by
+  - from: bss:capability/data-classification
+    to: bss:contract/data-classification
+    type: documented_by
+  - from: bss:capability/licence-clearance-recording
+    to: bss:contract/licence-clearance-recording
+    type: documented_by
+  - from: bss:capability/tmlu-review
+    to: bss:contract/tmlu-review
+    type: documented_by
+  - from: bss:subdomain/security-operations-incident-response
+    to: bss:policy/security-incidents-coordinated-below-declared-emergency
+    type: governed_by
+  - from: bss:capability/security-incident-response
+    to: bss:policy/security-incidents-coordinated-below-declared-emergency
+    type: governed_by
+  - from: bss:capability/security-incident-escalation
+    to: bss:policy/security-incidents-coordinated-below-declared-emergency
+    type: governed_by
+  - from: bss:capability/analytics-data-use-guidance
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: bss:capability/analytics-data-use-guidance
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: bss:capability/analytics-data-use-guidance
+    to: bss:specification/analytics-data-use-guidance
+    type: documented_by
+  - from: bss:capability/reporting-standards-definition
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: bss:capability/reporting-standards-definition
+    to: bss:specification/reporting-standards-definition
+    type: documented_by
+  - from: bss:capability/analytics-data-use-guidance
+    to: bss:contract/analytics-data-use-guidance
+    type: documented_by
+  - from: bss:subdomain/business-analytics-methods-training
+    to: bss:contract/business-analytics-methods-training-to-product-economics-profit-participation-reporting-standards
+    type: documented_by
+  - from: bss:subdomain/product-economics-profit-participation
+    to: bss:contract/business-analytics-methods-training-to-product-economics-profit-participation-reporting-standards
+    type: documented_by
+  - from: bss:capability/reporting-standards-definition
+    to: bss:contract/reporting-standards-definition
+    type: documented_by
+  - from: bss:capability/security-incident-response
+    to: bss:policy/access-follows-access-policy
+    type: governed_by
+  - from: bss:capability/security-incident-response
+    to: bss:policy/emergency-access-not-held-in-identity-access-management
+    type: governed_by
+  - from: bss:capability/security-incident-response
+    to: bss:policy/procurement-advice-is-advisory
+    type: governed_by
+  - from: bss:capability/security-incident-response
+    to: bss:specification/security-incident-response
+    type: documented_by
+  - from: bss:capability/security-incident-response
+    to: bss:contract/security-incident-response
+    type: documented_by
+  - from: bss:capability/breach-notification
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: bss:capability/breach-notification
+    to: bss:policy/security-incidents-coordinated-below-declared-emergency
+    type: governed_by
+  - from: bss:capability/breach-notification
+    to: mgmt:policy/outside-communications-in-the-corporations-name
+    type: governed_by
+  - from: bss:capability/breach-notification
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: bss:capability/breach-notification
+    to: mgmt:policy/compliance-leads-every-government-inquiry
+    type: governed_by
+  - from: bss:subdomain/security-operations-incident-response
+    to: bss:contract/security-operations-incident-response-to-sre-incident-handling
+    type: documented_by
+  - from: bss:capability/breach-notification
+    to: bss:specification/breach-notification
+    type: documented_by
+  - from: bss:capability/breach-notification
+    to: bss:contract/breach-notification
+    type: documented_by

@@ -46,6 +46,76 @@ permissions:
   ai_agent: with_person
   description: 'See an expansion opportunity: what shows it, the decision taken, the proposal and how it ended.'
   described: true
+- id: pt:permission/account-health-monitoring/record-account-health
+  capability: pt:capability/account-health-monitoring
+  kind: command
+  operations:
+  - pt:operation/account-health-monitoring/record-account-health
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/account-health-monitoring/read-account-health
+  capability: pt:capability/account-health-monitoring
+  kind: query
+  operations:
+  - pt:operation/account-health-monitoring/read-account-health
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/account-health-monitoring/list-account-health
+  capability: pt:capability/account-health-monitoring
+  kind: query
+  operations:
+  - pt:operation/account-health-monitoring/list-account-health
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/analytics-data-preparation/record-analysis-question
+  capability: pt:capability/analytics-data-preparation
+  kind: command
+  operations:
+  - pt:operation/analytics-data-preparation/record-analysis-question
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/analytics-data-preparation/record-prepared-data
+  capability: pt:capability/analytics-data-preparation
+  kind: command
+  operations:
+  - pt:operation/analytics-data-preparation/record-prepared-data
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/analytics-data-preparation/check-prepared-data
+  capability: pt:capability/analytics-data-preparation
+  kind: query
+  operations:
+  - pt:operation/analytics-data-preparation/check-prepared-data
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/analytics-data-preparation/request-data-quality-review
+  capability: pt:capability/analytics-data-preparation
+  kind: command
+  operations:
+  - pt:operation/analytics-data-preparation/request-data-quality-review
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/approved-knowledge-publishing/publish-approved-catalog
   capability: pt:capability/approved-knowledge-publishing
   kind: command
@@ -76,6 +146,56 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see whether the published language matches the approved catalog and which catalog version it was published from.
   described: true
+- id: pt:permission/architecture-and-framework-selection/propose-architecture-decision
+  capability: pt:capability/architecture-and-framework-selection
+  kind: command
+  operations:
+  - pt:operation/architecture-and-framework-selection/propose-architecture-decision
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/architecture-and-framework-selection/record-architecture-decision
+  capability: pt:capability/architecture-and-framework-selection
+  kind: command
+  operations:
+  - pt:operation/architecture-and-framework-selection/record-architecture-decision
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/architecture-and-framework-selection/request-standards-exception
+  capability: pt:capability/architecture-and-framework-selection
+  kind: command
+  operations:
+  - pt:operation/architecture-and-framework-selection/request-standards-exception
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/architecture-and-framework-selection/record-exception-decision
+  capability: pt:capability/architecture-and-framework-selection
+  kind: command
+  operations:
+  - pt:operation/architecture-and-framework-selection/record-exception-decision
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/architecture-and-framework-selection/read-architecture-decisions
+  capability: pt:capability/architecture-and-framework-selection
+  kind: query
+  operations:
+  - pt:operation/architecture-and-framework-selection/read-architecture-decisions
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/authorized-venture-handover/propose-venture-handover-material
   capability: pt:capability/authorized-venture-handover
   kind: command
@@ -106,6 +226,66 @@ permissions:
   ai_agent: unattended
   description: See whether an authorized venture has been handed over and what kinds of material passed, without seeing who the first members are.
   described: true
+- id: pt:permission/backup-and-restore-operation/record-backup
+  capability: pt:capability/backup-and-restore-operation
+  kind: command
+  operations:
+  - pt:operation/backup-and-restore-operation/record-backup
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/backup-and-restore-operation/propose-restore
+  capability: pt:capability/backup-and-restore-operation
+  kind: command
+  operations:
+  - pt:operation/backup-and-restore-operation/propose-restore
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/backup-and-restore-operation/approve-restore
+  capability: pt:capability/backup-and-restore-operation
+  kind: command
+  operations:
+  - pt:operation/backup-and-restore-operation/approve-restore
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/backup-and-restore-operation/decline-restore
+  capability: pt:capability/backup-and-restore-operation
+  kind: command
+  operations:
+  - pt:operation/backup-and-restore-operation/decline-restore
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/backup-and-restore-operation/dispose-backup
+  capability: pt:capability/backup-and-restore-operation
+  kind: command
+  operations:
+  - pt:operation/backup-and-restore-operation/dispose-backup
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/backup-and-restore-operation/read-backups
+  capability: pt:capability/backup-and-restore-operation
+  kind: query
+  operations:
+  - pt:operation/backup-and-restore-operation/read-backups
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/billing-integration-operation/record-subscription-in-billing-service
   capability: pt:capability/billing-integration-operation
   kind: command
@@ -386,6 +566,26 @@ permissions:
   ai_agent: none
   description: Lets the holder dispose of catalog history once the retention schedule allows it and no legal hold covers it. No period is set yet, so nothing can be disposed of.
   described: true
+- id: pt:permission/channel-performance-analysis/record-channel-findings
+  capability: pt:capability/channel-performance-analysis
+  kind: command
+  operations:
+  - pt:operation/channel-performance-analysis/record-channel-findings
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/channel-performance-analysis/read-channel-findings
+  capability: pt:capability/channel-performance-analysis
+  kind: query
+  operations:
+  - pt:operation/channel-performance-analysis/read-channel-findings
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/commercial-results-reporting/record-commercial-results-report
   capability: pt:capability/commercial-results-reporting
   kind: command
@@ -786,6 +986,46 @@ permissions:
   ai_agent: unattended
   description: Lets the holder see how far a customer's closure has come; names the customer and returns none of its data.
   described: true
+- id: pt:permission/customer-need-synthesis/propose-stated-need
+  capability: pt:capability/customer-need-synthesis
+  kind: command
+  operations:
+  - pt:operation/customer-need-synthesis/propose-stated-need
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/customer-need-synthesis/approve-stated-need
+  capability: pt:capability/customer-need-synthesis
+  kind: command
+  operations:
+  - pt:operation/customer-need-synthesis/approve-stated-need
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/customer-need-synthesis/decline-stated-need
+  capability: pt:capability/customer-need-synthesis
+  kind: command
+  operations:
+  - pt:operation/customer-need-synthesis/decline-stated-need
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/customer-need-synthesis/list-stated-needs
+  capability: pt:capability/customer-need-synthesis
+  kind: query
+  operations:
+  - pt:operation/customer-need-synthesis/list-stated-needs
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/customer-off-boarding/propose-off-boarding-case
   capability: pt:capability/customer-off-boarding
   kind: command
@@ -986,6 +1226,66 @@ permissions:
   ai_agent: none
   description: Withdraw a request for help the team has made of Business Support.
   described: true
+- id: pt:permission/feedback-collection-and-consolidation/record-feedback
+  capability: pt:capability/feedback-collection-and-consolidation
+  kind: command
+  operations:
+  - pt:operation/feedback-collection-and-consolidation/record-feedback
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/feedback-collection-and-consolidation/list-feedback
+  capability: pt:capability/feedback-collection-and-consolidation
+  kind: query
+  operations:
+  - pt:operation/feedback-collection-and-consolidation/list-feedback
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/feedback-loop-closure/propose-feedback-reply
+  capability: pt:capability/feedback-loop-closure
+  kind: command
+  operations:
+  - pt:operation/feedback-loop-closure/propose-feedback-reply
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/feedback-loop-closure/approve-feedback-reply
+  capability: pt:capability/feedback-loop-closure
+  kind: command
+  operations:
+  - pt:operation/feedback-loop-closure/approve-feedback-reply
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/feedback-loop-closure/decline-feedback-reply
+  capability: pt:capability/feedback-loop-closure
+  kind: command
+  operations:
+  - pt:operation/feedback-loop-closure/decline-feedback-reply
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/feedback-loop-closure/list-feedback-replies
+  capability: pt:capability/feedback-loop-closure
+  kind: query
+  operations:
+  - pt:operation/feedback-loop-closure/list-feedback-replies
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/financial-risk-reporting/propose-financial-risk-report
   capability: pt:capability/financial-risk-reporting
   kind: command
@@ -1256,6 +1556,26 @@ permissions:
   ai_agent: unattended
   description: Lets the holder read a market study and see whether it has been approved.
   described: true
+- id: pt:permission/marketing-effectiveness-analysis/record-effectiveness-insights
+  capability: pt:capability/marketing-effectiveness-analysis
+  kind: command
+  operations:
+  - pt:operation/marketing-effectiveness-analysis/record-effectiveness-insights
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/marketing-effectiveness-analysis/read-effectiveness-insights
+  capability: pt:capability/marketing-effectiveness-analysis
+  kind: query
+  operations:
+  - pt:operation/marketing-effectiveness-analysis/read-effectiveness-insights
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/member-departure-handling/record-resignation
   capability: pt:capability/member-departure-handling
   kind: command
@@ -1976,6 +2296,36 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read the product's current health judgement, which may concern the team's members.
   described: true
+- id: pt:permission/product-p-l-review/read-explained-p-l
+  capability: pt:capability/product-p-l-review
+  kind: query
+  operations:
+  - pt:operation/product-p-l-review/read-explained-p-l
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/product-p-l-review/record-p-l-reading
+  capability: pt:capability/product-p-l-review
+  kind: command
+  operations:
+  - pt:operation/product-p-l-review/record-p-l-reading
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/product-p-l-review/read-p-l-reading
+  capability: pt:capability/product-p-l-review
+  kind: query
+  operations:
+  - pt:operation/product-p-l-review/read-p-l-reading
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/product-purchasing/check-purchase-fit
   capability: pt:capability/product-purchasing
   kind: query
@@ -2286,6 +2636,76 @@ permissions:
   ai_agent: unattended
   description: See which of the team's purchases have been passed to Payables for payment.
   described: true
+- id: pt:permission/r-d-fund-allocation/propose-r-d-commitment
+  capability: pt:capability/r-d-fund-allocation
+  kind: command
+  operations:
+  - pt:operation/r-d-fund-allocation/propose-r-d-commitment
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/r-d-fund-allocation/record-r-d-commitment
+  capability: pt:capability/r-d-fund-allocation
+  kind: command
+  operations:
+  - pt:operation/r-d-fund-allocation/record-r-d-commitment
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/r-d-fund-allocation/read-r-d-fund
+  capability: pt:capability/r-d-fund-allocation
+  kind: query
+  operations:
+  - pt:operation/r-d-fund-allocation/read-r-d-fund
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/recovery-exercising/propose-recovery-result
+  capability: pt:capability/recovery-exercising
+  kind: command
+  operations:
+  - pt:operation/recovery-exercising/propose-recovery-result
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/recovery-exercising/approve-recovery-result
+  capability: pt:capability/recovery-exercising
+  kind: command
+  operations:
+  - pt:operation/recovery-exercising/approve-recovery-result
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/recovery-exercising/decline-recovery-result
+  capability: pt:capability/recovery-exercising
+  kind: command
+  operations:
+  - pt:operation/recovery-exercising/decline-recovery-result
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/recovery-exercising/read-recovery-results
+  capability: pt:capability/recovery-exercising
+  kind: query
+  operations:
+  - pt:operation/recovery-exercising/read-recovery-results
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/reliability-monitoring/record-reliability-measurement
   capability: pt:capability/reliability-monitoring
   kind: command
@@ -2486,6 +2906,56 @@ permissions:
   ai_agent: unattended
   description: Lets the holder read the product's revenue expectations, the assumptions behind them and whether they are approved. It changes nothing and shows no customer's or person's data.
   described: true
+- id: pt:permission/roadmap-item-handoff/propose-roadmap-item
+  capability: pt:capability/roadmap-item-handoff
+  kind: command
+  operations:
+  - pt:operation/roadmap-item-handoff/propose-roadmap-item
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/roadmap-item-handoff/approve-roadmap-item
+  capability: pt:capability/roadmap-item-handoff
+  kind: command
+  operations:
+  - pt:operation/roadmap-item-handoff/approve-roadmap-item
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/roadmap-item-handoff/decline-roadmap-item
+  capability: pt:capability/roadmap-item-handoff
+  kind: command
+  operations:
+  - pt:operation/roadmap-item-handoff/decline-roadmap-item
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/roadmap-item-handoff/hand-over-roadmap-items
+  capability: pt:capability/roadmap-item-handoff
+  kind: command
+  operations:
+  - pt:operation/roadmap-item-handoff/hand-over-roadmap-items
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/roadmap-item-handoff/list-roadmap-items
+  capability: pt:capability/roadmap-item-handoff
+  kind: query
+  operations:
+  - pt:operation/roadmap-item-handoff/list-roadmap-items
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/roadmap-prioritization/record-prioritization-proposal
   capability: pt:capability/roadmap-prioritization
   kind: command

@@ -1,0 +1,91 @@
+---
+id: pt:catalog/contract/product-roadmap-improvement-to-project-management-roadmap-items
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: pt:subdomain/product-roadmap-improvement
+  to: pt:subdomain/project-management
+  carries: roadmap items
+  maps: [ontologies/product-team/domain-models/context-map.md]
+graph_nodes: [pt:subdomain/product-roadmap-improvement, pt:subdomain/project-management]
+sources:
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - pt:catalog/capability/roadmap-item-handoff
+  - pt:catalog/specification/roadmap-item-handoff
+  - pt:catalog/contract/roadmap-item-handoff
+  - pt:catalog/contract/work-planning
+  - pt:catalog/invariant/consensus-not-voting
+---
+
+# Product roadmap & improvement to Project management, roadmap items: cross-domain contract
+
+Promises Project management (Product Team, Management domain) that the roadmap items it receives from Product roadmap & improvement (Product Team, Product Evolution) are agreed improvements, each confirmed as saying what the team meant, ready to be planned into work. The link is inside one team but between two of its domains, so only an agreed message crosses.
+
+## Context-map link realized
+
+- Product Team context map, section 1, Subdomain connections: "Product roadmap & improvement | Project management | roadmap items | Roadmap items are planned into work" (`ontologies/product-team/domain-models/context-map.md`).
+
+The graph gives the same link as Roadmap item handoff's relation to Project management, "destination of roadmap items to plan", and Work planning's relation to Product roadmap & improvement, "source of roadmap items".
+
+## Owner
+
+Product roadmap & improvement (Product Team, Product Evolution) owns the meaning of "roadmap item", and so governs this contract. Project management is its customer. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| Roadmap items | Agreed improvements, defined and confirmed, to be planned into work | no (*Proposed*: an item names an improvement, not a customer or a member) | Once the Roadmap steward has confirmed them (`pt:catalog/contract/roadmap-item-handoff`, guarantee 1) |
+
+What an item holds is Open (question 1).
+
+## Required
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+| Nothing recorded | The map shows nothing flowing back on this link. Progress and trade-offs go from Project management to Consensus decisions & escalation, not here | no | Open (question 3) |
+
+## Permitted interactions
+
+An **agreed message** between two domains of one team.
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| Product roadmap & improvement | Hand on roadmap items from the roadmap the team agreed, once each is confirmed | Hand on a draft, or anything not in the agreed roadmap; plan work or match work to a member |
+| Project management | Plan the items into work (Work planning) | Change the agreed roadmap, its order or what an item means through planning (`pt:catalog/contract/work-planning`, guarantee 5); a trade-off goes to the team's consensus |
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| Roadmap item | Product Team | In the glossary; "What an item holds is not recorded" |
+| Roadmap (agreed roadmap) | Product Team | In the glossary |
+| Planned work | Product Team | In the glossary; what Project management makes of the items |
+
+## Error behaviour
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| Roadmap items are looked for and none have been handed on | `pt.not-found.roadmap-item-not-found` | Waits, or asks the Roadmap steward; Work planning has nothing to plan from (`pt.not-ready.nothing-to-plan-from`) |
+| A drafted item is offered before it is confirmed | `pt.not-ready.roadmap-item-not-confirmed` | Does not plan from it |
+| Planning is used to change the roadmap | `pt.declined.planning-changes-no-roadmap-or-commitment` (Work planning's code) | Takes the change or trade-off to the team's consensus decision |
+| The team agrees a new order after items were handed on | `pt.undecided.handed-off-item-after-new-order` | Stops and raises the open question; drops no planned work on an assumption |
+
+## Links
+
+- Capability contracts on each side: [`roadmap-item-handoff.md`](roadmap-item-handoff.md); [`work-planning.md`](work-planning.md).
+- Specifications: [`../specifications/roadmap-item-handoff.feature`](../specifications/roadmap-item-handoff.feature); [`../specifications/work-planning.feature`](../specifications/work-planning.feature)
+- Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
+- Decisions: none
+
+## Open questions
+
+1. What a roadmap item holds, including whether it states the intended result (gap on stage 1 of `pt:journey/improvement-outcome-review`).
+2. What becomes of items already handed on, and of work planned from them, when the team agrees a new order.
+3. Whether anything flows back on this link (for example, that an item has been planned). The map shows one direction only. Needs agreement from `pt-management`.
+4. Whether items are pushed when confirmed or read when planning starts.

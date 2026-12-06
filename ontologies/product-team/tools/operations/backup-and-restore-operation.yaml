@@ -1,0 +1,254 @@
+# Tool design for the capability "Backup and restore operation". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/backup-and-restore-operation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Mode is deterministic (backups run on schedule as code); the secondary mode,
+# AI-led and human-approved, governs restores, so every restore command carries
+# an approval before effect. Kept visible: no operation sets a requirement,
+# disposes of a backup under a legal hold or holds break-glass access.
+
+id: "pt:tools/operations/backup-and-restore-operation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/backup-and-restore-operation"
+contract: "pt:catalog/contract/backup-and-restore-operation"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/backup-and-restore-operation/record-backup"
+    purpose: "Take a scheduled backup of the product's production data and configuration and record it."
+    kind: command
+    when_to_use: >-
+      Use it on the backup schedule, once production is running. It runs as
+      code with no person present.
+    when_not_to_use: >-
+      It restores nothing and sets no requirement. It does not say whether a
+      backup meets the requirements while none is approved.
+    inputs:
+      - fact: "Production running"
+        from: "pt:subdomain/devops"
+        personal_data: true
+        required: always
+        note: "Customer data may include personal data; it stays in the product."
+      - fact: "The approved backup and recovery requirements"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: open
+        note: "Not written (contract open question 1); no context-map row ends in DevOps."
+    outputs:
+      - fact: "A recorded backup"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1]
+    errors:
+      - "pt.not-ready.production-not-established"
+      - "pt.not-ready.backup-and-recovery-requirements-not-approved"
+      - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
+    permission: "pt:permission/backup-and-restore-operation/record-backup"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: the approved requirements are not written."
+
+  - id: "pt:operation/backup-and-restore-operation/propose-restore"
+    purpose: "Draft a restore of the product's production data or configuration from a backup."
+    kind: command
+    when_to_use: >-
+      Use it when data or configuration must be restored: after customer data
+      is lost or corrupted, in an incident, or to correct a shortfall. The
+      draft overwrites nothing until it is approved.
+    when_not_to_use: >-
+      Do not use it to rehearse recovery; that is Recovery exercising. It
+      reports nothing to Enterprise risk.
+    inputs:
+      - fact: "A need to restore"
+        from: "pt:subdomain/sre"
+        personal_data: true
+        required: always
+        note: "From DevOps or SRE; personal data when the data restored is customer data."
+      - fact: "Business Support's help in a non-breach data loss"
+        from: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+        required: conditional
+        note: "When customer data is lost without a breach; Privacy & data protection joins when personal data is involved."
+    outputs:
+      - fact: "A drafted restore, awaiting approval"
+        to: "pt:role/delivery-engineer"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 3, 5]
+    errors:
+      - "pt.not-found.backup-not-found"
+      - "pt.undecided.restore-approver-in-incident"
+    permission: "pt:permission/backup-and-restore-operation/propose-restore"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+        - "pt:role/site-reliability-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted restore, before it overwrites production data."
+    open: true
+    open_note: "Contract open question 4: who approves when SRE leads recovery in an incident."
+
+  - id: "pt:operation/backup-and-restore-operation/approve-restore"
+    purpose: "Approve a drafted restore so that it takes effect."
+    kind: command
+    when_to_use: >-
+      Use it when the accountable role has read the drafted restore and
+      accepts that it overwrites production data.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves no requirement and no disposal.
+    inputs:
+      - fact: "The approval"
+        from: "pt:role/delivery-engineer"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "A restore that took effect"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2, 3]
+    errors:
+      - "pt.not-ready.restore-not-approved"
+      - "pt.not-found.backup-not-found"
+      - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
+    permission: "pt:permission/backup-and-restore-operation/approve-restore"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted restore."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/backup-and-restore-operation/decline-restore"
+    purpose: "Decline a drafted restore so that it does not take effect."
+    kind: command
+    when_to_use: >-
+      Use it when the accountable role does not accept the drafted restore.
+    when_not_to_use: >-
+      Never called by an AI agent. It undoes no restore already made.
+    inputs:
+      - fact: "The approval"
+        from: "pt:role/delivery-engineer"
+        personal_data: false
+        required: always
+        note: "Here, a decline."
+    outputs:
+      - fact: "That the drafted restore does not stand"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "pt.declined.restore-not-accepted"
+    permission: "pt:permission/backup-and-restore-operation/decline-restore"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "That the drafted restore is declined."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/backup-and-restore-operation/dispose-backup"
+    purpose: "Dispose of a backup whose retention has passed and which no legal hold covers."
+    kind: command
+    when_to_use: >-
+      Use it when the retention schedule from Records management & retention
+      says a backup's period has passed.
+    when_not_to_use: >-
+      Never for a backup a legal hold covers, and never while the schedule sets
+      no period. It does not delete one customer's data from backups.
+    inputs:
+      - fact: "The retention schedule and legal holds"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+        note: "No context-map row carries it to DevOps; no period is written."
+    outputs:
+      - fact: "A backup disposed of"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [4]
+    errors:
+      - "pt.declined.backup-under-legal-hold"
+      - "pt.undecided.backup-retention-period"
+      - "pt.undecided.deletion-from-backups"
+    permission: "pt:permission/backup-and-restore-operation/dispose-backup"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 and 3: no retention period for backups, and how a customer's deletion reaches them."
+
+  - id: "pt:operation/backup-and-restore-operation/read-backups"
+    purpose: "Read which backups exist, whether each ran, which a hold covers, and the restores drafted or made."
+    kind: query
+    when_to_use: >-
+      Use it before drafting a restore, before a recovery rehearsal, or to see
+      whether backups are running.
+    when_not_to_use: >-
+      It changes nothing and returns no backed-up data.
+    inputs:
+      - fact: "The product asked about"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "A recorded backup"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 4]
+    errors:
+      - "pt.not-found.backup-not-found"
+    permission: "pt:permission/backup-and-restore-operation/read-backups"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+        - "pt:role/site-reliability-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "The approved backup and recovery requirements are not written (contract open question 1); record-backup cannot say whether a backup meets them."
+  - "No event is written: no context-map row carries the requirements or the retention schedule to DevOps, and Business Support's help in a non-breach data loss arrives on rows that end in SRE."
+  - "Backups hold customer data that may include personal data; the flags have not been reviewed by Data Management & Security."

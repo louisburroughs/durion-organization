@@ -1,0 +1,189 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/security-incident-response, for one journey only:
+# advising a team when a vendor fails to deliver (bss:journey/vendor-failure-advice, stage 2).
+#
+# Kept visible: a team's report of an incident is an input fact, never a request someone
+# approves. The Security incident responder decides containment and recovery; AI helps
+# investigate and document. No command here runs without a person.
+
+id: "bss:tools/operations/security-incident-response"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/security-incident-response"
+contract: "bss:catalog/contract/security-incident-response"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/security-incident-response/record-security-incident"
+    purpose: "Open the record of a security incident from a team's report, and start joint handling with the affected Product Team's SRE."
+    kind: command
+    when_to_use: >-
+      Use it when a team reports that a security or data incident, here one at its vendor,
+      affects its product. It opens the incident record and starts joint handling with the
+      team.
+    when_not_to_use: >-
+      Do not use it to declare or lead an emergency that crosses teams; that is referred to
+      the Management Team through Security incident escalation. It never closes a report as
+      "no incident" where no criteria exist.
+    inputs:
+      - fact: "The report of the incident"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+        note: "An input fact. In this journey the report is taken at Service request intake; no row carries it on from there (contract open question 1). Personal data if the report names people affected."
+      - fact: "The vendor's account of its incident"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "When the vendor gives one; it comes through the team as far as the sources show (contract open question 2)."
+    outputs:
+      - fact: "The incident record"
+        to: "bss:subdomain/security-operations-incident-response"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1]
+    errors:
+      - "bss.undecided.security-incident-classification"
+      - "bss.undecided.vendor-incident-report-route"
+      - "bss.declined.own-cross-team-emergency-not-led-by-team"
+      - "bss.undecided.security-incident-escalation-criteria"
+    permission: "bss:permission/security-incident-response/record-security-incident"
+    callers:
+      roles:
+        - "bss:role/security-incident-responder"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How an event is classified and rated, how the report and the vendor's account arrive, and the escalation criteria are open (contract open questions 1 to 4)."
+
+  - id: "bss:operation/security-incident-response/record-containment-and-recovery"
+    purpose: "Record a containment or recovery decision of the Security incident responder and the steps agreed with the Product Team."
+    kind: command
+    when_to_use: >-
+      Use it when the Security incident responder has decided a containment or recovery step,
+      and when the team reports what it carried out in its product.
+    when_not_to_use: >-
+      An agent may help draft it in a session a person drives, but the decision is the
+      Security incident responder's. It changes nothing in a product: the Product Team acts in
+      its own product. It revokes no access itself.
+    inputs:
+      - fact: "The containment and recovery decision"
+        from: "bss:role/security-incident-responder"
+        personal_data: false
+        required: always
+      - fact: "The product's incident facts"
+        from: "pt:role/site-reliability-engineer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Joint containment and recovery with the team"
+        to: "pt:subdomain/sre"
+        personal_data: false
+      - fact: "A request to revoke compromised access"
+        to: "bss:subdomain/identity-access-management"
+        personal_data: true
+      - fact: "The incident record"
+        to: "bss:subdomain/security-operations-incident-response"
+        personal_data: true
+    preconditions: [2, 3]
+    guarantees: [1, 2, 5]
+    errors:
+      - "bss.undecided.outside-incident-responder-engagement"
+      - "bss.not-found.no-security-incident-recorded"
+    permission: "bss:permission/security-incident-response/record-containment-and-recovery"
+    callers:
+      roles:
+        - "bss:role/security-incident-responder"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Engaging outside responders and preserving evidence are open (contract open questions 5 and 7)."
+
+  - id: "bss:operation/security-incident-response/hand-over-breach-notification-triggers"
+    purpose: "Hand the incident's facts and scope to Privacy & data protection where personal data is, or may be, involved."
+    kind: command
+    when_to_use: >-
+      Use it as soon as the incident involves, or may involve, personal data and its facts
+      and scope are known, so that notification duties can be assessed there.
+    when_not_to_use: >-
+      It decides no notification duty and prepares no notice; that is Breach notification,
+      in Privacy & data protection.
+    inputs:
+      - fact: "The incident record"
+        from: "bss:subdomain/security-operations-incident-response"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "Breach notification triggers"
+        to: "bss:role/privacy-officer"
+        personal_data: true
+    preconditions: [4]
+    guarantees: [3]
+    errors:
+      - "bss.not-found.no-security-incident-recorded"
+    permission: "bss:permission/security-incident-response/hand-over-breach-notification-triggers"
+    callers:
+      roles:
+        - "bss:role/security-incident-responder"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "bss:operation/security-incident-response/read-security-incident"
+    purpose: "Read the record of a security incident: what is known, decided and done."
+    kind: query
+    when_to_use: >-
+      Use it when the Security incident responder, the affected Product Team's SRE or the
+      Privacy officer needs the current state of an incident.
+    when_not_to_use: >-
+      It changes nothing. It is not a statement of the team's course with its vendor, which
+      stays the team's.
+    inputs:
+      - fact: "The report of the incident"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+        note: "Names the incident asked about."
+    outputs:
+      - fact: "The incident record"
+        to: "pt:role/site-reliability-engineer"
+        personal_data: true
+    preconditions: [5]
+    guarantees: [2, 6]
+    errors:
+      - "bss.not-found.no-security-incident-recorded"
+      - "bss.declined.vendor-course-stays-with-team"
+    permission: "bss:permission/security-incident-response/read-security-incident"
+    callers:
+      roles:
+        - "bss:role/security-incident-responder"
+        - "bss:role/privacy-officer"
+        - "pt:role/site-reliability-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the record holds about people and who may read which part are open (contract open question 6)."
+
+events:
+  - id: "bss:event/security-incident-response/joint-incident-handling"
+    direction: emits
+    fact: "Coordination of a security incident affecting the product, with the containment and recovery decisions"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/security-operations-incident-response-to-sre-incident-handling"
+    counterpart: "pt:subdomain/sre"
+    operation: "bss:operation/security-incident-response/record-containment-and-recovery"
+
+open_questions:
+  - "No operation refers an incident to the Management Team: that sits in Security incident escalation, whose criteria are not set."
+  - "No operation engages outside incident responders: no engagement route exists (contract open question 5)."
+  - "No operation preserves evidence or asks for a legal hold (contract open question 7)."
+  - "The report arrives in this journey through Service request intake, which no row links to Security operations & incident response; the input is written from the SRE row the cross-domain contract carries."
+  - "Facts are marked as personal data where the incident record, the breach notification triggers or a revocation request may name people or accounts; to be reviewed against a privacy requirement, none of which is written."

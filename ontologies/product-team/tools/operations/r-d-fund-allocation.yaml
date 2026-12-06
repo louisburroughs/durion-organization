@@ -1,0 +1,169 @@
+# Tool design for the capability "R&D fund allocation". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/r-d-fund-allocation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal),
+# for pt:journey/roadmap-cycle, stage 5.
+#
+# Kept visible: the commitment is the team's own decision. No operation here
+# decides it, orders the roadmap, changes the operating budget or spends
+# anything; an AI agent only models the options.
+
+id: "pt:tools/operations/r-d-fund-allocation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/r-d-fund-allocation"
+contract: "pt:catalog/contract/r-d-fund-allocation"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/r-d-fund-allocation/propose-r-d-commitment"
+    purpose: "Draft a proposed commitment of the agreed R&D portion to named R&D work, with the options modelled, for the team's decision."
+    kind: command
+    when_to_use: >-
+      Use it when the team has agreed the split of its profit share with an
+      R&D portion and R&D work has been named, for example at the check of
+      funding and capacity in a roadmap round.
+    when_not_to_use: >-
+      A proposal is not the R&D fund. Do not use it to split the profit share,
+      to order the roadmap or to change the operating budget. Whether a trial
+      is funded from the R&D share is not decided.
+    inputs:
+      - fact: "The R&D portion: the part of the period's profit participation the team agreed for R&D"
+        from: "pt:subdomain/profit-participation-allocation"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The named R&D work"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "What it is and who names it are Open (contract open question 5)."
+      - fact: "Budget fit of the committed R&D fund"
+        from: "pt:role/team-finance-steward"
+        personal_data: false
+        required: open
+        note: "Contract open question 7."
+    outputs:
+      - fact: "The proposed commitment, with the options modelled"
+        to: "pt:role/profit-participation-steward"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [2, 3, 6]
+    errors:
+      - "pt.not-ready.profit-share-split-not-agreed"
+      - "pt.not-ready.r-d-work-not-named"
+      - "pt.undecided.r-d-commitment-beyond-r-d-portion"
+      - "pt.undecided.innovation-trial-funding-source"
+      - "pt.undecided.profit-share-split-without-distributable-profit"
+    permission: "pt:permission/r-d-fund-allocation/propose-r-d-commitment"
+    callers:
+      roles:
+        - "pt:role/profit-participation-steward"
+        - "pt:role/team-finance-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 3, 4 and 5: the funding source of an innovation trial, a commitment larger than the R&D portion, and what named R&D work is."
+
+  - id: "pt:operation/r-d-fund-allocation/record-r-d-commitment"
+    purpose: "Record the commitment of the R&D fund to named R&D work that the team has agreed, and make it available to Product roadmap & improvement."
+    kind: command
+    when_to_use: >-
+      Use it once the Product Team has agreed the proposed commitment by
+      consensus.
+    when_not_to_use: >-
+      Never on a vote, a tie-breaker, a modelled option or a decision from
+      outside the team. It orders no roadmap item, changes no operating budget
+      and carries no unspent fund into a later period.
+    inputs:
+      - fact: "The proposed commitment"
+        from: "pt:subdomain/profit-participation-allocation"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the Product Team has agreed the commitment by consensus"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "No context-map row carries it (contract open question 9); whether a consensus of its own is needed is contract open question 1."
+    outputs:
+      - fact: "The committed R&D fund: what the team committed from its R&D portion, and to which named R&D work"
+        to: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 3, 4, 6]
+    errors:
+      - "pt.not-ready.profit-share-split-not-agreed"
+      - "pt.not-ready.r-d-work-not-named"
+      - "pt.not-ready.r-d-fund-commitment-not-agreed"
+      - "pt.declined.consensus-not-reached"
+      - "pt.declined.vote-or-tie-breaker"
+      - "pt.not-permitted.r-d-fund-committed-outside-the-team"
+      - "pt.undecided.r-d-fund-carry-over"
+      - "pt.undecided.decision-revisiting"
+    permission: "pt:permission/r-d-fund-allocation/record-r-d-commitment"
+    callers:
+      roles:
+        - "pt:role/profit-participation-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 2 and 6: whether the commitment needs its own consensus, carry-over, and changing a commitment once made."
+
+  - id: "pt:operation/r-d-fund-allocation/read-r-d-fund"
+    purpose: "Read the R&D fund the team has committed for a period, and the work it is committed to, or learn that none has been committed."
+    kind: query
+    when_to_use: >-
+      Use it at the check of funding and capacity in a roadmap round, or when
+      the roadmap prioritization proposal is prepared.
+    when_not_to_use: >-
+      It changes nothing. A proposed commitment is not returned as the R&D
+      fund. It does not say whether a roadmap item is in the order.
+    inputs:
+      - fact: "The team and the period asked about"
+        from: "pt:subdomain/profit-participation-allocation"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The committed R&D fund, or that none has been committed"
+        to: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 3, 5]
+    errors:
+      - "pt.not-found.r-d-fund-not-found"
+      - "pt.not-ready.r-d-fund-commitment-not-agreed"
+    permission: "pt:permission/r-d-fund-allocation/read-r-d-fund"
+    callers:
+      roles:
+        - "pt:role/profit-participation-steward"
+        - "pt:role/team-finance-steward"
+        - "pt:role/roadmap-steward"
+        - "pt:role/work-coordinator"
+        - "pt:role/innovation-liaison"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "pt:event/r-d-fund-allocation/r-d-fund-committed"
+    direction: emits
+    fact: "The committed R&D fund, available to the roadmap"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/profit-participation-allocation-to-product-roadmap-improvement-r-d-fund"
+    counterpart: "pt:subdomain/product-roadmap-improvement"
+    operation: "pt:operation/r-d-fund-allocation/record-r-d-commitment"
+
+open_questions:
+  - "Whether committing the R&D fund needs a consensus decision of its own, or is settled with the split (contract open question 1); a builder cannot fix the record operation's precondition until it is answered."
+  - "The named R&D work is an input with no recorded source (contract open question 5)."
+  - "No context-map row carries the proposed or the agreed commitment between Profit participation allocation and Consensus decisions & escalation (contract open question 9)."

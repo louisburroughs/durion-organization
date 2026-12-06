@@ -84,9 +84,7 @@ Product Team journeys (from the graph):
 | --- | --- |
 | `pt:journey/roadmap-cycle`, Agreeing the product roadmap | 5, Check of funding and capacity |
 | `pt:journey/profit-funded-marketing-and-r-d`, Committing profit-share funds to marketing and R&D | 2, Commitment of the R&D fund |
-| `pt:journey/local-innovation-sharing` (as named in the journey map: Sharing a local innovation with the Technical Team) | 2, Funding of a trial |
-
-The id of the third journey is taken from its title in the journey map and was not checked against the graph.
+| `pt:journey/local-innovation-sharing`, Sharing a local innovation with the Technical Team | 2, Funding of a trial |
 
 ## Specification
 

@@ -1,0 +1,122 @@
+# Tool design for the capability "Channel performance analysis". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/channel-performance-analysis, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: findings come only from prepared data, are reviewed afterwards
+# and choose no channel. Sales-partner channels are out of scope for now.
+
+id: "pt:tools/operations/channel-performance-analysis"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/channel-performance-analysis"
+contract: "pt:catalog/contract/channel-performance-analysis"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/channel-performance-analysis/record-channel-findings"
+    purpose: "Measure how each sales and marketing channel performs against the agreed measures and record the findings."
+    kind: command
+    when_to_use: >-
+      Use it for a channel review, the reporting cycle or the preparation of baselines, once the data is prepared.
+    when_not_to_use: >-
+      Never use it on data that has not been prepared, or for a sales-partner channel.
+      It chooses no channel, and records nothing that names a person while the rule on that is open.
+    inputs:
+      - fact: "Prepared channel data"
+        from: "pt:subdomain/business-analytics"
+        personal_data: true
+        required: always
+        note: "Open: whether channel data about a person may be used (contract open question 3)."
+      - fact: "The agreed measures"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: false
+        required: conditional
+        note: "When agreed; what baselines are measured against before then is open (contract open question 1)."
+      - fact: "The agreed measures"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: conditional
+      - fact: "The analytics method"
+        from: "bss:subdomain/business-analytics-methods-training"
+        personal_data: false
+        required: conditional
+        note: "When the team has adopted one."
+    outputs:
+      - fact: "Channel findings"
+        to: "pt:subdomain/business-analytics"
+        personal_data: false
+      - fact: "Channel findings"
+        to: "pt:subdomain/sales-customer-contracts"
+        personal_data: false
+      - fact: "Channel findings"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "pt.not-ready.analytics-data-not-prepared"
+      - "pt.undecided.channel-baselines-without-agreed-measures"
+      - "pt.undecided.sales-partner-channel-analysis"
+      - "pt.undecided.customer-data-use-in-analysis"
+    permission: "pt:permission/channel-performance-analysis/record-channel-findings"
+    callers:
+      roles:
+        - "pt:role/business-analyst"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/business-analyst"
+      moment: after_effect
+      what_is_approved: "The findings recorded, reviewed when the team receives them."
+    open: true
+    open_note: "What baselines are measured against before measures are agreed is open (contract open question 1)."
+
+  - id: "pt:operation/channel-performance-analysis/read-channel-findings"
+    purpose: "Read recorded findings on how each sales and marketing channel performs."
+    kind: query
+    when_to_use: >-
+      Use it when the team reviews or chooses channels, sets its sales targets and marketing goals, or reads its commercial results.
+    when_not_to_use: >-
+      It changes nothing and chooses no channel.
+      For which campaigns and materials worked, read the marketing effectiveness insights.
+    inputs:
+      - fact: "The channel or period asked about"
+        from: "pt:subdomain/business-analytics"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Channel findings"
+        to: "pt:role/account-executive"
+        personal_data: false
+      - fact: "Channel findings"
+        to: "pt:role/product-marketer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 4]
+    errors:
+      - "pt.not-found.channel-findings-not-found"
+      - "pt.declined.analysis-findings-are-not-a-decision"
+      - "pt.undecided.analysis-findings-handover-not-agreed"
+    permission: "pt:permission/channel-performance-analysis/read-channel-findings"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+        - "pt:role/product-marketer"
+        - "pt:role/business-analyst"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No event is defined: the findings stay inside Go-to-Market, which shares one model."
+  - "The personal-data flags assume findings are about channels, not a named person; not reviewed by Data Management & Security."

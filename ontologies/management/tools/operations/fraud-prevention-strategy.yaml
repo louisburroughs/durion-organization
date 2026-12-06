@@ -1,0 +1,141 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/fraud-prevention-strategy.
+# Scope: setting, revising, publishing and reading the corporation's fraud-prevention strategy
+# (journey mgmt:journey/suspected-financial-fraud, stage 6).
+id: "mgmt:tools/operations/fraud-prevention-strategy"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/fraud-prevention-strategy"
+contract: "mgmt:catalog/contract/fraud-prevention-strategy"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+
+operations:
+  - id: "mgmt:operation/fraud-prevention-strategy/record-fraud-prevention-strategy"
+    purpose: "Record the fraud-prevention strategy as set, or a revision of it, in Compliance."
+    kind: command
+    when_to_use: >-
+      Use it when the Compliance officer sets the strategy, or revises it because it is due for
+      review or because a fraud case or control test has shown a weakness. AI may help analyse and draft.
+    when_not_to_use: >-
+      Do not use it to operate or change a fraud control, or to establish facts about a suspected
+      fraud or a person. Recording a strategy does not make it reach Finance; publishing does.
+    inputs:
+      - fact: "The findings of a fraud investigation"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: conditional
+        note: "When the strategy is revised from a fraud case; only what bears on the strategy. Open: no context-map row carries findings to Compliance (contract open question 3)."
+      - fact: "Control test results for the fraud controls"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: conditional
+        note: "When the strategy is reviewed after a test."
+      - fact: "The fraud risk position"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: conditional
+        note: "When the strategy is set or reviewed."
+    outputs:
+      - fact: "The fraud-prevention strategy, or its revision"
+        to: "mgmt:subdomain/compliance"
+        personal_data: false
+      - fact: "The fraud risk the strategy addresses"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 3, 4, 5, 6, 7]
+    errors:
+      - "mgmt.undecided.fraud-prevention-strategy-agreement-not-set"
+      - "mgmt.undecided.fraud-prevention-strategy-content-not-defined"
+      - "mgmt.undecided.fraud-findings-link-not-agreed"
+      - "mgmt.not-permitted.fraud-strategy-operates-no-control-and-finds-no-facts"
+      - "mgmt.undecided.fraud-control-change-authority"
+    permission: "mgmt:permission/fraud-prevention-strategy/record-fraud-prevention-strategy"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who agrees the strategy and what it contains are open (contract open questions 1 and 2); findings cross no context-map row (open question 3)."
+
+  - id: "mgmt:operation/fraud-prevention-strategy/publish-fraud-prevention-strategy"
+    purpose: "Make the strategy, or its latest revision, available to Accounting & financial reporting, which operates the fraud controls under it."
+    kind: command
+    when_to_use: >-
+      Use it when a strategy or revision has been recorded in Compliance and Finance is to operate the
+      fraud controls under it.
+    when_not_to_use: >-
+      Do not use it to approve or block any transaction, or to tell Finance which control to change.
+      It is a published constraint, not an approval gate.
+    inputs:
+      - fact: "The fraud-prevention strategy, or its revision"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The fraud-prevention strategy, or its revision"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2, 5]
+    errors:
+      - "mgmt.not-found.fraud-prevention-strategy-not-set"
+    permission: "mgmt:permission/fraud-prevention-strategy/publish-fraud-prevention-strategy"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the strategy also reaches Payables directly, and from when a new version applies, are open (contract open question 4; cross-domain contract open questions 3 and 4)."
+
+  - id: "mgmt:operation/fraud-prevention-strategy/read-fraud-prevention-strategy"
+    purpose: "Read the fraud-prevention strategy as last recorded and published."
+    kind: query
+    when_to_use: >-
+      Use it when the fraud controls are operated or reviewed, when a fraud case is weighed against the
+      strategy, or when fraud risk is recorded.
+    when_not_to_use: >-
+      It changes nothing and is not a way to change the strategy.
+    inputs:
+      - fact: "The wish to read the strategy"
+        from: "mgmt:role/financial-controller"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The fraud-prevention strategy, or its revision"
+        to: "mgmt:role/financial-controller"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2]
+    errors:
+      - "mgmt.not-found.fraud-prevention-strategy-not-set"
+    permission: "mgmt:permission/fraud-prevention-strategy/read-fraud-prevention-strategy"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+        - "mgmt:role/financial-controller"
+        - "mgmt:role/enterprise-risk-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+
+events:
+  - id: "mgmt:event/fraud-prevention-strategy/strategy-published"
+    direction: emits
+    fact: "The fraud-prevention strategy, or its revision"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/compliance-to-accounting-financial-reporting-fraud-prevention-strategy"
+    counterpart: "mgmt:subdomain/accounting-financial-reporting"
+    operation: "mgmt:operation/fraud-prevention-strategy/publish-fraud-prevention-strategy"
+
+open_questions:
+  - "Who agrees the strategy (the Compliance officer or the Management Team) is not recorded; the record operation is called by the accountable role until it is set."
+  - "Fraud findings and the operation of the controls cross no context-map row back to Compliance; no event is consumed for them."
+  - "Fraud risk to Enterprise risk stays inside Risk & Compliance; no cross-domain contract is needed."

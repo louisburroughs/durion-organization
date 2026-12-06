@@ -1,0 +1,46 @@
+# id: pt:catalog/specification/backup-and-restore-operation
+# status: draft
+# steward: TBD
+# capability: pt:capability/backup-and-restore-operation
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+# Roles are candidates from the Product Team and Business Support graphs. No schedules, periods or recovery times are stated because none is recorded.
+# That backups run on schedule and a role approves each restore rests on the graph's candidate mode (deterministic, with AI-led and human-approved as secondary) and its reason.
+# Not specified because undecided: what the approved backup and recovery requirements say; how deletion of a customer's data
+#          reaches backups; how long backups are kept; who approves a restore in an incident; what happens when the provider
+#          holding the backups is unavailable.
+Feature: Backup and restore operation
+  Backing up the product's production data and configuration and restoring
+  them when needed, to the approved backup and recovery requirements.
+
+  # Graph mode reason; Decisions from review, "Who owns the product's AI agent in production?" (the team meets the approved requirements).
+  Scenario: Backups of production run on schedule to the approved requirements
+    Given the product's production is running
+    And the approved backup and recovery requirements apply to the product
+    When a scheduled backup is due
+    Then the product's production data and configuration are backed up
+    And the backup is recorded
+
+  # Graph mode reason: "a restore overwrites production data, so a role approves each one."
+  Scenario: A restore takes effect only once the Delivery engineer has approved it
+    Given a restore of the product's production data from a backup has been drafted
+    And the Delivery engineer has not approved it
+    Then production data is not overwritten
+    When the Delivery engineer approves the restore
+    Then the data is restored from the backup
+
+  # Decisions from review on customer data lost or corrupted without a security breach.
+  Scenario: Customer data lost without a breach is restored with Business Support's help
+    Given customer data in the product has been found lost or corrupted
+    And no security breach is involved
+    When the Delivery engineer approves a restore from backup
+    Then the data is restored as far as the backups allow
+    And Data governance & stewardship in Business Support has been asked to help
+    And Privacy & data protection has been asked to join when personal data is involved
+
+  # Decisions from review, "How far do legal holds and the retention schedule reach?"; bss policy, points 1 and 2.
+  Scenario: A backup under a legal hold is kept
+    Given a backup holds customer data
+    And a legal hold set by Records management & retention covers that data
+    When the backup would otherwise be disposed of
+    Then the backup is kept
+    And it is disposed of only when the hold is lifted and the retention schedule allows

@@ -12,7 +12,7 @@ mode: "ai-assisted"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "The provider is third-party in the graph; the operations describe the hand-over of a claim notification and what comes back, not the insurer's or a broker's work."
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an enterprise risk register application."
 
 operations:
   - id: "mgmt:operation/insurance-programme-management/hand-over-claim-notification"

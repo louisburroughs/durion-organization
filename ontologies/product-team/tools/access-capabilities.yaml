@@ -15,6 +15,42 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/team-governance-liaison
+- id: pt:access/account-health-monitoring
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/account-health-monitoring/record-account-health
+  - pt:permission/account-health-monitoring/read-account-health
+  - pt:permission/account-health-monitoring/list-account-health
+  basis: owned_by
+  roles:
+  - pt:role/customer-success-partner
+- id: pt:access/analytics-data-preparation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/analytics-data-preparation/record-analysis-question
+  - pt:permission/analytics-data-preparation/record-prepared-data
+  - pt:permission/analytics-data-preparation/check-prepared-data
+  - pt:permission/analytics-data-preparation/request-data-quality-review
+  basis: owned_by
+  roles:
+  - pt:role/business-analyst
+- id: pt:access/architecture-and-framework-selection
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/architecture-and-framework-selection/propose-architecture-decision
+  - pt:permission/architecture-and-framework-selection/record-architecture-decision
+  - pt:permission/architecture-and-framework-selection/request-standards-exception
+  - pt:permission/architecture-and-framework-selection/record-exception-decision
+  - pt:permission/architecture-and-framework-selection/read-architecture-decisions
+  basis: owned_by
+  roles:
+  - pt:role/product-engineer
 - id: pt:access/asking-business-support-for-help-in-a-disagreement
   label: Asking Business Support for help in a disagreement
   description: Asks Business Support for consensus facilitation, conflict coaching or advice for the team, sees whether a request is open and withdraws one. Sees nothing that is said in facilitation or coaching.
@@ -26,6 +62,20 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/consensus-facilitator
+- id: pt:access/backup-and-restore-operation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/backup-and-restore-operation/record-backup
+  - pt:permission/backup-and-restore-operation/propose-restore
+  - pt:permission/backup-and-restore-operation/approve-restore
+  - pt:permission/backup-and-restore-operation/decline-restore
+  - pt:permission/backup-and-restore-operation/dispose-backup
+  - pt:permission/backup-and-restore-operation/read-backups
+  basis: owned_by
+  roles:
+  - pt:role/delivery-engineer
 - id: pt:access/billing-integration-change-drafting
   label: Draft changes to the embedded billing integration
   description: Drafting changes to how the product is connected to the standard billing service and checking that the integration runs, without approving them.
@@ -204,6 +254,16 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/contract-and-tool-curator
+- id: pt:access/channel-performance-analysis
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/channel-performance-analysis/record-channel-findings
+  - pt:permission/channel-performance-analysis/read-channel-findings
+  basis: owned_by
+  roles:
+  - pt:role/business-analyst
 - id: pt:access/check-a-planned-hire-against-the-remaining-budget
   label: Check a planned hire against the remaining budget
   description: Read the budget comparison and check a need against what remains of the budget.
@@ -543,6 +603,18 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/product-engineer
+- id: pt:access/customer-need-synthesis
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/customer-need-synthesis/propose-stated-need
+  - pt:permission/customer-need-synthesis/approve-stated-need
+  - pt:permission/customer-need-synthesis/decline-stated-need
+  - pt:permission/customer-need-synthesis/list-stated-needs
+  basis: owned_by
+  roles:
+  - pt:role/customer-insight-steward
 - id: pt:access/customer-setup-progress-reading
   label: Following a customer's setup
   description: Seeing whether a customer's environment and migrated data are ready, while coordinating the customer-specific setup and its acceptance.
@@ -618,6 +690,28 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/consensus-facilitator
+- id: pt:access/feedback-collection-and-consolidation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/feedback-collection-and-consolidation/record-feedback
+  - pt:permission/feedback-collection-and-consolidation/list-feedback
+  basis: owned_by
+  roles:
+  - pt:role/customer-insight-steward
+- id: pt:access/feedback-loop-closure
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/feedback-loop-closure/propose-feedback-reply
+  - pt:permission/feedback-loop-closure/approve-feedback-reply
+  - pt:permission/feedback-loop-closure/decline-feedback-reply
+  - pt:permission/feedback-loop-closure/list-feedback-replies
+  basis: owned_by
+  roles:
+  - pt:role/customer-insight-steward
 - id: pt:access/flag-expansion-opportunities
   label: Flag expansion opportunities
   description: Record an expansion opportunity that the team's usage or customer analysis shows, for the Customer success partner to decide on.
@@ -798,6 +892,16 @@ access_capabilities:
   roles:
   - pt:role/product-marketer
   - pt:role/pricing-steward
+- id: pt:access/marketing-effectiveness-analysis
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/marketing-effectiveness-analysis/record-effectiveness-insights
+  - pt:permission/marketing-effectiveness-analysis/read-effectiveness-insights
+  basis: owned_by
+  roles:
+  - pt:role/business-analyst
 - id: pt:access/matching-purchases-to-the-budget
   label: Matching purchases to the budget
   description: Checking a planned purchase against the budget and reading the team's orders and submissions to match them to the budget.
@@ -1133,6 +1237,17 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/roadmap-steward
+- id: pt:access/product-p-l-review
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/product-p-l-review/read-explained-p-l
+  - pt:permission/product-p-l-review/record-p-l-reading
+  - pt:permission/product-p-l-review/read-p-l-reading
+  basis: owned_by
+  roles:
+  - pt:role/team-finance-steward
 - id: pt:access/product-results-exchange-with-management-team
   label: Carry the product results exchange with the Management Team
   description: Hand the approved report to Product portfolio management, record the portfolio decisions, funding and capacity received, and read both. The role has no graph edge to the capability; journey stages name it.
@@ -1327,6 +1442,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/customer-success-partner
+- id: pt:access/r-d-fund-allocation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/r-d-fund-allocation/propose-r-d-commitment
+  - pt:permission/r-d-fund-allocation/record-r-d-commitment
+  - pt:permission/r-d-fund-allocation/read-r-d-fund
+  basis: owned_by
+  roles:
+  - pt:role/profit-participation-steward
 - id: pt:access/read-the-team-vendors
   label: Read the team's vendors
   description: See the team's vendors and their signed contracts, for the budget effect of commitments and renewals.
@@ -1347,6 +1473,18 @@ access_capabilities:
   - pt:role/roadmap-steward
   - pt:role/product-engineer
   - pt:role/retirement-coordinator
+- id: pt:access/recovery-exercising
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/recovery-exercising/propose-recovery-result
+  - pt:permission/recovery-exercising/approve-recovery-result
+  - pt:permission/recovery-exercising/decline-recovery-result
+  - pt:permission/recovery-exercising/read-recovery-results
+  basis: owned_by
+  roles:
+  - pt:role/site-reliability-engineer
 - id: pt:access/reliability-record-reading
   label: Reading the reliability record
   description: Reading the product's reliability measurements and detections while running production or instrumenting the product.
@@ -1490,6 +1628,19 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/team-finance-steward
+- id: pt:access/roadmap-item-handoff
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/roadmap-item-handoff/propose-roadmap-item
+  - pt:permission/roadmap-item-handoff/approve-roadmap-item
+  - pt:permission/roadmap-item-handoff/decline-roadmap-item
+  - pt:permission/roadmap-item-handoff/hand-over-roadmap-items
+  - pt:permission/roadmap-item-handoff/list-roadmap-items
+  basis: owned_by
+  roles:
+  - pt:role/roadmap-steward
 - id: pt:access/roadmap-keeping
   label: Keeping the product roadmap
   description: Preparing the prioritization proposal for the team's consensus decision, recording the roadmap the team agreed and reading it.

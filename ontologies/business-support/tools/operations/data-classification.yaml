@@ -1,0 +1,155 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/data-classification, for one journey only:
+# checking a vendor against security and privacy requirements
+# (bss:journey/vendor-security-assessment, stage 2).
+#
+# Kept visible: the description of the data a vendor will touch is an input fact, not a
+# request the Data steward approves. The Data steward approves each classification,
+# never the team's purchase.
+
+id: "bss:tools/operations/data-classification"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/data-classification"
+contract: "bss:catalog/contract/data-classification"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/data-classification/propose-classification"
+    purpose: "Propose a classification for the data a vendor will touch, against the classification scheme."
+    kind: command
+    when_to_use: >-
+      Use it when the data a vendor will touch has been described for a vendor check. It
+      proposes a level and the criteria it rests on. Nothing stands until the Data steward
+      approves it.
+    when_not_to_use: >-
+      Do not use it to decide about the vendor or the purchase, or to set a control. Where no
+      scheme is recorded, stop and raise the question.
+    inputs:
+      - fact: "The description of the data the vendor will touch"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to approve. No context-map row carries it into Data governance & stewardship (contract open question 3)."
+      - fact: "The classification scheme"
+        from: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+        required: always
+        note: "Not recorded (contract open question 1)."
+    outputs:
+      - fact: "The proposed classification"
+        to: "bss:role/data-steward"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 4]
+    errors:
+      - "bss.undecided.classification-scheme-not-defined"
+      - "bss.not-ready.data-to-classify-not-described"
+      - "bss.undecided.data-classification-handover-message"
+    permission: "bss:permission/data-classification/propose-classification"
+    callers:
+      roles:
+        - "bss:role/data-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/data-steward"
+      moment: before_effect
+      what_is_approved: "The classification of the data, before anyone relies on it."
+    open: true
+    open_note: "The scheme and the route by which the data's description arrives are open (contract open questions 1 and 3)."
+
+  - id: "bss:operation/data-classification/approve-classification"
+    purpose: "Approve a proposed classification so that it stands and is available to those who apply the controls."
+    kind: command
+    when_to_use: >-
+      Use it when the Data steward has reviewed the proposed classification against the
+      scheme and the description of the data.
+    when_not_to_use: >-
+      An AI agent never calls it. It approves no vendor and no purchase, and sets no control.
+    inputs:
+      - fact: "The proposed classification"
+        from: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+        required: always
+      - fact: "The Data steward's approval"
+        from: "bss:role/data-steward"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved classification"
+        to: "bss:subdomain/security-policy-risk"
+        personal_data: false
+      - fact: "The approved classification"
+        to: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "bss.declined.data-classification-not-accepted"
+      - "bss.declined.vendor-check-is-not-a-purchase-decision"
+    permission: "bss:permission/data-classification/approve-classification"
+    callers:
+      roles:
+        - "bss:role/data-steward"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/data-steward"
+      moment: before_effect
+      what_is_approved: "The classification of the data, before anyone relies on it."
+    open: true
+    open_note: "What follows a disagreement with a contributing role is open (contract open question 5)."
+
+  - id: "bss:operation/data-classification/read-classification"
+    purpose: "Read the approved classification of the data a vendor will touch."
+    kind: query
+    when_to_use: >-
+      Use it when the vendor security requirements are applied, or the privacy check of the
+      vendor is made, and the level of the data is needed.
+    when_not_to_use: >-
+      It never returns a proposal as a classification. It says nothing about whether the
+      team may buy from the vendor.
+    inputs:
+      - fact: "The description of the data the vendor will touch"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Names the data whose classification is asked about."
+    outputs:
+      - fact: "The approved classification"
+        to: "bss:role/vendor-security-liaison"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 2]
+    errors:
+      - "bss.not-ready.data-classification-not-approved"
+    permission: "bss:permission/data-classification/read-classification"
+    callers:
+      roles:
+        - "bss:role/data-steward"
+        - "bss:role/security-risk-architect"
+        - "bss:role/vendor-security-liaison"
+        - "bss:role/privacy-officer"
+        - "bss:role/records-manager"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is defined: the classification passes inside the Data Management & Security shared kernel, and no context-map row carries the description of the data in from outside the domain (contract open question 3)."
+  - "No decline operation is designed: a decline is the Data steward not approving (bss.declined.data-classification-not-accepted)."
+  - "The secondary mode is deterministic; which part of a classification a rule could assign without a proposal is not recorded, because no scheme is."
+  - "Only this journey's roles are callers of read-classification; the buying team reads the result of the vendor check, not the classification, as far as the sources show."

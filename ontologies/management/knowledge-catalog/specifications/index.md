@@ -24,6 +24,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Capital allocation](capital-allocation.feature) | 5 scenarios. | draft |
 | [Cash flow and treasury management](cash-flow-and-treasury-management.feature) | 5 scenarios. | draft |
 | [Central revenue collection](central-revenue-collection.feature) | 4 scenarios. | draft |
+| [Certification and external audits](certification-and-external-audits.feature) | 4 scenarios. | draft |
 | [Code of conduct stewardship](code-of-conduct-stewardship.feature) | 4 scenarios. | draft |
 | [Collective separation measures](collective-separation-measures.feature) | 5 scenarios. | draft |
 | [Consensus decision-making (common)](common-consensus-decision-making.feature) | 9 scenarios. | draft |
@@ -70,8 +71,10 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Financial fraud investigation](financial-fraud-investigation.feature) | 5 scenarios. | draft |
 | [Financial statement preparation](financial-statement-preparation.feature) | 5 scenarios. | draft |
 | [Fixed-asset accounting](fixed-asset-accounting.feature) | 5 scenarios. | draft |
+| [Fraud-prevention strategy](fraud-prevention-strategy.feature) | 5 scenarios. | draft |
 | [Funding envelope accounting](funding-envelope-accounting.feature) | 5 scenarios. | draft |
 | [Government inquiry response](government-inquiry-response.feature) | 5 scenarios. | draft |
+| [Health and safety obligation tracking](health-and-safety-obligation-tracking.feature) | 4 scenarios. | draft |
 | [Hiring procedures](hiring-procedures.feature) | 4 scenarios. | draft |
 | [HR/payroll system configuration](hr-payroll-system-configuration.feature) | 5 scenarios. | draft |
 | [Insurance programme management](insurance-programme-management.feature) | 4 scenarios. | draft |
@@ -86,6 +89,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Joiner and leaver setup](joiner-and-leaver-setup.feature) | 3 scenarios. | draft |
 | [Lawsuit and claim intake](lawsuit-and-claim-intake.feature) | 5 scenarios. | draft |
 | [Leave administration](leave-administration.feature) | 5 scenarios. | draft |
+| [Mandatory cross-team change coordination](mandatory-cross-team-change-coordination.feature) | 5 scenarios. | draft |
 | [Market intelligence gathering](market-intelligence-gathering.feature) | 4 scenarios. | draft |
 | [Member departure handover](member-departure-handover.feature) | 5 scenarios. | draft |
 | [Member resignation intake](member-resignation-intake.feature) | 4 scenarios. | draft |

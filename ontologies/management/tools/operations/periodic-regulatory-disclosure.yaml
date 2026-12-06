@@ -19,7 +19,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "The outside securities service prepares; the operations describe the hand-over and what comes back."
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an investor relations workspace."
 
 operations:
   - id: "mgmt:operation/periodic-regulatory-disclosure/hand-over-disclosure-instruction"

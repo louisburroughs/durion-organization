@@ -31,9 +31,8 @@ Feature: Data catalog maintenance
 
   Scenario: An entry that holds personal data is marked for the personal data inventory
     Given a catalog entry describes a data asset that holds personal data
-    When the entry is marked as holding personal data
-    Then the marking is reviewed by the Privacy officer
-    And the entry is part of the data inventory Privacy & data protection starts from
+    When the entry is marked as holding personal data, the Privacy officer's part in the catalog
+    Then the entry is part of the data inventory Privacy & data protection starts from
 
   Scenario: The catalog says where records live and hands nothing over
     Given Records production is finding the records a production request calls for

@@ -1,0 +1,100 @@
+---
+id: pt:catalog/contract/recovery-exercising
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/recovery-exercising
+graph_nodes: [pt:capability/recovery-exercising]
+sources:
+  - pt:catalog/capability/recovery-exercising
+  - pt:catalog/specification/recovery-exercising
+  - pt:catalog/capability/backup-and-restore-operation
+  - pt:catalog/contract/backup-and-restore-operation
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Recovery exercising: capability contract
+
+Promises the Product Team, and the parts of Durion that rely on its product's recovery, that every rehearsal's result is recorded as met or as a shortfall against the approved requirements only once the Site reliability engineer has confirmed it, and that the rehearsal is the team's own. Written for `pt:journey/production-environment-establishment`, stage 4; the assurance journey was read for its stages. The capability sits in **SRE** (`pt:subdomain/sre`). It is a draft of a candidate capability; all roles named are candidates, and the grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| A recorded backup and the restore procedure | That backups exist and how a restore is done | DevOps (`pt:catalog/contract/backup-and-restore-operation`, guarantee 1); Delivery engineer | no. The backed-up data may hold personal data; whether a rehearsal uses it is open (open question 3) | always |
+| The approved backup and recovery requirements | What recovery must meet | Standards, Management Team (graph) | no | always. Open: not written (open question 2) |
+| Recovery exercise practice and tooling | How to rehearse | Reliability & observability practices, Technical Team (graph; nearest row "observability practices & tooling") | no | when it exists |
+| The confirmation | That the Site reliability engineer confirms or does not accept the drafted result | Site reliability engineer | no | always, before a result is recorded |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| A recorded recovery result | Whether the rehearsal met the approved requirements, and any shortfall | SRE and the team; the Delivery engineer for a shortfall (same domain). Enterprise risk, Management Team: Open, no context-map row (open question 1) | no |
+
+## Preconditions
+
+1. Before a rehearsal of recovery from backup: the product's backups are set up and recorded (scenario "A rehearsal's result stands only once the Site reliability engineer confirms it"; made true by `pt:capability/backup-and-restore-operation`, guarantee 1).
+2. Before a result is recorded: the Site reliability engineer has confirmed it against the approved requirements (scenarios "A rehearsal's result stands only once..." and "A drafted result that is not confirmed is not a recorded result"; graph mode reason).
+3. Before a result is confirmed as met: the backup and recovery requirements have been approved in Standards (same scenario; Decisions from review). None is written (open question 2).
+
+## Guarantees
+
+1. A rehearsal's result is recorded only once the Site reliability engineer has confirmed it; a drafted result that is not confirmed is not a result (scenarios "A rehearsal's result stands only once the Site reliability engineer confirms it" and "A drafted result that is not confirmed is not a recorded result").
+2. A rehearsal that did not meet the requirements is recorded as a shortfall, never as met, and the shortfall is available to the Delivery engineer for correction (scenario "A rehearsal that does not meet the requirements is recorded as a shortfall").
+3. The rehearsal is the Product Team's; the Technical Team supplies practice and tooling and runs none (scenario "The Technical Team supplies the practice and the team runs the rehearsal").
+4. It sets no requirement, restores no production data on its own authority and corrects no shortfall itself (capability entry, Exceptions; `pt:catalog/contract/backup-and-restore-operation`, guarantee 2; no scenario).
+
+It promises nothing about whether a failed or missing first rehearsal stops the product going live, whether a rehearsal touches production, how often recovery is rehearsed, or how results reach Enterprise risk.
+
+## Error behaviour
+
+Codes are proposed in the notes for the team's `contracts/errors.md`, except those marked existing. No scenario covers the `undecided` rows.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A rehearsal from backup is to run and no backup is recorded (precondition 1) | `pt.not-found.backup-not-found` | No rehearsal is run and no result recorded | Have backups set up in Backup and restore operation |
+| A result is to be recorded and the Site reliability engineer has not confirmed it (precondition 2) | `pt.not-ready.recovery-result-not-confirmed` | No result is recorded (guarantee 1) | Take the drafted result to the Site reliability engineer |
+| The Site reliability engineer does not accept a drafted result | `pt.declined.recovery-result-not-accepted` | The draft does not stand | Run the rehearsal again or correct the draft |
+| A result is to be confirmed and no approved requirements exist (precondition 3) | `pt.not-ready.backup-and-recovery-requirements-not-approved` | No result is recorded as met | Ask Standards for the approved requirements |
+| A recorded result is looked for and none exists | `pt.not-found.recovery-result-not-found` | Nothing is changed | Have recovery rehearsed |
+| It must be said whether a rehearsal may touch production | `pt.undecided.recovery-rehearsal-against-production` | Open; no production data is overwritten without the Delivery engineer's approval (Backup and restore operation, guarantee 2) | Stop and raise the open question (open question 3) |
+| It must be said whether a failed or missing first rehearsal stops the product going live | `pt.undecided.go-live-without-met-recovery-rehearsal` | Open | Stop and raise the open question (open question 4) |
+| A result is to be passed to Enterprise risk | `pt.undecided.recovery-results-to-enterprise-risk` | Open; the result stays recorded in SRE | Stop and raise the open question (open question 1) |
+
+## Rules enforced
+
+No catalog rule entry. Preconditions 2 and 3 and guarantee 1 rest on the candidate mode in the graph and on the Decisions from review row on meeting the approved requirements; guarantee 3 on the Product Team context map, section 4.
+
+## Related capabilities
+
+Edges within `pt:journey/production-environment-establishment` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/recovery-exercising` | requires | `pt:capability/backup-and-restore-operation` | Precondition 1 holds only because Backup and restore operation has set up and recorded the backups (its guarantee 1) |
+| `pt:capability/recovery-exercising` | precedes | `pt:capability/billing-integration-operation` | Stage 4 before stage 5. Mere order |
+
+## Links
+
+- Capability entry: [`../capabilities/recovery-exercising.md`](../capabilities/recovery-exercising.md)
+- Specification: [`../specifications/recovery-exercising.feature`](../specifications/recovery-exercising.feature)
+- Rules: none in the catalog.
+- Decisions: Product Team domain map, Decisions from review, "Who owns the product's AI agent in production?" (approved backup and recovery requirements).
+- Cross-domain contracts it relies on: none. No context-map row carries recovery results from SRE to Enterprise risk; the row "SRE | observability practices & tooling" has no cross-domain contract.
+
+## Open questions
+
+Question 4 is for the steward; the rest are parked.
+
+1. **Recovery results to Enterprise risk**: no context-map row, and stage 8 of the assurance journey uses no capability.
+2. **The approved requirements are not written.**
+3. **Whether a rehearsal may touch production** or runs in a copy or a non-production environment.
+4. **Whether a failed or missing first rehearsal stops the product going live.** Would add a scenario and change the outcome of stage 4 of this journey.
+5. **How often recovery is rehearsed**, and **recovery from loss of service**, which no scenario covers.
+6. **Guarantee 4 has no scenario.**

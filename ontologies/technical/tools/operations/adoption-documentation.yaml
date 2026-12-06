@@ -1,0 +1,209 @@
+# Tool design for the capability "Adoption documentation". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/adoption-documentation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/off-boarding-automation-release, stage 5, and the capability contract only.
+id: "tech:tools/operations/adoption-documentation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/adoption-documentation"
+contract: "tech:catalog/contract/adoption-documentation"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/adoption-documentation/propose-adoption-documentation"
+    purpose: "Draft documentation of a packaged innovation, or of approved off-boarding tools, and put it to the Innovation disseminator for approval."
+    kind: command
+    when_to_use: >-
+      Use it when an innovation has been packaged, or the Off-boarding automation engineer has
+      approved off-boarding tools, and documentation is to be drafted from the package, the
+      experiment records and the validation evidence and limits. The draft reaches no team until
+      it is approved.
+    when_not_to_use: >-
+      Do not use it for tools that have not been approved. It sets no off-boarding process and no
+      data rule, makes nothing binding on a team, and records nothing in the recommendation and
+      adoption register.
+    inputs:
+      - fact: "The item to document"
+        from: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+        required: always
+        note: "For the off-boarding tools, from Automation & agent tooling; no context-map row carries them here (contract open question 2)."
+      - fact: "The experiment records"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: conditional
+        note: "When they exist. What the records hold is not described."
+      - fact: "The validation evidence and limits"
+        from: "tech:role/innovation-generalizer"
+        personal_data: false
+        required: conditional
+        note: "When the item was validated."
+      - fact: "Which process the tools were built to"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: conditional
+        note: "For the off-boarding tools only. Open: how it reaches this subdomain (contract open question 2)."
+    outputs:
+      - fact: "Drafted documentation, awaiting approval"
+        to: "tech:role/innovation-disseminator"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 3, 4, 5]
+    errors:
+      - "tech.not-ready.nothing-to-document"
+      - "tech.undecided.off-boarding-tools-release-and-fault-route"
+      - "tech.declined.adoption-documentation-not-binding"
+    permission: "tech:permission/adoption-documentation/propose-adoption-documentation"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+        - "tech:role/innovation-generalizer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/innovation-disseminator"
+      moment: before_effect
+      what_is_approved: "That the drafted documentation is accurate and sufficient, before any team can read it."
+    open: true
+    open_note: "Contract open questions 1 and 2: what sufficient means, and how the approved off-boarding tools reach Packaging & dissemination."
+
+  - id: "tech:operation/adoption-documentation/approve-adoption-documentation"
+    purpose: "Approve drafted documentation as accurate and sufficient, so that it is available to the teams."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Innovation disseminator role has checked the draft against
+      the item and its limits and agrees a team could adopt the item from it without the
+      originators.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves no tools, no release and no off-boarding case, and
+      makes nothing binding on any team.
+    inputs:
+      - fact: "Drafted documentation, awaiting approval"
+        from: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+        required: always
+      - fact: "The approval"
+        from: "tech:role/innovation-disseminator"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved adoption documentation"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "tech.not-ready.adoption-documentation-not-drafted"
+      - "tech.not-ready.nothing-to-document"
+      - "tech.undecided.adoption-documentation-route-to-team"
+    permission: "tech:permission/adoption-documentation/approve-adoption-documentation"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/innovation-disseminator"
+      moment: before_effect
+      what_is_approved: "That the documentation is made available to the teams as it stands."
+    open: true
+    open_note: "Contract open questions 1 and 3: no criterion for sufficient is recorded, and no context-map row carries the off-boarding tools' documentation to Customer success & accounts; packaged innovations go to Product engineering by the row 'packaged reusable assets'."
+
+  - id: "tech:operation/adoption-documentation/decline-adoption-documentation"
+    purpose: "Decline drafted documentation, so that it reaches no team."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Innovation disseminator role finds the draft inaccurate or
+      not sufficient for a team to adopt the item without its originators.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no documentation already approved and says
+      nothing about the item itself.
+    inputs:
+      - fact: "Drafted documentation, awaiting approval"
+        from: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+        required: always
+      - fact: "The approval"
+        from: "tech:role/innovation-disseminator"
+        personal_data: false
+        required: always
+        note: "Here: declined."
+    outputs:
+      - fact: "That the documentation was declined"
+        to: "tech:role/innovation-disseminator"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2]
+    errors:
+      - "tech.not-ready.adoption-documentation-not-drafted"
+      - "tech.declined.adoption-documentation-not-accepted"
+    permission: "tech:permission/adoption-documentation/decline-adoption-documentation"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/innovation-disseminator"
+      moment: before_effect
+      what_is_approved: "That the draft is declined and reaches no team."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/adoption-documentation/read-adoption-documentation"
+    purpose: "Find the approved documentation for a packaged innovation or for the approved off-boarding tools."
+    kind: query
+    when_to_use: >-
+      Use it when a team considering an item, for example the off-boarding tools, looks for the
+      documentation to understand and adopt it, or when the Technical Team checks what is approved.
+    when_not_to_use: >-
+      It never returns a draft that has not been approved. It changes nothing and records no
+      adoption.
+    inputs:
+      - fact: "The item to document"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "The item asked about; an input fact, not a request to approve."
+    outputs:
+      - fact: "The approved adoption documentation"
+        to: "pt:role/customer-success-partner"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 2, 4]
+    errors:
+      - "tech.not-found.adoption-documentation-not-found"
+    permission: "tech:permission/adoption-documentation/read-adoption-documentation"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+        - "tech:role/component-maintainer"
+        - "tech:role/off-boarding-automation-engineer"
+        - "pt:role/customer-success-partner"
+        - "pt:role/delivery-engineer"
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 3: a Product Team role reading the off-boarding tools' documentation does so on no recorded context-map row."
+
+events: []
+
+open_questions:
+  - "No event is defined: no cross-domain contract exists for 'Packaging & dissemination | packaged reusable assets', and no row carries documentation to Customer success & accounts."
+  - "No operation takes in the approved off-boarding tools from Automation & agent tooling as a command: they are an input fact, and no row carries them here (contract open question 2)."
+  - "No operation revises or withdraws approved documentation: how documentation follows a revised version of the tools is open (contract open question 5)."
+  - "No operation records an adoption: that is the recommendation and adoption register, in Reusable frameworks & components."
+  - "No review of the personal-data flags by Data Management & Security has been done."

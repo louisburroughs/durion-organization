@@ -1,0 +1,39 @@
+# id: pt:catalog/specification/recovery-exercising
+# status: draft
+# steward: TBD
+# capability: pt:capability/recovery-exercising
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/capability/backup-and-restore-operation
+# Roles are candidates from the Product Team graph. No frequencies, recovery times or thresholds are stated because none is recorded.
+# That an AI agent may run a scripted rehearsal and a role confirms the result rests on the graph's candidate mode (AI-led and human-approved) and its reason.
+# Not specified because undecided: whether a failed or missing first rehearsal stops the product going live; whether a rehearsal
+#          may touch production; how results reach Enterprise risk; how often recovery is rehearsed; recovery from loss of service.
+Feature: Recovery exercising
+  Rehearsing the product's recovery from backup and from loss of service, and
+  recording whether it met the approved requirements.
+
+  # Graph mode reason; pt:journey/backup-and-recovery-assurance, stages 6 and 7.
+  Scenario: A rehearsal's result stands only once the Site reliability engineer confirms it
+    Given the product's backups are set up
+    And a rehearsal of recovery from backup has been run
+    And its result against the approved backup and recovery requirements has been drafted
+    When the Site reliability engineer confirms the result against the approved requirements
+    Then it is recorded whether recovery met the requirements
+
+  Scenario: A drafted result that is not confirmed is not a recorded result
+    Given a rehearsal's result has been drafted
+    And the Site reliability engineer has not confirmed it
+    Then no result is recorded for the rehearsal
+
+  # pt:journey/backup-and-recovery-assurance, stages 7 and 9.
+  Scenario: A rehearsal that does not meet the requirements is recorded as a shortfall
+    Given a rehearsal did not meet the approved backup and recovery requirements
+    When the Site reliability engineer confirms the result
+    Then the result is recorded as a shortfall, not as met
+    And the shortfall is available to the Delivery engineer for correction
+
+  # Product Team context map, section 4: "The Technical Team runs nothing for the team."
+  Scenario: The Technical Team supplies the practice and the team runs the rehearsal
+    Given the Technical Team supplies recovery exercise practice and tooling
+    When the product's recovery is rehearsed
+    Then the rehearsal is run by the Product Team
+    And the Technical Team runs no rehearsal of the product

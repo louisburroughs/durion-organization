@@ -1,0 +1,172 @@
+# Tool design for the capability "Analytics data preparation". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/analytics-data-preparation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a person frames the question; prepared data is not a finding;
+# what customer data may be prepared is open.
+
+id: "pt:tools/operations/analytics-data-preparation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/analytics-data-preparation"
+contract: "pt:catalog/contract/analytics-data-preparation"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/analytics-data-preparation/record-analysis-question"
+    purpose: "Record the question an analysis must answer, as the Business analyst framed it with the role that needs it."
+    kind: command
+    when_to_use: >-
+      Use it when a role in the team needs an analysis and the Business analyst has framed the question.
+    when_not_to_use: >-
+      An AI agent may suggest wording but never frames the question on its own.
+      It prepares no data and gives no finding.
+    inputs:
+      - fact: "The need for an analysis"
+        from: "pt:role/business-analyst"
+        personal_data: false
+        required: always
+      - fact: "The framed question"
+        from: "pt:role/business-analyst"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The analysis question"
+        to: "pt:subdomain/business-analytics"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2]
+    errors:
+      - "pt.not-ready.analysis-question-not-framed"
+    permission: "pt:permission/analytics-data-preparation/record-analysis-question"
+    callers:
+      roles:
+        - "pt:role/business-analyst"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/analytics-data-preparation/record-prepared-data"
+    purpose: "Collect and prepare the usage, customer and commercial data a recorded question needs, and record it for that question."
+    kind: command
+    when_to_use: >-
+      Use it once the question is recorded, to make the data ready for the analysis capabilities.
+    when_not_to_use: >-
+      Never use it for a question no person has framed.
+      It records no finding and prepares nothing that names a person while the rule on that is open.
+    inputs:
+      - fact: "The analysis question"
+        from: "pt:subdomain/business-analytics"
+        personal_data: false
+        required: always
+      - fact: "Usage, customer and commercial data"
+        from: "pt:subdomain/business-analytics"
+        personal_data: true
+        required: always
+        note: "Open: sources outside Go-to-Market and billing and revenue data have no context-map row (contract open questions 3 and 4)."
+      - fact: "The analytics method and data-use guidance"
+        from: "bss:subdomain/business-analytics-methods-training"
+        personal_data: false
+        required: conditional
+        note: "When the team has adopted one."
+      - fact: "The privacy requirements for customer data"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: open
+        note: "No context-map row lands them in Business analytics (contract open question 2)."
+    outputs:
+      - fact: "Prepared data"
+        to: "pt:subdomain/business-analytics"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "pt.not-ready.analysis-question-not-framed"
+      - "pt.undecided.customer-data-use-in-analysis"
+      - "pt.undecided.billing-and-revenue-data-source-undefined"
+      - "pt.undecided.analytics-data-source-handover-not-agreed"
+    permission: "pt:permission/analytics-data-preparation/record-prepared-data"
+    callers:
+      roles:
+        - "pt:role/business-analyst"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What customer data may be prepared is open (contract open question 1)."
+
+  - id: "pt:operation/analytics-data-preparation/check-prepared-data"
+    purpose: "Tell whether data has been prepared for a question, and what it includes and leaves out."
+    kind: query
+    when_to_use: >-
+      Use it before an analysis capability produces findings or insights for a question.
+    when_not_to_use: >-
+      It changes nothing and gives no finding.
+    inputs:
+      - fact: "The analysis question"
+        from: "pt:subdomain/business-analytics"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Prepared data"
+        to: "pt:role/business-analyst"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 4]
+    errors:
+      - "pt.not-found.analysis-question-not-found"
+      - "pt.not-ready.analytics-data-not-prepared"
+      - "pt.declined.prepared-data-is-not-a-finding"
+    permission: "pt:permission/analytics-data-preparation/check-prepared-data"
+    callers:
+      roles:
+        - "pt:role/business-analyst"
+        - "pt:role/product-marketer"
+        - "pt:role/account-executive"
+        - "pt:role/customer-insight-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/analytics-data-preparation/request-data-quality-review"
+    purpose: "Report a data quality problem found while preparing data, for the data's owner to fix at source."
+    kind: command
+    when_to_use: >-
+      Use it when data a question needs does not meet what the analysis needs.
+    when_not_to_use: >-
+      It fixes nothing at source; the data's owner does.
+      Do not use it for lost or corrupted customer data, which has its own journey.
+    inputs:
+      - fact: "The analysis question"
+        from: "pt:subdomain/business-analytics"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A data quality problem found"
+        to: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+    preconditions: [1]
+    guarantees: []
+    errors:
+      - "pt.undecided.data-quality-report-handover-not-agreed"
+    permission: "pt:permission/analytics-data-preparation/request-data-quality-review"
+    callers:
+      roles:
+        - "pt:role/business-analyst"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries a data quality problem from Business analytics to Data governance & stewardship (contract open question 5)."
+
+open_questions:
+  - "No event is defined: no cross-domain contract carries prepared data, a data quality report or a method need out of Business analytics."
+  - "The personal-data flags have not been reviewed by Data Management & Security."

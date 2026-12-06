@@ -1,0 +1,159 @@
+# Tool design for the capability "Account health monitoring". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/account-health-monitoring, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: health is recorded and accounts at risk are flagged without a
+# person per case; the Customer success partner reviews the flags afterwards,
+# and a flag decides nothing for the customer.
+
+id: "pt:tools/operations/account-health-monitoring"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/account-health-monitoring"
+contract: "pt:catalog/contract/account-health-monitoring"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/account-health-monitoring/record-account-health"
+    purpose: "Record an account's health from its usage and support signals, show any stop for non-payment, and flag the account if its health shows it at risk."
+    kind: command
+    when_to_use: >-
+      Use it continuously for every account with Customer success & accounts, and whenever new usage, support or stopped-service signals arrive.
+    when_not_to_use: >-
+      Never use it for an account not yet handed to Customer success & accounts.
+      Do not flag an account on an assumed criterion while what makes an account at risk is open.
+      It decides nothing for the customer and stops or resumes no service.
+    inputs:
+      - fact: "The account"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+      - fact: "Usage and customer evidence"
+        from: "pt:subdomain/business-analytics"
+        personal_data: true
+        required: open
+        note: "No context-map row carries it (contract open question 2)."
+      - fact: "The account's support history"
+        from: "pt:subdomain/customer-support"
+        personal_data: true
+        required: conditional
+        note: "When there is any."
+      - fact: "The stopped-service status"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: false
+        required: conditional
+        note: "When service has been stopped; the context-map row lands in Customer support (contract open question 5)."
+    outputs:
+      - fact: "Account health"
+        to: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+      - fact: "The at-risk flag"
+        to: "pt:role/customer-success-partner"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 4]
+    errors:
+      - "pt.not-ready.account-not-with-customer-success"
+      - "pt.undecided.account-health-criteria"
+      - "pt.undecided.customer-data-use-in-analysis"
+      - "pt.undecided.account-health-handover-not-agreed"
+      - "pt.not-permitted.service-stop-sits-in-central-billing"
+    permission: "pt:permission/account-health-monitoring/record-account-health"
+    callers:
+      roles:
+        - "pt:role/customer-success-partner"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/customer-success-partner"
+      moment: after_effect
+      what_is_approved: "The flags raised, reviewed after they are raised; a flag decides nothing for the customer."
+    open: true
+    open_note: "What makes an account at risk, which data may be used and how evidence arrives from Business analytics are open (contract open questions 1, 2 and 4)."
+
+  - id: "pt:operation/account-health-monitoring/read-account-health"
+    purpose: "Read an account's health, the signals it rests on, any stop for non-payment and any at-risk flag."
+    kind: query
+    when_to_use: >-
+      Use it to prepare a renewal, an account review or a recovery, to check the result of a recovery, or to see a stopped account's status.
+    when_not_to_use: >-
+      It changes nothing.
+      What it returns is evidence: it is not a decision on the account and not a judgement of the product's health.
+    inputs:
+      - fact: "The account"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: always
+        note: "Which account is asked about."
+    outputs:
+      - fact: "Account health"
+        to: "pt:role/customer-success-partner"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [3, 4]
+    errors:
+      - "pt.not-found.account-health-not-found"
+      - "pt.not-found.subscription-payment-terms-not-found"
+      - "pt.declined.account-health-flag-is-not-a-decision"
+    permission: "pt:permission/account-health-monitoring/read-account-health"
+    callers:
+      roles:
+        - "pt:role/customer-success-partner"
+        - "pt:role/support-specialist"
+        - "pt:role/business-analyst"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/account-health-monitoring/list-account-health"
+    purpose: "List account health across the product's accounts, with the accounts flagged at risk, as a health signal for review."
+    kind: query
+    when_to_use: >-
+      Use it for the Customer success partner's review of the flags, or to collect account health as a signal for the product health and continuity review.
+    when_not_to_use: >-
+      It changes nothing and judges nothing about the product's health; that judgement is the Continuity steward's.
+    inputs:
+      - fact: "Account health"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: always
+        note: "Which accounts or period are asked about."
+    outputs:
+      - fact: "The at-risk flag"
+        to: "pt:role/customer-success-partner"
+        personal_data: true
+      - fact: "Account health, for the product health review"
+        to: "pt:subdomain/product-succession-continuity"
+        personal_data: true
+    preconditions: []
+    guarantees: [2, 5]
+    errors:
+      - "pt.not-found.account-health-not-found"
+      - "pt.undecided.account-health-handover-not-agreed"
+      - "pt.declined.account-health-flag-is-not-a-decision"
+    permission: "pt:permission/account-health-monitoring/list-account-health"
+    callers:
+      roles:
+        - "pt:role/customer-success-partner"
+        - "pt:role/continuity-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries account health to Product succession & continuity (contract open question 3)."
+
+events: []
+
+open_questions:
+  - "No event is written: account health would cross to Product succession & continuity, and evidence would come from Business analytics, on no context-map row."
+  - "The Continuity steward and the Business analyst read account health on the journeys' evidence; the graph gives neither role an edge to this capability."
+  - "The personal-data flags assume account health may name a customer contact; not reviewed by Data Management & Security."

@@ -394,6 +394,19 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/financial-controller
+- id: mgmt:access/certification-and-external-audits
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/certification-and-external-audits/propose-audit-evidence
+  - mgmt:permission/certification-and-external-audits/approve-audit-evidence
+  - mgmt:permission/certification-and-external-audits/hand-over-audit
+  - mgmt:permission/certification-and-external-audits/record-audit-outcome
+  - mgmt:permission/certification-and-external-audits/read-certification-status
+  basis: owned_by
+  roles:
+  - mgmt:role/standards-steward
 - id: mgmt:access/check-billing-configuration-against-the-finance-system
   label: Check billing configuration against the finance system
   description: Read how the billing service is set up, to keep billing data consistent with the separate finance system.
@@ -730,6 +743,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/brand-communications-steward
+- id: mgmt:access/corporate-continuity-planning
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/corporate-continuity-planning/propose-continuity-plan
+  - mgmt:permission/corporate-continuity-planning/approve-continuity-plan
+  - mgmt:permission/corporate-continuity-planning/decline-continuity-plan
+  - mgmt:permission/corporate-continuity-planning/read-continuity-plan
+  basis: owned_by
+  roles:
+  - mgmt:role/continuity-and-emergency-coordinator
 - id: mgmt:access/corporate-measure-setting
   label: Setting and deciding the corporate performance measures
   description: Propose and decide the corporate performance measures and their baselines, have their values computed and read them.
@@ -1458,6 +1483,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/financial-controller
+- id: mgmt:access/fraud-prevention-strategy
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/fraud-prevention-strategy/record-fraud-prevention-strategy
+  - mgmt:permission/fraud-prevention-strategy/publish-fraud-prevention-strategy
+  - mgmt:permission/fraud-prevention-strategy/read-fraud-prevention-strategy
+  basis: owned_by
+  roles:
+  - mgmt:role/compliance-officer
 - id: mgmt:access/funding-envelope-bookkeeping
   label: Keep funding envelopes in the books
   description: Record decided funding envelopes in the books and, after each close, set each product's and team's spending and results against its envelope.
@@ -1532,6 +1568,18 @@ access_capabilities:
   - mgmt:permission/regulatory-filings-and-inspections/record-notice-triage
   - mgmt:permission/regulatory-filings-and-inspections/record-inspection-outcome
   - mgmt:permission/regulatory-filings-and-inspections/read-filing-status
+  basis: owned_by
+  roles:
+  - mgmt:role/compliance-officer
+- id: mgmt:access/health-and-safety-obligation-tracking
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/health-and-safety-obligation-tracking/notify-health-and-safety-obligations
+  - mgmt:permission/health-and-safety-obligation-tracking/propose-health-and-safety-content
+  - mgmt:permission/health-and-safety-obligation-tracking/approve-health-and-safety-content
+  - mgmt:permission/health-and-safety-obligation-tracking/check-health-and-safety-obligations
   basis: owned_by
   roles:
   - mgmt:role/compliance-officer
@@ -2085,6 +2133,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/management-responsibilities-steward
+- id: mgmt:access/mandatory-cross-team-change-coordination
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/mandatory-cross-team-change-coordination/propose-mandatory-change
+  - mgmt:permission/mandatory-cross-team-change-coordination/publish-mandatory-change
+  - mgmt:permission/mandatory-cross-team-change-coordination/record-team-progress
+  - mgmt:permission/mandatory-cross-team-change-coordination/read-change-progress
+  basis: owned_by
+  roles:
+  - mgmt:role/shared-services-agreement-owner
 - id: mgmt:access/market-intelligence-interpretation
   label: Interpreting market intelligence
   description: Record and read market intelligence on technology trends and on signals for the products and new ventures; the Portfolio steward also records key-account input.
@@ -3088,6 +3148,19 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/workplace-technology-planner
+- id: mgmt:access/strategic-partnership-planning
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/strategic-partnership-planning/record-potential-partner
+  - mgmt:permission/strategic-partnership-planning/propose-partnership-plan
+  - mgmt:permission/strategic-partnership-planning/record-partnership-decision
+  - mgmt:permission/strategic-partnership-planning/hand-over-partnership-plan
+  - mgmt:permission/strategic-partnership-planning/read-partnership-plan
+  basis: owned_by
+  roles:
+  - mgmt:role/chief-executive-officer
 - id: mgmt:access/subscription-billing-and-collection
   label: Billing subscriptions and collecting fees
   description: Invoicing the fees due on customers' subscriptions, collecting them by card on file or prepayment, and reading what has been billed.

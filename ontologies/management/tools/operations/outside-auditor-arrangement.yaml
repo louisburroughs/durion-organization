@@ -11,7 +11,7 @@ mode: "ai-assisted"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "An outside auditor carries out the audit; the operations describe the hand-over of the engagement and the hand-back of the report, not the auditor's work."
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a board reporting application."
 
 operations:
   - id: "mgmt:operation/outside-auditor-arrangement/check-auditor-arranged"

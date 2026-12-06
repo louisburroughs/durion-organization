@@ -618,6 +618,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "AI can screen and profile partners, but approaching them and shaping an alliance depends on trust between people."
+    sources: ["mgmt:catalog/capability/strategic-partnership-planning", "mgmt:catalog/contract/strategic-partnership-planning"]
   - id: mgmt:capability/investor-feedback-intake
     type: Capability
     label: "Investor feedback intake"
@@ -1130,6 +1131,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft and refresh the plan from known dependencies; an accountable role must approve what the corporation commits to."
+    sources: ["mgmt:catalog/capability/corporate-continuity-planning", "mgmt:catalog/contract/corporate-continuity-planning"]
   - id: mgmt:capability/continuity-plan-exercising
     type: Capability
     label: "Continuity plan exercising"
@@ -1268,6 +1270,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Tracking is rule-based and AI can prepare reports from recorded data; a role holder approves each report made to an authority."
+    sources: ["mgmt:catalog/capability/health-and-safety-obligation-tracking", "mgmt:catalog/contract/health-and-safety-obligation-tracking"]
   - id: mgmt:capability/fraud-prevention-strategy
     type: Capability
     label: "Fraud-prevention strategy"
@@ -1278,6 +1281,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Setting strategy is judgement about the corporation's own exposure and controls; AI helps with analysis and drafting."
+    sources: ["mgmt:catalog/capability/fraud-prevention-strategy", "mgmt:catalog/contract/fraud-prevention-strategy"]
   - id: mgmt:capability/trade-compliance-programme
     type: Capability
     label: "Trade-compliance programme"
@@ -1656,6 +1660,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Establishing facts about people is confidential and consequential, so a person leads; AI analyses the transactions."
+    sources: ["mgmt:catalog/capability/financial-fraud-investigation", "mgmt:catalog/contract/financial-fraud-investigation"]
   - id: mgmt:capability/finance-system-configuration
     type: Capability
     label: "Finance system configuration"
@@ -1845,6 +1850,7 @@ nodes:
       mode: ai-assisted
       provider: third-party
       mode_reason: "Certification bodies and auditors bring independent expertise; a Durion role holder works closely with them, with AI gathering the evidence."
+    sources: ["mgmt:catalog/capability/certification-and-external-audits", "mgmt:catalog/contract/certification-and-external-audits"]
   - id: mgmt:capability/ai-agent-standards-approval
     type: Capability
     label: "AI agent standards approval"
@@ -1924,6 +1930,7 @@ nodes:
       mode_reason: "Declaring a change mandatory overrides team autonomy and needs a person's decision; tracking progress to the date can be coded."
 
   # Capabilities of Workplace technology & support
+    sources: ["mgmt:catalog/capability/mandatory-cross-team-change-coordination", "mgmt:catalog/contract/mandatory-cross-team-change-coordination"]
   - id: mgmt:capability/device-provisioning-and-lifecycle
     type: Capability
     label: "Device provisioning and lifecycle"
@@ -2455,6 +2462,7 @@ nodes:
       mode: ai-assisted
       provider: third-party
       mode_reason: "Assessing a claim and pursuing it is legal work by outside counsel; a role holder decides whether and how hard to pursue."
+    sources: ["mgmt:catalog/capability/supplier-claim-pursuit", "mgmt:catalog/contract/supplier-claim-pursuit"]
   - id: mgmt:capability/dispute-settlement-and-resolution
     type: Capability
     label: "Dispute settlement and resolution"
@@ -12585,6 +12593,174 @@ nodes:
       status: draft
       glossary: mgmt:catalog/glossary
     sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:policy/corporate-continuity-plan-sits-in-enterprise-risk
+    type: Rule
+    label: "The corporate continuity plan sits in Enterprise risk"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk"]
+  - id: mgmt:policy/mandatory-cross-team-change-declared-in-shared-services-management
+    type: Rule
+    label: "A mandatory cross-team change is declared and tracked in Shared services management"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management"]
+  - id: mgmt:policy/strategic-partnerships-planned-up-to-agreement
+    type: Rule
+    label: "Strategic partnerships are planned in Strategy, up to the point a partnership is agreed"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/strategic-partnerships-planned-up-to-agreement"]
+  - id: mgmt:specification/corporate-continuity-planning
+    type: Document
+    label: "Corporate continuity planning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/corporate-continuity-planning"]
+  - id: mgmt:specification/financial-fraud-investigation
+    type: Document
+    label: "Financial fraud investigation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/financial-fraud-investigation"]
+  - id: mgmt:specification/fraud-prevention-strategy
+    type: Document
+    label: "Fraud-prevention strategy (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/fraud-prevention-strategy"]
+  - id: mgmt:specification/health-and-safety-obligation-tracking
+    type: Document
+    label: "Health and safety obligation tracking (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/health-and-safety-obligation-tracking"]
+  - id: mgmt:specification/mandatory-cross-team-change-coordination
+    type: Document
+    label: "Mandatory cross-team change coordination (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/mandatory-cross-team-change-coordination"]
+  - id: mgmt:specification/strategic-partnership-planning
+    type: Document
+    label: "Strategic partnership planning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/strategic-partnership-planning"]
+  - id: mgmt:specification/supplier-claim-pursuit
+    type: Document
+    label: "Claim pursuit (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/supplier-claim-pursuit"]
+  - id: mgmt:contract/compliance-to-accounting-financial-reporting-fraud-prevention-strategy
+    type: Document
+    label: "Fraud-prevention strategy: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/compliance-to-accounting-financial-reporting-fraud-prevention-strategy"]
+  - id: mgmt:contract/corporate-continuity-planning
+    type: Document
+    label: "Corporate continuity planning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/corporate-continuity-planning"]
+  - id: mgmt:contract/financial-fraud-investigation
+    type: Document
+    label: "Financial fraud investigation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/financial-fraud-investigation"]
+  - id: mgmt:contract/fraud-prevention-strategy
+    type: Document
+    label: "Fraud-prevention strategy: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/fraud-prevention-strategy"]
+  - id: mgmt:contract/mandatory-cross-team-change-coordination
+    type: Document
+    label: "Mandatory cross-team change coordination: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/mandatory-cross-team-change-coordination"]
+  - id: mgmt:contract/shared-services-management-to-project-management-mandatory-cross-team-changes-and-their-dates
+    type: Document
+    label: "Mandatory cross-team changes and their dates: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/shared-services-management-to-project-management-mandatory-cross-team-changes-and-their-dates"]
+  - id: mgmt:contract/strategic-partnership-planning
+    type: Document
+    label: "Strategic partnership planning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/strategic-partnership-planning"]
+  - id: mgmt:contract/supplier-claim-pursuit
+    type: Document
+    label: "Claim pursuit: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/supplier-claim-pursuit"]
+  - id: mgmt:specification/certification-and-external-audits
+    type: Document
+    label: "Certification and external audits (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/certification-and-external-audits"]
+  - id: mgmt:contract/certification-and-external-audits
+    type: Document
+    label: "Certification and external audits: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/certification-and-external-audits"]
+  - id: mgmt:contract/compliance-to-organizational-well-being-health-and-safety-obligations
+    type: Document
+    label: "Health and safety obligations: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/compliance-to-organizational-well-being-health-and-safety-obligations"]
+  - id: mgmt:contract/health-and-safety-obligation-tracking
+    type: Document
+    label: "Health and safety obligation tracking: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/health-and-safety-obligation-tracking"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -32812,3 +32988,150 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md (Reporting to investors and shareholders, stages 5 and 6)"
       note: "Order only: stage 5 before stage 6."
+  - from: mgmt:capability/corporate-continuity-planning
+    to: mgmt:policy/corporate-continuity-plan-sits-in-enterprise-risk
+    type: governed_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: mgmt:policy/corporate-continuity-plan-sits-in-enterprise-risk
+    type: governed_by
+  - from: mgmt:subdomain/standards
+    to: mgmt:policy/corporate-continuity-plan-sits-in-enterprise-risk
+    type: governed_by
+  - from: mgmt:capability/mandatory-cross-team-change-coordination
+    to: mgmt:policy/mandatory-cross-team-change-declared-in-shared-services-management
+    type: governed_by
+  - from: mgmt:subdomain/shared-services-management
+    to: mgmt:policy/mandatory-cross-team-change-declared-in-shared-services-management
+    type: governed_by
+  - from: mgmt:capability/strategic-partnership-planning
+    to: mgmt:policy/strategic-partnerships-planned-up-to-agreement
+    type: governed_by
+  - from: mgmt:subdomain/strategy
+    to: mgmt:policy/strategic-partnerships-planned-up-to-agreement
+    type: governed_by
+  - from: mgmt:capability/corporate-continuity-planning
+    to: pt:policy/team-manages-its-own-key-person-dependency
+    type: governed_by
+  - from: mgmt:capability/corporate-continuity-planning
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: mgmt:capability/corporate-continuity-planning
+    to: mgmt:specification/corporate-continuity-planning
+    type: documented_by
+  - from: mgmt:capability/financial-fraud-investigation
+    to: mgmt:policy/fraud-controls-operated-in-finance-under-compliance-strategy
+    type: governed_by
+  - from: mgmt:capability/financial-fraud-investigation
+    to: mgmt:policy/disputes-and-claims-handled-in-disputes-claims
+    type: governed_by
+  - from: mgmt:capability/financial-fraud-investigation
+    to: bss:policy/who-may-request-a-legal-hold
+    type: governed_by
+  - from: mgmt:capability/financial-fraud-investigation
+    to: mgmt:specification/financial-fraud-investigation
+    type: documented_by
+  - from: mgmt:capability/fraud-prevention-strategy
+    to: mgmt:policy/fraud-controls-operated-in-finance-under-compliance-strategy
+    type: governed_by
+  - from: mgmt:capability/fraud-prevention-strategy
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/fraud-prevention-strategy
+    to: mgmt:specification/fraud-prevention-strategy
+    type: documented_by
+  - from: mgmt:capability/health-and-safety-obligation-tracking
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/health-and-safety-obligation-tracking
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/health-and-safety-obligation-tracking
+    to: mgmt:policy/signing-authority-kept-in-governance
+    type: governed_by
+  - from: mgmt:capability/health-and-safety-obligation-tracking
+    to: mgmt:specification/health-and-safety-obligation-tracking
+    type: documented_by
+  - from: mgmt:capability/mandatory-cross-team-change-coordination
+    to: mgmt:specification/mandatory-cross-team-change-coordination
+    type: documented_by
+  - from: mgmt:capability/strategic-partnership-planning
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/strategic-partnership-planning
+    to: mgmt:policy/trade-compliance-programme-and-screening-sit-in-compliance
+    type: governed_by
+  - from: mgmt:capability/strategic-partnership-planning
+    to: mgmt:policy/contracts-above-delegated-limits-signed-in-governance
+    type: governed_by
+  - from: mgmt:capability/strategic-partnership-planning
+    to: mgmt:policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
+    type: governed_by
+  - from: mgmt:capability/strategic-partnership-planning
+    to: mgmt:specification/strategic-partnership-planning
+    type: documented_by
+  - from: mgmt:capability/supplier-claim-pursuit
+    to: mgmt:policy/disputes-and-claims-handled-in-disputes-claims
+    type: governed_by
+  - from: mgmt:capability/supplier-claim-pursuit
+    to: bss:policy/legal-advice-from-third-party-expert-service
+    type: governed_by
+  - from: mgmt:capability/supplier-claim-pursuit
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: mgmt:capability/supplier-claim-pursuit
+    to: mgmt:specification/supplier-claim-pursuit
+    type: documented_by
+  - from: mgmt:subdomain/compliance
+    to: mgmt:contract/compliance-to-accounting-financial-reporting-fraud-prevention-strategy
+    type: documented_by
+  - from: mgmt:subdomain/accounting-financial-reporting
+    to: mgmt:contract/compliance-to-accounting-financial-reporting-fraud-prevention-strategy
+    type: documented_by
+  - from: mgmt:capability/corporate-continuity-planning
+    to: mgmt:contract/corporate-continuity-planning
+    type: documented_by
+  - from: mgmt:capability/financial-fraud-investigation
+    to: mgmt:contract/financial-fraud-investigation
+    type: documented_by
+  - from: mgmt:capability/fraud-prevention-strategy
+    to: mgmt:contract/fraud-prevention-strategy
+    type: documented_by
+  - from: mgmt:capability/mandatory-cross-team-change-coordination
+    to: mgmt:contract/mandatory-cross-team-change-coordination
+    type: documented_by
+  - from: mgmt:subdomain/shared-services-management
+    to: mgmt:contract/shared-services-management-to-project-management-mandatory-cross-team-changes-and-their-dates
+    type: documented_by
+  - from: mgmt:capability/strategic-partnership-planning
+    to: mgmt:contract/strategic-partnership-planning
+    type: documented_by
+  - from: mgmt:capability/strategic-partnership-planning
+    to: mgmt:policy/ip-assignment-reserved-to-the-management-team
+    type: governed_by
+  - from: mgmt:capability/supplier-claim-pursuit
+    to: mgmt:contract/supplier-claim-pursuit
+    type: documented_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: bss:policy/security-incidents-coordinated-below-declared-emergency
+    type: governed_by
+  - from: mgmt:capability/certification-and-external-audits
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: mgmt:capability/certification-and-external-audits
+    to: mgmt:policy/outside-audit-arranged-in-governance
+    type: governed_by
+  - from: mgmt:capability/certification-and-external-audits
+    to: mgmt:specification/certification-and-external-audits
+    type: documented_by
+  - from: mgmt:capability/certification-and-external-audits
+    to: mgmt:contract/certification-and-external-audits
+    type: documented_by
+  - from: mgmt:subdomain/compliance
+    to: mgmt:contract/compliance-to-organizational-well-being-health-and-safety-obligations
+    type: documented_by
+  - from: mgmt:subdomain/organizational-well-being
+    to: mgmt:contract/compliance-to-organizational-well-being-health-and-safety-obligations
+    type: documented_by
+  - from: mgmt:capability/health-and-safety-obligation-tracking
+    to: mgmt:contract/health-and-safety-obligation-tracking
+    type: documented_by

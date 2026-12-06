@@ -1,0 +1,110 @@
+# Tool design for the capability "Marketing effectiveness analysis". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/marketing-effectiveness-analysis, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: insights come only from prepared data, are measured against the
+# measures the team agreed, are reviewed afterwards and decide nothing.
+
+id: "pt:tools/operations/marketing-effectiveness-analysis"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/marketing-effectiveness-analysis"
+contract: "pt:catalog/contract/marketing-effectiveness-analysis"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/marketing-effectiveness-analysis/record-effectiveness-insights"
+    purpose: "Measure which positioning, materials and campaigns worked against the agreed measures, and record the insights for Marketing."
+    kind: command
+    when_to_use: >-
+      Use it after a campaign or a launch, or in the reporting cycle, once the data is prepared and the measures are agreed.
+    when_not_to_use: >-
+      Never use it on data that has not been prepared, or without agreed measures.
+      It decides nothing about the marketing approach, and records nothing that names a person while the rule on that is open.
+    inputs:
+      - fact: "Prepared campaign and marketing data"
+        from: "pt:subdomain/business-analytics"
+        personal_data: true
+        required: always
+        note: "Open: whether campaign data about a person may be used (contract open question 2)."
+      - fact: "The agreed measures"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+      - fact: "The analytics method"
+        from: "bss:subdomain/business-analytics-methods-training"
+        personal_data: false
+        required: conditional
+        note: "When the team has adopted one."
+    outputs:
+      - fact: "Marketing effectiveness insights"
+        to: "pt:subdomain/business-analytics"
+        personal_data: false
+      - fact: "Marketing effectiveness insights"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "pt.not-ready.analytics-data-not-prepared"
+      - "pt.not-ready.marketing-measures-not-agreed"
+      - "pt.undecided.customer-data-use-in-analysis"
+    permission: "pt:permission/marketing-effectiveness-analysis/record-effectiveness-insights"
+    callers:
+      roles:
+        - "pt:role/business-analyst"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-marketer"
+      moment: after_effect
+      what_is_approved: "The insights recorded, reviewed when Marketing acts on them."
+    open: true
+    open_note: "What the agreed measures are, and whether campaign data about a person may be used, are open (contract open questions 1 and 2)."
+
+  - id: "pt:operation/marketing-effectiveness-analysis/read-effectiveness-insights"
+    purpose: "Read recorded insights on which positioning, materials and campaigns worked."
+    kind: query
+    when_to_use: >-
+      Use it when Marketing plans or adjusts a campaign, positioning or materials, or the team reviews a launch or its results.
+    when_not_to_use: >-
+      It changes nothing and gives no decision.
+      For how sales and marketing channels perform, read the channel findings.
+    inputs:
+      - fact: "The campaign or material asked about"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Marketing effectiveness insights"
+        to: "pt:role/product-marketer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 5]
+    errors:
+      - "pt.not-found.marketing-effectiveness-insights-not-found"
+      - "pt.declined.analysis-findings-are-not-a-decision"
+      - "pt.undecided.analysis-findings-handover-not-agreed"
+    permission: "pt:permission/marketing-effectiveness-analysis/read-effectiveness-insights"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+        - "pt:role/business-analyst"
+        - "pt:role/roadmap-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Reading by the Roadmap steward rests on the launch journey alone; no context-map row carries insights out of Go-to-Market (contract open question 3)."
+
+open_questions:
+  - "No event is defined: the insights stay inside Go-to-Market, which shares one model."
+  - "The personal-data flags assume insights are about campaigns and audiences, not a named person; not reviewed by Data Management & Security."

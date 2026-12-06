@@ -136,7 +136,6 @@ operations:
       roles:
         - "tech:role/work-coordinator"
         - "tech:role/tmlu-steward"
-        - "tech:role/consensus-facilitator"
       ai_agent: with_person
       on_behalf_of: required
     open: false

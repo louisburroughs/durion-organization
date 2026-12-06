@@ -706,6 +706,56 @@ permissions:
   ai_agent: with_person
   description: See what has been collected and attributed for a product, and the receipts held because they could not be attributed; no customer payment details.
   described: true
+- id: mgmt:permission/certification-and-external-audits/propose-audit-evidence
+  capability: mgmt:capability/certification-and-external-audits
+  kind: command
+  operations:
+  - mgmt:operation/certification-and-external-audits/propose-audit-evidence
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/certification-and-external-audits/approve-audit-evidence
+  capability: mgmt:capability/certification-and-external-audits
+  kind: command
+  operations:
+  - mgmt:operation/certification-and-external-audits/approve-audit-evidence
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/certification-and-external-audits/hand-over-audit
+  capability: mgmt:capability/certification-and-external-audits
+  kind: command
+  operations:
+  - mgmt:operation/certification-and-external-audits/hand-over-audit
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/certification-and-external-audits/record-audit-outcome
+  capability: mgmt:capability/certification-and-external-audits
+  kind: command
+  operations:
+  - mgmt:operation/certification-and-external-audits/record-audit-outcome
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/certification-and-external-audits/read-certification-status
+  capability: mgmt:capability/certification-and-external-audits
+  kind: query
+  operations:
+  - mgmt:operation/certification-and-external-audits/read-certification-status
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/code-of-conduct-stewardship/propose-code-change
   capability: mgmt:capability/code-of-conduct-stewardship
   kind: command
@@ -1196,6 +1246,46 @@ permissions:
   ai_agent: unattended
   description: See what has been released in the corporation's name and which drafts await the gate, approval or release.
   described: true
+- id: mgmt:permission/corporate-continuity-planning/propose-continuity-plan
+  capability: mgmt:capability/corporate-continuity-planning
+  kind: command
+  operations:
+  - mgmt:operation/corporate-continuity-planning/propose-continuity-plan
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-continuity-planning/approve-continuity-plan
+  capability: mgmt:capability/corporate-continuity-planning
+  kind: command
+  operations:
+  - mgmt:operation/corporate-continuity-planning/approve-continuity-plan
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-continuity-planning/decline-continuity-plan
+  capability: mgmt:capability/corporate-continuity-planning
+  kind: command
+  operations:
+  - mgmt:operation/corporate-continuity-planning/decline-continuity-plan
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-continuity-planning/read-continuity-plan
+  capability: mgmt:capability/corporate-continuity-planning
+  kind: query
+  operations:
+  - mgmt:operation/corporate-continuity-planning/read-continuity-plan
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/corporate-performance-measurement/propose-measure
   capability: mgmt:capability/corporate-performance-measurement
   kind: command
@@ -2326,6 +2416,36 @@ permissions:
   ai_agent: unattended
   description: Lets the holder see the corporation's assets as the books hold them and any proposed judgements.
   described: true
+- id: mgmt:permission/fraud-prevention-strategy/record-fraud-prevention-strategy
+  capability: mgmt:capability/fraud-prevention-strategy
+  kind: command
+  operations:
+  - mgmt:operation/fraud-prevention-strategy/record-fraud-prevention-strategy
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/fraud-prevention-strategy/publish-fraud-prevention-strategy
+  capability: mgmt:capability/fraud-prevention-strategy
+  kind: command
+  operations:
+  - mgmt:operation/fraud-prevention-strategy/publish-fraud-prevention-strategy
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/fraud-prevention-strategy/read-fraud-prevention-strategy
+  capability: mgmt:capability/fraud-prevention-strategy
+  kind: query
+  operations:
+  - mgmt:operation/fraud-prevention-strategy/read-fraud-prevention-strategy
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/funding-envelope-accounting/record-funding-envelope
   capability: mgmt:capability/funding-envelope-accounting
   kind: command
@@ -2416,6 +2536,46 @@ permissions:
   ai_agent: with_person
   description: Read where a government inquiry or audit stands, including what was asked and answered; may show personal data the notice contains.
   described: true
+- id: mgmt:permission/health-and-safety-obligation-tracking/notify-health-and-safety-obligations
+  capability: mgmt:capability/health-and-safety-obligation-tracking
+  kind: event
+  operations:
+  - mgmt:operation/health-and-safety-obligation-tracking/notify-health-and-safety-obligations
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/health-and-safety-obligation-tracking/propose-health-and-safety-content
+  capability: mgmt:capability/health-and-safety-obligation-tracking
+  kind: command
+  operations:
+  - mgmt:operation/health-and-safety-obligation-tracking/propose-health-and-safety-content
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/health-and-safety-obligation-tracking/approve-health-and-safety-content
+  capability: mgmt:capability/health-and-safety-obligation-tracking
+  kind: command
+  operations:
+  - mgmt:operation/health-and-safety-obligation-tracking/approve-health-and-safety-content
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/health-and-safety-obligation-tracking/check-health-and-safety-obligations
+  capability: mgmt:capability/health-and-safety-obligation-tracking
+  kind: query
+  operations:
+  - mgmt:operation/health-and-safety-obligation-tracking/check-health-and-safety-obligations
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/hiring-procedures/read-hiring-procedures
   capability: mgmt:capability/hiring-procedures
   kind: query
@@ -3006,6 +3166,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder record that an employee is on a long absence, and the return, so that the leave is administered.
   described: true
+- id: mgmt:permission/mandatory-cross-team-change-coordination/propose-mandatory-change
+  capability: mgmt:capability/mandatory-cross-team-change-coordination
+  kind: command
+  operations:
+  - mgmt:operation/mandatory-cross-team-change-coordination/propose-mandatory-change
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/mandatory-cross-team-change-coordination/publish-mandatory-change
+  capability: mgmt:capability/mandatory-cross-team-change-coordination
+  kind: command
+  operations:
+  - mgmt:operation/mandatory-cross-team-change-coordination/publish-mandatory-change
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/mandatory-cross-team-change-coordination/record-team-progress
+  capability: mgmt:capability/mandatory-cross-team-change-coordination
+  kind: command
+  operations:
+  - mgmt:operation/mandatory-cross-team-change-coordination/record-team-progress
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/mandatory-cross-team-change-coordination/read-change-progress
+  capability: mgmt:capability/mandatory-cross-team-change-coordination
+  kind: query
+  operations:
+  - mgmt:operation/mandatory-cross-team-change-coordination/read-change-progress
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/market-intelligence-gathering/record-market-intelligence
   capability: mgmt:capability/market-intelligence-gathering
   kind: command
@@ -5066,6 +5266,56 @@ permissions:
   ai_agent: unattended
   description: See which category approach stands for a buying category of the corporation, or what it is waiting for.
   described: true
+- id: mgmt:permission/strategic-partnership-planning/record-potential-partner
+  capability: mgmt:capability/strategic-partnership-planning
+  kind: command
+  operations:
+  - mgmt:operation/strategic-partnership-planning/record-potential-partner
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/strategic-partnership-planning/propose-partnership-plan
+  capability: mgmt:capability/strategic-partnership-planning
+  kind: command
+  operations:
+  - mgmt:operation/strategic-partnership-planning/propose-partnership-plan
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/strategic-partnership-planning/record-partnership-decision
+  capability: mgmt:capability/strategic-partnership-planning
+  kind: command
+  operations:
+  - mgmt:operation/strategic-partnership-planning/record-partnership-decision
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/strategic-partnership-planning/hand-over-partnership-plan
+  capability: mgmt:capability/strategic-partnership-planning
+  kind: command
+  operations:
+  - mgmt:operation/strategic-partnership-planning/hand-over-partnership-plan
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/strategic-partnership-planning/read-partnership-plan
+  capability: mgmt:capability/strategic-partnership-planning
+  kind: query
+  operations:
+  - mgmt:operation/strategic-partnership-planning/read-partnership-plan
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/strategic-theme-setting/read-themes-and-goals
   capability: mgmt:capability/strategic-theme-setting
   kind: query

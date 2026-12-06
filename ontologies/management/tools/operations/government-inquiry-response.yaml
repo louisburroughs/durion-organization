@@ -11,8 +11,8 @@ contract: "mgmt:catalog/contract/government-inquiry-response"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a compliance obligations and filings application."
 
 operations:
   - id: "mgmt:operation/government-inquiry-response/record-inquiry"

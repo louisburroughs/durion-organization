@@ -1,0 +1,93 @@
+---
+id: pt:catalog/capability/feedback-loop-closure
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/feedback-loop-closure]
+sources:
+  - ontologies/product-team/domain-models/domain-map.md (Customer Experience, Customer feedback & discovery)
+  - ontologies/product-team/domain-models/context-map.md (section 1; section 3, external parties)
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - pt:catalog/contract/roadmap-prioritization
+  - pt:catalog/contract/feedback-collection-and-consolidation
+  - pt:catalog/contract/customer-need-synthesis
+  - pt:catalog/invariant/consensus-not-voting
+  - bss:catalog/policy/privacy-requirements-published-once-for-every-team
+---
+
+# Feedback loop closure
+
+Telling customers what became of the feedback they gave, including what was and was not taken up. (Graph description; candidate capability, `props.basis: proposal`.)
+
+## Where it sits
+
+Customer feedback & discovery subdomain, Customer Experience domain, Product Team. (A subdomain says where the responsibility lives; it does not act.) The graph marks the capability `basis: proposal`: the domain map describes the subdomain as "Turning questions, complaints and signals into needs for the roadmap" and does not mention reporting back to customers (open question 1). The roadmap outcome it reports comes from Product roadmap & improvement (graph: "source of the roadmap outcome reported back to customers"); no context-map row carries it in that direction (open question 2).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Customer insight steward (`pt:role/customer-insight-steward`).
+- Contributing: Roadmap steward (`pt:role/roadmap-steward`): "Return of roadmap outcomes for reporting back to customers".
+- Contributing: Customer success partner (`pt:role/customer-success-partner`): "Delivery of outcomes to account customers".
+
+## How it is done
+
+Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can draft each reply from roadmap decisions, but telling a customer what was not taken up deserves a person's approval.
+
+## Starts when
+
+The team has agreed its roadmap by consensus and customers gave feedback the round considered. In the journeys:
+
+- *Agreeing the product roadmap* (`pt:journey/roadmap-cycle`), stage 9, "Closing the loop with customers on what was taken up", after the consensus decision (stage 7) and the handoff of roadmap items (stage 8).
+- *Turning customer feedback into roadmap needs* (`pt:journey/feedback-to-roadmap`), stage 4, "Report back to customers on the outcome".
+
+## Ends when
+
+Each reply drafted for the customers who gave the feedback has been approved and given to them, through the Customer success partner for account customers, or has been declined and not given.
+
+## Exceptions
+
+Settled by the sources:
+
+- A reply is to be given before a person has approved it. It is not (graph mode reason; *Proposed* reading: every reply, since the mode puts every command behind an approval, not only replies on what was not taken up).
+- A reply is to rest on a prioritization proposal or an order the team has not agreed. It does not: a proposed order is never the roadmap until the team has agreed it (`pt:catalog/contract/roadmap-prioritization`, guarantee 2; [consensus, not voting](../invariants/consensus-not-voting.md)).
+
+Not settled; each is an open question:
+
+- How customers are reached: no context-map row connects Customers with Customer feedback & discovery.
+- What a customer is told about feedback the round did not consider, or about an item the roadmap holds but has not scheduled.
+- What a reply may say about when something will be delivered.
+- A customer who gave feedback is no longer a customer.
+- A customer who asked not to be contacted.
+
+## Rules it depends on
+
+- [Consensus, not voting](../invariants/consensus-not-voting.md) (draft): the outcome reported is the team's agreed roadmap.
+- [Privacy requirements are published once, for every team, with help to meet them](../../../business-support/knowledge-catalog/policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft): replies use customer contacts' details; the policy states no requirement and no law, and neither does this entry.
+- That a person approves each reply rests on the graph's candidate mode only; no rule in a catalog states it.
+
+Jurisdiction: replying to customers uses customer contacts' details and may be a communication with them. Whether any law bears on it (US federal law and the law of the US states involved, which are not listed; then Canada, federal and provincial) is not stated here, because the RAG holds no source for it.
+
+## Used by
+
+- `pt:journey/roadmap-cycle` (*Agreeing the product roadmap*), stage 9.
+- `pt:journey/feedback-to-roadmap` (*Turning customer feedback into roadmap needs*), stage 4.
+
+## Specification
+
+[`../specifications/feedback-loop-closure.feature`](../specifications/feedback-loop-closure.feature)
+
+## Contract
+
+[`../contracts/feedback-loop-closure.md`](../contracts/feedback-loop-closure.md) (draft)
+
+## Open questions
+
+1. Whether reporting back to customers sits in Customer feedback & discovery; the capability is a proposal and the domain map's wording of the subdomain does not mention it.
+2. No context-map row carries the roadmap outcome from Product roadmap & improvement to Customer feedback & discovery; the row "feedback & needs" runs the other way. Needs agreement from `pt-product-evolution`.
+3. How customers are reached: directly from Customer feedback & discovery (no external-party row), or through Customer success & accounts ("renewals, reviews") and Customer support ("support requests"). The graph names the Customer success partner for account customers only.
+4. What a customer is told about feedback the round did not consider, about an item held but not scheduled, and about timing.
+5. Whether one reply per customer, per item of feedback or per round, and who is told when feedback came from many customers.
+6. What follows when a customer has left, or asked not to be contacted.

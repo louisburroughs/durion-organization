@@ -205,6 +205,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Long-lived trade-offs decided by team consensus need people's judgement and accountability; AI researches options and drafts the record."
+    sources: ["pt:catalog/capability/architecture-and-framework-selection", "pt:catalog/contract/architecture-and-framework-selection"]
   - id: pt:capability/secure-coding
     type: Capability
     label: "Secure coding"
@@ -338,6 +339,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "Backups run on schedule as code; a restore overwrites production data, so a role approves each one."
+    sources: ["pt:catalog/capability/backup-and-restore-operation", "pt:catalog/contract/backup-and-restore-operation"]
   - id: pt:capability/customer-environment-closure
     type: Capability
     label: "Customer environment closure"
@@ -418,6 +420,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Rehearsals can be scripted and run by AI; a role confirms the recorded result against the approved requirements."
+    sources: ["pt:catalog/capability/recovery-exercising", "pt:catalog/contract/recovery-exercising"]
   - id: pt:capability/production-ai-agent-oversight
     type: Capability
     label: "Production AI agent oversight"
@@ -642,6 +645,7 @@ nodes:
       mode_reason: "Recognizing that a disagreement has become a dispute is a judgement with legal consequences; AI flags signals and assembles the contract and facts."
 
   # Capabilities of Pricing & subscriptions
+    sources: ["pt:catalog/capability/customer-dispute-referral", "pt:catalog/contract/customer-dispute-referral"]
   - id: pt:capability/price-setting
     type: Capability
     label: "Price setting"
@@ -756,6 +760,7 @@ nodes:
       mode: ai-autonomous
       provider: in-house
       mode_reason: "Measuring what works against agreed measures is recurring analysis; marketing reviews the insights when it acts on them."
+    sources: ["pt:catalog/capability/marketing-effectiveness-analysis", "pt:catalog/contract/marketing-effectiveness-analysis"]
   - id: pt:capability/channel-performance-analysis
     type: Capability
     label: "Channel performance analysis"
@@ -766,6 +771,7 @@ nodes:
       mode: ai-autonomous
       provider: in-house
       mode_reason: "Channel measurement against agreed measures is recurring analysis; the team reviews the findings when it receives them."
+    sources: ["pt:catalog/capability/channel-performance-analysis", "pt:catalog/contract/channel-performance-analysis"]
   - id: pt:capability/analytics-data-preparation
     type: Capability
     label: "Analytics data preparation"
@@ -779,6 +785,7 @@ nodes:
       mode_reason: "Framing the question an analysis must answer needs a person who knows the decision; collecting and preparing the data is programmable."
 
   # Capabilities of Customer support
+    sources: ["pt:catalog/capability/analytics-data-preparation", "pt:catalog/contract/analytics-data-preparation"]
   - id: pt:capability/support-request-handling
     type: Capability
     label: "Support request handling"
@@ -876,6 +883,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Scoring accounts from usage and support signals and flagging those at risk needs no person per case; a role reviews the flags."
+    sources: ["pt:catalog/capability/account-health-monitoring", "pt:catalog/contract/account-health-monitoring"]
   - id: pt:capability/renewal-management
     type: Capability
     label: "Renewal management"
@@ -953,6 +961,7 @@ nodes:
       mode: ai-autonomous
       provider: in-house
       mode_reason: "Gathering, deduplicating and merging feedback from several sources is collection and classification that AI can run unattended."
+    sources: ["pt:catalog/capability/feedback-collection-and-consolidation", "pt:catalog/contract/feedback-collection-and-consolidation"]
   - id: pt:capability/customer-need-synthesis
     type: Capability
     label: "Customer need synthesis"
@@ -963,6 +972,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft stated needs from the feedback, but a person should confirm each before the roadmap acts on it."
+    sources: ["pt:catalog/capability/customer-need-synthesis", "pt:catalog/contract/customer-need-synthesis"]
   - id: pt:capability/customer-discovery-research
     type: Capability
     label: "Customer discovery research"
@@ -986,6 +996,7 @@ nodes:
       mode_reason: "AI can draft each reply from roadmap decisions, but telling a customer what was not taken up deserves a person's approval."
 
   # Capabilities of Customer onboarding & education
+    sources: ["pt:catalog/capability/feedback-loop-closure", "pt:catalog/contract/feedback-loop-closure"]
   - id: pt:capability/customer-onboarding
     type: Capability
     label: "Customer onboarding"
@@ -1667,6 +1678,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "AI can read and explain the P&L each period unprompted; members only step in to decide what to do about it."
+    sources: ["pt:catalog/capability/product-p-l-review", "pt:catalog/contract/product-p-l-review"]
   - id: pt:capability/budget-tracking-and-variance
     type: Capability
     label: "Budget tracking and variance"
@@ -1749,6 +1761,7 @@ nodes:
       mode_reason: "Committing profit share is a consensus trade-off against bonuses and marketing; AI supplies the evidence and scenarios."
 
   # Capabilities of Purchasing & outside services
+    sources: ["pt:catalog/capability/r-d-fund-allocation", "pt:catalog/contract/r-d-fund-allocation"]
   - id: pt:capability/product-purchasing
     type: Capability
     label: "Product purchasing"
@@ -1831,6 +1844,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft defined items from agreed roadmap entries; a role holder confirms each item says what the team meant."
+    sources: ["pt:catalog/capability/roadmap-item-handoff", "pt:catalog/contract/roadmap-item-handoff"]
   - id: pt:capability/scope-change-initiation
     type: Capability
     label: "Scope change initiation"
@@ -1865,6 +1879,7 @@ nodes:
       mode_reason: "AI can compare results with what the roadmap intended; a role holder accepts the conclusion before it changes the roadmap."
 
   # Capabilities of Local innovation
+    sources: ["pt:catalog/capability/improvement-outcome-review", "pt:catalog/contract/improvement-outcome-review"]
   - id: pt:capability/innovation-capture
     type: Capability
     label: "Innovation capture"
@@ -8609,6 +8624,255 @@ nodes:
       status: draft
       glossary: pt:catalog/glossary
     sources: ["pt:catalog/glossary"]
+  - id: pt:specification/analytics-data-preparation
+    type: Document
+    label: "Analytics data preparation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/analytics-data-preparation"]
+  - id: pt:specification/architecture-and-framework-selection
+    type: Document
+    label: "Architecture and framework selection (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/architecture-and-framework-selection"]
+  - id: pt:specification/backup-and-restore-operation
+    type: Document
+    label: "Backup and restore operation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/backup-and-restore-operation"]
+  - id: pt:specification/customer-dispute-referral
+    type: Document
+    label: "Customer dispute referral (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/customer-dispute-referral"]
+  - id: pt:specification/customer-need-synthesis
+    type: Document
+    label: "Customer need synthesis (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/customer-need-synthesis"]
+  - id: pt:specification/feedback-collection-and-consolidation
+    type: Document
+    label: "Feedback collection and consolidation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/feedback-collection-and-consolidation"]
+  - id: pt:specification/improvement-outcome-review
+    type: Document
+    label: "Improvement outcome review (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/improvement-outcome-review"]
+  - id: pt:specification/r-d-fund-allocation
+    type: Document
+    label: "R&D fund allocation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/r-d-fund-allocation"]
+  - id: pt:specification/roadmap-item-handoff
+    type: Document
+    label: "Roadmap item handoff (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/roadmap-item-handoff"]
+  - id: pt:contract/architecture-and-framework-selection
+    type: Document
+    label: "Architecture and framework selection: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/architecture-and-framework-selection"]
+  - id: pt:contract/backup-and-restore-operation
+    type: Document
+    label: "Backup and restore operation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/backup-and-restore-operation"]
+  - id: pt:contract/customer-dispute-referral
+    type: Document
+    label: "Customer dispute referral: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/customer-dispute-referral"]
+  - id: pt:contract/customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs
+    type: Document
+    label: "Customer feedback & discovery to Product roadmap & improvement, feedback and needs: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs"]
+  - id: pt:contract/customer-need-synthesis
+    type: Document
+    label: "Customer need synthesis: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/customer-need-synthesis"]
+  - id: pt:contract/feedback-collection-and-consolidation
+    type: Document
+    label: "Feedback collection and consolidation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/feedback-collection-and-consolidation"]
+  - id: pt:contract/improvement-outcome-review
+    type: Document
+    label: "Improvement outcome review: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/improvement-outcome-review"]
+  - id: pt:contract/product-roadmap-improvement-to-project-management-roadmap-items
+    type: Document
+    label: "Product roadmap & improvement to Project management, roadmap items: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/product-roadmap-improvement-to-project-management-roadmap-items"]
+  - id: pt:contract/profit-participation-allocation-to-product-roadmap-improvement-r-d-fund
+    type: Document
+    label: "Profit participation allocation to Product roadmap & improvement, R&D fund: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/profit-participation-allocation-to-product-roadmap-improvement-r-d-fund"]
+  - id: pt:contract/r-d-fund-allocation
+    type: Document
+    label: "R&D fund allocation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/r-d-fund-allocation"]
+  - id: pt:contract/roadmap-item-handoff
+    type: Document
+    label: "Roadmap item handoff: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/roadmap-item-handoff"]
+  - id: pt:specification/channel-performance-analysis
+    type: Document
+    label: "Channel performance analysis (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/channel-performance-analysis"]
+  - id: pt:specification/feedback-loop-closure
+    type: Document
+    label: "Feedback loop closure (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/feedback-loop-closure"]
+  - id: pt:specification/marketing-effectiveness-analysis
+    type: Document
+    label: "Marketing effectiveness analysis (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/marketing-effectiveness-analysis"]
+  - id: pt:specification/product-p-l-review
+    type: Document
+    label: "Product P&L review (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/product-p-l-review"]
+  - id: pt:specification/recovery-exercising
+    type: Document
+    label: "Recovery exercising (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/recovery-exercising"]
+  - id: pt:contract/analytics-data-preparation
+    type: Document
+    label: "Analytics data preparation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/analytics-data-preparation"]
+  - id: pt:contract/feedback-loop-closure
+    type: Document
+    label: "Feedback loop closure: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/feedback-loop-closure"]
+  - id: pt:contract/marketing-effectiveness-analysis
+    type: Document
+    label: "Marketing effectiveness analysis: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/marketing-effectiveness-analysis"]
+  - id: pt:contract/product-p-l-review
+    type: Document
+    label: "Product P&L review: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/product-p-l-review"]
+  - id: pt:contract/recovery-exercising
+    type: Document
+    label: "Recovery exercising: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/recovery-exercising"]
+  - id: pt:specification/account-health-monitoring
+    type: Document
+    label: "Account health monitoring (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/account-health-monitoring"]
+  - id: pt:contract/account-health-monitoring
+    type: Document
+    label: "Account health monitoring: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/account-health-monitoring"]
+  - id: pt:contract/channel-performance-analysis
+    type: Document
+    label: "Channel performance analysis: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/channel-performance-analysis"]
 
 edges:
   - from: pt:domain/product-development
@@ -24045,3 +24309,207 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
+  - from: pt:subdomain/project-management
+    to: mgmt:contract/shared-services-management-to-project-management-mandatory-cross-team-changes-and-their-dates
+    type: documented_by
+  - from: pt:subdomain/sre
+    to: tech:contract/reliability-observability-practices-to-sre-observability-practices-tooling
+    type: documented_by
+  - from: pt:capability/analytics-data-preparation
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: pt:capability/analytics-data-preparation
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: pt:capability/analytics-data-preparation
+    to: pt:specification/analytics-data-preparation
+    type: documented_by
+  - from: pt:capability/architecture-and-framework-selection
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/architecture-and-framework-selection
+    to: pt:specification/architecture-and-framework-selection
+    type: documented_by
+  - from: pt:capability/backup-and-restore-operation
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: pt:capability/backup-and-restore-operation
+    to: bss:policy/emergency-access-not-held-in-identity-access-management
+    type: governed_by
+  - from: pt:capability/backup-and-restore-operation
+    to: pt:specification/backup-and-restore-operation
+    type: documented_by
+  - from: pt:capability/customer-dispute-referral
+    to: mgmt:policy/disputes-and-claims-handled-in-disputes-claims
+    type: governed_by
+  - from: pt:capability/customer-dispute-referral
+    to: bss:policy/who-may-request-a-legal-hold
+    type: governed_by
+  - from: pt:capability/customer-dispute-referral
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: pt:capability/customer-dispute-referral
+    to: pt:policy/team-keeps-its-customer-contract-register
+    type: governed_by
+  - from: pt:capability/customer-dispute-referral
+    to: pt:specification/customer-dispute-referral
+    type: documented_by
+  - from: pt:capability/customer-need-synthesis
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/customer-need-synthesis
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: pt:capability/customer-need-synthesis
+    to: pt:specification/customer-need-synthesis
+    type: documented_by
+  - from: pt:capability/feedback-collection-and-consolidation
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: pt:capability/feedback-collection-and-consolidation
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: pt:capability/feedback-collection-and-consolidation
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/feedback-collection-and-consolidation
+    to: pt:specification/feedback-collection-and-consolidation
+    type: documented_by
+  - from: pt:capability/improvement-outcome-review
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/improvement-outcome-review
+    to: pt:specification/improvement-outcome-review
+    type: documented_by
+  - from: pt:capability/r-d-fund-allocation
+    to: pt:policy/team-allocates-its-own-profit-participation
+    type: governed_by
+  - from: pt:capability/r-d-fund-allocation
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/r-d-fund-allocation
+    to: mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support
+    type: governed_by
+  - from: pt:capability/r-d-fund-allocation
+    to: pt:specification/r-d-fund-allocation
+    type: documented_by
+  - from: pt:capability/roadmap-item-handoff
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/roadmap-item-handoff
+    to: pt:specification/roadmap-item-handoff
+    type: documented_by
+  - from: pt:capability/architecture-and-framework-selection
+    to: pt:contract/architecture-and-framework-selection
+    type: documented_by
+  - from: pt:capability/backup-and-restore-operation
+    to: pt:contract/backup-and-restore-operation
+    type: documented_by
+  - from: pt:capability/customer-dispute-referral
+    to: pt:contract/customer-dispute-referral
+    type: documented_by
+  - from: pt:subdomain/customer-feedback-discovery
+    to: pt:contract/customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs
+    type: documented_by
+  - from: pt:subdomain/product-roadmap-improvement
+    to: pt:contract/customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs
+    type: documented_by
+  - from: pt:capability/customer-need-synthesis
+    to: pt:contract/customer-need-synthesis
+    type: documented_by
+  - from: pt:capability/feedback-collection-and-consolidation
+    to: pt:contract/feedback-collection-and-consolidation
+    type: documented_by
+  - from: pt:capability/improvement-outcome-review
+    to: pt:contract/improvement-outcome-review
+    type: documented_by
+  - from: pt:subdomain/product-roadmap-improvement
+    to: pt:contract/product-roadmap-improvement-to-project-management-roadmap-items
+    type: documented_by
+  - from: pt:subdomain/project-management
+    to: pt:contract/product-roadmap-improvement-to-project-management-roadmap-items
+    type: documented_by
+  - from: pt:subdomain/profit-participation-allocation
+    to: pt:contract/profit-participation-allocation-to-product-roadmap-improvement-r-d-fund
+    type: documented_by
+  - from: pt:subdomain/product-roadmap-improvement
+    to: pt:contract/profit-participation-allocation-to-product-roadmap-improvement-r-d-fund
+    type: documented_by
+  - from: pt:capability/r-d-fund-allocation
+    to: pt:contract/r-d-fund-allocation
+    type: documented_by
+  - from: pt:capability/roadmap-item-handoff
+    to: pt:contract/roadmap-item-handoff
+    type: documented_by
+  - from: pt:capability/channel-performance-analysis
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: pt:capability/channel-performance-analysis
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: pt:capability/channel-performance-analysis
+    to: pt:specification/channel-performance-analysis
+    type: documented_by
+  - from: pt:capability/feedback-loop-closure
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/feedback-loop-closure
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: pt:capability/feedback-loop-closure
+    to: pt:specification/feedback-loop-closure
+    type: documented_by
+  - from: pt:capability/marketing-effectiveness-analysis
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: pt:capability/marketing-effectiveness-analysis
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: pt:capability/marketing-effectiveness-analysis
+    to: pt:specification/marketing-effectiveness-analysis
+    type: documented_by
+  - from: pt:capability/product-p-l-review
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/product-p-l-review
+    to: bss:policy/financial-advice-is-advisory
+    type: governed_by
+  - from: pt:capability/product-p-l-review
+    to: pt:specification/product-p-l-review
+    type: documented_by
+  - from: pt:capability/recovery-exercising
+    to: pt:specification/recovery-exercising
+    type: documented_by
+  - from: pt:capability/analytics-data-preparation
+    to: pt:contract/analytics-data-preparation
+    type: documented_by
+  - from: pt:capability/feedback-loop-closure
+    to: pt:contract/feedback-loop-closure
+    type: documented_by
+  - from: pt:capability/marketing-effectiveness-analysis
+    to: pt:contract/marketing-effectiveness-analysis
+    type: documented_by
+  - from: pt:capability/product-p-l-review
+    to: pt:contract/product-p-l-review
+    type: documented_by
+  - from: pt:capability/recovery-exercising
+    to: pt:contract/recovery-exercising
+    type: documented_by
+  - from: pt:capability/account-health-monitoring
+    to: pt:policy/subscription-fees-by-card-on-file-or-prepayment
+    type: governed_by
+  - from: pt:capability/account-health-monitoring
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: pt:capability/account-health-monitoring
+    to: pt:specification/account-health-monitoring
+    type: documented_by
+  - from: pt:capability/account-health-monitoring
+    to: pt:contract/account-health-monitoring
+    type: documented_by
+  - from: pt:capability/channel-performance-analysis
+    to: pt:contract/channel-performance-analysis
+    type: documented_by
+  - from: pt:subdomain/sre
+    to: bss:contract/security-operations-incident-response-to-sre-incident-handling
+    type: documented_by

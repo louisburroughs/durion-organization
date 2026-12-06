@@ -24,6 +24,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Capital allocation](capital-allocation.md) | Allocates capital across the product portfolio and sets the funding envelope for each product and team. | draft |
 | [Cash flow and treasury management](cash-flow-and-treasury-management.md) | Forecasts and manages the corporation's cash position, tracking the plan against receipts and actuals. | draft |
 | [Central revenue collection](central-revenue-collection.md) | Collects all product revenue centrally and attributes it to the team that earned it. | draft |
+| [Certification and external audits](certification-and-external-audits.md) | Works with standards and certification bodies on the certifications Durion seeks or holds, and on the audits that maintain them. | draft |
 | [Code of conduct stewardship](code-of-conduct-stewardship.md) | Sets and maintains the code of conduct that every team applies. | draft |
 | [Collective separation measures](collective-separation-measures.md) | Plans and carries out the measures needed when many people leave at once, including the notices and consultation that apply. | draft |
 | [Consensus decision-making (common)](common-consensus-decision-making.md) | The team reaches a decision by consensus, never by voting. | draft |
@@ -71,8 +72,10 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Financial fraud investigation](financial-fraud-investigation.md) | Investigates suspected financial fraud, establishes the facts and the loss, and reports the findings to those who must act on them. | draft |
 | [Financial statement preparation](financial-statement-preparation.md) | Produces the company's financial statements and supports their audit by external auditors. | draft |
 | [Fixed-asset accounting](fixed-asset-accounting.md) | Keeps the financial register of the corporation's assets and records their acquisition, depreciation, capitalisation and disposal in the books. | draft |
+| [Fraud-prevention strategy](fraud-prevention-strategy.md) | Sets and keeps current the corporation's strategy for preventing financial fraud, which is operated in Finance through its fraud controls. | draft |
 | [Funding envelope accounting](funding-envelope-accounting.md) | Tracks each product's and team's spending and results against its funding envelope in the books, giving capital planning and investor reporting the use of capital and returns. | draft |
 | [Government inquiry response](government-inquiry-response.md) | Leads the corporation's response to any government inquiry or audit as its single point of contact, gathering facts and records from the subdomain that knows the subject and requesting a legal hold directly from Records management &... | draft |
+| [Health and safety obligation tracking](health-and-safety-obligation-tracking.md) | Tracks the workplace health and safety obligations that apply to the corporation and makes the reporting they require, from what is recorded day to day in Organizational well-being. | draft |
 | [Hiring procedures](hiring-procedures.md) | Defines and publishes the hiring procedures every team follows when it selects and hires its own members. | draft |
 | [HR/payroll system configuration](hr-payroll-system-configuration.md) | Owns the configuration and the data of the corporation's HR/payroll system, on the platform administered in Workplace technology & support. | draft |
 | [Insurance programme management](insurance-programme-management.md) | Arranges and maintains the corporation's insurance coverage with insurers, including claims and insurers' risk surveys. | draft |
@@ -87,6 +90,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Joiner and leaver setup](joiner-and-leaver-setup.md) | Equipping new people with devices and software when they join, and recovering devices and closing accounts when they leave. | draft |
 | [Lawsuit and claim intake](lawsuit-and-claim-intake.md) | Receives lawsuits, claims and legal demands made against the corporation, and the claims the corporation has against others, records them, requests a legal hold directly from Records management & retention and starts their handling. | draft |
 | [Leave administration](leave-administration.md) | Records leave requested, taken and remaining for each employee, administers the leave in a long absence, and applies it to pay and benefits. | draft |
+| [Mandatory cross-team change coordination](mandatory-cross-team-change-coordination.md) | Declares a change that every Product Team must make by a fixed date as mandatory, and tracks each team's progress to that date. | draft |
 | [Market intelligence gathering](market-intelligence-gathering.md) | Collects and interprets market intelligence from industry analysts, associations and key accounts to inform strategy. | draft |
 | [Member departure handover](member-departure-handover.md) | Reallocating a departing or long-absent Management Team member's responsibilities, planning cover for a long absence, and handing over the knowledge and open commitments that go with them. | draft |
 | [Member resignation intake](member-resignation-intake.md) | Receiving a Management Team member's resignation and passing it to Employment & separation, where the employment side is handled. | draft |
