@@ -1,0 +1,104 @@
+---
+id: bss:catalog/contract/marketing-compliance-guidance
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: bss:capability/marketing-compliance-guidance
+graph_nodes: [bss:capability/marketing-compliance-guidance]
+sources: [bss:catalog/capability/marketing-compliance-guidance, bss:catalog/specification/marketing-compliance-guidance, bss:catalog/policy/marketing-and-analytics-methods-and-training-only, bss:catalog/policy/privacy-requirements-published-once-for-every-team, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/contract/legal-constraint-explanation, bss:catalog/contract/privacy-requirements-publication, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md]
+---
+
+# Marketing compliance guidance: capability contract
+
+Promises Product Teams and the Management Team that the shared marketing methods and templates carry the advertising, consent and privacy constraints Legal has explained and Privacy & data protection has published, each built in only with the Marketing methods steward's approval, so that their own marketing starts from a compliant pattern. It sits in Marketing methods & training. It states no law of its own and approves no team's marketing.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| Drafted or published method or template | The marketing method or template the constraints are built into | Marketing methods & training (Marketing method library, Marketing template provision, Market and competitor research methods; same subdomain) | no | always |
+| Explained legal constraints for marketing | Which advertising and marketing-consent constraints apply, and why, as Legal explained them | Regulatory & compliance advisory (`bss:capability/legal-constraint-explanation`). Open: no context-map row carries it to this subdomain (entry, open question 1) | no | when legal constraints are built in |
+| Published privacy requirements | The privacy requirements that bear on marketing, as published | Privacy & data protection (`bss:capability/privacy-requirements-publication`). Open: no section-1 row carries them to this subdomain (entry, open question 1) | no | when privacy constraints are built in |
+| Changed marketing obligations | That an advertising, consent or privacy obligation affecting marketing has changed, with Legal's explanation | Regulatory & compliance advisory; the Management Team's obligations register (`bss:journey/marketing-rule-change-update`, stage 1). Open: no row (entry, open question 6) | no | after a change in marketing rules |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| Constraints proposed for a method or template | The constraints drafted into a method or template, with the explanation or published requirement each rests on | Marketing methods steward | no |
+| Method or template with approved constraints | A method or template carrying the approved constraints, ready for publication | Marketing methods & training (Marketing method library; Marketing template provision) | no |
+| Affected methods and templates | Which published methods and templates carry a constraint that changed | Marketing methods steward. Open: no register links them to obligations (entry, open question 4) | no |
+
+## Preconditions
+
+1. One of the entry's starting events has occurred and the method or template exists in Marketing methods & training (entry, "Starts when").
+2. For legal constraints: Regulatory & compliance advisory has explained the constraints that apply (scenario "Constraints explained by Legal are built into a method or template"; graph `relates_to`, "source of the legal constraints").
+3. For privacy constraints: Privacy & data protection has published the requirements (scenario "Privacy requirements are carried as published"; `bss:catalog/policy/privacy-requirements-published-once-for-every-team`, point 3).
+4. For building in or updating: the Marketing methods steward has approved the constraints (scenarios "Constraints explained by Legal are built into a method or template" and "Affected methods and templates are updated after a change in marketing rules"; graph mode, candidate).
+5. For an update after a change: the change has been identified and Legal has explained the changed obligations (scenario "Affected methods and templates are updated after a change in marketing rules"; `bss:journey/marketing-rule-change-update`, stage 1 before stages 2 and 3).
+
+## Guarantees
+
+1. Once approved, the method or template carries the constraints Legal explained, and states no legal constraint Legal has not explained (scenario "Constraints explained by Legal are built into a method or template").
+2. Published privacy requirements are carried as they are; Marketing methods & training keeps no version of its own (scenario "Privacy requirements are carried as published").
+3. Constraints that are not approved are never carried into what teams pick up; the method or template stays as last approved (scenario "Constraints that are not approved are not carried into a published method or template").
+4. Business Support approves none of a team's own marketing; the team starts from the constraints already in the methods and templates and the marketing stays its own (scenario "A team's own marketing is not approved by Business Support").
+5. After a change in marketing rules, an affected method or template carries the changed constraints once the update is approved, and stays as last approved until then (scenario "Affected methods and templates are updated after a change in marketing rules").
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| Legal constraints are to be built in and Regulatory & compliance advisory has explained none for the matter | `bss.not-ready.marketing-constraints-not-explained` | Nothing is built in on a guess | Asks Regulatory & compliance advisory for the explanation, then starts again |
+| Privacy constraints are to be built in and no published privacy requirement covers the matter | `bss.not-found.no-privacy-requirement-published` | Nothing is stated as a privacy requirement | Raises the need with the Privacy officer |
+| Built-in constraints are relied on and the Marketing methods steward has not approved them | `bss.not-ready.marketing-constraints-not-approved` | The method or template stays as last approved | Takes the constraints to approval |
+| The Marketing methods steward declines the proposed constraints | `bss.declined.marketing-constraints-not-accepted` | The proposal does not stand; what was published stays | Changes the proposal and proposes it again |
+| Business Support is asked to approve or check a team's own campaign or material | `bss.declined.team-marketing-not-approved-by-business-support` | The team's marketing stays its own; the methods and templates are unchanged | Produces its material from the methods and templates; for a plan it wants to know is legally possible, may ask Regulatory & compliance advisory for compliant-path design |
+| Business Support is asked to produce a team's marketing | `bss.declined.marketing-and-analysis-stay-with-team` | The team still holds the methods and templates | Produces its own marketing with them |
+| Legal constraints or a changed obligation are to reach Marketing methods & training and no context-map row carries them | `bss.undecided.obligation-view-handover-message` | Nothing is built in on an assumed route | Stops and raises the open question (entry, open questions 1 and 6) |
+| Privacy requirements are to reach Marketing methods & training and no context-map row carries them | `bss.undecided.privacy-requirements-handover-message` | Nothing is built in on an assumed route | Stops and raises the open question (entry, open question 1) |
+| The affected methods and templates are to be found after a change and no register links them to obligations | `bss.undecided.marketing-obligations-register` | No method or template is marked affected on a guess | Stops and raises the open question (entry, open question 4) |
+| Teams using an updated method or template are to be told | `bss.undecided.template-update-notice-to-teams` | The update stands; no notice is sent on an assumed route | Stops and raises the open question (entry, open question 5) |
+| A method or template is to be published without passing this stage | `bss.undecided.method-check-before-publication` | Nothing is published on a guess | Stops and raises the open question (entry, open question 2) |
+| A constraint depends on the US state, or on whether Canada is in scope, and the jurisdictions are not recorded | `bss.undecided.marketing-rule-jurisdictions` | The constraint names the open point; no state or country is chosen | Stops and raises the open question (entry, open question 7) |
+
+## Rules enforced
+
+- `bss:catalog/policy/privacy-requirements-published-once-for-every-team`: precondition 3, guarantee 2, error `bss.not-found.no-privacy-requirement-published`.
+- `bss:catalog/policy/legal-advice-from-third-party-expert-service`: precondition 2 (the legal constraints come through Legal, where the advice is given); error `bss.not-ready.marketing-constraints-not-explained`.
+- `bss:catalog/policy/marketing-and-analytics-methods-and-training-only`: guarantee 4, errors `bss.declined.team-marketing-not-approved-by-business-support` and `bss.declined.marketing-and-analysis-stay-with-team`.
+- Guarantee 4 also rests on the Business Support context map, design principle 2 ("Enable, don't gate"); no policy entry states it yet.
+
+## Related capabilities
+
+Edges within `bss:journey/marketing-method-lifecycle`.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `bss:capability/marketing-template-provision` | precedes | `bss:capability/marketing-compliance-guidance` | Stage 2 (drafting) before stage 3 |
+| `bss:capability/marketing-compliance-guidance` | parallel_with | `bss:capability/legal-constraint-explanation` | Both at stage 3. The explanation is the source of the legal constraints (precondition 2), but not `requires`: no context-map row carries it to this subdomain |
+| `bss:capability/marketing-compliance-guidance` | parallel_with | `bss:capability/privacy-requirements-publication` | Both at stage 3. The published requirements are the source of the privacy constraints (precondition 3), but not `requires`: no section-1 row carries them to this subdomain |
+| `bss:capability/marketing-compliance-guidance` | precedes | `mgmt:capability/brand-usage-rules` | Stage 3 before stage 4; order only |
+| `bss:capability/marketing-compliance-guidance` | precedes | `bss:capability/marketing-method-library` | Stage 3 before publication in the library (stage 5). Not `requires`: whether this stage is a condition of publication is open (entry, open question 2) |
+| `bss:capability/marketing-compliance-guidance` | precedes | `pt:capability/marketing-materials-production` | Stage 3 before use by teams (stage 6). In `pt:journey/marketing-campaign` both sit at stage 3 (entry, open question 8) |
+
+## Links
+
+- Capability entry: [`../capabilities/marketing-compliance-guidance.md`](../capabilities/marketing-compliance-guidance.md)
+- Specification: [`../specifications/marketing-compliance-guidance.feature`](../specifications/marketing-compliance-guidance.feature)
+- Rules: [`../policies/privacy-requirements-published-once-for-every-team.md`](../policies/privacy-requirements-published-once-for-every-team.md); [`../policies/legal-advice-from-third-party-expert-service.md`](../policies/legal-advice-from-third-party-expert-service.md); [`../policies/marketing-and-analytics-methods-and-training-only.md`](../policies/marketing-and-analytics-methods-and-training-only.md)
+- Decisions: Business Support domain map, Scope decisions, "Marketing and business analytics".
+- Cross-domain contracts it relies on: none. No context-map row carries the legal constraints or the privacy requirements to Marketing methods & training, so none could be written.
+
+## Open questions
+
+1. How the legal constraints and the privacy requirements reach this subdomain (entry, open question 1).
+2. Whether this stage is a condition of publication (entry, open question 2).
+3. Whether the Regulatory advisor or the Privacy officer must also confirm what was built in (entry, open question 3).
+4. The missing register linking methods and templates to obligations (entry, open question 4).
+5. How teams using an updated method or template are told (entry, open question 5).
+6. How a changed marketing obligation reaches this subdomain (entry, open question 6).
+7. Which US states, and whether Canada, the constraints must cover (entry, open question 7).
+8. Who checks a team's own campaign material (entry, open question 8; Product Team side).

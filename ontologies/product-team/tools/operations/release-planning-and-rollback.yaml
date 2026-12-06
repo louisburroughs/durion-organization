@@ -1,0 +1,334 @@
+# Tool design for the capability "Release planning and rollback". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/release-planning-and-rollback, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here deploys a release, refers an incident to the
+# Management Team, or tells customers themselves what a release changes.
+
+id: "pt:tools/operations/release-planning-and-rollback"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/release-planning-and-rollback"
+contract: "pt:catalog/contract/release-planning-and-rollback"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/release-planning-and-rollback/propose-release-plan"
+    purpose: "Draft a plan for a release: its deployment risk weighed and its way back prepared."
+    kind: command
+    when_to_use: >-
+      Use it when Product engineering has passed a release to DevOps. The
+      plan does not stand, and the release is not ready for Release
+      deployment, until the Delivery engineer accepts its deployment risk.
+    when_not_to_use: >-
+      It deploys nothing; deployment is Release deployment's.
+    inputs:
+      - fact: "A release"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Content and risk assessment"
+        from: "pt:role/product-engineer"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Roll-back readiness"
+        from: "pt:role/site-reliability-engineer"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The planned work the release carries"
+        from: "pt:subdomain/project-management"
+        personal_data: false
+        required: open
+        note: "No context-map row links Project management with DevOps."
+    outputs:
+      - fact: "The drafted release plan, awaiting acceptance of its deployment risk"
+        to: "pt:role/delivery-engineer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.release-not-found"
+      - "pt.undecided.release-approval-not-defined"
+    permission: "pt:permission/release-planning-and-rollback/propose-release-plan"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+        - "pt:role/product-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "The release plan and its deployment risk."
+    open: true
+    open_note: "Contract open question 2: how a higher-risk release is agreed; open question 4: planned work has no row."
+
+  - id: "pt:operation/release-planning-and-rollback/approve-release-plan"
+    purpose: "Accept a release plan's deployment risk, so that the release is ready for Release deployment."
+    kind: command
+    when_to_use: >-
+      Use it when the Delivery engineer has read the plan, its weighed risk
+      and its way back, and accepts the risk.
+    when_not_to_use: >-
+      Never called by an AI agent. It deploys nothing.
+    inputs:
+      - fact: "The drafted release plan, awaiting acceptance of its deployment risk"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The acceptance of the deployment risk"
+        from: "pt:role/delivery-engineer"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The release plan"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 7]
+    errors:
+      - "pt.not-ready.release-risk-not-accepted"
+      - "pt.not-found.release-plan-not-found"
+      - "pt.undecided.release-approval-not-defined"
+    permission: "pt:permission/release-planning-and-rollback/approve-release-plan"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "The release plan's deployment risk."
+    open: true
+    open_note: "Contract open question 2: whether this acceptance is the approval for deployment Release deployment needs."
+
+  - id: "pt:operation/release-planning-and-rollback/decline-release-plan"
+    purpose: "Decline a release plan, so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when the Delivery engineer does not accept the plan's deployment
+      risk.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not roll back a deployed release.
+    inputs:
+      - fact: "The drafted release plan, awaiting acceptance of its deployment risk"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the plan does not stand"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "pt.declined.release-plan-not-accepted"
+      - "pt.not-found.release-plan-not-found"
+    permission: "pt:permission/release-planning-and-rollback/decline-release-plan"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "That the plan is declined."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/release-planning-and-rollback/propose-roll-back"
+    purpose: "Draft the roll-back of a release to its prepared way back, when it has failed or a product incident calls for it."
+    kind: command
+    when_to_use: >-
+      Use it when a deployed release has failed, or when Incident response
+      calls for a release to be taken back while a product incident is
+      handled. Nothing is rolled back until the roll-back is approved.
+    when_not_to_use: >-
+      Not for a release with no prepared way back; that failure is handled
+      through Incident response. It refers no incident to the Management Team.
+    inputs:
+      - fact: "A failed release"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: conditional
+        note: "When a deployed release has failed."
+      - fact: "A call for a roll-back during an incident"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: conditional
+        note: "From Incident response, during a product incident."
+      - fact: "The release plan"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: "Holds the prepared way back."
+    outputs:
+      - fact: "The drafted roll-back, awaiting approval"
+        to: "open"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [3, 4]
+    errors:
+      - "pt.not-ready.no-way-back-prepared"
+      - "pt.not-found.release-not-found"
+      - "pt.undecided.failed-deployment-state"
+      - "pt.undecided.roll-back-decision-in-incident"
+    permission: "pt:permission/release-planning-and-rollback/propose-roll-back"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/incident-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "That the release is rolled back to its prepared way back."
+    open: true
+    open_note: "Contract open question 1: during an incident the approver may be the Incident coordinator; the Delivery engineer is named here only as the owning role."
+
+  - id: "pt:operation/release-planning-and-rollback/approve-roll-back"
+    purpose: "Approve a drafted roll-back, so that production returns to the version the way back leads to."
+    kind: command
+    when_to_use: >-
+      Use it when the drafted roll-back has been read and is accepted. The
+      Site reliability engineer then checks production health.
+    when_not_to_use: >-
+      Never called by an AI agent. During a product incident, do not use it
+      until it is decided who approves a roll-back.
+    inputs:
+      - fact: "The drafted roll-back, awaiting approval"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The approval of a roll-back"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "The Incident coordinator or the Delivery engineer during an incident; not recorded."
+    outputs:
+      - fact: "The roll-back"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: [3, 4]
+    guarantees: [3, 4]
+    errors:
+      - "pt.not-ready.roll-back-not-approved"
+      - "pt.undecided.roll-back-decision-in-incident"
+      - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
+    permission: "pt:permission/release-planning-and-rollback/approve-roll-back"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+        - "pt:role/incident-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "The roll-back of the release."
+    open: true
+    open_note: "Contract open question 1: who approves a roll-back during a product incident."
+
+  - id: "pt:operation/release-planning-and-rollback/issue-release-notice"
+    purpose: "Tell Customer support what a release changes before it goes to production."
+    kind: command
+    when_to_use: >-
+      Use it once a release plan stands and before the release is deployed.
+      The drafted notice goes out only once the Delivery engineer approves it.
+    when_not_to_use: >-
+      It tells customers themselves nothing; no capability covers that yet.
+    inputs:
+      - fact: "The release plan"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Notice of what a release changes"
+        to: "pt:subdomain/customer-support"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [5]
+    errors:
+      - "pt.not-ready.release-risk-not-accepted"
+      - "pt.undecided.release-notice-to-customers"
+      - "pt.undecided.release-notice-handover-not-agreed"
+    permission: "pt:permission/release-planning-and-rollback/issue-release-notice"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "The notice of what the release changes."
+    open: true
+    open_note: "Contract open questions 3 and 4: notice to customers themselves; no context-map row from DevOps to Customer support."
+
+  - id: "pt:operation/release-planning-and-rollback/read-release-plans"
+    purpose: "Read release plans, their accepted risk, their way back and any roll-back."
+    kind: query
+    when_to_use: >-
+      Use it to see what is ready for Release deployment, which way back a
+      release has, and what was rolled back during an incident.
+    when_not_to_use: >-
+      It changes nothing.
+    inputs:
+      - fact: "The product or release asked about"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Release plans and roll-backs, with their state"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2, 3]
+    errors:
+      - "pt.not-found.release-plan-not-found"
+    permission: "pt:permission/release-planning-and-rollback/read-release-plans"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+        - "pt:role/product-engineer"
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/incident-coordinator"
+        - "pt:role/support-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: notice of a release to Customer support crosses a domain boundary with no context-map row and no cross-domain contract."
+  - "Who approves a roll-back during a product incident is open (contract open question 1); the Delivery engineer is named as approver only as the owning role."
+  - "Whether accepting the deployment risk is the approval for deployment that Release deployment needs is open (contract open question 2)."

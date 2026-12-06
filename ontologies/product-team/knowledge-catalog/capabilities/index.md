@@ -12,11 +12,13 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Approved knowledge publishing](approved-knowledge-publishing.md) | Making the approved catalog available as the product's published language for support, marketing and customer education. | draft |
 | [Architecture and framework selection](architecture-and-framework-selection.md) | Choosing and recording the product's architectures and frameworks within the approved standards, and asking for an exception to a standard where the team needs one. | draft |
 | [Authorized venture handover](authorized-venture-handover.md) | Passes the proposal, the drafted ontology and what the proposing team learned to whoever takes up the venture once the Management Team has authorized it, including the first members it forms for a new Product Team. | draft |
+| [Automated testing](automated-testing.md) | Testing the product against its contracts and catalog rules before release (graph description). | draft |
 | [Backup and restore operation](backup-and-restore-operation.md) | Backing up the product's production data and configuration and restoring them when needed, including after customer data is lost or corrupted, to the approved backup and recovery requirements. | draft |
 | [Billing integration operation](billing-integration-operation.md) | Embedding the standard billing service in the product and keeping the integration running. | draft |
 | [Billing service configuration (Product Team)](billing-service-configuration.md) | Keeps plans and prices correctly set up in the standard billing service embedded in the product. | draft |
 | [Bonus structure design](bonus-structure-design.md) | Setting the team's bonus structure within corporate rules and sending the resulting bonus allocations to be paid. | draft |
 | [Budget tracking and variance](budget-tracking-and-variance.md) | Comparing actual spend and revenue with the budget, including the expense and company-card spend reported back from Payables and the cost of service credits and refunds, and flagging variances for the team to decide on. | draft |
+| [Campaign management](campaign-management.md) | Plans, runs and reviews the team's campaigns through marketing channels and agencies. | draft |
 | [Capacity and cost planning](capacity-and-cost-planning.md) | Forecasting production load, planning the infrastructure capacity to meet it and tracking what that capacity costs. | draft |
 | [Catalog version history](catalog-version-history.md) | Keeping the history of approved meaning so that the team can establish which version of a term or rule was in force at a given time and who approved it. | draft |
 | [Change impact tracing](change-impact-tracing.md) | Tracing what a change of meaning affects across contracts, code, help content and positioning. | draft |
@@ -93,6 +95,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [R&D fund allocation](r-d-fund-allocation.md) | Committing part of the team's profit share to research and development for the product. | draft |
 | [Recovery exercising](recovery-exercising.md) | Rehearsing the product's recovery from backup and from loss of service, and recording whether it met the approved requirements. | draft |
 | [Release deployment](release-deployment.md) | Deploying the product's releases to production. | draft |
+| [Release planning and rollback](release-planning-and-rollback.md) | Planning each release, weighing its deployment risk, preparing the way back and telling those affected what is changing. | draft |
 | [Reliability monitoring](reliability-monitoring.md) | Observing the running product and tracking its reliability against the team's own targets and the service levels promised to customers. | draft |
 | [Renewal management](renewal-management.md) | Preparing and carrying out customer renewals, including the renewal conversation and review with the customer. | draft |
 | [Responsibility allocation](responsibility-allocation.md) | Allocating the team's responsibilities among its members and surfacing gaps, overlaps and responsibilities held by one member only. | draft |

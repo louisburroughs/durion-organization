@@ -17,8 +17,8 @@ contract: "bss:catalog/contract/security-monitoring"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a security monitoring and vulnerability tracking application."
 
 operations:
   - id: "bss:operation/security-monitoring/record-security-alert"

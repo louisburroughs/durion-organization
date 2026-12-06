@@ -1,0 +1,249 @@
+# Tool design for the capability "Learning effectiveness review". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/learning-effectiveness-review, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/mentoring-and-skill-growth, stage 4 (one member's progress), and the capability
+# contract only. Kept visible: an AI agent may prepare a comparison in a session a person is driving;
+# the Capability assessor judges; an adjustment takes effect only once approved (secondary mode). Nothing
+# said in Business Support coaching is read, and nothing here revises a plan, makes a pairing or touches
+# employment.
+
+id: "tech:tools/operations/learning-effectiveness-review"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/learning-effectiveness-review"
+contract: "tech:catalog/contract/learning-effectiveness-review"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/learning-effectiveness-review/check-progress-against-plan"
+    purpose: "Prepare a comparison of a member's evidence of growth with the agreed development plan, for the Capability assessor to judge."
+    kind: query
+    when_to_use: >-
+      Use it at the check of progress against the plan, when the member has an agreed plan and the
+      Mentor has given evidence of growth. An AI agent may prepare it in a session a person is driving.
+    when_not_to_use: >-
+      The comparison is not a progress finding; use record-progress-finding once the Capability assessor
+      has judged. It never reads what was said in Business Support coaching.
+    inputs:
+      - fact: "The development plan"
+        from: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: true
+        required: always
+      - fact: "Evidence of growth"
+        from: "tech:role/mentor"
+        personal_data: true
+        required: always
+      - fact: "The assessment"
+        from: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: true
+        required: conditional
+        note: "When one has been recorded; whether a periodic assessment is part of the check is open (contract open question 3)."
+      - fact: "Evidence from training"
+        from: "tech:subdomain/mentoring-skill-growth"
+        personal_data: true
+        required: open
+        note: "Open (contract input table)."
+    outputs:
+      - fact: "A prepared comparison, awaiting judgement"
+        to: "tech:role/capability-assessor"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 5]
+    errors:
+      - "tech.not-ready.development-plan-not-agreed"
+      - "tech.not-ready.mentoring-evidence-not-given"
+      - "tech.not-permitted.coaching-content-not-used"
+      - "tech.undecided.progress-review-measure-not-defined"
+    permission: "tech:permission/learning-effectiveness-review/check-progress-against-plan"
+    callers:
+      roles:
+        - "tech:role/capability-assessor"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What counts as showing the planned growth and when a check is due are open (contract open question 2)."
+
+  - id: "tech:operation/learning-effectiveness-review/record-progress-finding"
+    purpose: "Record the Capability assessor's finding of whether the member is showing the growth set out in the plan."
+    kind: command
+    when_to_use: >-
+      Use it when the Capability assessor has judged the comparison, after any confidential conversation
+      with the member and the Mentor about why growth stalled.
+    when_not_to_use: >-
+      Do not use it to record a comparison nobody has judged, or anything said in Business Support
+      coaching. It revises no plan, makes no pairing, gives no readiness finding and changes no employment.
+    inputs:
+      - fact: "A prepared comparison, awaiting judgement"
+        from: "tech:subdomain/mentoring-skill-growth"
+        personal_data: true
+        required: always
+      - fact: "The Capability assessor's judgement"
+        from: "tech:role/capability-assessor"
+        personal_data: true
+        required: always
+      - fact: "Why growth stalled"
+        from: "tech:role/capability-assessor"
+        personal_data: true
+        required: open
+        note: "Open: what may be recorded of confidential conversations (contract open question 4)."
+    outputs:
+      - fact: "The progress finding"
+        to: "tech:role/mentor"
+        personal_data: true
+      - fact: "The progress finding"
+        to: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 4, 5, 6]
+    errors:
+      - "tech.not-ready.progress-not-judged-by-assessor"
+      - "tech.not-permitted.coaching-content-not-used"
+      - "tech.undecided.stalled-growth-record-not-defined"
+      - "tech.declined.outside-learning-effectiveness-review"
+      - "tech.withdrawn.person-left-during-development"
+    permission: "tech:permission/learning-effectiveness-review/record-progress-finding"
+    callers:
+      roles:
+        - "tech:role/capability-assessor"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What is recorded of why growth stalled, and what follows a disputed finding, are open (contract open questions 4 and 5)."
+
+  - id: "tech:operation/learning-effectiveness-review/propose-adjustment"
+    purpose: "Propose a change to a member's learning approach where the progress finding shows growth falls short."
+    kind: command
+    when_to_use: >-
+      Use it when a recorded finding shows the member is not showing the planned growth: a change to the
+      mentoring approach, the choice of experiments, the pairing, training or a revision of the plan.
+    when_not_to_use: >-
+      Nothing changes until the adjustment is approved. It does not itself revise the plan or make a
+      pairing; those are done in Development planning and Mentor matching.
+    inputs:
+      - fact: "The progress finding"
+        from: "tech:subdomain/mentoring-skill-growth"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "A proposed adjustment, awaiting approval"
+        to: "tech:role/talent-pathway-steward"
+        personal_data: true
+    preconditions: [4]
+    guarantees: [3, 4, 6]
+    errors:
+      - "tech.not-ready.progress-finding-not-recorded"
+      - "tech.declined.outside-learning-effectiveness-review"
+      - "tech.withdrawn.person-left-during-development"
+    permission: "tech:permission/learning-effectiveness-review/propose-adjustment"
+    callers:
+      roles:
+        - "tech:role/capability-assessor"
+        - "tech:role/mentor"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/talent-pathway-steward"
+      moment: before_effect
+      what_is_approved: "The change to the member's learning approach, before it takes effect."
+    open: true
+    open_note: "Who approves an adjustment is open (contract open question 1); the Talent pathway steward is named from the graph's contributing edge."
+
+  - id: "tech:operation/learning-effectiveness-review/approve-adjustment"
+    purpose: "Approve, or decline, a proposed adjustment to a member's learning approach."
+    kind: command
+    when_to_use: >-
+      Use it when an adjustment has been proposed on a finding that growth falls short. Declining leaves
+      the learning approach as it was.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves no development plan and no pairing on their own terms, and
+      no change of employment, role or pay.
+    inputs:
+      - fact: "A proposed adjustment, awaiting approval"
+        from: "tech:subdomain/mentoring-skill-growth"
+        personal_data: true
+        required: always
+      - fact: "Approval of an adjustment"
+        from: "tech:role/talent-pathway-steward"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The approved adjustment"
+        to: "tech:role/mentor"
+        personal_data: true
+      - fact: "The approved adjustment"
+        to: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: true
+    preconditions: [4]
+    guarantees: [3, 4, 6]
+    errors:
+      - "tech.not-ready.progress-finding-not-recorded"
+      - "tech.not-ready.adjustment-not-approved"
+      - "tech.declined.adjustment-not-accepted"
+      - "tech.withdrawn.person-left-during-development"
+    permission: "tech:permission/learning-effectiveness-review/approve-adjustment"
+    callers:
+      roles:
+        - "tech:role/talent-pathway-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/talent-pathway-steward"
+      moment: before_effect
+      what_is_approved: "The change to the member's learning approach, before it takes effect."
+    open: true
+    open_note: "Contract open question 1: whether the Talent pathway steward, the Capability assessor or neither approves."
+
+  - id: "tech:operation/learning-effectiveness-review/read-progress-finding"
+    purpose: "Read a member's progress finding and any approved adjustment."
+    kind: query
+    when_to_use: >-
+      Use it to prepare a revision of the plan, to adjust mentoring, or to see whether a member is
+      showing the planned growth.
+    when_not_to_use: >-
+      A comparison nobody has judged is never returned as a finding. It gives no readiness finding.
+    inputs:
+      - fact: "Whose progress is asked about"
+        from: "tech:subdomain/mentoring-skill-growth"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The progress finding"
+        to: "tech:role/mentor"
+        personal_data: true
+      - fact: "The approved adjustment"
+        to: "tech:role/mentor"
+        personal_data: true
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "tech.not-found.no-progress-finding"
+      - "tech.not-ready.progress-not-judged-by-assessor"
+    permission: "tech:permission/learning-effectiveness-review/read-progress-finding"
+    callers:
+      roles:
+        - "tech:role/capability-assessor"
+        - "tech:role/mentor"
+        - "tech:role/talent-pathway-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who else may read a finding, and for how long it is kept, is open (contract open question 4)."
+
+events: []
+
+open_questions:
+  - "No event is defined: every input and output stays inside Talent Development, whose subdomains may share a model."
+  - "The review across members (talent practice review and other journeys) has no operation."
+  - "No role exists in a graph for the member in development, so the member's part is an input fact with no caller."
+  - "No review of the personal-data flags by Data Management & Security has been done."

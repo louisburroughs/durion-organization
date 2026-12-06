@@ -1,0 +1,306 @@
+# Tool design for the capability "Campaign management". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/campaign-management, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: nothing is sent or spent before the plan and its spend are
+# approved, and a running campaign never spends beyond the approved spend.
+# No operation here places an order with an agency: that is Purchasing &
+# outside services.
+
+id: "pt:tools/operations/campaign-management"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/campaign-management"
+contract: "pt:catalog/contract/campaign-management"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/campaign-management/propose-campaign-plan"
+    purpose: "Prepare a campaign plan: its goals, channels, materials and spend."
+    kind: command
+    when_to_use: >-
+      Use it when the team's goals or a launch call for a campaign, or a running campaign needs a changed plan or more spend.
+      Nothing runs and nothing is spent until the Product marketer approves the plan.
+    when_not_to_use: >-
+      Do not use it to engage an agency or channel: that is a purchase in Purchasing & outside services.
+      Do not use it to ask Business Support to run the campaign.
+      It never assumes a source of money that has not been committed.
+    inputs:
+      - fact: "The marketing fund committed"
+        from: "pt:subdomain/profit-participation-allocation"
+        personal_data: false
+        required: open
+        note: "Whether a campaign may be funded otherwise is open (contract open question 1)."
+      - fact: "The team's marketing goals"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: conditional
+        note: "When the campaign answers agreed goals."
+      - fact: "Approved material"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+        note: "For any piece the campaign uses."
+      - fact: "Insights on what works"
+        from: "pt:subdomain/business-analytics"
+        personal_data: false
+        required: conditional
+        note: "When available."
+      - fact: "Marketing methods and templates"
+        from: "bss:subdomain/marketing-methods-training"
+        personal_data: false
+        required: conditional
+        note: "When the team uses them; not a condition."
+    outputs:
+      - fact: "The proposed campaign plan, awaiting the accountable role's check"
+        to: "pt:role/product-marketer"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2, 4, 5]
+    errors:
+      - "pt.not-ready.marketing-material-not-approved"
+      - "bss.declined.marketing-and-analysis-stay-with-team"
+      - "pt.undecided.campaign-funding-without-profit-share"
+      - "pt.undecided.campaign-plan-consensus"
+      - "pt.undecided.marketing-compliance-check-before-release"
+      - "pt.undecided.corporate-brand-rules-for-product-marketing"
+      - "pt.undecided.product-marketing-disclosure-gate"
+    permission: "pt:permission/campaign-management/propose-campaign-plan"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+        - "pt:role/business-analyst"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-marketer"
+      moment: before_effect
+      what_is_approved: "The campaign plan and its spend, before anything is sent or spent."
+    open: true
+    open_note: "Contract open questions 1, 2, 3 and 6: funding, consensus on the plan, compliance check, corporate brand and disclosure gate."
+
+  - id: "pt:operation/campaign-management/approve-campaign-plan"
+    purpose: "Approve a proposed campaign plan and its spend after checking it; or decline it."
+    kind: command
+    when_to_use: >-
+      Use it when the plan and its spend have been checked and the accountable role stands behind them.
+      Declining is recorded here too: no campaign runs on a declined plan.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It does not commit the marketing fund, place an order or certify a compliance check.
+    inputs:
+      - fact: "The proposed campaign plan"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The approval of the plan and spend"
+        from: "pt:role/product-marketer"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The approved campaign plan"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-ready.campaign-plan-not-recorded"
+      - "pt.declined.campaign-plan-not-accepted"
+    permission: "pt:permission/campaign-management/approve-campaign-plan"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-marketer"
+      moment: before_effect
+      what_is_approved: "The campaign plan and its spend, before anything is sent or spent."
+    open: true
+    open_note: "Contract open question 2: whether the plan also needs the team's consensus."
+
+  - id: "pt:operation/campaign-management/hand-over-campaign"
+    purpose: "Run the approved campaign through the channels and agencies in the plan, within the approved spend."
+    kind: command
+    when_to_use: >-
+      Use it to send the campaign through each channel or agency once the plan and spend are approved.
+      AI may run it with no person present, within the approved spend.
+    when_not_to_use: >-
+      Never run it on a plan that is not approved, with material that is not approved, or beyond the approved spend.
+      Do not use it to engage a new agency or channel: that is a purchase.
+    inputs:
+      - fact: "The approved campaign plan"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "What comes back from channels and agencies"
+        from: "external party: marketing channels & agencies"
+        personal_data: false
+        required: conditional
+        note: "While the campaign runs. Whether it holds prospect data is open (contract open question 7)."
+    outputs:
+      - fact: "The campaign, as run"
+        to: "external party: marketing channels & agencies"
+        personal_data: false
+      - fact: "Interest raised"
+        to: "pt:subdomain/sales-customer-contracts"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "pt.not-ready.campaign-plan-not-approved"
+      - "pt.declined.campaign-spend-beyond-approved"
+      - "pt.not-ready.marketing-material-not-approved"
+      - "pt.provider-unavailable.marketing-channel-unavailable"
+    permission: "pt:permission/campaign-management/hand-over-campaign"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-marketer"
+      moment: before_effect
+      what_is_approved: "The campaign plan and spend this run carries out, approved before anything is sent or spent."
+    open: true
+    open_note: "Contract open questions 3 and 7: advertising and marketing-consent rules per channel, and prospect data."
+
+  - id: "pt:operation/campaign-management/propose-campaign-review"
+    purpose: "Prepare the review of a campaign: what it did against its plan and spend."
+    kind: command
+    when_to_use: >-
+      Use it when a campaign has run, or part of it, and its results are to be reviewed and passed on for measurement.
+    when_not_to_use: >-
+      It does not measure effectiveness against the agreed measures: that is Marketing effectiveness analysis.
+      The review stands only once the Product marketer approves it.
+    inputs:
+      - fact: "The approved campaign plan"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "What comes back from channels and agencies"
+        from: "external party: marketing channels & agencies"
+        personal_data: false
+        required: always
+        note: "Open: whether it holds prospect data (contract open question 7)."
+      - fact: "Insights on what works"
+        from: "pt:subdomain/business-analytics"
+        personal_data: false
+        required: conditional
+        note: "When available."
+    outputs:
+      - fact: "The proposed campaign review, awaiting the accountable role's check"
+        to: "pt:role/product-marketer"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [6]
+    errors:
+      - "pt.not-ready.campaign-plan-not-approved"
+    permission: "pt:permission/campaign-management/propose-campaign-review"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+        - "pt:role/business-analyst"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-marketer"
+      moment: before_effect
+      what_is_approved: "The campaign review, before it is relied on or passed to Business analytics."
+    open: true
+    open_note: "Contract guarantee 6 rests on a Proposed shape with no scenario; contract open question 5 (results and spend to Team budget & P&L)."
+
+  - id: "pt:operation/campaign-management/approve-campaign-review"
+    purpose: "Approve a proposed campaign review after checking it; or decline it."
+    kind: command
+    when_to_use: >-
+      Use it when the review has been checked and the accountable role stands behind it.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It changes no plan and approves no spend.
+    inputs:
+      - fact: "The proposed campaign review"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The campaign review"
+        to: "pt:subdomain/business-analytics"
+        personal_data: false
+      - fact: "The campaign review"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [6]
+    errors:
+      - "pt.not-ready.campaign-review-not-approved"
+    permission: "pt:permission/campaign-management/approve-campaign-review"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-marketer"
+      moment: before_effect
+      what_is_approved: "The campaign review, before it is relied on or passed to Business analytics."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/campaign-management/read-campaign"
+    purpose: "Read a campaign: its plan, whether the plan is approved, its spend so far and its review."
+    kind: query
+    when_to_use: >-
+      Use it when a campaign's state is needed for planning, measurement or the team's marketing fund.
+    when_not_to_use: >-
+      It changes nothing.
+      A plan or a review that is not approved is never returned as approved.
+    inputs:
+      - fact: "The campaign asked about"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The campaign plan, its approval, its spend and its review"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2, 3, 6]
+    errors:
+      - "pt.not-found.campaign-not-found"
+    permission: "pt:permission/campaign-management/read-campaign"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+        - "pt:role/business-analyst"
+        - "pt:role/profit-participation-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: no cross-domain contract carries a campaign to Finance or Purchasing & outside services, and no context-map row runs from Marketing to either (contract open questions 4 and 5)."
+  - "The personal-data flags assume campaigns hold no prospect data; this is a proposal and has not been reviewed by Data Management & Security (contract open question 7)."
+  - "hand-over-campaign carries the plan's approval; the secondary AI-autonomous mode is honoured only within the approved spend."

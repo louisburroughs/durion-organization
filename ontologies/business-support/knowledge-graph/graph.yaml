@@ -531,6 +531,7 @@ nodes:
       mode: ai-led-human-approved
       provider: third-party
       mode_reason: "Training content states legal constraints, so the outside service supplies or checks it; a role holder approves before teams are taught."
+    sources: ["bss:catalog/capability/legal-awareness-training", "bss:catalog/contract/legal-awareness-training"]
   - id: bss:capability/trade-compliance-advice
     type: Capability
     label: "Trade compliance advice"
@@ -962,6 +963,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "Templates are structured documents AI drafts well; a role holder approves each one before publication."
+    sources: ["bss:catalog/capability/marketing-template-provision", "bss:catalog/contract/marketing-template-provision"]
   - id: bss:capability/marketing-training-delivery
     type: Capability
     label: "Marketing training delivery"
@@ -984,6 +986,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI drafts the constraints into templates, but a role holder must approve each because errors create legal exposure; legal input comes from the Legal domain."
+    sources: ["bss:catalog/capability/marketing-compliance-guidance", "bss:catalog/contract/marketing-compliance-guidance"]
   - id: bss:capability/market-and-competitor-research-methods
     type: Capability
     label: "Market and competitor research methods"
@@ -1423,6 +1426,7 @@ nodes:
       mode_reason: "Agreeing a path with a team and judging the risk left open needs a person; AI records, assesses and drafts."
 
   # Capabilities of Security operations & incident response
+    sources: ["bss:catalog/capability/policy-non-conformance-handling", "bss:catalog/contract/policy-non-conformance-handling"]
   - id: bss:capability/security-monitoring
     type: Capability
     label: "Security monitoring"
@@ -10449,6 +10453,74 @@ nodes:
       status: draft
       glossary: bss:catalog/glossary
     sources: ["bss:catalog/glossary"]
+  - id: bss:specification/legal-awareness-training
+    type: Document
+    label: "Legal awareness training (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/legal-awareness-training"]
+  - id: bss:specification/marketing-template-provision
+    type: Document
+    label: "Marketing template provision (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/marketing-template-provision"]
+  - id: bss:specification/policy-non-conformance-handling
+    type: Document
+    label: "Policy non-conformance handling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/policy-non-conformance-handling"]
+  - id: bss:contract/legal-awareness-training
+    type: Document
+    label: "Legal awareness training: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/legal-awareness-training"]
+  - id: bss:contract/marketing-template-provision
+    type: Document
+    label: "Marketing template provision: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/marketing-template-provision"]
+  - id: bss:contract/policy-non-conformance-handling
+    type: Document
+    label: "Policy non-conformance handling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/policy-non-conformance-handling"]
+  - id: bss:specification/marketing-compliance-guidance
+    type: Document
+    label: "Marketing compliance guidance (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/marketing-compliance-guidance"]
+  - id: bss:contract/marketing-compliance-guidance
+    type: Document
+    label: "Marketing compliance guidance: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/marketing-compliance-guidance"]
+  - id: bss:contract/marketing-methods-training-to-marketing-marketing-methods-training
+    type: Document
+    label: "Marketing methods & training to Marketing, marketing methods and training: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/marketing-methods-training-to-marketing-marketing-methods-training"]
 
 edges:
   - from: bss:domain/service-management
@@ -26370,3 +26442,57 @@ edges:
     props:
       basis: "graph description of bss:capability/out-of-hours-security-response ('start the incident response')"
       note: "It exists to start the incident response; stage 1 to stage 2."
+  - from: bss:capability/legal-awareness-training
+    to: bss:policy/legal-advice-from-third-party-expert-service
+    type: governed_by
+  - from: bss:capability/legal-awareness-training
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: bss:capability/legal-awareness-training
+    to: mgmt:policy/mandatory-cross-team-change-declared-in-shared-services-management
+    type: governed_by
+  - from: bss:capability/legal-awareness-training
+    to: bss:specification/legal-awareness-training
+    type: documented_by
+  - from: bss:capability/marketing-template-provision
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: bss:capability/marketing-template-provision
+    to: bss:specification/marketing-template-provision
+    type: documented_by
+  - from: bss:capability/policy-non-conformance-handling
+    to: bss:policy/security-policies-published-once-for-every-team
+    type: governed_by
+  - from: bss:capability/policy-non-conformance-handling
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: bss:capability/policy-non-conformance-handling
+    to: bss:specification/policy-non-conformance-handling
+    type: documented_by
+  - from: bss:capability/legal-awareness-training
+    to: bss:contract/legal-awareness-training
+    type: documented_by
+  - from: bss:capability/marketing-template-provision
+    to: bss:contract/marketing-template-provision
+    type: documented_by
+  - from: bss:capability/policy-non-conformance-handling
+    to: bss:contract/policy-non-conformance-handling
+    type: documented_by
+  - from: bss:capability/marketing-compliance-guidance
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: bss:capability/marketing-compliance-guidance
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: bss:capability/marketing-compliance-guidance
+    to: bss:policy/legal-advice-from-third-party-expert-service
+    type: governed_by
+  - from: bss:capability/marketing-compliance-guidance
+    to: bss:specification/marketing-compliance-guidance
+    type: documented_by
+  - from: bss:capability/marketing-compliance-guidance
+    to: bss:contract/marketing-compliance-guidance
+    type: documented_by
+  - from: bss:subdomain/marketing-methods-training
+    to: bss:contract/marketing-methods-training-to-marketing-marketing-methods-training
+    type: documented_by

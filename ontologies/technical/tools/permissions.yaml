@@ -726,6 +726,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see whether an unresolved issue has been drafted, escalated or returned with an outcome, without seeing what Business Support told the Management Team.
   described: true
+- id: tech:permission/experiment-based-learning/list-fitting-experiments
+  capability: tech:capability/experiment-based-learning
+  kind: query
+  operations:
+  - tech:operation/experiment-based-learning/list-fitting-experiments
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/experiment-based-learning/record-learning-experiment
+  capability: tech:capability/experiment-based-learning
+  kind: command
+  operations:
+  - tech:operation/experiment-based-learning/record-learning-experiment
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/experiment-based-learning/record-evidence-of-growth
+  capability: tech:capability/experiment-based-learning
+  kind: command
+  operations:
+  - tech:operation/experiment-based-learning/record-evidence-of-growth
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/experiment-based-learning/read-learning
+  capability: tech:capability/experiment-based-learning
+  kind: query
+  operations:
+  - tech:operation/experiment-based-learning/read-learning
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/graduate-intake/record-graduate-received
   capability: tech:capability/graduate-intake
   kind: command
@@ -842,6 +882,56 @@ permissions:
   operations:
   - tech:operation/incident-practice-guidance/list-incident-practices
   personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/learning-effectiveness-review/check-progress-against-plan
+  capability: tech:capability/learning-effectiveness-review
+  kind: query
+  operations:
+  - tech:operation/learning-effectiveness-review/check-progress-against-plan
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/learning-effectiveness-review/record-progress-finding
+  capability: tech:capability/learning-effectiveness-review
+  kind: command
+  operations:
+  - tech:operation/learning-effectiveness-review/record-progress-finding
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/learning-effectiveness-review/propose-adjustment
+  capability: tech:capability/learning-effectiveness-review
+  kind: command
+  operations:
+  - tech:operation/learning-effectiveness-review/propose-adjustment
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/learning-effectiveness-review/approve-adjustment
+  capability: tech:capability/learning-effectiveness-review
+  kind: command
+  operations:
+  - tech:operation/learning-effectiveness-review/approve-adjustment
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/learning-effectiveness-review/read-progress-finding
+  capability: tech:capability/learning-effectiveness-review
+  kind: query
+  operations:
+  - tech:operation/learning-effectiveness-review/read-progress-finding
+  personal_data: true
   approval: false
   ai_agent: with_person
   description: TODO
@@ -1366,6 +1456,46 @@ permissions:
   ai_agent: with_person
   description: See which observability practices are offered to Product Teams; drafts are not shown.
   described: true
+- id: tech:permission/portability-pattern-capture/propose-portability-pattern
+  capability: tech:capability/portability-pattern-capture
+  kind: command
+  operations:
+  - tech:operation/portability-pattern-capture/propose-portability-pattern
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/portability-pattern-capture/approve-portability-pattern
+  capability: tech:capability/portability-pattern-capture
+  kind: command
+  operations:
+  - tech:operation/portability-pattern-capture/approve-portability-pattern
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/portability-pattern-capture/decline-portability-pattern
+  capability: tech:capability/portability-pattern-capture
+  kind: command
+  operations:
+  - tech:operation/portability-pattern-capture/decline-portability-pattern
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/portability-pattern-capture/read-portability-pattern
+  capability: tech:capability/portability-pattern-capture
+  kind: query
+  operations:
+  - tech:operation/portability-pattern-capture/read-portability-pattern
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/practical-experimentation/propose-experiment
   capability: tech:capability/practical-experimentation
   kind: command
@@ -1946,6 +2076,36 @@ permissions:
   ai_agent: with_person
   description: See which release of the standard billing integration is current and what it contains.
   described: true
+- id: tech:permission/standards-exception-advice/check-exception-effect
+  capability: tech:capability/standards-exception-advice
+  kind: query
+  operations:
+  - tech:operation/standards-exception-advice/check-exception-effect
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/standards-exception-advice/issue-exception-advice
+  capability: tech:capability/standards-exception-advice
+  kind: command
+  operations:
+  - tech:operation/standards-exception-advice/issue-exception-advice
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/standards-exception-advice/read-exception-advice
+  capability: tech:capability/standards-exception-advice
+  kind: query
+  operations:
+  - tech:operation/standards-exception-advice/read-exception-advice
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/team-decision-record-keeping/record-team-decision
   capability: tech:capability/team-decision-record-keeping
   kind: command
@@ -2176,6 +2336,76 @@ permissions:
   ai_agent: with_person
   description: 'Read one watch-list entry: what was found, where, and whether it has been reviewed.'
   described: true
+- id: tech:permission/technology-transfer-experiments/propose-trial-result
+  capability: tech:capability/technology-transfer-experiments
+  kind: command
+  operations:
+  - tech:operation/technology-transfer-experiments/propose-trial-result
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/technology-transfer-experiments/approve-trial-result
+  capability: tech:capability/technology-transfer-experiments
+  kind: command
+  operations:
+  - tech:operation/technology-transfer-experiments/approve-trial-result
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/technology-transfer-experiments/decline-trial-result
+  capability: tech:capability/technology-transfer-experiments
+  kind: command
+  operations:
+  - tech:operation/technology-transfer-experiments/decline-trial-result
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/technology-transfer-experiments/read-judged-trial
+  capability: tech:capability/technology-transfer-experiments
+  kind: query
+  operations:
+  - tech:operation/technology-transfer-experiments/read-judged-trial
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/technology-transfer-support/issue-transfer-guidance
+  capability: tech:capability/technology-transfer-support
+  kind: command
+  operations:
+  - tech:operation/technology-transfer-support/issue-transfer-guidance
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/technology-transfer-support/record-transfer-support
+  capability: tech:capability/technology-transfer-support
+  kind: command
+  operations:
+  - tech:operation/technology-transfer-support/record-transfer-support
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/technology-transfer-support/read-transfer-support
+  capability: tech:capability/technology-transfer-support
+  kind: query
+  operations:
+  - tech:operation/technology-transfer-support/read-transfer-support
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/tmlu-negotiation/read-negotiation-status
   capability: tech:capability/tmlu-negotiation
   kind: query
@@ -2296,6 +2526,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see that a member's TMLU has been reviewed and which result the review had, without seeing the TMLU or what was said.
   described: true
+- id: tech:permission/tooling-needs-gathering/record-tooling-need
+  capability: tech:capability/tooling-needs-gathering
+  kind: command
+  operations:
+  - tech:operation/tooling-needs-gathering/record-tooling-need
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/tooling-needs-gathering/propose-tooling-need
+  capability: tech:capability/tooling-needs-gathering
+  kind: command
+  operations:
+  - tech:operation/tooling-needs-gathering/propose-tooling-need
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/tooling-needs-gathering/withdraw-tooling-need
+  capability: tech:capability/tooling-needs-gathering
+  kind: command
+  operations:
+  - tech:operation/tooling-needs-gathering/withdraw-tooling-need
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/tooling-needs-gathering/list-tooling-needs
+  capability: tech:capability/tooling-needs-gathering
+  kind: query
+  operations:
+  - tech:operation/tooling-needs-gathering/list-tooling-needs
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/transfer-candidate-availability/propose-availability-profile
   capability: tech:capability/transfer-candidate-availability
   kind: command

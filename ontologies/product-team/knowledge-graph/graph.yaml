@@ -184,6 +184,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI agents can write code to the catalog and contracts; a role reviews and approves each change before it merges."
+    sources: ["pt:catalog/capability/feature-implementation", "pt:catalog/contract/feature-implementation"]
   - id: pt:capability/automated-testing
     type: Capability
     label: "Automated testing"
@@ -195,6 +196,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "Tests run as code in the pipeline with no judgement; AI writes new tests, which a role approves."
+    sources: ["pt:catalog/capability/automated-testing", "pt:catalog/contract/automated-testing"]
   - id: pt:capability/architecture-and-framework-selection
     type: Capability
     label: "Architecture and framework selection"
@@ -217,6 +219,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Scanners enforce the rules as code and AI fixes findings; a role approves because security failures carry accountability."
+    sources: ["pt:catalog/capability/secure-coding", "pt:catalog/contract/secure-coding"]
   - id: pt:capability/live-product-maintenance
     type: Capability
     label: "Live product maintenance"
@@ -319,6 +322,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft the plan, risk assessment, rollback steps and notices; a role accepts the deployment risk for each release."
+    sources: ["pt:catalog/capability/release-planning-and-rollback", "pt:catalog/contract/release-planning-and-rollback"]
   - id: pt:capability/capacity-and-cost-planning
     type: Capability
     label: "Capacity and cost planning"
@@ -473,6 +477,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Choosing who the product is for is a strategic judgement the team agrees by consensus; AI drafts options from the ontology."
+    sources: ["pt:catalog/capability/product-positioning", "pt:catalog/contract/product-positioning"]
   - id: pt:capability/marketing-materials-production
     type: Capability
     label: "Marketing materials production"
@@ -483,6 +488,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft content from approved ontology language; a role approves each piece because published claims carry brand and legal accountability."
+    sources: ["pt:catalog/capability/marketing-materials-production", "pt:catalog/contract/marketing-materials-production"]
   - id: pt:capability/campaign-management
     type: Capability
     label: "Campaign management"
@@ -494,6 +500,7 @@ nodes:
       mode_secondary: [ai-autonomous]
       provider: in-house
       mode_reason: "AI plans and reviews campaigns and runs them within an agreed budget; a role approves each campaign plan and spend."
+    sources: ["pt:catalog/capability/campaign-management", "pt:catalog/contract/campaign-management"]
   - id: pt:capability/lead-generation
     type: Capability
     label: "Lead generation"
@@ -1231,6 +1238,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Tracing follows graph edges and text references without a decision per case; a role reviews the impact reports and missed links afterwards."
+    sources: ["pt:catalog/capability/change-impact-tracing", "pt:catalog/contract/change-impact-tracing"]
   - id: pt:capability/approved-knowledge-publishing
     type: Capability
     label: "Approved knowledge publishing"
@@ -9587,6 +9595,126 @@ nodes:
       status: draft
       glossary: pt:catalog/glossary
     sources: ["pt:catalog/glossary"]
+  - id: pt:specification/change-impact-tracing
+    type: Document
+    label: "Change impact tracing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/change-impact-tracing"]
+  - id: pt:specification/feature-implementation
+    type: Document
+    label: "Feature implementation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/feature-implementation"]
+  - id: pt:specification/marketing-materials-production
+    type: Document
+    label: "Marketing materials production (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/marketing-materials-production"]
+  - id: pt:specification/product-positioning
+    type: Document
+    label: "Product positioning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/product-positioning"]
+  - id: pt:specification/secure-coding
+    type: Document
+    label: "Secure coding (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/secure-coding"]
+  - id: pt:contract/change-impact-tracing
+    type: Document
+    label: "Change impact tracing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/change-impact-tracing"]
+  - id: pt:contract/feature-implementation
+    type: Document
+    label: "Feature implementation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/feature-implementation"]
+  - id: pt:contract/marketing-materials-production
+    type: Document
+    label: "Marketing materials production: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/marketing-materials-production"]
+  - id: pt:contract/product-positioning
+    type: Document
+    label: "Product positioning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/product-positioning"]
+  - id: pt:contract/secure-coding
+    type: Document
+    label: "Secure coding: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/secure-coding"]
+  - id: pt:specification/automated-testing
+    type: Document
+    label: "Automated testing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/automated-testing"]
+  - id: pt:specification/campaign-management
+    type: Document
+    label: "Campaign management (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/campaign-management"]
+  - id: pt:contract/campaign-management
+    type: Document
+    label: "Campaign management: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/campaign-management"]
+  - id: pt:specification/release-planning-and-rollback
+    type: Document
+    label: "Release planning and rollback (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/release-planning-and-rollback"]
+  - id: pt:contract/automated-testing
+    type: Document
+    label: "Automated testing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/automated-testing"]
+  - id: pt:contract/release-planning-and-rollback
+    type: Document
+    label: "Release planning and rollback: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/release-planning-and-rollback"]
 
 edges:
   - from: pt:domain/product-development
@@ -25962,3 +26090,87 @@ edges:
     props:
       basis: "pt:catalog/contract/mandatory-change-planning precondition 1; mgmt:catalog/contract/mandatory-cross-team-change-coordination guarantees 1 and 2"
       note: "Precondition 1 holds only because that capability declared the change and published it with its fixed date (same stage 6)."
+  - from: pt:capability/change-impact-tracing
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/change-impact-tracing
+    to: pt:specification/change-impact-tracing
+    type: documented_by
+  - from: pt:capability/feature-implementation
+    to: mgmt:policy/mandatory-cross-team-change-declared-in-shared-services-management
+    type: governed_by
+  - from: pt:capability/feature-implementation
+    to: pt:specification/feature-implementation
+    type: documented_by
+  - from: pt:capability/marketing-materials-production
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: pt:capability/marketing-materials-production
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: pt:capability/marketing-materials-production
+    to: pt:specification/marketing-materials-production
+    type: documented_by
+  - from: pt:capability/product-positioning
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/product-positioning
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: pt:capability/product-positioning
+    to: pt:specification/product-positioning
+    type: documented_by
+  - from: pt:capability/secure-coding
+    to: bss:policy/security-policies-published-once-for-every-team
+    type: governed_by
+  - from: pt:capability/secure-coding
+    to: pt:specification/secure-coding
+    type: documented_by
+  - from: pt:capability/change-impact-tracing
+    to: pt:contract/change-impact-tracing
+    type: documented_by
+  - from: pt:capability/feature-implementation
+    to: pt:contract/feature-implementation
+    type: documented_by
+  - from: pt:capability/marketing-materials-production
+    to: pt:contract/marketing-materials-production
+    type: documented_by
+  - from: pt:capability/product-positioning
+    to: pt:contract/product-positioning
+    type: documented_by
+  - from: pt:capability/secure-coding
+    to: pt:contract/secure-coding
+    type: documented_by
+  - from: pt:capability/automated-testing
+    to: mgmt:policy/mandatory-cross-team-change-declared-in-shared-services-management
+    type: governed_by
+  - from: pt:capability/automated-testing
+    to: pt:specification/automated-testing
+    type: documented_by
+  - from: pt:capability/campaign-management
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: pt:capability/campaign-management
+    to: pt:specification/campaign-management
+    type: documented_by
+  - from: pt:capability/release-planning-and-rollback
+    to: mgmt:policy/cross-team-emergencies-declared-in-enterprise-risk
+    type: governed_by
+  - from: pt:capability/campaign-management
+    to: pt:contract/campaign-management
+    type: documented_by
+  - from: pt:subdomain/marketing
+    to: bss:contract/marketing-methods-training-to-marketing-marketing-methods-training
+    type: documented_by
+  - from: pt:capability/release-planning-and-rollback
+    to: pt:specification/release-planning-and-rollback
+    type: documented_by
+  - from: pt:capability/automated-testing
+    to: pt:contract/automated-testing
+    type: documented_by
+  - from: pt:capability/release-planning-and-rollback
+    to: pt:contract/release-planning-and-rollback
+    type: documented_by
+  - from: pt:subdomain/product-engineering
+    to: tech:contract/technology-portability-migration-methods-to-product-engineering-technology-transfer-support
+    type: documented_by

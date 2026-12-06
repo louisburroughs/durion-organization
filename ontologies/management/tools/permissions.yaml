@@ -4956,6 +4956,36 @@ permissions:
   ai_agent: none
   description: Pass the bonuses of a board-approved Management Team allocation to Payroll & benefits to be paid, and the rest on to be applied.
   described: true
+- id: mgmt:permission/progress-tracking/record-work-status
+  capability: mgmt:capability/progress-tracking
+  kind: command
+  operations:
+  - mgmt:operation/progress-tracking/record-work-status
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/progress-tracking/publish-team-progress
+  capability: mgmt:capability/progress-tracking
+  kind: command
+  operations:
+  - mgmt:operation/progress-tracking/publish-team-progress
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/progress-tracking/list-team-progress
+  capability: mgmt:capability/progress-tracking
+  kind: query
+  operations:
+  - mgmt:operation/progress-tracking/list-team-progress
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/provision-and-liability-accounting/propose-provision
   capability: mgmt:capability/provision-and-liability-accounting
   kind: command

@@ -20,8 +20,8 @@ contract: "pt:catalog/contract/incident-response"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product's production operations tooling."
 
 operations:
   - id: "pt:operation/incident-response/record-incident"

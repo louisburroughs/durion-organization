@@ -1,0 +1,120 @@
+---
+id: pt:catalog/contract/campaign-management
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/campaign-management
+graph_nodes: [pt:capability/campaign-management]
+sources:
+  - pt:catalog/capability/campaign-management
+  - pt:catalog/specification/campaign-management
+  - pt:catalog/contract/marketing-materials-production
+  - pt:catalog/contract/marketing-goal-setting
+  - bss:catalog/policy/marketing-and-analytics-methods-and-training-only
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Campaign management: capability contract
+
+Promises the team that no campaign runs and nothing is spent on one until the accountable role has approved its plan and spend, that a running campaign stays within that spend and uses only approved material, and that the campaign is the team's own work. It sits in **Marketing** (Product Team, Go-to-Market). Written for `bss:journey/marketing-method-lifecycle`, stage 6, and to hold for `pt:journey/marketing-campaign`, `pt:journey/product-launch`, `pt:journey/sales-channel-review` and `pt:journey/profit-funded-marketing-and-r-d`. The grouping of inputs and outputs, and the terms "campaign plan" and "campaign review", are *Proposed*. It states no law.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The marketing fund committed | The marketing portion of the profit share the team committed | Profit participation allocation (row "marketing fund"; Profit participation steward, graph edge) | no | Open: whether a campaign may be funded otherwise, for example before there is a profit share (open question 1) |
+| The team's marketing goals | Goals and agreed measures | Marketing (`pt:capability/marketing-goal-setting`, same subdomain) | no | when the campaign answers agreed goals (journey trigger) |
+| Approved material | Pieces of marketing material approved for release | Marketing (`pt:capability/marketing-materials-production`, same subdomain) | no | always, for any piece the campaign uses |
+| Insights on what works | Marketing effectiveness insights | Business analytics (row "insights"; Business analyst, graph edge) | no | when available |
+| Marketing methods and templates | Shared methods and templates for planning campaigns | Marketing methods & training, Business Support Team (row "marketing methods, training") | no | when the team uses them; not a condition (Business Support policy) |
+| What comes back from channels and agencies | Campaign delivery and response, translated at the edge | External party: marketing channels & agencies (context map, "campaigns", two-way, through an anti-corruption layer) | Open (open question 7) | while the campaign runs |
+| The approval of the plan and spend | That the accountable role, having checked the plan and its spend, approves or declines it | Product marketer (candidate role) | no | always, before the campaign runs |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The proposed campaign plan | Goals, channels, materials and spend, awaiting the accountable role's check | Product marketer | no |
+| The approved campaign plan | The plan and spend the accountable role approved | Marketing | no |
+| The campaign, as run | What is sent through each channel or agency under the approved plan | External party: marketing channels & agencies (two-way row) | no, as *Proposed*; Open (open question 7) |
+| Interest raised | Prospects' interest the campaign raised, for lead generation | Marketing (`pt:capability/lead-generation`) and Sales & customer contracts (row "leads") | Open (open question 7) |
+| The campaign review | What the campaign did against its plan and spend, approved by the accountable role | Marketing; Business analytics (`pt:capability/marketing-effectiveness-analysis`, same domain) | no |
+
+## Preconditions
+
+1. A campaign plan stating its goals, channels, materials and spend has been recorded (scenario "A campaign runs only on an approved plan and spend", Given).
+2. Before the campaign runs or anything is spent: the Product marketer has checked and approved the plan and its spend (same scenario, When; "Without an approved plan no campaign runs and nothing is spent"; graph mode reason, candidate).
+3. Every piece of material the campaign uses has been approved in Marketing materials production ("A campaign uses only approved material"; `pt:catalog/contract/marketing-materials-production`, guarantee 2).
+
+## Guarantees
+
+1. With an approved plan and spend, the campaign can be run through the channels and agencies in the plan, and AI may run it within the approved spend ("A campaign runs only on an approved plan and spend"; graph secondary mode, candidate).
+2. Without an approved plan no campaign runs and nothing is spent on it ("Without an approved plan no campaign runs and nothing is spent").
+3. A running campaign does not spend beyond its approved spend; more spend needs a changed plan approved ("A campaign is not run beyond its approved spend"; graph mode reason).
+4. A campaign uses only approved material ("A campaign uses only approved material").
+5. The campaign is the team's own: Business Support provides methods, templates and training and does not run it ("The team runs its own campaigns with Business Support's methods"; Business Support policy).
+6. A campaign review stands only once the accountable role has approved it (graph mode: a role approves; Proposed shape, no scenario).
+
+It promises nothing about where the money comes from beyond the approved spend, whether the team must agree a plan by consensus, compliance with advertising or marketing-consent rules, or prospect data (open questions 1 to 3 and 7).
+
+## Error behaviour
+
+Codes marked *new* are proposed in the notes for the team's `contracts/errors.md`; the others exist.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A plan is to be approved and none has been recorded | `pt.not-ready.campaign-plan-not-recorded` (*new*) | Nothing is approved | Prepare the plan (precondition 1) |
+| The campaign is asked to start, or to spend, and the plan has not been approved | `pt.not-ready.campaign-plan-not-approved` (*new*) | It does not run and nothing is spent (guarantee 2) | Take the plan to the accountable role's check |
+| The plan is declined at the check | `pt.declined.campaign-plan-not-accepted` (*new*) | No campaign runs on it | Change the plan and propose it again |
+| Continuing would spend more than the approved spend | `pt.declined.campaign-spend-beyond-approved` (*new*) | Nothing more is spent (guarantee 3) | Propose a changed plan and spend |
+| The campaign would use a piece that is not approved | `pt.not-ready.marketing-material-not-approved` (*new*, from `pt:catalog/contract/marketing-materials-production`) | The piece is not used (guarantee 4) | Have the piece approved, or plan without it |
+| A campaign review is to be relied on and has not been approved | `pt.not-ready.campaign-review-not-approved` (*new*) | Nothing is given as the campaign's review (guarantee 6) | Take the review to the accountable role's check |
+| A campaign is looked for and none is recorded | `pt.not-found.campaign-not-found` (*new*) | Nothing is returned | Prepare a campaign plan |
+| Business Support is asked to run the campaign | `bss.declined.marketing-and-analysis-stay-with-team` | The team still holds the methods (guarantee 5) | Run the campaign itself; may ask for training or help applying a method |
+| It must be known where a campaign's money comes from when there is no committed marketing fund | `pt.undecided.campaign-funding-without-profit-share` (*new*) | No spend is approved on an assumed source | Stop and raise the open question (open question 1) |
+| It must be known whether the plan needs the team's consensus | `pt.undecided.campaign-plan-consensus` (*new*) | The plan is not treated as the team's decision on a guess | Stop and raise the open question (open question 2) |
+| It must be known which advertising and marketing-consent rules the campaign must meet, or who checks it | `pt.undecided.marketing-compliance-check-before-release` (*new*) | No campaign is presented as having passed such a check | Stop and raise the open question (open question 3) |
+| It must be known how far the corporate brand's rules or the disclosure gate apply | `pt.undecided.corporate-brand-rules-for-product-marketing` (*new*); `pt.undecided.product-marketing-disclosure-gate` (*new*) | Nothing is applied or set aside on a guess | Stop and raise the open question (open question 6) |
+| A channel or agency is unavailable while the campaign runs | `pt.provider-unavailable.marketing-channel-unavailable` (*new*) | Nothing more is sent through it; spend stays within the approved spend | Wait, or propose a changed plan with another channel |
+
+## Rules enforced
+
+- `bss:catalog/policy/marketing-and-analytics-methods-and-training-only`: guarantee 5 and the Business Support row.
+- Guarantees 1 to 3 and 6 rest on the graph's mode, secondary mode and mode reason (candidate), not on a catalog rule.
+- Guarantee 4 rests on `pt:catalog/contract/marketing-materials-production`, guarantee 2.
+- Product Team domain map, Decisions from review (the team places its own orders within its limits): this capability places none; an agency is engaged through Purchasing & outside services.
+
+## Related capabilities
+
+Edges within `bss:journey/marketing-method-lifecycle` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `bss:capability/marketing-method-library` | precedes | `pt:capability/campaign-management` | Stage 5 before stage 6. Not `requires`: the team needs no method to run a campaign |
+| `pt:capability/campaign-management` | parallel_with | `pt:capability/market-and-competitor-analysis` | Same stage (6); no source orders them |
+
+Precondition 3 is made true by `pt:capability/marketing-materials-production`, but only for a campaign that uses material; the two are reported as `parallel_with` in that contract because the marketing campaign journey orders them both ways (planning before materials, delivery after). `pt:capability/product-positioning` parallel_with this capability is reported in that contract.
+
+## Links
+
+- Capability entry: [`../capabilities/campaign-management.md`](../capabilities/campaign-management.md)
+- Specification: [`../specifications/campaign-management.feature`](../specifications/campaign-management.feature)
+- Rules: [`marketing-and-analytics-methods-and-training-only`](../../../business-support/knowledge-catalog/policies/marketing-and-analytics-methods-and-training-only.md)
+- Decisions: none recorded for this capability. Product Team domain map, authority table and Decisions from review (purchasing).
+- Cross-domain contracts it relies on: none written. The row "Profit participation allocation | Marketing | marketing fund" is owned on Finance's side; the row "Marketing | marketing methods, training" on Business Support's side. The rows "Marketing | Sales & customer contracts | leads" and "Business analytics | Marketing | insights" are inside the Go-to-Market domain (shared kernel). Marketing channels & agencies are an external party behind Marketing's anti-corruption layer.
+
+## Open questions
+
+1. Funding before a profit share exists, and what the "agreed budget" of the mode reason is. Needs agreement from `pt-finance`.
+2. Whether a campaign plan needs the team's consensus.
+3. The advertising and marketing-consent rules for each channel (US federal and state first, then Canada), and who checks a campaign against them; the RAG holds no source.
+4. How Marketing asks Purchasing & outside services to engage an agency or channel (no context-map row).
+5. Whether campaign results and spend reach Team budget & P&L (no context-map row).
+6. How far the corporate brand's usage rules and Governance's disclosure gate apply. Needs agreement from `mgmt-strategy-governance`.
+7. What prospect data a campaign may hold and use, and under which privacy requirements (no row carries privacy requirements to Marketing).

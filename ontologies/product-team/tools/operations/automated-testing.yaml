@@ -1,0 +1,249 @@
+# Tool design for the capability "Automated testing". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/automated-testing, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here deploys a change, approves a release for
+# deployment, changes a contract or releases a change over a failed test.
+# Mode is deterministic; the secondary mode (AI drafts tests, a role approves)
+# is kept as an approval on the test-drafting commands.
+
+id: "pt:tools/operations/automated-testing"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/automated-testing"
+contract: "pt:catalog/contract/automated-testing"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/automated-testing/record-test-run"
+    purpose: "Run the product's approved tests on a built change in the pipeline and record the result."
+    kind: command
+    when_to_use: >-
+      Use it for every built change before release, including a declared
+      mandatory change the team has built in its own product. The tests run
+      as code with no judgement.
+    when_not_to_use: >-
+      It deploys nothing and approves no release. It never runs a drafted
+      test the Product engineer has not approved.
+    inputs:
+      - fact: "The built change"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The approved contracts and catalog rules"
+        from: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The product's tests"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The pipeline tooling and CI checks"
+        from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+        personal_data: false
+        required: always
+        note: "Reaches the team through DevOps."
+      - fact: "Test data"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "Flagged as possible personal data: whether customer or production data may be used is undecided (contract open question 2)."
+    outputs:
+      - fact: "The test result"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+      - fact: "A verified change"
+        to: "pt:subdomain/devops"
+        personal_data: false
+      - fact: "A failed change returned"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 4, 5]
+    errors:
+      - "pt.not-found.change-to-test-not-found"
+      - "pt.declined.change-failed-automated-tests"
+      - "pt.not-ready.contract-under-test-not-approved"
+      - "pt.not-permitted.deployment-sits-in-devops"
+      - "pt.undecided.release-over-failed-test"
+      - "pt.undecided.test-data-from-customer-or-production"
+      - "tech.undecided.mandatory-change-tooling-use-binding"
+      - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
+    permission: "pt:permission/automated-testing/record-test-run"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+        - "pt:role/product-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 and 2: release over a failed test, and which data tests may use."
+
+  - id: "pt:operation/automated-testing/propose-test"
+    purpose: "Draft a new or changed test that checks the product against an approved contract or catalog rule."
+    kind: command
+    when_to_use: >-
+      Use it when a contract or catalog rule is approved or changed and the
+      product's tests must check it. The draft is not run until the Product
+      engineer approves it.
+    when_not_to_use: >-
+      Never for a drafted, unapproved contract. It changes no contract.
+    inputs:
+      - fact: "The approved contracts and catalog rules"
+        from: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "A drafted test"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The drafted test, awaiting approval"
+        to: "pt:role/product-engineer"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [3, 4]
+    errors:
+      - "pt.not-ready.contract-under-test-not-approved"
+    permission: "pt:permission/automated-testing/propose-test"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted test, before it runs with the product's tests."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/automated-testing/approve-test"
+    purpose: "Approve a drafted test, so that it runs with the product's tests."
+    kind: command
+    when_to_use: >-
+      Use it when the Product engineer has reviewed the drafted test and
+      accepts it.
+    when_not_to_use: >-
+      Never called by an AI agent.
+    inputs:
+      - fact: "The drafted test, awaiting approval"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The approval of a drafted test"
+        from: "pt:role/product-engineer"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "An approved test"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [3]
+    errors:
+      - "pt.not-found.test-not-found"
+      - "pt.not-ready.test-not-approved"
+    permission: "pt:permission/automated-testing/approve-test"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted test."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/automated-testing/decline-test"
+    purpose: "Decline a drafted test, so that it is not used."
+    kind: command
+    when_to_use: >-
+      Use it when the Product engineer does not accept the drafted test.
+    when_not_to_use: >-
+      Never called by an AI agent. It removes no approved test.
+    inputs:
+      - fact: "The drafted test, awaiting approval"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the drafted test is not used"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: []
+    guarantees: [3]
+    errors:
+      - "pt.declined.test-not-accepted"
+      - "pt.not-found.test-not-found"
+    permission: "pt:permission/automated-testing/decline-test"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-engineer"
+      moment: before_effect
+      what_is_approved: "That the drafted test is declined."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/automated-testing/read-test-results"
+    purpose: "Read the recorded test results for a change or for the product."
+    kind: query
+    when_to_use: >-
+      Use it to see whether a change passed its tests before it is passed on
+      as a release, or why it was returned.
+    when_not_to_use: >-
+      It changes nothing and approves no release.
+    inputs:
+      - fact: "The change or product asked about"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The test result"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.test-result-not-found"
+    permission: "pt:permission/automated-testing/read-test-results"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+        - "pt:role/delivery-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "Whether a change whose tests fail may still be released, and by whom, is undecided (contract open question 1)."
+  - "Which data tests may use is undecided; the test-data input is flagged open and has not been reviewed by Data Management & Security (contract open question 2)."

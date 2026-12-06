@@ -1,0 +1,166 @@
+# Tool design for the capability "Tooling needs gathering". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/tooling-needs-gathering, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/research-agenda-cycle, stage 1, and the capability contract only.
+# Kept visible: a team's statement of need is an input fact, never a request to approve. No operation
+# here puts a need on the research agenda, commits work or collects usage signals unattended.
+
+id: "tech:tools/operations/tooling-needs-gathering"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/tooling-needs-gathering"
+contract: "tech:catalog/contract/tooling-needs-gathering"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/tooling-needs-gathering/record-tooling-need"
+    purpose: "Record a tooling need a team has stated, with the team it came from, so that it is a candidate topic for the research agenda."
+    kind: command
+    when_to_use: >-
+      Use it when a team that uses the Technical Team's research, tools or methods has said what it
+      needs from them, in conversation or in a survey answer. An AI agent may help write it up in a
+      session the Innovation disseminator is driving.
+    when_not_to_use: >-
+      It puts nothing on the research agenda, commits no work and makes no service agreement. Never
+      record a member's name or a need the team has not stated.
+    inputs:
+      - fact: "A team's statement of need"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From the team itself. Open: no context-map row carries a Product Team's need into Packaging & dissemination (contract open question 1)."
+      - fact: "The Innovation disseminator's recording"
+        from: "tech:role/innovation-disseminator"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A stated tooling need"
+        to: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 3]
+    errors:
+      - "tech.not-ready.tooling-need-not-stated"
+      - "tech.not-ready.tooling-need-not-recorded"
+      - "tech.declined.outside-tooling-needs-gathering"
+      - "tech.undecided.tooling-needs-route-not-agreed"
+    permission: "tech:permission/tooling-needs-gathering/record-tooling-need"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: how a Product Team's need reaches Packaging & dissemination."
+
+  - id: "tech:operation/tooling-needs-gathering/propose-tooling-need"
+    purpose: "Draw a possible need from usage signals or survey answers, for the Innovation disseminator to record or leave."
+    kind: command
+    when_to_use: >-
+      Use it to keep the view current from survey answers or usage signals, once it is set which
+      signals may be used. An AI agent drafts in a session the Innovation disseminator is driving.
+    when_not_to_use: >-
+      A draft is not a stated tooling need and is offered to nobody. Do not use it while the scope of
+      usage signals is not set, and never to draw anything about a member.
+    inputs:
+      - fact: "Usage signals and survey answers"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: which signals, and whether they identify members (contract open question 3)."
+    outputs:
+      - fact: "A drafted need, awaiting recording"
+        to: "tech:role/innovation-disseminator"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 3]
+    errors:
+      - "tech.undecided.usage-signals-scope-not-set"
+      - "tech.not-ready.tooling-need-not-recorded"
+    permission: "tech:permission/tooling-needs-gathering/propose-tooling-need"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 3: the scope of usage signals is not set; the secondary AI-autonomous mode is not designed until it is."
+
+  - id: "tech:operation/tooling-needs-gathering/withdraw-tooling-need"
+    purpose: "Take a need out of the current view when the team that stated it no longer has it."
+    kind: command
+    when_to_use: >-
+      Use it when the team that stated a need says it no longer has it, so the view stays current.
+    when_not_to_use: >-
+      It does not remove a topic already on the agreed research agenda; that is Research agenda
+      setting's.
+    inputs:
+      - fact: "The team's withdrawal of a need"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From the team that stated the need."
+    outputs:
+      - fact: "The current view of stated needs"
+        to: "tech:role/technology-researcher"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [4]
+    errors:
+      - "tech.not-found.tooling-need-not-found"
+    permission: "tech:permission/tooling-needs-gathering/withdraw-tooling-need"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/tooling-needs-gathering/list-tooling-needs"
+    purpose: "List the stated tooling needs in the current view, each with the team it came from."
+    kind: query
+    when_to_use: >-
+      Use it when the research agenda is drafted and the Technology researcher looks for candidate
+      topics, or when the Innovation disseminator reviews the view.
+    when_not_to_use: >-
+      It changes nothing, never lists a draft as a stated need and gives no order of priority.
+    inputs:
+      - fact: "The current view of stated needs"
+        from: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The current view of stated needs"
+        to: "tech:role/technology-researcher"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2, 4]
+    errors:
+      - "tech.not-found.tooling-need-not-found"
+      - "tech.undecided.tooling-needs-route-not-agreed"
+    permission: "tech:permission/tooling-needs-gathering/list-tooling-needs"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+        - "tech:role/technology-researcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2: whether Shared services management may read the view for the review of agreed services."
+
+events: []
+
+open_questions:
+  - "No event is defined: no context-map row carries stated tooling needs across a domain boundary, so no cross-domain contract exists."
+  - "No operation collects usage signals unattended: the secondary AI-autonomous mode waits for the scope of signals (contract open question 3)."
+  - "Other journeys use this capability (see the entry's Used by); those uses are outside this design."

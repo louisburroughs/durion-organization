@@ -1,0 +1,173 @@
+# Tool design for the capability "Marketing materials production". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/marketing-materials-production, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no piece is released until the accountable role approves it,
+# and no piece describes the product beyond the approved catalog.
+
+id: "pt:tools/operations/marketing-materials-production"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/marketing-materials-production"
+contract: "pt:catalog/contract/marketing-materials-production"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/marketing-materials-production/propose-material"
+    purpose: "Draft a piece of marketing material for a stated need, from the published language."
+    kind: command
+    when_to_use: >-
+      Use it when a material need has been stated and a piece is to be drafted or revised.
+      The draft is not released until the Product marketer has checked and approved it.
+    when_not_to_use: >-
+      Do not use it to approve or release a piece: that is approve-material.
+      Do not use it to ask Business Support to produce the material.
+      It never describes the product with meaning that is not in the approved catalog.
+    inputs:
+      - fact: "The material need"
+        from: "pt:role/product-marketer"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The published language"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The team's positioning"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: open
+        note: "Whether it is a condition is open (contract open question 5)."
+      - fact: "Marketing methods and templates"
+        from: "bss:subdomain/marketing-methods-training"
+        personal_data: false
+        required: conditional
+        note: "When the team uses them; not a condition."
+      - fact: "Corporate brand usage rules"
+        from: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+        required: open
+        note: "No context-map row carries them (contract open question 3)."
+    outputs:
+      - fact: "The draft piece, awaiting the accountable role's check"
+        to: "pt:role/product-marketer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 4, 5]
+    errors:
+      - "pt.not-ready.marketing-material-need-not-stated"
+      - "pt.not-found.published-language-entry-not-found"
+      - "pt.not-ready.entry-not-approved-for-publishing"
+      - "pt.undecided.publication-outside-the-team"
+      - "bss.declined.marketing-and-analysis-stay-with-team"
+      - "pt.undecided.corporate-brand-rules-for-product-marketing"
+    permission: "pt:permission/marketing-materials-production/propose-material"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-marketer"
+      moment: before_effect
+      what_is_approved: "The draft piece of marketing material, before it is released or used in a campaign."
+    open: true
+    open_note: "Contract open questions 3, 5, 6 and 7: corporate brand rules, positioning as a condition, naming a person, publishing catalog content."
+
+  - id: "pt:operation/marketing-materials-production/approve-material"
+    purpose: "Approve a drafted piece after checking it, so that it can be released; or decline it."
+    kind: command
+    when_to_use: >-
+      Use it when the draft piece has been checked and the accountable role stands behind its claims.
+      Declining is recorded here too: a declined piece does not stand.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It does not certify that the piece passed an advertising, consent or disclosure check: no such check is defined.
+    inputs:
+      - fact: "The draft piece"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The approval of the piece"
+        from: "pt:role/product-marketer"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The approved piece"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+      - fact: "The approved piece, for sales"
+        to: "pt:subdomain/sales-customer-contracts"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "pt.declined.marketing-material-not-accepted"
+      - "pt.undecided.marketing-compliance-check-before-release"
+      - "pt.undecided.product-marketing-disclosure-gate"
+    permission: "pt:permission/marketing-materials-production/approve-material"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-marketer"
+      moment: before_effect
+      what_is_approved: "The draft piece of marketing material, before it is released or used in a campaign."
+    open: true
+    open_note: "Contract open questions 1 and 2: who checks against advertising and marketing-consent rules, and whether the disclosure gate applies."
+
+  - id: "pt:operation/marketing-materials-production/read-material"
+    purpose: "Read a piece of marketing material and whether it is approved."
+    kind: query
+    when_to_use: >-
+      Use it when a campaign or a sale needs material, or when material is reviewed after a change of meaning.
+    when_not_to_use: >-
+      It changes nothing.
+      A draft is never returned as a piece that can be released.
+    inputs:
+      - fact: "The material need or piece asked about"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The piece, and whether it is approved"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.marketing-material-not-found"
+      - "pt.not-ready.marketing-material-not-approved"
+    permission: "pt:permission/marketing-materials-production/read-material"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+        - "pt:role/account-executive"
+        - "pt:role/catalog-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No operation lists material in circulation: no capability keeps that inventory (contract open question 4)."
+  - "The personal-data flags assume material names and shows no person; this is a proposal and has not been reviewed by Data Management & Security (contract open question 6)."
+  - "The Catalog steward and the Account executive read material on the strength of journey stages, not graph edges to this capability."

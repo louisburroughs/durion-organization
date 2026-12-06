@@ -18,7 +18,7 @@ mode: "ai-assisted"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "Outside tax expertise advises on positions; the operations describe the request, the hand-back and the Financial controller's plan. Whether an outside adviser is used is not decided."
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a compliance obligations and filings application."
 
 operations:
   - id: "mgmt:operation/tax-planning/read-tax-plan"

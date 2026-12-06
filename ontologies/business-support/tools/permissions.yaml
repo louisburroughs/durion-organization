@@ -1626,6 +1626,66 @@ permissions:
   ai_agent: with_person
   description: Read a prepared assignment as it was handed over for approval, which may name the other party.
   described: true
+- id: bss:permission/legal-awareness-training/hand-over-training-content
+  capability: bss:capability/legal-awareness-training
+  kind: command
+  operations:
+  - bss:operation/legal-awareness-training/hand-over-training-content
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/legal-awareness-training/record-service-training-content
+  capability: bss:capability/legal-awareness-training
+  kind: command
+  operations:
+  - bss:operation/legal-awareness-training/record-service-training-content
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/legal-awareness-training/propose-training-release
+  capability: bss:capability/legal-awareness-training
+  kind: command
+  operations:
+  - bss:operation/legal-awareness-training/propose-training-release
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/legal-awareness-training/approve-training-release
+  capability: bss:capability/legal-awareness-training
+  kind: command
+  operations:
+  - bss:operation/legal-awareness-training/approve-training-release
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/legal-awareness-training/read-approved-training
+  capability: bss:capability/legal-awareness-training
+  kind: query
+  operations:
+  - bss:operation/legal-awareness-training/read-approved-training
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/legal-awareness-training/record-training-delivered
+  capability: bss:capability/legal-awareness-training
+  kind: command
+  operations:
+  - bss:operation/legal-awareness-training/record-training-delivered
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/legal-constraint-explanation/hand-over-legal-question
   capability: bss:capability/legal-constraint-explanation
   kind: command
@@ -1896,6 +1956,46 @@ permissions:
   ai_agent: unattended
   description: Lets the holder read the approved market and competitor research methods; it shows no study and no finding about any competitor.
   described: true
+- id: bss:permission/marketing-compliance-guidance/propose-constraints
+  capability: bss:capability/marketing-compliance-guidance
+  kind: command
+  operations:
+  - bss:operation/marketing-compliance-guidance/propose-constraints
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/marketing-compliance-guidance/approve-constraints
+  capability: bss:capability/marketing-compliance-guidance
+  kind: command
+  operations:
+  - bss:operation/marketing-compliance-guidance/approve-constraints
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/marketing-compliance-guidance/check-affected-methods-and-templates
+  capability: bss:capability/marketing-compliance-guidance
+  kind: query
+  operations:
+  - bss:operation/marketing-compliance-guidance/check-affected-methods-and-templates
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/marketing-compliance-guidance/read-built-in-constraints
+  capability: bss:capability/marketing-compliance-guidance
+  kind: query
+  operations:
+  - bss:operation/marketing-compliance-guidance/read-built-in-constraints
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: bss:permission/marketing-method-library/propose-method-release
   capability: bss:capability/marketing-method-library
   kind: command
@@ -1946,6 +2046,36 @@ permissions:
   ai_agent: none
   description: Approve or decline the proposed review marks for the marketing method library; a person only, never an AI agent.
   described: true
+- id: bss:permission/marketing-template-provision/propose-template-release
+  capability: bss:capability/marketing-template-provision
+  kind: command
+  operations:
+  - bss:operation/marketing-template-provision/propose-template-release
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/marketing-template-provision/approve-template-release
+  capability: bss:capability/marketing-template-provision
+  kind: command
+  operations:
+  - bss:operation/marketing-template-provision/approve-template-release
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/marketing-template-provision/read-published-template
+  capability: bss:capability/marketing-template-provision
+  kind: query
+  operations:
+  - bss:operation/marketing-template-provision/read-published-template
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: bss:permission/marketing-training-delivery/propose-training-release
   capability: bss:capability/marketing-training-delivery
   kind: command

@@ -1,0 +1,180 @@
+# Tool design for the capability "Change impact tracing". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/change-impact-tracing, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: pt:journey/external-change-into-roadmap, stage 2, and the capability contract only.
+# Kept visible: no operation here changes a contract, code, help content,
+# positioning, a catalog entry or the roadmap. The approval blocks are the
+# Catalog steward's review AFTER the effect; they must not be built as a step
+# the report waits on.
+
+id: "pt:tools/operations/change-impact-tracing"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/change-impact-tracing"
+contract: "pt:catalog/contract/change-impact-tracing"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/change-impact-tracing/record-impact-report"
+    purpose: "Trace a change of meaning through the knowledge graph and text references, and record the impact report of what it reaches."
+    kind: command
+    when_to_use: >-
+      Use it when the approved meaning of catalog entries has changed and what
+      the change reaches in contracts, code, help content and positioning is
+      to be known. It runs without a decision on each link.
+    when_not_to_use: >-
+      It changes nothing it finds and orders nothing on the roadmap. Do not
+      use it for an imposed change that changes no catalog meaning, or for a
+      change not yet approved, while those questions are open.
+    inputs:
+      - fact: "The change to trace"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+        note: "Whether an imposed change with no change of meaning, or an unapproved change, counts is open (contract open questions 1 and 3)."
+      - fact: "The knowledge graph"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The text references"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Held in Contracts & MCP tool catalog, Product engineering, Customer onboarding & education and Marketing; no context-map row brings them in (contract open question 4)."
+      - fact: "The imposed change, in this journey"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Received at stage 1 in Project management or Product engineering; no row brings it here (contract open questions 1 and 4)."
+    outputs:
+      - fact: "The impact report"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 3, 4, 5]
+    errors:
+      - "pt.not-found.change-to-trace-not-found"
+      - "pt.provider-unavailable.trace-source-not-readable"
+      - "pt.not-permitted.tracing-changes-nothing"
+      - "pt.undecided.imposed-change-without-change-of-meaning"
+      - "pt.undecided.tracing-before-approval"
+    permission: "pt:permission/change-impact-tracing/record-impact-report"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/catalog-steward"
+      moment: after_effect
+      what_is_approved: "That the report's links are right and none was missed; never a change to what the report names."
+    open: true
+    open_note: "Contract open questions 1, 3, 4 and 5: imposed changes with no change of meaning, tracing before approval, the missing context-map rows, and parts that cannot be read."
+
+  - id: "pt:operation/change-impact-tracing/publish-impact-report"
+    purpose: "Make the impact report available to the roles who keep the contracts, help content and positioning it names."
+    kind: command
+    when_to_use: >-
+      Use it once an impact report is recorded, so the Contract and tool
+      curator, the Education content author and the Product marketer see what
+      the change reaches without waiting for the review afterwards.
+    when_not_to_use: >-
+      It updates nothing the report names and is not the published language.
+      It is not a decision on the roadmap.
+    inputs:
+      - fact: "The impact report"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The impact report"
+        to: "pt:role/contract-and-tool-curator"
+        personal_data: false
+      - fact: "The impact report"
+        to: "pt:role/education-content-author"
+        personal_data: false
+      - fact: "The impact report"
+        to: "pt:role/product-marketer"
+        personal_data: false
+      - fact: "The report for re-prioritization, in this journey"
+        to: "pt:role/roadmap-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3, 4, 5]
+    errors:
+      - "pt.not-found.impact-report-not-found"
+      - "pt.not-permitted.tracing-changes-nothing"
+    permission: "pt:permission/change-impact-tracing/publish-impact-report"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/catalog-steward"
+      moment: after_effect
+      what_is_approved: "That the report reached the roles it should have reached."
+    open: true
+    open_note: "Contract open question 4: no context-map row carries the report out of Product Ontology to Product roadmap & improvement or Product engineering, and the rows to Marketing and Customer onboarding & education carry the published language."
+
+  - id: "pt:operation/change-impact-tracing/read-impact-report"
+    purpose: "Give the impact report of a change, and whether the Catalog steward has reviewed it yet."
+    kind: query
+    when_to_use: >-
+      Use it to see what a change reaches before updating a contract, help
+      content or positioning, to prepare a re-prioritization, or for the
+      Catalog steward's review afterwards.
+    when_not_to_use: >-
+      It changes nothing. A report not yet reviewed may have missed links;
+      it is not approved meaning.
+    inputs:
+      - fact: "The change to trace"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+        note: "Which change the report is for."
+    outputs:
+      - fact: "The impact report"
+        to: "pt:role/catalog-steward"
+        personal_data: false
+      - fact: "The review afterwards"
+        to: "pt:role/catalog-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 3]
+    errors:
+      - "pt.not-found.impact-report-not-found"
+      - "pt.undecided.missed-link-follow-up"
+    permission: "pt:permission/change-impact-tracing/read-impact-report"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+        - "pt:role/contract-and-tool-curator"
+        - "pt:role/education-content-author"
+        - "pt:role/product-marketer"
+        - "pt:role/roadmap-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 and 4: what follows a review that finds a missed link, and the Roadmap steward reads across a domain boundary no context-map row carries."
+
+events: []
+
+open_questions:
+  - "Whether stage 2 of pt:journey/external-change-into-roadmap uses this capability for an imposed change that changes no catalog meaning (contract open question 1)."
+  - "No operation records the outcome of the review afterwards or reissues a report: what follows a missed link is not recorded (contract open question 2)."
+  - "No event is declared: no cross-domain contract carries the impact report."
+  - "The secondary mode (deterministic) has no operation of its own: which part of tracing is plain rule-following is not recorded."

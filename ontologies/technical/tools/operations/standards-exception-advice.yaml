@@ -1,0 +1,184 @@
+# Tool design for the capability "Standards exception advice". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/standards-exception-advice, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here grants or refuses an exception, binds a team or changes
+# anything in a product. A team's request reaches this capability as an input fact from
+# Standards, never as a command that needs approval.
+
+id: "tech:tools/operations/standards-exception-advice"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/standards-exception-advice"
+contract: "tech:catalog/contract/standards-exception-advice"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/standards-exception-advice/check-exception-effect"
+    purpose: "Prepare an analysis of the technical effect of a requested exception to an approved standard, for the Standards proposer."
+    kind: query
+    when_to_use: >-
+      Use it once a team's request for an exception is in Standards, to prepare the analysis the
+      advice rests on. An AI agent may prepare it in a session a person is driving.
+    when_not_to_use: >-
+      It changes nothing and gives no advice: what it returns is a working draft. It never decides
+      an exception, and it is not used for a shortfall or a standard that is not approved.
+    inputs:
+      - fact: "The request for an exception"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to approve. Open: how it reaches Technical standards (cross-domain contract, open question 1)."
+      - fact: "The approved standard concerned"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: always
+      - fact: "The architectural effect of the requested exception"
+        from: "tech:role/reference-architect"
+        personal_data: false
+        required: open
+        note: "Open: whether always or only for some requests."
+      - fact: "What the team says about its request"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: no context-map row carries it from Product engineering (contract open question 6)."
+    outputs:
+      - fact: "An analysis of the effect prepared with AI help"
+        to: "tech:role/standards-proposer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [4]
+    errors:
+      - "mgmt.not-found.standard-not-published"
+      - "tech.undecided.exception-advice-before-request"
+      - "tech.undecided.exception-advice-on-shortfall"
+      - "tech.undecided.exception-to-imposed-change-not-a-standard"
+    permission: "tech:permission/standards-exception-advice/check-exception-effect"
+    callers:
+      roles:
+        - "tech:role/standards-proposer"
+        - "tech:role/reference-architect"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the analysis covers is open, as is what the advice holds (contract open question 8)."
+
+  - id: "tech:operation/standards-exception-advice/issue-exception-advice"
+    purpose: "Give Standards the Technical Team's advice on the technical effect of a team's requested exception to an approved standard."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Standards proposer role has weighed the request and gives
+      the advice, so that Standards can decide the request.
+    when_not_to_use: >-
+      Never called by an AI agent: the advice is the Standards proposer's. It grants or refuses no
+      exception, binds no team and changes nothing in any product. Do not use it before the request
+      is in Standards, or on a shortfall.
+    inputs:
+      - fact: "The request for an exception"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to approve."
+      - fact: "The approved standard concerned"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: always
+      - fact: "An analysis of the effect prepared with AI help"
+        from: "tech:subdomain/technical-standards"
+        personal_data: false
+        required: conditional
+        note: "When one is prepared."
+      - fact: "The architectural effect of the requested exception"
+        from: "tech:role/reference-architect"
+        personal_data: false
+        required: open
+        note: "Open: whether always or only for some requests."
+    outputs:
+      - fact: "The exception advice"
+        to: "mgmt:subdomain/standards"
+        personal_data: false
+      - fact: "The advice, kept for later revision"
+        to: "tech:subdomain/technical-standards"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5, 6]
+    errors:
+      - "mgmt.not-found.standard-not-published"
+      - "tech.declined.exception-advice-is-not-a-decision"
+      - "tech.undecided.exception-advice-before-request"
+      - "tech.undecided.exception-advice-on-shortfall"
+      - "mgmt.undecided.exception-to-policy-or-obligation-route"
+      - "mgmt.undecided.exception-request-route-for-team"
+      - "tech.undecided.exception-to-imposed-change-not-a-standard"
+    permission: "tech:permission/standards-exception-advice/issue-exception-advice"
+    callers:
+      roles:
+        - "tech:role/standards-proposer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "What the advice holds and by when, whether the team also receives it, and how it is kept for later revision are open (contract open questions 6 to 8)."
+
+  - id: "tech:operation/standards-exception-advice/read-exception-advice"
+    purpose: "Read the advice the Technical Team gave on a team's requested exception to an approved standard."
+    kind: query
+    when_to_use: >-
+      Use it when Standards decides the request, or when the Technical Team revises a standard and
+      looks at the advice it gave on exceptions to it.
+    when_not_to_use: >-
+      It never returns a draft analysis as advice. It says nothing about whether the exception was
+      granted: that is Standards' decision, read there.
+    inputs:
+      - fact: "Which request the advice is asked for"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to approve. Also asked from within the Technical Team."
+    outputs:
+      - fact: "The exception advice"
+        to: "mgmt:role/standards-steward"
+        personal_data: false
+      - fact: "The advice, kept for later revision"
+        to: "tech:role/standards-proposer"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 4, 6]
+    errors:
+      - "tech.not-ready.exception-advice-not-given"
+      - "tech.not-found.no-exception-advice"
+    permission: "tech:permission/standards-exception-advice/read-exception-advice"
+    callers:
+      roles:
+        - "mgmt:role/standards-steward"
+        - "tech:role/standards-proposer"
+        - "tech:role/reference-architect"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a Product Team role may read the advice is open (contract open question 6); none is a caller."
+
+events:
+  - id: "tech:event/standards-exception-advice/exception-advice-given"
+    direction: emits
+    fact: "The exception advice"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/technical-standards-to-standards-retirement-proposals-and-exception-advice"
+    counterpart: "mgmt:subdomain/standards"
+    operation: "tech:operation/standards-exception-advice/issue-exception-advice"
+
+open_questions:
+  - "pt:journey/external-change-into-roadmap, stage 4: when the imposed change is a mandatory cross-team change or an ending AI model, no route for an exception is decided; the operations stop on tech.undecided.exception-to-imposed-change-not-a-standard (contract open question 1)."
+  - "No operation gives advice to a team before it asks Standards, as pt:journey/standards-exception stages it (contract open question 2)."
+  - "No operation advises on a shortfall, though the Management graph uses this capability for one (contract open question 3)."
+  - "No operation keeps a register of advice or of granted exceptions; the kept advice is read through read-exception-advice only (contract open question 7)."
+  - "The Management side (mgmt:capability/standards-exception-and-non-conformance-handling) has no event id for receiving the advice; the two sides' ids are to be aligned by the main session."
+  - "No review of the personal-data flags by Data Management & Security has been done."

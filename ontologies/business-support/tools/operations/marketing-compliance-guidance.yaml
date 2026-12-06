@@ -1,0 +1,194 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/marketing-compliance-guidance.
+
+id: "bss:tools/operations/marketing-compliance-guidance"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/marketing-compliance-guidance"
+contract: "bss:catalog/contract/marketing-compliance-guidance"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/marketing-compliance-guidance/propose-constraints"
+    purpose: "Draft the advertising, consent and privacy constraints into a marketing method or template, for approval."
+    kind: command
+    when_to_use: >-
+      Use it when a drafted method or template is to carry the constraints Legal has
+      explained and Privacy & data protection has published, or when a published one is to
+      be updated after a change in marketing rules. Nothing is carried into what teams pick
+      up until a person approves it.
+    when_not_to_use: >-
+      It states no law of its own and writes no privacy requirement: where Legal has
+      explained nothing or no requirement is published, stop. It checks or approves no
+      team's campaign or material.
+    inputs:
+      - fact: "Drafted or published method or template"
+        from: "bss:subdomain/marketing-methods-training"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Explained legal constraints for marketing"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: conditional
+        note: "When legal constraints are built in; no context-map row carries it to this subdomain (contract open question 1)."
+      - fact: "Published privacy requirements"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: conditional
+        note: "When privacy constraints are built in; carried as published. No section-1 row carries them to this subdomain (contract open question 1)."
+      - fact: "Changed marketing obligations"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "After a change in marketing rules; from Regulatory & compliance advisory or the Management Team's obligations register, with no row (contract open question 6)."
+    outputs:
+      - fact: "Constraints proposed for a method or template"
+        to: "bss:role/marketing-methods-steward"
+        personal_data: false
+    preconditions: [1, 2, 3, 5]
+    guarantees: [1, 2, 3]
+    errors:
+      - "bss.not-ready.marketing-constraints-not-explained"
+      - "bss.not-found.no-privacy-requirement-published"
+      - "bss.undecided.obligation-view-handover-message"
+      - "bss.undecided.privacy-requirements-handover-message"
+      - "bss.undecided.marketing-rule-jurisdictions"
+      - "bss.declined.marketing-and-analysis-stay-with-team"
+    permission: "bss:permission/marketing-compliance-guidance/propose-constraints"
+    callers:
+      roles:
+        - "bss:role/marketing-methods-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/marketing-methods-steward"
+      moment: before_effect
+      what_is_approved: "The constraints built into the method or template, before any team picks it up."
+    open: true
+    open_note: "How the constraints reach this subdomain (contract open questions 1 and 6), which jurisdictions they cover (open question 7) and whether the Regulatory advisor or Privacy officer must also confirm (open question 3) are open."
+
+  - id: "bss:operation/marketing-compliance-guidance/approve-constraints"
+    purpose: "Approve the constraints built into a marketing method or template."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has read the proposed constraints and
+      the explanation or published requirement each rests on. Declining leaves the method or
+      template as last approved.
+    when_not_to_use: >-
+      An AI agent never calls it. It approves what a method or template carries, never a
+      team's campaign or material, and it publishes nothing by itself.
+    inputs:
+      - fact: "Constraints proposed for a method or template"
+        from: "bss:subdomain/marketing-methods-training"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Method or template with approved constraints"
+        to: "bss:subdomain/marketing-methods-training"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "bss.declined.marketing-constraints-not-accepted"
+      - "bss.not-ready.marketing-constraints-not-approved"
+      - "bss.undecided.method-check-before-publication"
+      - "bss.undecided.template-update-notice-to-teams"
+    permission: "bss:permission/marketing-compliance-guidance/approve-constraints"
+    callers:
+      roles:
+        - "bss:role/marketing-methods-steward"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/marketing-methods-steward"
+      moment: before_effect
+      what_is_approved: "The constraints built into the method or template, before any team picks it up."
+    open: true
+    open_note: "Whether this stage is a condition of publication (contract open question 2), what the approval covers (open question 3) and how teams using an updated method or template are told (open question 5) are open."
+
+  - id: "bss:operation/marketing-compliance-guidance/check-affected-methods-and-templates"
+    purpose: "Find which published marketing methods and templates carry a constraint that changed."
+    kind: query
+    when_to_use: >-
+      Use it after a change in advertising, consent or privacy rules affecting marketing has
+      been identified and explained, to see which methods and templates need an update.
+    when_not_to_use: >-
+      It changes nothing and marks nothing affected on a guess. It assesses no team's live
+      campaign: that review is the team's own.
+    inputs:
+      - fact: "Changed marketing obligations"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "No row carries it to this subdomain (contract open question 6)."
+    outputs:
+      - fact: "Affected methods and templates"
+        to: "bss:role/marketing-methods-steward"
+        personal_data: false
+    preconditions: [5]
+    guarantees: [5]
+    errors:
+      - "bss.undecided.marketing-obligations-register"
+      - "bss.undecided.obligation-view-handover-message"
+    permission: "bss:permission/marketing-compliance-guidance/check-affected-methods-and-templates"
+    callers:
+      roles:
+        - "bss:role/marketing-methods-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "No register links methods and templates to the obligations they carry (contract open question 4)."
+
+  - id: "bss:operation/marketing-compliance-guidance/read-built-in-constraints"
+    purpose: "See which approved constraints a published marketing method or template carries, and what each rests on."
+    kind: query
+    when_to_use: >-
+      Use it when a team, a trainer or a role in Legal or Privacy & data protection wants to
+      know which constraints a method or template carries, for example to plan training or
+      to start a team's own material from them. It needs no request and no approval.
+    when_not_to_use: >-
+      It shows no constraint that has not been approved, and it is not a check of a team's
+      material or an approval of it.
+    inputs:
+      - fact: "Drafted or published method or template"
+        from: "bss:subdomain/marketing-methods-training"
+        personal_data: false
+        required: always
+        note: "Published ones only for anyone but the Marketing methods steward."
+    outputs:
+      - fact: "Method or template with approved constraints"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3, 4]
+    errors:
+      - "bss.not-ready.marketing-constraints-not-approved"
+      - "bss.declined.team-marketing-not-approved-by-business-support"
+    permission: "bss:permission/marketing-compliance-guidance/read-built-in-constraints"
+    callers:
+      roles:
+        - "bss:role/marketing-methods-steward"
+        - "bss:role/marketing-analytics-trainer"
+        - "bss:role/regulatory-advisor"
+        - "bss:role/privacy-officer"
+        - "pt:role/product-marketer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the constraints reach a team only inside the published method or template, or also on their own, is not recorded; the Management Team's roles are not callers while whether templates cross to it is open."
+
+open_questions:
+  - "No event is written: no context-map row carries the constraints into Marketing methods & training, and what crosses to teams goes with the methods and templates (contract open question 1)."
+  - "No operation tells teams using an updated method or template: how they are reached is not set out (contract open question 5)."
+  - "No operation checks a team's campaign material: who checks it is the Product Team's open question (contract open question 8)."

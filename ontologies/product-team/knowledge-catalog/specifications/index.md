@@ -12,11 +12,13 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Approved knowledge publishing](approved-knowledge-publishing.feature) | 4 scenarios. | draft |
 | [Architecture and framework selection](architecture-and-framework-selection.feature) | 5 scenarios. | draft |
 | [Authorized venture handover](authorized-venture-handover.feature) | 4 scenarios. | draft |
+| [Automated testing](automated-testing.feature) | 5 scenarios. | draft |
 | [Backup and restore operation](backup-and-restore-operation.feature) | 4 scenarios. | draft |
 | [Billing integration operation](billing-integration-operation.feature) | 4 scenarios. | draft |
 | [Billing service configuration (Product Team)](billing-service-configuration.feature) | 4 scenarios. | draft |
 | [Bonus structure design](bonus-structure-design.feature) | 5 scenarios. | draft |
 | [Budget tracking and variance](budget-tracking-and-variance.feature) | 4 scenarios. | draft |
+| [Campaign management](campaign-management.feature) | 5 scenarios. | draft |
 | [Capacity and cost planning](capacity-and-cost-planning.feature) | 4 scenarios. | draft |
 | [Catalog version history](catalog-version-history.feature) | 5 scenarios. | draft |
 | [Change impact tracing](change-impact-tracing.feature) | 4 scenarios. | draft |
@@ -56,6 +58,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Market and competitor analysis](market-and-competitor-analysis.feature) | 4 scenarios. | draft |
 | [Marketing effectiveness analysis](marketing-effectiveness-analysis.feature) | 5 scenarios. | draft |
 | [Marketing goal setting](marketing-goal-setting.feature) | 5 scenarios. | draft |
+| [Marketing materials production](marketing-materials-production.feature) | 5 scenarios. | draft |
 | [Member departure handling](member-departure-handling.feature) | 4 scenarios. | draft |
 | [Member exchange](member-exchange.feature) | 5 scenarios. | draft |
 | [Member removal from team](member-removal-from-team.feature) | 4 scenarios. | draft |
@@ -91,6 +94,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [R&D fund allocation](r-d-fund-allocation.feature) | 5 scenarios. | draft |
 | [Recovery exercising](recovery-exercising.feature) | 4 scenarios. | draft |
 | [Release deployment](release-deployment.feature) | 3 scenarios. | draft |
+| [Release planning and rollback](release-planning-and-rollback.feature) | 5 scenarios. | draft |
 | [Reliability monitoring](reliability-monitoring.feature) | 5 scenarios. | draft |
 | [Renewal management](renewal-management.feature) | 4 scenarios. | draft |
 | [Responsibility allocation](responsibility-allocation.feature) | 4 scenarios. | draft |

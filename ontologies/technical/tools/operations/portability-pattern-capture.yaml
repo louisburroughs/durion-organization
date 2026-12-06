@@ -1,0 +1,206 @@
+# Tool design for the capability "Portability pattern capture". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/portability-pattern-capture, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/mandatory-change-method-supply, stage 9, and the capability contract only.
+# Kept visible: no operation here changes a reference architecture, proposes a standard or makes a
+# pattern binding on any team.
+
+id: "tech:tools/operations/portability-pattern-capture"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/portability-pattern-capture"
+contract: "tech:catalog/contract/portability-pattern-capture"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/portability-pattern-capture/propose-portability-pattern"
+    purpose: "Draft a portability pattern from transfer records and put it to the Portability method steward for approval."
+    kind: command
+    when_to_use: >-
+      Use it when there are judged trials or records of support to draw lessons from, for example
+      after the teams have applied the method for a mandatory change. An AI agent may draft the
+      pattern; it is available to nobody until approved.
+    when_not_to_use: >-
+      Do not use it without transfer records. It changes no reference architecture, proposes no
+      standard and does not show a pattern as preserving the ontology.
+    inputs:
+      - fact: "A judged trial"
+        from: "tech:subdomain/technology-portability-migration-methods"
+        personal_data: false
+        required: conditional
+        note: "At least one transfer record of either kind."
+      - fact: "The record of support"
+        from: "tech:subdomain/technology-portability-migration-methods"
+        personal_data: false
+        required: conditional
+        note: "At least one transfer record of either kind."
+      - fact: "The method the transfers used"
+        from: "tech:subdomain/technology-portability-migration-methods"
+        personal_data: false
+        required: conditional
+      - fact: "Ontology check results"
+        from: "tech:subdomain/ontology-quality-validation-tooling"
+        personal_data: false
+        required: open
+        note: "Open: no context-map row carries them here (contract open question 4)."
+    outputs:
+      - fact: "A drafted pattern, awaiting approval"
+        to: "tech:role/portability-method-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "tech.not-ready.no-transfer-records"
+      - "tech.undecided.ontology-preservation-measure-not-defined"
+      - "tech.undecided.migration-method-input-not-agreed"
+      - "tech.declined.outside-portability-pattern-capture"
+    permission: "tech:permission/portability-pattern-capture/propose-portability-pattern"
+    callers:
+      roles:
+        - "tech:role/portability-method-steward"
+        - "tech:role/innovation-disseminator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/portability-method-steward"
+      moment: before_effect
+      what_is_approved: "That the drafted pattern is a sound lesson of the transfers, before Reference architectures & patterns can rely on it."
+    open: true
+    open_note: "Contract open questions 1 and 4: what preserving the ontology is measured against, and how ontology check results arrive."
+
+  - id: "tech:operation/portability-pattern-capture/approve-portability-pattern"
+    purpose: "Approve a drafted pattern, so that it is available to Reference architectures & patterns with the transfer records it draws on."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Portability method steward role has checked the draft against
+      the transfer records and agrees reference architectures may rely on it.
+    when_not_to_use: >-
+      Never called by an AI agent. It changes no reference architecture and makes nothing binding on
+      any team.
+    inputs:
+      - fact: "A drafted pattern, awaiting approval"
+        from: "tech:subdomain/technology-portability-migration-methods"
+        personal_data: false
+        required: always
+      - fact: "The steward's approval"
+        from: "tech:role/portability-method-steward"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "An approved portability pattern"
+        to: "tech:subdomain/reference-architectures-patterns"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "tech.not-ready.portability-pattern-not-approved"
+      - "tech.undecided.pattern-generalization-before-approval"
+    permission: "tech:permission/portability-pattern-capture/approve-portability-pattern"
+    callers:
+      roles:
+        - "tech:role/portability-method-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/portability-method-steward"
+      moment: before_effect
+      what_is_approved: "That the pattern is made available to Reference architectures & patterns as it stands."
+    open: true
+    open_note: "Contract open question 2: whether a pattern drawn from one team's transfer must first be generalized."
+
+  - id: "tech:operation/portability-pattern-capture/decline-portability-pattern"
+    purpose: "Decline a drafted pattern, so that it never becomes a pattern."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Portability method steward role finds the draft unsound or not
+      supported by the transfer records.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no pattern already approved.
+    inputs:
+      - fact: "A drafted pattern, awaiting approval"
+        from: "tech:subdomain/technology-portability-migration-methods"
+        personal_data: false
+        required: always
+      - fact: "The steward's approval"
+        from: "tech:role/portability-method-steward"
+        personal_data: false
+        required: always
+        note: "Here: refused."
+    outputs:
+      - fact: "That the draft was declined"
+        to: "tech:role/portability-method-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "tech.declined.portability-pattern-not-accepted"
+    permission: "tech:permission/portability-pattern-capture/decline-portability-pattern"
+    callers:
+      roles:
+        - "tech:role/portability-method-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/portability-method-steward"
+      moment: before_effect
+      what_is_approved: "That the draft is declined and is available to nobody."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/portability-pattern-capture/read-portability-pattern"
+    purpose: "Read an approved portability pattern with the transfer records it draws on, or learn that none is approved."
+    kind: query
+    when_to_use: >-
+      Use it when Reference architectures & patterns, or the Innovation disseminator documenting
+      patterns for other teams, needs the approved patterns.
+    when_not_to_use: >-
+      It never returns a draft as a pattern and changes nothing.
+    inputs:
+      - fact: "An approved portability pattern"
+        from: "tech:subdomain/technology-portability-migration-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "An approved portability pattern"
+        to: "tech:role/reference-architect"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 2]
+    errors:
+      - "tech.not-found.portability-pattern-not-found"
+    permission: "tech:permission/portability-pattern-capture/read-portability-pattern"
+    callers:
+      roles:
+        - "tech:role/portability-method-steward"
+        - "tech:role/innovation-disseminator"
+        - "tech:role/reference-architect"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "tech:event/portability-pattern-capture/portability-pattern-approved"
+    direction: emits
+    fact: "An approved portability pattern, with the transfer records it draws on"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/technology-portability-migration-methods-to-reference-architectures-patterns-portability-patterns"
+    counterpart: "tech:subdomain/reference-architectures-patterns"
+    operation: "tech:operation/portability-pattern-capture/approve-portability-pattern"
+
+open_questions:
+  - "No operation ties capture to the closure of a mandatory change: what closes a change is not recorded (contract open question 3)."
+  - "No operation revises or withdraws an approved pattern: nothing recorded covers it."
+  - "Other journeys use this capability (tech:journey/migration-method-development, tech:journey/product-technology-transfer-support, tech:journey/reference-architecture-lifecycle); those uses are outside this design."

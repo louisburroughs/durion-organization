@@ -19,8 +19,8 @@ contract: "pt:catalog/contract/incident-intake-and-reporting"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer support desk."
 
 operations:
   - id: "pt:operation/incident-intake-and-reporting/propose-incident-report"

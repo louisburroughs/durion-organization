@@ -1,0 +1,46 @@
+# id: tech:catalog/specification/experiment-based-learning
+# status: draft
+# steward: TBD
+# capability: tech:capability/experiment-based-learning
+# sources: ontologies/technical/domain-models/context-map.md (Technology research & experiments to
+#          Mentoring & skill growth, "learning through experiments"), ontologies/technical/domain-models/journey-map.md
+#          (Growing a member's skills through mentoring and experiments, trigger and stages 1, 2 and 4),
+#          tech:catalog/contract/development-planning (guarantee 3), tech:catalog/contract/mentor-matching (guarantee 3),
+#          tech:catalog/contract/practical-experimentation (preconditions 2 and 3, guarantees 1, 2 and 4),
+#          graph mode and mode reason of tech:capability/experiment-based-learning (candidate)
+# rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
+#        mgmt:catalog/invariant/only-management-ends-employment, mgmt:catalog/policy/published-roles-and-base-pay
+# Not covered, because undecided: whether the Technology researcher or the member must agree before the member
+# joins an experiment; what happens when no experiment fits the plan or an experiment ends early; what the
+# Mentor's evidence of growth holds; access to the experiment's sandbox; a member a Product Team hired directly.
+# See Open questions in capabilities/experiment-based-learning.md.
+Feature: Experiment-based learning
+
+  Scenario: A member learns on an experiment chosen to fit the development plan, alongside the Mentor
+    Given a member has an agreed development plan and a matched Mentor
+    And Technology research & experiments has an experiment that fits the plan
+    When the Mentor chooses the experiment for the member
+    Then the member works on the experiment alongside the Mentor
+    And the Mentor's evidence of the member's growth from the work is available to the check of progress against the plan
+
+  Scenario: An experiment an AI agent suggests is not a choice
+    Given an AI agent has suggested experiments that may fit a member's development plan
+    And no Mentor has chosen any of them
+    When it is asked which experiments the member is learning on
+    Then the member is not shown as learning on any of the suggested experiments
+
+  Scenario: No experiment is chosen without an agreed plan and a matched Mentor
+    Given a member has no agreed development plan, or no matched Mentor
+    When an experiment is to be chosen for the member's learning
+    Then no experiment is chosen for the member
+
+  Scenario: The member's work on an experiment stays out of production
+    Given a member is learning on an experiment
+    When the member works on it
+    Then the work runs only in a tools-development sandbox
+    And nothing of it runs in production or in a Product Team's sandbox
+
+  Scenario: Learning on an experiment leaves employment, role and base pay as the Management Team set them
+    Given a member is learning on an experiment
+    When the Mentor gives evidence of the member's growth
+    Then the member's employment, placement, published role and base pay remain as the Management Team set them

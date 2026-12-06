@@ -226,6 +226,56 @@ permissions:
   ai_agent: unattended
   description: See whether an authorized venture has been handed over and what kinds of material passed, without seeing who the first members are.
   described: true
+- id: pt:permission/automated-testing/record-test-run
+  capability: pt:capability/automated-testing
+  kind: command
+  operations:
+  - pt:operation/automated-testing/record-test-run
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/automated-testing/propose-test
+  capability: pt:capability/automated-testing
+  kind: command
+  operations:
+  - pt:operation/automated-testing/propose-test
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/automated-testing/approve-test
+  capability: pt:capability/automated-testing
+  kind: command
+  operations:
+  - pt:operation/automated-testing/approve-test
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/automated-testing/decline-test
+  capability: pt:capability/automated-testing
+  kind: command
+  operations:
+  - pt:operation/automated-testing/decline-test
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/automated-testing/read-test-results
+  capability: pt:capability/automated-testing
+  kind: query
+  operations:
+  - pt:operation/automated-testing/read-test-results
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/backup-and-restore-operation/record-backup
   capability: pt:capability/backup-and-restore-operation
   kind: command
@@ -466,6 +516,66 @@ permissions:
   ai_agent: unattended
   description: Lets the holder see whether what remains of the agreed budget covers a stated need.
   described: true
+- id: pt:permission/campaign-management/propose-campaign-plan
+  capability: pt:capability/campaign-management
+  kind: command
+  operations:
+  - pt:operation/campaign-management/propose-campaign-plan
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/campaign-management/approve-campaign-plan
+  capability: pt:capability/campaign-management
+  kind: command
+  operations:
+  - pt:operation/campaign-management/approve-campaign-plan
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/campaign-management/hand-over-campaign
+  capability: pt:capability/campaign-management
+  kind: command
+  operations:
+  - pt:operation/campaign-management/hand-over-campaign
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/campaign-management/propose-campaign-review
+  capability: pt:capability/campaign-management
+  kind: command
+  operations:
+  - pt:operation/campaign-management/propose-campaign-review
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/campaign-management/approve-campaign-review
+  capability: pt:capability/campaign-management
+  kind: command
+  operations:
+  - pt:operation/campaign-management/approve-campaign-review
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/campaign-management/read-campaign
+  capability: pt:capability/campaign-management
+  kind: query
+  operations:
+  - pt:operation/campaign-management/read-campaign
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/capacity-and-cost-planning/propose-capacity-plan
   capability: pt:capability/capacity-and-cost-planning
   kind: command
@@ -566,6 +676,36 @@ permissions:
   ai_agent: none
   description: Lets the holder dispose of catalog history once the retention schedule allows it and no legal hold covers it. No period is set yet, so nothing can be disposed of.
   described: true
+- id: pt:permission/change-impact-tracing/record-impact-report
+  capability: pt:capability/change-impact-tracing
+  kind: command
+  operations:
+  - pt:operation/change-impact-tracing/record-impact-report
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/change-impact-tracing/publish-impact-report
+  capability: pt:capability/change-impact-tracing
+  kind: command
+  operations:
+  - pt:operation/change-impact-tracing/publish-impact-report
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/change-impact-tracing/read-impact-report
+  capability: pt:capability/change-impact-tracing
+  kind: query
+  operations:
+  - pt:operation/change-impact-tracing/read-impact-report
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/channel-performance-analysis/record-channel-findings
   capability: pt:capability/channel-performance-analysis
   kind: command
@@ -1326,6 +1466,46 @@ permissions:
   ai_agent: none
   description: Withdraw a request for help the team has made of Business Support.
   described: true
+- id: pt:permission/feature-implementation/propose-feature-change
+  capability: pt:capability/feature-implementation
+  kind: command
+  operations:
+  - pt:operation/feature-implementation/propose-feature-change
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/feature-implementation/approve-feature-change
+  capability: pt:capability/feature-implementation
+  kind: command
+  operations:
+  - pt:operation/feature-implementation/approve-feature-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/feature-implementation/decline-feature-change
+  capability: pt:capability/feature-implementation
+  kind: command
+  operations:
+  - pt:operation/feature-implementation/decline-feature-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/feature-implementation/read-feature-changes
+  capability: pt:capability/feature-implementation
+  kind: query
+  operations:
+  - pt:operation/feature-implementation/read-feature-changes
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/feedback-collection-and-consolidation/record-feedback
   capability: pt:capability/feedback-collection-and-consolidation
   kind: command
@@ -1916,6 +2096,36 @@ permissions:
   ai_agent: unattended
   description: See the team's marketing goals and measures, or a draft marked as a draft.
   described: true
+- id: pt:permission/marketing-materials-production/propose-material
+  capability: pt:capability/marketing-materials-production
+  kind: command
+  operations:
+  - pt:operation/marketing-materials-production/propose-material
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/marketing-materials-production/approve-material
+  capability: pt:capability/marketing-materials-production
+  kind: command
+  operations:
+  - pt:operation/marketing-materials-production/approve-material
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/marketing-materials-production/read-material
+  capability: pt:capability/marketing-materials-production
+  kind: query
+  operations:
+  - pt:operation/marketing-materials-production/read-material
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/member-departure-handling/record-resignation
   capability: pt:capability/member-departure-handling
   kind: command
@@ -3256,6 +3466,76 @@ permissions:
   ai_agent: unattended
   description: See which releases were deployed to production, when, and with what result.
   described: true
+- id: pt:permission/release-planning-and-rollback/propose-release-plan
+  capability: pt:capability/release-planning-and-rollback
+  kind: command
+  operations:
+  - pt:operation/release-planning-and-rollback/propose-release-plan
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/release-planning-and-rollback/approve-release-plan
+  capability: pt:capability/release-planning-and-rollback
+  kind: command
+  operations:
+  - pt:operation/release-planning-and-rollback/approve-release-plan
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/release-planning-and-rollback/decline-release-plan
+  capability: pt:capability/release-planning-and-rollback
+  kind: command
+  operations:
+  - pt:operation/release-planning-and-rollback/decline-release-plan
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/release-planning-and-rollback/propose-roll-back
+  capability: pt:capability/release-planning-and-rollback
+  kind: command
+  operations:
+  - pt:operation/release-planning-and-rollback/propose-roll-back
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/release-planning-and-rollback/approve-roll-back
+  capability: pt:capability/release-planning-and-rollback
+  kind: command
+  operations:
+  - pt:operation/release-planning-and-rollback/approve-roll-back
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/release-planning-and-rollback/issue-release-notice
+  capability: pt:capability/release-planning-and-rollback
+  kind: command
+  operations:
+  - pt:operation/release-planning-and-rollback/issue-release-notice
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/release-planning-and-rollback/read-release-plans
+  capability: pt:capability/release-planning-and-rollback
+  kind: query
+  operations:
+  - pt:operation/release-planning-and-rollback/read-release-plans
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/reliability-monitoring/record-reliability-measurement
   capability: pt:capability/reliability-monitoring
   kind: command

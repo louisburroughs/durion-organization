@@ -1,0 +1,101 @@
+---
+id: tech:catalog/capability/technology-transfer-experiments
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/technology-transfer-experiments]
+sources:
+  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, its mode, mode reason and roles; none agreed)
+  - ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation, Technology portability & migration methods and Tools-development sandboxes; purpose "Practices and tooling, not execution"; scope decision "Production operations"; Decisions from review "Lab environments", "Does the Technical Team run a mandatory cross-team change ...?" and "Which Technical Team subdomain supplies the method and tooling ...?")
+  - ontologies/technical/domain-models/context-map.md (section 1, "Technology research & experiments | Technology portability & migration methods | transfer experiments" and "Tools-development sandboxes | Technology research & experiments | sandboxes for experiments"; section 2, shared kernel of Experimentation & Innovation)
+  - ontologies/technical/domain-models/journey-map.md (Supplying the method for a mandatory cross-team change, stage 3; Developing a technology migration method, stages 2 to 4)
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - tech:catalog/policy/one-register-of-recommendations-and-adoptions
+  - mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management
+  - tech:catalog/capability/cross-team-migration-method
+  - tech:catalog/capability/migration-method-development
+  - tech:catalog/capability/sandbox-provisioning
+---
+
+# Technology transfer experiments
+
+Trying application transfers between technologies in practice to learn which methods preserve the ontology (graph description).
+
+## Where it sits
+
+Subdomain **Technology portability & migration methods**, in the Technical Team's **Experimentation & Innovation** domain: "Ways to transfer applications between technologies without losing their ontology. Also the method for a mandatory change that every team must make by a fixed date" (Technical domain map). The subdomain says where the responsibility sits; it does not act.
+
+The running of the experiments is shared with **Technology research & experiments**, in the same domain: the graph relates the capability to it ("running of the transfer experiments") and the context map records "Technology research & experiments | Technology portability & migration methods | transfer experiments" ("Experiments test moving applications between technologies"). Inside Experimentation & Innovation the subdomains share a model (Technical context map, section 2, shared kernel "Experiment, innovation, reusable asset, adoption"), so no cross-domain contract is needed for it. The sandboxes come from **Tools-development sandboxes**, the same domain ("sandboxes for experiments").
+
+The same subdomain holds the capabilities whose methods are tried here: **Migration method development** (drafting a migration method) and **Cross-team migration method** (supplying the method for a declared mandatory change).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Portability method steward (`tech:role/portability-method-steward`).
+- **Contributing:** Technology researcher (`tech:role/technology-researcher`): "Design and running of the transfer experiments"; Sandbox steward (`tech:role/sandbox-steward`): "Sandbox environments for the trial transfers".
+- Named with it in `tech:journey/mandatory-change-method-supply`, stage 3: the Model provider watcher (`tech:role/model-provider-watcher`).
+
+## How it is done
+
+Candidate, from the graph: mode **AI-led and human-approved**, with **AI-assisted** as a secondary mode; provider **in-house**. Reason given there: "AI can carry out trial transfers in a sandbox; a role holder judges whether each one preserved the ontology." A trial an AI agent ran is a *trial result*, not a judgement, until a person holding the Portability method steward role has judged it.
+
+## Starts when
+
+- In `tech:journey/mandatory-change-method-supply`, stage 3, "Development and trial of the method": the Management Team has declared a change every team must make by a fixed date (stage 1), and the method for it is being developed in Cross-team migration method, in the same stage.
+- In `tech:journey/migration-method-development`, stage 3, "Transfer experiments in a sandbox": a migration method has been drafted (stage 2).
+
+In both, a method to try exists and a tools-development sandbox is ready for the trial (Sandbox provisioning is in the same stage of `tech:journey/migration-method-development`).
+
+## Ends when
+
+*Proposed* boundary, drawn from the candidate journeys and not from a decision: the Portability method steward has judged the trial result, and the judged trial is recorded with the method it tried, so that the method can be shown as tried. What follows is not this capability: the check that the ontology survived sits in Ontology consistency checking and Ontology coverage measurement (`tech:journey/migration-method-development`, stage 4, Knowledge Engineering); supplying a method for a declared mandatory change in Cross-team migration method; capturing lessons in Portability pattern capture (`tech:journey/mandatory-change-method-supply`, stage 9).
+
+## Exceptions
+
+Settled by a recorded decision, a domain or context map or a catalog rule:
+
+- **Only in a tools-development sandbox.** The Technical Team runs nothing in production; its tools-development sandboxes are the only environments it runs, and Product Teams keep their own sandboxes for product development ([policy](../policies/tools-development-sandboxes-are-non-production.md), points 1 and 2; Technical domain map, scope decision "Production operations"). No trial transfer runs in production, in a product's environment or in a Product Team's sandbox (existing code `tech.declined.trial-outside-tools-development-sandbox`). A trial does not start without a sandbox (existing code `tech.not-ready.trial-sandbox-not-available`).
+- **A person judges.** A trial result is judged by the Portability method steward, not by the AI agent that ran it (graph mode reason; candidate).
+- **A trial does no work of a change in any product.** For a mandatory change, each Product Team does the work in its own product and Shared services management tracks it ([Management policy](../../../management/knowledge-catalog/policies/mandatory-cross-team-change-declared-in-shared-services-management.md), points 1 to 3; Technical domain map, Decisions from review). The existing code `tech.declined.running-or-tracking-a-mandatory-change` applies.
+- **A trial supplies, recommends and requires nothing.** Supplying the method for a mandatory change sits in Cross-team migration method; a method is not a recommendation, and recommendations are recorded only in the one register ([policy](../policies/one-register-of-recommendations-and-adoptions.md)); only Standards-approved standards bind (Technical domain map, purpose).
+
+Not settled; each is an open question:
+
+- What "without losing its ontology" is measured against, and so whether a trial can be judged to have preserved it (Open questions 1).
+- Whether a method for a mandatory change must be tried here before it is supplied (Open questions 2).
+- What is transferred in a trial, and whether a product's application or data may be used (Open questions 3).
+- How the declared change and the replacement vendor reach this subdomain (Open questions 4).
+
+## Rules it depends on
+
+- [Tools-development sandboxes are non-production](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft), points 1 and 2.
+- [One register of recommendations and adoptions](../policies/one-register-of-recommendations-and-adoptions.md) (Technical Team, draft): why a tried method is not a recommendation.
+- [A mandatory cross-team change is declared and tracked in Shared services management](../../../management/knowledge-catalog/policies/mandatory-cross-team-change-declared-in-shared-services-management.md) (Management Team, draft), points 1 to 3.
+- No law is stated here. Whether a technology tried in a trial may be used under its licence for the trial has no source in the RAG; the existing code `tech.undecided.trial-licence-terms-not-defined` (Practical experimentation) covers the same gap.
+
+## Used by
+
+- `tech:journey/mandatory-change-method-supply`, "Supplying the method for a mandatory cross-team change", stage 3, Development and trial of the method. The specification and contract are written for this journey.
+- Also, in the graphs: `tech:journey/migration-method-development` (stage 3).
+
+## Specification
+
+[`../specifications/technology-transfer-experiments.feature`](../specifications/technology-transfer-experiments.feature)
+
+## Contract
+
+[`../contracts/technology-transfer-experiments.md`](../contracts/technology-transfer-experiments.md) (draft). No cross-domain contract: the experiments stay inside Experimentation & Innovation, whose subdomains share a model.
+
+## Personal data
+
+None intended. A trial transfer concerns a method and a technology, not a person. Whether a trial may use a product's application or customer data is not decided: the rules for data in a sandbox "belong to Business Support's security and privacy policies and are not yet stated" (Technical journey map, *Providing a tools-development sandbox*, stage 4, gap; existing code `tech.undecided.sandbox-data-rules-not-stated`).
+
+## Open questions
+
+1. **What a trial is judged against.** "What 'without losing its ontology' is measured against is not defined" (gap, `tech:journey/migration-method-development`, stage 4). Until it is, the steward's judgement is recorded as a judgement of the trial, and no trial is recorded as showing that a method preserves the ontology (existing code `tech.undecided.ontology-preservation-measure-not-defined`). Needs agreement from `tech-knowledge-engineering`, which holds the ontology checks.
+2. **Tried before supplied.** Stage 3 of this journey puts trials beside Cross-team migration method before publication (stage 5); `mgmt:journey/mandatory-cross-team-change` has no trial stage. Whether a method for a mandatory change must be tried here before it is supplied is not recorded (Cross-team migration method, open question 6).
+3. **What is transferred.** Whether a trial moves a sample application built for the trial or a copy of a product's own application, and with what data, is not recorded. The rules for data in a sandbox are Business Support's and not yet stated.
+4. **Inputs from outside the domain.** The declared mandatory change (Shared services management, Management Team) and the replacement vendor or component (Component sourcing, Architecture & Standards) reach this subdomain by no context-map row (Cross-team migration method, open questions 3 and 5). Existing code `tech.undecided.migration-method-route-not-agreed`.
+5. **Role question, parked:** who holds the Portability method steward role belongs in the Management domain map's open questions.

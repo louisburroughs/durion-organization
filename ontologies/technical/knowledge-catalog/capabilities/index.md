@@ -25,9 +25,11 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Development planning](development-planning.md) | Turns an assessment into a development plan that mentoring then works from. | draft |
 | [Emergency referral and response](emergency-referral-and-response.md) | Referring to the Management Team a matter that crosses teams or cannot wait for the Technical Team's consensus, and carrying out the binding decisions the Management Team makes in a declared emergency. | draft |
 | [Escalation to Management](escalation-to-management.md) | Taking issues the Technical Team cannot resolve by consensus to the Management Team for resolution. | draft |
+| [Experiment-based learning](experiment-based-learning.md) | Develops members' skills by having them work on real experiments alongside mentors. | draft |
 | [Graduate intake](graduate-intake.md) | Receives graduate hires coming from universities and the research community into onboarding. | draft |
 | [Hiring within corporate procedures](hiring-within-corporate-procedures.md) | Hiring selected members in line with corporate personnel and budget procedures. | draft |
 | [Incident practice guidance](incident-practice-guidance.md) | Offers incident handling and post-incident review practices for the reliability incidents Product Teams manage themselves (graph description, unchanged in meaning). | draft |
+| [Learning effectiveness review](learning-effectiveness-review.md) | Checks whether mentoring, experiments and training are producing the skill growth set out in members' development plans, and adjusts the approach where they are not. | draft |
 | [Licence clearance record keeping](licence-clearance-record-keeping.md) | Keeps the record of the licence assessment behind each component the Technical Team recommends, so the basis for the recommendation can be shown later. | draft |
 | [Mandatory change tooling](mandatory-change-tooling.md) | Supplies the pipeline tooling with which each Product Team makes a declared mandatory cross-team change in its own product by its fixed date and shows that it is done. | draft |
 | [MCP specification tracking](mcp-specification-tracking.md) | Follows changes to the MCP specification and translates them into generator updates. | draft |
@@ -43,6 +45,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Non-production isolation](non-production-isolation.md) | Keeps the Technical Team's tools-development sandboxes separate from any production system and from the Product Teams' own product-development sandboxes. | draft |
 | [Observability pattern adoption](observability-pattern-adoption.md) | Turns the observability patterns in the reference architectures into practices and tooling Product Teams can use (graph description, unchanged in meaning). | draft |
 | [Operating budget planning](operating-budget-planning.md) | Preparing and agreeing the Technical Team's operating budget. | draft |
+| [Portability pattern capture](portability-pattern-capture.md) | Recording the lessons of technology transfers as portability patterns that reference architectures can use (graph description). | draft |
 | [Practical experimentation](practical-experimentation.md) | Designing and running hands-on experiments that investigate a new technology, tool or method and record what was learned. | draft |
 | [Product Team innovation intake](product-team-innovation-intake.md) | Receiving innovations that Product Teams discover locally and investigating them through experiments. | draft |
 | [Profit-share allocation](profit-share-allocation.md) | Allocating the Technical Team's agreed percentage of total company profits among its members. | draft |
@@ -65,9 +68,12 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Technical risk reporting](technical-risk-reporting.md) | Surfaces technical risk found in architecture decisions to the Management Team. | draft |
 | [Technical skills framework](technical-skills-framework.md) | Describes the technical skills and levels that capability assessments, development plans and advancement criteria for people placed in the Technical Team are measured against. | draft |
 | [Technology scouting](technology-scouting.md) | Finding and tracking new technologies, tools and methods worth a practical experiment, including tools offered by vendors and open-source communities. | draft |
+| [Technology transfer experiments](technology-transfer-experiments.md) | Trying application transfers between technologies in practice to learn which methods preserve the ontology (graph description). | draft |
+| [Technology transfer support](technology-transfer-support.md) | Supporting a Product Team that is moving its own application to another technology, with the team carrying out the work (graph description). | draft |
 | [TMLU negotiation](tmlu-negotiation.md) | Negotiating each member's Team Member Letter of Understanding (TMLU) with the team. | draft |
 | [TMLU record keeping](tmlu-record-keeping.md) | Keeping the Technical Team's own Team Member Letter of Understanding (TMLU) records current and accessible to the team, and carrying out the retention schedule and any legal hold on them. | draft |
 | [TMLU review](tmlu-review.md) | Reviewing each member's Team Member Letter of Understanding (TMLU) against what was agreed and revising it when responsibilities change. | draft |
+| [Tooling needs gathering](tooling-needs-gathering.md) | Finding out from the teams that use the Technical Team's research, tools and methods what they need from them, and keeping that view current (graph description). | draft |
 | [Transfer candidate availability](transfer-candidate-availability.md) | Makes members who are ready available for selection by a Product Team or the Business Support Team, which decides the transfer. | draft |
 | [Vacancy definition](vacancy-definition.md) | Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |
 | [Vendor and licence assessment](vendor-and-licence-assessment.md) | Assesses technology vendors, open-source components and their licences for technical fit before a component is sourced. | draft |

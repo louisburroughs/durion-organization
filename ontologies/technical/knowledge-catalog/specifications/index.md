@@ -24,9 +24,11 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Development planning](development-planning.feature) | 5 scenarios. | draft |
 | [Emergency referral and response](emergency-referral-and-response.feature) | 5 scenarios. | draft |
 | [Escalation to Management](escalation-to-management.feature) | 4 scenarios. | draft |
+| [Experiment-based learning](experiment-based-learning.feature) | 5 scenarios. | draft |
 | [Graduate intake](graduate-intake.feature) | 4 scenarios. | draft |
 | [Hiring within corporate procedures](hiring-within-corporate-procedures.feature) | 5 scenarios. | draft |
 | [Incident practice guidance](incident-practice-guidance.feature) | 5 scenarios. | draft |
+| [Learning effectiveness review](learning-effectiveness-review.feature) | 5 scenarios. | draft |
 | [Licence clearance record keeping](licence-clearance-record-keeping.feature) | 5 scenarios. | draft |
 | [Mandatory change tooling](mandatory-change-tooling.feature) | 5 scenarios. | draft |
 | [MCP specification tracking](mcp-specification-tracking.feature) | 4 scenarios. | draft |
@@ -40,6 +42,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [New-hire onboarding](new-hire-onboarding.feature) | 5 scenarios. | draft |
 | [Non-production isolation](non-production-isolation.feature) | 4 scenarios. | draft |
 | [Observability pattern adoption](observability-pattern-adoption.feature) | 4 scenarios. | draft |
+| [Portability pattern capture](portability-pattern-capture.feature) | 5 scenarios. | draft |
 | [Practical experimentation](practical-experimentation.feature) | 4 scenarios. | draft |
 | [Product Team innovation intake](product-team-innovation-intake.feature) | 5 scenarios. | draft |
 | [Profit-share allocation](profit-share-allocation.feature) | 5 scenarios. | draft |
@@ -61,8 +64,11 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Technical risk reporting](technical-risk-reporting.feature) | 4 scenarios. | draft |
 | [Technical skills framework](technical-skills-framework.feature) | 5 scenarios. | draft |
 | [Technology scouting](technology-scouting.feature) | 4 scenarios. | draft |
+| [Technology transfer experiments](technology-transfer-experiments.feature) | 5 scenarios. | draft |
+| [Technology transfer support](technology-transfer-support.feature) | 5 scenarios. | draft |
 | [TMLU negotiation](tmlu-negotiation.feature) | 3 scenarios. | draft |
 | [TMLU record keeping](tmlu-record-keeping.feature) | 5 scenarios. | draft |
 | [TMLU review](tmlu-review.feature) | 4 scenarios. | draft |
+| [Tooling needs gathering](tooling-needs-gathering.feature) | 4 scenarios. | draft |
 | [Transfer candidate availability](transfer-candidate-availability.feature) | 5 scenarios. | draft |
 | [Vendor and licence assessment](vendor-and-licence-assessment.feature) | 5 scenarios. | draft |

@@ -309,6 +309,7 @@ nodes:
       mode_reason: "Real needs surface in conversation with the teams; AI can collect usage signals and survey answers and keep the view current."
 
   # Capabilities of Technology portability & migration methods
+    sources: ["tech:catalog/capability/tooling-needs-gathering", "tech:catalog/contract/tooling-needs-gathering"]
   - id: tech:capability/migration-method-development
     type: Capability
     label: "Migration method development"
@@ -331,6 +332,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "AI can carry out trial transfers in a sandbox; a role holder judges whether each one preserved the ontology."
+    sources: ["tech:catalog/capability/technology-transfer-experiments", "tech:catalog/contract/technology-transfer-experiments"]
   - id: tech:capability/technology-transfer-support
     type: Capability
     label: "Technology transfer support"
@@ -341,6 +343,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Supporting a Product Team through its own migration is advisory work between people; AI helps with analysis and examples."
+    sources: ["tech:catalog/capability/technology-transfer-support", "tech:catalog/contract/technology-transfer-support"]
   - id: tech:capability/portability-pattern-capture
     type: Capability
     label: "Portability pattern capture"
@@ -351,6 +354,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft patterns from transfer records; a role holder approves each before reference architectures rely on it."
+    sources: ["tech:catalog/capability/portability-pattern-capture", "tech:catalog/contract/portability-pattern-capture"]
   - id: tech:capability/cross-team-migration-method
     type: Capability
     label: "Cross-team migration method"
@@ -1058,6 +1062,7 @@ nodes:
       mode_reason: "Each request is a particular case needing technical judgement and talk with the team; AI helps analyse the effect."
 
   # Capabilities of Reusable frameworks & components
+    sources: ["tech:catalog/capability/standards-exception-advice", "tech:catalog/contract/standards-exception-advice"]
   - id: tech:capability/component-maintenance-and-release
     type: Capability
     label: "Component maintenance and release"
@@ -1361,6 +1366,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Incident handling and post-incident review practice rests on trust between people and experience; AI helps draft and summarise."
+    sources: ["tech:catalog/capability/incident-practice-guidance", "tech:catalog/contract/incident-practice-guidance"]
   - id: tech:capability/backup-and-recovery-practice
     type: Capability
     label: "Backup and recovery practice"
@@ -1518,6 +1524,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Learning happens through a member working with a mentor on real experiments; AI helps with the work but cannot replace the mentoring."
+    sources: ["tech:catalog/capability/experiment-based-learning", "tech:catalog/contract/experiment-based-learning"]
   - id: tech:capability/external-training-and-certification
     type: Capability
     label: "External training and certification"
@@ -1552,6 +1559,7 @@ nodes:
       mode_reason: "AI can compare progress against plans, but deciding why growth stalled and what to change needs confidential conversations with people."
 
   # Capabilities of Advancement & transfer pathways
+    sources: ["tech:catalog/capability/learning-effectiveness-review", "tech:catalog/contract/learning-effectiveness-review"]
   - id: tech:capability/advancement-criteria-definition
     type: Capability
     label: "Advancement criteria definition"
@@ -1643,6 +1651,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI can capture and index decisions as they are made; retention and legal hold follow set rules, with a role reviewing afterwards."
+    sources: ["tech:catalog/capability/team-decision-record-keeping", "tech:catalog/contract/team-decision-record-keeping"]
   - id: tech:capability/emergency-referral-and-response
     type: Capability
     label: "Emergency referral and response"
@@ -7323,6 +7332,173 @@ nodes:
       status: draft
       glossary: tech:catalog/glossary
     sources: ["tech:catalog/glossary"]
+  - id: tech:specification/experiment-based-learning
+    type: Document
+    label: "Experiment-based learning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/experiment-based-learning"]
+  - id: tech:specification/incident-practice-guidance
+    type: Document
+    label: "Incident practice guidance (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/incident-practice-guidance"]
+  - id: tech:specification/standards-exception-advice
+    type: Document
+    label: "Standards exception advice (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/standards-exception-advice"]
+  - id: tech:specification/team-decision-record-keeping
+    type: Document
+    label: "Team decision record keeping (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/team-decision-record-keeping"]
+  - id: tech:contract/incident-practice-guidance
+    type: Document
+    label: "Incident practice guidance: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/incident-practice-guidance"]
+  - id: tech:contract/standards-exception-advice
+    type: Document
+    label: "Standards exception advice: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/standards-exception-advice"]
+  - id: tech:contract/team-decision-record-keeping
+    type: Document
+    label: "Team decision record keeping: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/team-decision-record-keeping"]
+  - id: tech:contract/technical-standards-to-standards-retirement-proposals-and-exception-advice
+    type: Document
+    label: "Technical standards to Standards, retirement proposals and exception advice: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/technical-standards-to-standards-retirement-proposals-and-exception-advice"]
+  - id: tech:specification/technology-transfer-experiments
+    type: Document
+    label: "Technology transfer experiments (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/technology-transfer-experiments"]
+  - id: tech:contract/experiment-based-learning
+    type: Document
+    label: "Experiment-based learning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/experiment-based-learning"]
+  - id: tech:contract/mentoring-skill-growth-to-technology-research-experiments-learning-through-experiments
+    type: Document
+    label: "Mentoring & skill growth to Technology research & experiments, learning through experiments: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/mentoring-skill-growth-to-technology-research-experiments-learning-through-experiments"]
+  - id: tech:specification/learning-effectiveness-review
+    type: Document
+    label: "Learning effectiveness review (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/learning-effectiveness-review"]
+  - id: tech:specification/technology-transfer-support
+    type: Document
+    label: "Technology transfer support (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/technology-transfer-support"]
+  - id: tech:contract/learning-effectiveness-review
+    type: Document
+    label: "Learning effectiveness review: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/learning-effectiveness-review"]
+  - id: tech:contract/technology-transfer-experiments
+    type: Document
+    label: "Technology transfer experiments: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/technology-transfer-experiments"]
+  - id: tech:contract/technology-portability-migration-methods-to-product-engineering-technology-transfer-support
+    type: Document
+    label: "Technology portability & migration methods to Product engineering, technology transfer support: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/technology-portability-migration-methods-to-product-engineering-technology-transfer-support"]
+  - id: tech:contract/technology-transfer-support
+    type: Document
+    label: "Technology transfer support: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/technology-transfer-support"]
+  - id: tech:specification/portability-pattern-capture
+    type: Document
+    label: "Portability pattern capture (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/portability-pattern-capture"]
+  - id: tech:contract/portability-pattern-capture
+    type: Document
+    label: "Portability pattern capture: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/portability-pattern-capture"]
+  - id: tech:contract/technology-portability-migration-methods-to-reference-architectures-patterns-portability-patterns
+    type: Document
+    label: "Technology portability & migration methods to Reference architectures & patterns, portability patterns: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/technology-portability-migration-methods-to-reference-architectures-patterns-portability-patterns"]
+  - id: tech:specification/tooling-needs-gathering
+    type: Document
+    label: "Tooling needs gathering (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/tooling-needs-gathering"]
+  - id: tech:contract/tooling-needs-gathering
+    type: Document
+    label: "Tooling needs gathering: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/tooling-needs-gathering"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -18691,3 +18867,135 @@ edges:
     props:
       basis: "ontologies/technical/domain-models/journey-map.md; tech:catalog/contract/practical-experimentation input 'The item to investigate'"
       note: "Stage 2 then stages 5 and 6; the chosen topic is one source of the item to investigate, which can also come from a watch-list entry or a received innovation."
+  - from: tech:capability/experiment-based-learning
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/experiment-based-learning
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/experiment-based-learning
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: tech:capability/experiment-based-learning
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: tech:capability/experiment-based-learning
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/experiment-based-learning
+    to: tech:specification/experiment-based-learning
+    type: documented_by
+  - from: tech:capability/incident-practice-guidance
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/incident-practice-guidance
+    to: bss:policy/security-incidents-coordinated-below-declared-emergency
+    type: governed_by
+  - from: tech:capability/incident-practice-guidance
+    to: tech:specification/incident-practice-guidance
+    type: documented_by
+  - from: tech:capability/standards-exception-advice
+    to: tech:specification/standards-exception-advice
+    type: documented_by
+  - from: tech:capability/team-decision-record-keeping
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: tech:capability/team-decision-record-keeping
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/team-decision-record-keeping
+    to: tech:specification/team-decision-record-keeping
+    type: documented_by
+  - from: tech:capability/incident-practice-guidance
+    to: tech:contract/incident-practice-guidance
+    type: documented_by
+  - from: tech:capability/standards-exception-advice
+    to: tech:contract/standards-exception-advice
+    type: documented_by
+  - from: tech:capability/team-decision-record-keeping
+    to: tech:contract/team-decision-record-keeping
+    type: documented_by
+  - from: tech:subdomain/technical-standards
+    to: tech:contract/technical-standards-to-standards-retirement-proposals-and-exception-advice
+    type: documented_by
+  - from: tech:capability/technology-transfer-experiments
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/technology-transfer-experiments
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/technology-transfer-experiments
+    to: mgmt:policy/mandatory-cross-team-change-declared-in-shared-services-management
+    type: governed_by
+  - from: tech:capability/technology-transfer-experiments
+    to: tech:specification/technology-transfer-experiments
+    type: documented_by
+  - from: tech:capability/experiment-based-learning
+    to: tech:contract/experiment-based-learning
+    type: documented_by
+  - from: tech:subdomain/mentoring-skill-growth
+    to: tech:contract/mentoring-skill-growth-to-technology-research-experiments-learning-through-experiments
+    type: documented_by
+  - from: tech:subdomain/technology-research-experiments
+    to: tech:contract/mentoring-skill-growth-to-technology-research-experiments-learning-through-experiments
+    type: documented_by
+  - from: tech:capability/learning-effectiveness-review
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: tech:capability/learning-effectiveness-review
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: tech:capability/learning-effectiveness-review
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: tech:capability/learning-effectiveness-review
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/learning-effectiveness-review
+    to: tech:specification/learning-effectiveness-review
+    type: documented_by
+  - from: tech:capability/technology-transfer-support
+    to: mgmt:policy/mandatory-cross-team-change-declared-in-shared-services-management
+    type: governed_by
+  - from: tech:capability/technology-transfer-support
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/technology-transfer-support
+    to: tech:specification/technology-transfer-support
+    type: documented_by
+  - from: tech:capability/learning-effectiveness-review
+    to: tech:contract/learning-effectiveness-review
+    type: documented_by
+  - from: tech:capability/technology-transfer-experiments
+    to: tech:contract/technology-transfer-experiments
+    type: documented_by
+  - from: tech:subdomain/technology-portability-migration-methods
+    to: tech:contract/technology-portability-migration-methods-to-product-engineering-technology-transfer-support
+    type: documented_by
+  - from: tech:capability/technology-transfer-support
+    to: tech:contract/technology-transfer-support
+    type: documented_by
+  - from: tech:capability/portability-pattern-capture
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/portability-pattern-capture
+    to: tech:specification/portability-pattern-capture
+    type: documented_by
+  - from: tech:capability/portability-pattern-capture
+    to: tech:contract/portability-pattern-capture
+    type: documented_by
+  - from: tech:subdomain/technology-portability-migration-methods
+    to: tech:contract/technology-portability-migration-methods-to-reference-architectures-patterns-portability-patterns
+    type: documented_by
+  - from: tech:subdomain/reference-architectures-patterns
+    to: tech:contract/technology-portability-migration-methods-to-reference-architectures-patterns-portability-patterns
+    type: documented_by
+  - from: tech:capability/tooling-needs-gathering
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/tooling-needs-gathering
+    to: tech:specification/tooling-needs-gathering
+    type: documented_by
+  - from: tech:capability/tooling-needs-gathering
+    to: tech:contract/tooling-needs-gathering
+    type: documented_by

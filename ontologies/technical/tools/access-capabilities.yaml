@@ -429,6 +429,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/consensus-facilitator
+- id: tech:access/experiment-based-learning
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/experiment-based-learning/list-fitting-experiments
+  - tech:permission/experiment-based-learning/record-learning-experiment
+  - tech:permission/experiment-based-learning/record-evidence-of-growth
+  - tech:permission/experiment-based-learning/read-learning
+  basis: owned_by
+  roles:
+  - tech:role/mentor
 - id: tech:access/facilitate-the-teams-side-of-allocation-and-tmlus
   label: Facilitate the team's side of allocations and TMLU negotiations
   description: See the allocation, its load and gaps, and whether a member's TMLU negotiation is open or concluded, to facilitate the team's consensus on an allocation and the team's side of a negotiation. No change to either.
@@ -543,6 +555,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/tmlu-steward
+- id: tech:access/learning-effectiveness-review
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/learning-effectiveness-review/check-progress-against-plan
+  - tech:permission/learning-effectiveness-review/record-progress-finding
+  - tech:permission/learning-effectiveness-review/propose-adjustment
+  - tech:permission/learning-effectiveness-review/approve-adjustment
+  - tech:permission/learning-effectiveness-review/read-progress-finding
+  basis: owned_by
+  roles:
+  - tech:role/capability-assessor
 - id: tech:access/licence-record-keeping
   label: Keep licence records
   description: Keep the approved licence assessments behind recommended components, show them on request and dispose of them under the retention rules.
@@ -898,6 +923,18 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/work-coordinator
+- id: tech:access/portability-pattern-capture
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/portability-pattern-capture/propose-portability-pattern
+  - tech:permission/portability-pattern-capture/approve-portability-pattern
+  - tech:permission/portability-pattern-capture/decline-portability-pattern
+  - tech:permission/portability-pattern-capture/read-portability-pattern
+  basis: owned_by
+  roles:
+  - tech:role/portability-method-steward
 - id: tech:access/practical-experimentation-contributing
   label: Contribute to experiments
   description: Help set up framework trials and follow experiments and their findings.
@@ -1247,6 +1284,17 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - mgmt:role/billing-operations-specialist
+- id: tech:access/standards-exception-advice
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/standards-exception-advice/check-exception-effect
+  - tech:permission/standards-exception-advice/issue-exception-advice
+  - tech:permission/standards-exception-advice/read-exception-advice
+  basis: owned_by
+  roles:
+  - tech:role/standards-proposer
 - id: tech:access/steward-tmlu-negotiations
   label: Steward TMLU negotiations
   description: Record that a member's TMLU negotiation with the team has been opened or has concluded, and see its status. Never the content of a TMLU outside the team's own records; no AI agent.
@@ -1423,6 +1471,29 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/agent-tooling-engineer
+- id: tech:access/technology-transfer-experiments
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/technology-transfer-experiments/propose-trial-result
+  - tech:permission/technology-transfer-experiments/approve-trial-result
+  - tech:permission/technology-transfer-experiments/decline-trial-result
+  - tech:permission/technology-transfer-experiments/read-judged-trial
+  basis: owned_by
+  roles:
+  - tech:role/portability-method-steward
+- id: tech:access/technology-transfer-support
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/technology-transfer-support/issue-transfer-guidance
+  - tech:permission/technology-transfer-support/record-transfer-support
+  - tech:permission/technology-transfer-support/read-transfer-support
+  basis: owned_by
+  roles:
+  - tech:role/portability-method-steward
 - id: tech:access/tmlu-review-evidence-of-delivered-work
   label: Giving evidence of delivered work to a TMLU review
   description: Setting a member's delivered work against the member's commitments for a review, and seeing whether the review has been held and with which result, to plan work against it.
@@ -1453,6 +1524,18 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/consensus-facilitator
+- id: tech:access/tooling-needs-gathering
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/tooling-needs-gathering/record-tooling-need
+  - tech:permission/tooling-needs-gathering/propose-tooling-need
+  - tech:permission/tooling-needs-gathering/withdraw-tooling-need
+  - tech:permission/tooling-needs-gathering/list-tooling-needs
+  basis: owned_by
+  roles:
+  - tech:role/innovation-disseminator
 - id: tech:access/transfer-availability-stewardship
   label: Making ready members available for selection
   description: Prepare and approve the listing of members found ready to transfer, see who is still available, and end a listing. Never selects or moves a member.

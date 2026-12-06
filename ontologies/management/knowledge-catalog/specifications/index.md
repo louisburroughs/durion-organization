@@ -131,6 +131,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Product Team rebuilding](product-team-rebuilding.feature) | 4 scenarios. | draft |
 | [Profit participation rule-setting](profit-participation-rule-setting.feature) | 5 scenarios. | draft |
 | [Profit-share allocation](profit-share-allocation.feature) | 5 scenarios. | draft |
+| [Progress tracking](progress-tracking.feature) | 3 scenarios. | draft |
 | [Provision and liability accounting](provision-and-liability-accounting.feature) | 4 scenarios. | draft |
 | [Refund and credit issuance](refund-and-credit-issuance.feature) | 4 scenarios. | draft |
 | [Regulator relationship management](regulator-relationship-management.feature) | 5 scenarios. | draft |

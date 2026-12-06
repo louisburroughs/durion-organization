@@ -1,0 +1,44 @@
+# id: tech:catalog/specification/learning-effectiveness-review
+# status: draft
+# steward: TBD
+# capability: tech:capability/learning-effectiveness-review
+# sources: ontologies/technical/domain-models/journey-map.md (Growing a member's skills through mentoring and
+#          experiments, stages 4 and 5 and outcome), tech:catalog/contract/development-planning (guarantee 2),
+#          tech:catalog/contract/experiment-based-learning (guarantee 5),
+#          graph mode, secondary mode, mode reason and role edges of tech:capability/learning-effectiveness-review (candidate)
+# rules: bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall,
+#        mgmt:catalog/invariant/only-management-ends-employment, mgmt:catalog/policy/published-roles-and-base-pay
+# Not covered, because undecided: who approves an adjustment; what counts as showing the planned growth and
+# when a check is due; what is recorded of confidential conversations; a member who disagrees with a finding;
+# the review across members.
+# See Open questions in capabilities/learning-effectiveness-review.md.
+Feature: Learning effectiveness review
+
+  Scenario: A member's progress is checked against the development plan
+    Given a member has an agreed development plan
+    And the Mentor has given evidence of the member's growth from mentoring and experiments
+    When the Capability assessor checks the member's progress against the plan
+    Then a progress finding records whether the member is showing the growth set out in the plan
+    And the finding is available to the Mentor and to the revision of the development plan
+
+  Scenario: A comparison an AI agent prepares is not a progress finding
+    Given an AI agent has compared a member's evidence of growth with the development plan
+    And the Capability assessor has not judged the comparison
+    When the member's progress finding is asked for
+    Then no progress finding is given for the member
+
+  Scenario: An adjustment where growth falls short does not take effect until it is approved
+    Given a progress finding records that a member is not showing the growth set out in the plan
+    When an adjustment to the learning approach is proposed
+    Then the learning approach stays as it was until the adjustment is approved
+
+  Scenario: A progress finding changes neither the plan nor the member's employment by itself
+    Given a progress finding has been recorded for a member
+    When the finding is used
+    Then the development plan stands as agreed until it is revised in development planning
+    And the member's employment, placement, published role and base pay remain as the Management Team set them
+
+  Scenario: What a member says in Business Support coaching is not used in the review
+    Given a member has had coaching from Business Support
+    When the member's progress is checked against the plan
+    Then nothing said in the coaching is asked for or used

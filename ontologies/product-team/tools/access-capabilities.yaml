@@ -92,6 +92,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/consensus-facilitator
+- id: pt:access/automated-testing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/automated-testing/record-test-run
+  - pt:permission/automated-testing/propose-test
+  - pt:permission/automated-testing/approve-test
+  - pt:permission/automated-testing/decline-test
+  - pt:permission/automated-testing/read-test-results
+  basis: owned_by
+  roles:
+  - pt:role/product-engineer
 - id: pt:access/backup-and-restore
   label: Run the product's backups and approve restores
   description: Run and record backups, draft, approve or decline restores of production data, and dispose of backups to the retention schedule.
@@ -192,6 +205,20 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/profit-participation-steward
+- id: pt:access/campaign-management
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/campaign-management/propose-campaign-plan
+  - pt:permission/campaign-management/approve-campaign-plan
+  - pt:permission/campaign-management/hand-over-campaign
+  - pt:permission/campaign-management/propose-campaign-review
+  - pt:permission/campaign-management/approve-campaign-review
+  - pt:permission/campaign-management/read-campaign
+  basis: owned_by
+  roles:
+  - pt:role/product-marketer
 - id: pt:access/capacity-cost-forecast-reading
   label: Reading the production cost forecast for the budget
   description: Reading the approved capacity plan and its production and infrastructure cost forecast to gather the planned spend for the budget and the forecast. The Team finance steward has no graph edge to the capability; the basis is the journey stage 'Input to the budget and forecast' (pt:journey/capacity-and-cost-cycle, stage 3), so 'contributes' is the nearest value.
@@ -284,6 +311,17 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/contract-and-tool-curator
+- id: pt:access/change-impact-tracing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/change-impact-tracing/record-impact-report
+  - pt:permission/change-impact-tracing/publish-impact-report
+  - pt:permission/change-impact-tracing/read-impact-report
+  basis: owned_by
+  roles:
+  - pt:role/catalog-steward
 - id: pt:access/check-a-planned-hire-against-the-remaining-budget
   label: Check a planned hire against the remaining budget
   description: Read the budget comparison and check a need against what remains of the budget.
@@ -936,6 +974,18 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/consensus-facilitator
+- id: pt:access/feature-implementation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/feature-implementation/propose-feature-change
+  - pt:permission/feature-implementation/approve-feature-change
+  - pt:permission/feature-implementation/decline-feature-change
+  - pt:permission/feature-implementation/read-feature-changes
+  basis: owned_by
+  roles:
+  - pt:role/product-engineer
 - id: pt:access/flag-expansion-opportunities
   label: Flag expansion opportunities
   description: Record an expansion opportunity that the team's usage or customer analysis shows, for the Customer success partner to decide on.
@@ -1277,6 +1327,17 @@ access_capabilities:
   - pt:permission/marketing-goal-setting/propose-marketing-goals
   - pt:permission/marketing-goal-setting/publish-agreed-marketing-goals
   - pt:permission/marketing-goal-setting/read-marketing-goals
+  basis: owned_by
+  roles:
+  - pt:role/product-marketer
+- id: pt:access/marketing-materials-production
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/marketing-materials-production/propose-material
+  - pt:permission/marketing-materials-production/approve-material
+  - pt:permission/marketing-materials-production/read-material
   basis: owned_by
   roles:
   - pt:role/product-marketer
@@ -1999,6 +2060,21 @@ access_capabilities:
   - pt:permission/release-deployment/notify-deployment
   - pt:permission/release-deployment/issue-delivery-risk-report
   - pt:permission/release-deployment/read-deployment-record
+  basis: owned_by
+  roles:
+  - pt:role/delivery-engineer
+- id: pt:access/release-planning-and-rollback
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/release-planning-and-rollback/propose-release-plan
+  - pt:permission/release-planning-and-rollback/approve-release-plan
+  - pt:permission/release-planning-and-rollback/decline-release-plan
+  - pt:permission/release-planning-and-rollback/propose-roll-back
+  - pt:permission/release-planning-and-rollback/approve-roll-back
+  - pt:permission/release-planning-and-rollback/issue-release-notice
+  - pt:permission/release-planning-and-rollback/read-release-plans
   basis: owned_by
   roles:
   - pt:role/delivery-engineer

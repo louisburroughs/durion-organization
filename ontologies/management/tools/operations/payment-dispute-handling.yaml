@@ -19,7 +19,8 @@ contract: "mgmt:catalog/contract/payment-dispute-handling"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: not_decided
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: the standard billing service."
 
 operations:
   - id: "mgmt:operation/payment-dispute-handling/read-payment-dispute"

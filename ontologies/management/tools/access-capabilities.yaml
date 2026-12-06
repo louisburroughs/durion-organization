@@ -3089,6 +3089,17 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - bss:role/profit-participation-calculator
+- id: mgmt:access/progress-tracking
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/progress-tracking/record-work-status
+  - mgmt:permission/progress-tracking/publish-team-progress
+  - mgmt:permission/progress-tracking/list-team-progress
+  basis: owned_by
+  roles:
+  - mgmt:role/management-work-coordinator
 - id: mgmt:access/provision-accounting
   label: Recording provisions and liabilities
   description: Draft provisions, penalties and contingent liabilities, approve or decline them, and read those in the books.

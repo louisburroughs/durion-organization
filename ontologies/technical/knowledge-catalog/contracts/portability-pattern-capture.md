@@ -1,0 +1,102 @@
+---
+id: tech:catalog/contract/portability-pattern-capture
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/portability-pattern-capture
+graph_nodes: [tech:capability/portability-pattern-capture]
+sources:
+  - tech:catalog/capability/portability-pattern-capture
+  - tech:catalog/specification/portability-pattern-capture
+  - tech:catalog/contract/technology-portability-migration-methods-to-reference-architectures-patterns-portability-patterns
+  - tech:catalog/contract/technology-transfer-experiments
+  - tech:catalog/contract/technology-transfer-support
+  - tech:catalog/policy/one-register-of-recommendations-and-adoptions
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+---
+
+# Portability pattern capture: capability contract
+
+Promises Reference architectures & patterns that a portability pattern reaches it only once the Portability method steward has approved it, with the transfer records it draws on; and promises every team that capturing a pattern changes no reference architecture, proposes no standard, recommends nothing and requires nothing. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| A judged trial | A trial transfer with the Portability method steward's judgement | Technology transfer experiments, same subdomain (`tech:catalog/contract/technology-transfer-experiments`, output "The judged trial") | no | at least one transfer record of either kind |
+| The record of support | The support given to a team's transfer, with the team and the method | Technology transfer support, same subdomain (`tech:catalog/contract/technology-transfer-support`, output "The record of support") | no | at least one transfer record of either kind |
+| The method the transfers used | The migration method or the method for a mandatory change | Same subdomain (Migration method development; Cross-team migration method) | no | when the pattern concerns a method |
+| Ontology check results | Whether an ontology survived a transfer | Ontology quality & validation tooling, Knowledge Engineering. Open: no context-map row (entry, open question 4) | no | Open |
+| The steward's approval | The Portability method steward's approval or refusal of a drafted pattern | Portability method steward (`tech:role/portability-method-steward`) | no | for a pattern to be available |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| A drafted pattern, awaiting approval | A pattern drafted with AI from transfer records | Portability method steward | no |
+| An approved portability pattern | A lesson of technology transfers, approved by the Portability method steward, with the transfer records it draws on | Reference architectures & patterns, Architecture & Standards (cross-domain contract) | no |
+
+## Preconditions
+
+1. At least one transfer record exists: a judged trial or a record of support ("No pattern is drafted without transfer records"; graph mode reason, "from transfer records").
+2. For a pattern to be available to Reference architectures & patterns: the Portability method steward has approved it ("A drafted pattern is available to nobody until it is approved"; graph mode reason).
+3. For a pattern to be read: it has been approved (guarantee 1).
+
+## Guarantees
+
+1. An approved portability pattern is available to Reference architectures & patterns with the transfer records it draws on ("An approved portability pattern is available to Reference architectures & patterns"; context-map row "portability patterns").
+2. No drafted pattern is available to anyone before the Portability method steward approves it, and a declined draft never becomes a pattern ("A drafted pattern is available to nobody until it is approved"; "A declined draft does not become a pattern"). Rests on the graph's candidate mode.
+3. Capturing a pattern changes no reference architecture, proposes no standard, requires nothing of any team and records no recommendation ("A portability pattern changes no reference architecture and binds no team"; Technical domain map, purpose and Decisions from review "Who approves technical standards?"; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`).
+
+Not promised, because nothing recorded supports it: that a pattern preserves the ontology (entry, open question 1); that a pattern drawn from one team's transfer has been generalized out of its terms (entry, open question 2); that lessons are captured at a closure of the change (entry, open question 3).
+
+## Error behaviour
+
+Codes marked (existing) are in a team's `contracts/errors.md`; the others are new and are reported in the run notes.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A pattern is asked for and there is no judged trial and no record of support to draw on | `tech.not-ready.no-transfer-records` | Nothing is drafted | Waits for a judged trial or a record of support |
+| A pattern is to be made available and the Portability method steward has not approved it | `tech.not-ready.portability-pattern-not-approved` | Nothing is available (guarantee 2) | Puts the draft to the Portability method steward |
+| The Portability method steward declines a drafted pattern | `tech.declined.portability-pattern-not-accepted` | No pattern is available from the draft (guarantee 2) | Redrafts from the records, or leaves it |
+| A pattern is asked for and none has been approved for the subject meant | `tech.not-found.portability-pattern-not-found` | Nothing changes | Checks which pattern is meant |
+| A pattern is to be shown as preserving the ontology | `tech.undecided.ontology-preservation-measure-not-defined` (existing) | Nothing is shown as preserving the ontology | Stops and raises the open question (entry, open question 1) |
+| Ontology check results are to come from Ontology quality & validation tooling by a link no context-map row carries | `tech.undecided.migration-method-input-not-agreed` (existing) | Nothing crosses on an assumed link | Stops and raises the open question (entry, open question 4) |
+| A pattern drawn from one Product Team's transfer is to be approved and it is not decided whether it must first be generalized | `tech.undecided.pattern-generalization-before-approval` | The draft stays a draft | Stops and raises the open question (entry, open question 2) |
+| Capture is asked to change a reference architecture, propose a standard, require a pattern of a team or record it as a recommendation | `tech.declined.outside-portability-pattern-capture` | Nothing is changed, proposed, required or recorded (guarantee 3) | Reference architectures & patterns decides its architectures; the standards path proposes; the register records recommendations |
+
+## Rules enforced
+
+- `tech:catalog/policy/one-register-of-recommendations-and-adoptions`: guarantee 3 and `tech.declined.outside-portability-pattern-capture`.
+- "Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map; no Technical catalog entry): guarantee 3.
+
+## Related capabilities
+
+Edges to other capabilities of `tech:journey/mandatory-change-method-supply` only. Report only; proposed.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `tech:capability/technology-transfer-experiments` | precedes | `tech:capability/portability-pattern-capture` | Journey order (stage 3, then stage 9); judged trials are one source of transfer records. Not `requires`: either kind of record meets precondition 1 |
+| `tech:capability/technology-transfer-support` | precedes | `tech:capability/portability-pattern-capture` | Journey order (stage 7, then stage 9); records of support are one source of transfer records. Not `requires`, as above |
+| `mgmt:capability/mandatory-cross-team-change-coordination` | precedes | `tech:capability/portability-pattern-capture` | Journey order (stage 8, then stage 9; outcome "lessons are captured once the change closes"). Not `requires` or `triggers`: what closes a change is not recorded and no row tells this subdomain (entry, open question 3) |
+
+## Links
+
+- Capability entry: [`../capabilities/portability-pattern-capture.md`](../capabilities/portability-pattern-capture.md)
+- Specification: [`../specifications/portability-pattern-capture.feature`](../specifications/portability-pattern-capture.feature)
+- Rules: [`one-register-of-recommendations-and-adoptions`](../policies/one-register-of-recommendations-and-adoptions.md)
+- Decisions: Technical domain map, purpose and Decisions from review "Who approves technical standards?"
+- Cross-domain contracts it relies on: [`technology-portability-migration-methods-to-reference-architectures-patterns-portability-patterns`](technology-portability-migration-methods-to-reference-architectures-patterns-portability-patterns.md) (draft, written in this run).
+
+## Open questions
+
+1. Preserving the ontology (entry, open question 1).
+2. Generalizing out of a team's terms (entry, open question 2).
+3. When a mandatory change closes (entry, open question 3).
+4. Ontology check results (entry, open question 4): the fourth input is open.
+5. What comes back from Reference architectures & patterns (entry, open question 5).
+6. Guarantee 2 rests on the graph's candidate mode; guarantees 1 and 3 on the draft context and domain maps and a draft catalog rule.

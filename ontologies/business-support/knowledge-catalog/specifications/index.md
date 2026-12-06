@@ -58,6 +58,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Legal obligation tracking](legal-obligation-tracking.feature) | 5 scenarios. | draft |
 | [Licence clearance recording](licence-clearance-recording.feature) | 5 scenarios. | draft |
 | [Market and competitor research methods](market-and-competitor-research-methods.feature) | 3 scenarios. | draft |
+| [Marketing compliance guidance](marketing-compliance-guidance.feature) | 5 scenarios. | draft |
 | [Marketing method library](marketing-method-library.feature) | 5 scenarios. | draft |
 | [Marketing template provision](marketing-template-provision.feature) | 4 scenarios. | draft |
 | [Marketing training delivery](marketing-training-delivery.feature) | 5 scenarios. | draft |

@@ -1032,6 +1032,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "AI can check brand use against the rules without case-by-case review; changes to the rules themselves need approval."
+    sources: ["mgmt:catalog/capability/brand-usage-rules", "mgmt:catalog/contract/brand-usage-rules"]
   - id: mgmt:capability/corporate-communications
     type: Capability
     label: "Corporate communications"
@@ -1931,6 +1932,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can compare agreements with approved standards and draft the amendments; a role holder approves each change to an agreement."
+    sources: ["mgmt:catalog/capability/service-standards-alignment", "mgmt:catalog/contract/service-standards-alignment"]
   - id: mgmt:capability/mandatory-cross-team-change-coordination
     type: Capability
     label: "Mandatory cross-team change coordination"
@@ -2330,6 +2332,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft and sequence the plan from decisions and deadlines; members approve priorities before it binds them."
+    sources: ["mgmt:catalog/capability/team-work-planning", "mgmt:catalog/contract/team-work-planning"]
   - id: mgmt:capability/commitment-matching
     type: Capability
     label: "Commitment matching"
@@ -2352,6 +2355,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Status can be gathered and reported against the plan without anyone acting on each item; members review the result."
+    sources: ["mgmt:catalog/capability/progress-tracking", "mgmt:catalog/contract/progress-tracking"]
   - id: mgmt:capability/team-process-improvement
     type: Capability
     label: "Team process improvement"
@@ -13532,6 +13536,66 @@ nodes:
       status: draft
       glossary: mgmt:catalog/glossary
     sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:specification/brand-usage-rules
+    type: Document
+    label: "Brand usage rules (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/brand-usage-rules"]
+  - id: mgmt:specification/progress-tracking
+    type: Document
+    label: "Progress tracking (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/progress-tracking"]
+  - id: mgmt:specification/service-standards-alignment
+    type: Document
+    label: "Service standards alignment (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/service-standards-alignment"]
+  - id: mgmt:specification/team-work-planning
+    type: Document
+    label: "Team work planning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/team-work-planning"]
+  - id: mgmt:contract/brand-usage-rules
+    type: Document
+    label: "Brand usage rules: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/brand-usage-rules"]
+  - id: mgmt:contract/progress-tracking
+    type: Document
+    label: "Progress tracking: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/progress-tracking"]
+  - id: mgmt:contract/service-standards-alignment
+    type: Document
+    label: "Service standards alignment: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/service-standards-alignment"]
+  - id: mgmt:contract/team-work-planning
+    type: Document
+    label: "Team work planning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/team-work-planning"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -34737,3 +34801,39 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md (Filing tax returns and statutory financial filings)"
       note: "Order only: stage 1 before stage 3; no source says a return rests on the plan."
+  - from: mgmt:capability/brand-usage-rules
+    to: mgmt:policy/outside-communications-in-the-corporations-name
+    type: governed_by
+  - from: mgmt:capability/brand-usage-rules
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: mgmt:capability/brand-usage-rules
+    to: mgmt:specification/brand-usage-rules
+    type: documented_by
+  - from: mgmt:capability/progress-tracking
+    to: mgmt:specification/progress-tracking
+    type: documented_by
+  - from: mgmt:capability/service-standards-alignment
+    to: mgmt:specification/service-standards-alignment
+    type: documented_by
+  - from: mgmt:capability/team-work-planning
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/team-work-planning
+    to: mgmt:specification/team-work-planning
+    type: documented_by
+  - from: mgmt:capability/brand-usage-rules
+    to: mgmt:contract/brand-usage-rules
+    type: documented_by
+  - from: mgmt:capability/progress-tracking
+    to: mgmt:contract/progress-tracking
+    type: documented_by
+  - from: mgmt:capability/service-standards-alignment
+    to: mgmt:contract/service-standards-alignment
+    type: documented_by
+  - from: mgmt:capability/team-work-planning
+    to: mgmt:contract/team-work-planning
+    type: documented_by
+  - from: mgmt:subdomain/standards
+    to: tech:contract/technical-standards-to-standards-retirement-proposals-and-exception-advice
+    type: documented_by
