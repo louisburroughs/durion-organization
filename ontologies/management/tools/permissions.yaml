@@ -3626,6 +3626,46 @@ permissions:
   ai_agent: with_person
   description: TODO
   described: false
+- id: mgmt:permission/outside-counsel-instruction/propose-counsel-instruction
+  capability: mgmt:capability/outside-counsel-instruction
+  kind: command
+  operations:
+  - mgmt:operation/outside-counsel-instruction/propose-counsel-instruction
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/outside-counsel-instruction/issue-counsel-instruction
+  capability: mgmt:capability/outside-counsel-instruction
+  kind: command
+  operations:
+  - mgmt:operation/outside-counsel-instruction/issue-counsel-instruction
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/outside-counsel-instruction/record-counsel-bill-review
+  capability: mgmt:capability/outside-counsel-instruction
+  kind: command
+  operations:
+  - mgmt:operation/outside-counsel-instruction/record-counsel-bill-review
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/outside-counsel-instruction/read-counsel-engagement
+  capability: mgmt:capability/outside-counsel-instruction
+  kind: query
+  operations:
+  - mgmt:operation/outside-counsel-instruction/read-counsel-engagement
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/own-deadlock-handling/record-deadlock
   capability: mgmt:capability/own-deadlock-handling
   kind: command

@@ -1,0 +1,194 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/outside-counsel-instruction.
+id: "mgmt:tools/operations/outside-counsel-instruction"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/outside-counsel-instruction"
+contract: "mgmt:catalog/contract/outside-counsel-instruction"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/outside-counsel-instruction/propose-counsel-instruction"
+    purpose: "Compare firms for a recorded claim and draft the instruction to counsel, for the Disputes and claims coordinator to choose and confirm."
+    kind: command
+    when_to_use: >-
+      Use it when a recorded claim needs outside counsel. The briefing draws on the legal
+      background and earlier advice Business Support has supplied for the case.
+    when_not_to_use: >-
+      It chooses no firm and instructs nobody. It is not for counsel Business Support's Legal
+      domain engages for its own advice.
+    inputs:
+      - fact: "The claim record"
+        from: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+        required: always
+      - fact: "Legal background and earlier advice"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: true
+        required: conditional
+        note: "When supplied. Open: whether the third-party service's analysis may go to counsel (contract open question 6)."
+      - fact: "The insurer's position"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: open
+        note: "Open: whether the insurer has a say in counsel (contract open question 3)."
+    outputs:
+      - fact: "The comparison of firms and the draft instruction"
+        to: "mgmt:role/disputes-and-claims-coordinator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2, 4, 6]
+    errors:
+      - "mgmt.not-found.claim-not-found"
+      - "mgmt.not-permitted.dispute-counsel-instructed-outside-disputes-claims"
+      - "mgmt.undecided.insurer-control-of-defence"
+      - "mgmt.undecided.jurisdictions-not-listed"
+    permission: "mgmt:permission/outside-counsel-instruction/propose-counsel-instruction"
+    callers:
+      roles:
+        - "mgmt:role/disputes-and-claims-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What choosing a firm tests and the insurer's say are open (contract open questions 3 and 4)."
+
+  - id: "mgmt:operation/outside-counsel-instruction/issue-counsel-instruction"
+    purpose: "Instruct the firm the Disputes and claims coordinator has chosen to act for the corporation in a claim, record the engagement and make it known to Defence direction."
+    kind: command
+    when_to_use: >-
+      Use it when the coordinator has chosen the firm and confirmed the instruction for a
+      recorded claim.
+    when_not_to_use: >-
+      Never on a comparison or a draft alone, and never from outside Disputes & claims. It
+      directs no case: that is Defence direction. It signs no engagement and places no order;
+      whether counsel is bought through Procurement is open and it stops there.
+    inputs:
+      - fact: "The claim record"
+        from: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+        required: always
+      - fact: "The comparison of firms and the draft instruction"
+        from: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+        required: always
+      - fact: "The choice of firm and the confirmed instruction"
+        from: "mgmt:role/disputes-and-claims-coordinator"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The instruction to counsel"
+        to: "external party: external legal counsel"
+        personal_data: true
+      - fact: "The record of the engagement"
+        to: "mgmt:subdomain/disputes-claims"
+        personal_data: false
+      - fact: "That outside counsel is instructed"
+        to: "mgmt:subdomain/disputes-claims"
+        personal_data: false
+      - fact: "The engagement, as a purchase"
+        to: "mgmt:subdomain/procurement"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 6]
+    errors:
+      - "mgmt.not-found.claim-not-found"
+      - "mgmt.not-ready.counsel-instruction-not-confirmed"
+      - "mgmt.not-permitted.dispute-counsel-instructed-outside-disputes-claims"
+      - "mgmt.provider-unavailable.outside-counsel-not-delivering"
+      - "mgmt.undecided.counsel-bought-through-procurement"
+      - "mgmt.undecided.purchase-need-handover-not-agreed"
+      - "mgmt.undecided.purchase-contract-and-signature"
+      - "mgmt.undecided.insurer-control-of-defence"
+    permission: "mgmt:permission/outside-counsel-instruction/issue-counsel-instruction"
+    callers:
+      roles:
+        - "mgmt:role/disputes-and-claims-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the engagement goes to Procurement, who signs it and the insurer's say are open (contract open questions 1, 2 and 3)."
+
+  - id: "mgmt:operation/outside-counsel-instruction/record-counsel-bill-review"
+    purpose: "Record the Disputes and claims coordinator's review of a bill from counsel against the instruction and the work."
+    kind: command
+    when_to_use: >-
+      Use it when counsel instructed for a claim sends a bill; AI may help compare it with the
+      instruction and the work reported.
+    when_not_to_use: >-
+      It pays nothing and approves nothing for payment: who approves, and how the review reaches
+      Payables, are open and it stops there.
+    inputs:
+      - fact: "Counsel's bill"
+        from: "external party: external legal counsel"
+        personal_data: false
+        required: always
+        note: "Open: whether the bill reaches Disputes & claims or Payables first."
+      - fact: "The claim record"
+        from: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The record of the engagement"
+        to: "mgmt:subdomain/disputes-claims"
+        personal_data: false
+      - fact: "The bill review"
+        to: "mgmt:subdomain/payables"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [5]
+    errors:
+      - "mgmt.not-found.claim-not-found"
+      - "mgmt.not-found.counsel-engagement-not-found"
+      - "mgmt.undecided.counsel-bill-approval-and-payment-route"
+    permission: "mgmt:permission/outside-counsel-instruction/record-counsel-bill-review"
+    callers:
+      roles:
+        - "mgmt:role/disputes-and-claims-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who approves counsel's bill for payment and the route to Payables are open (contract open question 5)."
+
+  - id: "mgmt:operation/outside-counsel-instruction/read-counsel-engagement"
+    purpose: "Read which outside counsel is instructed for a claim, on what, and the reviews of its bills."
+    kind: query
+    when_to_use: >-
+      Use it in Disputes & claims, and in Defence direction to know that counsel is instructed.
+    when_not_to_use: >-
+      It returns no counsel's advice; that is read with the case. Who else may read an
+      engagement is not recorded.
+    inputs:
+      - fact: "Which claim is asked about"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The record of the engagement"
+        to: "open"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 5]
+    errors:
+      - "mgmt.not-found.claim-not-found"
+      - "mgmt.not-found.counsel-engagement-not-found"
+    permission: "mgmt:permission/outside-counsel-instruction/read-counsel-engagement"
+    callers:
+      roles:
+        - "mgmt:role/disputes-and-claims-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who besides the coordinator may read an engagement is open (entry, open question 8)."
+
+open_questions:
+  - "No operation places an order or signs an engagement: whether counsel is bought through Procurement and who signs are open (contract open questions 1 and 2)."
+  - "No event is defined: no context-map row carries anything from Disputes & claims to Procurement or Payables, and External legal counsel is an external party."
+  - "Business Support's briefing material arrives under its own cross-domain contract and is an input fact here."
+  - "The capability is AI-assisted: no operation allows an AI agent without a person."

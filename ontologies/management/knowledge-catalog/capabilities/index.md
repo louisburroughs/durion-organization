@@ -104,6 +104,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Outbound disclosure compliance check](outbound-disclosure-compliance-check.md) | Checks material leaving the company against legal and regulatory obligations, as the compliance half of the disclosure gate shared with Governance. | draft |
 | [Outplacement support](outplacement-support.md) | Arranges help for departing employees to find their next work. | draft |
 | [Outside auditor arrangement](outside-auditor-arrangement.md) | Arranges the independent audit of Durion's books and controls by an outside auditor who reports to the board. | draft |
+| [Outside counsel instruction](outside-counsel-instruction.md) | Selects, instructs and oversees the outside lawyers who act for the corporation in a dispute. | draft |
 | [Own-deadlock handling](own-deadlock-handling.md) | Recognizing when the Management Team cannot reach consensus, taking the matter first to Business Support for coaching through it, and, if that does not resolve it, to the CEO or the CTO to decide, by the domain the matter belongs to and... | draft |
 | [Pay and reward decisions](pay-and-reward-decisions.md) | Decides pay and rewards for employees within the published pay rates, including the yearly inflation adjustment. | draft |
 | [Payment run planning](payment-run-planning.md) | Schedules and releases payment runs so that payments are made within the cash plan. | draft |

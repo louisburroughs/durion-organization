@@ -100,6 +100,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Outbound disclosure compliance check](outbound-disclosure-compliance-check.feature) | 5 scenarios. | draft |
 | [Outplacement support](outplacement-support.feature) | 4 scenarios. | draft |
 | [Outside auditor arrangement](outside-auditor-arrangement.feature) | 4 scenarios. | draft |
+| [Outside counsel instruction](outside-counsel-instruction.feature) | 5 scenarios. | draft |
 | [Own-deadlock handling](own-deadlock-handling.feature) | 5 scenarios. | draft |
 | [Pay and reward decisions](pay-and-reward-decisions.feature) | 5 scenarios. | draft |
 | [Payment run planning](payment-run-planning.feature) | 4 scenarios. | draft |

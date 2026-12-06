@@ -2259,6 +2259,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/corporate-secretary
+- id: mgmt:access/outside-counsel-instruction
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/outside-counsel-instruction/propose-counsel-instruction
+  - mgmt:permission/outside-counsel-instruction/issue-counsel-instruction
+  - mgmt:permission/outside-counsel-instruction/record-counsel-bill-review
+  - mgmt:permission/outside-counsel-instruction/read-counsel-engagement
+  basis: owned_by
+  roles:
+  - mgmt:role/disputes-and-claims-coordinator
 - id: mgmt:access/own-deadlock-executive-decision
   label: Deciding a referred Management Team deadlock
   description: Recording the decision the CEO or the CTO takes on a deadlocked matter referred after coaching.
