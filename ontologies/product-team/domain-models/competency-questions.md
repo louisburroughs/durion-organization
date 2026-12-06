@@ -2482,3 +2482,52 @@ Result on 6 December 2026: **1 answered, 1 partly, 1 not** (of 3).
 - **How:** Error behaviour, Related capabilities ('Not reported') and open question 6 of knowledge-catalog/contracts/delivery-pipeline-operation.md; `errors` and `events` of tools/operations/delivery-pipeline-operation.yaml; typed edges between pt:capability/delivery-pipeline-operation and tech:capability/technology-transfer-support and tech:capability/adoption-support in both graphs; props.stages of tech:journey/mandatory-change-tooling-supply (stage 6 gap).
 - **Answer:** Not recorded. Any change that fails to build or pass its checks is returned to Product engineering with pt.declined.change-failed-pipeline, whatever the cause, so a fault in the supplied tooling looks like a fault in the team's change. No edge, input, output or event joins Delivery pipeline operation to Technology transfer support or Adoption support (the contract says no source states what passes between them), and what help a team gets when its pipeline cannot make the change in time is open (open question 6). The only rule stated is that the Technical Team runs nothing for the team; cover is for the Management Team to arrange.
 - **Gap:** An error code, an output and an edge. No code says that the supplied tooling failed, no output sends a tooling fault or a request for help out of DevOps, and no typed edge reaches stage 6, so a team that is stuck cannot be followed from stage 5 to the help the journey offers.
+
+The questions below are for the journey *Building the ontology of an existing product* (`pt:journey/existing-product-ontology-build`): the Product Ontology capabilities written for it (from Ontology bundle setup at stage 4 to Shared asset dependency tracking at stage 23) and how they meet the journey's other capabilities. They were proposed by the `pt-product-ontology` domain agent on 6 December 2026 and tested by it against the graphs, the catalog and the tool designs as they stood that day. They are **Proposals**: none is agreed. Each answer was read from the graph, the catalog or the tool designs, not from outside knowledge. Nothing was fixed during this test; the entries record what it found.
+
+Result on 6 December 2026: **2 answered, 3 partly, 0 not** (of 5).
+
+## `pt-ontobuild-01` What must be true before the first meaning of an existing product is approved at stage 16, and which capability makes each of those things true?
+
+- **Kind:** dependency
+- **Asked by:** pt:role/catalog-steward
+- **Answered today:** partly
+- **How:** Start at pt:capability/meaning-approval; follow incoming `precedes` and `requires` edges in ontologies/product-team/knowledge-graph/graph.yaml and ontologies/technical/knowledge-graph/graph.yaml; confirm in knowledge-catalog/contracts/meaning-approval.md, Inputs, Preconditions and Related capabilities.
+- **Answer:** Two preconditions: a proposed entry exists (made true by the drafting capabilities, for example Glossary drafting, or by Evidence handoff), and a proposed external constraint or invariant cites a source the product's RAG holds and records its jurisdiction (RAG source curation through Evidence handoff). In the graph, Glossary drafting, Rule classification and state modeling, Evidence handoff, the team's consensus (pt:capability/consensus-decision-making) and tech:capability/rule-proposal-for-stewards only `precede` Meaning approval; nothing is `required` by it. Catalog version history `requires` it, the other way round.
+- **Gap:** A decision and an edge. Whether the team's agreement at stage 15 is a condition is open (pt.undecided.model-agreement-before-meaning-approval), and so is who approves (pt.undecided.approver-of-meaning-not-defined). The contract lists AI-prepared consistency checks as an input needed 'always, before the decision', but the journey uses tech:capability/ontology-consistency-checking only at stage 17 and no edge joins it to Meaning approval, so a traversal does not find the check.
+
+## `pt-ontobuild-02` Where does generating the product's MCP tool catalog (stage 20) sit, which role is accountable, what must exist first, and what may an AI agent do without a person?
+
+- **Kind:** accountability
+- **Asked by:** pt:role/contract-and-tool-curator
+- **Answered today:** yes
+- **How:** `part_of`, `owned_by` and outgoing `requires` edges of pt:capability/mcp-catalog-generation in ontologies/product-team/knowledge-graph/graph.yaml; Preconditions of knowledge-catalog/contracts/mcp-catalog-generation.md; `mode`, `callers` and `approval` in tools/operations/mcp-catalog-generation.yaml.
+- **Answer:** It sits in Contracts & MCP tool catalog and is `owned_by` pt:role/contract-and-tool-curator. It `requires` pt:capability/api-documentation (current API documentation), pt:capability/permissions-catalog-maintenance (`permissions.yaml`) and tech:capability/mcp-tool-catalog-generation (the generators, row 'MCP generators'); Shared asset dependency tracking `triggers` it when a generator changes. The mode is deterministic: an AI agent may publish, check and read the catalog unattended on behalf of the Contract and tool curator or the Product engineer, and generation decides no exposure and is never access control.
+- **Gap:** None for the question. Whether the catalog holds every documented operation or only exposed ones, and so whether Agent tool exposure comes before generation, is open (pt.undecided.tool-exposure-in-generation). The contract's Links says the row 'MCP generators' has no cross-domain contract, but tech:catalog/contract/mcp-tool-generation-to-contracts-mcp-tool-catalog-mcp-generators now exists and the graph documents the subdomain with it: a stale note.
+
+## `pt-ontobuild-03` If the policy 'evidence becomes approved knowledge only through the catalog' changed, which capabilities used by this journey would have to be reviewed, in every team?
+
+- **Kind:** impact
+- **Asked by:** an agent building the impact check for a change to a rule
+- **Answered today:** yes
+- **How:** Start at pt:policy/evidence-becomes-knowledge-only-through-the-catalog; follow incoming `governed_by` edges in all graphs; intersect with the targets of `uses` edges from pt:journey/existing-product-ontology-build; read 'Rules enforced' in each contract.
+- **Answer:** Ten capabilities the journey uses: Existing knowledge inventory (stages 5 and 6), RAG source curation (stages 5 and 14), Model decision record (stages 7, 8 and 13), Glossary drafting, Capability and specification writing, Rule classification and state modeling, Practitioner interviews and observation, Evidence handoff, Meaning approval and Catalog change control (stage 24), all Product Team; and tech:capability/rule-proposal-for-stewards (Technical Team, stage 13). The two subdomains Knowledge acquisition & practitioner research and Catalog stewardship & change control are governed by it as a whole. Each contract's 'Rules enforced' names the guarantees and error codes concerned.
+- **Gap:** None for the list. The link from the rule to individual guarantees and scenarios is in the contracts' text only, not in the graph.
+
+## `pt-ontobuild-04` What crosses from Knowledge acquisition & practitioner research to Catalog stewardship & change control when evidence is handed over at stage 14, and what may not cross?
+
+- **Kind:** hand-over
+- **Asked by:** pt:role/practitioner-researcher
+- **Answered today:** partly
+- **How:** Inputs, Outputs and Guarantees of knowledge-catalog/contracts/evidence-handoff.md; `inputs`, `outputs` and `approval` of record-evidence-package in tools/operations/evidence-handoff.yaml; outgoing `governed_by` edges of pt:capability/practitioner-interviews-and-observation.
+- **Answer:** The evidence package crosses: each piece of evidence (a held RAG source or recorded research findings) with its provenance, linked to the rule, term or gap it is for; the Catalog steward reviews each handoff after it is made. Not to cross: the research records the evidence was drawn from (guarantee 4), any approval of meaning (guarantee 3, pt.not-permitted.evidence-handoff-approves-no-meaning), and evidence of unknown provenance (pt.not-ready.evidence-provenance-missing). The row 'evidence' is inside the Product Ontology domain, so no cross-domain contract is needed.
+- **Gap:** A decision, then a flag. Whether provenance may name the practitioner is open (pt.undecided.practitioner-attribution-in-provenance), so the contract marks research findings, provenance and the package as personal data 'open'; the tool design marks all of them `personal_data: false` and sends the package's output to Knowledge acquisition & practitioner research instead of Catalog stewardship & change control.
+
+## `pt-ontobuild-05` What happens when the bundle's checks fail or a competency question goes unanswered at stage 22, and may the bundle still become the team's working source at stage 24?
+
+- **Kind:** exception
+- **Asked by:** pt:role/catalog-steward
+- **Answered today:** partly
+- **How:** Preconditions, Guarantees and Error behaviour of knowledge-catalog/contracts/bundle-indexing-and-competency-testing.md; typed edges of pt:capability/bundle-indexing-and-competency-testing and the stage-24 capabilities (pt:capability/catalog-change-control, pt:capability/approved-knowledge-publishing) in ontologies/product-team/knowledge-graph/graph.yaml; props.outcome of pt:journey/existing-product-ontology-build.
+- **Answer:** A failed check is recorded, the bundle is not reported as passing and nothing is corrected by the check (pt.declined.bundle-checks-failed); corrections go through Catalog change control. A tooling failure gives no pass. An approved question the bundle cannot answer is added to its domain's open questions as a gap. How a failed check bears on a release is open (tech.undecided.ontology-check-failure-effect-not-defined).
+- **Gap:** A decision and an edge. The journey's outcome says the bundle 'passes its checks', but no edge makes stage 24 wait on a passing check and no return path leads from stage 22 to the stage that must correct the entry. The contract tests competency questions only when a release is being prepared (precondition 4), so at a first build with no release none may be tested at all.

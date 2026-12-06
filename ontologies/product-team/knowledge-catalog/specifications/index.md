@@ -60,6 +60,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Feedback loop closure](feedback-loop-closure.feature) | 5 scenarios. | draft |
 | [Financial risk reporting](financial-risk-reporting.feature) | 5 scenarios. | draft |
 | [Glossary drafting](glossary-drafting.feature) | 5 scenarios. | draft |
+| [Help content currency](help-content-currency.feature) | 5 scenarios. | draft |
 | [Improvement outcome review](improvement-outcome-review.feature) | 5 scenarios. | draft |
 | [Incident intake and reporting](incident-intake-and-reporting.feature) | 5 scenarios. | draft |
 | [Incident response](incident-response.feature) | 5 scenarios. | draft |

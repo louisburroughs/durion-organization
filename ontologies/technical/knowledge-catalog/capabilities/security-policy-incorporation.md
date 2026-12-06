@@ -1,0 +1,99 @@
+---
+id: tech:catalog/capability/security-policy-incorporation
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/security-policy-incorporation]
+sources:
+  - ontologies/technical/domain-models/domain-map.md (Architecture & Standards, Technical standards row; scope decision "Security, identity & compliance"; Decisions from review, "Who approves technical standards?")
+  - ontologies/technical/domain-models/context-map.md (design principle 2, "Demonstrate, don't police"; Business Support Team, "Technical standards | security policies | Into the Technical Team"; Management Team, "Technical standards | proposed ⇄ approved standards (Standards) | Two-way")
+  - ontologies/technical/domain-models/journey-map.md (Releasing an MCP tool catalog generator, stage 3; Proposing a technical standard, stage 3; Revising an approved technical standard, stage 2; Revising the product-ontology guidelines, stage 3; the two AI agent requirements journeys, stage 2)
+  - ontologies/business-support/domain-models/journey-map.md (security policy lifecycle, stage 4)
+  - ontologies/management/domain-models/journey-map.md (technical standard approval, stage 1)
+  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, owner; none agreed)
+  - bss:catalog/contract/security-policy-risk-to-technical-standards-security-policies
+  - bss:catalog/contract/security-policy-and-standards
+  - bss:catalog/policy/security-policies-published-once-for-every-team
+  - bss:catalog/policy/privacy-requirements-published-once-for-every-team
+  - tech:catalog/contract/mcp-tool-catalog-generation
+---
+
+# Security policy incorporation
+
+Builds Business Support's security and privacy policies into the standards the Technical Team proposes (graph description). It carries the published policy into a proposed standard without losing or altering anything in it; it writes no security policy, changes none and makes nothing binding.
+
+## Where it sits
+
+Subdomain **Technical standards**, in the Technical Team's **Architecture & Standards** domain. The subdomain says where the responsibility sits; it does not act.
+
+The graph relates the capability to Business Support's **Security policy & risk** ("setting of the security policies the standards apply"). The published policies reach Technical standards on the context-map row "Technical standards | security policies | Into the Technical Team" ("Business Support sets the security and privacy policies the Technical Team builds into its standards and tooling"); Business Support owns that row's cross-domain contract, [`security-policy-risk-to-technical-standards-security-policies`](../../../business-support/knowledge-catalog/contracts/security-policy-risk-to-technical-standards-security-policies.md). The proposed standard that carries the incorporated policy goes to the Management Team's **Standards** on the row "proposed ⇄ approved standards (Standards)".
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Standards proposer (`tech:role/standards-proposer`).
+- **Contributing:** none in the graph.
+- **Named in journeys:** Security risk architect (`bss:role/security-risk-architect`) and Privacy officer (`bss:role/privacy-officer`), Business Support, in the stages that use this capability; MCP generator maintainer (`tech:role/mcp-generator-maintainer`) in `tech:journey/mcp-generator-release`, stage 3; Standards steward (`mgmt:role/standards-steward`) in `bss:journey/security-policy-lifecycle`, stage 4.
+
+## How it is done
+
+Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can map policy clauses into draft standards; a role confirms nothing in Business Support's policy was lost or altered." Here: AI maps the clauses of a published policy into a draft standard, and the Standards proposer confirms or declines the mapping before the draft goes further.
+
+## Starts when
+
+- A technical standard is proposed or revised and a published security or privacy policy bears on it (`tech:journey/technical-standard-proposal`, stage 3; `tech:journey/technical-standard-revision`, stage 2; `tech:journey/product-ontology-guideline-revision`, stage 3; `tech:journey/agent-requirements-proposal` and `tech:journey/ai-agent-requirements-proposal`, stage 2; `mgmt:journey/technical-standard-approval`, stage 1).
+- Business Support publishes a security policy that is to be built into technical standards (`bss:journey/security-policy-lifecycle`, stage 4).
+- In `tech:journey/mcp-generator-release`, stage 3, the journey names this capability for a check of a generator's permission mapping against security policy; what it does there is not decided (Open questions 1).
+
+## Ends when
+
+The Standards proposer has confirmed that the published policy's clauses are carried into the draft standard with nothing lost or altered, and the draft continues as a proposal to Standards. It binds no team until Standards approves it.
+
+## Exceptions
+
+Settled by a recorded decision, a domain or context map, or a catalog rule:
+
+- **Only a published policy is built in.** The row carries policies Security policy & risk has approved and published; a draft is not built into a standard (`bss:catalog/contract/security-policy-risk-to-technical-standards-security-policies`, error behaviour; `bss:catalog/policy/security-policies-published-once-for-every-team`).
+- **The policy is not changed.** Technical standards may read the published policies and build them into standard proposals; it may not keep its own version of a security policy or change one (same contract, Permitted interactions; same policy, point 3).
+- **The proposal binds nobody until approved.** Only standards approved in Standards bind teams (Technical domain map, Decisions from review, "Who approves technical standards?"). The published security policy itself binds every team already, as Business Support's policy (same policy, points 2 and 4); incorporation adds nothing to that.
+- **No policy covers the need.** Where a proposed standard needs a security policy that does not exist, none is invented here; the need goes to the Security risk architect (`bss.not-found.no-security-policy-covers-question`, same contract).
+- **Security sits in Business Support.** Security, identity and compliance moved to Business Support's Data Management & Security; the Technical Team applies its policies in standards and tooling (Technical domain map, scope decision "Security, identity & compliance").
+
+Not settled; each is an open question:
+
+- What this capability does at stage 3 of `tech:journey/mcp-generator-release` (Open questions 1).
+- How privacy requirements reach Technical standards (Open questions 2).
+- What happens to an incorporation, or a proposal built on it, when the policy is revised or retired (Open questions 3).
+- Whether a security standard binds before it is incorporated into an approved technical standard (Open questions 4).
+
+## Rules it depends on
+
+- [Security policies are published once, for every team, with help to meet them](../../../business-support/knowledge-catalog/policies/security-policies-published-once-for-every-team.md) (Business Support Team, draft).
+- [Privacy requirements are published once, for every team](../../../business-support/knowledge-catalog/policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft).
+- Recorded, not as a catalog entry: "Only approved standards are binding" (Technical domain map, Decisions from review; Management domain map, Standards row).
+
+## Used by
+
+- `tech:journey/mcp-generator-release`, stage 3, "Check of the permission mapping against security policy" (with a gap: no capability checks a generated catalog's permission mapping before release), with Security policy and standards (Business Support Team). The specification and contract are written for this journey; they describe the capability itself and leave the stage-3 check open.
+- Also, in the graphs, not taken through phase 5 here: `tech:journey/technical-standard-proposal` (stage 3), `tech:journey/technical-standard-revision` (stage 2), `tech:journey/agent-requirements-proposal` (stage 2), `tech:journey/ai-agent-requirements-proposal` (stage 2), `tech:journey/product-ontology-guideline-revision` (stage 3), `mgmt:journey/technical-standard-approval` (stage 1) and `bss:journey/security-policy-lifecycle` (stage 4).
+
+## Specification
+
+[`../specifications/security-policy-incorporation.feature`](../specifications/security-policy-incorporation.feature)
+
+## Contract
+
+[`../contracts/security-policy-incorporation.md`](../contracts/security-policy-incorporation.md) (draft). Cross-domain, owned by Business Support: [`security-policy-risk-to-technical-standards-security-policies`](../../../business-support/knowledge-catalog/contracts/security-policy-risk-to-technical-standards-security-policies.md).
+
+## Personal data
+
+None is needed. A policy and a proposed standard state rules, not facts about people. No law is stated here.
+
+## Open questions
+
+1. **The permission-mapping check in the generator release.** `tech:journey/mcp-generator-release`, stage 3, names this capability, but its graph description is building policies into proposed standards, not checking a generator. Whether a generated catalog's permission mapping is checked against Business Support's security policy before release, where that check sits (here, in MCP tool generation, or in Business Support) and what it is checked against are not decided (`tech.undecided.generator-security-check-not-defined`; `tech:catalog/contract/mcp-tool-catalog-generation`, precondition 4). Needs agreement from `tech-ai-agent-engineering` and `bss-data-management-security`.
+2. **Privacy requirements.** The graph description and the context-map note name "security and privacy policies", but the only row into Technical standards carries "security policies"; Business Support's "privacy requirements" row goes to Product Teams only. Needs agreement from `bss-data-management-security`.
+3. **Revision or retirement of a policy.** Business Support gives notice when a policy is revised or retired (`bss:catalog/contract/security-policy-and-standards`, guarantee 3); what then happens to a proposal or an approved standard that incorporated it is not recorded.
+4. **Binding before approval.** Whether a security standard written in Security policy & risk binds teams before it is incorporated into an approved technical standard (`bss:catalog/contract/security-policy-risk-to-technical-standards-security-policies`, open question 1). Needs agreement from `bss-data-management-security` and `mgmt-shared-operations`.
+5. **Business Support's view of the mapping.** Journeys name the Security risk architect and the Privacy officer at this stage, but no row carries a draft incorporation back to Security policy & risk; whether Business Support confirms that nothing was lost or altered is not recorded.

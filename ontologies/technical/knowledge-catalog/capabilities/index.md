@@ -14,6 +14,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Agent evaluation tooling](agent-evaluation-tooling.md) | Provides tooling a Product Team can run to evaluate whether its agent's actions are correct, before release and while the agent is in use (graph description). | draft |
 | [Agent framework evaluation](agent-framework-evaluation.md) | Assesses and demonstrates agent frameworks and automation tools that teams could adopt. | draft |
 | [Agent tooling from methods](agent-tooling-from-methods.md) | Turns the domain agent methods into reusable tooling that teams can run themselves (graph description). | draft |
+| [Ambiguity detection](ambiguity-detection.md) | Defines how domain agents find ambiguous or conflicting terms and rules and raise them as open questions (graph description). | draft |
 | [Billing service sourcing](billing-service-sourcing.md) | Sources the one standard billing service for every product, most likely a third party so card data and sales-tax handling stay with the provider. | draft |
 | [Build-or-buy evaluation](build-or-buy-evaluation.md) | Decides, for a technical component, whether to source it or build it. | draft |
 | [Capability and cross-domain contract method](capability-and-cross-domain-contract-method.md) | Provides the method and templates for capability contracts and contracts between domains (graph description). | draft |
