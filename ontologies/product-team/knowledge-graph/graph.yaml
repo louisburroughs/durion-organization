@@ -11165,6 +11165,48 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["pt:catalog/contract/support-issue-pattern-capture"]
+  - id: pt:term/correction-notice
+    type: Concept
+    label: "Correction notice"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/drafted-correction
+    type: Concept
+    label: "Drafted correction"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/support-issue-pattern
+    type: Concept
+    label: "Support issue pattern"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/currency-signal
+    type: Concept
+    label: "Currency signal"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/lagging-content
+    type: Concept
+    label: "Lagging content"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/content-update
+    type: Concept
+    label: "Content update"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
 
 edges:
   - from: pt:domain/product-development
@@ -28882,3 +28924,69 @@ edges:
   - from: pt:capability/support-issue-pattern-capture
     to: pt:contract/support-issue-pattern-capture
     type: documented_by
+  - from: pt:capability/strategic-domain-modeling
+    to: tech:capability/practitioner-observation-method
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md, Running a round of practitioner research, stages 1 and 2"
+      note: "The research question is framed (stage 1) before the method is chosen (stage 2); not requires, the method stands without a research question."
+  - from: pt:capability/incident-response
+    to: pt:capability/catalog-error-correction
+    type: precedes
+    props:
+      basis: "ontologies/product-team/knowledge-graph/graph.yaml (pt:journey/ai-agent-misbehaviour)"
+      note: "Stage 3 before stage 4 of pt:journey/ai-agent-misbehaviour; order only (incident handling also precedes correction in pt:journey/catalog-error-correction, stages 4 and 5)."
+  - from: pt:capability/catalog-error-correction
+    to: pt:capability/agent-tool-exposure
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/knowledge-graph/graph.yaml (pt:journey/ai-agent-misbehaviour stage 4)"
+      note: "Both at stage 4, 'Finding the cause: rule, tool exposure or model'; the cause is looked for in the rule and the tool exposure side by side."
+  - from: pt:capability/catalog-error-correction
+    to: pt:capability/mcp-catalog-generation
+    type: precedes
+    props:
+      basis: "pt:catalog/policy/catalog-updated-before-behavior-changes point 2; pt:catalog/contract/catalog-error-correction guarantee 4"
+      note: "Stage 4 before stage 5; the catalog is corrected before tool metadata follows it. Not requires: tools are regenerated only when the cause was the rule."
+  - from: pt:capability/catalog-error-correction
+    to: pt:capability/live-product-maintenance
+    type: precedes
+    props:
+      basis: "pt:catalog/policy/catalog-updated-before-behavior-changes point 2; graph role edge pt:role/product-engineer relates_to pt:capability/catalog-error-correction"
+      note: "Stage 4 before stage 5; code follows the catalog; the Product engineer contributes 'Correction of product behaviour built on the wrong entry'."
+  - from: pt:capability/support-issue-pattern-capture
+    to: pt:capability/bundle-indexing-and-competency-testing
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Checking the ontology before a release, stage 5)"
+      note: "Both are in stage 5, Testing of competency questions; a stronger edge (requires or triggers) waits on a context-map row carrying unanswered questions to Catalog stewardship & change control."
+  - from: pt:capability/help-content-currency
+    to: pt:capability/approved-knowledge-publishing
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/help-content-currency.md"
+      note: "Precondition 2: what an update says holds only because Approved knowledge publishing made the changed meaning part of the published language (its guarantees 1 and 4)."
+  - from: pt:capability/change-impact-tracing
+    to: pt:capability/help-content-currency
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/change-impact-tracing guarantee 2"
+      note: "Order only: stage 2 before stage 8; the impact report reaches the Education content author but is not a condition."
+  - from: pt:capability/feature-implementation
+    to: pt:capability/help-content-currency
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Order only: stage 7 before stage 8; whether content waits for the release is open."
+  - from: pt:capability/contract-definition
+    to: tech:capability/contract-compatibility-checking
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; tech:catalog/contract/contract-compatibility-checking"
+      note: "The changed version of the contract comes from contract definition; in pt:journey/contract-and-tool-release-cycle the change (stage 1) comes before the check (stage 2). Not requires: a team may check any two versions it holds."
+  - from: pt:capability/shared-asset-dependency-tracking
+    to: tech:capability/innovation-adoption-register
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Releasing ontology quality and validation tooling, stages 5 and 6)"
+      note: "Order only: teams adopt and record the tooling at stage 5 before adopters are reported at stage 6."

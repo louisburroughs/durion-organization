@@ -532,7 +532,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Format comparison is automatable and AI can propose alignments; changes touch another team's catalog, so a role holder approves each one."
-    sources: ["tech:catalog/capability/registry-and-data-catalog-alignment"]
+    sources: ["tech:catalog/capability/registry-and-data-catalog-alignment", "tech:catalog/contract/registry-and-data-catalog-alignment"]
   - id: tech:capability/model-adoption-record
     type: Capability
     label: "Model adoption record"
@@ -886,7 +886,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "These are the safeguards over agents, so a person designs and verifies them with AI help; the controls run as code."
-    sources: ["tech:catalog/capability/agent-confirmation-and-halt-controls"]
+    sources: ["tech:catalog/capability/agent-confirmation-and-halt-controls", "tech:catalog/contract/agent-confirmation-and-halt-controls"]
   - id: tech:capability/agent-action-trail-tooling
     type: Capability
     label: "Agent action trail tooling"
@@ -9062,6 +9062,372 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["tech:catalog/contract/tool-catalog-refresh-in-pipelines"]
+  - id: tech:contract/agent-confirmation-and-halt-controls
+    type: Document
+    label: "Agent confirmation and halt controls: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/agent-confirmation-and-halt-controls"]
+  - id: tech:contract/registry-and-data-catalog-alignment
+    type: Document
+    label: "Registry and data catalog alignment: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/registry-and-data-catalog-alignment"]
+  - id: tech:term/ai-assisted-interview-method
+    type: Concept
+    label: "AI-assisted interview method"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/interview-guide
+    type: Concept
+    label: "Interview guide"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/interview-observation-agents
+    type: Concept
+    label: "Interview & observation agents"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/agent-conducted-interview-method
+    type: Concept
+    label: "Agent-conducted interview method"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/drafted-agent-conducted-method-version
+    type: Concept
+    label: "Drafted agent-conducted method version"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/practitioner-observation-method
+    type: Concept
+    label: "Practitioner observation method"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/observation-method-revision
+    type: Concept
+    label: "Observation method revision"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/research-method-pilot
+    type: Concept
+    label: "Research method pilot"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/pilot-result
+    type: Concept
+    label: "Pilot result"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/documentation-and-permissions-checks
+    type: Concept
+    label: "Documentation and permissions checks"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/documentation-and-permissions-check-result
+    type: Concept
+    label: "Documentation and permissions check result"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/release-of-the-documentation-and-permissions-checks
+    type: Concept
+    label: "Release of the documentation and permissions checks"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/release-of-pipeline-tooling
+    type: Concept
+    label: "Release of pipeline tooling"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/registry-entry
+    type: Concept
+    label: "Registry entry"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/proposed-alignment
+    type: Concept
+    label: "Proposed alignment"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/listed-difference
+    type: Concept
+    label: "Listed difference"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/knowledge-format
+    type: Concept
+    label: "Knowledge format"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/architecture-demonstration
+    type: Concept
+    label: "Architecture demonstration"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/demonstration-aim
+    type: Concept
+    label: "Demonstration aim"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/confirmed-demonstration
+    type: Concept
+    label: "Confirmed demonstration"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/research-method-domain-agents
+    type: Concept
+    label: "Research method (domain agents)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/allow-list-of-sources
+    type: Concept
+    label: "Allow-list of sources"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/practice-assessment
+    type: Concept
+    label: "Practice assessment"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/method-gap
+    type: Concept
+    label: "Method gap"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/catalog-refresh-step
+    type: Concept
+    label: "Catalog refresh step"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/contract-compatibility-check
+    type: Concept
+    label: "Contract compatibility check"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/incompatible-contract-change
+    type: Concept
+    label: "Incompatible contract change"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/contract-compatibility-findings
+    type: Concept
+    label: "Contract compatibility findings"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/ambiguity
+    type: Concept
+    label: "Ambiguity"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/cross-team-conflict
+    type: Concept
+    label: "Cross-team conflict"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/ambiguity-detection-method
+    type: Concept
+    label: "Ambiguity-detection method"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/mapped-draft
+    type: Concept
+    label: "Mapped draft"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/confirmed-incorporation
+    type: Concept
+    label: "Confirmed incorporation"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/packaged-pipeline-steps
+    type: Concept
+    label: "Packaged pipeline steps"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/recommendation-report
+    type: Concept
+    label: "Recommendation report"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/adoption-report
+    type: Concept
+    label: "Adoption report"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/freshness-report
+    type: Concept
+    label: "Freshness report"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/stale-entry
+    type: Concept
+    label: "Stale entry"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/review-date
+    type: Concept
+    label: "Review date"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/api-documentation-standards
+    type: Concept
+    label: "API documentation standards"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/revision-of-the-api-documentation-standards
+    type: Concept
+    label: "Revision of the API documentation standards"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/gap-in-the-api-documentation-standards
+    type: Concept
+    label: "Gap (in the API documentation standards)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/proposed-standard
+    type: Concept
+    label: "Proposed standard"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/draft-awaiting-the-standards-proposer
+    type: Concept
+    label: "Draft awaiting the Standards proposer"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/agent-action-trail-tooling
+    type: Concept
+    label: "Agent action trail tooling"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/autonomy-level
+    type: Concept
+    label: "Autonomy level"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/confirmation-before-action
+    type: Concept
+    label: "Confirmation before action"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/halt-control
+    type: Concept
+    label: "Halt control"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/agent-observability-tooling
+    type: Concept
+    label: "Agent observability tooling"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/ai-agent-requirements
+    type: Concept
+    label: "AI agent requirements"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -22156,3 +22522,458 @@ edges:
   - from: tech:capability/tool-catalog-refresh-in-pipelines
     to: tech:contract/tool-catalog-refresh-in-pipelines
     type: documented_by
+  - from: tech:capability/agent-confirmation-and-halt-controls
+    to: tech:contract/agent-confirmation-and-halt-controls
+    type: documented_by
+  - from: tech:capability/registry-and-data-catalog-alignment
+    to: tech:contract/registry-and-data-catalog-alignment
+    type: documented_by
+  - from: tech:capability/ai-assisted-interview-method
+    to: tech:capability/practitioner-research-safeguards
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/ai-assisted-interview-method.md"
+      note: "The method is offered only once the safeguards it carries have been set (precondition 1 rests on the safeguards contract's guarantee 1); both at stage 5."
+  - from: tech:capability/ai-assisted-interview-method
+    to: pt:capability/practitioner-interviews-and-observation
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-graph/graph.yaml; guidelines/product-ontology/04-practitioner-research.md"
+      note: "The team's interviews are run with the method (graph relation 'interviews run with the method'; guide 4). Not requires: on an open host service a team may run research without taking the method up. Both at stage 5."
+  - from: tech:contract/practitioner-research-methods-to-domain-agent-methods-interview-observation-agents
+    to: tech:term/practitioner-research-methods
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/practitioner-research-methods-to-domain-agent-methods-interview-observation-agents
+    to: tech:term/practitioner-research-safeguards
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/practitioner-research-methods-to-domain-agent-methods-interview-observation-agents
+    to: tech:term/ai-assisted-interview-method
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/practitioner-research-methods-to-domain-agent-methods-interview-observation-agents
+    to: tech:term/interview-observation-agents
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/agent-conducted-practitioner-interviews
+    to: tech:capability/practitioner-research-safeguards
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/agent-conducted-practitioner-interviews.md; tech:catalog/contract/practitioner-research-safeguards Outputs"
+      note: "Precondition 2 holds only because Practitioner research safeguards has set the safeguards and passes them to Domain agent methods; in this journey the safeguards are named at stage 3, after the choice at stage 2."
+  - from: tech:capability/agent-conducted-practitioner-interviews
+    to: tech:capability/practitioner-observation-method
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Running a round of practitioner research, stage 2)"
+      note: "Both at stage 2, Choice of research method, with no order given."
+  - from: tech:capability/agent-conducted-practitioner-interviews
+    to: pt:capability/practitioner-interviews-and-observation
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/practitioner-interviews-and-observation Inputs"
+      note: "The method is chosen at stage 2 before sessions at stage 5; not requires, because the team adopts methods by demonstrated value, not as a condition."
+  - from: tech:capability/practitioner-observation-method
+    to: tech:capability/agent-conducted-practitioner-interviews
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md, stage 2"
+      note: "Both at stage 2, Choice of research method, with no order given."
+  - from: tech:capability/practitioner-observation-method
+    to: tech:capability/practitioner-research-safeguards
+    type: requires
+    props:
+      basis: "tech:catalog/contract/practitioner-observation-method precondition 3; tech:catalog/contract/practitioner-research-safeguards guarantee 1; tech:journey/practitioner-research-method-release stages 2 and 5"
+      note: "Precondition 3: a version is offered only with safeguards Practitioner research safeguards has set (its guarantee 1)."
+  - from: tech:capability/practitioner-observation-method
+    to: pt:capability/practitioner-interviews-and-observation
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/practitioner-interviews-and-observation, Inputs; journey stages 2 and 5"
+      note: "Stage 2, then stage 5; not requires, the Product Team takes the methods up by demonstrated value, not as a condition."
+  - from: tech:contract/practitioner-research-methods-to-domain-agent-methods-interview-observation-agents
+    to: tech:term/practitioner-observation-method
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/practitioner-research-methods-to-domain-agent-methods-interview-observation-agents
+    to: tech:term/research-records
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/research-method-piloting
+    to: tech:capability/practitioner-research-safeguards
+    type: requires
+    props:
+      basis: "tech:catalog/contract/research-method-piloting; tech:catalog/contract/practitioner-research-safeguards guarantees 1 and 2"
+      note: "A pilot is held only under safeguards the methodologist has set (precondition 2); stage 2 then stage 4."
+  - from: tech:capability/ai-assisted-interview-method
+    to: tech:capability/research-method-piloting
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Releasing a practitioner research method)"
+      note: "Stage 1 then stage 4; a pilot tries either an interview or an observation method, so neither alone is required."
+  - from: tech:capability/practitioner-observation-method
+    to: tech:capability/research-method-piloting
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Releasing a practitioner research method)"
+      note: "Stage 1 then stage 4; as above."
+  - from: tech:capability/agent-conducted-practitioner-interviews
+    to: tech:capability/research-method-piloting
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Releasing a practitioner research method)"
+      note: "Stage 3 then stage 4; needed only for agent-run sessions."
+  - from: tech:capability/research-method-piloting
+    to: tech:capability/adoption-documentation
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md; tech:catalog/contract/research-method-piloting open question 5"
+      note: "Stage 4 then stage 5 (journey outcome 'piloted, documented and offered'); not requires because no row carries the pilot result there."
+  - from: tech:capability/research-method-piloting
+    to: tech:capability/ontology-method-coaching
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md"
+      note: "Stage 4 then stage 5."
+  - from: tech:capability/documentation-and-permissions-checks
+    to: pt:capability/delivery-pipeline-operation
+    type: requires
+    props:
+      basis: "tech:catalog/contract/documentation-and-permissions-checks; Product Team glossary, 'Pipeline change'; pt:journey/pre-release-ontology-check stages 2 and 4"
+      note: "A team's run happens only in the pipeline the team operates, into which it takes the release as a pipeline change (contract precondition 3)."
+  - from: tech:capability/documentation-and-permissions-checks
+    to: tech:capability/contract-compatibility-checking
+    type: parallel_with
+    props:
+      basis: "pt:journey/pre-release-ontology-check stage 4; guidelines/product-ontology/06-quality.md"
+      note: "Same stage (4); guide 6 lists both checks for every build; no source orders them."
+  - from: tech:capability/documentation-and-permissions-checks
+    to: pt:capability/mcp-catalog-generation
+    type: parallel_with
+    props:
+      basis: "pt:journey/pre-release-ontology-check stage 4"
+      note: "Same stage (4); no source orders the check before generation."
+  - from: tech:capability/documentation-and-permissions-checks
+    to: pt:capability/catalog-change-control
+    type: precedes
+    props:
+      basis: "pt:journey/pre-release-ontology-check stages 4 and 6"
+      note: "Stage 4 before stage 6, where findings go before the team; no source says the result is an input it needs."
+  - from: tech:capability/documentation-and-permissions-checks
+    to: pt:capability/release-planning-and-rollback
+    type: precedes
+    props:
+      basis: "pt:journey/pre-release-ontology-check stages 4 and 6 (stage 6 gap)"
+      note: "Stage 4 before stage 6; not requires because how a rejection bears on the release decision is not decided."
+  - from: tech:capability/tooling-needs-gathering
+    to: tech:capability/pipeline-tooling-provision
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/pipeline-tooling-provision.md"
+      note: "Stage 1 before stage 3; a stated need is one input of precondition 1. Not requires: the journey may start from an experiment instead, and no row carries the need."
+  - from: tech:capability/practical-experimentation
+    to: tech:capability/pipeline-tooling-provision
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/pipeline-tooling-provision.md"
+      note: "Stage 2 before stage 3; an experiment's finding is the other input of precondition 1. Not requires, for the same reasons."
+  - from: tech:capability/pipeline-tooling-provision
+    to: tech:capability/sandbox-provisioning
+    type: requires
+    props:
+      basis: "tech:catalog/policy/tools-development-sandboxes-are-non-production; tech:catalog/contract/sandbox-provisioning"
+      note: "Precondition 2 holds only because Sandbox provisioning set the sandbox up (its precondition 1 names the development of a tool; its guarantee 1)."
+  - from: tech:capability/pipeline-tooling-provision
+    to: tech:capability/non-production-isolation
+    type: requires
+    props:
+      basis: "tech:catalog/contract/non-production-isolation"
+      note: "Precondition 2 holds only because Non-production isolation keeps the sandbox separate from production (its guarantees 1 and 2)."
+  - from: tech:capability/pipeline-tooling-provision
+    to: tech:capability/cross-context-validation
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Developing and releasing pipeline tooling)"
+      note: "Stage 3 before stage 4; the release built here is what is validated. Not requires: no row carries the release to Generalization & validation."
+  - from: tech:capability/semantic-model-registration
+    to: pt:capability/shared-model-registration
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/semantic-model-registration.md; pt:catalog/contract/shared-model-registration output 'A model offered for registration'"
+      note: "Registration's preconditions 1 and 2 (offer by the building team, Domain modeler's approval) hold only because Shared model registration produced the approved offer at stage 1."
+  - from: tech:capability/registry-and-data-catalog-alignment
+    to: tech:capability/semantic-model-registration
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/registry-and-data-catalog-alignment.md; tech:journey/shared-model-registration stages 3 and 4"
+      note: "Alignment's precondition 1 (the model is in the registry) holds only because registration produced the registry entry."
+  - from: tech:capability/registry-and-data-catalog-alignment
+    to: bss:capability/data-catalog-maintenance
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/registry-and-data-catalog-alignment.md; tech:journey/registry-data-catalog-alignment stage 1"
+      note: "Alignment's precondition 2 (the asset has a data catalog entry) holds only because Data catalog maintenance recorded it."
+  - from: tech:capability/architecture-demonstration
+    to: tech:capability/adoption-support
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Adopting a packaged innovation, stage 1)"
+      note: "Same stage (1), Demonstration of the innovation; the proposed division (build here, show there) is not recorded, so no precedes or requires."
+  - from: tech:capability/architecture-demonstration
+    to: pt:capability/consensus-decision-making
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Adopting a packaged innovation, trigger and stages 1 and 2)"
+      note: "Stage 1 before stage 2; the trigger has a team that sees the item demonstrated and wants it. Not requires: a team may ask to adopt without a demonstration."
+  - from: tech:capability/domain-modeling-and-context-mapping-method
+    to: tech:capability/agent-led-domain-research
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Developing an ontology engineering method); ontologies/technical/domain-models/context-map.md section 1"
+      note: "Stage 3 before stage 4; row 'knowledge-engineering method'. Not requires: the hand-off of a revision is undefined."
+  - from: tech:capability/knowledge-graph-and-catalog-method
+    to: tech:capability/agent-led-domain-research
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md; ontologies/technical/domain-models/context-map.md section 1"
+      note: "Stage 3 before stage 4; same row. Not requires, for the same reason."
+  - from: tech:capability/agent-led-domain-research
+    to: tech:capability/rule-proposal-for-stewards
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (stage 4)"
+      note: "Both in stage 4 with no order given; both align the agent methods with the revised ontology method."
+  - from: tech:capability/agent-led-domain-research
+    to: tech:capability/cross-context-validation
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md"
+      note: "Stage 4 before stage 5; mere order."
+  - from: tech:capability/ontology-practice-assessment
+    to: tech:capability/tooling-needs-gathering
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md"
+      note: "Both used at stage 1 of tech:journey/ontology-method-development, with no order given"
+  - from: tech:capability/ontology-practice-assessment
+    to: tech:capability/product-team-innovation-intake
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md"
+      note: "Both used at stage 1, with no order given"
+  - from: tech:capability/ontology-practice-assessment
+    to: tech:capability/practical-experimentation
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md"
+      note: "Journey order, stage 1 then stage 2; not requires, a gap may also come from a stated need or a received innovation"
+  - from: tech:capability/ontology-practice-assessment
+    to: tech:capability/knowledge-graph-and-catalog-method
+    type: precedes
+    props:
+      basis: "tech:catalog/contract/knowledge-graph-and-catalog-method (Inputs)"
+      note: "That contract takes a method gap 'from practice assessment, a team's stated need or innovation intake'; one of three sources, so not requires"
+  - from: tech:capability/ontology-practice-assessment
+    to: tech:capability/domain-modeling-and-context-mapping-method
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md"
+      note: "Journey order, stage 1 then stage 3, where a gap is drafted into a method revision"
+  - from: tech:capability/tool-catalog-refresh-in-pipelines
+    to: pt:capability/mcp-catalog-generation
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (stage 6); tech:catalog/contract/tool-catalog-refresh-in-pipelines (guarantee 4); pt:catalog/contract/mcp-catalog-generation (guarantee 2)"
+      note: "Both in stage 6, Regeneration of the MCP tool catalog; the team regenerates and owns its catalog in its own pipeline, and the packaged step is what that pipeline can run. Whether the team's guarantee 2 requires this step is open. Needs agreement from pt-product-ontology."
+  - from: tech:capability/contract-compatibility-checking
+    to: pt:capability/api-documentation
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Both in stage 5 of pt:journey/catalog-first-behavior-change; their order differs between journeys."
+  - from: tech:capability/contract-compatibility-checking
+    to: pt:capability/mcp-catalog-generation
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Journey order, stage 5 then stage 6. Not requires: no recorded rule makes regeneration wait for a clean check."
+  - from: tech:contract/mcp-tool-generation-to-ci-cd-practices-pipeline-tooling-tool-catalog-refresh
+    to: tech:term/mcp-generator
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/mcp-tool-generation-to-ci-cd-practices-pipeline-tooling-tool-catalog-refresh
+    to: tech:term/generator-version
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/mcp-tool-generation-to-ci-cd-practices-pipeline-tooling-tool-catalog-refresh
+    to: pt:term/mcp-tool-catalog
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/mcp-tool-generation-to-ci-cd-practices-pipeline-tooling-tool-catalog-refresh
+    to: tech:term/catalog-refresh-step
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/ambiguity-detection
+    to: tech:capability/domain-modeling-and-context-mapping-method
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/ambiguity-detection.md precondition 1; tech:catalog/contract/domain-modeling-and-context-mapping-method outputs"
+      note: "Precondition 1: the method it follows comes from Ontology engineering methods on the 'knowledge-engineering method' row, whose contract names Domain agent methods as a receiver; stage 2 before stage 3"
+  - from: tech:capability/ambiguity-detection
+    to: tech:capability/agent-led-domain-research
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Releasing a domain agent method, stage 3)"
+      note: "Both in stage 3, 'Design of the research, ambiguity-detection and rule-proposal steps'"
+  - from: tech:capability/ambiguity-detection
+    to: tech:capability/rule-proposal-for-stewards
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md stage 3; ontologies/technical/knowledge-catalog/contracts/ambiguity-detection.md guarantee 4"
+      note: "Both in stage 3; an unsupported point stays an open question under both methods"
+  - from: tech:capability/ambiguity-detection
+    to: tech:capability/practical-experimentation
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Releasing a domain agent method, stages 3 and 4)"
+      note: "Stage 3 before stage 4, 'Trial of the method in a tools-development sandbox'"
+  - from: tech:capability/security-policy-incorporation
+    to: bss:capability/security-policy-and-standards
+    type: requires
+    props:
+      basis: "bss:catalog/contract/security-policy-risk-to-technical-standards-security-policies; tech:catalog/contract/security-policy-incorporation"
+      note: "A policy can be incorporated only once Security policy & risk has approved and published it (precondition 1)."
+  - from: tech:capability/mcp-tool-catalog-generation
+    to: tech:capability/security-policy-incorporation
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Releasing an MCP tool catalog generator); tech.undecided.generator-security-check-not-defined"
+      note: "Stage 2 before stage 3 of tech:journey/mcp-generator-release; mere order, since what stage 3 checks and whether release waits on it are undecided."
+  - from: tech:capability/ontology-check-integration
+    to: tech:capability/pipeline-ontology-checks
+    type: requires
+    props:
+      basis: "tech:catalog/contract/ontology-check-integration; tech:catalog/contract/ontology-quality-validation-tooling-to-ci-cd-practices-pipeline-tooling-ontology-checks"
+      note: "Precondition 1 (a release of the pipeline ontology checks has been made available) holds only because Pipeline ontology checks made it available (its guarantee 2)."
+  - from: tech:capability/cross-context-validation
+    to: tech:capability/ontology-check-integration
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Releasing ontology quality and validation tooling)"
+      note: "Journey order, stage 3 then stage 4; validation is a precondition of the release, not of the packaging."
+  - from: tech:capability/ontology-check-integration
+    to: pt:capability/delivery-pipeline-operation
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md; tech:catalog/contract/ontology-check-integration open question 1"
+      note: "Journey order, stage 4 then stage 5; a team adopts the steps by its own choice and the route to it is open."
+  - from: tech:capability/innovation-adoption-register
+    to: tech:capability/recommendation-and-adoption-register
+    type: triggers
+    props:
+      basis: "ontologies/technical/knowledge-graph/graph.yaml (description); tech:catalog/contract/recommendation-and-adoption-register (Inputs); ontologies/technical/domain-models/journey-map.md (Keeping the recommendation and adoption register true)"
+      note: "What is passed is what the register enters; the register-upkeep journey 'Comes from' this capability."
+  - from: tech:capability/cross-context-validation
+    to: tech:capability/innovation-adoption-register
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Releasing ontology quality and validation tooling, stages 3 and 6)"
+      note: "Order only: validation at stage 3 before reporting at stage 6."
+  - from: tech:capability/knowledge-graph-and-catalog-method
+    to: tech:capability/ontology-freshness-measurement
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md; tech:catalog/contract/ontology-freshness-measurement precondition 2"
+      note: "Journey order: stage 1 (Definition of the quality criteria) then stage 2. Not requires: no freshness criteria are written."
+  - from: tech:capability/ontology-freshness-measurement
+    to: tech:capability/sandbox-provisioning
+    type: requires
+    props:
+      basis: "tech:catalog/contract/ontology-freshness-measurement; tech:catalog/policy/tools-development-sandboxes-are-non-production"
+      note: "Precondition 3 (the Technical Team's own measurement runs in a ready tools-development sandbox) holds only because Sandbox provisioning made it ready; both stage 2."
+  - from: tech:capability/ontology-freshness-measurement
+    to: tech:capability/ontology-coverage-measurement
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md"
+      note: "Both in stage 2, 'Development in the tools sandbox', with no order given."
+  - from: tech:capability/ontology-freshness-measurement
+    to: tech:capability/cross-context-validation
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md; tech:catalog/contract/cross-context-validation open question 7"
+      note: "Journey order: stage 2 then stage 3. Order only: no context-map row carries the tooling to Generalization & validation."
+  - from: tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling
+    to: tech:term/freshness-report
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/api-documentation-standards
+    to: pt:capability/api-documentation
+    type: parallel_with
+    props:
+      basis: "pt:catalog/contract/api-documentation (Inputs, 'The documentation tooling'); ontologies/product-team/domain-models/journey-map.md stage 4"
+      note: "Both in stage 4 of pt:journey/contract-change-implementation; the team's API documentation takes the documentation standard from API documentation & contract tooling as an input. Not requires: the Product Team contract's preconditions do not depend on it and unapproved standards bind no team."
+  - from: tech:capability/pattern-catalog-curation
+    to: tech:capability/standards-proposal-drafting
+    type: precedes
+    props:
+      basis: "Technical context map row 'Reference architectures & patterns | Technical standards | proven patterns'; tech:catalog/contract/pattern-catalog-curation, Outputs"
+      note: "Both in stage 7; a catalogued pattern is offered to Technical standards as a candidate for a proposed standard. Not requires: a draft may start from other candidates."
+  - from: tech:capability/adoption-support
+    to: tech:capability/standards-proposal-drafting
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md, Packaging and releasing a validated innovation"
+      note: "Order only: stage 6 before stage 7 of tech:journey/innovation-packaging-and-release."
+  - from: tech:contract/technical-standards-to-standards-proposed-and-approved-standards
+    to: pt:term/approved-standard
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/technical-standards-to-standards-proposed-and-approved-standards
+    to: tech:term/proposed-standard
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/agent-action-trail-tooling
+    to: tech:capability/agent-confirmation-and-halt-controls
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md stage 3; tech:catalog/contract/agent-action-trail-tooling"
+      note: "Both in stage 3, built in Automation & agent tooling for a team's agent; neither uses the other's output."
+  - from: tech:capability/agent-action-trail-tooling
+    to: pt:capability/production-ai-agent-oversight
+    type: parallel_with
+    props:
+      basis: "tech:catalog/contract/agent-action-trail-tooling, Related capabilities"
+      note: "Both in stage 3; the graph relates the tooling to SRE's keeping and review of the trail, but no context-map row carries the tooling to the team, so not requires."
+  - from: tech:capability/agent-action-trail-tooling
+    to: tech:capability/agent-action-observability
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Providing agent action trail tooling, Leads to); tech:catalog/contract/agent-action-trail-tooling"
+      note: "Stage 3 before stage 5; tech:journey/agent-action-trail-tooling-release leads to agent action observability. Not requires: the split is not settled."
+  - from: tech:capability/agent-confirmation-and-halt-controls
+    to: pt:capability/production-ai-agent-oversight
+    type: parallel_with
+    props:
+      basis: "tech:catalog/contract/agent-confirmation-and-halt-controls, Related capabilities"
+      note: "Both in stage 3; the graph relates the controls to SRE's operation of them, but no context-map row carries them to the team, so not requires."
+  - from: tech:capability/agent-action-observability
+    to: bss:capability/security-monitoring
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md; bss:catalog/contract/security-monitoring open question 1"
+      note: "Both in stage 5 of bss:journey/agent-and-service-identity-lifecycle; no row carries agent activity from one to the other, so no requires or triggers."

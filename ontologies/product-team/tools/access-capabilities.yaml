@@ -343,10 +343,23 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/catalog-steward
-- id: pt:access/catalog-error-correction
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/catalog-error-correction-following
+  label: Following a catalog correction
+  description: Read what a correction changed, so contracts, tools, code, support answers and help content can be brought in line and the agent's return to service considered.
+  described: true
+  permissions:
+  - pt:permission/catalog-error-correction/read-correction-notice
+  basis: contributes
+  roles:
+  - pt:role/contract-and-tool-curator
+  - pt:role/product-engineer
+  - pt:role/education-content-author
+  - pt:role/support-specialist
+  - pt:role/site-reliability-engineer
+- id: pt:access/catalog-error-correction-stewarding
+  label: Correcting wrong catalog entries
+  description: Draft, approve or decline the correction of an approved catalog entry found wrong, and send the approved notice of what was wrong and since when.
+  described: true
   permissions:
   - pt:permission/catalog-error-correction/propose-entry-correction
   - pt:permission/catalog-error-correction/approve-entry-correction
@@ -1370,10 +1383,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/education-content-author
-- id: pt:access/help-content-currency
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/help-content-currency-upkeep
+  label: Keeping help content in step with the catalog
+  description: Find guides, help content and training that lag a catalog change or a support report, draft updates, and approve or decline them.
+  described: true
   permissions:
   - pt:permission/help-content-currency/check-content-currency
   - pt:permission/help-content-currency/list-lagging-content
@@ -1382,6 +1395,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/education-content-author
+- id: pt:access/help-content-gap-reporting
+  label: Reporting and following help content gaps from support
+  description: Check whether help content a customer question shows to be outdated or missing lags the catalog, and follow what is still out of step.
+  described: true
+  permissions:
+  - pt:permission/help-content-currency/check-content-currency
+  - pt:permission/help-content-currency/list-lagging-content
+  basis: contributes
+  roles:
+  - pt:role/support-specialist
 - id: pt:access/help-content-launch-readiness
   label: Checking help content readiness for a launch
   description: See whether the help content for a release being launched has been approved, as part of the launch readiness check. A caller from the Go-to-Market domain of the same team; no graph edge links the role to this capability.
@@ -3671,10 +3694,10 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/continuity-steward
-- id: pt:access/support-issue-pattern-capture
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/support-issue-pattern-recording
+  label: Recording recurring support questions and complaints
+  description: Recording what recurs across customer support requests as patterns, and reading them back, as part of running customer support.
+  described: true
   permissions:
   - pt:permission/support-issue-pattern-capture/record-pattern
   - pt:permission/support-issue-pattern-capture/list-patterns
@@ -3682,6 +3705,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/support-specialist
+- id: pt:access/support-issue-pattern-review
+  label: Reviewing support patterns for feedback analysis
+  description: Reading the recorded support issue patterns to review them and use them in feedback and discovery.
+  described: true
+  permissions:
+  - pt:permission/support-issue-pattern-capture/list-patterns
+  basis: contributes
+  roles:
+  - pt:role/customer-insight-steward
 - id: pt:access/take-in-reasons-for-leaving
   label: Take in reasons for leaving
   description: Record and read the reasons departing customers give, as customer signals.
@@ -3905,6 +3937,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/work-coordinator
+- id: pt:access/unanswered-support-questions-for-competency-testing
+  label: Reading unanswered support questions for competency testing
+  description: Reading recurring customer questions the approved catalog did not answer, to test competency questions before a release; open until a context-map row carries them.
+  described: true
+  permissions:
+  - pt:permission/support-issue-pattern-capture/list-unanswered-questions
+  basis: cross-team-caller
+  roles:
+  - pt:role/catalog-steward
+  - pt:role/domain-modeler
 - id: pt:access/usage-insights-reading
   label: Use usage insights
   description: See usage insights as evidence for the roadmap, pricing, feedback, capacity and account work.

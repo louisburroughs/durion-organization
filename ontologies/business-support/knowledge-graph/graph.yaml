@@ -26823,3 +26823,21 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product)"
       note: "Stage 4 before stage 5 of pt:journey/existing-product-ontology-build. Order only, and questioned: the inventory gathers the material that is the bundle's origin."
+  - from: bss:capability/data-protection-impact-checks
+    to: tech:capability/research-method-piloting
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md; bss:catalog/capability/data-protection-impact-checks open question 2"
+      note: "Stage 2 then stage 4; not requires because when a check is required is not decided."
+  - from: bss:capability/data-classification
+    to: tech:capability/registry-and-data-catalog-alignment
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (Bringing a business data asset under governance)"
+      note: "Stage 3 before stage 4; no precondition of alignment rests on it."
+  - from: bss:capability/business-data-ownership-assignment
+    to: tech:capability/registry-and-data-catalog-alignment
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (Bringing a business data asset under governance)"
+      note: "Stage 2 before stage 4; no precondition of alignment rests on it."

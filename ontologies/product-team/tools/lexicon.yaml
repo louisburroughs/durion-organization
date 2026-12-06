@@ -251,6 +251,7 @@ entries:
   - mgmt:contract/standards-to-product-engineering-approved-standards
   - mgmt:contract/standards-to-product-engineering-exception-requests-and-decisions
   - tech:contract/technical-standards-to-ci-cd-practices-pipeline-tooling-standards-checks
+  - tech:contract/technical-standards-to-standards-proposed-and-approved-standards
   related: []
 - key: pt:term/architecture-decision
   terms:
@@ -698,6 +699,15 @@ entries:
   - bss:contract/people-practice-training-materials-to-membership-hiring-training
   - bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
   related: []
+- key: pt:term/content-update
+  terms:
+    en:
+    - Content update
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/context-map
   terms:
     en:
@@ -730,6 +740,15 @@ entries:
   terms:
     en:
     - Corporate rules (for a bonus structure)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/correction-notice
+  terms:
+    en:
+    - Correction notice
   capabilities: []
   rules: []
   operations: []
@@ -782,6 +801,15 @@ entries:
   - pt:contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog
   - tech:contract/specification-contract-methods-to-api-documentation-contract-tooling-capability-cross-domain-contracts
   - tech:contract/specification-contract-methods-to-catalog-stewardship-change-control-specification-contract-templates
+  related: []
+- key: pt:term/currency-signal
+  terms:
+    en:
+    - Currency signal
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: pt:term/current-tmlu
   terms:
@@ -1120,6 +1148,15 @@ entries:
   terms:
     en:
     - Drafted assessment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/drafted-correction
+  terms:
+    en:
+    - Drafted correction
   capabilities: []
   rules: []
   operations: []
@@ -1672,6 +1709,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/lagging-content
+  terms:
+    en:
+    - Lagging content
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/launch
   terms:
     en:
@@ -1855,6 +1901,7 @@ entries:
   documents:
   - pt:contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog
   - tech:contract/api-documentation-contract-tooling-to-mcp-tool-generation-openapi-yaml-permissions-yaml
+  - tech:contract/mcp-tool-generation-to-ci-cd-practices-pipeline-tooling-tool-catalog-refresh
   - tech:contract/mcp-tool-generation-to-contracts-mcp-tool-catalog-mcp-generators
   related: []
 - key: pt:term/member-available-for-selection
@@ -3481,6 +3528,15 @@ entries:
   terms:
     en:
     - Successor member
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/support-issue-pattern
+  terms:
+    en:
+    - Support issue pattern
   capabilities: []
   rules: []
   operations: []

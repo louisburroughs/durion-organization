@@ -974,8 +974,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft the correction of an approved catalog entry found wrong, with the notice of what was wrong and since when; the draft does not stand until the Catalog steward approves it.
+  described: true
 - id: pt:permission/catalog-error-correction/approve-entry-correction
   capability: pt:capability/catalog-error-correction
   kind: command
@@ -984,8 +984,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted correction and its notice, so the corrected entry stands as a new version of the product's approved catalog.
+  described: true
 - id: pt:permission/catalog-error-correction/decline-entry-correction
   capability: pt:capability/catalog-error-correction
   kind: command
@@ -994,8 +994,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted correction, leaving the approved catalog unchanged.
+  described: true
 - id: pt:permission/catalog-error-correction/issue-correction-notice
   capability: pt:capability/catalog-error-correction
   kind: command
@@ -1004,8 +1004,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send the approved notice of what was wrong in a catalog entry and since when to the roles and subdomains that rely on it.
+  described: true
 - id: pt:permission/catalog-error-correction/read-correction-notice
   capability: pt:capability/catalog-error-correction
   kind: query
@@ -1014,8 +1014,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read what was wrong in a corrected catalog entry and since when.
+  described: true
 - id: pt:permission/catalog-version-history/record-approved-version
   capability: pt:capability/catalog-version-history
   kind: command
@@ -2274,8 +2274,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Check the team's guides, help content and training against a catalog change or a support report, and see which content lags and why. Changes nothing.
+  described: true
 - id: pt:permission/help-content-currency/list-lagging-content
   capability: pt:capability/help-content-currency
   kind: query
@@ -2284,8 +2284,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See which help content is still out of step with the catalog and which updates await the Education content author's check. Changes nothing.
+  described: true
 - id: pt:permission/help-content-currency/propose-content-update
   capability: pt:capability/help-content-currency
   kind: command
@@ -2294,8 +2294,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft an update to help content that lags the catalog, for the Education content author to check; the update does not stand until approved.
+  described: true
 - id: pt:permission/help-content-currency/approve-content-update
   capability: pt:capability/help-content-currency
   kind: command
@@ -2304,8 +2304,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve or decline a drafted update to help content, so that the content is in step with the approved catalog; held by a person, never an AI agent.
+  described: true
 - id: pt:permission/improvement-outcome-review/propose-outcome-conclusion
   capability: pt:capability/improvement-outcome-review
   kind: command
@@ -5594,8 +5594,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record questions and complaints that recur across customer support requests as support issue patterns, which may draw on support requests that name a customer contact.
+  described: true
 - id: pt:permission/support-issue-pattern-capture/list-patterns
   capability: pt:capability/support-issue-pattern-capture
   kind: query
@@ -5604,8 +5604,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the recorded support issue patterns for feedback analysis, help content, training or an improvement review.
+  described: true
 - id: pt:permission/support-issue-pattern-capture/list-unanswered-questions
   capability: pt:capability/support-issue-pattern-capture
   kind: query
@@ -5614,8 +5614,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the recurring customer questions support could not answer from the approved catalog, for competency testing before a release.
+  described: true
 - id: pt:permission/support-request-handling/record-request
   capability: pt:capability/support-request-handling
   kind: command

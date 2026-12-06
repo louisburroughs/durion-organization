@@ -214,8 +214,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Build agent observability tooling with AI and put it to the Observability tooling engineer; nothing is offered to any team until it is approved.
+  described: true
 - id: tech:permission/agent-action-observability/approve-agent-observability-tooling
   capability: tech:capability/agent-action-observability
   kind: command
@@ -224,8 +224,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve built agent observability tooling so it is offered to every Product Team's SRE; reserved to a person holding the Observability tooling engineer role.
+  described: true
 - id: tech:permission/agent-action-observability/decline-agent-observability-tooling
   capability: tech:capability/agent-action-observability
   kind: command
@@ -234,8 +234,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline built agent observability tooling so that no team is offered it; reserved to a person holding the Observability tooling engineer role.
+  described: true
 - id: tech:permission/agent-action-observability/list-agent-observability-tooling
   capability: tech:capability/agent-action-observability
   kind: query
@@ -244,8 +244,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which agent observability tooling is offered to Product Teams; shows no agent's trail or log.
+  described: true
 - id: tech:permission/agent-action-trail-tooling/propose-agent-action-trail-tooling
   capability: tech:capability/agent-action-trail-tooling
   kind: command
@@ -254,8 +254,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Build, with AI, tooling that records a product agent's actions in a tools-development sandbox and put it forward for the Agent tooling engineer's approval; it touches no product and no trail.
+  described: true
 - id: tech:permission/agent-action-trail-tooling/approve-agent-action-trail-tooling
   capability: tech:capability/agent-action-trail-tooling
   kind: command
@@ -264,8 +264,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve built trail tooling as complete so that Product Teams may rely on it; held by a person, never an AI agent.
+  described: true
 - id: tech:permission/agent-action-trail-tooling/decline-agent-action-trail-tooling
   capability: tech:capability/agent-action-trail-tooling
   kind: command
@@ -274,8 +274,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline built trail tooling so that it does not stand; held by a person, never an AI agent.
+  described: true
 - id: tech:permission/agent-action-trail-tooling/read-agent-action-trail-tooling
   capability: tech:capability/agent-action-trail-tooling
   kind: query
@@ -284,8 +284,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the approved trail tooling and what it records; no product's trail is visible.
+  described: true
 - id: tech:permission/agent-conducted-practitioner-interviews/propose-agent-interview-method
   capability: tech:capability/agent-conducted-practitioner-interviews
   kind: command
@@ -294,8 +294,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft, with AI help in a session you drive, a new or revised version of the method by which agents take part in structured practitioner sessions; the draft reaches no team.
+  described: true
 - id: tech:permission/agent-conducted-practitioner-interviews/check-agent-interview-method-against-safeguards
   capability: tech:capability/agent-conducted-practitioner-interviews
   kind: query
@@ -304,8 +304,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See where a drafted version of the agent-conducted interview method does not carry the practitioner research safeguards that have been set; changes nothing.
+  described: true
 - id: tech:permission/agent-conducted-practitioner-interviews/publish-agent-interview-method
   capability: tech:capability/agent-conducted-practitioner-interviews
   kind: command
@@ -314,8 +314,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Complete a drafted version as the agent-conducted interview method and make it available to Product Teams and to agent tooling; only a person holding the Agent methods engineer role.
+  described: true
 - id: tech:permission/agent-conducted-practitioner-interviews/read-agent-interview-method
   capability: tech:capability/agent-conducted-practitioner-interviews
   kind: query
@@ -324,8 +324,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the published agent-conducted interview method and the safeguards it carries, to choose how to gather evidence from practitioners.
+  described: true
 - id: tech:permission/agent-confirmation-and-halt-controls/propose-agent-controls
   capability: tech:capability/agent-confirmation-and-halt-controls
   kind: command
@@ -334,8 +334,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Design, with AI help in a session a person drives, controls that let a team set its agent's autonomy, require confirmation and halt it, and put them forward for verification.
+  described: true
 - id: tech:permission/agent-confirmation-and-halt-controls/approve-agent-controls
   capability: tech:capability/agent-confirmation-and-halt-controls
   kind: command
@@ -344,8 +344,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Verify built confirmation and halt controls so that Product Teams may rely on them; held by a person, never an AI agent.
+  described: true
 - id: tech:permission/agent-confirmation-and-halt-controls/decline-agent-controls
   capability: tech:capability/agent-confirmation-and-halt-controls
   kind: command
@@ -354,8 +354,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline built confirmation and halt controls so that they do not stand; held by a person, never an AI agent.
+  described: true
 - id: tech:permission/agent-confirmation-and-halt-controls/read-agent-controls
   capability: tech:capability/agent-confirmation-and-halt-controls
   kind: query
@@ -364,8 +364,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the verified confirmation and halt controls and what they let a team do; no team's settings or halts are visible.
+  described: true
 - id: tech:permission/agent-evaluation-tooling/propose-agent-evaluation-tooling
   capability: tech:capability/agent-evaluation-tooling
   kind: command
@@ -444,8 +444,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a version of the method domain agents follow to gather and cite evidence, and put it to the Agent methods engineer; it changes nothing until approved.
+  described: true
 - id: tech:permission/agent-led-domain-research/approve-domain-research-method
   capability: tech:capability/agent-led-domain-research
   kind: command
@@ -454,8 +454,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted version of the research method so that Product Teams may apply it; a person only, never an AI agent.
+  described: true
 - id: tech:permission/agent-led-domain-research/decline-domain-research-method
   capability: tech:capability/agent-led-domain-research
   kind: command
@@ -464,8 +464,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted version of the research method so that it does not stand; a person only, never an AI agent.
+  described: true
 - id: tech:permission/agent-led-domain-research/read-domain-research-method
   capability: tech:capability/agent-led-domain-research
   kind: query
@@ -474,8 +474,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the approved research method domain agents follow in gathering and citing evidence.
+  described: true
 - id: tech:permission/agent-tooling-from-methods/record-method-selection
   capability: tech:capability/agent-tooling-from-methods
   kind: command
@@ -534,8 +534,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft a new or revised AI-assisted interview method or interview guide for the Practitioner research methodologist to consider; a draft is offered to no team and touches no personal data.
+  described: true
 - id: tech:permission/ai-assisted-interview-method/publish-interview-method
   capability: tech:capability/ai-assisted-interview-method
   kind: command
@@ -544,8 +544,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Set a drafted revision as the AI-assisted interview method and make it available to Product Teams and Domain agent methods; held only by the Practitioner research methodologist.
+  described: true
 - id: tech:permission/ai-assisted-interview-method/read-interview-method
   capability: tech:capability/ai-assisted-interview-method
   kind: query
@@ -554,8 +554,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the AI-assisted interview method that has been set, with the safeguards it carries; changes nothing and shows no draft.
+  described: true
 - id: tech:permission/ambiguity-detection/propose-ambiguity-detection-method
   capability: tech:capability/ambiguity-detection
   kind: command
@@ -564,8 +564,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a new or revised version of the method domain agents use to find ambiguous or conflicting terms and rules, and put it forward for the Agent methods engineer's approval.
+  described: true
 - id: tech:permission/ambiguity-detection/approve-ambiguity-detection-method
   capability: tech:capability/ambiguity-detection
   kind: command
@@ -574,8 +574,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted version of the ambiguity-detection method so that Product Teams may apply it.
+  described: true
 - id: tech:permission/ambiguity-detection/decline-ambiguity-detection-method
   capability: tech:capability/ambiguity-detection
   kind: command
@@ -584,8 +584,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted version of the ambiguity-detection method so that it does not stand.
+  described: true
 - id: tech:permission/ambiguity-detection/read-ambiguity-detection-method
   capability: tech:capability/ambiguity-detection
   kind: query
@@ -594,8 +594,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the approved ambiguity-detection method that Product Teams may apply to their own ontology work.
+  described: true
 - id: tech:permission/api-documentation-standards/propose-api-documentation-standards-revision
   capability: tech:capability/api-documentation-standards
   kind: command
@@ -604,8 +604,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets a person, or an AI agent on their behalf, draft a revision of the API documentation standards and put it to the API contract steward; the draft changes nothing until approved.
+  described: true
 - id: tech:permission/api-documentation-standards/approve-api-documentation-standards-revision
   capability: tech:capability/api-documentation-standards
   kind: command
@@ -614,8 +614,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the API contract steward approve a drafted revision of the API documentation standards so it is ready to be proposed for standards approval; it binds no team.
+  described: true
 - id: tech:permission/api-documentation-standards/decline-api-documentation-standards-revision
   capability: tech:capability/api-documentation-standards
   kind: command
@@ -624,8 +624,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the API contract steward decline a drafted revision of the API documentation standards so that it goes no further.
+  described: true
 - id: tech:permission/api-documentation-standards/read-api-documentation-standards
   capability: tech:capability/api-documentation-standards
   kind: query
@@ -634,8 +634,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets a person read the current API documentation standards and whether Standards has approved them or they are advice; it changes nothing.
+  described: true
 - id: tech:permission/architecture-demonstration/record-demonstration-aim
   capability: tech:capability/architecture-demonstration
   kind: command
@@ -644,8 +644,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Set and record what a demonstration of an item must show, before anything is built; done only by a person holding the Reference architect role.
+  described: true
 - id: tech:permission/architecture-demonstration/propose-demonstration
   capability: tech:capability/architecture-demonstration
   kind: command
@@ -654,8 +654,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Build a working demonstration to the set aim in a Technical Team tools-development sandbox, for the Reference architect to confirm or decline; nothing is shown to a team before that.
+  described: true
 - id: tech:permission/architecture-demonstration/approve-demonstration
   capability: tech:capability/architecture-demonstration
   kind: command
@@ -664,8 +664,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Confirm that a built demonstration honestly shows the value it was set to show, so that it may be shown to teams; done only by a person holding the Reference architect role.
+  described: true
 - id: tech:permission/architecture-demonstration/decline-demonstration
   capability: tech:capability/architecture-demonstration
   kind: command
@@ -674,8 +674,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a built demonstration that does not honestly show the value, so that no team is shown it; done only by a person holding the Reference architect role.
+  described: true
 - id: tech:permission/architecture-demonstration/list-demonstrations
   capability: tech:capability/architecture-demonstration
   kind: query
@@ -684,8 +684,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which demonstrations exist for an item, whether each is confirmed or declined, and where a confirmed one can be seen; changes nothing.
+  described: true
 - id: tech:permission/billing-service-sourcing/check-billing-service-candidates
   capability: tech:capability/billing-service-sourcing
   kind: query
@@ -1144,8 +1144,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Make a tested release of the contract compatibility check available for pipeline tooling, saying what it compares and which changes it reports as incompatible.
+  described: true
 - id: tech:permission/contract-compatibility-checking/check-contract-versions
   capability: tech:capability/contract-compatibility-checking
   kind: query
@@ -1154,8 +1154,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Run the released compatibility check in the team's own pipeline on two versions of the team's contract and see the findings; nothing is changed.
+  described: true
 - id: tech:permission/contract-compatibility-checking/list-compatibility-check-releases
   capability: tech:capability/contract-compatibility-checking
   kind: query
@@ -1164,8 +1164,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which releases of the contract compatibility check exist and what each reports; shows no team's contracts or findings.
+  described: true
 - id: tech:permission/cross-context-validation/propose-validation-result
   capability: tech:capability/cross-context-validation
   kind: command
@@ -1394,8 +1394,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a new or changed rule for the pipeline checks on API documentation and permissions files, from a confirmed standards check definition; the draft takes effect only on the Pipeline tooling engineer's approval.
+  described: true
 - id: tech:permission/documentation-and-permissions-checks/approve-check-rules
   capability: tech:capability/documentation-and-permissions-checks
   kind: command
@@ -1404,8 +1404,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve or decline a drafted change to the rules of the documentation and permissions checks before it can enter a release.
+  described: true
 - id: tech:permission/documentation-and-permissions-checks/publish-checks
   capability: tech:capability/documentation-and-permissions-checks
   kind: command
@@ -1414,8 +1414,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Make a release of the documentation and permissions checks available for Product Teams to take into their own pipelines; it runs nothing for a team and imposes nothing.
+  described: true
 - id: tech:permission/documentation-and-permissions-checks/check-documentation-and-permissions
   capability: tech:capability/documentation-and-permissions-checks
   kind: query
@@ -1424,8 +1424,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Run the documentation and permissions checks in a Product Team's own pipeline on its OpenAPI document and permissions file, and read the pass or rejection; it changes nothing in the team's files.
+  described: true
 - id: tech:permission/domain-modeling-and-context-mapping-method/propose-method-revision
   capability: tech:capability/domain-modeling-and-context-mapping-method
   kind: command
@@ -1754,8 +1754,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Pass a packaged innovation the Technical Team recommends to the one recommendation and adoption register, without writing into the register itself.
+  described: true
 - id: tech:permission/innovation-adoption-register/hand-over-adoption
   capability: tech:capability/innovation-adoption-register
   kind: command
@@ -1764,8 +1764,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Pass to the register that a named team adopted a recommended packaged innovation; names teams only and asks nothing of the team.
+  described: true
 - id: tech:permission/innovation-adoption-register/check-report-status
   capability: tech:capability/innovation-adoption-register
   kind: query
@@ -1774,8 +1774,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See whether a packaged innovation's recommendation and its adoptions have already been passed to the register.
+  described: true
 - id: tech:permission/innovation-packaging/propose-package
   capability: tech:capability/innovation-packaging
   kind: command
@@ -2514,8 +2514,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Package a release of the pipeline ontology checks, or agent automation, as pipeline steps and put them up for approval; nothing stands until approved.
+  described: true
 - id: tech:permission/ontology-check-integration/approve-pipeline-steps
   capability: tech:capability/ontology-check-integration
   kind: command
@@ -2524,8 +2524,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve packaged pipeline steps so they are held ready to offer to Product Teams; held by a person only, never an AI agent.
+  described: true
 - id: tech:permission/ontology-check-integration/decline-pipeline-steps
   capability: tech:capability/ontology-check-integration
   kind: command
@@ -2534,8 +2534,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline packaged pipeline steps so they stand for nothing; held by a person only, never an AI agent.
+  described: true
 - id: tech:permission/ontology-check-integration/publish-pipeline-steps
   capability: tech:capability/ontology-check-integration
   kind: command
@@ -2544,8 +2544,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Offer approved pipeline steps to the Product Teams to run in their own pipelines by their own choice.
+  described: true
 - id: tech:permission/ontology-check-integration/read-pipeline-steps
   capability: tech:capability/ontology-check-integration
   kind: query
@@ -2554,8 +2554,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which approved pipeline steps exist and which check each runs; changes nothing.
+  described: true
 - id: tech:permission/ontology-consistency-checking/publish-consistency-checks
   capability: tech:capability/ontology-consistency-checking
   kind: command
@@ -2644,8 +2644,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: 'Run the freshness check on a named ontology and read its freshness report: which entries are past their review date, rest on a changed source, or have no review date. Changes nothing.'
+  described: true
 - id: tech:permission/ontology-freshness-measurement/publish-freshness-tooling
   capability: tech:capability/ontology-freshness-measurement
   kind: command
@@ -2654,8 +2654,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Offer a validated version of the freshness tooling to every Product Team, to run on its own ontology by its own choice.
+  described: true
 - id: tech:permission/ontology-freshness-measurement/list-offered-freshness-tooling
   capability: tech:capability/ontology-freshness-measurement
   kind: query
@@ -2664,8 +2664,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which versions of the freshness tooling are offered to Product Teams. Shows no team's results.
+  described: true
 - id: tech:permission/ontology-method-coaching/record-coaching-engagement
   capability: tech:capability/ontology-method-coaching
   kind: command
@@ -2714,8 +2714,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See which quality measurements and method lessons are available for an assessment of the ontology methods; takes nothing from a Product Team.
+  described: true
 - id: tech:permission/ontology-practice-assessment/propose-assessment
   capability: tech:capability/ontology-practice-assessment
   kind: command
@@ -2724,8 +2724,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft an assessment of how the ontology methods are working and put it forward for the Ontology methodologist's approval.
+  described: true
 - id: tech:permission/ontology-practice-assessment/approve-assessment
   capability: tech:capability/ontology-practice-assessment
   kind: command
@@ -2734,8 +2734,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted practice assessment and decide which gaps justify changing the ontology methods.
+  described: true
 - id: tech:permission/ontology-practice-assessment/decline-assessment
   capability: tech:capability/ontology-practice-assessment
   kind: command
@@ -2744,8 +2744,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted practice assessment so that no method change starts from it.
+  described: true
 - id: tech:permission/ontology-practice-assessment/read-assessment
   capability: tech:capability/ontology-practice-assessment
   kind: query
@@ -2754,8 +2754,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read an approved assessment of the ontology methods and the gaps it names.
+  described: true
 - id: tech:permission/openapi-specification-generation/publish-openapi-generation-tooling
   capability: tech:capability/openapi-specification-generation
   kind: command
@@ -2904,8 +2904,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a release of pipeline tooling and its practice, built and tested in a tools-development sandbox; the draft reaches no team until it is approved.
+  described: true
 - id: tech:permission/pipeline-tooling-provision/approve-release
   capability: tech:capability/pipeline-tooling-provision
   kind: command
@@ -2914,8 +2914,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted release of pipeline tooling so that it may be made available to the Product Teams; a person only, never an AI agent.
+  described: true
 - id: tech:permission/pipeline-tooling-provision/decline-release
   capability: tech:capability/pipeline-tooling-provision
   kind: command
@@ -2924,8 +2924,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted release of pipeline tooling so that no team receives it; a person only, never an AI agent.
+  described: true
 - id: tech:permission/pipeline-tooling-provision/publish-release
   capability: tech:capability/pipeline-tooling-provision
   kind: command
@@ -2934,8 +2934,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Make an approved release of pipeline tooling available for Product Teams to take into their own pipelines; it binds no team.
+  described: true
 - id: tech:permission/pipeline-tooling-provision/read-release
   capability: tech:capability/pipeline-tooling-provision
   kind: query
@@ -2944,8 +2944,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the available releases of pipeline tooling and the practice each carries out; drafts are not shown.
+  described: true
 - id: tech:permission/portability-pattern-capture/propose-portability-pattern
   capability: tech:capability/portability-pattern-capture
   kind: command
@@ -3034,8 +3034,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft a new or revised version of the practitioner observation method, with AI help, for the Practitioner research methodologist to approve or decline; a draft is offered to nobody.
+  described: true
 - id: tech:permission/practitioner-observation-method/approve-observation-method-revision
   capability: tech:capability/practitioner-observation-method
   kind: command
@@ -3044,8 +3044,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted revision so that it becomes the observation method offered to Product Teams and to Domain agent methods; a person only, never an AI agent.
+  described: true
 - id: tech:permission/practitioner-observation-method/decline-observation-method-revision
   capability: tech:capability/practitioner-observation-method
   kind: command
@@ -3054,8 +3054,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted revision of the observation method, so that the version approved before stays the method; a person only.
+  described: true
 - id: tech:permission/practitioner-observation-method/read-observation-method
   capability: tech:capability/practitioner-observation-method
   kind: query
@@ -3064,8 +3064,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the approved version of the practitioner observation method and the safeguards it carries; holds no personal data.
+  described: true
 - id: tech:permission/practitioner-research-safeguards/check-safeguards-against-requirements
   capability: tech:capability/practitioner-research-safeguards
   kind: query
@@ -3364,8 +3364,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Compare a registry entry with a business data asset's data catalog entry and list where they agree and differ, changing nothing.
+  described: true
 - id: tech:permission/registry-and-data-catalog-alignment/propose-registry-alignment
   capability: tech:capability/registry-and-data-catalog-alignment
   kind: command
@@ -3374,8 +3374,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a change to a registry entry to bring it in step with the data catalog; it changes nothing until the curator approves it.
+  described: true
 - id: tech:permission/registry-and-data-catalog-alignment/approve-registry-alignment
   capability: tech:capability/registry-and-data-catalog-alignment
   kind: command
@@ -3384,8 +3384,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a proposed alignment so that the registry entry is changed; a person only, never an AI agent.
+  described: true
 - id: tech:permission/registry-and-data-catalog-alignment/decline-registry-alignment
   capability: tech:capability/registry-and-data-catalog-alignment
   kind: command
@@ -3394,8 +3394,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a proposed alignment so that the registry entry stays unchanged; a person only, never an AI agent.
+  described: true
 - id: tech:permission/registry-and-data-catalog-alignment/list-alignment-differences
   capability: tech:capability/registry-and-data-catalog-alignment
   kind: query
@@ -3404,8 +3404,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the differences between the registry and the data catalog that are not settled, and which side each lies on.
+  described: true
 - id: tech:permission/research-agenda-setting/list-candidate-topics
   capability: tech:capability/research-agenda-setting
   kind: query
@@ -3464,8 +3464,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See whether a designed interview or observation method exists and its safeguards are set, so that a pilot with practitioners may be planned.
+  described: true
 - id: tech:permission/research-method-piloting/record-pilot-observations
   capability: tech:capability/research-method-piloting
   kind: command
@@ -3474,8 +3474,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record what was seen of a method in use during a pilot with practitioners, without any practitioner's personal details.
+  described: true
 - id: tech:permission/research-method-piloting/propose-pilot-assessment
   capability: tech:capability/research-method-piloting
   kind: command
@@ -3484,8 +3484,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft, with AI help, an assessment of how a piloted method worked, for the methodologist to judge.
+  described: true
 - id: tech:permission/research-method-piloting/record-pilot-result
   capability: tech:capability/research-method-piloting
   kind: command
@@ -3494,8 +3494,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the Practitioner research methodologist's judgement of how a piloted method worked.
+  described: true
 - id: tech:permission/research-method-piloting/read-pilot-result
   capability: tech:capability/research-method-piloting
   kind: query
@@ -3504,8 +3504,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the recorded result of a method's pilot.
+  described: true
 - id: tech:permission/research-partnership-coordination/record-research-partnership
   capability: tech:capability/research-partnership-coordination
   kind: command
@@ -3744,8 +3744,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets a person or an AI agent acting for the Standards proposer map a published security policy into a draft technical standard and put the mapping up for confirmation; nothing goes on until it is confirmed.
+  described: true
 - id: tech:permission/security-policy-incorporation/approve-security-policy-incorporation
   capability: tech:capability/security-policy-incorporation
   kind: command
@@ -3754,8 +3754,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Standards proposer confirm that a draft standard carries a published security policy with nothing lost or altered, so the proposal can go on to Standards.
+  described: true
 - id: tech:permission/security-policy-incorporation/decline-security-policy-incorporation
   capability: tech:capability/security-policy-incorporation
   kind: command
@@ -3764,8 +3764,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Standards proposer decline a mapping that loses or alters a published security policy, so it is carried into no proposal.
+  described: true
 - id: tech:permission/security-policy-incorporation/read-security-policy-incorporation
   capability: tech:capability/security-policy-incorporation
   kind: query
@@ -3774,8 +3774,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Standards proposer see which published security policy a proposed standard carries, as confirmed.
+  described: true
 - id: tech:permission/semantic-model-registration/record-model-registration
   capability: tech:capability/semantic-model-registration
   kind: command
@@ -3784,8 +3784,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Enter a model offered by the team that built it in the shared semantic model registry, with that team as its governing team.
+  described: true
 - id: tech:permission/semantic-model-registration/record-building-team-referral
   capability: tech:capability/semantic-model-registration
   kind: command
@@ -3794,8 +3794,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record that a model put forward by a team that did not build it was not registered, and point that team to the building team.
+  described: true
 - id: tech:permission/semantic-model-registration/request-entry-check
   capability: tech:capability/semantic-model-registration
   kind: command
@@ -3804,8 +3804,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Hand a registry entry with an unclear description to the Semantic registry curator for a check.
+  described: true
 - id: tech:permission/semantic-model-registration/read-registry-entry
   capability: tech:capability/semantic-model-registration
   kind: query
@@ -3814,8 +3814,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: 'Read what the registry records for a model: its governing team and scope of meaning.'
+  described: true
 - id: tech:permission/shared-model-adoption-support/record-candidate-models
   capability: tech:capability/shared-model-adoption-support
   kind: command
@@ -4044,8 +4044,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Have a technical standard, a revision or a retirement drafted with AI help for the Standards proposer to approve or decline; nothing is sent to the Management Team.
+  described: true
 - id: tech:permission/standards-proposal-drafting/approve-standard-proposal
   capability: tech:capability/standards-proposal-drafting
   kind: command
@@ -4054,8 +4054,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a draft as the Technical Team's proposal and submit it to the Management Team's Standards subdomain; this binds no team and publishes nothing.
+  described: true
 - id: tech:permission/standards-proposal-drafting/decline-standard-draft
   capability: tech:capability/standards-proposal-drafting
   kind: command
@@ -4064,8 +4064,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted standard, revision or retirement so that it is not submitted to Standards.
+  described: true
 - id: tech:permission/standards-proposal-drafting/read-standard-proposal
   capability: tech:capability/standards-proposal-drafting
   kind: query
@@ -4074,8 +4074,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See a proposal the Technical Team submitted and the decision Standards returned on it.
+  described: true
 - id: tech:permission/story-to-capability-decomposition-method/propose-method-revision
   capability: tech:capability/story-to-capability-decomposition-method
   kind: command
@@ -4544,8 +4544,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Package a released MCP generator version as a catalog refresh step in a Technical Team tools-development sandbox; gives no access to any team's pipeline or catalog.
+  described: true
 - id: tech:permission/tool-catalog-refresh-in-pipelines/publish-refresh-step
   capability: tech:capability/tool-catalog-refresh-in-pipelines
   kind: command
@@ -4554,8 +4554,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Make a packaged catalog refresh step available to CI/CD practices & pipeline tooling for Product Teams to use if they choose.
+  described: true
 - id: tech:permission/tool-catalog-refresh-in-pipelines/list-refresh-steps
   capability: tech:capability/tool-catalog-refresh-in-pipelines
   kind: query
@@ -4564,8 +4564,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which catalog refresh steps are available and which generator version each runs; changes nothing.
+  described: true
 - id: tech:permission/tooling-needs-gathering/record-tooling-need
   capability: tech:capability/tooling-needs-gathering
   kind: command
