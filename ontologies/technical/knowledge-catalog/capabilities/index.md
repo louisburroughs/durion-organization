@@ -27,6 +27,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Hiring within corporate procedures](hiring-within-corporate-procedures.md) | Hiring selected members in line with corporate personnel and budget procedures. | draft |
 | [Licence clearance record keeping](licence-clearance-record-keeping.md) | Keeps the record of the licence assessment behind each component the Technical Team recommends, so the basis for the recommendation can be shown later. | draft |
 | [Mandatory change tooling](mandatory-change-tooling.md) | Supplies the pipeline tooling with which each Product Team makes a declared mandatory cross-team change in its own product by its fixed date and shows that it is done. | draft |
+| [MCP specification tracking](mcp-specification-tracking.md) | Follows changes to the MCP specification and translates them into generator updates. | draft |
 | [Member selection](member-selection.md) | Choosing who joins the Technical Team as one of its own members. | draft |
 | [Member transfer handover](member-transfer-handover.md) | Supports a selected member's move out of the Technical Team by handing over, with the member, what the receiving team needs to know about the member's skills and remaining development needs. | draft |
 | [Membership change handling](membership-change-handling.md) | Receiving a member's resignation and passing it to Employment & separation, and adjusting the Technical Team's membership when a member leaves or is selected by another team. | draft |

@@ -36,6 +36,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Customer screening referral](customer-screening-referral.md) | Passes a prospective customer's details to Compliance for trade screening before terms are agreed, and acts on the result. | draft |
 | [Customer terms negotiation](customer-terms-negotiation.md) | Agrees commercial terms with a customer on the plans and prices the team has set. | draft |
 | [Deadlock escalation](deadlock-escalation.md) | Taking an issue that stays unresolved after direct discussion, renegotiation, facilitation and conflict coaching to the Management Team. | draft |
+| [Emergency referral and response](emergency-referral-and-response.md) | Recognizing when a situation crosses teams or cannot wait for consensus, raising it to the Management Team at once, and carrying out the binding decisions that come back while the team keeps handling its own product incident (graph... | draft |
 | [Facilitation, coaching and advice requests](facilitation-and-mediation-requests.md) | Asking Business Support for consensus facilitation, coaching or advice when the team cannot reach consensus or settle a disagreement on its own. | draft |
 | [Feedback collection and consolidation](feedback-collection-and-consolidation.md) | Gathering questions, complaints and signals from support, accounts and customers into one body of feedback. | draft |
 | [Feedback loop closure](feedback-loop-closure.md) | Telling customers what became of the feedback they gave, including what was and was not taken up. | draft |
