@@ -17,8 +17,8 @@ contract: "pt:catalog/contract/feedback-loop-closure"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product research repository."
 
 operations:
   - id: "pt:operation/feedback-loop-closure/propose-feedback-reply"

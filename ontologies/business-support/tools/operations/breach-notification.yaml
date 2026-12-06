@@ -18,7 +18,7 @@ mode: "ai-assisted"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: ""
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a security incident record."
 
 operations:
   - id: "bss:operation/breach-notification/hand-over-notification-assessment"

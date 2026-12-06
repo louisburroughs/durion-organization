@@ -12,7 +12,8 @@ contract: "bss:catalog/contract/analytics-data-use-guidance"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: not_decided
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
 
 operations:
   - id: "bss:operation/analytics-data-use-guidance/read-data-use-guidance"

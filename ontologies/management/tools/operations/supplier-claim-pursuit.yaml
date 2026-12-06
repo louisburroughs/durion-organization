@@ -12,7 +12,7 @@ mode: "ai-assisted"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "The provider is third-party in the graph; the operations describe the decision, the hand-over of direction to outside counsel and what comes back, not counsel's work."
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a disputes and claims matter register."
 
 operations:
   - id: "mgmt:operation/supplier-claim-pursuit/record-pursuit-decision"

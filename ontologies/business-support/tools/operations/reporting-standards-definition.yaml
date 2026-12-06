@@ -12,7 +12,8 @@ contract: "bss:catalog/contract/reporting-standards-definition"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: not_decided
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
 
 operations:
   - id: "bss:operation/reporting-standards-definition/propose-reporting-standard"

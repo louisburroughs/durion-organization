@@ -14,7 +14,7 @@ mode: "ai-assisted"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "A certification body carries out the audit; the operations describe the evidence Durion prepares, the hand-over of the audit and the hand-back of the body's outcome, not the body's work."
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an enterprise risk register application."
 
 operations:
   - id: "mgmt:operation/certification-and-external-audits/propose-audit-evidence"

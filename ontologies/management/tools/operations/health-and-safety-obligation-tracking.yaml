@@ -11,7 +11,8 @@ contract: "mgmt:catalog/contract/health-and-safety-obligation-tracking"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: not_decided
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a compliance obligations and filings application."
 
 operations:
   - id: "mgmt:operation/health-and-safety-obligation-tracking/notify-health-and-safety-obligations"
