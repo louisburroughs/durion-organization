@@ -1,0 +1,56 @@
+# id: pt:catalog/specification/secure-coding
+# status: draft
+# steward: TBD
+# capability: pt:capability/secure-coding
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; bss:catalog/policy/security-policies-published-once-for-every-team; bss:catalog/contract/security-policy-risk-to-product-engineering-security-policies; mgmt:catalog/contract/standards-to-product-engineering-approved-standards; pt:catalog/contract/incident-response
+# Roles are candidates from the Product Team graph. No security policy content, standard, time or threshold is stated because none is recorded.
+# The Product engineer's approval rests on the graph's candidate mode (AI-led and human-approved) and its reason.
+# Not specified because undecided: whether Security operations & incident response must confirm a hardening change;
+#          whether an interim exception to a security policy can be asked for; where hardening ends and Live
+#          product maintenance begins; how rated findings or vulnerability notices reach Product engineering.
+Feature: Secure coding
+  Building the product so that it meets the security policies and approved
+  standards it must accept.
+
+  # Graph mode reason: "Scanners enforce the rules as code and AI fixes findings; a role approves".
+  Scenario: A security change to the product stands only once the Product engineer has approved it
+    Given a change to the product has been drafted to meet a published security policy or to harden the product
+    And the Product engineer has not approved it
+    Then the product is unchanged by the draft
+    When the Product engineer approves the change
+    Then the change is passed to DevOps as a release
+
+  # bss policy security-policies-published-once-for-every-team, points 3 and 4; cross-domain contract, error row
+  # "The team relies on a draft that is not approved".
+  Scenario: The product is built to the published security policies as they are
+    Given Security policy & risk has published a security policy that applies to the product
+    When a change to the product is checked
+    Then it is checked against the published policy as published
+    And no version of the policy kept by the team is used
+    And a policy that is not yet approved is not treated as binding
+
+  # Product Team domain map, Decisions from review (exceptions to an approved standard); Product Team glossary, "Approved standard".
+  Scenario: A change that departs from an approved standard waits for Standards
+    Given a drafted security change departs from an approved standard
+    And Standards has not granted an exception
+    When the change is considered
+    Then it does not stand
+    And a request for an exception goes to Standards through Architecture and framework selection
+    And the team does not decide the exception itself
+
+  # Journey pt:journey/security-incident-product-side, stage 5; rows "SRE | Product engineering | fixes" and
+  # "Product engineering | DevOps | releases"; pt:catalog/contract/incident-response, output "Fixes needed during the incident".
+  Scenario: The product is hardened after a contained security incident and the hardening is deployed in DevOps
+    Given a security incident in the product has been contained
+    And Incident response has handed the fixes the incident calls for to Product engineering
+    When the Product engineer approves the hardening change
+    Then the change is passed to DevOps as a release
+    And Secure coding deploys nothing itself
+
+  # Error bss.not-found.no-security-policy-covers-question ("Take the question to the Security risk architect").
+  Scenario: A security question no published policy covers is not answered with an invented rule
+    Given a drafted change raises a security question
+    And no published security policy covers it
+    When the change is checked
+    Then no rule is assumed for it
+    And the question is taken to Security policy & risk

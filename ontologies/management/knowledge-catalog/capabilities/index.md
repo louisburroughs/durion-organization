@@ -18,6 +18,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Board membership changes](board-membership-changes.md) | Takes a change to the board's membership, adding or removing a board member, from nomination to the register of directors, and keeps the board's membership current. | draft |
 | [Board reporting](board-reporting.md) | Reports to the board of directors and advisors, including the corporate measures and audit and control findings, and brings back their oversight and approvals. | draft |
 | [Bonus payout](bonus-payout.md) | Pays the bonuses teams allocate from their profit participation. | draft |
+| [Brand usage rules](brand-usage-rules.md) | Sets and applies the rules for using the corporate brand, leaving product brands to their Product Teams. | draft |
 | [Break-glass access custody](break-glass-access-custody.md) | Holding emergency access to critical accounts that one person or one team otherwise controls, and using it to recover them when the holder is unavailable. | draft |
 | [Budget spend tracking](budget-spend-tracking.md) | Following the Management Team's spending against its operating budget and adjusting plans when it drifts. | draft |
 | [Business model development](business-model-development.md) | Develops the corporate business model and revises it from feedback on how it works in practice. | draft |
