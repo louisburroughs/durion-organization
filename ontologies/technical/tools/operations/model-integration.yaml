@@ -1,0 +1,247 @@
+# Tool design for the capability "Model integration". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/model-integration, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/model-integration-provision, stages 1 and 4, and the capability contract only.
+# Kept visible: no operation here runs an integration in production, decides which data may be sent
+# to a provider, grants access, opens a provider account, requires a team to adopt anything or tells
+# teams of a model change. No provider or model is named anywhere in this file.
+
+id: "tech:tools/operations/model-integration"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/model-integration"
+contract: "tech:catalog/contract/model-integration"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/model-integration/request-provider-sandbox-access"
+    purpose: "Ask Identity & access management for access to a selected AI model provider for the Technical Team's tools-development sandbox."
+    kind: command
+    when_to_use: >-
+      Use it after a provider and model are selected and before the integration is built, on the
+      recorded "access requests" link with Business Support. An AI agent may draft the request; it
+      goes out only once the Agent tooling engineer has approved it.
+    when_not_to_use: >-
+      It grants nothing: access is granted in Identity & access management. It opens no provider
+      account and makes no contract. Do not use it for access to production or to a product's
+      environment.
+    inputs:
+      - fact: "The selected provider and model"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The request for sandbox access to the provider"
+        to: "bss:subdomain/identity-access-management"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2]
+    errors:
+      - "tech.not-ready.provider-and-model-not-selected"
+      - "tech.undecided.model-provider-account-holder-not-decided"
+      - "tech.declined.outside-model-integration"
+    permission: "tech:permission/model-integration/request-provider-sandbox-access"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/agent-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "That the request asks only for sandbox access to the selected provider, before it is sent."
+    open: true
+    open_note: "Contract open question 2: who holds the provider account and its contract. No cross-domain contract exists yet for the access requests row."
+
+  - id: "tech:operation/model-integration/propose-model-integration"
+    purpose: "Draft an integration with a selected AI model provider's model, and its anti-corruption layer, in a tools-development sandbox."
+    kind: command
+    when_to_use: >-
+      Use it when a model need is stated, a provider and model are selected and sandbox access has been
+      granted. An AI agent may write the integration and the anti-corruption layer. The draft is not
+      available to anyone until it is approved.
+    when_not_to_use: >-
+      Never couple to the provider's model without the anti-corruption layer. Do not build in production
+      or in a product's environment. Do not decide which data the integration may send to the provider.
+    inputs:
+      - fact: "The model need"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+        note: "From a Product Team the need has no context-map row (contract open question 7)."
+      - fact: "The selected provider and model"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+      - fact: "Sandbox access to the provider"
+        from: "bss:subdomain/identity-access-management"
+        personal_data: false
+        required: always
+      - fact: "The provider's models and APIs"
+        from: "external party: AI model providers"
+        personal_data: false
+        required: always
+        note: "Through the anti-corruption layer."
+      - fact: "The data classes that may be sent"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Business Support's policies decide and do not yet state them (contract open question 1)."
+    outputs:
+      - fact: "The drafted integration, awaiting approval"
+        to: "tech:role/agent-tooling-engineer"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "tech.not-ready.no-model-need-stated"
+      - "tech.not-ready.provider-and-model-not-selected"
+      - "tech.not-ready.provider-sandbox-access-not-granted"
+      - "tech.declined.model-access-without-anti-corruption-layer"
+      - "tech.declined.outside-model-integration"
+      - "tech.undecided.data-classes-for-model-provider-not-stated"
+      - "tech.undecided.model-need-from-product-team-no-link"
+      - "tech.provider-unavailable.model-provider-api-not-reachable"
+    permission: "tech:permission/model-integration/propose-model-integration"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/agent-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted integration and its anti-corruption layer, before anything is released or depended on."
+    open: true
+    open_note: "Contract open questions 1, 4 and 7: data classes, an unreachable provider, and a Product Team's need."
+
+  - id: "tech:operation/model-integration/approve-model-integration"
+    purpose: "Approve a drafted integration, so that it is available for release and registration."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Agent tooling engineer role has read the draft and agrees that it
+      reaches the provider only through the anti-corruption layer and was built in a tools-development
+      sandbox.
+    when_not_to_use: >-
+      Never called by an AI agent. It releases nothing into a product, requires no team to adopt, and
+      approves no data class as allowed to be sent.
+    inputs:
+      - fact: "The drafted integration, awaiting approval"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline of the draft"
+        from: "tech:role/agent-tooling-engineer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The model integration"
+        to: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "tech.not-found.model-integration-draft-not-found"
+      - "tech.undecided.model-integration-release-approval-split"
+    permission: "tech:permission/model-integration/approve-model-integration"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/agent-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "That the drafted integration is available for release and registration."
+    open: true
+    open_note: "Contract open questions 5 and 6: whether Component maintenance and release approves again, and the hand-over to Reusable frameworks & components has no context-map row."
+
+  - id: "tech:operation/model-integration/decline-model-integration"
+    purpose: "Decline a drafted integration, so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Agent tooling engineer role does not accept the draft.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no integration approved earlier and rejects no provider.
+    inputs:
+      - fact: "The drafted integration, awaiting approval"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline of the draft"
+        from: "tech:role/agent-tooling-engineer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That no integration stands"
+        to: "tech:role/agent-tooling-engineer"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [3]
+    errors:
+      - "tech.not-found.model-integration-draft-not-found"
+      - "tech.declined.model-integration-not-accepted"
+    permission: "tech:permission/model-integration/decline-model-integration"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/agent-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "That the drafted integration does not stand."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/model-integration/read-model-integration"
+    purpose: "Read an approved model integration and the provider and model it connects to."
+    kind: query
+    when_to_use: >-
+      Use it when the integration is to be released and registered, or when a provider changes or ends a
+      model and the integration it touches must be found.
+    when_not_to_use: >-
+      It never returns a draft as an integration. It is not a record of which teams depend on a model.
+    inputs:
+      - fact: "The selected provider and model"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The model integration"
+        to: "tech:role/agent-tooling-engineer"
+        personal_data: false
+    preconditions: []
+    guarantees: [3, 4]
+    errors:
+      - "tech.not-ready.model-integration-not-approved"
+      - "tech.not-found.model-integration-draft-not-found"
+    permission: "tech:permission/model-integration/read-model-integration"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+        - "tech:role/model-provider-watcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 6: no context-map row carries the integration to Reusable frameworks & components, so the Component maintainer is not a caller."
+
+open_questions:
+  - "No operation selects a provider and model: the criteria and the deciding role are open (contract open question 3)."
+  - "No event is emitted: no cross-domain contract exists for the access requests row with Identity & access management, nor any row to Reusable frameworks & components."
+  - "No operation records which teams depend on a model: no capability keeps that record (journey stage 6 gap)."
+  - "No operation takes the watch's provider change and end-of-support input: that belongs to tech:journey/model-change-notice, outside this design."
+  - "No review of the personal-data flags by Data Management & Security has been done; data a product sends through the integration may hold personal data once data classes are stated."

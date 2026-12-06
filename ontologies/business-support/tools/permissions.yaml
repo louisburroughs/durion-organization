@@ -376,6 +376,46 @@ permissions:
   ai_agent: with_person
   description: May record that the team's spending diverges from its budget and pass that on to work planning; it revises no plan and changes no budget.
   described: true
+- id: bss:permission/compliant-path-design/hand-over-path-question
+  capability: bss:capability/compliant-path-design
+  kind: command
+  operations:
+  - bss:operation/compliant-path-design/hand-over-path-question
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/compliant-path-design/record-path-advice
+  capability: bss:capability/compliant-path-design
+  kind: command
+  operations:
+  - bss:operation/compliant-path-design/record-path-advice
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/compliant-path-design/propose-compliant-alternatives
+  capability: bss:capability/compliant-path-design
+  kind: command
+  operations:
+  - bss:operation/compliant-path-design/propose-compliant-alternatives
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/compliant-path-design/read-compliant-alternatives
+  capability: bss:capability/compliant-path-design
+  kind: query
+  operations:
+  - bss:operation/compliant-path-design/read-compliant-alternatives
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/consensus-decision-making/request-team-decision
   capability: bss:capability/consensus-decision-making
   kind: command
@@ -836,6 +876,46 @@ permissions:
   ai_agent: with_person
   description: Lets the roles who apply security, privacy and retention controls read the approved classification of a body of data.
   described: true
+- id: bss:permission/data-loss-recovery-support/record-loss-establishment
+  capability: bss:capability/data-loss-recovery-support
+  kind: command
+  operations:
+  - bss:operation/data-loss-recovery-support/record-loss-establishment
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/data-loss-recovery-support/hand-over-security-cause
+  capability: bss:capability/data-loss-recovery-support
+  kind: command
+  operations:
+  - bss:operation/data-loss-recovery-support/hand-over-security-cause
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/data-loss-recovery-support/propose-actions-account
+  capability: bss:capability/data-loss-recovery-support
+  kind: command
+  operations:
+  - bss:operation/data-loss-recovery-support/propose-actions-account
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/data-loss-recovery-support/read-loss-record
+  capability: bss:capability/data-loss-recovery-support
+  kind: query
+  operations:
+  - bss:operation/data-loss-recovery-support/read-loss-record
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/data-protection-impact-checks/propose-privacy-check-result
   capability: bss:capability/data-protection-impact-checks
   kind: command
@@ -1386,6 +1466,46 @@ permissions:
   ai_agent: unattended
   description: See whether a person has an identity to which access can be granted, or whether it is retired.
   described: true
+- id: bss:permission/individual-management-coaching/record-coaching-request
+  capability: bss:capability/individual-management-coaching
+  kind: command
+  operations:
+  - bss:operation/individual-management-coaching/record-coaching-request
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/individual-management-coaching/propose-session-plan
+  capability: bss:capability/individual-management-coaching
+  kind: command
+  operations:
+  - bss:operation/individual-management-coaching/propose-session-plan
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/individual-management-coaching/record-coaching-given
+  capability: bss:capability/individual-management-coaching
+  kind: command
+  operations:
+  - bss:operation/individual-management-coaching/record-coaching-given
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/individual-management-coaching/read-coaching-status
+  capability: bss:capability/individual-management-coaching
+  kind: query
+  operations:
+  - bss:operation/individual-management-coaching/read-coaching-status
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/ip-assignment-preparation/hand-over-ip-assignment-instruction
   capability: bss:capability/ip-assignment-preparation
   kind: command
@@ -1536,6 +1656,66 @@ permissions:
   ai_agent: none
   description: Approve the lifting of a legal hold, which tells the holders that disposal is no longer suspended.
   described: true
+- id: bss:permission/legal-hold-requests/hand-over-hold-scope-question
+  capability: bss:capability/legal-hold-requests
+  kind: command
+  operations:
+  - bss:operation/legal-hold-requests/hand-over-hold-scope-question
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/legal-hold-requests/record-hold-scope-advice
+  capability: bss:capability/legal-hold-requests
+  kind: command
+  operations:
+  - bss:operation/legal-hold-requests/record-hold-scope-advice
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/legal-hold-requests/propose-hold-request
+  capability: bss:capability/legal-hold-requests
+  kind: command
+  operations:
+  - bss:operation/legal-hold-requests/propose-hold-request
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/legal-hold-requests/approve-hold-request
+  capability: bss:capability/legal-hold-requests
+  kind: command
+  operations:
+  - bss:operation/legal-hold-requests/approve-hold-request
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/legal-hold-requests/request-hold-lifting
+  capability: bss:capability/legal-hold-requests
+  kind: command
+  operations:
+  - bss:operation/legal-hold-requests/request-hold-lifting
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/legal-hold-requests/list-hold-requests
+  capability: bss:capability/legal-hold-requests
+  kind: query
+  operations:
+  - bss:operation/legal-hold-requests/list-hold-requests
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/legal-obligation-tracking/hand-over-obligation-change
   capability: bss:capability/legal-obligation-tracking
   kind: command
@@ -1646,6 +1826,56 @@ permissions:
   ai_agent: unattended
   description: Lets the holder read the approved market and competitor research methods; it shows no study and no finding about any competitor.
   described: true
+- id: bss:permission/marketing-method-library/propose-method-release
+  capability: bss:capability/marketing-method-library
+  kind: command
+  operations:
+  - bss:operation/marketing-method-library/propose-method-release
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/marketing-method-library/approve-method-release
+  capability: bss:capability/marketing-method-library
+  kind: command
+  operations:
+  - bss:operation/marketing-method-library/approve-method-release
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/marketing-method-library/read-published-method
+  capability: bss:capability/marketing-method-library
+  kind: query
+  operations:
+  - bss:operation/marketing-method-library/read-published-method
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/marketing-method-library/propose-review-outcome
+  capability: bss:capability/marketing-method-library
+  kind: command
+  operations:
+  - bss:operation/marketing-method-library/propose-review-outcome
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/marketing-method-library/approve-review-outcome
+  capability: bss:capability/marketing-method-library
+  kind: command
+  operations:
+  - bss:operation/marketing-method-library/approve-review-outcome
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/mediation-suitability-screening/record-kind-of-matter
   capability: bss:capability/mediation-suitability-screening
   kind: command
@@ -1996,6 +2226,36 @@ permissions:
   ai_agent: with_person
   description: Read the law firm's advice, in Durion's own terms, for a need that was briefed.
   described: true
+- id: bss:permission/personal-data-inventory/record-inventory-entry
+  capability: bss:capability/personal-data-inventory
+  kind: command
+  operations:
+  - bss:operation/personal-data-inventory/record-inventory-entry
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/personal-data-inventory/check-personal-data-involved
+  capability: bss:capability/personal-data-inventory
+  kind: query
+  operations:
+  - bss:operation/personal-data-inventory/check-personal-data-involved
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/personal-data-inventory/list-entries-for-review
+  capability: bss:capability/personal-data-inventory
+  kind: query
+  operations:
+  - bss:operation/personal-data-inventory/list-entries-for-review
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/preliminary-candidate-screening/propose-screening-result
   capability: bss:capability/preliminary-candidate-screening
   kind: command
@@ -2046,6 +2306,56 @@ permissions:
   ai_agent: none
   description: Lets a person confirm proposed pricing options so that they are given as advice; it sets no price and authorizes no product.
   described: true
+- id: bss:permission/privacy-request-handling/propose-inquiry-facts
+  capability: bss:capability/privacy-request-handling
+  kind: command
+  operations:
+  - bss:operation/privacy-request-handling/propose-inquiry-facts
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/privacy-request-handling/approve-inquiry-facts
+  capability: bss:capability/privacy-request-handling
+  kind: command
+  operations:
+  - bss:operation/privacy-request-handling/approve-inquiry-facts
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/privacy-request-handling/propose-request-response
+  capability: bss:capability/privacy-request-handling
+  kind: command
+  operations:
+  - bss:operation/privacy-request-handling/propose-request-response
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/privacy-request-handling/approve-request-response
+  capability: bss:capability/privacy-request-handling
+  kind: command
+  operations:
+  - bss:operation/privacy-request-handling/approve-request-response
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/privacy-request-handling/read-request-record
+  capability: bss:capability/privacy-request-handling
+  kind: query
+  operations:
+  - bss:operation/privacy-request-handling/read-request-record
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/privacy-requirements-publication/propose-privacy-requirements
   capability: bss:capability/privacy-requirements-publication
   kind: command
@@ -2226,6 +2536,46 @@ permissions:
   ai_agent: none
   description: May read what each member of the Business Support Team was allocated from the team's profit share for a period.
   described: true
+- id: bss:permission/progress-tracking/record-work-status
+  capability: bss:capability/progress-tracking
+  kind: command
+  operations:
+  - bss:operation/progress-tracking/record-work-status
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/progress-tracking/publish-team-progress
+  capability: bss:capability/progress-tracking
+  kind: command
+  operations:
+  - bss:operation/progress-tracking/publish-team-progress
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/progress-tracking/list-team-progress
+  capability: bss:capability/progress-tracking
+  kind: query
+  operations:
+  - bss:operation/progress-tracking/list-team-progress
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/progress-tracking/check-delivered-work
+  capability: bss:capability/progress-tracking
+  kind: query
+  operations:
+  - bss:operation/progress-tracking/check-delivered-work
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/purchase-requirements-definition/issue-purchase-requirements-drafts
   capability: bss:capability/purchase-requirements-definition
   kind: command
@@ -2256,6 +2606,56 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see the draft requirements and draft requests handed to teams, to review them afterwards or to improve the self-service templates; it changes nothing.
   described: true
+- id: bss:permission/quarterly-tmlu-review-facilitation/request-review-support
+  capability: bss:capability/quarterly-tmlu-review-facilitation
+  kind: command
+  operations:
+  - bss:operation/quarterly-tmlu-review-facilitation/request-review-support
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/quarterly-tmlu-review-facilitation/notify-review-due
+  capability: bss:capability/quarterly-tmlu-review-facilitation
+  kind: event
+  operations:
+  - bss:operation/quarterly-tmlu-review-facilitation/notify-review-due
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/quarterly-tmlu-review-facilitation/propose-review-agenda
+  capability: bss:capability/quarterly-tmlu-review-facilitation
+  kind: command
+  operations:
+  - bss:operation/quarterly-tmlu-review-facilitation/propose-review-agenda
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/quarterly-tmlu-review-facilitation/record-support-ended
+  capability: bss:capability/quarterly-tmlu-review-facilitation
+  kind: command
+  operations:
+  - bss:operation/quarterly-tmlu-review-facilitation/record-support-ended
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/quarterly-tmlu-review-facilitation/read-support-status
+  capability: bss:capability/quarterly-tmlu-review-facilitation
+  kind: query
+  operations:
+  - bss:operation/quarterly-tmlu-review-facilitation/read-support-status
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/quote-comparison/issue-quote-comparison
   capability: bss:capability/quote-comparison
   kind: command
@@ -2866,6 +3266,56 @@ permissions:
   ai_agent: with_person
   description: Lets the Security incident responder, the Privacy officer and the affected Product Team's site reliability engineer read a security incident's record, which may name people or accounts.
   described: true
+- id: bss:permission/security-policy-and-standards/propose-security-policy
+  capability: bss:capability/security-policy-and-standards
+  kind: command
+  operations:
+  - bss:operation/security-policy-and-standards/propose-security-policy
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/security-policy-and-standards/approve-security-policy
+  capability: bss:capability/security-policy-and-standards
+  kind: command
+  operations:
+  - bss:operation/security-policy-and-standards/approve-security-policy
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/security-policy-and-standards/publish-security-policy
+  capability: bss:capability/security-policy-and-standards
+  kind: command
+  operations:
+  - bss:operation/security-policy-and-standards/publish-security-policy
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/security-policy-and-standards/withdraw-security-policy
+  capability: bss:capability/security-policy-and-standards
+  kind: command
+  operations:
+  - bss:operation/security-policy-and-standards/withdraw-security-policy
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/security-policy-and-standards/read-security-policy
+  capability: bss:capability/security-policy-and-standards
+  kind: query
+  operations:
+  - bss:operation/security-policy-and-standards/read-security-policy
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/security-risk-assessment/propose-security-risk-assessment
   capability: bss:capability/security-risk-assessment
   kind: command
@@ -2896,6 +3346,66 @@ permissions:
   ai_agent: with_person
   description: 'Lets the holder read an approved security risk assessment: the risks, their ratings and the recommended treatment. Holds no personal data.'
   described: true
+- id: bss:permission/security-testing/propose-test-scope
+  capability: bss:capability/security-testing
+  kind: command
+  operations:
+  - bss:operation/security-testing/propose-test-scope
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/security-testing/approve-test-scope
+  capability: bss:capability/security-testing
+  kind: command
+  operations:
+  - bss:operation/security-testing/approve-test-scope
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/security-testing/hand-over-test-scope
+  capability: bss:capability/security-testing
+  kind: command
+  operations:
+  - bss:operation/security-testing/hand-over-test-scope
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/security-testing/record-test-findings
+  capability: bss:capability/security-testing
+  kind: command
+  operations:
+  - bss:operation/security-testing/record-test-findings
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/security-testing/approve-rated-findings
+  capability: bss:capability/security-testing
+  kind: command
+  operations:
+  - bss:operation/security-testing/approve-rated-findings
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/security-testing/read-rated-findings
+  capability: bss:capability/security-testing
+  kind: query
+  operations:
+  - bss:operation/security-testing/read-rated-findings
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/service-catalog-publication/propose-catalog-change
   capability: bss:capability/service-catalog-publication
   kind: command
@@ -2926,6 +3436,46 @@ permissions:
   ai_agent: unattended
   description: 'Read the published service catalog: which Business Support services exist and how to ask for each. Holds no personal data.'
   described: true
+- id: bss:permission/service-level-definition/propose-service-level
+  capability: bss:capability/service-level-definition
+  kind: command
+  operations:
+  - bss:operation/service-level-definition/propose-service-level
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/service-level-definition/record-service-level
+  capability: bss:capability/service-level-definition
+  kind: command
+  operations:
+  - bss:operation/service-level-definition/record-service-level
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/service-level-definition/publish-service-level
+  capability: bss:capability/service-level-definition
+  kind: command
+  operations:
+  - bss:operation/service-level-definition/publish-service-level
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/service-level-definition/read-service-levels
+  capability: bss:capability/service-level-definition
+  kind: query
+  operations:
+  - bss:operation/service-level-definition/read-service-levels
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: bss:permission/service-level-performance-reporting/issue-performance-report
   capability: bss:capability/service-level-performance-reporting
   kind: command

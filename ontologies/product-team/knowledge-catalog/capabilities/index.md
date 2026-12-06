@@ -44,9 +44,11 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Innovation sharing](innovation-sharing.md) | Hands locally discovered innovations to the Technical Team to generalize and reuse. | draft |
 | [Key dependency tracking](key-dependency-tracking.md) | Managing the team's own key-person dependency: identifying where the product's operation, knowledge or critical access rests with a single holder, and reducing those dependencies before they threaten support of the product. | draft |
 | [Lead generation](lead-generation.md) | Turns prospect interest into leads and hands them to sales. | draft |
+| [Live product maintenance](live-product-maintenance.md) | Keeping the released product healthy by fixing defects, applying patches and upgrading its dependencies. | draft |
 | [Long-absence cover](long-absence-cover.md) | Reallocating an absent member's responsibilities and planning cover when a member is away for a long period. | draft |
 | [Market and competitor analysis](market-and-competitor-analysis.md) | Studies the product's market, its size and competing or substitute products to inform positioning and pricing. | draft |
 | [Marketing effectiveness analysis](marketing-effectiveness-analysis.md) | Measures which positioning, materials and campaigns work and feeds the insights back to marketing. | draft |
+| [Marketing goal setting](marketing-goal-setting.md) | Sets the product's marketing goals and the measures they are judged by, per segment and channel, for the team to agree. | draft |
 | [Member departure handling](member-departure-handling.md) | Receiving a member's resignation and passing it to Employment & separation, and handling the team's side of the departure. | draft |
 | [Member exchange](member-exchange.md) | Arranging exchanges of members with other teams. | draft |
 | [Member removal from team](member-removal-from-team.md) | Removing a member from the team by the team's decision, which does not end their employment. | draft |
@@ -72,12 +74,15 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Product purchasing](product-purchasing.md) | Selecting and ordering goods and outside services for the product within the team's buying limits and budget. | draft |
 | [Product results reporting](product-results-reporting.md) | Reporting product results to the Management Team and taking in its portfolio decisions, funding and capacity. | draft |
 | [Product retirement execution](product-retirement-execution.md) | Carrying out a retirement the Management Team has decided: giving customers notice, returning or deleting their data, ending contracts and switching the product off. | draft |
+| [Production AI agent oversight](production-ai-agent-oversight.md) | Watching the product's AI agent in production, keeping a trail of its actions, and halting or restricting it when it acts wrongly. | draft |
 | [Production infrastructure operation](production-infrastructure-operation.md) | Running the product's production hosting and services, including its cloud and technology providers and access to them. | draft |
 | [Profit share allocation](profit-share-allocation.md) | Deciding how the team's share of net subscription profits is split between marketing, bonuses and R&D. | draft |
+| [Progress tracking](progress-tracking.md) | Tracking the progress of the team's planned work and coordinating it across members. | draft |
 | [Proposed ontology drafting](proposed-ontology-drafting.md) | Outlining the proposed ontology that a new product would start from. | draft |
 | [Purchase submission for payment](purchase-submission-for-payment.md) | Confirming what was received and passing the team's purchases to the Management Team's Payables to be paid. | draft |
 | [R&D fund allocation](r-d-fund-allocation.md) | Committing part of the team's profit share to research and development for the product. | draft |
 | [Recovery exercising](recovery-exercising.md) | Rehearsing the product's recovery from backup and from loss of service, and recording whether it met the approved requirements. | draft |
+| [Release deployment](release-deployment.md) | Deploying the product's releases to production. | draft |
 | [Reliability monitoring](reliability-monitoring.md) | Observing the running product and tracking its reliability against the team's own targets and the service levels promised to customers. | draft |
 | [Renewal management](renewal-management.md) | Preparing and carrying out customer renewals, including the renewal conversation and review with the customer. | draft |
 | [Responsibility allocation](responsibility-allocation.md) | Allocating the team's responsibilities among its members and surfacing gaps, overlaps and responsibilities held by one member only. | draft |
@@ -85,10 +90,13 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Revenue expectation forecasting](revenue-expectation-forecasting.md) | Turning prices, plans and subscription numbers into revenue expectations for the team budget. | draft |
 | [Roadmap item handoff](roadmap-item-handoff.md) | Turning agreed roadmap items into defined items the team can plan into work (graph description). | draft |
 | [Roadmap prioritization](roadmap-prioritization.md) | Deciding and ordering the improvements to the product within its existing scope, as a collective team decision informed by strategy, feedback and analysis. | draft |
+| [Sales target setting](sales-target-setting.md) | Sets the product's sales goals and the measures used to track them, for the team to agree. | draft |
 | [Service credit and refund decisions](service-credit-and-refund-decisions.md) | Deciding whether a customer receives a service credit or refund, within the team pricing limit, and passing the decision to central billing to issue. | draft |
+| [Shipped component inventory](shipped-component-inventory.md) | Recording which third-party and open-source components and versions the product ships, using the Technical Team's tooling. | draft |
 | [Strategic domain modeling](strategic-domain-modeling.md) | Modelling the product's domain and dividing it into subdomains, using the Technical Team's ontology methods and coaching. | draft |
 | [Subscription order handling](subscription-order-handling.md) | Takes and activates subscription orders and carries out changes to them, including upgrades, downgrades and cancellations, and ends the subscription when a customer is off-boarded. | draft |
 | [Succession case preparation](succession-case-preparation.md) | Setting out the team's situation and options for the Management Team's decision on splitting the team, recruiting successors or transferring the product, including telling it when the team can no longer run its product and needs cover... | draft |
+| [Support request handling](support-request-handling.md) | Receiving, triaging and answering customer support requests through to a recorded resolution. | draft |
 | [Team decision record](team-decision-record.md) | Keeping a record of the team's decisions, including those taken within limits set by the Management Team, so members can find and revisit them. | draft |
 | [Team rebuild cooperation](team-rebuild-cooperation.md) | Cooperating with the Management Team when the team's first members are formed, or a team that has lost most of its people is rebuilt, from its Product portfolio management, and taking membership back into the team's own hands afterwards. | draft |
 | [Team vendor exit planning](team-vendor-exit-planning.md) | Assessing how far the product depends on each of the team's own vendors and preparing how to replace one, including a second source and the return of data. | draft |

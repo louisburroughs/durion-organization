@@ -1,0 +1,106 @@
+---
+id: tech:catalog/capability/cross-team-migration-method
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/cross-team-migration-method]
+sources:
+  - ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation, Technology portability & migration methods; purpose "Practices and tooling, not execution"; Decisions from review "Does the Technical Team run a mandatory cross-team change, hold a shared vendor's contract, or operate a product whose team cannot?" and "Which Technical Team subdomain supplies the method and tooling for a mandatory change that every team must make by a fixed date?")
+  - ontologies/technical/domain-models/context-map.md (Management Team, "Technology portability & migration methods | The method for a mandatory change every team must make by a fixed date | Out to the team"; Product Teams, "Technology portability & migration methods | technology transfer support | Two-way")
+  - ontologies/management/domain-models/context-map.md (Other Durion teams, "Technical Team | Shared services management | The method for a mandatory change every team must make by a fixed date | Into the Management Team")
+  - ontologies/technical/domain-models/journey-map.md (Reselecting the vendor for a shared component, stage 5; Supplying the method for a mandatory cross-team change; Supplying tooling for a mandatory cross-team change, stage 2)
+  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability and roles; none agreed)
+  - mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management
+  - mgmt:catalog/contract/mandatory-cross-team-change-coordination
+  - tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+---
+
+# Cross-team migration method
+
+Supplying the method for a change that every team must make by a fixed date, such as moving off a shared technology or provider.
+
+## Where it sits
+
+Subdomain **Technology portability & migration methods**, in the Technical Team's **Experimentation & Innovation** domain: "Ways to transfer applications between technologies without losing their ontology. Also the method for a mandatory change that every team must make by a fixed date" (Technical domain map). The subdomain says where the responsibility sits; it does not act.
+
+Two recorded decisions place it:
+
+- "Which Technical Team subdomain supplies the method and tooling for a mandatory change that every team must make by a fixed date?" **Technology portability & migration methods supplies the method** and CI/CD practices & pipeline tooling supplies the tooling (Technical domain map, Decisions from review).
+- "Does the Technical Team run a mandatory cross-team change ...?" **No.** "The Management Team tracks the change (Shared services management), holds the contract (Procurement) and arranges cover. The Technical Team supplies the method and tooling and keeps selecting the vendor; it still runs nothing in production" (same table). The Management Team's draft policy restates it ([policy](../../../management/knowledge-catalog/policies/mandatory-cross-team-change-declared-in-shared-services-management.md), points 1 to 3).
+
+What crosses is recorded in both teams' context maps: "Technology portability & migration methods | The method for a mandatory change every team must make by a fixed date | Out to the team" (Technical) and "Technical Team | Shared services management | The method for a mandatory change every team must make by a fixed date | Into the Management Team" (Management). A cross-domain contract for that row is written with this entry.
+
+The graph also relates the capability to Shared services management ("declaration of the change as mandatory; tracking of it to the date"), the Product Team's Product engineering ("carrying out of the change in the product"), Component sourcing (build or buy) ("selection of the replacement vendor or component") and CI/CD practices & pipeline tooling ("source of the tooling for the mandatory change"). None of those three has a context-map row with this subdomain for a mandatory change (Open questions 3 to 5).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Portability method steward (`tech:role/portability-method-steward`).
+- **Contributing:** Model provider watcher (`tech:role/model-provider-watcher`): "Early notice of provider changes that may trigger a fixed-date change"; Innovation disseminator (`tech:role/innovation-disseminator`): "Adoption help for teams applying the method".
+- Named with it in `tech:journey/shared-vendor-reselection`, stage 5: the Shared services agreement owner (`mgmt:role/shared-services-agreement-owner`, Management Team) and the Pipeline tooling engineer (`tech:role/pipeline-tooling-engineer`).
+
+## How it is done
+
+Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "A method every team must follow by a fixed date carries high stakes and accountability; a person leads with AI help." Whether teams must follow the method is not settled (Open questions 1).
+
+## Starts when
+
+- The Management Team declares a change every team must make by a fixed date, such as leaving a shared technology or provider (`tech:journey/mandatory-change-method-supply`, trigger; `tech:journey/mandatory-change-tooling-supply`, stage 2).
+- In `tech:journey/shared-vendor-reselection`, stage 5, "Declaration and tracking of the mandatory change": the vendor of a shared component has been replaced (stages 2 to 4) and the change to the new vendor is declared mandatory, in the same stage.
+
+## Ends when
+
+*Proposed* boundary, drawn from the candidate journeys and not from a decision: the Portability method steward has decided the method for the declared change, and it is supplied to Shared services management for that change and its fixed date. Supporting teams that apply it sits in Technology transfer support and Adoption support (`tech:journey/mandatory-change-method-supply`, stage 7); capturing lessons sits in Portability pattern capture (stage 9).
+
+## Exceptions
+
+Settled by a recorded decision or a catalog rule:
+
+- **The Technical Team neither runs nor tracks the change.** It does no work of the change in any product; each Product Team does the work in its own product, and Shared services management declares and tracks it (Decisions from review; Management policy, points 1 to 3). The existing code `tech.declined.running-or-tracking-a-mandatory-change` applies.
+- **A method only for a declared change.** A change binds the teams only once a person has declared it (Management contract `mandatory-cross-team-change-coordination`, guarantee 1). A method is not supplied as the method for a mandatory change before the declaration (existing code `tech.not-ready.mandatory-change-not-declared`).
+- **The method is not the tooling and does not choose the vendor.** Tooling comes from CI/CD practices & pipeline tooling (decision); the replacement vendor is selected in Component sourcing and its contract held in Procurement ([policy](../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md)).
+- **The method sets no date.** The fixed date is stated with the declaration in Shared services management (Management contract, precondition 2).
+- **A person leads.** The method is decided by a person holding the Portability method steward role; a draft prepared with AI help is not supplied (graph mode reason; candidate).
+
+Not settled; each is an open question:
+
+- Whether teams must follow the method or may make the change their own way (Open questions 1).
+- Whether "every team" includes Business Support and the Technical Team (Open questions 2).
+- How the declaration reaches this subdomain, and how the method reaches the teams (Open questions 3 and 4).
+- Whether the method waits for the replacement vendor's selection, and whether it must be tried first (Open questions 5 and 6).
+
+## Rules it depends on
+
+- [A mandatory cross-team change is declared and tracked in Shared services management](../../../management/knowledge-catalog/policies/mandatory-cross-team-change-declared-in-shared-services-management.md) (Management Team, draft): point 2, the method from Technology portability & migration methods.
+- [A vendor every product depends on is selected in Component sourcing; its contract is held in Procurement](../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md) (Technical Team, draft).
+- "The only constraints a team must accept as they are: Management-approved standards, Business Support's security and privacy policies, and legal and financial obligations" (context-map design rules). How a mandatory change forced by a vendor's change fits that rule is the Management policy's own open question.
+- No law is stated here. Where a change is forced by a regulation, the regulation is an obligation Compliance publishes (Management policy, Classification).
+
+## Used by
+
+- `tech:journey/shared-vendor-reselection`, "Reselecting the vendor for a shared component", stage 5, Declaration and tracking of the mandatory change. The specification and contract are written for this journey.
+- Also, in the graphs: `tech:journey/mandatory-change-method-supply` (stages 3 and 5), `tech:journey/mandatory-change-tooling-supply` (stage 2), `tech:journey/mandatory-change-work-planning` (stage 2) and `mgmt:journey/mandatory-cross-team-change` (stage 3).
+
+## Specification
+
+[`../specifications/cross-team-migration-method.feature`](../specifications/cross-team-migration-method.feature)
+
+## Contract
+
+[`../contracts/cross-team-migration-method.md`](../contracts/cross-team-migration-method.md) (draft), and the cross-domain contract for the row "The method for a mandatory change every team must make by a fixed date", written with this entry: [`../contracts/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change.md`](../contracts/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change.md) (draft).
+
+## Personal data
+
+None. A method describes how a change is made in a product; it names no person and holds no customer data.
+
+## Open questions
+
+1. **Must teams follow the method?** The graph's mode reason says "A method every team must follow by a fixed date"; the repository's context-map rule lists only approved standards, Business Support's security and privacy policies and legal and financial obligations as constraints a team must accept as they are, and the Technical domain map says only Standards-approved standards bind. The change binds once declared (Management contract, guarantee 1); whether the *method* binds, or each team may make the change its own way, is not recorded. Needs agreement from `mgmt-shared-operations` and `mgmt-strategy-governance`.
+2. **Every team or every Product Team.** The context-map rows say "every team"; the Management decision and glossary say "every Product Team" (Management policy, open question 3; error `mgmt.undecided.mandatory-change-team-scope`).
+3. **The declaration into the Technical Team.** The row to Shared services management runs one way, out of the Technical Team; no row carries the declared change and its fixed date back to Technology portability & migration methods (Management contract, open question 4).
+4. **The method to the teams.** Whether Shared services management passes the method on with the change, or the Technical Team publishes it to the teams itself (`tech:journey/mandatory-change-method-supply`, stage 5, "Publication of the method to every team", with Adoption documentation), is not recorded. The Product Team row "technology transfer support" is two-way but belongs to Technology transfer support. Needs agreement from `mgmt-shared-operations`.
+5. **Waiting for the replacement.** In this journey the replacement vendor is selected (stage 2) before the method (stage 5); no context-map row carries the selection from Component sourcing to this subdomain, and whether the method waits for it is not recorded. Needs agreement from `tech-architecture-standards`.
+6. **Tried before it is supplied.** `tech:journey/mandatory-change-method-supply` develops and tries the method (stage 3, with Technology transfer experiments) before publication; this journey has no trial stage. Whether a method must be tried first is not recorded.
+7. **Method and tooling together.** How this method and the tooling from CI/CD practices & pipeline tooling are matched, and whether the tooling waits for the method, is not recorded; no row links the two subdomains. Needs agreement from `tech-delivery-practices-tooling`.
+8. **Role question, parked:** who holds the Portability method steward role belongs in the Management domain map's open questions.

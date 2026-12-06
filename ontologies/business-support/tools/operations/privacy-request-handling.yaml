@@ -1,0 +1,274 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/privacy-request-handling, for one journey only:
+# notifying a personal data breach (bss:journey/personal-data-breach-notification, stage 6).
+#
+# Kept visible: in an authority's inquiry Compliance leads and is the single point of
+# contact; Privacy & data protection supplies facts and records to Compliance and answers
+# no authority. A request from Compliance or from a person is an input fact, not a command
+# anyone must approve. The Privacy officer approves each release or deletion.
+
+id: "bss:tools/operations/privacy-request-handling"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/privacy-request-handling"
+contract: "bss:catalog/contract/privacy-request-handling"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/privacy-request-handling/propose-inquiry-facts"
+    purpose: "Find and draft the facts and records Compliance has asked for about a privacy matter in an authority's inquiry."
+    kind: command
+    when_to_use: >-
+      Use it when Compliance, leading a data protection authority's inquiry, has asked
+      Privacy & data protection for facts and records, for example after a breach notice.
+      Nothing goes anywhere until the Privacy officer approves the draft.
+    when_not_to_use: >-
+      Do not use it to answer the authority: Compliance is the single point of contact.
+      It produces no company record called for by the inquiry; that is Records production.
+    inputs:
+      - fact: "The request for facts and records about a privacy matter"
+        from: "mgmt:role/compliance-officer"
+        personal_data: true
+        required: always
+        note: "An input fact, not a request to be approved. No context-map row carries it (contract open question 2)."
+      - fact: "The breach record"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: conditional
+        note: "When the inquiry follows a breach."
+      - fact: "Where the data is held"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: always
+      - fact: "The retained records"
+        from: "bss:role/records-manager"
+        personal_data: true
+        required: conditional
+        note: "When retained records are needed."
+    outputs:
+      - fact: "The facts and records for the inquiry"
+        to: "bss:role/privacy-officer"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 3, 6]
+    errors:
+      - "bss.undecided.authority-follow-up-route"
+      - "bss.undecided.jurisdictions-involved-not-listed"
+      - "bss.not-permitted.privacy-inquiry-answered-through-compliance"
+    permission: "bss:permission/privacy-request-handling/propose-inquiry-facts"
+    callers:
+      roles:
+        - "bss:role/privacy-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/privacy-officer"
+      moment: before_effect
+      what_is_approved: "Exactly which facts and records go to Compliance, before anything is released."
+    open: true
+    open_note: "Whether follow-up questions after a breach notice are an inquiry led from Compliance is open (contract open question 1)."
+
+  - id: "bss:operation/privacy-request-handling/approve-inquiry-facts"
+    purpose: "Approve the drafted facts and records, so that they are supplied to Compliance and what was supplied is recorded."
+    kind: command
+    when_to_use: >-
+      Use it when the Privacy officer has reviewed the draft against what Compliance asked for.
+    when_not_to_use: >-
+      An AI agent never calls it. It sends nothing to an authority; Compliance responds.
+    inputs:
+      - fact: "The facts and records for the inquiry"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: true
+        required: always
+      - fact: "The Privacy officer's approval"
+        from: "bss:role/privacy-officer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The facts and records for the inquiry"
+        to: "mgmt:role/compliance-officer"
+        personal_data: true
+      - fact: "The record of what was done"
+        to: "bss:subdomain/privacy-data-protection"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2]
+    errors:
+      - "bss.declined.privacy-release-not-accepted"
+      - "bss.undecided.privacy-inquiry-facts-handover"
+      - "bss.not-permitted.privacy-inquiry-answered-through-compliance"
+    permission: "bss:permission/privacy-request-handling/approve-inquiry-facts"
+    callers:
+      roles:
+        - "bss:role/privacy-officer"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/privacy-officer"
+      moment: before_effect
+      what_is_approved: "Exactly which facts and records go to Compliance, before anything is released."
+    open: true
+    open_note: "No context-map row carries the facts to Compliance; what may go about a person is open (contract open questions 2 and 3)."
+
+  - id: "bss:operation/privacy-request-handling/propose-request-response"
+    purpose: "Find a person's data and draft the response to their request, with any correction or deletion its holders are to carry out."
+    kind: command
+    when_to_use: >-
+      Use it when a person has asked to see, correct, delete, move or stop the use of their
+      personal data. It checks for legal holds before proposing a deletion.
+    when_not_to_use: >-
+      It answers nobody and deletes nothing until the Privacy officer approves. Do not use it
+      for a request about data held for a business customer while routing is undecided.
+    inputs:
+      - fact: "A person's request"
+        from: "external party: individual"
+        personal_data: true
+        required: always
+        note: "Directly or through a customer; an input fact. Routing when Durion holds the data for a business customer is open (contract open question 5)."
+      - fact: "Where the data is held"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: always
+      - fact: "The retained records"
+        from: "bss:role/records-manager"
+        personal_data: true
+        required: conditional
+      - fact: "The legal hold status"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: conditional
+        note: "Before a deletion is proposed."
+      - fact: "The law that applies"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: open
+        note: "Jurisdictions are not recorded (contract open question 6)."
+    outputs:
+      - fact: "The response to the person"
+        to: "bss:role/privacy-officer"
+        personal_data: true
+      - fact: "The action asked of a holder"
+        to: "bss:role/privacy-officer"
+        personal_data: true
+    preconditions: [3, 4]
+    guarantees: [4, 5, 6]
+    errors:
+      - "bss.undecided.privacy-request-routing"
+      - "bss.undecided.jurisdictions-involved-not-listed"
+      - "bss.declined.records-under-legal-hold"
+    permission: "bss:permission/privacy-request-handling/propose-request-response"
+    callers:
+      roles:
+        - "bss:role/privacy-officer"
+        - "bss:role/data-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/privacy-officer"
+      moment: before_effect
+      what_is_approved: "The response to the person and any correction or deletion, before anything is released or deleted."
+    open: true
+    open_note: "Routing, identity verification and jurisdictions are open (contract open questions 5 and 6)."
+
+  - id: "bss:operation/privacy-request-handling/approve-request-response"
+    purpose: "Approve the drafted response, so that the person is answered, holders carry out any correction or deletion, and what was done is recorded."
+    kind: command
+    when_to_use: >-
+      Use it when the Privacy officer has reviewed the drafted response and the actions asked
+      of holders.
+    when_not_to_use: >-
+      An AI agent never calls it. It deletes nothing under a legal hold, and carries out no
+      action itself: whoever holds the data does.
+    inputs:
+      - fact: "The response to the person"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: true
+        required: always
+      - fact: "The Privacy officer's approval"
+        from: "bss:role/privacy-officer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The response to the person"
+        to: "external party: individual"
+        personal_data: true
+      - fact: "The action asked of a holder"
+        to: "open"
+        personal_data: true
+      - fact: "The record of what was done"
+        to: "bss:subdomain/privacy-data-protection"
+        personal_data: true
+    preconditions: [2, 3, 4]
+    guarantees: [2, 4, 5]
+    errors:
+      - "bss.declined.privacy-release-not-accepted"
+      - "bss.declined.records-under-legal-hold"
+      - "bss.undecided.privacy-request-action-route"
+    permission: "bss:permission/privacy-request-handling/approve-request-response"
+    callers:
+      roles:
+        - "bss:role/privacy-officer"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/privacy-officer"
+      moment: before_effect
+      what_is_approved: "The response to the person and any correction or deletion, before anything is released or deleted."
+    open: true
+    open_note: "No context-map row carries an action to holders in other teams (contract open question 7); what a person is told when a hold prevents deletion is open (9)."
+
+  - id: "bss:operation/privacy-request-handling/read-request-record"
+    purpose: "Read the record of what was supplied or answered for an inquiry or a person's request, and whether a draft still awaits approval."
+    kind: query
+    when_to_use: >-
+      Use it to find out what was supplied to Compliance for an inquiry, or what was answered
+      and done for a person's request.
+    when_not_to_use: >-
+      It changes nothing and returns no record to anyone outside Privacy & data protection.
+    inputs:
+      - fact: "The request for facts and records about a privacy matter"
+        from: "mgmt:role/compliance-officer"
+        personal_data: true
+        required: conditional
+        note: "Names the inquiry asked about."
+      - fact: "A person's request"
+        from: "external party: individual"
+        personal_data: true
+        required: conditional
+        note: "Names the request asked about."
+    outputs:
+      - fact: "The record of what was done"
+        to: "bss:role/privacy-officer"
+        personal_data: true
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "bss.not-found.no-privacy-request-recorded"
+      - "bss.not-ready.privacy-release-not-approved"
+    permission: "bss:permission/privacy-request-handling/read-request-record"
+    callers:
+      roles:
+        - "bss:role/privacy-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who else may read the record, what it holds and how long it is kept are open (contract open question 8)."
+
+events: []
+
+open_questions:
+  - "No event is defined: no cross-domain contract carries facts and records from Privacy & data protection to Compliance, and none exists for the Data protection authorities row."
+  - "Whether an authority's follow-up questions after a breach notice go through Compliance or are answered under the Data protection authorities row is a cross-team open question (contract open question 1); no operation answers an authority."
+  - "The secondary mode is deterministic; which steps it covers (for example the legal hold check) is not recorded."
+  - "Facts are marked as personal data where a request, records, a response or a record of what was done concern a person; not reviewed against a privacy requirement, none of which is written."

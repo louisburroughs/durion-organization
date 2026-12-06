@@ -1,0 +1,117 @@
+---
+id: mgmt:catalog/contract/emergency-declaration-and-coordination
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/emergency-declaration-and-coordination
+graph_nodes: [mgmt:capability/emergency-declaration-and-coordination]
+sources:
+  - mgmt:catalog/capability/emergency-declaration-and-coordination
+  - mgmt:catalog/specification/emergency-declaration-and-coordination
+  - mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk
+  - mgmt:catalog/policy/outside-communications-in-the-corporations-name
+  - mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
+  - mgmt:catalog/contract/insurance-programme-management
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/knowledge-graph/graph.yaml
+---
+
+# Emergency declaration and coordination: capability contract
+
+Promises the teams, Brand & corporate communications and Insurance programme management that an emergency is declared only by a person in the Management Team on a referral, is recorded in Enterprise risk and made known to those it concerns, that its binding decisions are recorded, and that a loss it brings which may be insured is made known to the Enterprise risk officer. Written for one journey: making an insurance claim (`mgmt:journey/insurance-claim`, stage 1); the declaration and coordination are covered because the notice rests on them. It states no law. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The emergency referral | That an incident crosses teams or cannot wait for consensus, and what is known of it | Product Teams (Consensus decisions & escalation), Business Support (Security operations & incident response), Technical Team (Consensus decisions & escalation), per the context-map rows; a Management domain (journey trigger; no agreed message, open question 6) | Open: may concern people affected or involved; held by the referring team (open question 8) | always, for a declaration |
+| The decision to declare, or not to declare | That a person has decided the incident is, or is not, a declared emergency | Open: who may declare (open question 1) | no | before a declaration |
+| A binding decision | What a person decides in coordinating the response, and which teams it binds | Open: who decides (open question 1); its scope is open (open question 4) | Open | during the emergency |
+| The corporate continuity plan | The plan as last approved | Enterprise risk (`mgmt:capability/corporate-continuity-planning`; same subdomain) | no | when the response uses it |
+| A loss or incident the emergency brought | That a loss or incident has occurred that may be covered by insurance | Continuity and emergency coordinator, from the coordination of the response | no: the loss, not the person | for the notice of a loss |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The declared emergency | That an emergency is declared, its scope as known, and that it is coordinated from Enterprise risk | Held in Enterprise risk; made known to the referring team and to Brand & corporate communications (cross-domain contracts below) | no |
+| The record that a referral was not declared | That the incident stays with the team below the level of a declared emergency | The referring team | no |
+| The record of binding decisions | Each binding decision and the teams it binds | Held in Enterprise risk; made known to the teams it binds | Open (as the input) |
+| Notice of a loss from the emergency | That a loss or incident that may be insured has occurred in a declared emergency | Enterprise risk officer, for Insurance programme management (same subdomain) | no |
+| The closure of the emergency | Open: how it is closed is not defined (open question 3) | Open | no |
+
+## Preconditions
+
+1. For a declaration, or a decision not to declare: an incident has been referred to the Management Team (journey trigger, `mgmt:journey/cross-team-emergency`; context-map rows; scenarios "A referred incident is declared an emergency and coordinated in Enterprise risk" and "A referred incident that is not declared an emergency stays with its team", Given).
+2. For a binding decision, a notice of a loss or a closure: an emergency is declared and recorded in Enterprise risk (scenarios "A loss from a declared emergency that may be insured is made known for the insurance programme" and "Binding decisions taken during a declared emergency are recorded with it", Given).
+
+## Guarantees
+
+1. An emergency is declared, or a referral is not declared, only by a person in the Management Team; no AI agent declares, declines or makes a binding decision ("A referred incident is declared an emergency and coordinated in Enterprise risk"; rests on the graph's candidate mode, human-only).
+2. A declared emergency is recorded in Enterprise risk, and the referring team and Brand & corporate communications are told of it ("A referred incident is declared an emergency and coordinated in Enterprise risk"; policy, points 1 and 2; context-map rows).
+3. A referral that is not declared leaves no declared emergency, and the incident stays with the team that handles it below that level ("A referred incident that is not declared an emergency stays with its team"; policy, point 3).
+4. A loss or incident from a declared emergency that may be insured is made known to the Enterprise risk officer; whether the insurer is notified is not decided here ("A loss from a declared emergency that may be insured is made known for the insurance programme"; `mgmt:catalog/contract/insurance-programme-management`, precondition 1 and guarantee 1).
+5. No outside message is approved here; what is said outside is coordinated and approved in Brand & corporate communications ("What Durion says outside during a declared emergency is approved in Brand & corporate communications"; `mgmt:catalog/policy/outside-communications-in-the-corporations-name`, point 3).
+6. Every binding decision taken during a declared emergency is recorded with it and made known to the teams it binds ("Binding decisions taken during a declared emergency are recorded with it"; outcome of the candidate journey `mgmt:journey/cross-team-emergency`).
+7. Nothing here directs the defence of a claim, uses emergency (break-glass) access, or notifies an insurer or a regulator: those sit in Disputes & claims, Workplace technology & support, Insurance programme management and Compliance. No scenario; it follows from `mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims` point 1, `mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk` point 5, and the journey stages that place notification elsewhere (`mgmt:journey/insurance-claim`, stage 2; `mgmt:journey/cross-team-emergency`, stage 5).
+
+## Error behaviour
+
+All codes are *new* unless marked, proposed in this run's notes and not yet in the Management Team's [`errors.md`](errors.md). No scenario covers the `undecided` ones; they stop and raise the open question.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A declaration is asked for with no referral | `mgmt.not-ready.emergency-referral-not-received` | Nothing is declared (precondition 1) | Has the incident referred by the team or subdomain that handles it |
+| Something is asked of an emergency that is not declared and recorded | `mgmt.not-found.declared-emergency-not-found` | Nothing is recorded or made known (precondition 2) | Checks which emergency is meant, or has the incident referred |
+| An AI agent, or no person, is to declare, decline or make a binding decision | `mgmt.not-permitted.emergency-decision-only-by-a-person` | Nothing is declared or decided (guarantee 1) | Brings the matter to a person in the Management Team |
+| A referred incident is not declared an emergency | `mgmt.declined.incident-not-declared-an-emergency` | No declared emergency exists; the incident stays with its team (guarantee 3) | The team keeps handling the incident below that level |
+| An outside message is to be approved here | `mgmt.not-permitted.outside-message-not-approved-in-enterprise-risk` | Nothing is approved (guarantee 5) | Takes it to Brand & corporate communications |
+| The defence of a claim is to be directed, or a settlement agreed, from here | `mgmt.not-permitted.defence-not-directed-from-enterprise-risk` (existing) | Nothing is directed or agreed (guarantee 7) | Takes it to Disputes & claims |
+| It must be known whether the incident crosses teams or cannot wait for consensus | `mgmt.undecided.emergency-declaration-criteria` | Nothing is declared on an assumed criterion | Stops and raises the open question (entry, open question 2) |
+| It must be known who may declare, or make a binding decision | `mgmt.undecided.emergency-declaring-authority` | Nothing is declared or decided | Stops and raises the open question (entry, open question 1) |
+| A binding decision would reach into what a team decides for itself | `mgmt.undecided.emergency-binding-decision-scope` | Nothing is recorded as binding | Stops and raises the open question (entry, open question 4) |
+| The emergency is to be closed and returned to the teams | `mgmt.undecided.emergency-closure` | The emergency stays declared | Stops and raises the open question (entry, open question 3) |
+| It must be known what a notice of a loss from the emergency holds | `mgmt.undecided.emergency-loss-notice-content` | The notice is given as known; nothing is added on an assumption | Stops and raises the open question (entry, open question 5) |
+| A Management domain refers an incident | `mgmt.undecided.emergency-referral-route-not-agreed` | The referral is kept as given, not treated as received over an agreed link | Stops and raises the open question (entry, open question 6) |
+| Facts about a person are to be recorded with the emergency | `mgmt.undecided.personal-data-in-emergency-record` | Open | Stops and raises the open question (entry, open question 8) |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk`: guarantees 2, 3 and 7 (points 1, 2, 3 and 5) and their errors.
+- `mgmt:catalog/policy/outside-communications-in-the-corporations-name`: guarantee 5 and its `not-permitted` error (point 3).
+- `mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims`: guarantee 7 and the existing `not-permitted` error (point 1).
+- Guarantee 1 rests on the graph's mode (candidate), not on a catalog rule. Guarantee 6 rests on a candidate journey's outcome.
+- No external constraint is enforced: no law on emergencies or on notifying regulators, insurers or customers is in the RAG.
+
+## Related capabilities
+
+Edges inside `mgmt:journey/insurance-claim`, and only what the sources show.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Emergency declaration and coordination | triggers | Insurance programme management (`mgmt:capability/insurance-programme-management`) | The notice of a loss from a declared emergency makes that contract's precondition 1 true, so that the Enterprise risk officer decides on notifying the insurer (guarantee 4; stage 1 to stage 2; graph role edge "insurer notification during the emergency") |
+
+Not reported as edges: Lawsuit and claim intake and Financial fraud investigation share stage 1, but each is another source of notice to Enterprise risk, not work that runs alongside this one; no source orders or joins them.
+
+## Links
+
+- Capability entry: [`../capabilities/emergency-declaration-and-coordination.md`](../capabilities/emergency-declaration-and-coordination.md)
+- Specification: [`../specifications/emergency-declaration-and-coordination.feature`](../specifications/emergency-declaration-and-coordination.feature)
+- Rules: [`../policies/cross-team-emergencies-declared-in-enterprise-risk.md`](../policies/cross-team-emergencies-declared-in-enterprise-risk.md), [`../policies/outside-communications-in-the-corporations-name.md`](../policies/outside-communications-in-the-corporations-name.md), [`../policies/disputes-and-claims-handled-in-disputes-claims.md`](../policies/disputes-and-claims-handled-in-disputes-claims.md)
+- Decisions: Management domain map, Decisions from review, "Who declares and coordinates an emergency that crosses teams or cannot wait for consensus, and makes the binding decisions?" and "Which Management subdomain declares and coordinates an emergency?"
+- Cross-domain contracts it relies on: [`enterprise-risk-to-brand-corporate-communications-declared-emergencies`](enterprise-risk-to-brand-corporate-communications-declared-emergencies.md), [`enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination`](enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination.md), [`enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination`](enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination.md), [`enterprise-risk-to-tech-consensus-decisions-escalation-emergency-declaration-and-coordination`](enterprise-risk-to-tech-consensus-decisions-escalation-emergency-declaration-and-coordination.md) (all written in this run). The notice of a loss stays inside Enterprise risk; no cross-domain contract is needed.
+
+## Open questions
+
+1. Who may declare and make binding decisions (entry, open question 1).
+2. The criteria for declaring (entry, open question 2).
+3. How the emergency is closed and returned to the teams (entry, open question 3). No operation closes it until this is set.
+4. What the binding decisions may cover (entry, open question 4).
+5. What a notice of a loss must hold (entry, open question 5).
+6. A referral from a Management domain has no agreed message (entry, open question 6).
+7. Personal data in the emergency record (entry, open question 8).
+8. Guarantee 7 has no scenario; guarantee 1 rests on a candidate mode and guarantee 6 on a candidate journey outcome.

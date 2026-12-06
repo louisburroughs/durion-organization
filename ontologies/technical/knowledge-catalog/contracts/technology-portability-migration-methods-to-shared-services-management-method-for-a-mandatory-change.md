@@ -1,0 +1,88 @@
+---
+id: tech:catalog/contract/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: tech:subdomain/technology-portability-migration-methods
+  to: mgmt:subdomain/shared-services-management
+  carries: "The method for a mandatory change every team must make by a fixed date"
+  maps: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
+graph_nodes: [tech:subdomain/technology-portability-migration-methods, mgmt:subdomain/shared-services-management]
+sources: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, tech:catalog/capability/cross-team-migration-method, tech:catalog/specification/cross-team-migration-method, tech:catalog/contract/cross-team-migration-method, mgmt:catalog/contract/mandatory-cross-team-change-coordination, mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management]
+---
+
+# Technology portability & migration methods to Shared services management, the method for a mandatory change: cross-domain contract
+
+Promises the Management Team that the method it receives for a mandatory change was decided by a person in the Technical Team's Technology portability & migration methods, for a change Shared services management has declared, and leaves declaring, dating and tracking the change to Shared services management and the work to each team.
+
+## Context-map link realized
+
+- Technical Team context map, section 4, Management Team: "Technology portability & migration methods | The method for a mandatory change every team must make by a fixed date | Out to the team" (`ontologies/technical/domain-models/context-map.md`).
+- Management Team context map, Other Durion teams: "Technical Team | Shared services management | The method for a mandatory change every team must make by a fixed date | Into the Management Team" (`ontologies/management/domain-models/context-map.md`).
+
+The two maps word what crosses identically. The Management map names the Technical Team and no subdomain; the sending subdomain is taken from the Technical map.
+
+## Owner
+
+Technology portability & migration methods (Technical Team, Experimentation & Innovation) owns the meaning of the method. Shared services management (Management Team, Shared Operations) is its customer and owns what follows: declaring the change, its fixed date and tracking it to that date (Management policy, point 1). (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+
+Source capability: `tech:capability/cross-team-migration-method`. Receiving capability: `mgmt:capability/mandatory-cross-team-change-coordination` (its contract's input "The method for the change", "after declaration").
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| The method for the change | How each team makes the declared change in its own product | no | Once the change is declared and the Portability method steward has decided the method (capability contract, preconditions 1 and 2) |
+| That no method has been supplied yet | That nothing has been supplied for a declared change | no | On asking |
+
+## Required
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+| The declared mandatory change and its fixed date | That a change is mandatory, what it is and by when | no | Before the method is supplied. Open: the row runs one way, out of the Technical Team; no row carries the declaration to it (open question 1) |
+
+## Permitted interactions
+
+Kind of interface: an **agreed message** from the Technical Team to the Management Team. It is not an approval gate in either direction: no source has Shared services management approve the method, and the method is not an approval of any team's plan (Management contract, guarantee 4).
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| Technology portability & migration methods | Supply the method for a declared change once the Portability method steward has decided it; say whether a method has been supplied | Declare the change, set or move its date, track it, run it or do its work in a product (Technical domain map, Decisions from review; Management policy, points 1 to 3); select the replacement vendor (`tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement`); supply the tooling (CI/CD practices & pipeline tooling) |
+| Shared services management (Management Team) | Receive the method; ask whether a method has been supplied | Make the method itself (Management contract, guarantee 6) |
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| Mandatory cross-team change | Management Team and Technical Team | Both glossaries hold it, in different words: the Management entry says "every Product Team", the Technical entry "every team". Which is meant is open (open question 3) |
+| Fixed date (of a mandatory change) | Management Team and Technical Team | Both glossaries hold it; the Management entry says "every Product Team" |
+| Method for a mandatory change | Technical Team | Proposed term; in this run's notes |
+
+## Error behaviour
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| A method is asked for a change that has not been declared or dated | `tech.not-ready.mandatory-change-not-declared` | Declares the change with its fixed date; the method follows |
+| A method is expected and the Portability method steward has not decided it | `tech.not-ready.migration-method-not-decided` | Waits, or asks when it will be supplied |
+| A method is asked for and none has been supplied | `tech.not-found.migration-method-not-found` | Asks which change is meant, or waits |
+| The Technical Team is asked through this link to run, track or do the work of the change | `tech.declined.running-or-tracking-a-mandatory-change` | Tracks the change itself; each team does the work |
+| It is needed whether teams must follow the method | `tech.undecided.migration-method-binding-on-teams` | Either side stops and raises the open question |
+| It is needed whether the change reaches Business Support or the Technical Team | `mgmt.undecided.mandatory-change-team-scope` | Either side stops and raises the open question |
+
+## Links
+
+- Capability contracts on each side: [`cross-team-migration-method.md`](cross-team-migration-method.md); Management Team: [`mandatory-cross-team-change-coordination`](../../../management/knowledge-catalog/contracts/mandatory-cross-team-change-coordination.md).
+- Specifications: [`../specifications/cross-team-migration-method.feature`](../specifications/cross-team-migration-method.feature)
+- Rules: [`mandatory-cross-team-change-declared-in-shared-services-management`](../../../management/knowledge-catalog/policies/mandatory-cross-team-change-declared-in-shared-services-management.md); [`../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md`](../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md)
+- Decisions: Technical domain map, Decisions from review, "Does the Technical Team run a mandatory cross-team change ...?" and "Which Technical Team subdomain supplies the method and tooling ...?"; Management domain map, Decisions from review, "Who runs a change that every Product Team must make by a fixed date?"
+
+## Open questions
+
+1. No row carries the declared change and its date from Shared services management to the Technical Team; the Management contract records the same gap (its open question 4).
+2. How the method reaches the teams that must make the change: passed on by Shared services management, or published by the Technical Team (`tech:journey/mandatory-change-method-supply`, stage 5).
+3. "Every team" (both context maps) or "every Product Team" (Management decision and glossary).
+4. Whether teams must follow the method, or only make the change by the date (capability entry, open question 1).
+5. Needs agreement from `mgmt-shared-operations`: the Management side is stated only as its context map and its contract of Mandatory cross-team change coordination state it.

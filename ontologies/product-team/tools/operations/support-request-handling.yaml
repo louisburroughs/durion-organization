@@ -1,0 +1,266 @@
+# Tool design for the capability "Support request handling". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/support-request-handling, to the
+# template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: AI answers within set limits and a person takes escalated,
+# disputed or sensitive cases; Customer support never decides whether a breach
+# is notified; in a declared emergency only the approved message is delivered
+# as the emergency message. Telling customers of a breach is open.
+
+id: "pt:tools/operations/support-request-handling"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/support-request-handling"
+contract: "pt:catalog/contract/support-request-handling"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/support-request-handling/record-request"
+    purpose: "Take in a customer's support request from a support channel and triage it."
+    kind: command
+    when_to_use: >-
+      Use it whenever a customer raises a support request through a support channel.
+    when_not_to_use: >-
+      It answers nothing and decides nothing about a breach.
+      A request about an individual's personal data is not triaged as an ordinary request while its routing is open.
+    inputs:
+      - fact: "The support request"
+        from: "external party: customers"
+        personal_data: true
+        required: always
+        note: "Through an anti-corruption layer (context map, section 3, support requests)."
+    outputs:
+      - fact: "The recorded resolution"
+        to: "pt:subdomain/customer-support"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "pt.undecided.privacy-request-routing-from-support"
+    permission: "pt:permission/support-request-handling/record-request"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/support-specialist"
+      moment: after_effect
+      what_is_approved: "The triage of the request, looked at afterwards; which requests are sampled is open."
+    open: true
+    open_note: "Routing of requests about an individual's personal data and what is kept about a request are open (contract open questions 5 and 6)."
+
+  - id: "pt:operation/support-request-handling/record-resolution"
+    purpose: "Answer the customer or guide it to a resolution from the published language, record the resolution and pass on its questions and complaints."
+    kind: command
+    when_to_use: >-
+      Use it to answer a triaged request within the set limits for AI and record how it was resolved.
+      Questions and complaints it raised go on to Customer feedback & discovery.
+    when_not_to_use: >-
+      Do not use it for an escalated, disputed or sensitive case; hand that to a person.
+      It never rests an answer on unapproved material as a rule, never decides whether a breach is notified and never gives a breach notice.
+    inputs:
+      - fact: "The support request"
+        from: "pt:subdomain/customer-support"
+        personal_data: true
+        required: always
+      - fact: "The published language"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+      - fact: "Reusable answers and help content"
+        from: "pt:role/education-content-author"
+        personal_data: false
+        required: conditional
+        note: "When there are any."
+    outputs:
+      - fact: "The answer or guided resolution"
+        to: "external party: customers"
+        personal_data: true
+      - fact: "The recorded resolution"
+        to: "pt:subdomain/customer-support"
+        personal_data: true
+      - fact: "Questions and complaints"
+        to: "pt:subdomain/customer-feedback-discovery"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 6]
+    errors:
+      - "pt.not-found.published-language-entry-not-found"
+      - "pt.not-permitted.breach-notification-decision-sits-in-privacy"
+      - "pt.undecided.support-case-limits-for-ai"
+    permission: "pt:permission/support-request-handling/record-resolution"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/support-specialist"
+      moment: after_effect
+      what_is_approved: "Answers given and resolutions recorded, sampled afterwards; the sampling is open."
+    open: true
+    open_note: "The set limits for AI and what makes a case sensitive are not recorded (contract open question 4)."
+
+  - id: "pt:operation/support-request-handling/hand-over-case"
+    purpose: "Hand an escalated, disputed or sensitive case, or one outside the set limits, to the Support specialist."
+    kind: command
+    when_to_use: >-
+      Use it when a case is escalated, disputed or sensitive, when the published language does not hold what the answer needs, or when it is unclear whether the case is within the limits for AI.
+    when_not_to_use: >-
+      It resolves nothing by itself; the person takes the case and records its resolution.
+    inputs:
+      - fact: "The support request"
+        from: "pt:subdomain/customer-support"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "A case taken by a person"
+        to: "pt:role/support-specialist"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "pt.not-found.support-request-not-found"
+    permission: "pt:permission/support-request-handling/hand-over-case"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/support-specialist"
+      moment: after_effect
+      what_is_approved: "That the case was handed to a person; the person takes it."
+    open: true
+    open_note: "What makes a case escalated, disputed or sensitive is not recorded (contract open question 4)."
+
+  - id: "pt:operation/support-request-handling/issue-emergency-message"
+    purpose: "Deliver to the team's own customers the outside message Brand & corporate communications approved in a declared emergency."
+    kind: command
+    when_to_use: >-
+      Use it only in a declared emergency, once the approved outside message for the team's customers has reached Customer support.
+    when_not_to_use: >-
+      Outside a declared emergency the team's messages to its own customers are its own and do not go through this operation.
+      It never delivers an unapproved or adapted text as the emergency message.
+    inputs:
+      - fact: "The approved outside message"
+        from: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved outside message, delivered"
+        to: "external party: customers"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [5]
+    errors:
+      - "mgmt.not-ready.emergency-not-declared"
+      - "mgmt.not-ready.communication-not-approved"
+      - "mgmt.undecided.emergency-message-adaptation"
+    permission: "pt:permission/support-request-handling/issue-emergency-message"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/support-specialist"
+      moment: after_effect
+      what_is_approved: "That the approved message was delivered to the team's customers as approved."
+    open: true
+    open_note: "Whether the team may adapt the approved message, and whether delivery is confirmed back, are open (contract open question 7; Management cross-domain contract, open questions 1 and 3)."
+
+  - id: "pt:operation/support-request-handling/issue-breach-notice"
+    purpose: "Tell a customer whose data a breach involves what the Privacy officer has decided it is to be told."
+    kind: command
+    when_to_use: >-
+      Reserved for stage 3 of Notifying a personal data breach, once the Privacy officer has recorded a decision to notify and the route to customers is decided.
+    when_not_to_use: >-
+      Never use it to decide whether a breach is notified, or before the Privacy officer's decision is recorded.
+      Do not use it while the route to customers, or who notifies under the customer's contract, is undecided.
+    inputs:
+      - fact: "The notification decision and any notice for customers"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: true
+        required: open
+        note: "No context-map row carries it to the Product Team (contract open question 2)."
+      - fact: "Who notifies under the customer's contract"
+        from: "open"
+        personal_data: false
+        required: open
+    outputs:
+      - fact: "The answer or guided resolution"
+        to: "external party: customers"
+        personal_data: true
+    preconditions: [4]
+    guarantees: [4]
+    errors:
+      - "bss.not-ready.notification-decision-not-recorded"
+      - "bss.undecided.notifying-party-under-contract"
+      - "pt.undecided.breach-notice-route-to-customers"
+      - "pt.not-permitted.breach-notification-decision-sits-in-privacy"
+    permission: "pt:permission/support-request-handling/issue-breach-notice"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+        - "pt:role/customer-success-partner"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/support-specialist"
+      moment: after_effect
+      what_is_approved: "That the notice given was the one decided; whether a breach notice may go out unattended at all is open."
+    open: true
+    open_note: "Whether customers are told through Customer support or Customer success & accounts, how the decision reaches the Product Team, who notifies the individuals and who approves a notice outside a declared emergency are open (contract open questions 1 to 3)."
+
+  - id: "pt:operation/support-request-handling/list-requests"
+    purpose: "List support requests and their recorded resolutions, by customer, period or state."
+    kind: query
+    when_to_use: >-
+      Use it to find a request or its resolution, or to see the requests a customer has raised.
+    when_not_to_use: >-
+      It changes nothing and decides nothing.
+    inputs:
+      - fact: "The recorded resolution"
+        from: "pt:subdomain/customer-support"
+        personal_data: true
+        required: always
+        note: "Which customer, period or state is asked about."
+    outputs:
+      - fact: "The recorded resolution"
+        to: "pt:role/support-specialist"
+        personal_data: true
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "pt.not-found.support-request-not-found"
+    permission: "pt:permission/support-request-handling/list-requests"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+        - "pt:role/customer-success-partner"
+        - "pt:role/education-content-author"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Who may read support records and for how long they are kept are open (contract open question 6)."
+
+open_questions:
+  - "The mode forces every command to run unattended with review after the effect; whether a breach notice to a customer may go out that way is not decided (contract open questions 1 to 3)."
+  - "The personal-data flags are set to true because requests and resolutions name a customer contact; not reviewed by Data Management & Security."
+  - "No events are declared: no cross-domain contract exists for the rows Customer support emits on (reported incidents to SRE), and no row carries a breach notice from Privacy & data protection."
+  - "The Customer success partner and the Education content author read support records on the journeys' evidence; the graph gives the Customer success partner no edge to this capability."

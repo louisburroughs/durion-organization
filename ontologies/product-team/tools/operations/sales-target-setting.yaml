@@ -1,0 +1,153 @@
+# Tool design for the capability "Sales target setting". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/sales-target-setting, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a draft is not the team's targets until the team has agreed it by
+# consensus; Business Support sets no target; no modelled scenario is a target.
+
+id: "pt:tools/operations/sales-target-setting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/sales-target-setting"
+contract: "pt:catalog/contract/sales-target-setting"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/sales-target-setting/propose-sales-targets"
+    purpose: "Record a draft of the sales targets and the measures used to track them, for the team to agree."
+    kind: command
+    when_to_use: >-
+      Use it when the Account executive has drafted the sales targets, with scenarios and measures modelled by an AI agent if wanted.
+      The draft is marked as one the team has not agreed.
+    when_not_to_use: >-
+      Never use it with no person present.
+      It does not make the targets the team's, and a draft is never used in the revenue expectation.
+      Do not use it to ask Business Support to set the targets; it supplies the method only.
+    inputs:
+      - fact: "Baselines (commercial)"
+        from: "pt:subdomain/business-analytics"
+        personal_data: false
+        required: open
+        note: "Whether baselines are a condition is not recorded."
+      - fact: "The method for choosing goals, measures and targets, and common metric definitions"
+        from: "bss:subdomain/business-analytics-methods-training"
+        personal_data: false
+        required: conditional
+        note: "When the team uses it; whether metric definitions must be used is open (contract open question 2)."
+      - fact: "Modelled scenarios and proposed measures"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "Modelled by AI for the Account executive to choose from."
+    outputs:
+      - fact: "The draft of the sales targets"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 4, 5]
+    errors:
+      - "pt.undecided.commercial-goal-period-undefined"
+      - "pt.undecided.goal-measure-definitions-undefined"
+      - "pt.undecided.sales-targets-by-named-customer"
+    permission: "pt:permission/sales-target-setting/propose-sales-targets"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+        - "pt:role/business-analyst"
+        - "pt:role/team-finance-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Period, measures and targets by named customer are open (contract open questions 1, 2 and 6)."
+
+  - id: "pt:operation/sales-target-setting/publish-agreed-sales-targets"
+    purpose: "Make the sales targets and measures the team has agreed by consensus stand as the team's sales targets."
+    kind: command
+    when_to_use: >-
+      Use it once the team has reached consensus on a recorded draft.
+    when_not_to_use: >-
+      Never use it for a draft the team has not agreed, or on a vote or a tie-breaker.
+      Never use it with no person present.
+      It sends nothing to Team budget & P&L: no context-map row carries the targets there.
+    inputs:
+      - fact: "The draft of the sales targets"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: false
+        required: always
+      - fact: "The team's consensus decision on the draft"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The team's sales targets"
+        to: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+      - fact: "The team's sales targets"
+        to: "pt:subdomain/business-analytics"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 3]
+    errors:
+      - "pt.not-ready.sales-targets-not-drafted"
+      - "pt.declined.consensus-not-reached"
+      - "pt.declined.vote-or-tie-breaker"
+      - "pt.undecided.decision-revisiting"
+      - "pt.undecided.sales-targets-handover-to-budget-not-agreed"
+    permission: "pt:permission/sales-target-setting/publish-agreed-sales-targets"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Changing agreed targets and their way to the budget are open (contract open questions 3 and 4)."
+
+  - id: "pt:operation/sales-target-setting/read-sales-targets"
+    purpose: "Read the team's sales targets and their measures, or a draft marked as a draft."
+    kind: query
+    when_to_use: >-
+      Use it when forecasting the revenue expectation, reporting commercial results or analysing channels against the targets.
+    when_not_to_use: >-
+      It changes nothing and never gives a draft as the team's targets.
+    inputs:
+      - fact: "Which sales targets are asked about"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The sales targets and their measures, and whether the team has agreed them"
+        to: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.sales-targets-not-found"
+      - "pt.not-ready.sales-targets-not-agreed"
+    permission: "pt:permission/sales-target-setting/read-sales-targets"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+        - "pt:role/business-analyst"
+        - "pt:role/pricing-steward"
+        - "pt:role/team-finance-steward"
+        - "pt:role/product-marketer"
+        - "pt:role/consensus-facilitator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row carries the targets to Team budget & P&L or the draft to Consensus decisions & escalation (contract open questions 4 and the notes)."
+  - "The Team finance steward reads the targets for the budget inside the team; whether that read is the hand-over to Team budget & P&L is open."
+  - "The personal-data flags assume targets name no customer; not reviewed by Data Management & Security."

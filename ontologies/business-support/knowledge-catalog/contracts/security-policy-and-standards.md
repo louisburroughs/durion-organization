@@ -1,0 +1,94 @@
+---
+id: bss:catalog/contract/security-policy-and-standards
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: bss:capability/security-policy-and-standards
+graph_nodes: [bss:capability/security-policy-and-standards]
+sources: [bss:catalog/capability/security-policy-and-standards, bss:catalog/specification/security-policy-and-standards, bss:catalog/policy/security-policies-published-once-for-every-team, bss:catalog/policy/access-follows-access-policy, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, mgmt:catalog/policy/workplace-technology-within-security-and-access-policies, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md]
+---
+
+# Security policy and standards: capability contract
+
+Promises every team, including the Technical Team, approved security policies and standards, published once, with help to meet them; and promises the other subdomains of Data Management & Security the policies they enforce and apply. It sits in Security policy & risk. It writes and publishes policy; it removes no data, disposes of nothing, grants no access and handles no incident.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The need for a policy or a change | What shows a policy is needed or out of date: a risk assessment, an incident lesson, a new obligation or a team request | Security policy & risk (security risk assessment); Security operations & incident response (post-incident review; same domain). Open: no context-map row carries a new obligation from Legal, or a request from a team, to Security policy & risk (open question 1) | no | always |
+| Operational input to the access-control policy | What granting and reviewing access shows about the access policy | Access administrator, Identity & access management (graph; same domain) | no | when an access policy is drafted or changed |
+| The affected teams' views | What the teams a draft affects say about it | Open: how teams are consulted is not described (open question 3) | no | open |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The published security policy | A security policy or standard every team must meet, with its explanation | Product engineering (each Product Team) and Technical standards (Technical Team), by the "security policies" rows; Security operations & incident response, Identity & access management (access policies) and Vendor management advice (through vendor security requirements), inside Business Support. Open: Workplace technology & support, Management Team (no row; open question 2) | no |
+| Notice of a revision or retirement | That a published policy has been revised or retired, and what replaces it | The same as the published policy | no |
+| The record of the approval | That the policy was approved before publication | Security policy & risk | no |
+
+## Preconditions
+
+1. A need for a policy or a change has been identified (entry, Starts when). A team's request is an input fact, never something this capability approves.
+2. The draft has been approved by the role that approves security policies before it is published (scenario "A security policy is published for every team once it has been approved"). Open: which role signs off is not decided (entry, open question 3); the graph's owner, the Security risk architect, is the candidate.
+
+## Guarantees
+
+1. A published security policy is published once and applies to every team, including the Technical Team, as a constraint accepted as it is and with help to meet it (scenario "A security policy is published for every team once it has been approved"; `bss:catalog/policy/security-policies-published-once-for-every-team`).
+2. No draft is published or presented as a policy a team must meet until it has been approved (scenario "A draft policy that is not approved binds nobody").
+3. When a policy is revised or retired, teams are given the revised policy and not the earlier one, and a retired policy is no longer given as binding (scenario "A revised policy replaces the earlier one, and a retired policy no longer binds").
+4. The capability removes no data, disposes of no equipment, sets aside no legal hold and grants no access; removing company data from a device is done in Workplace technology & support within the published policy (scenario "Removing company data from a device to be disposed of follows the published policy and is done where the device is held"; `bss:catalog/policy/access-follows-access-policy`; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`).
+5. A published policy does not of itself become a Management-approved technical standard; incorporation into technical standards follows the Technical Team's proposal and the Management Team's approval (`bss:journey/security-policy-lifecycle`, stage 4). Open: whether a security standard binds before that (entry, open question 5).
+
+## Error behaviour
+
+Every code below is new and proposed in this run, unless marked existing.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A draft is to be published or relied on and it has not been approved | `bss.not-ready.security-policy-not-approved` | Nothing is published (guarantee 2) | Waits for the approval |
+| The approving role declines a draft | `bss.declined.security-policy-draft-not-accepted` | Nothing is published; the earlier policy, if any, stands | Revises the draft and proposes it again |
+| It must be known which role signs off a policy before publication | `bss.undecided.security-policy-sign-off` | Open | Stops and raises the open question (entry, open question 3) |
+| A draft is to be published and it must be known how affected teams are consulted | `bss.undecided.security-policy-consultation` | Open | Stops and raises the open question (entry, open question 4) |
+| A team asks which policy covers a matter (for example removing company data from a device) and no published policy covers it | `bss.not-found.no-security-policy-covers-question` (existing) | No rule is stated that has not been published | Takes the need to the Security risk architect as a need for a policy |
+| A policy is to reach a team or subdomain that no context-map row links to Security policy & risk for it (the Management Team's Workplace technology & support) | `bss.undecided.security-policy-handover-message` | Open | Stops and raises the open question (entry, open question 1) |
+| A team asks for an interim exception to a published policy | `bss.undecided.security-policy-exception-route` | The policy stands as published (guarantee 1) | Stops and raises the open question; a shortfall is handled in Policy non-conformance handling (entry, open question 6) |
+| A policy is asked to remove data, dispose of equipment, set aside a legal hold or grant access | `bss.declined.security-policy-sets-rules-only` | Nothing is removed, disposed of, released or granted (guarantee 4) | Takes the action to Workplace technology & support, Records management & retention or Identity & access management |
+
+## Rules enforced
+
+- `bss:catalog/policy/security-policies-published-once-for-every-team`: guarantee 1.
+- `bss:catalog/policy/access-follows-access-policy`: guarantee 4 (access policies are written here; access is granted elsewhere).
+- `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: guarantee 4 (a policy sets aside no hold; the holder carries the rules out).
+- `mgmt:catalog/policy/workplace-technology-within-security-and-access-policies`: guarantee 4 (data removal is done in Workplace technology & support, within the policy).
+- Graph mode reason ("a role approves what every team must accept"; candidate): precondition 2 and guarantee 2. Not a catalog rule.
+
+## Related capabilities
+
+Only edges to capabilities of `mgmt:journey/device-lifecycle-and-disposal`.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `mgmt:capability/equipment-disposal` | requires | `bss:capability/security-policy-and-standards` | Company data is removed from equipment within the published security policies (graph edge "removal of company data from equipment disposed of there"; Management domain map, Workplace technology & support). No row carries the policy there (entry, open question 1) |
+| `bss:capability/security-policy-and-standards` | parallel_with | `bss:capability/legal-hold-handling` | Both at stage 5 (data removal); a hold is carried out by the holder whatever the policy says (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`) |
+
+## Links
+
+- Capability entry: [`../capabilities/security-policy-and-standards.md`](../capabilities/security-policy-and-standards.md)
+- Specification: [`../specifications/security-policy-and-standards.feature`](../specifications/security-policy-and-standards.feature)
+- Rules: [`../policies/security-policies-published-once-for-every-team.md`](../policies/security-policies-published-once-for-every-team.md), [`../policies/access-follows-access-policy.md`](../policies/access-follows-access-policy.md), [`../policies/retention-schedule-and-legal-holds-reach-everything.md`](../policies/retention-schedule-and-legal-holds-reach-everything.md), [`../../../management/knowledge-catalog/policies/workplace-technology-within-security-and-access-policies.md`](../../../management/knowledge-catalog/policies/workplace-technology-within-security-and-access-policies.md)
+- Decisions: Business Support domain map, Scope decisions, "Data management & security"; Management domain map, Decisions from review, "Who plans the company's internal (non-product) systems and disposes of old equipment?".
+- Cross-domain contracts it relies on: [`security-policy-risk-to-product-engineering-security-policies.md`](security-policy-risk-to-product-engineering-security-policies.md) and [`security-policy-risk-to-technical-standards-security-policies.md`](security-policy-risk-to-technical-standards-security-policies.md), written with this contract. None towards the Management Team: no row carries security policies there.
+
+## Open questions
+
+1. No context-map row carries a new obligation from Legal, or a team's request, to Security policy & risk (entry, Starts when).
+2. No context-map row carries the security policies to the Management Team's Workplace technology & support (entry, open question 1).
+3. Which role signs off a policy before publication (entry, open question 3).
+4. How affected teams are consulted before publication (entry, open question 4).
+5. Whether a security standard binds before it is incorporated into a technical standard the Management Team approves (entry, open question 5).
+6. Whether interim exceptions exist and who grants them (entry, open question 6).
+7. What a policy on removing company data from equipment says, and which laws it must meet: US federal and the states involved (not listed; e-waste rules vary by state), then Canada, federal and provincial. The RAG holds nothing on it (entry, open questions 2 and 8).

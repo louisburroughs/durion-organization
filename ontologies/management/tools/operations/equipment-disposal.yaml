@@ -1,0 +1,218 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/equipment-disposal"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/equipment-disposal"
+contract: "mgmt:catalog/contract/equipment-disposal"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/equipment-disposal/check-legal-hold"
+    purpose: "Find out whether a legal hold covers company data on a piece of equipment due to leave use."
+    kind: query
+    when_to_use: >-
+      Use it before any company data is removed from equipment that is to be taken out of use.
+    when_not_to_use: >-
+      It never places or lifts a hold and never reveals the matter behind one. Do not treat a missing
+      answer as "no hold".
+    inputs:
+      - fact: "The equipment to be taken out of use"
+        from: "mgmt:role/workplace-technology-planner"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Whether a legal hold covers company data on the equipment"
+        to: "mgmt:role/workplace-technology-administrator"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [4, 6]
+    errors:
+      - "mgmt.not-found.asset-not-in-register"
+      - "bss.undecided.legal-hold-notice-handover-message"
+    permission: "mgmt:permission/equipment-disposal/check-legal-hold"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries the hold check between Records management & retention and Workplace technology & support (contract open question 2)."
+
+  - id: "mgmt:operation/equipment-disposal/propose-disposal"
+    purpose: "Prepare the removal of company data and the disposal of a piece of equipment for a role holder to confirm."
+    kind: command
+    when_to_use: >-
+      Use it when equipment is due to leave use, is in the register and no legal hold covers its data.
+      It prepares the removal, the route (in-house or a vendor Procurement has arranged) and the record.
+    when_not_to_use: >-
+      Do not use it while a hold covers the data, and never to engage a vendor or buy anything.
+      It disposes of nothing by itself.
+    inputs:
+      - fact: "The equipment as the register holds it"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: false
+        required: always
+      - fact: "Whether a legal hold covers company data on the equipment"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: true
+        required: always
+      - fact: "The security policies data removal works within"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+        note: "Open: not in the repository (contract precondition 4)."
+      - fact: "The outside disposal vendor"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: conditional
+        note: "When an outside vendor is used."
+    outputs:
+      - fact: "The proposed data removal and disposal"
+        to: "mgmt:role/workplace-technology-administrator"
+        personal_data: false
+    preconditions: [1, 2, 3, 4, 5]
+    guarantees: [4, 5, 6]
+    errors:
+      - "bss.declined.records-under-legal-hold"
+      - "mgmt.undecided.security-and-access-policies-not-defined"
+      - "mgmt.undecided.retention-of-data-on-equipment"
+      - "mgmt.not-ready.disposal-vendor-not-arranged"
+      - "mgmt.undecided.equipment-disposal-rules-by-state"
+    permission: "mgmt:permission/equipment-disposal/propose-disposal"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/workplace-technology-administrator"
+      moment: before_effect
+      what_is_approved: "The proposed removal of company data and the route of disposal for the equipment."
+    open: true
+    open_note: "Whether a retention period must have passed for data on the equipment, the removal method and the state rules are open (contract open questions 1, 4 and 6)."
+
+  - id: "mgmt:operation/equipment-disposal/approve-data-removal"
+    purpose: "Confirm that company data has been removed from a piece of equipment."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the accountable role has checked that company data is removed.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not dispose of the equipment; that is confirmed separately.
+    inputs:
+      - fact: "The proposed data removal and disposal"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The confirmation that company data is removed"
+        to: "mgmt:subdomain/workplace-technology-support"
+        personal_data: false
+    preconditions: [3, 4]
+    guarantees: [2, 4]
+    errors:
+      - "mgmt.declined.data-removal-not-accepted"
+      - "bss.declined.records-under-legal-hold"
+    permission: "mgmt:permission/equipment-disposal/approve-data-removal"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/workplace-technology-administrator"
+      moment: before_effect
+      what_is_approved: "That company data has been removed from the equipment."
+    open: true
+    open_note: "What follows when the role holder does not accept the removal is open (contract open question 5)."
+
+  - id: "mgmt:operation/equipment-disposal/dispose-equipment"
+    purpose: "Take the equipment out of use, dispose of it by the confirmed route and record the disposal."
+    kind: command
+    when_to_use: >-
+      Use it once company data removal is confirmed and a role holder confirms the disposal itself.
+    when_not_to_use: >-
+      Never before the data removal is confirmed. It records nothing in the books and sets no
+      retention period.
+    inputs:
+      - fact: "The confirmation that company data is removed"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: false
+        required: always
+      - fact: "The outside disposal vendor"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: conditional
+        note: "When an outside vendor is used."
+    outputs:
+      - fact: "The disposal record"
+        to: "mgmt:subdomain/workplace-technology-support"
+        personal_data: false
+      - fact: "The report of the disposal for the books"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+    preconditions: [1, 2, 3, 5]
+    guarantees: [1, 2, 3, 5, 6]
+    errors:
+      - "mgmt.not-ready.data-removal-not-confirmed"
+      - "mgmt.provider-unavailable.disposal-vendor-not-delivering"
+      - "mgmt.undecided.asset-report-handover-not-agreed"
+      - "mgmt.undecided.asset-states-not-defined"
+    permission: "mgmt:permission/equipment-disposal/dispose-equipment"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/workplace-technology-administrator"
+      moment: before_effect
+      what_is_approved: "The disposal of the equipment by the confirmed route."
+    open: true
+    open_note: "No context-map row carries the report for the books (contract open question 3); the state the register shows after disposal is not defined."
+
+  - id: "mgmt:operation/equipment-disposal/read-disposal-record"
+    purpose: "Show that a piece of equipment was disposed of, when and by which route."
+    kind: query
+    when_to_use: >-
+      Use it when evidence of a disposal is asked for, for the register, an audit or Records management & retention.
+    when_not_to_use: >-
+      It states no disposal that is not recorded and shows nothing about the equipment's past holder.
+    inputs:
+      - fact: "The equipment to be taken out of use"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Evidence of disposal"
+        to: "bss:subdomain/records-management-retention"
+        personal_data: false
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "mgmt.not-found.asset-not-in-register"
+      - "bss.undecided.disposal-evidence-from-holder"
+    permission: "mgmt:permission/equipment-disposal/read-disposal-record"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-administrator"
+        - "bss:role/records-manager"
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What evidence goes to Records management & retention, and by what hand-over, is open (contract open question 2)."
+
+open_questions:
+  - "No context-map row carries the hold check, evidence of disposal or the report for the books, so no event is defined."
+  - "Whether data on equipment is subject to the retention schedule's periods (contract open question 1) could add a retention check operation."
+  - "Outside law on data removal and e-waste is not in the RAG (US federal and states involved, then Canada)."

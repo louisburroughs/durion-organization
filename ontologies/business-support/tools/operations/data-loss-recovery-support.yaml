@@ -1,0 +1,177 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/data-loss-recovery-support, for one journey:
+# preparing a team for the loss of a critical vendor (bss:journey/vendor-dependency-preparation, stage 4).
+#
+# Kept visible: no operation is designed for that stage, because what the capability does
+# there is not recorded. The operations below carry the capability as the sources settle it
+# (help with a non-breach customer data loss). The Product Team owns the loss, restores the
+# data and makes the report; a person takes part in every step.
+
+id: "bss:tools/operations/data-loss-recovery-support"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/data-loss-recovery-support"
+contract: "bss:catalog/contract/data-loss-recovery-support"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/data-loss-recovery-support/record-loss-establishment"
+    purpose: "Record, with the Product Team, what customer data was lost or corrupted, who owns it and the state to restore it to."
+    kind: command
+    when_to_use: >-
+      Use it when a Product Team has reported a non-breach loss of customer data and asked for
+      help, and the Data steward has worked out with the team what was lost, whose it is and
+      the state to restore. An agent may help reconstruct and draft in a session the Data
+      steward drives.
+    when_not_to_use: >-
+      It restores nothing and does not own the incident: both stay with the team's SRE. Do
+      not use it while a security cause is suspected or found.
+    inputs:
+      - fact: "The report of the loss"
+        from: "pt:role/site-reliability-engineer"
+        personal_data: false
+        required: always
+        note: "An input fact from the team over the row 'Help when customer data is lost or corrupted without a security breach'; whether it may name people is open."
+      - fact: "The confirmation of the cause"
+        from: "bss:role/security-incident-responder"
+        personal_data: false
+        required: always
+      - fact: "What the catalog records"
+        from: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+        required: conditional
+        note: "When the assets involved are catalogued."
+      - fact: "The Privacy officer's participation"
+        from: "bss:role/privacy-officer"
+        personal_data: false
+        required: conditional
+        note: "When personal data is involved."
+    outputs:
+      - fact: "What was lost, whose it is and the state to restore"
+        to: "pt:role/site-reliability-engineer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "bss.not-ready.data-loss-not-reported"
+      - "bss.declined.data-loss-restoration-stays-with-team"
+      - "bss.not-found.data-asset-not-in-catalog"
+    permission: "bss:permission/data-loss-recovery-support/record-loss-establishment"
+    callers:
+      roles:
+        - "bss:role/data-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What 'who owns it' means for customer data, and what starts the help, are open (contract open questions 3 and 4)."
+
+  - id: "bss:operation/data-loss-recovery-support/hand-over-security-cause"
+    purpose: "Pass the case to Security operations & incident response when a security incident is found behind the loss."
+    kind: command
+    when_to_use: >-
+      Use it when the Security incident responder confirms that a security incident lies
+      behind the loss.
+    when_not_to_use: >-
+      It investigates nothing. After it, the case is handled as a security incident, not here.
+    inputs:
+      - fact: "The confirmation of the cause"
+        from: "bss:role/security-incident-responder"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The case, when a security cause is found"
+        to: "bss:subdomain/security-operations-incident-response"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [4]
+    errors:
+      - "bss.withdrawn.data-loss-security-cause-found"
+    permission: "bss:permission/data-loss-recovery-support/hand-over-security-cause"
+    callers:
+      roles:
+        - "bss:role/data-steward"
+        - "bss:role/security-incident-responder"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "bss:operation/data-loss-recovery-support/propose-actions-account"
+    purpose: "Draft, with the Product Team, its account of the actions taken on the loss, for its report to the Management Team's Enterprise risk."
+    kind: command
+    when_to_use: >-
+      Use it once the loss has been handled and the team is preparing its report of the
+      actions taken.
+    when_not_to_use: >-
+      The report is the Product Team's; this drafts, it does not send. Do not send the draft
+      to Enterprise risk from here while no route is agreed.
+    inputs:
+      - fact: "What was lost, whose it is and the state to restore"
+        from: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The draft account of actions taken"
+        to: "pt:role/site-reliability-engineer"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [5]
+    errors:
+      - "bss.undecided.data-loss-account-route"
+    permission: "bss:permission/data-loss-recovery-support/propose-actions-account"
+    callers:
+      roles:
+        - "bss:role/data-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries the account to Enterprise risk (contract open question 2)."
+
+  - id: "bss:operation/data-loss-recovery-support/read-loss-record"
+    purpose: "Read what was established for a loss and whether a security cause moved the case."
+    kind: query
+    when_to_use: >-
+      Use it when the Data steward, the Privacy officer or the team's SRE needs what was
+      established for a loss.
+    when_not_to_use: >-
+      It changes nothing. It does not answer what the capability does when vendor data-return
+      terms are prepared, which is undecided.
+    inputs:
+      - fact: "The report of the loss"
+        from: "pt:role/site-reliability-engineer"
+        personal_data: false
+        required: always
+        note: "Names the loss asked about."
+    outputs:
+      - fact: "What was lost, whose it is and the state to restore"
+        to: "bss:role/data-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "bss.not-found.no-data-loss-recorded"
+      - "bss.undecided.data-loss-support-in-vendor-preparation"
+    permission: "bss:permission/data-loss-recovery-support/read-loss-record"
+    callers:
+      roles:
+        - "bss:role/data-steward"
+        - "bss:role/privacy-officer"
+        - "pt:role/site-reliability-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the record holds and how long it is kept are open (contract open question 7)."
+
+events: []
+
+open_questions:
+  - "No operation is designed for stage 4 of bss:journey/vendor-dependency-preparation ('Securing of exit and data-return terms'): what the capability does there is not recorded (contract open question 1)."
+  - "No event is defined: no cross-domain contract exists for the row 'Data governance & stewardship | Help when customer data is lost or corrupted without a security breach', and none carries the account to Enterprise risk."
+  - "Facts are marked as holding no personal data on the reading that losses are described by kind and owner, not by the data; to be reviewed with Privacy & data protection."

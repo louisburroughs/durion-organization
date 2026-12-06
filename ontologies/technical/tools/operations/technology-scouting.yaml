@@ -1,0 +1,161 @@
+# Tool design for the capability "Technology scouting". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/technology-scouting, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/agent-framework-recommendation, stage 1, and the capability contract only.
+# Kept visible: no operation here buys, licenses or agrees anything with a vendor or community,
+# recommends anything, or runs anything. The approval block is the Technology researcher's review
+# AFTER the effect; it must not be built as a step an entry waits on.
+
+id: "tech:tools/operations/technology-scouting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/technology-scouting"
+contract: "tech:catalog/contract/technology-scouting"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/technology-scouting/record-watch-list-entry"
+    purpose: "Put a technology, tool or method found within the scouting scope on the watch list, in Durion's own terms."
+    kind: command
+    when_to_use: >-
+      Use it when a new technology, tool or method is found in a source within the scouting scope,
+      including a tool a vendor or open-source community offers to evaluate. An AI agent may record it
+      with no person present; the Technology researcher reviews the watch list afterwards.
+    when_not_to_use: >-
+      Do not use it for an innovation a Product Team shares, which goes to Product Team innovation
+      intake, or for a source outside the scope. It buys, licenses, agrees, recommends and runs nothing.
+    inputs:
+      - fact: "The scouting scope"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Open: the scope and who sets it (contract open question 1)."
+      - fact: "A spotted technology, tool or method"
+        from: "external party: technology vendors & open-source communities"
+        personal_data: false
+        required: always
+        note: "Through the anti-corruption layer; vendor material is restated in Durion's own terms."
+      - fact: "A candidate agent framework or automation tool"
+        from: "tech:role/agent-tooling-engineer"
+        personal_data: false
+        required: conditional
+        note: "Open: no context-map row from AI & Agent Engineering (contract open question 3)."
+      - fact: "A signal of a new or changing AI model"
+        from: "tech:role/model-provider-watcher"
+        personal_data: false
+        required: conditional
+        note: "Open: no context-map row from Automation & agent tooling (contract open question 3)."
+    outputs:
+      - fact: "A watch-list entry"
+        to: "tech:role/technology-researcher"
+        personal_data: false
+      - fact: "A candidate topic for the research agenda"
+        to: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "tech.undecided.scouting-scope-not-set"
+      - "tech.provider-unavailable.scouting-source-not-readable"
+      - "tech.declined.outside-technology-scouting"
+      - "tech.undecided.scouting-candidate-handover-not-agreed"
+    permission: "tech:permission/technology-scouting/record-watch-list-entry"
+    callers:
+      roles:
+        - "tech:role/technology-researcher"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/technology-researcher"
+      moment: after_effect
+      what_is_approved: "That each entry recorded since the last review is within the scope and true to its source; never that the item is recommended."
+    open: true
+    open_note: "The scope is not set, and what follows a wrong entry found at review is open (contract open questions 1 and 2)."
+
+  - id: "tech:operation/technology-scouting/list-watch-list"
+    purpose: "List the watch-list entries, with those recorded since the last review."
+    kind: query
+    when_to_use: >-
+      Use it for the Technology researcher's review afterwards, or to collect candidate topics for the
+      research agenda.
+    when_not_to_use: >-
+      It changes nothing and ranks nothing: choosing what is investigated sits in Research agenda
+      setting. It is not a list of recommendations.
+    inputs:
+      - fact: "A watch-list entry"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A watch-list entry"
+        to: "tech:role/technology-researcher"
+        personal_data: false
+      - fact: "A candidate topic for the research agenda"
+        to: "tech:role/technology-researcher"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 4]
+    errors: []
+    permission: "tech:permission/technology-scouting/list-watch-list"
+    callers:
+      roles:
+        - "tech:role/technology-researcher"
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/technology-scouting/read-watch-list-entry"
+    purpose: "Read one watch-list entry: what was found, where, and whether it has been reviewed."
+    kind: query
+    when_to_use: >-
+      Use it before choosing an entry for the research agenda or putting a candidate forward for
+      vendor and licence assessment.
+    when_not_to_use: >-
+      It changes nothing. What it shows is not an assessment of the vendor or licence and not a
+      recommendation.
+    inputs:
+      - fact: "A watch-list entry"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A watch-list entry"
+        to: "tech:role/technology-researcher"
+        personal_data: false
+      - fact: "A candidate for vendor and licence assessment"
+        to: "open"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [4]
+    errors:
+      - "tech.not-found.watch-list-entry-not-found"
+      - "tech.undecided.scouting-candidate-handover-not-agreed"
+    permission: "tech:permission/technology-scouting/read-watch-list-entry"
+    callers:
+      roles:
+        - "tech:role/technology-researcher"
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How a candidate passes to Vendor and licence assessment has no context-map row (contract open question 3)."
+
+events: []
+
+open_questions:
+  - "No operation corrects or removes an entry after review: what the review may do is open (contract open question 2)."
+  - "No operation hands a candidate to Vendor and licence assessment: no context-map row links Technology research & experiments to Component sourcing (contract open question 3)."
+  - "No event: the only recorded link is with an external party; nothing crosses to another Durion domain on a recorded row."
+  - "Other journeys use this capability; those uses are outside this design."

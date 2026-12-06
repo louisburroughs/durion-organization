@@ -1,0 +1,218 @@
+# Tool design for the capability "Release deployment". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/release-deployment, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here approves a release, rolls one back, tracks a
+# mandatory change to its date or selects a vendor.
+
+id: "pt:tools/operations/release-deployment"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/release-deployment"
+contract: "pt:catalog/contract/release-deployment"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/release-deployment/check-release-ready"
+    purpose: "Check that a release exists, is approved for deployment and, for a mandatory change, that the change has been declared."
+    kind: query
+    when_to_use: >-
+      Use it before a deployment, including the switch-over of the product to
+      a replacement vendor's integration.
+    when_not_to_use: >-
+      It approves nothing; who approves a release is not recorded.
+    inputs:
+      - fact: "A release"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The release's approval"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Who approves a release is not recorded (contract open question 1)."
+      - fact: "The mandatory change and its date"
+        from: "pt:subdomain/project-management"
+        personal_data: false
+        required: conditional
+        note: "When the release carries a mandatory change."
+    outputs:
+      - fact: "Whether the release may be deployed"
+        to: "pt:role/delivery-engineer"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "pt.not-found.release-not-found"
+      - "pt.not-ready.release-not-approved-for-deployment"
+      - "pt.not-ready.mandatory-change-not-declared"
+      - "pt.undecided.release-approval-not-defined"
+    permission: "pt:permission/release-deployment/check-release-ready"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+        - "pt:role/product-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: who approves a release."
+
+  - id: "pt:operation/release-deployment/publish-release-to-production"
+    purpose: "Deploy an approved release to production through the team's pipeline."
+    kind: command
+    when_to_use: >-
+      Use it once the release is approved, and for a mandatory change once
+      the change is declared. The pipeline deploys it as code.
+    when_not_to_use: >-
+      Never for a release that is not approved. It does not roll back a
+      failed release; that is Release planning and rollback.
+    inputs:
+      - fact: "A release"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The pipeline tooling"
+        from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The release in production"
+        to: "pt:subdomain/devops"
+        personal_data: false
+      - fact: "The deployment record"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 4, 5]
+    errors:
+      - "pt.not-ready.release-not-approved-for-deployment"
+      - "pt.not-ready.mandatory-change-not-declared"
+      - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
+      - "pt.undecided.failed-deployment-state"
+      - "pt.undecided.mandatory-change-progress-handover"
+    permission: "pt:permission/release-deployment/publish-release-to-production"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 3 and 6: no row carries a mandatory change's progress from DevOps; the state of production after a failed deployment is not defined."
+
+  - id: "pt:operation/release-deployment/notify-deployment"
+    purpose: "Tell SRE that a deployment is under way or done, so production health is watched."
+    kind: event
+    when_to_use: >-
+      Emitted at the start and end of each deployment.
+    when_not_to_use: >-
+      It is not a report of delivery risk to the Management Team.
+    inputs:
+      - fact: "The deployment record"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Notice of the deployment"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: []
+    guarantees: [3]
+    errors: []
+    permission: "pt:permission/release-deployment/notify-deployment"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: unattended
+      on_behalf_of: not_applicable
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/release-deployment/issue-delivery-risk-report"
+    purpose: "Report the team's delivery risk to Enterprise risk."
+    kind: command
+    when_to_use: >-
+      Use it when the team's delivery carries a risk to report.
+    when_not_to_use: >-
+      It reports on no other team's delivery and asks Enterprise risk for no
+      approval.
+    inputs:
+      - fact: "The deployment record"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: open
+        note: "What delivery risk draws on is not defined."
+    outputs:
+      - fact: "Delivery risk"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+    preconditions: []
+    guarantees: []
+    errors:
+      - "pt.undecided.delivery-risk-content"
+    permission: "pt:permission/release-deployment/issue-delivery-risk-report"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2: what delivery risk is and when it is reported."
+
+  - id: "pt:operation/release-deployment/read-deployment-record"
+    purpose: "Read which releases were deployed, when, and with what result."
+    kind: query
+    when_to_use: >-
+      Use it to see what is running in production, or to show a mandatory
+      change was deployed in the product.
+    when_not_to_use: >-
+      It changes nothing.
+    inputs:
+      - fact: "The product or release asked about"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The deployment record"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "pt.not-found.release-not-found"
+    permission: "pt:permission/release-deployment/read-deployment-record"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+        - "pt:role/product-engineer"
+        - "pt:role/site-reliability-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "pt:event/release-deployment/delivery-risk-reported"
+    direction: emits
+    fact: "Delivery risk"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/devops-to-enterprise-risk-delivery-risk"
+    counterpart: "mgmt:subdomain/enterprise-risk"
+    operation: "pt:operation/release-deployment/issue-delivery-risk-report"
+
+open_questions:
+  - "Who approves a release for deployment is not recorded; the check reads an approval whose source is open (contract open question 1)."
+  - "No operation reports a mandatory change's progress: it goes back through Project management, and no row links DevOps with it (contract open question 3)."
+  - "What delivery risk is, and when it is reported, is not defined (contract open question 2)."

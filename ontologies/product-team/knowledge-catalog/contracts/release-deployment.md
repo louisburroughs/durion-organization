@@ -1,0 +1,107 @@
+---
+id: pt:catalog/contract/release-deployment
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/release-deployment
+graph_nodes: [pt:capability/release-deployment]
+sources:
+  - pt:catalog/capability/release-deployment
+  - pt:catalog/specification/release-deployment
+  - mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management
+  - tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Release deployment: capability contract
+
+Promises the Product Team, and the Management Team tracking a mandatory change, that only an approved release reaches production, that it is deployed by the team's own pipeline in its own product, and that SRE can watch production health while it does. Written for `tech:journey/shared-vendor-reselection`, stage 6 ("Switch-over in each product"); the capability's other journeys were read for inputs and triggers only. It sits in **DevOps** (`pt:subdomain/devops`). Draft of a candidate capability; all roles are candidates and the grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| A release | The changes to go to production, built and verified in the pipeline | Product engineering (row "Product engineering \| DevOps \| releases"); Product engineer | no | always |
+| The release's approval | That the release is approved for deployment | Open: who approves is not recorded (open question 1) | no | always |
+| The mandatory change and its date | That the Management Team has declared a change every Product Team must make by a fixed date, here a switch to a replacement vendor | Shared services management (Management Team), through Project management (row "Project management \| Mandatory cross-team changes and their dates from the Management Team; progress back") | no | when the release carries a mandatory change |
+| The pipeline tooling | The tooling the deployment runs on, including any tooling for a mandatory change | Technical Team (row "DevOps \| pipeline tooling, CI checks") | no | always |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The release in production | That the approved release is running in production | DevOps; the team | no |
+| The deployment record | Which release was deployed, when, and with what result | DevOps | no |
+| Notice of the deployment | That a deployment is under way or done, so production health is watched | SRE; Site reliability engineer (graph contributing edge; row "DevOps \| SRE \| operational signals") | no |
+| Delivery risk | The risk the team's delivery carries. Open: what it is (open question 2) | Enterprise risk (Management Team), through [`devops-to-enterprise-risk-delivery-risk`](devops-to-enterprise-risk-delivery-risk.md) | no |
+
+## Preconditions
+
+1. The release has been approved for deployment (scenarios "An approved release is deployed to production by the pipeline" and "A release that has not been approved is not deployed"; graph mode reason). Who approves is open.
+2. For a switch-over to a replacement vendor: the Management Team has declared the mandatory change and its date (scenario "The team switches its own product to a replacement vendor's integration"; `mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management`, point 1).
+
+## Guarantees
+
+1. An approved release is deployed to production by the pipeline and runs there (scenario "An approved release is deployed to production by the pipeline").
+2. A release not approved for deployment is not deployed; production runs as before (scenario "A release that has not been approved is not deployed").
+3. The Site reliability engineer is told of each deployment and can watch production health during and after it (scenario "An approved release is deployed to production by the pipeline").
+4. A switch-over to a replacement vendor is deployed by the team in its own product; the Technical Team deploys nothing in it (scenario "The team switches its own product to a replacement vendor's integration"; mandatory change policy, points 2 and 3; shared vendor policy, point 4).
+5. It does not roll a failed release back, track a mandatory change to its date or select a vendor (capability entry, Exceptions; no scenario).
+
+It promises nothing about who approves a release, what delivery risk is reported, or what happens when the date will be missed (open questions 1, 2 and 4).
+
+## Error behaviour
+
+New codes are proposed in the run's notes; those marked existing are defined.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| Deployment is asked for a release that has not been approved (precondition 1) | `pt.not-ready.release-not-approved-for-deployment` | Nothing is deployed (guarantee 2) | Have the release approved |
+| The release asked for does not exist | `pt.not-found.release-not-found` | Nothing is deployed | Check which release is meant |
+| A release is to carry a mandatory change and no change has been declared (precondition 2) | `pt.not-ready.mandatory-change-not-declared` | Nothing is deployed as a mandatory change | Wait for the Management Team's declaration, through Project management |
+| A cloud or technology provider the product runs on is unavailable | `pt.provider-unavailable.cloud-or-technology-provider-unavailable` (existing) | The release is not recorded as running | Try again; a failing product is handled as a product incident |
+| It must be said who approves a release, or how a higher-risk release is agreed | `pt.undecided.release-approval-not-defined` | Nothing is deployed on an assumed approval | Stop and raise the open question (open question 1) |
+| A deployment fails and it must be said what state production is left in | `pt.undecided.failed-deployment-state` | Open; roll-back is Release planning and rollback's | Take it to Release planning and rollback and raise the open question (open question 6) |
+| It must be said what delivery risk is reported, or when | `pt.undecided.delivery-risk-content` | Nothing is reported on an assumed content | Stop and raise the open question (open question 2) |
+| Progress of a mandatory change is to pass from DevOps to Project management and no context-map row carries it | `pt.undecided.mandatory-change-progress-handover` | The deployment record stands; nothing is reported on an unrecorded link | Stop and raise the open question (open question 3) |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management`: precondition 2 and guarantee 4 (the work is done by each Product Team in its own product; the Technical Team does not run it).
+- `tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement`: guarantees 4 and 5 (the Technical Team runs nothing in production; the vendor is not selected here).
+- Precondition 1 and guarantee 2 rest on the graph's mode reason, not on a catalog rule.
+
+## Related capabilities
+
+Edges within `tech:journey/shared-vendor-reselection` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/release-deployment` | requires | `mgmt:capability/mandatory-cross-team-change-coordination` | Precondition 2: a switch-over is deployed as a mandatory change only once it has been declared with its date |
+| `tech:capability/component-maintenance-and-release` | precedes | `pt:capability/release-deployment` | Stage 4 (integration to the new vendor's service) before stage 6. Mere order: no source makes the Technical Team's release a precondition |
+| `tech:capability/standard-billing-integration` | precedes | `pt:capability/release-deployment` | Stage 4 before stage 6. Mere order |
+
+## Links
+
+- Capability entry: [`../capabilities/release-deployment.md`](../capabilities/release-deployment.md)
+- Specification: [`../specifications/release-deployment.feature`](../specifications/release-deployment.feature)
+- Rules: [`mandatory-cross-team-change-declared-in-shared-services-management`](../../../management/knowledge-catalog/policies/mandatory-cross-team-change-declared-in-shared-services-management.md), [`shared-vendor-selected-in-component-sourcing-contract-held-in-procurement`](../../../technical/knowledge-catalog/policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md)
+- Decisions: Management and Technical domain maps, Decisions from review, "Who runs a change that every Product Team must make by a fixed date?" and "Does the Technical Team run a mandatory cross-team change, hold a shared vendor's contract, or operate a product whose team cannot?".
+- Cross-domain contracts it relies on: [`devops-to-enterprise-risk-delivery-risk`](devops-to-enterprise-risk-delivery-risk.md) (written in this run). None for the mandatory change: the row lands in Project management, and its contract would be the Management Team's to write.
+
+## Open questions
+
+Question 1 is for the steward; the rest are parked.
+
+1. Who approves a release for deployment, and how the team agrees a higher-risk release (gap, `pt:journey/production-release`, stage 1). Would change precondition 1 and add a scenario.
+2. What delivery risk is reported to Enterprise risk, and when (gap, same journey, stage 7).
+3. No context-map row links DevOps with Project management, which carries a mandatory change's progress back to the Management Team.
+4. What happens when the team will miss a mandatory change's date.
+5. Whether a mandatory change forced by a shared vendor's exit is a constraint the team must accept as it is (mandatory change policy, open question 4).
+6. What state production is left in after a failed deployment, before Release planning and rollback acts.

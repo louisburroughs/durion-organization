@@ -7,7 +7,9 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | Entry | Description | Status |
 | --- | --- | --- |
 | [Adoption documentation](adoption-documentation.feature) | 4 scenarios. | draft |
+| [Adoption support](adoption-support.feature) | 4 scenarios. | draft |
 | [Advancement and transfer reporting](advancement-and-transfer-reporting.feature) | 5 scenarios. | draft |
+| [Agent framework evaluation](agent-framework-evaluation.feature) | 5 scenarios. | draft |
 | [Billing service sourcing](billing-service-sourcing.feature) | 5 scenarios. | draft |
 | [Build-or-buy evaluation](build-or-buy-evaluation.feature) | 4 scenarios. | draft |
 | [Capability assessment](capability-assessment.feature) | 5 scenarios. | draft |
@@ -15,25 +17,30 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Component intake](component-intake.feature) | 5 scenarios. | draft |
 | [Component maintenance and release](component-maintenance-and-release.feature) | 5 scenarios. | draft |
 | [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.feature) | 5 scenarios. | draft |
+| [Cross-team migration method](cross-team-migration-method.feature) | 4 scenarios. | draft |
 | [Customer off-boarding automation tooling](customer-off-boarding-automation-tooling.feature) | 5 scenarios. | draft |
 | [Development planning](development-planning.feature) | 5 scenarios. | draft |
 | [Escalation to Management](escalation-to-management.feature) | 4 scenarios. | draft |
 | [Graduate intake](graduate-intake.feature) | 4 scenarios. | draft |
 | [Hiring within corporate procedures](hiring-within-corporate-procedures.feature) | 5 scenarios. | draft |
 | [Licence clearance record keeping](licence-clearance-record-keeping.feature) | 5 scenarios. | draft |
+| [Mandatory change tooling](mandatory-change-tooling.feature) | 5 scenarios. | draft |
 | [Member transfer handover](member-transfer-handover.feature) | 4 scenarios. | draft |
 | [Membership change handling](membership-change-handling.feature) | 4 scenarios. | draft |
 | [Mentor capacity monitoring](mentor-capacity-monitoring.feature) | 3 scenarios. | draft |
 | [Mentor matching](mentor-matching.feature) | 5 scenarios. | draft |
+| [Model integration](model-integration.feature) | 5 scenarios. | draft |
 | [Model provider watch](model-provider-watch.feature) | 4 scenarios. | draft |
 | [New-hire onboarding](new-hire-onboarding.feature) | 5 scenarios. | draft |
 | [Non-production isolation](non-production-isolation.feature) | 4 scenarios. | draft |
 | [Observability pattern adoption](observability-pattern-adoption.feature) | 4 scenarios. | draft |
+| [Practical experimentation](practical-experimentation.feature) | 4 scenarios. | draft |
 | [Product Team innovation intake](product-team-innovation-intake.feature) | 5 scenarios. | draft |
 | [Profit-share allocation](profit-share-allocation.feature) | 5 scenarios. | draft |
 | [Progress tracking](progress-tracking.feature) | 5 scenarios. | draft |
 | [Readiness review](readiness-review.feature) | 4 scenarios. | draft |
 | [Recommendation and adoption register](recommendation-and-adoption-register.feature) | 5 scenarios. | draft |
+| [Recommended component watch](recommended-component-watch.feature) | 4 scenarios. | draft |
 | [Research partnership coordination](research-partnership-coordination.feature) | 5 scenarios. | draft |
 | [Responsibility allocation](responsibility-allocation.feature) | 4 scenarios. | draft |
 | [Responsibility cover planning](responsibility-cover-planning.feature) | 4 scenarios. | draft |
@@ -44,6 +51,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Team work planning](team-work-planning.feature) | 5 scenarios. | draft |
 | [Technical risk reporting](technical-risk-reporting.feature) | 4 scenarios. | draft |
 | [Technical skills framework](technical-skills-framework.feature) | 5 scenarios. | draft |
+| [Technology scouting](technology-scouting.feature) | 4 scenarios. | draft |
 | [TMLU negotiation](tmlu-negotiation.feature) | 3 scenarios. | draft |
 | [TMLU record keeping](tmlu-record-keeping.feature) | 5 scenarios. | draft |
 | [TMLU review](tmlu-review.feature) | 4 scenarios. | draft |

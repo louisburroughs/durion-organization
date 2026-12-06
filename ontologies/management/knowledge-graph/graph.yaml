@@ -984,6 +984,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "AI can find who is available and able; asking people to step in and agreeing terms needs a person."
+    sources: ["mgmt:catalog/capability/product-cover-arrangement", "mgmt:catalog/contract/product-cover-arrangement"]
   - id: mgmt:capability/product-team-rebuilding
     type: Capability
     label: "Product Team rebuilding"
@@ -1062,6 +1063,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "In an emergency, facts are uncertain and stakes high, so a person coordinates and approves; AI drafts and tracks messages."
+    sources: ["mgmt:catalog/capability/emergency-communications-coordination", "mgmt:catalog/contract/emergency-communications-coordination"]
   - id: mgmt:capability/media-relations
     type: Capability
     label: "Media relations"
@@ -1178,6 +1180,7 @@ nodes:
       mode_reason: "Declaring an emergency and making binding decisions over teams needs an accountable person; AI can only support coordination and record-keeping."
 
   # Capabilities of Compliance
+    sources: ["mgmt:catalog/capability/emergency-declaration-and-coordination", "mgmt:catalog/contract/emergency-declaration-and-coordination"]
   - id: mgmt:capability/obligations-register-publication
     type: Capability
     label: "Obligations register publication"
@@ -1755,6 +1758,7 @@ nodes:
       mode: ai-led-human-approved
       provider: third-party
       mode_reason: "An outside tax firm prepares returns from the books; a role holder approves and may have to sign by law (jurisdiction to check)."
+    sources: ["mgmt:catalog/capability/tax-return-preparation", "mgmt:catalog/contract/tax-return-preparation"]
   - id: mgmt:capability/statutory-financial-filing
     type: Capability
     label: "Statutory financial filing"
@@ -1765,6 +1769,7 @@ nodes:
       mode: ai-led-human-approved
       provider: third-party
       mode_reason: "An outside firm that knows each jurisdiction's requirements prepares the filings; a role holder reviews and approves each."
+    sources: ["mgmt:catalog/capability/statutory-financial-filing", "mgmt:catalog/contract/statutory-financial-filing"]
   - id: mgmt:capability/tax-assessment-handling
     type: Capability
     label: "Tax assessment handling"
@@ -1830,6 +1835,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Once a standard is approved, publishing and versioning it follows fixed rules that code can carry out."
+    sources: ["mgmt:catalog/capability/standards-publication-and-versioning", "mgmt:catalog/contract/standards-publication-and-versioning"]
   - id: mgmt:capability/product-ontology-guideline-approval
     type: Capability
     label: "Product-ontology guideline approval"
@@ -1885,6 +1891,7 @@ nodes:
       mode_reason: "Intake and tracking can be coded, but deciding an exception weighs risk against a team's needs and needs a person's judgement."
 
   # Capabilities of Shared services management
+    sources: ["mgmt:catalog/capability/standards-exception-and-non-conformance-handling", "mgmt:catalog/contract/standards-exception-and-non-conformance-handling"]
   - id: mgmt:capability/service-agreement-management
     type: Capability
     label: "Service agreement management"
@@ -2038,6 +2045,7 @@ nodes:
       mode_reason: "Wiping and recording can be automated, but a role holder should confirm data removal and each disposal; may be required by law (jurisdiction to check)."
 
   # Capabilities of Procurement
+    sources: ["mgmt:catalog/capability/equipment-disposal", "mgmt:catalog/contract/equipment-disposal"]
   - id: mgmt:capability/corporate-purchasing
     type: Capability
     label: "Corporate purchasing"
@@ -12901,6 +12909,198 @@ nodes:
       status: draft
       glossary: mgmt:catalog/glossary
     sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:policy/cross-team-emergencies-declared-in-enterprise-risk
+    type: Rule
+    label: "Emergencies that cross teams are declared and coordinated in Enterprise risk"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk"]
+  - id: mgmt:policy/product-cover-arranged-case-by-case-in-portfolio
+    type: Rule
+    label: "Cover for a product whose team cannot run it is arranged case by case in Product portfolio management"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/product-cover-arranged-case-by-case-in-portfolio"]
+  - id: mgmt:specification/equipment-disposal
+    type: Document
+    label: "Equipment disposal (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/equipment-disposal"]
+  - id: mgmt:specification/product-cover-arrangement
+    type: Document
+    label: "Product cover arrangement (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/product-cover-arrangement"]
+  - id: mgmt:specification/statutory-financial-filing
+    type: Document
+    label: "Statutory financial filing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/statutory-financial-filing"]
+  - id: mgmt:specification/emergency-declaration-and-coordination
+    type: Document
+    label: "Emergency declaration and coordination (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/emergency-declaration-and-coordination"]
+  - id: mgmt:contract/emergency-declaration-and-coordination
+    type: Document
+    label: "Emergency declaration and coordination: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/emergency-declaration-and-coordination"]
+  - id: mgmt:contract/equipment-disposal
+    type: Document
+    label: "Equipment disposal: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/equipment-disposal"]
+  - id: mgmt:contract/product-cover-arrangement
+    type: Document
+    label: "Product cover arrangement: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/product-cover-arrangement"]
+  - id: mgmt:contract/product-portfolio-management-to-product-succession-continuity-cover-for-a-product-whose-team-cannot-run-it
+    type: Document
+    label: "Product portfolio management to Product succession & continuity, cover for a product: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/product-portfolio-management-to-product-succession-continuity-cover-for-a-product-whose-team-cannot-run-it"]
+  - id: mgmt:contract/statutory-financial-filing
+    type: Document
+    label: "Statutory financial filing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/statutory-financial-filing"]
+  - id: mgmt:specification/standards-publication-and-versioning
+    type: Document
+    label: "Standards publication and versioning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/standards-publication-and-versioning"]
+  - id: mgmt:specification/tax-return-preparation
+    type: Document
+    label: "Tax return preparation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/tax-return-preparation"]
+  - id: mgmt:contract/enterprise-risk-to-brand-corporate-communications-declared-emergencies
+    type: Document
+    label: "Declared emergencies: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/enterprise-risk-to-brand-corporate-communications-declared-emergencies"]
+  - id: mgmt:contract/enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination
+    type: Document
+    label: "Emergency declaration and coordination for Product Teams: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination"]
+  - id: mgmt:contract/enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination
+    type: Document
+    label: "Emergency declaration and coordination for Business Support's security operations: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination"]
+  - id: mgmt:contract/enterprise-risk-to-tech-consensus-decisions-escalation-emergency-declaration-and-coordination
+    type: Document
+    label: "Emergency declaration and coordination for the Technical Team: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/enterprise-risk-to-tech-consensus-decisions-escalation-emergency-declaration-and-coordination"]
+  - id: mgmt:contract/tax-return-preparation
+    type: Document
+    label: "Tax return preparation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/tax-return-preparation"]
+  - id: mgmt:contract/standards-publication-and-versioning
+    type: Document
+    label: "Standards publication and versioning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/standards-publication-and-versioning"]
+  - id: mgmt:contract/standards-to-product-engineering-approved-standards
+    type: Document
+    label: "Approved standards to Product Teams: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/standards-to-product-engineering-approved-standards"]
+  - id: mgmt:specification/emergency-communications-coordination
+    type: Document
+    label: "Emergency communications coordination (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/emergency-communications-coordination"]
+  - id: mgmt:specification/standards-exception-and-non-conformance-handling
+    type: Document
+    label: "Standards exception and non-conformance handling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/standards-exception-and-non-conformance-handling"]
+  - id: mgmt:contract/emergency-communications-coordination
+    type: Document
+    label: "Emergency communications coordination: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/emergency-communications-coordination"]
+  - id: mgmt:contract/standards-exception-and-non-conformance-handling
+    type: Document
+    label: "Standards exception and non-conformance handling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/standards-exception-and-non-conformance-handling"]
+  - id: mgmt:contract/standards-to-product-engineering-exception-requests-and-decisions
+    type: Document
+    label: "Exception requests and decisions: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/standards-to-product-engineering-exception-requests-and-decisions"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -33457,3 +33657,171 @@ edges:
     props:
       basis: "mgmt:catalog/contract/dispute-settlement-and-resolution, Inputs ('in other journeys, Claim pursuit'); journey stages 4 and 5"
       note: "The matter is passed on for its end (guarantee 5); not requires, since that capability also takes matters from Defence direction."
+  - from: mgmt:capability/emergency-declaration-and-coordination
+    to: mgmt:policy/cross-team-emergencies-declared-in-enterprise-risk
+    type: governed_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: mgmt:policy/cross-team-emergencies-declared-in-enterprise-risk
+    type: governed_by
+  - from: mgmt:capability/product-cover-arrangement
+    to: mgmt:policy/product-cover-arranged-case-by-case-in-portfolio
+    type: governed_by
+  - from: mgmt:subdomain/product-portfolio-management
+    to: mgmt:policy/product-cover-arranged-case-by-case-in-portfolio
+    type: governed_by
+  - from: mgmt:capability/equipment-disposal
+    to: mgmt:policy/workplace-technology-within-security-and-access-policies
+    type: governed_by
+  - from: mgmt:capability/equipment-disposal
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: mgmt:capability/equipment-disposal
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: mgmt:capability/equipment-disposal
+    to: bss:policy/who-may-request-a-legal-hold
+    type: governed_by
+  - from: mgmt:capability/equipment-disposal
+    to: mgmt:specification/equipment-disposal
+    type: documented_by
+  - from: mgmt:capability/product-cover-arrangement
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/product-cover-arrangement
+    to: mgmt:policy/product-succession-and-retirement-reserved-to-the-management-team
+    type: governed_by
+  - from: mgmt:capability/product-cover-arrangement
+    to: mgmt:policy/first-members-and-rebuilding-in-portfolio
+    type: governed_by
+  - from: mgmt:capability/product-cover-arrangement
+    to: mgmt:policy/team-failure-determination-reserved-to-the-management-team
+    type: governed_by
+  - from: mgmt:capability/product-cover-arrangement
+    to: bss:policy/emergency-access-not-held-in-identity-access-management
+    type: governed_by
+  - from: mgmt:capability/product-cover-arrangement
+    to: mgmt:specification/product-cover-arrangement
+    type: documented_by
+  - from: mgmt:capability/statutory-financial-filing
+    to: mgmt:policy/books-kept-per-team-and-consolidated
+    type: governed_by
+  - from: mgmt:capability/statutory-financial-filing
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/statutory-financial-filing
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/statutory-financial-filing
+    to: mgmt:policy/signing-authority-kept-in-governance
+    type: governed_by
+  - from: mgmt:capability/statutory-financial-filing
+    to: mgmt:specification/statutory-financial-filing
+    type: documented_by
+  - from: mgmt:capability/emergency-declaration-and-coordination
+    to: mgmt:policy/outside-communications-in-the-corporations-name
+    type: governed_by
+  - from: mgmt:capability/emergency-declaration-and-coordination
+    to: mgmt:policy/disputes-and-claims-handled-in-disputes-claims
+    type: governed_by
+  - from: mgmt:capability/emergency-declaration-and-coordination
+    to: bss:policy/security-incidents-coordinated-below-declared-emergency
+    type: governed_by
+  - from: mgmt:capability/emergency-declaration-and-coordination
+    to: mgmt:specification/emergency-declaration-and-coordination
+    type: documented_by
+  - from: mgmt:capability/emergency-declaration-and-coordination
+    to: mgmt:contract/emergency-declaration-and-coordination
+    type: documented_by
+  - from: mgmt:capability/equipment-disposal
+    to: mgmt:contract/equipment-disposal
+    type: documented_by
+  - from: mgmt:capability/product-cover-arrangement
+    to: mgmt:contract/product-cover-arrangement
+    type: documented_by
+  - from: mgmt:subdomain/product-portfolio-management
+    to: mgmt:contract/product-portfolio-management-to-product-succession-continuity-cover-for-a-product-whose-team-cannot-run-it
+    type: documented_by
+  - from: mgmt:capability/statutory-financial-filing
+    to: mgmt:contract/statutory-financial-filing
+    type: documented_by
+  - from: mgmt:subdomain/shared-services-management
+    to: tech:contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-tooling-for-a-mandatory-change
+    type: documented_by
+  - from: mgmt:capability/standards-publication-and-versioning
+    to: mgmt:specification/standards-publication-and-versioning
+    type: documented_by
+  - from: mgmt:capability/tax-return-preparation
+    to: mgmt:policy/books-kept-per-team-and-consolidated
+    type: governed_by
+  - from: mgmt:capability/tax-return-preparation
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/tax-return-preparation
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/tax-return-preparation
+    to: mgmt:policy/signing-authority-kept-in-governance
+    type: governed_by
+  - from: mgmt:capability/tax-return-preparation
+    to: mgmt:specification/tax-return-preparation
+    type: documented_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: mgmt:contract/enterprise-risk-to-brand-corporate-communications-declared-emergencies
+    type: documented_by
+  - from: mgmt:subdomain/brand-corporate-communications
+    to: mgmt:contract/enterprise-risk-to-brand-corporate-communications-declared-emergencies
+    type: documented_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: mgmt:contract/enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination
+    type: documented_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: mgmt:contract/enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination
+    type: documented_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: mgmt:contract/enterprise-risk-to-tech-consensus-decisions-escalation-emergency-declaration-and-coordination
+    type: documented_by
+  - from: mgmt:capability/tax-return-preparation
+    to: mgmt:contract/tax-return-preparation
+    type: documented_by
+  - from: mgmt:capability/standards-publication-and-versioning
+    to: mgmt:contract/standards-publication-and-versioning
+    type: documented_by
+  - from: mgmt:subdomain/standards
+    to: mgmt:contract/standards-to-product-engineering-approved-standards
+    type: documented_by
+  - from: mgmt:capability/emergency-communications-coordination
+    to: mgmt:policy/outside-communications-in-the-corporations-name
+    type: governed_by
+  - from: mgmt:capability/emergency-communications-coordination
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/emergency-communications-coordination
+    to: bss:policy/security-incidents-coordinated-below-declared-emergency
+    type: governed_by
+  - from: mgmt:capability/emergency-communications-coordination
+    to: mgmt:policy/compliance-leads-every-government-inquiry
+    type: governed_by
+  - from: mgmt:capability/emergency-communications-coordination
+    to: mgmt:specification/emergency-communications-coordination
+    type: documented_by
+  - from: mgmt:capability/standards-exception-and-non-conformance-handling
+    to: mgmt:specification/standards-exception-and-non-conformance-handling
+    type: documented_by
+  - from: mgmt:capability/emergency-communications-coordination
+    to: mgmt:contract/emergency-communications-coordination
+    type: documented_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: pt:contract/sre-to-enterprise-risk-risk-from-own-ai-agents
+    type: documented_by
+  - from: mgmt:capability/standards-exception-and-non-conformance-handling
+    to: mgmt:contract/standards-exception-and-non-conformance-handling
+    type: documented_by
+  - from: mgmt:subdomain/standards
+    to: mgmt:contract/standards-to-product-engineering-exception-requests-and-decisions
+    type: documented_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: pt:contract/devops-to-enterprise-risk-delivery-risk
+    type: documented_by
+  - from: mgmt:subdomain/shared-services-management
+    to: tech:contract/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change
+    type: documented_by

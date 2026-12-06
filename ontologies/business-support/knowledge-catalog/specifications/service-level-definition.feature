@@ -1,0 +1,47 @@
+# id: bss:catalog/specification/service-level-definition
+# status: draft
+# steward: TBD
+# capability: bss:capability/service-level-definition
+# sources: ontologies/business-support/domain-models/domain-map.md (Service Management; Scope decisions, Funding),
+#          ontologies/business-support/domain-models/context-map.md (design principle 2; section 2,
+#          Service Management to Product Teams; section 4, Product Teams and Management Team),
+#          ontologies/business-support/domain-models/journey-map.md (Periodic review of the method library and training offer, stages 2 to 4),
+#          ontologies/business-support/knowledge-graph/graph.yaml (the capability's description and mode),
+#          ontologies/management/domain-models/journey-map.md (Service agreement lifecycle, outcome),
+#          ontologies/business-support/knowledge-catalog/glossary.md (Service level)
+# rules: bss:catalog/policy/usage-is-not-a-basis-for-charging,
+#        bss:catalog/policy/marketing-and-analytics-methods-and-training-only
+# Limited to the journey bss:journey/method-library-review, stage 4.
+# Not covered, because undecided: what a service level promises and its values; whether a level may be
+# published for a service with no service agreement in force; what a retired or revised method does to the
+# offer's service level; how teams are told of a change; whether the capacity planned in stage 3 binds the level.
+# See Open questions in capabilities/service-level-definition.md.
+Feature: Service level definition
+
+  Scenario: The service levels of the reviewed offer are set and published with the service catalog
+    Given the marketing and analytics methods and training have been reviewed
+    And capacity for the coming period has been planned
+    And a service agreement is in force for the methods and training services
+    When the Service catalog owner sets the service levels of the offer in step with that service agreement
+    Then the service levels are published with the one service catalog
+    And every team reads the same service levels for the offer
+
+  Scenario: A service level out of step with the service agreement is not published
+    Given a service agreement is in force for a methods and training service
+    And a service level proposal for that service does not match the service agreement
+    When the service levels of the offer are published
+    Then the service level proposal is not published
+    And changing the service agreement is left to Shared services management in the Management Team
+
+  Scenario: AI analysis informs a service level and a person sets it
+    Given a service level proposal has been prepared with AI analysis of past performance and demand
+    When the service level is to be published
+    Then it is published only once the Service catalog owner has set it
+    And AI analysis alone sets no service level
+
+  Scenario: A published service level is neither a charge nor a gate
+    Given a service level is published for a methods and training service
+    When a team reads it in the service catalog
+    Then the service level states no charge to the team
+    And the team needs nobody's approval to use the service
+    And the service level describes what Business Support supplies, not the team's own marketing or analysis

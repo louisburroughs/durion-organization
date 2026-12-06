@@ -58,6 +58,8 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Disclosure policy](disclosure-policy.md) | Defines what information may leave the company and to whom. | draft |
 | [Dispute settlement and resolution](dispute-settlement-and-resolution.md) | Brings a dispute to its end, by settlement, judgment or withdrawal, and passes what the corporation owes or is owed to the functions that carry it out. | draft |
 | [Due diligence support](due-diligence-support.md) | Answers prospective investors' due diligence requests with information cleared for release. | draft |
+| [Emergency communications coordination](emergency-communications-coordination.md) | Coordinates and approves what Durion says to every outside audience during a declared emergency, leaving Product Teams to deliver messages to their own customers. | draft |
+| [Emergency declaration and coordination](emergency-declaration-and-coordination.md) | Declares an emergency that crosses teams or cannot wait for consensus, coordinates the response across teams and makes the binding decisions until it is closed. | draft |
 | [Employee expense reimbursement](employee-expense-reimbursement.md) | Receives employees' expense claims, checks them and reimburses them, charging each to the team it belongs to. | draft |
 | [Employee HR enquiries](employee-hr-enquiries.md) | Answers individual employees' questions about their pay, benefits and employment. | draft |
 | [Employee record keeping](employee-record-keeping.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
@@ -65,6 +67,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Employment eligibility verification](employment-eligibility-verification.md) | **Proposal.** This capability is proposed by the Human Resources domain agent to close a gap; it is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Engagement measurement](engagement-measurement.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Enterprise risk register](enterprise-risk-register.md) | Collects the risks every domain and team reports in its own terms, including each Product Team's report of its own AI agents' risk and its report after customer data is lost or corrupted without a security breach, and translates them... | draft |
+| [Equipment disposal](equipment-disposal.md) | Takes old workplace equipment out of use and disposes of it, with company data removed and the disposal recorded. | draft |
 | [Escalated deadlock resolution](escalated-deadlock-resolution.md) | Resolves decisions escalated by a team that could not reach consensus. | draft |
 | [Exit feedback collection](exit-feedback-collection.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Finance system configuration](finance-system-configuration.md) | Configures the corporation's finance system and looks after the data in it, on the platform administered in Workplace technology & support. | draft |
@@ -120,6 +123,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Period close](period-close.md) | Closes the books each period so that actuals are final for planning and reporting. | draft |
 | [Periodic regulatory disclosure](periodic-regulatory-disclosure.md) | Prepares the periodic disclosures made to securities regulators about the company and its investors. | draft |
 | [Pre-employment background check](pre-employment-background-check.md) | **Proposal.** This capability is proposed by the Human Resources domain agent to close a gap; it is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
+| [Product cover arrangement](product-cover-arrangement.md) | Arranges, case by case and from whoever is available, the people who keep a product running when its Product Team cannot. | draft |
 | [Product sale and spin-off](product-sale-and-spin-off.md) | Decides and leads the sale or spin-off of a product from the portfolio. | draft |
 | [Product succession and retirement](product-succession-and-retirement.md) | Decides the succession, transfer and retirement of products in the portfolio. | draft |
 | [Product Team rebuilding](product-team-rebuilding.md) | Rebuilds a Product Team that has lost most of its people, choosing members until the team can select and hire for itself again. | draft |
@@ -145,6 +149,9 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Shareholder vote administration](shareholder-vote-administration.md) | Organizes shareholder and investor votes and records their outcomes. | draft |
 | [Signing authority register](signing-authority-register.md) | Maintains the list of who may sign for or bind the company, including the bank mandate, and keeps it current as people and roles change. | draft |
 | [Sourcing strategy and spend overview](sourcing-strategy-and-spend-overview.md) | Sets how the corporation approaches its buying categories and keeps a company-wide view of what is spent with which vendors. | draft |
+| [Standards exception and non-conformance handling](standards-exception-and-non-conformance-handling.md) | Receives a team's request for an exception to an approved standard, and reports that a product or service does not meet one, and decides what follows after the Technical Team's advice. | draft |
+| [Standards publication and versioning](standards-publication-and-versioning.md) | Publishes approved standards in one stable, versioned form to the Product Teams, the Technical Team and shared services. | draft |
+| [Statutory financial filing](statutory-financial-filing.md) | Prepares and submits the statutory financial filings the corporation must make. | draft |
 | [Strategic partnership planning](strategic-partnership-planning.md) | Identifies and plans alliances with strategic partners in support of the corporate goals, up to the point a partnership is agreed. | draft |
 | [Strategic theme setting](strategic-theme-setting.md) | Sets the corporate themes and goals that the product portfolio and capital follow. | draft |
 | [Claim pursuit](supplier-claim-pursuit.md) | Pursues the corporation's claims against suppliers and any other party that has failed to meet what it owes the corporation. | draft |
@@ -152,6 +159,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Supplier payment](supplier-payment.md) | Pays suppliers for the corporation's own purchases within the scheduled payment runs and records every payment. | draft |
 | [Supplier risk and exit planning](supplier-risk-and-exit-planning.md) | Assesses the risk of losing a vendor the corporation or every product depends on, and prepares how Durion would leave or replace it. | draft |
 | [Tax assessment handling](tax-assessment-handling.md) | Supplies the facts and records when a tax authority raises an assessment, enquiry or audit, for which the response is led from Compliance as the single point of contact, and asks for a legal hold on the records concerned to be requested... | draft |
+| [Tax return preparation](tax-return-preparation.md) | Prepares and files the corporation's tax returns from the books. | draft |
 | [Team and consolidated bookkeeping](team-and-consolidated-bookkeeping.md) | Keeps the books for each team and for the corporation as a whole, recording revenue, payments and payroll costs. | draft |
 | [Team decision recording](team-decision-recording.md) | Keeping a record of the Management Team's own decisions and the reasoning behind them so members and later work can rely on them. | draft |
 | [Team failure determination](team-failure-determination.md) | Determines, from product results and risk signals, whether a Product Team is failing. | draft |

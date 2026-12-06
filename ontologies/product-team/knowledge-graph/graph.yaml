@@ -228,6 +228,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Dependency updates are raised automatically and AI drafts defect fixes; a role approves each change to the live product."
+    sources: ["pt:catalog/capability/live-product-maintenance", "pt:catalog/contract/live-product-maintenance"]
   - id: pt:capability/shipped-component-inventory
     type: Capability
     label: "Shipped component inventory"
@@ -238,6 +239,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "The build tooling generates the component list from the code with no judgement; a role owns the tooling configuration."
+    sources: ["pt:catalog/capability/shipped-component-inventory", "pt:catalog/contract/shipped-component-inventory"]
   - id: pt:capability/product-trade-classification
     type: Capability
     label: "Product trade classification"
@@ -271,6 +273,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "An approved release is deployed by the pipeline as code; no judgement is needed at the deployment step itself."
+    sources: ["pt:catalog/capability/release-deployment", "pt:catalog/contract/release-deployment"]
   - id: pt:capability/delivery-pipeline-operation
     type: Capability
     label: "Delivery pipeline operation"
@@ -432,6 +435,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Action trails and automatic halts are rule-based; a person must stay accountable for restricting or restoring the agent."
+    sources: ["pt:catalog/capability/production-ai-agent-oversight", "pt:catalog/contract/production-ai-agent-oversight"]
   - id: pt:capability/on-call-and-operating-procedures
     type: Capability
     label: "On-call and operating procedures"
@@ -509,6 +513,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Goals are commitments the team agrees by consensus; AI supplies the data and candidate measures."
+    sources: ["pt:catalog/capability/marketing-goal-setting", "pt:catalog/contract/marketing-goal-setting"]
   - id: pt:capability/product-launch-coordination
     type: Capability
     label: "Product launch coordination"
@@ -609,6 +614,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Targets are commitments the team agrees by consensus and affect its budget; AI models scenarios and proposes measures."
+    sources: ["pt:catalog/capability/sales-target-setting", "pt:catalog/contract/sales-target-setting"]
   - id: pt:capability/customer-contract-register
     type: Capability
     label: "Customer contract register"
@@ -797,6 +803,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "AI can triage and answer most requests within set limits; a person takes escalated, disputed or sensitive cases."
+    sources: ["pt:catalog/capability/support-request-handling", "pt:catalog/contract/support-request-handling"]
   - id: pt:capability/ontology-grounded-answering
     type: Capability
     label: "Ontology-grounded answering"
@@ -1612,6 +1619,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Status can be gathered from work systems and summarized without anyone acting on each item; members review the picture afterwards."
+    sources: ["pt:catalog/capability/progress-tracking", "pt:catalog/contract/progress-tracking"]
   - id: pt:capability/trade-off-reporting
     type: Capability
     label: "Trade-off reporting"
@@ -9090,6 +9098,158 @@ nodes:
       status: draft
       glossary: pt:catalog/glossary
     sources: ["pt:catalog/glossary"]
+  - id: pt:specification/progress-tracking
+    type: Document
+    label: "Progress tracking (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/progress-tracking"]
+  - id: pt:contract/progress-tracking
+    type: Document
+    label: "Progress tracking: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/progress-tracking"]
+  - id: pt:specification/marketing-goal-setting
+    type: Document
+    label: "Marketing goal setting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/marketing-goal-setting"]
+  - id: pt:specification/support-request-handling
+    type: Document
+    label: "Support request handling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/support-request-handling"]
+  - id: pt:contract/marketing-goal-setting
+    type: Document
+    label: "Marketing goal setting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/marketing-goal-setting"]
+  - id: pt:specification/sales-target-setting
+    type: Document
+    label: "Sales target setting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/sales-target-setting"]
+  - id: pt:contract/sales-target-setting
+    type: Document
+    label: "Sales target setting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/sales-target-setting"]
+  - id: pt:contract/support-request-handling
+    type: Document
+    label: "Support request handling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/support-request-handling"]
+  - id: pt:specification/live-product-maintenance
+    type: Document
+    label: "Live product maintenance (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/live-product-maintenance"]
+  - id: pt:contract/live-product-maintenance
+    type: Document
+    label: "Live product maintenance: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/live-product-maintenance"]
+  - id: pt:policy/team-owns-and-oversees-its-own-ai-agent
+    type: Rule
+    label: "The team owns and oversees its own AI agent, within approved AI standards, and reports its agents' risk"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent"]
+  - id: pt:specification/production-ai-agent-oversight
+    type: Document
+    label: "Production AI agent oversight (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/production-ai-agent-oversight"]
+  - id: pt:contract/production-ai-agent-oversight
+    type: Document
+    label: "Production AI agent oversight: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/production-ai-agent-oversight"]
+  - id: pt:contract/sre-to-enterprise-risk-risk-from-own-ai-agents
+    type: Document
+    label: "SRE to Enterprise risk, the risk from the team's own AI agents: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/sre-to-enterprise-risk-risk-from-own-ai-agents"]
+  - id: pt:specification/release-deployment
+    type: Document
+    label: "Release deployment (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/release-deployment"]
+  - id: pt:contract/devops-to-enterprise-risk-delivery-risk
+    type: Document
+    label: "DevOps to Enterprise risk, delivery risk: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/devops-to-enterprise-risk-delivery-risk"]
+  - id: pt:contract/release-deployment
+    type: Document
+    label: "Release deployment: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/release-deployment"]
+  - id: pt:policy/team-records-the-components-its-product-ships
+    type: Rule
+    label: "The team records the third-party and open-source components its product ships, with the Technical Team's tooling"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["pt:catalog/policy/team-records-the-components-its-product-ships"]
+  - id: pt:specification/shipped-component-inventory
+    type: Document
+    label: "Shipped component inventory (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/shipped-component-inventory"]
+  - id: pt:contract/shipped-component-inventory
+    type: Document
+    label: "Shipped component inventory: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/shipped-component-inventory"]
 
 edges:
   - from: pt:domain/product-development
@@ -24996,3 +25156,138 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
+  - from: pt:capability/progress-tracking
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/progress-tracking
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: pt:capability/progress-tracking
+    to: pt:specification/progress-tracking
+    type: documented_by
+  - from: pt:capability/progress-tracking
+    to: pt:contract/progress-tracking
+    type: documented_by
+  - from: pt:capability/marketing-goal-setting
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/marketing-goal-setting
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: pt:capability/marketing-goal-setting
+    to: pt:specification/marketing-goal-setting
+    type: documented_by
+  - from: pt:capability/support-request-handling
+    to: mgmt:policy/outside-communications-in-the-corporations-name
+    type: governed_by
+  - from: pt:capability/support-request-handling
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: pt:capability/support-request-handling
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: pt:capability/support-request-handling
+    to: pt:specification/support-request-handling
+    type: documented_by
+  - from: pt:capability/marketing-goal-setting
+    to: pt:contract/marketing-goal-setting
+    type: documented_by
+  - from: pt:subdomain/product-succession-continuity
+    to: mgmt:contract/product-portfolio-management-to-product-succession-continuity-cover-for-a-product-whose-team-cannot-run-it
+    type: documented_by
+  - from: pt:capability/sales-target-setting
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/sales-target-setting
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: pt:capability/sales-target-setting
+    to: pt:specification/sales-target-setting
+    type: documented_by
+  - from: pt:capability/sales-target-setting
+    to: pt:contract/sales-target-setting
+    type: documented_by
+  - from: pt:capability/support-request-handling
+    to: pt:contract/support-request-handling
+    type: documented_by
+  - from: pt:subdomain/consensus-decisions-escalation
+    to: mgmt:contract/enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination
+    type: documented_by
+  - from: pt:subdomain/responsibilities-tmlus
+    to: bss:contract/team-individual-coaching-to-responsibilities-tmlus-coaching
+    type: documented_by
+  - from: pt:capability/live-product-maintenance
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: pt:capability/live-product-maintenance
+    to: pt:specification/live-product-maintenance
+    type: documented_by
+  - from: pt:capability/live-product-maintenance
+    to: pt:contract/live-product-maintenance
+    type: documented_by
+  - from: pt:capability/production-ai-agent-oversight
+    to: pt:policy/team-owns-and-oversees-its-own-ai-agent
+    type: governed_by
+  - from: pt:subdomain/sre
+    to: pt:policy/team-owns-and-oversees-its-own-ai-agent
+    type: governed_by
+  - from: pt:subdomain/product-engineering
+    to: mgmt:contract/standards-to-product-engineering-approved-standards
+    type: documented_by
+  - from: pt:subdomain/product-engineering
+    to: bss:contract/security-policy-risk-to-product-engineering-security-policies
+    type: documented_by
+  - from: pt:capability/production-ai-agent-oversight
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: pt:capability/production-ai-agent-oversight
+    to: tech:policy/model-providers-watched-in-automation-agent-tooling
+    type: governed_by
+  - from: pt:capability/production-ai-agent-oversight
+    to: pt:specification/production-ai-agent-oversight
+    type: documented_by
+  - from: pt:subdomain/product-roadmap-improvement
+    to: bss:contract/regulatory-compliance-advisory-to-product-roadmap-improvement-compliant-path-design
+    type: documented_by
+  - from: pt:capability/production-ai-agent-oversight
+    to: pt:contract/production-ai-agent-oversight
+    type: documented_by
+  - from: pt:subdomain/sre
+    to: pt:contract/sre-to-enterprise-risk-risk-from-own-ai-agents
+    type: documented_by
+  - from: pt:subdomain/product-engineering
+    to: mgmt:contract/standards-to-product-engineering-exception-requests-and-decisions
+    type: documented_by
+  - from: pt:subdomain/product-engineering
+    to: tech:contract/packaging-dissemination-to-product-engineering-packaged-reusable-assets
+    type: documented_by
+  - from: pt:capability/release-deployment
+    to: mgmt:policy/mandatory-cross-team-change-declared-in-shared-services-management
+    type: governed_by
+  - from: pt:capability/release-deployment
+    to: tech:policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+    type: governed_by
+  - from: pt:capability/release-deployment
+    to: pt:specification/release-deployment
+    type: documented_by
+  - from: pt:subdomain/devops
+    to: pt:contract/devops-to-enterprise-risk-delivery-risk
+    type: documented_by
+  - from: pt:capability/release-deployment
+    to: pt:contract/release-deployment
+    type: documented_by
+  - from: pt:capability/shipped-component-inventory
+    to: pt:policy/team-records-the-components-its-product-ships
+    type: governed_by
+  - from: pt:subdomain/product-engineering
+    to: pt:policy/team-records-the-components-its-product-ships
+    type: governed_by
+  - from: pt:capability/shipped-component-inventory
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: pt:capability/shipped-component-inventory
+    to: pt:specification/shipped-component-inventory
+    type: documented_by
+  - from: pt:capability/shipped-component-inventory
+    to: pt:contract/shipped-component-inventory
+    type: documented_by

@@ -149,6 +149,7 @@ nodes:
       mode: ai-autonomous
       provider: in-house
       mode_reason: "AI can scan and track sources continuously within a set scope; a role reviews the resulting watch list afterwards."
+    sources: ["tech:catalog/capability/technology-scouting", "tech:catalog/contract/technology-scouting"]
   - id: tech:capability/practical-experimentation
     type: Capability
     label: "Practical experimentation"
@@ -160,6 +161,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "Choosing what an experiment should prove and reading its results needs a person; AI can build and run much of it."
+    sources: ["tech:catalog/capability/practical-experimentation", "tech:catalog/contract/practical-experimentation"]
   - id: tech:capability/product-team-innovation-intake
     type: Capability
     label: "Product Team innovation intake"
@@ -261,6 +263,7 @@ nodes:
       mode_secondary: [ai-autonomous]
       provider: in-house
       mode_reason: "Helping a team adopt by demonstrated value needs a person working with it; AI can answer routine questions unattended."
+    sources: ["tech:catalog/capability/adoption-support", "tech:catalog/contract/adoption-support"]
   - id: tech:capability/technical-service-offering
     type: Capability
     label: "Technical service offering"
@@ -358,6 +361,7 @@ nodes:
       mode_reason: "A method every team must follow by a fixed date carries high stakes and accountability; a person leads with AI help."
 
   # Capabilities of Tools-development sandboxes
+    sources: ["tech:catalog/capability/cross-team-migration-method", "tech:catalog/contract/cross-team-migration-method"]
   - id: tech:capability/sandbox-provisioning
     type: Capability
     label: "Sandbox provisioning"
@@ -779,6 +783,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "AI can run trials and comparisons, but judging fit for teams and demonstrating to them needs a person."
+    sources: ["tech:catalog/capability/agent-framework-evaluation", "tech:catalog/contract/agent-framework-evaluation"]
   - id: tech:capability/model-integration
     type: Capability
     label: "Model integration"
@@ -789,6 +794,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI writes the integration and anti-corruption layer; a role holder approves each release that teams will depend on."
+    sources: ["tech:catalog/capability/model-integration", "tech:catalog/contract/model-integration"]
   - id: tech:capability/agent-tooling-from-methods
     type: Capability
     label: "Agent tooling from methods"
@@ -1173,6 +1179,7 @@ nodes:
       mode_secondary: [deterministic, ai-led-human-approved]
       provider: in-house
       mode_reason: "Scanning feeds for vulnerabilities, licence changes and end of support needs nobody per case; a role approves any changed recommendation."
+    sources: ["tech:catalog/capability/recommended-component-watch", "tech:catalog/contract/recommended-component-watch"]
   - id: tech:capability/licence-clearance-record-keeping
     type: Capability
     label: "Licence clearance record keeping"
@@ -1306,6 +1313,7 @@ nodes:
       mode_reason: "AI builds the change tooling for each declared change; a role approves it before every team must use it; completion evidence is generated."
 
   # Capabilities of Reliability & observability practices
+    sources: ["tech:catalog/capability/mandatory-change-tooling", "tech:catalog/contract/mandatory-change-tooling"]
   - id: tech:capability/reliability-practice-guidance
     type: Capability
     label: "Reliability practice guidance"
@@ -6829,6 +6837,150 @@ nodes:
       status: draft
       glossary: tech:catalog/glossary
     sources: ["tech:catalog/glossary"]
+  - id: tech:specification/mandatory-change-tooling
+    type: Document
+    label: "Mandatory change tooling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/mandatory-change-tooling"]
+  - id: tech:specification/recommended-component-watch
+    type: Document
+    label: "Recommended component watch (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/recommended-component-watch"]
+  - id: tech:contract/mandatory-change-tooling
+    type: Document
+    label: "Mandatory change tooling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/mandatory-change-tooling"]
+  - id: tech:contract/recommended-component-watch
+    type: Document
+    label: "Recommended component watch: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/recommended-component-watch"]
+  - id: tech:specification/agent-framework-evaluation
+    type: Document
+    label: "Agent framework evaluation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/agent-framework-evaluation"]
+  - id: tech:contract/agent-framework-evaluation
+    type: Document
+    label: "Agent framework evaluation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/agent-framework-evaluation"]
+  - id: tech:contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-tooling-for-a-mandatory-change
+    type: Document
+    label: "The tooling for a mandatory change: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-tooling-for-a-mandatory-change"]
+  - id: tech:specification/technology-scouting
+    type: Document
+    label: "Technology scouting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/technology-scouting"]
+  - id: tech:contract/technology-scouting
+    type: Document
+    label: "Technology scouting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/technology-scouting"]
+  - id: tech:specification/model-integration
+    type: Document
+    label: "Model integration (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/model-integration"]
+  - id: tech:specification/practical-experimentation
+    type: Document
+    label: "Practical experimentation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/practical-experimentation"]
+  - id: tech:contract/practical-experimentation
+    type: Document
+    label: "Practical experimentation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/practical-experimentation"]
+  - id: tech:contract/model-integration
+    type: Document
+    label: "Model integration: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/model-integration"]
+  - id: tech:specification/adoption-support
+    type: Document
+    label: "Adoption support (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/adoption-support"]
+  - id: tech:contract/adoption-support
+    type: Document
+    label: "Adoption support: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/adoption-support"]
+  - id: tech:contract/packaging-dissemination-to-product-engineering-packaged-reusable-assets
+    type: Document
+    label: "Packaging & dissemination to Product engineering, packaged reusable assets: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/packaging-dissemination-to-product-engineering-packaged-reusable-assets"]
+  - id: tech:specification/cross-team-migration-method
+    type: Document
+    label: "Cross-team migration method (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/cross-team-migration-method"]
+  - id: tech:contract/cross-team-migration-method
+    type: Document
+    label: "Cross-team migration method: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/cross-team-migration-method"]
+  - id: tech:contract/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change
+    type: Document
+    label: "Technology portability & migration methods to Shared services management, the method for a mandatory change: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -17667,3 +17819,129 @@ edges:
     props:
       basis: "tech:catalog/contract/component-maintenance-and-release precondition 1; tech:catalog/contract/component-intake guarantee 1"
       note: "Its precondition 1, 'The component is in the maintained reusable set', holds only because intake's guarantee 1 made it true. Outside this journey (shared-component-lifecycle, stages 1 and 2)."
+  - from: tech:capability/recommended-component-watch
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/recommended-component-watch
+    to: tech:policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+    type: governed_by
+  - from: tech:capability/mandatory-change-tooling
+    to: mgmt:policy/mandatory-cross-team-change-declared-in-shared-services-management
+    type: governed_by
+  - from: tech:capability/mandatory-change-tooling
+    to: tech:policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+    type: governed_by
+  - from: tech:capability/mandatory-change-tooling
+    to: tech:specification/mandatory-change-tooling
+    type: documented_by
+  - from: tech:capability/recommended-component-watch
+    to: tech:specification/recommended-component-watch
+    type: documented_by
+  - from: tech:capability/mandatory-change-tooling
+    to: tech:contract/mandatory-change-tooling
+    type: documented_by
+  - from: tech:capability/recommended-component-watch
+    to: tech:contract/recommended-component-watch
+    type: documented_by
+  - from: tech:capability/agent-framework-evaluation
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/agent-framework-evaluation
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/agent-framework-evaluation
+    to: tech:policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+    type: governed_by
+  - from: tech:capability/agent-framework-evaluation
+    to: tech:specification/agent-framework-evaluation
+    type: documented_by
+  - from: tech:capability/agent-framework-evaluation
+    to: tech:contract/agent-framework-evaluation
+    type: documented_by
+  - from: tech:subdomain/ci-cd-practices-pipeline-tooling
+    to: tech:contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-tooling-for-a-mandatory-change
+    type: documented_by
+  - from: tech:subdomain/consensus-decisions-escalation
+    to: mgmt:contract/enterprise-risk-to-tech-consensus-decisions-escalation-emergency-declaration-and-coordination
+    type: documented_by
+  - from: tech:capability/technology-scouting
+    to: tech:policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+    type: governed_by
+  - from: tech:capability/technology-scouting
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/technology-scouting
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/technology-scouting
+    to: tech:specification/technology-scouting
+    type: documented_by
+  - from: tech:capability/technology-scouting
+    to: tech:contract/technology-scouting
+    type: documented_by
+  - from: tech:capability/model-integration
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/model-integration
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/model-integration
+    to: tech:policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+    type: governed_by
+  - from: tech:capability/model-integration
+    to: tech:policy/model-providers-watched-in-automation-agent-tooling
+    type: governed_by
+  - from: tech:capability/model-integration
+    to: tech:specification/model-integration
+    type: documented_by
+  - from: tech:capability/practical-experimentation
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/practical-experimentation
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/practical-experimentation
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/practical-experimentation
+    to: tech:specification/practical-experimentation
+    type: documented_by
+  - from: tech:capability/practical-experimentation
+    to: tech:contract/practical-experimentation
+    type: documented_by
+  - from: tech:subdomain/technical-standards
+    to: bss:contract/security-policy-risk-to-technical-standards-security-policies
+    type: documented_by
+  - from: tech:capability/adoption-support
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/adoption-support
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/model-integration
+    to: tech:contract/model-integration
+    type: documented_by
+  - from: tech:capability/adoption-support
+    to: tech:specification/adoption-support
+    type: documented_by
+  - from: tech:capability/adoption-support
+    to: tech:contract/adoption-support
+    type: documented_by
+  - from: tech:subdomain/packaging-dissemination
+    to: tech:contract/packaging-dissemination-to-product-engineering-packaged-reusable-assets
+    type: documented_by
+  - from: tech:capability/cross-team-migration-method
+    to: mgmt:policy/mandatory-cross-team-change-declared-in-shared-services-management
+    type: governed_by
+  - from: tech:capability/cross-team-migration-method
+    to: tech:policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+    type: governed_by
+  - from: tech:capability/cross-team-migration-method
+    to: tech:specification/cross-team-migration-method
+    type: documented_by
+  - from: tech:capability/cross-team-migration-method
+    to: tech:contract/cross-team-migration-method
+    type: documented_by
+  - from: tech:subdomain/technology-portability-migration-methods
+    to: tech:contract/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change
+    type: documented_by

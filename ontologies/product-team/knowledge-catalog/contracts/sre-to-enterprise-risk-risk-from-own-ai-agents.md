@@ -1,0 +1,84 @@
+---
+id: pt:catalog/contract/sre-to-enterprise-risk-risk-from-own-ai-agents
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: pt:subdomain/sre
+  to: mgmt:subdomain/enterprise-risk
+  carries: "The risk from the team's own AI agents"
+  maps: [ontologies/product-team/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
+graph_nodes: [pt:subdomain/sre, mgmt:subdomain/enterprise-risk]
+sources:
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/product-team/domain-models/domain-map.md
+  - pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent
+  - pt:catalog/contract/production-ai-agent-oversight
+  - mgmt:catalog/capability/enterprise-risk-register
+---
+
+# SRE to Enterprise risk, the risk from the team's own AI agents: cross-domain contract
+
+Promises Enterprise risk (Management Team) that each Product Team reports its own AI agents' risk, as it does other product risk. An agreed message out of the team; it gives Enterprise risk no approval over the agent.
+
+## Context-map link realized
+
+- Product Team context map, section 4, Management Team: "SRE | The risk from the team's own AI agents | Out to the Management Team" (`ontologies/product-team/domain-models/context-map.md`).
+- Management context map: "Product Teams | Enterprise risk | The risk from the team's own AI agents | Into the Management Team" (`ontologies/management/domain-models/context-map.md`).
+
+The two maps word what crosses the same way; the Management map names "Product Teams" without a subdomain.
+
+## Owner
+
+SRE (Product Team, Product Development) owns the oversight of the product's AI agent and so the meaning of the risk it reports; it governs this contract as the side that exposes it ([policy](../policies/team-owns-and-oversees-its-own-ai-agent.md)). Enterprise risk is its customer and translates the report into the enterprise risk taxonomy in its own anti-corruption layer (`mgmt:catalog/capability/enterprise-risk-register`). (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| The report of the agent's risk | The risk the team's own AI agent carries, in the team's own terms. Open: what it contains (open question 1) | no | When the Site reliability engineer has approved it (`pt:catalog/contract/production-ai-agent-oversight`, guarantee 6). Open: how often (open question 1) |
+
+## Required
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+| Nothing on this link | The enterprise risk taxonomy is Enterprise risk's own; the team does not have to adopt it | no | n/a |
+
+## Permitted interactions
+
+An **agreed message** out of the Product Team, not an approval gate.
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| SRE | Report its own agent's risk in its own terms | Report on another team's agents; withhold its agent's risk because the Technical Team watches model providers |
+| Enterprise risk | Record and translate the report into its taxonomy | Restrict, halt or approve the team's agent; require the team to use the taxonomy |
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| AI agent risk report | Product Team | Proposed in this run; not in a glossary yet |
+| Action trail (of an AI agent) | Product Team | Proposed in this run; not in a glossary yet |
+
+## Error behaviour
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| A report is asked for and the Site reliability engineer has not approved one | `pt.not-ready.agent-control-change-not-approved` | Waits for the team's report |
+| It must be said what a report contains or when it is sent | `pt.undecided.agent-risk-report-content` | Raises the open question with the team |
+
+## Links
+
+- Capability contracts on each side: [`production-ai-agent-oversight.md`](production-ai-agent-oversight.md); Management side: `mgmt:catalog/capability/enterprise-risk-register` (its contract was not checked for this link).
+- Specifications: [`../specifications/production-ai-agent-oversight.feature`](../specifications/production-ai-agent-oversight.feature), scenario "The team reports its own agent's risk to Enterprise risk".
+- Rules: [`team-owns-and-oversees-its-own-ai-agent`](../policies/team-owns-and-oversees-its-own-ai-agent.md)
+- Decisions: Product Team, Management and Technical domain maps, Decisions from review, "Who watches the risk from AI agents and from the AI model providers they depend on?".
+
+## Open questions
+
+1. What the report contains and how often it is sent (`mgmt:catalog/capability/enterprise-risk-register`, open question 3).
+2. Which Product Team role sends it (Management domain map, open question 7, as cited by the enterprise risk register entry).
+3. Whether an agent's wrong action that became an incident is reported here, as delivery risk, or both.

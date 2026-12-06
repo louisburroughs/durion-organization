@@ -179,6 +179,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Service levels are commitments agreed with providing domains and teams; a person judges and negotiates them, with AI analysing past performance."
+    sources: ["bss:catalog/capability/service-level-definition", "bss:catalog/contract/service-level-definition"]
   - id: bss:capability/delegated-limits-publication
     type: Capability
     label: "Delegated limits publication"
@@ -474,6 +475,7 @@ nodes:
       mode: ai-assisted
       provider: third-party
       mode_reason: "The outside service judges what is compliant; a role holder works closely with it and the team to shape the alternative."
+    sources: ["bss:catalog/capability/compliant-path-design", "bss:catalog/contract/compliant-path-design"]
   - id: bss:capability/legal-obligation-tracking
     type: Capability
     label: "Legal obligation tracking"
@@ -518,6 +520,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: third-party
       mode_reason: "What a hold must cover is legal judgement from the outside service; a role holder approves, and requests to Records follow rules."
+    sources: ["bss:catalog/capability/legal-hold-requests", "bss:catalog/contract/legal-hold-requests"]
   - id: bss:capability/legal-awareness-training
     type: Capability
     label: "Legal awareness training"
@@ -608,6 +611,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Coaching rests on trust and confidentiality with a person; AI helps only with preparation and practice material, not the conversation."
+    sources: ["bss:catalog/capability/individual-management-coaching", "bss:catalog/contract/individual-management-coaching"]
   - id: bss:capability/team-coaching
     type: Capability
     label: "Team coaching"
@@ -780,6 +784,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Review reminders and agendas are programmable; a person supports the conversation where commitments are examined."
+    sources: ["bss:catalog/capability/quarterly-tmlu-review-facilitation", "bss:catalog/contract/quarterly-tmlu-review-facilitation"]
   - id: bss:capability/tmlu-procedure-guidance
     type: Capability
     label: "TMLU procedure guidance"
@@ -946,6 +951,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft and maintain method documents from sources; a role holder approves each method before teams rely on it."
+    sources: ["bss:catalog/capability/marketing-method-library", "bss:catalog/contract/marketing-method-library"]
   - id: bss:capability/marketing-template-provision
     type: Capability
     label: "Marketing template provision"
@@ -1214,6 +1220,7 @@ nodes:
       mode_reason: "Each loss differs and needs a person working with the Product Team on ownership and restore state; AI helps reconstruct and draft."
 
   # Capabilities of Privacy & data protection
+    sources: ["bss:catalog/capability/data-loss-recovery-support", "bss:catalog/contract/data-loss-recovery-support"]
   - id: bss:capability/privacy-requirements-publication
     type: Capability
     label: "Privacy requirements publication"
@@ -1259,6 +1266,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI can find the data and draft the response; a role approves each release or deletion of personal data."
+    sources: ["bss:catalog/capability/privacy-request-handling", "bss:catalog/contract/privacy-request-handling"]
   - id: bss:capability/personal-data-inventory
     type: Capability
     label: "Personal data inventory"
@@ -1272,6 +1280,7 @@ nodes:
       mode_reason: "AI can keep the inventory current from catalog and product metadata; a role reviews it periodically and confirms jurisdiction entries."
 
   # Capabilities of Records management & retention
+    sources: ["bss:catalog/capability/personal-data-inventory", "bss:catalog/contract/personal-data-inventory"]
   - id: bss:capability/retention-schedule-management
     type: Capability
     label: "Retention schedule management"
@@ -1353,6 +1362,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft and maintain policies against recognised standards; a role approves what every team must accept."
+    sources: ["bss:catalog/capability/security-policy-and-standards", "bss:catalog/contract/security-policy-and-standards"]
   - id: bss:capability/security-risk-assessment
     type: Capability
     label: "Security risk assessment"
@@ -1397,6 +1407,7 @@ nodes:
       mode: ai-led-human-approved
       provider: third-party
       mode_reason: "Independent testing needs an outside tester; a Durion role approves scope and the rated findings passed to the owning team."
+    sources: ["bss:catalog/capability/security-testing", "bss:catalog/contract/security-testing"]
   - id: bss:capability/policy-non-conformance-handling
     type: Capability
     label: "Policy non-conformance handling"
@@ -1744,6 +1755,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Status against plan can be gathered and reported without action per item; the team reviews the outcome periodically."
+    sources: ["bss:catalog/capability/progress-tracking", "bss:catalog/contract/progress-tracking"]
   - id: bss:capability/team-capacity-planning
     type: Capability
     label: "Team capacity planning"
@@ -9716,6 +9728,234 @@ nodes:
       status: draft
       glossary: bss:catalog/glossary
     sources: ["bss:catalog/glossary"]
+  - id: bss:specification/marketing-method-library
+    type: Document
+    label: "Marketing method library (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/marketing-method-library"]
+  - id: bss:specification/progress-tracking
+    type: Document
+    label: "Progress tracking (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/progress-tracking"]
+  - id: bss:specification/legal-hold-requests
+    type: Document
+    label: "Legal hold requests (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/legal-hold-requests"]
+  - id: bss:specification/quarterly-tmlu-review-facilitation
+    type: Document
+    label: "Quarterly TMLU review facilitation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/quarterly-tmlu-review-facilitation"]
+  - id: bss:specification/service-level-definition
+    type: Document
+    label: "Service level definition (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/service-level-definition"]
+  - id: bss:contract/legal-hold-requests
+    type: Document
+    label: "Legal hold requests: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/legal-hold-requests"]
+  - id: bss:contract/marketing-method-library
+    type: Document
+    label: "Marketing method library: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/marketing-method-library"]
+  - id: bss:contract/progress-tracking
+    type: Document
+    label: "Progress tracking: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/progress-tracking"]
+  - id: bss:contract/service-level-definition
+    type: Document
+    label: "Service level definition: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/service-level-definition"]
+  - id: bss:specification/personal-data-inventory
+    type: Document
+    label: "Personal data inventory (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/personal-data-inventory"]
+  - id: bss:specification/security-testing
+    type: Document
+    label: "Security testing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/security-testing"]
+  - id: bss:contract/personal-data-inventory
+    type: Document
+    label: "Personal data inventory: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/personal-data-inventory"]
+  - id: bss:contract/quarterly-tmlu-review-facilitation
+    type: Document
+    label: "Quarterly TMLU review facilitation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/quarterly-tmlu-review-facilitation"]
+  - id: bss:contract/regulatory-compliance-advisory-to-records-management-retention-legal-hold-requests
+    type: Document
+    label: "Legal hold requests (Legal domain): cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/regulatory-compliance-advisory-to-records-management-retention-legal-hold-requests"]
+  - id: bss:contract/security-testing
+    type: Document
+    label: "Security testing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/security-testing"]
+  - id: bss:policy/security-policies-published-once-for-every-team
+    type: Rule
+    label: "Security policies are published once, for every team, with help to meet them"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["bss:catalog/policy/security-policies-published-once-for-every-team"]
+  - id: bss:specification/individual-management-coaching
+    type: Document
+    label: "Individual management coaching (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/individual-management-coaching"]
+  - id: bss:specification/privacy-request-handling
+    type: Document
+    label: "Privacy request handling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/privacy-request-handling"]
+  - id: bss:contract/individual-management-coaching
+    type: Document
+    label: "Individual management coaching: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/individual-management-coaching"]
+  - id: bss:contract/privacy-request-handling
+    type: Document
+    label: "Privacy request handling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/privacy-request-handling"]
+  - id: bss:contract/team-individual-coaching-to-responsibilities-tmlus-coaching
+    type: Document
+    label: "Team & individual coaching to Responsibilities & TMLUs, coaching: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/team-individual-coaching-to-responsibilities-tmlus-coaching"]
+  - id: bss:specification/compliant-path-design
+    type: Document
+    label: "Compliant-path design (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/compliant-path-design"]
+  - id: bss:specification/security-policy-and-standards
+    type: Document
+    label: "Security policy and standards (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/security-policy-and-standards"]
+  - id: bss:contract/security-policy-and-standards
+    type: Document
+    label: "Security policy and standards: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/security-policy-and-standards"]
+  - id: bss:contract/security-policy-risk-to-product-engineering-security-policies
+    type: Document
+    label: "Security policy & risk to Product engineering, security policies: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/security-policy-risk-to-product-engineering-security-policies"]
+  - id: bss:contract/compliant-path-design
+    type: Document
+    label: "Compliant-path design: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/compliant-path-design"]
+  - id: bss:contract/regulatory-compliance-advisory-to-product-roadmap-improvement-compliant-path-design
+    type: Document
+    label: "Compliant-path design (Product Teams): cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/regulatory-compliance-advisory-to-product-roadmap-improvement-compliant-path-design"]
+  - id: bss:contract/security-policy-risk-to-technical-standards-security-policies
+    type: Document
+    label: "Security policy & risk to Technical standards, security policies: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/security-policy-risk-to-technical-standards-security-policies"]
+  - id: bss:specification/data-loss-recovery-support
+    type: Document
+    label: "Data loss recovery support (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/data-loss-recovery-support"]
+  - id: bss:contract/data-loss-recovery-support
+    type: Document
+    label: "Data loss recovery support: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/data-loss-recovery-support"]
 
 edges:
   - from: bss:domain/service-management
@@ -24839,3 +25079,180 @@ edges:
     props:
       basis: "tech:journey/build-or-buy-decision; tech:catalog/contract/licence-clearance-record-keeping"
       note: "Order only: stage 2 before stage 5; the advice is cited where given, not a precondition."
+  - from: bss:capability/marketing-method-library
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: bss:capability/marketing-method-library
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: bss:capability/marketing-method-library
+    to: bss:specification/marketing-method-library
+    type: documented_by
+  - from: bss:capability/progress-tracking
+    to: bss:policy/business-support-team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: bss:capability/progress-tracking
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: bss:capability/progress-tracking
+    to: bss:specification/progress-tracking
+    type: documented_by
+  - from: bss:capability/legal-hold-requests
+    to: bss:policy/who-may-request-a-legal-hold
+    type: governed_by
+  - from: bss:capability/legal-hold-requests
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: bss:capability/legal-hold-requests
+    to: bss:policy/legal-advice-from-third-party-expert-service
+    type: governed_by
+  - from: bss:capability/legal-hold-requests
+    to: bss:specification/legal-hold-requests
+    type: documented_by
+  - from: bss:capability/quarterly-tmlu-review-facilitation
+    to: bss:policy/tmlu-facilitation-holds-no-tmlu-record
+    type: governed_by
+  - from: bss:capability/quarterly-tmlu-review-facilitation
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: bss:capability/quarterly-tmlu-review-facilitation
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: bss:capability/quarterly-tmlu-review-facilitation
+    to: bss:specification/quarterly-tmlu-review-facilitation
+    type: documented_by
+  - from: bss:capability/security-testing
+    to: bss:policy/procurement-advice-is-advisory
+    type: governed_by
+  - from: bss:capability/security-testing
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: bss:capability/service-level-definition
+    to: bss:policy/usage-is-not-a-basis-for-charging
+    type: governed_by
+  - from: bss:capability/service-level-definition
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: bss:capability/service-level-definition
+    to: bss:specification/service-level-definition
+    type: documented_by
+  - from: bss:capability/legal-hold-requests
+    to: bss:contract/legal-hold-requests
+    type: documented_by
+  - from: bss:capability/marketing-method-library
+    to: bss:contract/marketing-method-library
+    type: documented_by
+  - from: bss:capability/progress-tracking
+    to: bss:contract/progress-tracking
+    type: documented_by
+  - from: bss:capability/service-level-definition
+    to: bss:contract/service-level-definition
+    type: documented_by
+  - from: bss:capability/personal-data-inventory
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: bss:capability/personal-data-inventory
+    to: bss:policy/data-catalog-leaves-product-ontologies-with-their-teams
+    type: governed_by
+  - from: bss:capability/personal-data-inventory
+    to: bss:specification/personal-data-inventory
+    type: documented_by
+  - from: bss:capability/security-testing
+    to: bss:specification/security-testing
+    type: documented_by
+  - from: bss:capability/personal-data-inventory
+    to: bss:contract/personal-data-inventory
+    type: documented_by
+  - from: bss:capability/quarterly-tmlu-review-facilitation
+    to: bss:contract/quarterly-tmlu-review-facilitation
+    type: documented_by
+  - from: bss:subdomain/regulatory-compliance-advisory
+    to: bss:contract/regulatory-compliance-advisory-to-records-management-retention-legal-hold-requests
+    type: documented_by
+  - from: bss:subdomain/records-management-retention
+    to: bss:contract/regulatory-compliance-advisory-to-records-management-retention-legal-hold-requests
+    type: documented_by
+  - from: bss:capability/security-testing
+    to: bss:contract/security-testing
+    type: documented_by
+  - from: bss:subdomain/security-policy-risk
+    to: bss:policy/security-policies-published-once-for-every-team
+    type: governed_by
+  - from: bss:capability/security-policy-and-standards
+    to: bss:policy/security-policies-published-once-for-every-team
+    type: governed_by
+  - from: bss:subdomain/security-operations-incident-response
+    to: mgmt:contract/enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination
+    type: documented_by
+  - from: bss:capability/individual-management-coaching
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: bss:capability/individual-management-coaching
+    to: bss:specification/individual-management-coaching
+    type: documented_by
+  - from: bss:capability/privacy-request-handling
+    to: mgmt:policy/compliance-leads-every-government-inquiry
+    type: governed_by
+  - from: bss:capability/privacy-request-handling
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: bss:capability/privacy-request-handling
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: bss:capability/privacy-request-handling
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: bss:capability/privacy-request-handling
+    to: bss:specification/privacy-request-handling
+    type: documented_by
+  - from: bss:capability/individual-management-coaching
+    to: bss:contract/individual-management-coaching
+    type: documented_by
+  - from: bss:capability/privacy-request-handling
+    to: bss:contract/privacy-request-handling
+    type: documented_by
+  - from: bss:subdomain/team-individual-coaching
+    to: bss:contract/team-individual-coaching-to-responsibilities-tmlus-coaching
+    type: documented_by
+  - from: bss:capability/compliant-path-design
+    to: bss:policy/legal-advice-from-third-party-expert-service
+    type: governed_by
+  - from: bss:capability/compliant-path-design
+    to: bss:specification/compliant-path-design
+    type: documented_by
+  - from: bss:capability/security-policy-and-standards
+    to: bss:policy/access-follows-access-policy
+    type: governed_by
+  - from: bss:capability/security-policy-and-standards
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: bss:capability/security-policy-and-standards
+    to: mgmt:policy/workplace-technology-within-security-and-access-policies
+    type: governed_by
+  - from: bss:capability/security-policy-and-standards
+    to: bss:specification/security-policy-and-standards
+    type: documented_by
+  - from: bss:capability/security-policy-and-standards
+    to: bss:contract/security-policy-and-standards
+    type: documented_by
+  - from: bss:subdomain/security-policy-risk
+    to: bss:contract/security-policy-risk-to-product-engineering-security-policies
+    type: documented_by
+  - from: bss:capability/compliant-path-design
+    to: bss:contract/compliant-path-design
+    type: documented_by
+  - from: bss:subdomain/regulatory-compliance-advisory
+    to: bss:contract/regulatory-compliance-advisory-to-product-roadmap-improvement-compliant-path-design
+    type: documented_by
+  - from: bss:subdomain/security-policy-risk
+    to: bss:contract/security-policy-risk-to-technical-standards-security-policies
+    type: documented_by
+  - from: bss:capability/data-loss-recovery-support
+    to: bss:policy/data-catalog-leaves-product-ontologies-with-their-teams
+    type: governed_by
+  - from: bss:capability/data-loss-recovery-support
+    to: bss:specification/data-loss-recovery-support
+    type: documented_by
+  - from: bss:capability/data-loss-recovery-support
+    to: bss:contract/data-loss-recovery-support
+    type: documented_by

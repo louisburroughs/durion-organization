@@ -44,9 +44,11 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Innovation sharing](innovation-sharing.feature) | 4 scenarios. | draft |
 | [Key dependency tracking](key-dependency-tracking.feature) | 5 scenarios. | draft |
 | [Lead generation](lead-generation.feature) | 3 scenarios. | draft |
+| [Live product maintenance](live-product-maintenance.feature) | 5 scenarios. | draft |
 | [Long-absence cover](long-absence-cover.feature) | 5 scenarios. | draft |
 | [Market and competitor analysis](market-and-competitor-analysis.feature) | 4 scenarios. | draft |
 | [Marketing effectiveness analysis](marketing-effectiveness-analysis.feature) | 5 scenarios. | draft |
+| [Marketing goal setting](marketing-goal-setting.feature) | 5 scenarios. | draft |
 | [Member departure handling](member-departure-handling.feature) | 4 scenarios. | draft |
 | [Member exchange](member-exchange.feature) | 5 scenarios. | draft |
 | [Member removal from team](member-removal-from-team.feature) | 4 scenarios. | draft |
@@ -71,12 +73,15 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Product purchasing](product-purchasing.feature) | 5 scenarios. | draft |
 | [Product results reporting](product-results-reporting.feature) | 5 scenarios. | draft |
 | [Product retirement execution](product-retirement-execution.feature) | 4 scenarios. | draft |
+| [Production AI agent oversight](production-ai-agent-oversight.feature) | 5 scenarios. | draft |
 | [Production infrastructure operation](production-infrastructure-operation.feature) | 5 scenarios. | draft |
 | [Profit share allocation](profit-share-allocation.feature) | 5 scenarios. | draft |
+| [Progress tracking](progress-tracking.feature) | 5 scenarios. | draft |
 | [Proposed ontology drafting](proposed-ontology-drafting.feature) | 4 scenarios. | draft |
 | [Purchase submission for payment](purchase-submission-for-payment.feature) | 4 scenarios. | draft |
 | [R&D fund allocation](r-d-fund-allocation.feature) | 5 scenarios. | draft |
 | [Recovery exercising](recovery-exercising.feature) | 4 scenarios. | draft |
+| [Release deployment](release-deployment.feature) | 3 scenarios. | draft |
 | [Reliability monitoring](reliability-monitoring.feature) | 5 scenarios. | draft |
 | [Renewal management](renewal-management.feature) | 4 scenarios. | draft |
 | [Responsibility allocation](responsibility-allocation.feature) | 4 scenarios. | draft |
@@ -84,10 +89,13 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Revenue expectation forecasting](revenue-expectation-forecasting.feature) | 5 scenarios. | draft |
 | [Roadmap item handoff](roadmap-item-handoff.feature) | 5 scenarios. | draft |
 | [Roadmap prioritization](roadmap-prioritization.feature) | 5 scenarios. | draft |
+| [Sales target setting](sales-target-setting.feature) | 5 scenarios. | draft |
 | [Service credit and refund decisions](service-credit-and-refund-decisions.feature) | 5 scenarios. | draft |
+| [Shipped component inventory](shipped-component-inventory.feature) | 3 scenarios. | draft |
 | [Strategic domain modeling](strategic-domain-modeling.feature) | 5 scenarios. | draft |
 | [Subscription order handling](subscription-order-handling.feature) | 5 scenarios. | draft |
 | [Succession case preparation](succession-case-preparation.feature) | 4 scenarios. | draft |
+| [Support request handling](support-request-handling.feature) | 5 scenarios. | draft |
 | [Team decision record](team-decision-record.feature) | 4 scenarios. | draft |
 | [Team rebuild cooperation](team-rebuild-cooperation.feature) | 4 scenarios. | draft |
 | [Team vendor exit planning](team-vendor-exit-planning.feature) | 5 scenarios. | draft |

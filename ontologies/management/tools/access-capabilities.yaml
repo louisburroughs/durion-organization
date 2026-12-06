@@ -1207,6 +1207,32 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - tech:role/tmlu-steward
+- id: mgmt:access/emergency-communications-coordination
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/emergency-communications-coordination/propose-emergency-messages
+  - mgmt:permission/emergency-communications-coordination/approve-emergency-message
+  - mgmt:permission/emergency-communications-coordination/decline-emergency-message
+  - mgmt:permission/emergency-communications-coordination/publish-emergency-message
+  - mgmt:permission/emergency-communications-coordination/read-emergency-message-record
+  basis: owned_by
+  roles:
+  - mgmt:role/brand-communications-steward
+- id: mgmt:access/emergency-declaration-and-coordination
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/emergency-declaration-and-coordination/record-emergency-declaration
+  - mgmt:permission/emergency-declaration-and-coordination/decline-emergency-referral
+  - mgmt:permission/emergency-declaration-and-coordination/record-binding-decision
+  - mgmt:permission/emergency-declaration-and-coordination/hand-over-emergency-loss-notice
+  - mgmt:permission/emergency-declaration-and-coordination/read-declared-emergency
+  basis: owned_by
+  roles:
+  - mgmt:role/continuity-and-emergency-coordinator
 - id: mgmt:access/employee-record-opening
   label: Opening and keeping a new employee's record
   description: Opening the employment record of an approved hire with where the person works, reading it, and confirming the person is on payroll before the hand-over.
@@ -1303,6 +1329,19 @@ access_capabilities:
   - mgmt:permission/device-provisioning-and-lifecycle/request-device-purchase
   - mgmt:permission/device-provisioning-and-lifecycle/record-device-issued
   - mgmt:permission/device-provisioning-and-lifecycle/check-device-issue
+  basis: owned_by
+  roles:
+  - mgmt:role/workplace-technology-administrator
+- id: mgmt:access/equipment-disposal
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/equipment-disposal/check-legal-hold
+  - mgmt:permission/equipment-disposal/propose-disposal
+  - mgmt:permission/equipment-disposal/approve-data-removal
+  - mgmt:permission/equipment-disposal/dispose-equipment
+  - mgmt:permission/equipment-disposal/read-disposal-record
   basis: owned_by
   roles:
   - mgmt:role/workplace-technology-administrator
@@ -2777,6 +2816,19 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/portfolio-steward
+- id: mgmt:access/product-cover-arrangement
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/product-cover-arrangement/list-available-people
+  - mgmt:permission/product-cover-arrangement/record-cover-arrangement
+  - mgmt:permission/product-cover-arrangement/notify-cover-arranged
+  - mgmt:permission/product-cover-arrangement/record-product-return
+  - mgmt:permission/product-cover-arrangement/read-cover
+  basis: owned_by
+  roles:
+  - mgmt:role/portfolio-steward
 - id: mgmt:access/product-ending-decisions
   label: Deciding how a product leaves or changes hands in the portfolio
   description: 'The Portfolio steward''s work on a product''s succession, transfer, retirement, sale or spin-off: bringing the options or the case, recording what was decided and closed, returning the decision to the product''s team and signalling departures.'
@@ -3241,6 +3293,45 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/workplace-technology-planner
+- id: mgmt:access/standards-exception-and-non-conformance-handling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/standards-exception-and-non-conformance-handling/record-exception-request
+  - mgmt:permission/standards-exception-and-non-conformance-handling/record-shortfall-report
+  - mgmt:permission/standards-exception-and-non-conformance-handling/propose-assessment
+  - mgmt:permission/standards-exception-and-non-conformance-handling/approve-exception
+  - mgmt:permission/standards-exception-and-non-conformance-handling/decline-exception
+  - mgmt:permission/standards-exception-and-non-conformance-handling/read-decision
+  basis: owned_by
+  roles:
+  - mgmt:role/standards-steward
+- id: mgmt:access/standards-publication-and-versioning
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/standards-publication-and-versioning/publish-standard
+  - mgmt:permission/standards-publication-and-versioning/publish-retirement
+  - mgmt:permission/standards-publication-and-versioning/hand-over-service-standard
+  - mgmt:permission/standards-publication-and-versioning/list-standards-in-force
+  basis: owned_by
+  roles:
+  - mgmt:role/standards-steward
+- id: mgmt:access/statutory-financial-filing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/statutory-financial-filing/hand-over-filing-instruction
+  - mgmt:permission/statutory-financial-filing/record-prepared-filing
+  - mgmt:permission/statutory-financial-filing/approve-statutory-filing
+  - mgmt:permission/statutory-financial-filing/decline-statutory-filing
+  - mgmt:permission/statutory-financial-filing/issue-statutory-filing
+  basis: owned_by
+  roles:
+  - mgmt:role/financial-controller
 - id: mgmt:access/strategic-partnership-contribution
   label: Contribute to strategic partnership planning
   description: Bring potential partners, assess a partner's technology or portfolio fit, and shape the draft plan, without recording the decision or taking the partnership forward.
@@ -3443,6 +3534,20 @@ access_capabilities:
   - mgmt:permission/tax-assessment-handling/hand-over-facts-and-records
   - mgmt:permission/tax-assessment-handling/hand-over-legal-hold-need
   - mgmt:permission/tax-assessment-handling/read-assessment-supply
+  basis: owned_by
+  roles:
+  - mgmt:role/financial-controller
+- id: mgmt:access/tax-return-preparation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/tax-return-preparation/hand-over-return-instruction
+  - mgmt:permission/tax-return-preparation/record-prepared-return
+  - mgmt:permission/tax-return-preparation/approve-tax-return
+  - mgmt:permission/tax-return-preparation/decline-tax-return
+  - mgmt:permission/tax-return-preparation/issue-tax-return
+  - mgmt:permission/tax-return-preparation/hand-over-tax-due-or-refund
   basis: owned_by
   roles:
   - mgmt:role/financial-controller

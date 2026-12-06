@@ -1,0 +1,104 @@
+---
+id: tech:catalog/contract/adoption-support
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/adoption-support
+graph_nodes: [tech:capability/adoption-support]
+sources:
+  - tech:catalog/capability/adoption-support
+  - tech:catalog/specification/adoption-support
+  - tech:catalog/policy/one-register-of-recommendations-and-adoptions
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - tech:catalog/contract/recommendation-and-adoption-register
+  - tech:catalog/contract/adoption-documentation
+  - tech:catalog/contract/packaging-dissemination-to-product-engineering-packaged-reusable-assets
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/context-map.md
+---
+
+# Adoption support: capability contract
+
+Promises a Product Team that wants a recommended or packaged item that it can see the item working and get help while it adopts it, that the help asks and gives no approval, that the team keeps its decision and does the work in its own product, and that helping records nothing in the register. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The recommended or packaged item | What the Technical Team recommends, as the register shows it; in this journey, an agent framework or automation tool | Reusable frameworks & components (`tech:capability/recommendation-and-adoption-register`, stage 5); for a packaged innovation, Innovation packaging (same subdomain) | no | always |
+| The approved adoption documentation | Documentation from which a team can understand and adopt the item | Adoption documentation, same subdomain (stage 6) | no | when it exists |
+| The team's request | That a team asks to see the item or for help adopting it | Product engineering, a Product Team (context-map row "packaged reusable assets"). An input fact, not a request to approve | no | always |
+| The team's decision to adopt | That the team has decided, by its own consensus, to adopt the item | The Product Team (`tech:journey/innovation-adoption-by-a-team`, stage 2) | no | for help during implementation |
+| Demonstrations drawn from the original experiments | What the experiments showed, for a demonstration | Technology researcher (`tech:role/technology-researcher`), contributing role in the graph | no | when the item came from an experiment |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The demonstration | That the item was shown working to a team, in a tools-development sandbox | The Product Team (context-map row "packaged reusable assets"); recorded in Packaging & dissemination | no |
+| The adoption help given | That a team was helped while adopting the item, and with what | The Product Team; recorded in Packaging & dissemination | no |
+| An answer to a routine question | Open: which questions are routine (entry, open question 3) | The Product Team | no |
+
+## Preconditions
+
+1. The item is recommended and the register shows it, or it is a packaged innovation (`tech:journey/agent-framework-recommendation`, stage 5 before stage 6; `tech:journey/innovation-packaging-and-release`, stages 5 and 6; specification, first scenario).
+2. A team has asked to see the item or for help (first scenario; `tech:journey/innovation-adoption-by-a-team`, trigger). Open: the team is not a Product Team (entry, open question 4).
+3. For help during implementation: the team has decided by its own consensus to adopt the item (third scenario; `tech:journey/innovation-adoption-by-a-team`, stages 2 and 3).
+4. For help to be read: it is recorded (guarantees 1 and 3).
+
+## Guarantees
+
+1. A team that asks sees the item working in a tools-development sandbox, and the demonstration is recorded with the item and the team ("A team that wants a recommended framework is shown it working").
+2. Help asks the team for no approval and gives it none, and the team remains free not to adopt ("Help is not an approval gate"; context-map design rules; Technical domain map, "Demonstrate, don't police").
+3. Help during implementation is recorded with the item and the team; the team implements the item in its own product and nothing of the Technical Team runs in production ("Help during implementation follows the team's own decision and leaves the work to the team"; sandbox policy, point 1).
+4. Adoption support records nothing in the recommendation and adoption register ("Help is not the record of an adoption"; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`).
+
+Not promised, because nothing recorded supports it: that teams are told help is available (entry, open question 2); unattended answers to routine questions (entry, open question 3); help for a team that is not a Product Team (entry, open question 4); publishing the reasons for not recommending (entry, open question 6).
+
+## Error behaviour
+
+`tech.not-found.recommendation-not-in-register` is existing (Technical `errors.md`); every other code is new and is reported in the run notes.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| Help or a demonstration is asked for an item the register does not show as recommended, and that is not a packaged innovation | `tech.not-found.recommendation-not-in-register` (existing) | No help is recorded | Asks about a recommended item, or waits for the recommendation |
+| Help during implementation is asked before the team has decided to adopt | `tech.not-ready.team-has-not-chosen-to-adopt` | No implementation help is recorded; a demonstration is still available (guarantee 1) | The team decides by its own consensus, then asks again |
+| Help or a demonstration is asked for and none is recorded | `tech.not-found.adoption-help-not-found` | Nothing changes | Checks which item and team are meant |
+| Adoption support is asked to approve, require or stop a team's adoption, to do work in a team's product, to run something in production, or to record an adoption in the register | `tech.declined.outside-adoption-support` | Nothing is approved, required, stopped, done, run or recorded (guarantees 2 to 4) | The team decides and implements; Innovation adoption reporting passes adoptions to the register; a requirement on every team goes to the standards path |
+| A question is to be answered with no person present and no rule says which questions are routine | `tech.undecided.routine-adoption-questions-not-defined` | No unattended answer is given | A person answers; the open question is raised (entry, open question 3) |
+| Help is asked by a team that is not a Product Team, for which no context-map row carries it | `tech.undecided.adoption-support-for-a-team-without-a-row` | Nothing crosses on an assumed link | Stops and raises the open question (entry, open question 4) |
+
+## Rules enforced
+
+- `tech:catalog/policy/one-register-of-recommendations-and-adoptions`: guarantee 4 and the declined error.
+- `tech:catalog/policy/tools-development-sandboxes-are-non-production` (point 1): guarantees 1 and 3.
+- "Product Teams are customers ... never routine approval gates" (context-map design rules; no catalog entry): guarantee 2 and the declined error.
+
+## Related capabilities
+
+Edges to other capabilities of `tech:journey/agent-framework-recommendation` only. Report only; proposed.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `tech:capability/adoption-support` | requires | `tech:capability/recommendation-and-adoption-register` | Precondition 1 holds only because the register shows the recommendation (journey stage 5, then stage 6; outcome "recommended and registered with adoption help") |
+| `tech:capability/adoption-documentation` | precedes | `tech:capability/adoption-support` | Both in stage 6; in `tech:journey/innovation-packaging-and-release` documentation (stage 3) comes before the announcement (stage 6). Not `requires`: no source says help waits for documentation |
+
+## Links
+
+- Capability entry: [`../capabilities/adoption-support.md`](../capabilities/adoption-support.md)
+- Specification: [`../specifications/adoption-support.feature`](../specifications/adoption-support.feature)
+- Rules: [`one-register-of-recommendations-and-adoptions`](../policies/one-register-of-recommendations-and-adoptions.md); [`tools-development-sandboxes-are-non-production`](../policies/tools-development-sandboxes-are-non-production.md)
+- Decisions: Technical domain map, purpose ("Demonstrate, don't police") and Decisions from review "How many registers does the Technical Team keep of what it has recommended and who adopted it?"
+- Cross-domain contracts it relies on: [`packaging-dissemination-to-product-engineering-packaged-reusable-assets`](packaging-dissemination-to-product-engineering-packaged-reusable-assets.md) (draft, written in this run). A recommended framework not packaged here may instead reach the team on [`reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration`](reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration.md) (entry, open question 1).
+
+## Open questions
+
+1. Whether the capability covers recommended frameworks and components not packaged here, and its division with Component adoption support (entry, open question 1): precondition 1 names both cases until it is decided.
+2. How teams learn that help is offered (entry, open question 2).
+3. Which questions AI may answer unattended (entry, open question 3): the third output is open.
+4. Help for teams other than Product Teams (entry, open question 4): precondition 2 is open for them.
+5. Guarantees 1 and 3 rest on candidate journeys and the draft context maps, not on a recorded decision.

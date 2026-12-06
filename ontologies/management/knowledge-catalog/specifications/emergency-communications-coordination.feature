@@ -1,0 +1,53 @@
+# id: mgmt:catalog/specification/emergency-communications-coordination
+# status: draft
+# steward: TBD
+# capability: mgmt:capability/emergency-communications-coordination
+# sources: ontologies/management/domain-models/domain-map.md (Decisions from review, who coordinates and approves
+#          what Durion says outside during a declared emergency; which subdomain declares an emergency),
+#          ontologies/management/domain-models/context-map.md (Enterprise risk to Brand & corporate communications;
+#          Product Teams and Brand & corporate communications; External parties, the disclosure gate),
+#          ontologies/business-support/domain-models/journey-map.md (Notifying a personal data breach, stage 4),
+#          ontologies/management/domain-models/journey-map.md (Communicating during a declared emergency),
+#          ontologies/management/knowledge-graph/graph.yaml (candidate capability and mode)
+# rules: mgmt:catalog/policy/outside-communications-in-the-corporations-name,
+#        mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
+# Not covered, because undecided: who approves a breach notice outside a declared emergency; whether a notice
+# to an authority is approved here or is Compliance's dealing with regulators; who approves (the Brand and
+# communications steward or the CEO); how the two halves of the disclosure gate combine; whether a team may
+# adapt the approved message; correction of a released message; what law requires of a breach notice.
+# See Open questions in capabilities/emergency-communications-coordination.md.
+# The approval in the second scenario rests on the capability's candidate mode (AI-assisted), which is not agreed.
+Feature: Emergency communications coordination
+
+  Scenario: In a declared emergency, what Durion says outside is coordinated and approved for every audience
+    Given Enterprise risk has declared an emergency
+    And a personal data breach is part of the emergency
+    When notices and messages are prepared for the outside audiences that need them
+    Then each message is coordinated and approved in Brand & corporate communications
+    And a record of what was said, and to which audience, is kept for the review of the emergency
+
+  Scenario: A message that is not approved, or has not passed the disclosure gate, does not leave
+    Given an emergency has been declared
+    And a message for an outside audience has been drafted with AI help
+    When no role holder has approved it, or it has not passed the disclosure gate
+    Then the message does not leave the company
+
+  Scenario: The Product Team delivers the approved message to its own customers
+    Given an emergency has been declared
+    And an outside message for a product's customers has been approved
+    When the message is to reach the product's customers
+    Then the approved message is passed to the product's Product Team
+    And the team delivers it to its own customers
+
+  Scenario: Outside a declared emergency nothing is approved here
+    Given no emergency has been declared
+    When a Product Team sends a message to its own customers
+    Then no approval is sought from Brand & corporate communications
+    And the message stays the team's own
+
+  Scenario: Approving a breach notice does not decide whether to notify
+    Given a personal data breach is part of a declared emergency
+    And the Privacy officer has not recorded a decision to notify
+    When a notice is brought for approval
+    Then no notice is approved as a notification
+    And whether to notify stays the Privacy officer's decision

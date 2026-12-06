@@ -1866,6 +1866,106 @@ permissions:
   ai_agent: with_person
   description: Lets the holder release an approved answer to the prospective investor who asked; this is the step at which confidential company information leaves the company.
   described: true
+- id: mgmt:permission/emergency-communications-coordination/propose-emergency-messages
+  capability: mgmt:capability/emergency-communications-coordination
+  kind: command
+  operations:
+  - mgmt:operation/emergency-communications-coordination/propose-emergency-messages
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/emergency-communications-coordination/approve-emergency-message
+  capability: mgmt:capability/emergency-communications-coordination
+  kind: command
+  operations:
+  - mgmt:operation/emergency-communications-coordination/approve-emergency-message
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/emergency-communications-coordination/decline-emergency-message
+  capability: mgmt:capability/emergency-communications-coordination
+  kind: command
+  operations:
+  - mgmt:operation/emergency-communications-coordination/decline-emergency-message
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/emergency-communications-coordination/publish-emergency-message
+  capability: mgmt:capability/emergency-communications-coordination
+  kind: command
+  operations:
+  - mgmt:operation/emergency-communications-coordination/publish-emergency-message
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/emergency-communications-coordination/read-emergency-message-record
+  capability: mgmt:capability/emergency-communications-coordination
+  kind: query
+  operations:
+  - mgmt:operation/emergency-communications-coordination/read-emergency-message-record
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/emergency-declaration-and-coordination/record-emergency-declaration
+  capability: mgmt:capability/emergency-declaration-and-coordination
+  kind: command
+  operations:
+  - mgmt:operation/emergency-declaration-and-coordination/record-emergency-declaration
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/emergency-declaration-and-coordination/decline-emergency-referral
+  capability: mgmt:capability/emergency-declaration-and-coordination
+  kind: command
+  operations:
+  - mgmt:operation/emergency-declaration-and-coordination/decline-emergency-referral
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/emergency-declaration-and-coordination/record-binding-decision
+  capability: mgmt:capability/emergency-declaration-and-coordination
+  kind: command
+  operations:
+  - mgmt:operation/emergency-declaration-and-coordination/record-binding-decision
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/emergency-declaration-and-coordination/hand-over-emergency-loss-notice
+  capability: mgmt:capability/emergency-declaration-and-coordination
+  kind: command
+  operations:
+  - mgmt:operation/emergency-declaration-and-coordination/hand-over-emergency-loss-notice
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/emergency-declaration-and-coordination/read-declared-emergency
+  capability: mgmt:capability/emergency-declaration-and-coordination
+  kind: query
+  operations:
+  - mgmt:operation/emergency-declaration-and-coordination/read-declared-emergency
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/employee-expense-reimbursement/record-expense-claim
   capability: mgmt:capability/employee-expense-reimbursement
   kind: command
@@ -2106,6 +2206,56 @@ permissions:
   ai_agent: with_person
   description: See what was recorded in the enterprise risk register and has not yet been reviewed by the Enterprise risk officer.
   described: true
+- id: mgmt:permission/equipment-disposal/check-legal-hold
+  capability: mgmt:capability/equipment-disposal
+  kind: query
+  operations:
+  - mgmt:operation/equipment-disposal/check-legal-hold
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/equipment-disposal/propose-disposal
+  capability: mgmt:capability/equipment-disposal
+  kind: command
+  operations:
+  - mgmt:operation/equipment-disposal/propose-disposal
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/equipment-disposal/approve-data-removal
+  capability: mgmt:capability/equipment-disposal
+  kind: command
+  operations:
+  - mgmt:operation/equipment-disposal/approve-data-removal
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/equipment-disposal/dispose-equipment
+  capability: mgmt:capability/equipment-disposal
+  kind: command
+  operations:
+  - mgmt:operation/equipment-disposal/dispose-equipment
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/equipment-disposal/read-disposal-record
+  capability: mgmt:capability/equipment-disposal
+  kind: query
+  operations:
+  - mgmt:operation/equipment-disposal/read-disposal-record
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/escalated-deadlock-resolution/read-escalated-decision
   capability: mgmt:capability/escalated-deadlock-resolution
   kind: query
@@ -4246,6 +4396,56 @@ permissions:
   ai_agent: none
   description: Lets a person confirm whether the published condition is met and report that answer, without the findings, to intake.
   described: true
+- id: mgmt:permission/product-cover-arrangement/list-available-people
+  capability: mgmt:capability/product-cover-arrangement
+  kind: query
+  operations:
+  - mgmt:operation/product-cover-arrangement/list-available-people
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/product-cover-arrangement/record-cover-arrangement
+  capability: mgmt:capability/product-cover-arrangement
+  kind: command
+  operations:
+  - mgmt:operation/product-cover-arrangement/record-cover-arrangement
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/product-cover-arrangement/notify-cover-arranged
+  capability: mgmt:capability/product-cover-arrangement
+  kind: event
+  operations:
+  - mgmt:operation/product-cover-arrangement/notify-cover-arranged
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/product-cover-arrangement/record-product-return
+  capability: mgmt:capability/product-cover-arrangement
+  kind: command
+  operations:
+  - mgmt:operation/product-cover-arrangement/record-product-return
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/product-cover-arrangement/read-cover
+  capability: mgmt:capability/product-cover-arrangement
+  kind: query
+  operations:
+  - mgmt:operation/product-cover-arrangement/read-cover
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/product-sale-and-spin-off/read-product-sale
   capability: mgmt:capability/product-sale-and-spin-off
   kind: query
@@ -5266,6 +5466,156 @@ permissions:
   ai_agent: unattended
   description: See which category approach stands for a buying category of the corporation, or what it is waiting for.
   described: true
+- id: mgmt:permission/standards-exception-and-non-conformance-handling/record-exception-request
+  capability: mgmt:capability/standards-exception-and-non-conformance-handling
+  kind: command
+  operations:
+  - mgmt:operation/standards-exception-and-non-conformance-handling/record-exception-request
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/standards-exception-and-non-conformance-handling/record-shortfall-report
+  capability: mgmt:capability/standards-exception-and-non-conformance-handling
+  kind: command
+  operations:
+  - mgmt:operation/standards-exception-and-non-conformance-handling/record-shortfall-report
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/standards-exception-and-non-conformance-handling/propose-assessment
+  capability: mgmt:capability/standards-exception-and-non-conformance-handling
+  kind: command
+  operations:
+  - mgmt:operation/standards-exception-and-non-conformance-handling/propose-assessment
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/standards-exception-and-non-conformance-handling/approve-exception
+  capability: mgmt:capability/standards-exception-and-non-conformance-handling
+  kind: command
+  operations:
+  - mgmt:operation/standards-exception-and-non-conformance-handling/approve-exception
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/standards-exception-and-non-conformance-handling/decline-exception
+  capability: mgmt:capability/standards-exception-and-non-conformance-handling
+  kind: command
+  operations:
+  - mgmt:operation/standards-exception-and-non-conformance-handling/decline-exception
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/standards-exception-and-non-conformance-handling/read-decision
+  capability: mgmt:capability/standards-exception-and-non-conformance-handling
+  kind: query
+  operations:
+  - mgmt:operation/standards-exception-and-non-conformance-handling/read-decision
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/standards-publication-and-versioning/publish-standard
+  capability: mgmt:capability/standards-publication-and-versioning
+  kind: command
+  operations:
+  - mgmt:operation/standards-publication-and-versioning/publish-standard
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/standards-publication-and-versioning/publish-retirement
+  capability: mgmt:capability/standards-publication-and-versioning
+  kind: command
+  operations:
+  - mgmt:operation/standards-publication-and-versioning/publish-retirement
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/standards-publication-and-versioning/hand-over-service-standard
+  capability: mgmt:capability/standards-publication-and-versioning
+  kind: command
+  operations:
+  - mgmt:operation/standards-publication-and-versioning/hand-over-service-standard
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/standards-publication-and-versioning/list-standards-in-force
+  capability: mgmt:capability/standards-publication-and-versioning
+  kind: query
+  operations:
+  - mgmt:operation/standards-publication-and-versioning/list-standards-in-force
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/statutory-financial-filing/hand-over-filing-instruction
+  capability: mgmt:capability/statutory-financial-filing
+  kind: command
+  operations:
+  - mgmt:operation/statutory-financial-filing/hand-over-filing-instruction
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/statutory-financial-filing/record-prepared-filing
+  capability: mgmt:capability/statutory-financial-filing
+  kind: command
+  operations:
+  - mgmt:operation/statutory-financial-filing/record-prepared-filing
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/statutory-financial-filing/approve-statutory-filing
+  capability: mgmt:capability/statutory-financial-filing
+  kind: command
+  operations:
+  - mgmt:operation/statutory-financial-filing/approve-statutory-filing
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/statutory-financial-filing/decline-statutory-filing
+  capability: mgmt:capability/statutory-financial-filing
+  kind: command
+  operations:
+  - mgmt:operation/statutory-financial-filing/decline-statutory-filing
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/statutory-financial-filing/issue-statutory-filing
+  capability: mgmt:capability/statutory-financial-filing
+  kind: command
+  operations:
+  - mgmt:operation/statutory-financial-filing/issue-statutory-filing
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/strategic-partnership-planning/record-potential-partner
   capability: mgmt:capability/strategic-partnership-planning
   kind: command
@@ -5586,6 +5936,66 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see what has been assembled, approved and supplied for a tax matter, which may include personal data.
   described: true
+- id: mgmt:permission/tax-return-preparation/hand-over-return-instruction
+  capability: mgmt:capability/tax-return-preparation
+  kind: command
+  operations:
+  - mgmt:operation/tax-return-preparation/hand-over-return-instruction
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/tax-return-preparation/record-prepared-return
+  capability: mgmt:capability/tax-return-preparation
+  kind: command
+  operations:
+  - mgmt:operation/tax-return-preparation/record-prepared-return
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/tax-return-preparation/approve-tax-return
+  capability: mgmt:capability/tax-return-preparation
+  kind: command
+  operations:
+  - mgmt:operation/tax-return-preparation/approve-tax-return
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/tax-return-preparation/decline-tax-return
+  capability: mgmt:capability/tax-return-preparation
+  kind: command
+  operations:
+  - mgmt:operation/tax-return-preparation/decline-tax-return
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/tax-return-preparation/issue-tax-return
+  capability: mgmt:capability/tax-return-preparation
+  kind: command
+  operations:
+  - mgmt:operation/tax-return-preparation/issue-tax-return
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/tax-return-preparation/hand-over-tax-due-or-refund
+  capability: mgmt:capability/tax-return-preparation
+  kind: command
+  operations:
+  - mgmt:operation/tax-return-preparation/hand-over-tax-due-or-refund
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/team-and-consolidated-bookkeeping/record-book-entry
   capability: mgmt:capability/team-and-consolidated-bookkeeping
   kind: command

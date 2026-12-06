@@ -1,0 +1,244 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/standards-exception-and-non-conformance-handling"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/standards-exception-and-non-conformance-handling"
+contract: "mgmt:catalog/contract/standards-exception-and-non-conformance-handling"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/standards-exception-and-non-conformance-handling/record-exception-request"
+    purpose: "Record a team's request for an exception to an approved standard."
+    kind: command
+    when_to_use: >-
+      Use it when a team asks Standards for an exception to an approved standard.
+    when_not_to_use: >-
+      It decides nothing and grants nothing. Do not use it for a report of a shortfall.
+    inputs:
+      - fact: "The request for an exception"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+      - fact: "The approved standard concerned"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The request for an exception"
+        to: "mgmt:role/standards-steward"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [3]
+    errors:
+      - "mgmt.not-found.standard-not-published"
+      - "mgmt.undecided.exception-request-route-for-team"
+    permission: "mgmt:permission/standards-exception-and-non-conformance-handling/record-exception-request"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+        - "pt:role/team-governance-liaison"
+        - "mgmt:role/standards-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who in a team makes the request is a parked role question; requests from teams other than Product Teams have no row (contract open question 4)."
+
+  - id: "mgmt:operation/standards-exception-and-non-conformance-handling/record-shortfall-report"
+    purpose: "Record a report that a product or service does not meet an approved standard."
+    kind: command
+    when_to_use: >-
+      Use it when a certification audit, a pipeline check, a review or a team reports a shortfall against an approved standard.
+    when_not_to_use: >-
+      It corrects nothing and gates nothing; correction is the team's own work.
+    inputs:
+      - fact: "The report of a shortfall"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: always
+        note: "Certification findings come from the same subdomain; other sources have no context-map row."
+      - fact: "The approved standard concerned"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The report of a shortfall"
+        to: "mgmt:role/standards-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [4, 5]
+    errors:
+      - "mgmt.not-found.standard-not-published"
+      - "mgmt.undecided.shortfall-report-link-not-agreed"
+    permission: "mgmt:permission/standards-exception-and-non-conformance-handling/record-shortfall-report"
+    callers:
+      roles:
+        - "mgmt:role/standards-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No row carries shortfall reports from pipeline checks or control testing (contract open question 4)."
+
+  - id: "mgmt:operation/standards-exception-and-non-conformance-handling/propose-assessment"
+    purpose: "Draft an assessment of a request or shortfall from the standard, the facts reported and the Technical Team's advice."
+    kind: command
+    when_to_use: >-
+      Use it once the Technical Team's advice is in, to prepare the Standards steward's decision.
+    when_not_to_use: >-
+      It decides nothing. Never draft before the advice is in.
+    inputs:
+      - fact: "The Technical Team's advice"
+        from: "tech:subdomain/technical-standards"
+        personal_data: false
+        required: always
+      - fact: "The request for an exception"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: conditional
+        note: "For a request."
+      - fact: "The report of a shortfall"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: conditional
+        note: "For a shortfall."
+    outputs:
+      - fact: "The proposed assessment"
+        to: "mgmt:role/standards-steward"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 4]
+    errors:
+      - "mgmt.not-ready.exception-advice-not-received"
+      - "mgmt.undecided.exception-to-policy-or-obligation-route"
+      - "mgmt.undecided.uncorrected-shortfall-handling"
+    permission: "mgmt:permission/standards-exception-and-non-conformance-handling/propose-assessment"
+    callers:
+      roles:
+        - "mgmt:role/standards-steward"
+        - "mgmt:role/chief-technology-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What may follow a shortfall, and exceptions to a standard embedding a policy or obligation, are open (contract open questions 1 and 2)."
+
+  - id: "mgmt:operation/standards-exception-and-non-conformance-handling/approve-exception"
+    purpose: "Grant a team's request for an exception, after the Technical Team's advice, and tell the team."
+    kind: command
+    when_to_use: >-
+      Use it when the Standards steward decides to grant the exception.
+    when_not_to_use: >-
+      Never called by an AI agent, and never before the Technical Team's advice is in.
+    inputs:
+      - fact: "The proposed assessment"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The decision on the request"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+      - fact: "The risk of an accepted exception or an open shortfall"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-ready.exception-advice-not-received"
+      - "mgmt.undecided.exception-risk-link-not-agreed"
+      - "mgmt.undecided.exception-register-and-review"
+    permission: "mgmt:permission/standards-exception-and-non-conformance-handling/approve-exception"
+    callers:
+      roles:
+        - "mgmt:role/standards-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Conditions, end dates and the hand-over of risk to Enterprise risk are open (contract open questions 3 and 4)."
+
+  - id: "mgmt:operation/standards-exception-and-non-conformance-handling/decline-exception"
+    purpose: "Refuse a team's request for an exception, after the Technical Team's advice, and tell the team."
+    kind: command
+    when_to_use: >-
+      Use it when the Standards steward decides to refuse the exception.
+    when_not_to_use: >-
+      Never called by an AI agent, and never before the Technical Team's advice is in.
+    inputs:
+      - fact: "The proposed assessment"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The decision on the request"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3]
+    errors:
+      - "mgmt.declined.exception-refused"
+      - "mgmt.not-ready.exception-advice-not-received"
+    permission: "mgmt:permission/standards-exception-and-non-conformance-handling/decline-exception"
+    callers:
+      roles:
+        - "mgmt:role/standards-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/standards-exception-and-non-conformance-handling/read-decision"
+    purpose: "Show the decision on a request for an exception, or the state of a reported shortfall."
+    kind: query
+    when_to_use: >-
+      Use it when a team, the Technical Team or Standards needs to know what was decided.
+    when_not_to_use: >-
+      It shows no exception that Standards has not granted.
+    inputs:
+      - fact: "The request for an exception"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The decision on the request"
+        to: "open"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 3]
+    errors:
+      - "mgmt.not-found.standard-not-published"
+    permission: "mgmt:permission/standards-exception-and-non-conformance-handling/read-decision"
+    callers:
+      roles:
+        - "mgmt:role/standards-steward"
+        - "pt:role/product-engineer"
+        - "tech:role/standards-proposer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "mgmt:event/standards-exception-and-non-conformance-handling/exception-granted"
+    direction: emits
+    fact: "The decision on the request"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/standards-to-product-engineering-exception-requests-and-decisions"
+    counterpart: "pt:subdomain/product-engineering"
+    operation: "mgmt:operation/standards-exception-and-non-conformance-handling/approve-exception"
+  - id: "mgmt:event/standards-exception-and-non-conformance-handling/exception-refused"
+    direction: emits
+    fact: "The decision on the request"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/standards-to-product-engineering-exception-requests-and-decisions"
+    counterpart: "pt:subdomain/product-engineering"
+    operation: "mgmt:operation/standards-exception-and-non-conformance-handling/decline-exception"
+
+open_questions:
+  - "No operation decides what follows a shortfall: the options are not set (contract open question 1)."
+  - "The Technical Team's advice arrives on a row the Technical Team owns; it is an input fact here, with no event."
+  - "No context-map row to Enterprise risk, so no event carries the accepted risk."

@@ -192,4 +192,4 @@ Nothing.
 - `validate_catalog`: FAILED
 - `generate_catalog_index --check`: passed
 - `validate_tools`: FAILED
-- `generate_tools --check`: passed
+- `generate_tools --check`: FAILED

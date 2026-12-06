@@ -1,0 +1,161 @@
+# Tool design for the capability "Agent framework evaluation". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/agent-framework-evaluation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/agent-framework-recommendation, stage 3, and the capability contract only.
+# Kept visible: no operation here recommends, registers, buys, selects a vendor, holds a contract,
+# judges a licence or a vendor's security, or requires any team to adopt anything. Trials run only
+# in the Technical Team's tools-development sandboxes. No candidate is named anywhere in this file.
+
+id: "tech:tools/operations/agent-framework-evaluation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/agent-framework-evaluation"
+contract: "tech:catalog/contract/agent-framework-evaluation"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/agent-framework-evaluation/record-framework-trial-results"
+    purpose: "Record what the sandbox trials and comparisons of a candidate agent framework or automation tool showed."
+    kind: command
+    when_to_use: >-
+      Use it when a candidate has been trialled in a tools-development sandbox and the results and
+      comparisons, prepared with AI, are to be kept for the Agent tooling engineer to judge. An AI
+      agent may prepare them in a session a person is driving.
+    when_not_to_use: >-
+      Do not use it for a trial in production, in a product's environment or in a Product Team's
+      sandbox. Trial results are not an evaluation and recommend nothing. Do not use data in a trial
+      while the sandbox data rules are not stated.
+    inputs:
+      - fact: "The candidate"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Stage 1 sits in Technology research & experiments; no context-map row carries a candidate in (contract open question 5)."
+      - fact: "A tools-development sandbox for the trial"
+        from: "tech:subdomain/tools-development-sandboxes"
+        personal_data: false
+        required: always
+        note: "Open: no context-map row from the sandboxes to Automation & agent tooling."
+      - fact: "The practical experiments behind an evaluation"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: open
+        note: "Graph edge only; no context-map row, and whether always needed is open (contract open questions 5 and 7)."
+    outputs:
+      - fact: "The trial results"
+        to: "tech:role/agent-tooling-engineer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2]
+    errors:
+      - "tech.not-ready.no-candidate-framework-stated"
+      - "tech.not-ready.trial-sandbox-not-available"
+      - "tech.declined.trial-outside-tools-development-sandbox"
+      - "tech.undecided.trial-before-stage-two-checks"
+      - "tech.undecided.sandbox-data-rules-not-stated"
+    permission: "tech:permission/agent-framework-evaluation/record-framework-trial-results"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2, 3 and 5: whether a trial waits for the stage 2 checks, which data may be used, and how a candidate arrives."
+
+  - id: "tech:operation/agent-framework-evaluation/record-framework-evaluation"
+    purpose: "Record the Agent tooling engineer's judgement of a candidate's fit for teams, favourable or not, with the reasons."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Agent tooling engineer role has read the trial results, and the
+      Agent methods engineer's view where one is given, and has judged the candidate. A candidate judged
+      unfit is recorded with its reasons as well.
+    when_not_to_use: >-
+      Never called by an AI agent: judging fit for teams needs a person. It enters no recommendation in
+      the register, requires no team to adopt, and buys, selects or contracts nothing. It makes no
+      licence, legal or security judgement.
+    inputs:
+      - fact: "The trial results"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+      - fact: "The view of fit with the domain agent methods"
+        from: "tech:role/agent-methods-engineer"
+        personal_data: false
+        required: open
+        note: "Whether needed for every candidate is open (contract open question 1)."
+      - fact: "The Agent tooling engineer's judgement"
+        from: "tech:role/agent-tooling-engineer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The framework evaluation"
+        to: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+      - fact: "The reasons for not recommending"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [2, 3, 4, 5]
+    errors:
+      - "tech.not-ready.no-candidate-framework-stated"
+      - "tech.not-ready.framework-evaluation-not-judged"
+      - "tech.declined.outside-agent-framework-evaluation"
+      - "tech.undecided.framework-evaluation-criteria-not-defined"
+      - "tech.undecided.unrecommended-candidate-reasons-publication"
+    permission: "tech:permission/agent-framework-evaluation/record-framework-evaluation"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 and 4: the criteria of fit, and where the reasons for not recommending are published."
+
+  - id: "tech:operation/agent-framework-evaluation/read-framework-evaluation"
+    purpose: "Read the judged evaluation of a candidate agent framework or automation tool."
+    kind: query
+    when_to_use: >-
+      Use it when the build-or-buy judgement, the register entry or adoption help needs to know how a
+      candidate was judged and why.
+    when_not_to_use: >-
+      It never returns trial results as an evaluation. A favourable evaluation is not a recommendation
+      and obliges no team.
+    inputs:
+      - fact: "The candidate"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The framework evaluation"
+        to: "tech:role/agent-tooling-engineer"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2, 4]
+    errors:
+      - "tech.not-found.framework-evaluation-not-found"
+      - "tech.not-ready.framework-evaluation-not-judged"
+    permission: "tech:permission/agent-framework-evaluation/read-framework-evaluation"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+        - "tech:role/agent-methods-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 5: no context-map row carries an evaluation to Component sourcing, the register or Packaging & dissemination, so their roles are not callers."
+
+open_questions:
+  - "No operation demonstrates a framework to teams: whether demonstrating is done here or in Adoption support is open (contract open question 6)."
+  - "No operation publishes the reasons for not recommending: where and by which capability is open (contract open question 4)."
+  - "The Sourcing analyst (stage 4), the Component maintainer (stage 5) and the Innovation disseminator (stage 6) are not callers: no context-map row carries an evaluation across the domain boundary (contract open question 5)."
+  - "No events: no cross-domain contract carries anything out of Automation & agent tooling for this capability."
+  - "Other journeys use this capability (model change notice, agent requirements proposal, technology scouting, domain agent tooling release); those uses are outside this design."

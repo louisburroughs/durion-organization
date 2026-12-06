@@ -46,6 +46,46 @@ permissions:
   ai_agent: with_person
   description: Read the approved documentation of a packaged innovation or of approved off-boarding tools.
   described: true
+- id: tech:permission/adoption-support/record-demonstration
+  capability: tech:capability/adoption-support
+  kind: command
+  operations:
+  - tech:operation/adoption-support/record-demonstration
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/adoption-support/record-adoption-help
+  capability: tech:capability/adoption-support
+  kind: command
+  operations:
+  - tech:operation/adoption-support/record-adoption-help
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/adoption-support/read-routine-adoption-answer
+  capability: tech:capability/adoption-support
+  kind: query
+  operations:
+  - tech:operation/adoption-support/read-routine-adoption-answer
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/adoption-support/list-adoption-help
+  capability: tech:capability/adoption-support
+  kind: query
+  operations:
+  - tech:operation/adoption-support/list-adoption-help
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/advancement-and-transfer-reporting/list-outcomes-to-report
   capability: tech:capability/advancement-and-transfer-reporting
   kind: query
@@ -86,6 +126,36 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read an approved report of advancement and transfer outcomes, which may concern named members.
   described: true
+- id: tech:permission/agent-framework-evaluation/record-framework-trial-results
+  capability: tech:capability/agent-framework-evaluation
+  kind: command
+  operations:
+  - tech:operation/agent-framework-evaluation/record-framework-trial-results
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/agent-framework-evaluation/record-framework-evaluation
+  capability: tech:capability/agent-framework-evaluation
+  kind: command
+  operations:
+  - tech:operation/agent-framework-evaluation/record-framework-evaluation
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/agent-framework-evaluation/read-framework-evaluation
+  capability: tech:capability/agent-framework-evaluation
+  kind: query
+  operations:
+  - tech:operation/agent-framework-evaluation/read-framework-evaluation
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/billing-service-sourcing/check-billing-service-candidates
   capability: tech:capability/billing-service-sourcing
   kind: query
@@ -366,6 +436,36 @@ permissions:
   ai_agent: none
   description: See, for one matter the team is deciding, which members have declared an interest and which have stood aside. Personal data. Closed to AI agents.
   described: true
+- id: tech:permission/cross-team-migration-method/propose-migration-method
+  capability: tech:capability/cross-team-migration-method
+  kind: command
+  operations:
+  - tech:operation/cross-team-migration-method/propose-migration-method
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/cross-team-migration-method/issue-migration-method
+  capability: tech:capability/cross-team-migration-method
+  kind: command
+  operations:
+  - tech:operation/cross-team-migration-method/issue-migration-method
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/cross-team-migration-method/read-migration-method
+  capability: tech:capability/cross-team-migration-method
+  kind: query
+  operations:
+  - tech:operation/cross-team-migration-method/read-migration-method
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/customer-off-boarding-automation-tooling/propose-off-boarding-tools
   capability: tech:capability/customer-off-boarding-automation-tooling
   kind: command
@@ -596,6 +696,56 @@ permissions:
   ai_agent: none
   description: Dispose of a licence record once the retention schedule allows it and no legal hold covers it.
   described: true
+- id: tech:permission/mandatory-change-tooling/propose-change-tooling
+  capability: tech:capability/mandatory-change-tooling
+  kind: command
+  operations:
+  - tech:operation/mandatory-change-tooling/propose-change-tooling
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/mandatory-change-tooling/approve-change-tooling
+  capability: tech:capability/mandatory-change-tooling
+  kind: command
+  operations:
+  - tech:operation/mandatory-change-tooling/approve-change-tooling
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/mandatory-change-tooling/decline-change-tooling
+  capability: tech:capability/mandatory-change-tooling
+  kind: command
+  operations:
+  - tech:operation/mandatory-change-tooling/decline-change-tooling
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/mandatory-change-tooling/publish-change-tooling
+  capability: tech:capability/mandatory-change-tooling
+  kind: command
+  operations:
+  - tech:operation/mandatory-change-tooling/publish-change-tooling
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/mandatory-change-tooling/read-change-tooling
+  capability: tech:capability/mandatory-change-tooling
+  kind: query
+  operations:
+  - tech:operation/mandatory-change-tooling/read-change-tooling
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/member-transfer-handover/propose-hand-over-summary
   capability: tech:capability/member-transfer-handover
   kind: command
@@ -736,6 +886,56 @@ permissions:
   ai_agent: unattended
   description: Read whether a person in development has a mentor, and which Mentor.
   described: true
+- id: tech:permission/model-integration/request-provider-sandbox-access
+  capability: tech:capability/model-integration
+  kind: command
+  operations:
+  - tech:operation/model-integration/request-provider-sandbox-access
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/model-integration/propose-model-integration
+  capability: tech:capability/model-integration
+  kind: command
+  operations:
+  - tech:operation/model-integration/propose-model-integration
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/model-integration/approve-model-integration
+  capability: tech:capability/model-integration
+  kind: command
+  operations:
+  - tech:operation/model-integration/approve-model-integration
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/model-integration/decline-model-integration
+  capability: tech:capability/model-integration
+  kind: command
+  operations:
+  - tech:operation/model-integration/decline-model-integration
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/model-integration/read-model-integration
+  capability: tech:capability/model-integration
+  kind: query
+  operations:
+  - tech:operation/model-integration/read-model-integration
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/model-provider-watch/record-provider-announcement
   capability: tech:capability/model-provider-watch
   kind: command
@@ -886,6 +1086,46 @@ permissions:
   ai_agent: with_person
   description: See which observability practices are offered to Product Teams; drafts are not shown.
   described: true
+- id: tech:permission/practical-experimentation/propose-experiment
+  capability: tech:capability/practical-experimentation
+  kind: command
+  operations:
+  - tech:operation/practical-experimentation/propose-experiment
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/practical-experimentation/record-experiment-findings
+  capability: tech:capability/practical-experimentation
+  kind: command
+  operations:
+  - tech:operation/practical-experimentation/record-experiment-findings
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/practical-experimentation/read-experiment-findings
+  capability: tech:capability/practical-experimentation
+  kind: query
+  operations:
+  - tech:operation/practical-experimentation/read-experiment-findings
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/practical-experimentation/list-experiments
+  capability: tech:capability/practical-experimentation
+  kind: query
+  operations:
+  - tech:operation/practical-experimentation/list-experiments
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/product-team-innovation-intake/record-innovation-received
   capability: tech:capability/product-team-innovation-intake
   kind: command
@@ -1096,6 +1336,46 @@ permissions:
   ai_agent: none
   description: Lets the holder dispose of a register entry when the retention schedule allows it and no legal hold covers it. Never an AI agent.
   described: true
+- id: tech:permission/recommended-component-watch/record-outside-change
+  capability: tech:capability/recommended-component-watch
+  kind: command
+  operations:
+  - tech:operation/recommended-component-watch/record-outside-change
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/recommended-component-watch/propose-recommendation-review
+  capability: tech:capability/recommended-component-watch
+  kind: command
+  operations:
+  - tech:operation/recommended-component-watch/propose-recommendation-review
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/recommended-component-watch/hand-over-recommendation-change
+  capability: tech:capability/recommended-component-watch
+  kind: command
+  operations:
+  - tech:operation/recommended-component-watch/hand-over-recommendation-change
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/recommended-component-watch/list-outside-changes
+  capability: tech:capability/recommended-component-watch
+  kind: query
+  operations:
+  - tech:operation/recommended-component-watch/list-outside-changes
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/research-partnership-coordination/record-research-partnership
   capability: tech:capability/research-partnership-coordination
   kind: command
@@ -1486,6 +1766,36 @@ permissions:
   ai_agent: none
   description: Approve or decline a drafted change so that it becomes, or does not become, the technical skills framework; a person only, never an AI agent.
   described: true
+- id: tech:permission/technology-scouting/record-watch-list-entry
+  capability: tech:capability/technology-scouting
+  kind: command
+  operations:
+  - tech:operation/technology-scouting/record-watch-list-entry
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/technology-scouting/list-watch-list
+  capability: tech:capability/technology-scouting
+  kind: query
+  operations:
+  - tech:operation/technology-scouting/list-watch-list
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/technology-scouting/read-watch-list-entry
+  capability: tech:capability/technology-scouting
+  kind: query
+  operations:
+  - tech:operation/technology-scouting/read-watch-list-entry
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/tmlu-negotiation/read-negotiation-status
   capability: tech:capability/tmlu-negotiation
   kind: query

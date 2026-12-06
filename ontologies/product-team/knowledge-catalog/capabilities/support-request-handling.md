@@ -1,0 +1,106 @@
+---
+id: pt:catalog/capability/support-request-handling
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/support-request-handling]
+sources:
+  - ontologies/product-team/domain-models/domain-map.md (Customer Experience, Customer support; Decisions from review, "What is reserved to the Management Team in an emergency?")
+  - ontologies/product-team/domain-models/context-map.md (section 1, rows "reported incidents", "questions & complaints", "grounded answers"; section 2, Customer Experience shared kernel; section 3, Customers and Customer support; section 4, Management Team, Customer support rows)
+  - ontologies/product-team/domain-models/journey-map.md (Resolving a customer support request; Referring an emergency and carrying out the binding decisions, stage 4)
+  - ontologies/business-support/domain-models/journey-map.md (Notifying a personal data breach, stage 3)
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/business-support/knowledge-graph/graph.yaml
+  - pt:catalog/contract/catalog-stewardship-change-control-to-customer-support-grounded-answers
+  - mgmt:catalog/contract/brand-corporate-communications-to-customer-support-emergency-messages
+  - mgmt:catalog/policy/outside-communications-in-the-corporations-name
+  - bss:catalog/capability/breach-notification
+  - bss:catalog/contract/breach-notification
+  - bss:catalog/policy/privacy-requirements-published-once-for-every-team
+  - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+---
+
+# Support request handling
+
+Receiving, triaging and answering customer support requests through to a recorded resolution. (Graph description; candidate capability, `props.basis: map`.)
+
+This entry is written for one journey: *Notifying a personal data breach* (`bss:journey/personal-data-breach-notification`, stage 3, "Notification of customers whose data it is"). The capability's other journeys were read for its general shape. What Customer support does at that stage is not stated in any source beyond the journey map naming the capability there; most of it is open (open questions 1 to 3).
+
+## Where it sits
+
+Customer support subdomain, Customer Experience domain, Product Team: "Answering customers and guiding resolution, using the product ontology to interpret questions" (domain map). (A subdomain says where the responsibility lives; it does not act.) Customer support shares one model of customer, account, request and feedback with the rest of Customer Experience (context map, section 2, "Customer Experience | Shared kernel").
+
+Customers reach it over the row "Customers | Customer support | support requests | Two-way" (context map, section 3), through an anti-corruption layer. It answers from the approved catalog over the row "Catalog stewardship & change control | Customer support | grounded answers" (published language). It passes "reported incidents" to SRE and "questions & complaints" to Customer feedback & discovery (section 1). From the Management Team it receives "Approved outside messages in a declared emergency, which the team delivers to its own customers" (section 4).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Support specialist (`pt:role/support-specialist`).
+- Contributing: Education content author (`pt:role/education-content-author`): "Reusable answers and help content for common requests".
+- At stage 3 of *Notifying a personal data breach* the journey map names the Customer success partner (`pt:role/customer-success-partner`) as the Product Team's role, beside the Privacy officer and Contract counsel (Business Support); it does not name the Support specialist (open question 1).
+
+## How it is done
+
+Candidate, from the graph. Mode: AI-autonomous, with AI-assisted as secondary. Provider: in-house. Reason: "AI can triage and answer most requests within set limits; a person takes escalated, disputed or sensitive cases." The set limits, and what makes a case escalated, disputed or sensitive, are not recorded (open question 4).
+
+## Starts when
+
+- In general: a customer raises a support request through a support channel (trigger of `pt:journey/support-request-resolution`, candidate).
+- In this journey: at stage 3, once Breach notification has assessed the notification duties (stage 2), the customers whose data it is are to be told. Whether that reaches Customer support, and by what route from Privacy & data protection, is not recorded (open question 2).
+- In a declared emergency: Brand & corporate communications passes an approved outside message for the team's customers (Management cross-domain contract).
+
+## Ends when
+
+- The request is resolved and the resolution recorded (outcome of `pt:journey/support-request-resolution`, candidate), with its questions and complaints available to Customer feedback & discovery.
+- In this journey: open (open questions 1 to 3).
+
+## Exceptions
+
+Settled by a recorded source:
+
+- **Answers come from the approved catalog.** Customer support answers from the published language and treats nothing unapproved as a rule of the product ([grounded answers contract](../contracts/catalog-stewardship-change-control-to-customer-support-grounded-answers.md)).
+- **A person takes escalated, disputed or sensitive cases** (graph mode reason).
+- **Whether a breach is notified is not decided here.** The Privacy officer decides in Breach notification, Privacy & data protection (Business Support), on outside legal expertise ([`bss:catalog/contract/breach-notification`](../../../business-support/knowledge-catalog/contracts/breach-notification.md), guarantee 2); no notice is prepared before that decision is recorded (its error `bss.not-ready.notification-decision-not-recorded`).
+- **In a declared emergency the team delivers the approved message.** What Durion says outside is approved in Brand & corporate communications; the team still delivers messages to its own customers ([Management policy](../../../management/knowledge-catalog/policies/outside-communications-in-the-corporations-name.md), points 3 and 4; Product Team domain map, Decisions from review, "What is reserved to the Management Team in an emergency?"). Outside a declared emergency the team's messages to its own customers are its own (Management cross-domain contract).
+- **A possible product incident goes to SRE** as a reported incident (context-map row; *Resolving a customer support request*, stage 3, through Incident intake and reporting).
+
+Not settled; each is an open question:
+
+- Who tells the individuals whose data was breached when Durion serves a business customer: the contract decides and no standard term is recorded (gap at stage 3 of the breach journey; `bss.undecided.notifying-party-under-contract`).
+- Whether a breach notice to a customer goes out through Customer support or through Customer success & accounts.
+- Who approves a breach notice outside a declared emergency (gap at stage 4; `bss.undecided.breach-notice-approval-and-delivery`).
+- A support request that concerns an individual's personal data: the journey map says no Product Team capability yet routes it to Business Support's privacy request handling.
+- Whether the team may adapt an approved emergency message (`mgmt.undecided.emergency-message-adaptation`).
+
+## Rules it depends on
+
+- [Communications in the corporation's name sit in Brand & corporate communications](../../../management/knowledge-catalog/policies/outside-communications-in-the-corporations-name.md) (Management Team, draft), points 3 and 4.
+- [Privacy requirements are published once, for every team](../../../business-support/knowledge-catalog/policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft): accepted as given; no requirement for support requests or breach notices is written.
+- [The retention schedule and legal holds reach everything Durion holds](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support Team, draft): support records are records the team keeps itself; no period is recorded.
+- That AI answers without a person approving each answer rests on the graph's candidate mode only; no catalog rule states it.
+
+Jurisdiction: support requests and breach notices carry personal data of customer contacts and, in a breach, of affected individuals. Which law governs telling customers and individuals of a breach (US federal law and the law of the US states involved, which are not listed; then Canada, federal and provincial) is not stated here: the RAG holds no source for it (see the Business Support breach notification entry, Evidence).
+
+## Used by
+
+- `bss:journey/personal-data-breach-notification` (*Notifying a personal data breach*), stage 3, "Notification of customers whose data it is", beside Breach notification and Contract obligation advice. This entry is written for it.
+- Also, per the graphs and not covered in depth: `pt:journey/support-request-resolution` (stages 1, 4, 5), `pt:journey/customer-complaint-resolution` (1, 5), `pt:journey/service-credit-or-refund` (1), `pt:journey/at-risk-account-recovery` (3), `pt:journey/wrong-answer-correction` (2, 4), `pt:journey/emergency-referral` (4), `pt:journey/defect-resolution` (1, 6), `bss:journey/non-breach-customer-data-loss` (6), `bss:journey/privacy-request-handling` (1).
+
+## Specification
+
+[`../specifications/support-request-handling.feature`](../specifications/support-request-handling.feature)
+
+## Contract
+
+[`../contracts/support-request-handling.md`](../contracts/support-request-handling.md) (draft). Cross-domain contracts it relies on: [grounded answers](../contracts/catalog-stewardship-change-control-to-customer-support-grounded-answers.md) (Product Team) and [approved outside messages in a declared emergency](../../../management/knowledge-catalog/contracts/brand-corporate-communications-to-customer-support-emergency-messages.md) (Management Team).
+
+## Open questions
+
+1. **Which Product Team role and capability tell customers of a breach.** The journey map puts Support request handling at stage 3 but names the Customer success partner, not the Support specialist. Whether the notice to a business customer goes through Customer support or through the account relationship in Customer success & accounts is not recorded.
+2. **No route from Privacy & data protection to the Product Team.** No context-map row carries a breach notice, or the decision to notify, from Privacy & data protection (Business Support) to Customer support or any Product Team subdomain. What Customer support receives, and when, is not recorded.
+3. **Who notifies the individuals** when Durion serves a business customer, and who approves a notice outside a declared emergency (breach journey gaps at stages 3 and 4).
+4. **The set limits for AI.** What AI may answer on its own, and what makes a case escalated, disputed or sensitive, are not recorded; whether a breach-related request is a sensitive case is not stated.
+5. **Requests about an individual's personal data.** No Product Team capability routes them to Business Support's privacy request handling (Product Team journey map, *Resolving a customer support request*, "Leads to"); no context-map row carries them.
+6. **What is kept about a support request**, who may read it and for how long; whether a recorded resolution may name a person.
+7. **Whether the team may adapt an approved emergency message** for its customers (Management cross-domain contract, open question 3; needs agreement from `mgmt-strategy-governance`).

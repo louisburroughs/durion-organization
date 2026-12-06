@@ -261,6 +261,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/self-management-coach
+- id: bss:access/compliant-path-design
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/compliant-path-design/hand-over-path-question
+  - bss:permission/compliant-path-design/record-path-advice
+  - bss:permission/compliant-path-design/propose-compliant-alternatives
+  - bss:permission/compliant-path-design/read-compliant-alternatives
+  basis: owned_by
+  roles:
+  - bss:role/regulatory-advisor
 - id: bss:access/confirm-conflict-coaching-for-process-history
   label: Confirm conflict coaching for the process history
   description: Confirm, on an escalation, whether conflict coaching took place on the issue, and nothing of its content.
@@ -552,6 +564,18 @@ access_capabilities:
   - bss:role/vendor-security-liaison
   - bss:role/privacy-officer
   - bss:role/records-manager
+- id: bss:access/data-loss-recovery-support
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/data-loss-recovery-support/record-loss-establishment
+  - bss:permission/data-loss-recovery-support/hand-over-security-cause
+  - bss:permission/data-loss-recovery-support/propose-actions-account
+  - bss:permission/data-loss-recovery-support/read-loss-record
+  basis: owned_by
+  roles:
+  - bss:role/data-steward
 - id: bss:access/data-use-guidance-stewardship
   label: Keep the analytics data-use guidance
   description: Draft, approve and read the guidance teams follow when using business data in their own analysis.
@@ -863,6 +887,18 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/records-manager
+- id: bss:access/individual-management-coaching
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/individual-management-coaching/record-coaching-request
+  - bss:permission/individual-management-coaching/propose-session-plan
+  - bss:permission/individual-management-coaching/record-coaching-given
+  - bss:permission/individual-management-coaching/read-coaching-status
+  basis: owned_by
+  roles:
+  - bss:role/self-management-coach
 - id: bss:access/ip-assignment-clause-contribution
   label: Contributing IP clauses to an assignment
   description: Help check a drafted assignment against the IP clauses of the contracts concerned, and read the prepared assignment.
@@ -931,6 +967,20 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/records-manager
+- id: bss:access/legal-hold-requests
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/legal-hold-requests/hand-over-hold-scope-question
+  - bss:permission/legal-hold-requests/record-hold-scope-advice
+  - bss:permission/legal-hold-requests/propose-hold-request
+  - bss:permission/legal-hold-requests/approve-hold-request
+  - bss:permission/legal-hold-requests/request-hold-lifting
+  - bss:permission/legal-hold-requests/list-hold-requests
+  basis: owned_by
+  roles:
+  - bss:role/legal-hold-requester
 - id: bss:access/legal-obligation-tracking
   label: Tracking the legal obligations that bind Durion
   description: Putting changes in the law to the outside legal expert service, recording its assessment, bringing the view up to date and approving each change so that Compliance, privacy and contract work receive it.
@@ -1006,6 +1056,19 @@ access_capabilities:
   - bss:permission/market-and-competitor-research-methods/approve-method
   - bss:permission/market-and-competitor-research-methods/read-methods
   - bss:permission/goal-and-measure-setting-methods/read-method
+  basis: owned_by
+  roles:
+  - bss:role/marketing-methods-steward
+- id: bss:access/marketing-method-library
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/marketing-method-library/propose-method-release
+  - bss:permission/marketing-method-library/approve-method-release
+  - bss:permission/marketing-method-library/read-published-method
+  - bss:permission/marketing-method-library/propose-review-outcome
+  - bss:permission/marketing-method-library/approve-review-outcome
   basis: owned_by
   roles:
   - bss:role/marketing-methods-steward
@@ -1715,6 +1778,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/people-practice-trainer
+- id: bss:access/personal-data-inventory
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/personal-data-inventory/record-inventory-entry
+  - bss:permission/personal-data-inventory/check-personal-data-involved
+  - bss:permission/personal-data-inventory/list-entries-for-review
+  basis: owned_by
+  roles:
+  - bss:role/privacy-officer
 - id: bss:access/prepared-ip-assignment-reading
   label: Reading a prepared IP assignment for approval
   description: Read the prepared assignment handed to Product portfolio management for the Management Team's approval.
@@ -1774,6 +1848,19 @@ access_capabilities:
   - bss:permission/data-protection-impact-checks/propose-privacy-check-result
   - bss:permission/data-protection-impact-checks/approve-privacy-check-result
   - bss:permission/data-protection-impact-checks/read-privacy-check-result
+  basis: owned_by
+  roles:
+  - bss:role/privacy-officer
+- id: bss:access/privacy-request-handling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/privacy-request-handling/propose-inquiry-facts
+  - bss:permission/privacy-request-handling/approve-inquiry-facts
+  - bss:permission/privacy-request-handling/propose-request-response
+  - bss:permission/privacy-request-handling/approve-request-response
+  - bss:permission/privacy-request-handling/read-request-record
   basis: owned_by
   roles:
   - bss:role/privacy-officer
@@ -1892,6 +1979,18 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/profit-participation-calculator
+- id: bss:access/progress-tracking
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/progress-tracking/record-work-status
+  - bss:permission/progress-tracking/publish-team-progress
+  - bss:permission/progress-tracking/list-team-progress
+  - bss:permission/progress-tracking/check-delivered-work
+  basis: owned_by
+  roles:
+  - bss:role/bss-work-coordinator
 - id: bss:access/purchase-requirements-drafting
   label: Drafting purchase requirements for a team
   description: Prepare draft requirements and a draft request to vendors for a team that asked, make the resulting facts known for a vendor contract, and review the drafts afterwards.
@@ -1912,6 +2011,19 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/procurement-guidance-curator
+- id: bss:access/quarterly-tmlu-review-facilitation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/quarterly-tmlu-review-facilitation/request-review-support
+  - bss:permission/quarterly-tmlu-review-facilitation/notify-review-due
+  - bss:permission/quarterly-tmlu-review-facilitation/propose-review-agenda
+  - bss:permission/quarterly-tmlu-review-facilitation/record-support-ended
+  - bss:permission/quarterly-tmlu-review-facilitation/read-support-status
+  basis: owned_by
+  roles:
+  - bss:role/tmlu-facilitator
 - id: bss:access/quote-comparison-help
   label: Compare quotes for a team
   description: Giving a team a like-for-like comparison of the vendor quotes it provided, and sampling comparisons after they are handed over.
@@ -2267,6 +2379,19 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/site-reliability-engineer
+- id: bss:access/security-policy-and-standards
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/security-policy-and-standards/propose-security-policy
+  - bss:permission/security-policy-and-standards/approve-security-policy
+  - bss:permission/security-policy-and-standards/publish-security-policy
+  - bss:permission/security-policy-and-standards/withdraw-security-policy
+  - bss:permission/security-policy-and-standards/read-security-policy
+  basis: owned_by
+  roles:
+  - bss:role/security-risk-architect
 - id: bss:access/security-risk-assessing
   label: Assessing security risk
   description: Drafting, approving and reading security risk assessments.
@@ -2299,6 +2424,20 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/security-incident-responder
+- id: bss:access/security-testing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/security-testing/propose-test-scope
+  - bss:permission/security-testing/approve-test-scope
+  - bss:permission/security-testing/hand-over-test-scope
+  - bss:permission/security-testing/record-test-findings
+  - bss:permission/security-testing/approve-rated-findings
+  - bss:permission/security-testing/read-rated-findings
+  basis: owned_by
+  roles:
+  - bss:role/security-risk-architect
 - id: bss:access/service-catalog-reading-by-teams
   label: Find a Business Support service
   description: Reading the published service catalog to find a service and how to ask for it. Needs no approval and carries no charge.
@@ -2327,6 +2466,18 @@ access_capabilities:
   - bss:permission/service-catalog-publication/propose-catalog-change
   - bss:permission/service-catalog-publication/approve-catalog-change
   - bss:permission/service-catalog-publication/read-service-catalog
+  basis: owned_by
+  roles:
+  - bss:role/service-catalog-owner
+- id: bss:access/service-level-definition
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/service-level-definition/propose-service-level
+  - bss:permission/service-level-definition/record-service-level
+  - bss:permission/service-level-definition/publish-service-level
+  - bss:permission/service-level-definition/read-service-levels
   basis: owned_by
   roles:
   - bss:role/service-catalog-owner

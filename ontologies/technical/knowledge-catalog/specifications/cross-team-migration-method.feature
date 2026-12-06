@@ -1,0 +1,44 @@
+# id: tech:catalog/specification/cross-team-migration-method
+# status: draft
+# steward: TBD
+# capability: tech:capability/cross-team-migration-method
+# sources: ontologies/technical/domain-models/domain-map.md (Technology portability & migration methods;
+#          Decisions from review "Does the Technical Team run a mandatory cross-team change ...?" and
+#          "Which Technical Team subdomain supplies the method and tooling ...?"),
+#          ontologies/technical/domain-models/context-map.md and ontologies/management/domain-models/context-map.md
+#          (the row "The method for a mandatory change every team must make by a fixed date"),
+#          ontologies/technical/domain-models/journey-map.md (Reselecting the vendor for a shared component,
+#          stage 5; Supplying the method for a mandatory cross-team change),
+#          ontologies/technical/knowledge-graph/graph.yaml (mode and mode reason; candidate)
+# rules: mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management (points 1 to 3);
+#        tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+# The third scenario rests on the graph's candidate mode (AI-assisted) and its reason, not on a recorded
+# decision.
+# Not covered, because undecided: whether teams must follow the method; whether "every team" includes
+# Business Support and the Technical Team; how the declaration reaches the Technical Team and how the
+# method reaches the teams; whether the method waits for the replacement vendor's selection or must be
+# tried first; how method and tooling are matched. See Open questions in
+# capabilities/cross-team-migration-method.md.
+Feature: Cross-team migration method
+
+  Scenario: The method for a declared mandatory change is supplied to Shared services management
+    Given Shared services management has declared the move to a replacement vendor mandatory, with its fixed date
+    When the Portability method steward has decided the method for the change
+    Then the method is supplied to Shared services management for that change and its fixed date
+
+  Scenario: No method is supplied for a change that has not been declared mandatory
+    Given a move off a shared vendor is expected but Shared services management has not declared it mandatory
+    When a method for the move is prepared
+    Then it is not supplied as the method for a mandatory change
+
+  Scenario: A method drafted with AI help is not supplied until a person has decided it
+    Given an AI agent has drafted a method for a declared mandatory change
+    When the Portability method steward has not decided the method
+    Then no method is supplied for the change
+
+  Scenario: Supplying the method runs and tracks nothing
+    Given a method for a declared mandatory change has been supplied
+    When the Product Teams make the change
+    Then the Technical Team has done no work of the change in any product and runs nothing in production
+    And the change is tracked to its fixed date in Shared services management, not in the Technical Team
+    And the method has selected no vendor and set no date

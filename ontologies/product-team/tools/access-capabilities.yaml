@@ -937,6 +937,19 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/account-executive
+- id: pt:access/live-product-maintenance
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/live-product-maintenance/propose-live-product-change
+  - pt:permission/live-product-maintenance/approve-live-product-change
+  - pt:permission/live-product-maintenance/decline-live-product-change
+  - pt:permission/live-product-maintenance/dispose-product-held-records
+  - pt:permission/live-product-maintenance/read-live-product-changes
+  basis: owned_by
+  roles:
+  - pt:role/product-engineer
 - id: pt:access/long-absence-cover-consultation
   label: Consulting the cover for a long absence
   description: See who covers an absent member's responsibilities, to replan the team's work or to check the effect on the product's continuity.
@@ -982,6 +995,17 @@ access_capabilities:
   roles:
   - pt:role/product-marketer
   - pt:role/pricing-steward
+- id: pt:access/marketing-goal-setting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/marketing-goal-setting/propose-marketing-goals
+  - pt:permission/marketing-goal-setting/publish-agreed-marketing-goals
+  - pt:permission/marketing-goal-setting/read-marketing-goals
+  basis: owned_by
+  roles:
+  - pt:role/product-marketer
 - id: pt:access/matching-purchases-to-the-budget
   label: Matching purchases to the budget
   description: Checking a planned purchase against the budget and reading the team's orders and submissions to match them to the budget.
@@ -1440,6 +1464,20 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/business-analyst
+- id: pt:access/production-ai-agent-oversight
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/production-ai-agent-oversight/propose-agent-control-change
+  - pt:permission/production-ai-agent-oversight/approve-agent-control-change
+  - pt:permission/production-ai-agent-oversight/decline-agent-control-change
+  - pt:permission/production-ai-agent-oversight/dispose-agent-action-trail
+  - pt:permission/production-ai-agent-oversight/issue-agent-risk-report
+  - pt:permission/production-ai-agent-oversight/read-agent-action-trail
+  basis: owned_by
+  roles:
+  - pt:role/site-reliability-engineer
 - id: pt:access/production-reliability-input
   label: Propose production changes for reliability
   description: Drafting changes to production that reliability needs and reading the state of production, without approving them.
@@ -1463,6 +1501,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/delivery-engineer
+- id: pt:access/progress-tracking
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/progress-tracking/record-work-status
+  - pt:permission/progress-tracking/publish-team-progress
+  - pt:permission/progress-tracking/list-team-progress
+  basis: owned_by
+  roles:
+  - pt:role/work-coordinator
 - id: pt:access/promised-service-level-reading
   label: Reading promised service levels
   description: Read the service levels promised to each customer, to monitor reliability against them or to design plans. Rests on the context-map rows to SRE and Pricing & subscriptions; the graph's edges are to those subdomains, not to the roles.
@@ -1613,6 +1662,19 @@ access_capabilities:
   - pt:permission/recovery-exercising/propose-recovery-result
   - pt:permission/recovery-exercising/read-recovery-results
   basis: contributes
+  roles:
+  - pt:role/delivery-engineer
+- id: pt:access/release-deployment
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/release-deployment/check-release-ready
+  - pt:permission/release-deployment/publish-release-to-production
+  - pt:permission/release-deployment/notify-deployment
+  - pt:permission/release-deployment/issue-delivery-risk-report
+  - pt:permission/release-deployment/read-deployment-record
+  basis: owned_by
   roles:
   - pt:role/delivery-engineer
 - id: pt:access/reliability-record-reading
@@ -1882,6 +1944,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/account-executive
+- id: pt:access/sales-target-setting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/sales-target-setting/propose-sales-targets
+  - pt:permission/sales-target-setting/publish-agreed-sales-targets
+  - pt:permission/sales-target-setting/read-sales-targets
+  basis: owned_by
+  roles:
+  - pt:role/account-executive
 - id: pt:access/screening-status-before-activation
   label: Check screening status before activating a subscription
   description: See whether a prospect's trade screening result has come back.
@@ -1920,6 +1993,17 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - tech:role/technology-researcher
+- id: pt:access/shipped-component-inventory
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/shipped-component-inventory/record-shipped-components
+  - pt:permission/shipped-component-inventory/check-component-shipped
+  - pt:permission/shipped-component-inventory/read-shipped-component-inventory
+  basis: owned_by
+  roles:
+  - pt:role/product-engineer
 - id: pt:access/stake-identification
   label: Identifying stakes in a removal, a TMLU review or a bonus allocation
   description: Checking a matter of the role's own kind for members' stakes and seeing the interests declared in it.
@@ -2102,6 +2186,20 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/continuity-steward
+- id: pt:access/support-request-handling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/support-request-handling/record-request
+  - pt:permission/support-request-handling/record-resolution
+  - pt:permission/support-request-handling/hand-over-case
+  - pt:permission/support-request-handling/issue-emergency-message
+  - pt:permission/support-request-handling/issue-breach-notice
+  - pt:permission/support-request-handling/list-requests
+  basis: owned_by
+  roles:
+  - pt:role/support-specialist
 - id: pt:access/take-in-reasons-for-leaving
   label: Take in reasons for leaving
   description: Record and read the reasons departing customers give, as customer signals.
