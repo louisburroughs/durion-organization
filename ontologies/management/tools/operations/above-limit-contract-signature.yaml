@@ -1,0 +1,198 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/above-limit-contract-signature"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/above-limit-contract-signature"
+contract: "mgmt:catalog/contract/above-limit-contract-signature"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a corporate records and signing application."
+
+operations:
+  - id: "mgmt:operation/above-limit-contract-signature/propose-contract-review"
+    purpose: "Prepare the review of a contract passed on for signature above a team's delegated signature limit, with its issues flagged."
+    kind: command
+    when_to_use: >-
+      Use it when a contract that exceeds a team's delegated signature limit has been prepared and
+      passed on for signature. The review is a draft for the signatory to decide on.
+    when_not_to_use: >-
+      Do not use it for a contract within the team's limit, which the team signs under its delegation.
+      It signs nothing, decides nothing and never redrafts or renegotiates the contract.
+    inputs:
+      - fact: "The contract for signature"
+        from: "bss:subdomain/contract-support"
+        personal_data: true
+        required: always
+        note: "Or from a Product Team (context-map row). Open: whether a contract holds personal data (contract Inputs)."
+      - fact: "That the contract exceeds the team's delegated signature limit"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From the team that brings it or Contract support; the limits have no values yet."
+      - fact: "The review of technical commitments"
+        from: "mgmt:role/chief-technology-officer"
+        personal_data: false
+        required: conditional
+        note: "When the contract carries technical commitments; who says that it does is open."
+    outputs:
+      - fact: "The review of the contract"
+        to: "mgmt:role/chief-executive-officer"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [3]
+    errors:
+      - "bss.undecided.delegated-limit-values"
+      - "mgmt.declined.contract-within-delegated-limit"
+      - "mgmt.not-ready.contract-not-passed-on-for-signature"
+      - "mgmt.undecided.above-limit-review-criteria"
+    permission: "mgmt:permission/above-limit-contract-signature/propose-contract-review"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/corporate-secretary"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/chief-executive-officer"
+      moment: before_effect
+      what_is_approved: "That the review is complete enough to decide on; never the signature itself."
+    open: true
+    open_note: "The limits have no values and what the review tests is not recorded (contract open question 3)."
+
+  - id: "mgmt:operation/above-limit-contract-signature/approve-signature"
+    purpose: "Record that an authorized signatory has decided to sign the contract and has signed it for the corporation."
+    kind: command
+    when_to_use: >-
+      Use it when a person on the list of who may sign for or bind the company has decided to sign
+      the contract. It is the decision and the signature of that person.
+    when_not_to_use: >-
+      Never called by an AI agent, and never on the review alone. It does not pass intellectual
+      property, which needs an approved assignment, and it does not change who owns the contract.
+    inputs:
+      - fact: "The contract for signature"
+        from: "bss:subdomain/contract-support"
+        personal_data: true
+        required: always
+      - fact: "Who may sign for or bind the company"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: always
+      - fact: "That the sale or spin-off is decided"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: conditional
+        note: "In mgmt:journey/product-sale-or-spin-off."
+    outputs:
+      - fact: "The signed contract"
+        to: "bss:subdomain/contract-support"
+        personal_data: true
+      - fact: "The record of the signature decision"
+        to: "mgmt:subdomain/governance"
+        personal_data: true
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 5, 6]
+    errors:
+      - "mgmt.not-permitted.signatory-not-on-signing-list"
+      - "mgmt.not-permitted.signature-without-a-persons-decision"
+      - "mgmt.undecided.above-limit-signatory-not-named"
+      - "mgmt.undecided.transaction-signatory-not-named"
+      - "mgmt.undecided.board-approval-before-signature"
+      - "mgmt.withdrawn.counterparty-withdrew-before-signature"
+    permission: "mgmt:permission/above-limit-contract-signature/approve-signature"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/chief-executive-officer"
+      moment: before_effect
+      what_is_approved: "That the corporation is bound by this contract."
+    open: true
+    open_note: "Who on the list signs which contract, whether the board approves a product sale first, and where the signed contract is registered are open (contract open questions 2 and 3; entry open question 6). The signed contract also returns to a Product Team where one brought it."
+
+  - id: "mgmt:operation/above-limit-contract-signature/decline-signature"
+    purpose: "Return a contract unsigned to the team that brought it, with reasons."
+    kind: command
+    when_to_use: >-
+      Use it when the authorized signatory decides not to sign the contract as it stands.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not end the team's negotiation or decide what the team
+      does next.
+    inputs:
+      - fact: "The contract for signature"
+        from: "bss:subdomain/contract-support"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The return with reasons"
+        to: "bss:subdomain/contract-support"
+        personal_data: false
+      - fact: "The record of the signature decision"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 4]
+    errors:
+      - "mgmt.declined.contract-returned-with-reasons"
+    permission: "mgmt:permission/above-limit-contract-signature/decline-signature"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/chief-executive-officer"
+      moment: before_effect
+      what_is_approved: "That the contract is not signed, and the reasons given."
+    open: true
+    open_note: "What a team may do after a return is not recorded (entry, Exceptions). The return also goes to a Product Team where one brought the contract."
+
+  - id: "mgmt:operation/above-limit-contract-signature/read-signature-decision"
+    purpose: "Read whether a contract passed on for signature is signed, returned or still awaiting a decision."
+    kind: query
+    when_to_use: >-
+      Use it to learn the state of a contract passed on for signature above a delegated limit.
+    when_not_to_use: >-
+      Do not use it to read the contract itself or the list of signatories. A contract shown as
+      under review binds nobody.
+    inputs:
+      - fact: "Which contract is meant"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The record of the signature decision"
+        to: "open"
+        personal_data: true
+    preconditions: []
+    guarantees: [1, 3]
+    errors:
+      - "mgmt.not-found.signature-decision-not-found"
+    permission: "mgmt:permission/above-limit-contract-signature/read-signature-decision"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/corporate-secretary"
+        - "mgmt:role/portfolio-steward"
+        - "bss:role/contract-counsel"
+        - "bss:role/delegated-contract-signatory"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which Product Team role reads the decision for its own contract is a role question, not answered here."
+
+open_questions:
+  - "No cross-domain contract exists for either context-map row that brings a contract to Governance, so no event is defined (contract open question 1)."
+  - "The arrival of a contract for signature is an input fact, not an operation: a team's request is not a command with an approval."
+  - "No operation registers the signed contract: where it is registered is open (entry open question 6)."
+  - "The mode's rule puts an approval block on propose-contract-review; the review must not become a second gate before the signatory's decision."

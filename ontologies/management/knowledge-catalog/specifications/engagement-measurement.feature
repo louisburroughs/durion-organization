@@ -1,0 +1,40 @@
+# id: mgmt:catalog/specification/engagement-measurement
+# status: draft
+# steward: TBD
+# capability: mgmt:capability/engagement-measurement
+# sources: ontologies/management/knowledge-graph/graph.yaml (description, mode reason and edges of the capability),
+#          ontologies/management/domain-models/domain-map.md (Human Resources: "Personal data stays inside this
+#          domain"; Organizational well-being: aggregate signals, never individual data),
+#          ontologies/management/domain-models/context-map.md (Organizational well-being and Talent retention,
+#          engagement signals, both ways),
+#          ontologies/management/domain-models/journey-map.md (mgmt:journey/benefits-programme-renewal stage 1;
+#          mgmt:journey/engagement-and-retention-review stage 1)
+# rules: none in a catalog; the recorded statements are listed in capabilities/engagement-measurement.md
+# Not covered, because undecided: how engagement is measured (what is asked or observed, of whom, how often);
+# the privacy limits AI works within; the level of aggregation and a group too small for one; a person who does
+# not take part; a signal that holds a complaint; what a team learns about itself; how long answers are kept.
+# See Open questions in capabilities/engagement-measurement.md.
+Feature: Engagement measurement
+
+  Scenario: Engagement signals are gathered and shared with retention
+    Given engagement signals have been gathered across the workforce
+    When the gathering ends
+    Then the engagement signals are held in Organizational well-being
+    And the engagement signals are shared with Talent retention
+
+  Scenario: The results are reviewed by a person afterwards
+    Given engagement signals have been gathered without a person present
+    When the gathering ends
+    Then the Well-being and safety coordinator reviews the results afterwards
+
+  Scenario: The review of the benefits programme uses engagement signals in aggregate
+    Given a benefits plan comes up for renewal
+    And engagement signals have been gathered across the workforce
+    When the current plans, their take-up and employee signals are reviewed
+    Then benefits programme design receives the engagement signals in aggregate
+    And nothing about one person is part of what it receives
+
+  Scenario: What one person answered does not leave Human Resources
+    Given engagement signals have been gathered across the workforce
+    When what one person answered is asked for from outside Human Resources
+    Then nothing about an individual is returned

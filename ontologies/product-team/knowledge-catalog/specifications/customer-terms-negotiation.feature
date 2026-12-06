@@ -1,0 +1,38 @@
+# id: pt:catalog/specification/customer-terms-negotiation
+# status: draft
+# steward: TBD
+# capability: pt:capability/customer-terms-negotiation
+# sources: ontologies/product-team/domain-models/domain-map.md (Sales & customer contracts; Pricing & subscriptions;
+#          Decisions from review, customer credit and non-payment), ontologies/product-team/domain-models/context-map.md
+#          (plans & prices), bss:catalog/contract/contract-negotiation-support (guarantees 3 and 5)
+# rules: bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
+# Not covered, because undecided: a discount or non-standard term against the team pricing limit; terms
+# agreed before a trade-screening result; a negotiation that ends without agreement or by withdrawal;
+# the order of negotiation and drafting. See Open questions in capabilities/customer-terms-negotiation.md.
+Feature: Customer terms negotiation
+
+  Scenario: Commercial terms are agreed on the plans and prices the team has set
+    Given the team has set its plans and prices
+    And a customer and the team have terms to agree
+    When the Account executive and the customer agree the commercial terms
+    Then the agreed terms rest on the plans and prices the team has set
+    And the agreed terms are recorded as agreed
+
+  Scenario: Agreed terms bind nobody until the contract is signed
+    Given the Account executive and a customer have agreed commercial terms
+    When the terms are recorded as agreed
+    Then no contract is signed by the negotiation
+    And neither Durion nor the customer is bound until the contract is signed under the right authority
+
+  Scenario: The team decides every term
+    Given the team has asked Business Support for support in a negotiation
+    And a position on the terms in question has been given
+    When a term is accepted or refused
+    Then the decision is the Account executive's for the team
+    And the position remains advice
+
+  Scenario: No customer credit is agreed
+    Given a customer asks to pay subscription fees on credit
+    When the terms are negotiated
+    Then payment is by card on file or prepayment
+    And no customer credit is agreed

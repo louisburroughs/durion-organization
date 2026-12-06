@@ -1,0 +1,188 @@
+# Tool design for the capability "Profit-share allocation" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/profit-share-allocation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the mode is human-only. No AI agent may call any operation here.
+# The members decide and the board approves; the operations only record what people
+# decided, so that others can rely on it. Modelling options (the secondary mode,
+# AI-assisted) changes nothing and has no operation.
+
+id: "mgmt:tools/operations/profit-share-allocation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/profit-share-allocation"
+contract: "mgmt:catalog/contract/profit-share-allocation"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: manual
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+
+operations:
+  - id: "mgmt:operation/profit-share-allocation/read-allocation-status"
+    purpose: "Read whether the Management Team's profit-share allocation for a period is not decided, awaiting the board, approved or not approved."
+    kind: query
+    when_to_use: >-
+      Use it to see where the Management Team's allocation for a period stands, for example before
+      anything is passed on to be paid.
+    when_not_to_use: >-
+      It gives a fact about the allocation only, never who is allocated what.
+      It says nothing about another team's profit share.
+    inputs:
+      - fact: "The period the share of corporate profits is for"
+        from: "mgmt:role/management-budget-steward"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the allocation is not decided, awaiting the board, approved or not approved"
+        to: "mgmt:role/management-budget-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "mgmt.not-ready.management-profit-share-not-calculated"
+      - "mgmt.not-permitted.another-teams-profit-share"
+    permission: "mgmt:permission/profit-share-allocation/read-allocation-status"
+    callers:
+      roles:
+        - "mgmt:role/management-budget-steward"
+        - "mgmt:role/management-consensus-facilitator"
+        - "mgmt:role/corporate-secretary"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/profit-share-allocation/record-allocation-decision"
+    purpose: "Record how the Management Team has decided by consensus to allocate its share, and put the allocation forward for the board's approval."
+    kind: command
+    when_to_use: >-
+      Use it when the team's members have themselves reached consensus on how the share for the period
+      is used, whether as bonuses to members or for any other use the team decides.
+    when_not_to_use: >-
+      Never by or for an AI agent, and never on modelled options the team has not decided.
+      It pays nothing and applies nothing: the allocation does not stand until the board approves it.
+    inputs:
+      - fact: "The Management Team's share of corporate profits for the period"
+        from: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+        required: always
+        note: "No context-map row carries the share to this subdomain (contract open question 1)."
+      - fact: "That the team has reached consensus on how the share is used"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "How the team decided its share is used"
+        to: "mgmt:role/board-member"
+        personal_data: true
+      - fact: "That the allocation is awaiting the board"
+        to: "mgmt:role/management-budget-steward"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 3, 5, 6]
+    errors:
+      - "mgmt.not-ready.management-profit-share-not-calculated"
+      - "mgmt.undecided.management-profit-share-not-set"
+      - "mgmt.declined.consensus-not-reached"
+      - "mgmt.undecided.personal-stake-in-decision"
+      - "mgmt.undecided.profit-share-allocation-route-to-board"
+      - "mgmt.not-permitted.profit-share-allocation-by-ai-agent"
+      - "mgmt.not-permitted.another-teams-profit-share"
+    permission: "mgmt:permission/profit-share-allocation/record-allocation-decision"
+    callers:
+      roles:
+        - "mgmt:role/management-budget-steward"
+        - "mgmt:role/management-consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 and 4: how the allocation is put to the board, and how the conflict-of-interest rule applies when every member has a stake."
+
+  - id: "mgmt:operation/profit-share-allocation/record-board-decision"
+    purpose: "Record the board's decision on the allocation: approved or not approved."
+    kind: command
+    when_to_use: >-
+      Use it when the board, as a group, has decided on the allocation the team put forward.
+    when_not_to_use: >-
+      Never by or for an AI agent, and never before the board has decided. It is a record of the
+      board's decision, not the approval itself, and it changes nothing in what the team decided.
+    inputs:
+      - fact: "The board's decision on the allocation: approved or not approved"
+        from: "mgmt:role/board-member"
+        personal_data: false
+        required: always
+        note: "How the decision comes back is open; the board's approvals cross at Governance (contract open question 2)."
+    outputs:
+      - fact: "That the allocation is approved or not approved"
+        to: "mgmt:role/management-budget-steward"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 2, 5]
+    errors:
+      - "mgmt.not-ready.board-decision-not-given"
+      - "mgmt.declined.board-approval-not-given"
+      - "mgmt.undecided.profit-share-allocation-route-to-board"
+      - "mgmt.not-permitted.profit-share-allocation-by-ai-agent"
+    permission: "mgmt:permission/profit-share-allocation/record-board-decision"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+        - "mgmt:role/management-budget-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 and 6: the route to and from the board, and what the team may do after the board declines."
+
+  - id: "mgmt:operation/profit-share-allocation/hand-over-approved-allocation"
+    purpose: "Pass the bonuses of an approved allocation to Payroll & benefits to be paid, and the part for other uses on to be applied."
+    kind: command
+    when_to_use: >-
+      Use it only when the board has approved the allocation.
+    when_not_to_use: >-
+      Never for an allocation the board has not approved, and never by or for an AI agent.
+      It pays nothing itself, withholds nothing and changes no base pay; payment and withholding are Payroll & benefits'.
+    inputs:
+      - fact: "That the allocation is approved"
+        from: "mgmt:subdomain/team-budget"
+        personal_data: false
+        required: always
+      - fact: "How the team decided its share is used"
+        from: "mgmt:subdomain/team-budget"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "Which member is allocated which bonus, from the Management Team's share"
+        to: "mgmt:subdomain/payroll-benefits"
+        personal_data: true
+      - fact: "The part allocated to other uses: a use and an amount"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "mgmt.not-ready.profit-share-allocation-not-approved-by-board"
+      - "mgmt.undecided.profit-share-allocation-route-to-payroll"
+      - "mgmt.undecided.profit-share-use-other-than-payments"
+      - "mgmt.not-permitted.profit-share-allocation-by-ai-agent"
+    permission: "mgmt:permission/profit-share-allocation/hand-over-approved-allocation"
+    callers:
+      roles:
+        - "mgmt:role/management-budget-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 3 and 5: no agreed message carries the Management Team's bonuses to Payroll & benefits, and uses other than payments to members have no named path."
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row or cross-domain contract links Team budget & profit-share allocation with Payroll & benefits, and the row with the board names capital spending only."
+  - "Whether the board's decision is recorded here or only in Governance's board reporting and corporate records is not stated; record-board-decision is the smallest record this capability needs to uphold 'no approval, no payout'."
+  - "The members' own decision must come from the members, but the graph has no role id for a team member as such; callers are the candidate roles only."
+  - "Modelling of options with the help of AI (the secondary mode) is left without an operation: it changes nothing, and a human-only capability allows no AI caller."

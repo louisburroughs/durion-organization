@@ -170,6 +170,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Understanding a Product Team's innovation depends on conversation and trust with that team; AI helps record and investigate it."
+    sources: ["tech:catalog/capability/product-team-innovation-intake", "tech:catalog/contract/product-team-innovation-intake"]
   - id: tech:capability/research-partnership-coordination
     type: Capability
     label: "Research partnership coordination"
@@ -181,6 +182,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "Relationships with universities and researchers rest on trust between people; AI only helps prepare material and follow-ups."
+    sources: ["tech:catalog/capability/research-partnership-coordination", "tech:catalog/contract/research-partnership-coordination"]
   - id: tech:capability/research-agenda-setting
     type: Capability
     label: "Research agenda setting"
@@ -247,6 +249,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft documentation from the package and experiment records; a role holder checks each document is accurate and sufficient."
+    sources: ["tech:catalog/capability/adoption-documentation", "tech:catalog/contract/adoption-documentation"]
   - id: tech:capability/adoption-support
     type: Capability
     label: "Adoption support"
@@ -389,6 +392,7 @@ nodes:
       mode_reason: "Separation from production and from Product Team sandboxes is best enforced by access and network rules a role owns."
 
   # Capabilities of Ontology engineering methods
+    sources: ["tech:catalog/capability/non-production-isolation", "tech:catalog/contract/non-production-isolation"]
   - id: tech:capability/domain-modeling-and-context-mapping-method
     type: Capability
     label: "Domain modeling and context mapping method"
@@ -868,6 +872,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI builds tools from Business Support's process; a role holder approves, because errors affect customer data and obligations."
+    sources: ["tech:catalog/capability/customer-off-boarding-automation-tooling", "tech:catalog/contract/customer-off-boarding-automation-tooling"]
   - id: tech:capability/model-provider-watch
     type: Capability
     label: "Model provider watch"
@@ -881,6 +886,7 @@ nodes:
       mode_reason: "Watching provider announcements and notifying dependent teams is routine within set limits; a role reviews missed or false alerts afterwards."
 
   # Capabilities of Reference architectures & patterns
+    sources: ["tech:catalog/capability/model-provider-watch", "tech:catalog/contract/model-provider-watch"]
   - id: tech:capability/reference-architecture-publication
     type: Capability
     label: "Reference architecture publication"
@@ -955,6 +961,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can spot and summarise risk in decision records; a role is accountable for what is put to the Management Team."
+    sources: ["tech:catalog/capability/technical-risk-reporting", "tech:catalog/contract/technical-risk-reporting"]
   - id: tech:capability/decision-input-to-standards
     type: Capability
     label: "Decision input to standards"
@@ -1053,6 +1060,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Agents can make changes and pipelines can version and build; a role approves each release because products embed it."
+    sources: ["tech:catalog/capability/component-maintenance-and-release", "tech:catalog/contract/component-maintenance-and-release"]
   - id: tech:capability/standard-billing-integration
     type: Capability
     label: "Standard billing integration"
@@ -1063,6 +1071,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "Agents can build and update the integration; a role approves each change because it touches revenue collection in every product."
+    sources: ["tech:catalog/capability/standard-billing-integration", "tech:catalog/contract/standard-billing-integration"]
   - id: tech:capability/component-intake
     type: Capability
     label: "Component intake"
@@ -1073,6 +1082,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can check a candidate against intake criteria; a role accepts the lasting duty to maintain whatever is taken in."
+    sources: ["tech:catalog/capability/component-intake", "tech:catalog/contract/component-intake"]
   - id: tech:capability/component-adoption-support
     type: Capability
     label: "Component adoption support"
@@ -1094,6 +1104,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "A register of recommendations and adopters is record keeping that a system can update from recommendation and adoption events."
+    sources: ["tech:catalog/capability/recommendation-and-adoption-register", "tech:catalog/contract/recommendation-and-adoption-register"]
   - id: tech:capability/component-advisory-and-withdrawal
     type: Capability
     label: "Component advisory and withdrawal"
@@ -1117,6 +1128,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "The decision weighs cost, risk and strategy and needs an accountable role; AI gathers options and compares them."
+    sources: ["tech:catalog/capability/build-or-buy-evaluation", "tech:catalog/contract/build-or-buy-evaluation"]
   - id: tech:capability/billing-service-sourcing
     type: Capability
     label: "Billing service sourcing"
@@ -1127,6 +1139,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "A rare, high-stakes choice involving provider dealings and several teams' agreement; AI helps compare, a person leads."
+    sources: ["tech:catalog/capability/billing-service-sourcing", "tech:catalog/contract/billing-service-sourcing"]
   - id: tech:capability/vendor-and-licence-assessment
     type: Capability
     label: "Vendor and licence assessment"
@@ -1137,6 +1150,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can read licences and vendor material and report technical fit; a role approves each assessment and refers legal doubts on."
+    sources: ["tech:catalog/capability/vendor-and-licence-assessment", "tech:catalog/contract/vendor-and-licence-assessment"]
   - id: tech:capability/shared-vendor-selection
     type: Capability
     label: "Shared vendor selection"
@@ -1147,6 +1161,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Every product depends on the choice and it is handed over for contracting, so an accountable person decides with AI analysis."
+    sources: ["tech:catalog/capability/shared-vendor-selection", "tech:catalog/contract/shared-vendor-selection"]
   - id: tech:capability/recommended-component-watch
     type: Capability
     label: "Recommended component watch"
@@ -1170,6 +1185,7 @@ nodes:
       mode_reason: "Storing each approved assessment against its component is record keeping a system can do when the assessment is approved."
 
   # Capabilities of Design systems & UX practices
+    sources: ["tech:catalog/capability/licence-clearance-record-keeping", "tech:catalog/contract/licence-clearance-record-keeping"]
   - id: tech:capability/design-system-maintenance
     type: Capability
     label: "Design system maintenance"
@@ -1321,6 +1337,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI turns the reference-architecture patterns into usable practices and tooling; a role checks each result is faithful and practical."
+    sources: ["tech:catalog/capability/observability-pattern-adoption", "tech:catalog/contract/observability-pattern-adoption"]
   - id: tech:capability/incident-practice-guidance
     type: Capability
     label: "Incident practice guidance"
@@ -1453,6 +1470,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Relationships with universities and incoming graduates need a person; intake records and scheduling can follow fixed rules."
+    sources: ["tech:catalog/capability/graduate-intake", "tech:catalog/contract/graduate-intake"]
   - id: tech:capability/technical-skills-framework
     type: Capability
     label: "Technical skills framework"
@@ -1541,6 +1559,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "A judgement about a person's readiness needs accountable people; AI can assemble the evidence against the published criteria."
+    sources: ["tech:catalog/capability/readiness-review", "tech:catalog/contract/readiness-review"]
   - id: tech:capability/transfer-candidate-availability
     type: Capability
     label: "Transfer candidate availability"
@@ -1564,6 +1583,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Outcome figures and long-unselected members can be compiled automatically; a role approves the report because it concerns individuals."
+    sources: ["tech:catalog/capability/advancement-and-transfer-reporting", "tech:catalog/contract/advancement-and-transfer-reporting"]
   - id: tech:capability/member-transfer-handover
     type: Capability
     label: "Member transfer handover"
@@ -1598,6 +1618,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Members judge that consensus has failed and own the case; AI can assemble the steps already taken and draft the referral."
+    sources: ["tech:catalog/capability/escalation-to-management", "tech:catalog/contract/escalation-to-management"]
   - id: tech:capability/team-decision-record-keeping
     type: Capability
     label: "Team decision record keeping"
@@ -1712,6 +1733,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Storing, versioning, access control, retention and legal hold on confidential records are rule-driven and need no case-by-case judgement."
+    sources: ["tech:catalog/capability/tmlu-record-keeping", "tech:catalog/contract/tmlu-record-keeping"]
   - id: tech:capability/tmlu-review
     type: Capability
     label: "TMLU review"
@@ -1722,6 +1744,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Reviewing a member against their commitments is a confidential conversation between people; AI can only gather evidence of what was agreed."
+    sources: ["tech:catalog/capability/tmlu-review", "tech:catalog/contract/tmlu-review"]
   - id: tech:capability/responsibility-cover-planning
     type: Capability
     label: "Responsibility cover planning"
@@ -1746,6 +1769,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Choosing and ordering experiments and tooling work is the team's judgement; AI can draft plans and check fixed dates."
+    sources: ["tech:catalog/capability/team-work-planning", "tech:catalog/contract/team-work-planning"]
   - id: tech:capability/commitment-matching
     type: Capability
     label: "Commitment matching"
@@ -1756,6 +1780,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "Comparing planned work with recorded commitments is analysis AI can do; members confirm each match since commitments are theirs."
+    sources: ["tech:catalog/capability/commitment-matching", "tech:catalog/contract/commitment-matching"]
   - id: tech:capability/progress-tracking
     type: Capability
     label: "Progress tracking"
@@ -1767,6 +1792,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Status can be gathered from work systems and published without anyone acting on each item; a role reviews accuracy afterwards."
+    sources: ["tech:catalog/capability/progress-tracking", "tech:catalog/contract/progress-tracking"]
   - id: tech:capability/work-coordination
     type: Capability
     label: "Work coordination"
@@ -1788,6 +1814,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft the risk report from plans, commitments and budget data; a role holder is accountable for what Management is told."
+    sources: ["tech:catalog/capability/team-risk-reporting", "tech:catalog/contract/team-risk-reporting"]
   - id: tech:capability/team-process-improvement
     type: Capability
     label: "Team process improvement"
@@ -1846,6 +1873,7 @@ nodes:
       mode_reason: "How members share profit among themselves is a matter of fairness and trust they must settle; only the arithmetic is rule-based."
 
   # Candidate roles of the Technical Team
+    sources: ["tech:catalog/capability/profit-share-allocation", "tech:catalog/contract/profit-share-allocation"]
   - id: tech:role/agent-methods-engineer
     type: Actor
     label: "Agent methods engineer"
@@ -5615,6 +5643,1188 @@ nodes:
   - id: tech:term/negotiated-commitments
     type: Concept
     label: "Negotiated commitments"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:specification/commitment-matching
+    type: Document
+    label: "Commitment matching (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/commitment-matching"]
+  - id: tech:specification/escalation-to-management
+    type: Document
+    label: "Escalation to Management (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/escalation-to-management"]
+  - id: tech:specification/graduate-intake
+    type: Document
+    label: "Graduate intake (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/graduate-intake"]
+  - id: tech:contract/commitment-matching
+    type: Document
+    label: "Commitment matching: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/commitment-matching"]
+  - id: tech:specification/team-work-planning
+    type: Document
+    label: "Team work planning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/team-work-planning"]
+  - id: tech:contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated
+    type: Document
+    label: "Consensus decisions & escalation to Governance, hiring decisions escalated: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated"]
+  - id: tech:contract/escalation-to-management
+    type: Document
+    label: "Escalation to Management: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/escalation-to-management"]
+  - id: tech:contract/graduate-intake
+    type: Document
+    label: "Graduate intake: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/graduate-intake"]
+  - id: tech:contract/team-work-planning
+    type: Document
+    label: "Team work planning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/team-work-planning"]
+  - id: tech:specification/advancement-and-transfer-reporting
+    type: Document
+    label: "Advancement and transfer reporting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/advancement-and-transfer-reporting"]
+  - id: tech:specification/tmlu-record-keeping
+    type: Document
+    label: "TMLU record keeping (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/tmlu-record-keeping"]
+  - id: tech:contract/advancement-and-transfer-reporting
+    type: Document
+    label: "Advancement and transfer reporting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/advancement-and-transfer-reporting"]
+  - id: tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
+    type: Document
+    label: "Advancement & transfer pathways to Talent retention, advancement and transfer outcomes: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes"]
+  - id: tech:contract/tmlu-record-keeping
+    type: Document
+    label: "TMLU record keeping: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/tmlu-record-keeping"]
+  - id: tech:specification/readiness-review
+    type: Document
+    label: "Readiness review (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/readiness-review"]
+  - id: tech:contract/readiness-review
+    type: Document
+    label: "Readiness review: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/readiness-review"]
+  - id: tech:term/graduate-hire
+    type: Concept
+    label: "Graduate hire"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/graduate-intake
+    type: Concept
+    label: "Graduate intake"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/scheduled-initial-assessment
+    type: Concept
+    label: "Scheduled initial assessment"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/outcome-report
+    type: Concept
+    label: "Outcome report"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/compiled-report
+    type: Concept
+    label: "Compiled report"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/long-unselected-ready-member
+    type: Concept
+    label: "Long-unselected ready member"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/advancement-of-a-member
+    type: Concept
+    label: "Advancement (of a member)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/escalation-to-the-management-team
+    type: Concept
+    label: "Escalation (to the Management Team)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/unresolved-issue
+    type: Concept
+    label: "Unresolved issue"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/referral-of-an-unresolved-issue
+    type: Concept
+    label: "Referral (of an unresolved issue)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/steps-already-taken
+    type: Concept
+    label: "Steps already taken"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/readiness-review
+    type: Concept
+    label: "Readiness review"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/readiness-finding
+    type: Concept
+    label: "Readiness finding"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/evidence-of-growth-through-mentoring
+    type: Concept
+    label: "Evidence of growth (through mentoring)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/published-criteria-advancement-and-transfer
+    type: Concept
+    label: "Published criteria (advancement and transfer)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/tmlu-record
+    type: Concept
+    label: "TMLU record"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/current-tmlu
+    type: Concept
+    label: "Current TMLU"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/agreed-tmlu
+    type: Concept
+    label: "Agreed TMLU"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/closed-tmlu-record
+    type: Concept
+    label: "Closed TMLU record"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/fact-about-a-tmlu-record
+    type: Concept
+    label: "Fact about a TMLU record"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/planned-work
+    type: Concept
+    label: "Planned work"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/commitment-match
+    type: Concept
+    label: "Commitment match"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/proposed-match
+    type: Concept
+    label: "Proposed match"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/unmatched-work
+    type: Concept
+    label: "Unmatched work"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/recorded-commitments
+    type: Concept
+    label: "Recorded commitments"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/work-plan-technical-team
+    type: Concept
+    label: "Work plan (Technical Team)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/drafted-work-plan
+    type: Concept
+    label: "Drafted work plan"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/workload-view
+    type: Concept
+    label: "Workload view"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/mandatory-cross-team-change
+    type: Concept
+    label: "Mandatory cross-team change"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/fixed-date-of-a-mandatory-change
+    type: Concept
+    label: "Fixed date (of a mandatory change)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/replanning
+    type: Concept
+    label: "Replanning"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:specification/research-partnership-coordination
+    type: Document
+    label: "Research partnership coordination (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/research-partnership-coordination"]
+  - id: tech:specification/tmlu-review
+    type: Document
+    label: "TMLU review (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/tmlu-review"]
+  - id: tech:contract/research-partnership-coordination
+    type: Document
+    label: "Research partnership coordination: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/research-partnership-coordination"]
+  - id: tech:contract/tmlu-review
+    type: Document
+    label: "TMLU review: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/tmlu-review"]
+  - id: tech:term/tmlu-review
+    type: Concept
+    label: "TMLU review"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/result-of-a-review
+    type: Concept
+    label: "Result of a review"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/review-conversation
+    type: Concept
+    label: "Review conversation"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/fact-about-a-review
+    type: Concept
+    label: "Fact about a review"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/evidence-of-delivered-work
+    type: Concept
+    label: "Evidence of delivered work"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/recognised-advancement
+    type: Concept
+    label: "Recognised advancement"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/research-partner
+    type: Concept
+    label: "Research partner"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/research-partnership
+    type: Concept
+    label: "Research partnership"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/shared-research-question
+    type: Concept
+    label: "Shared research question"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/joint-experiment
+    type: Concept
+    label: "Joint experiment"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/shared-results
+    type: Concept
+    label: "Shared results"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/research-agreement
+    type: Concept
+    label: "Research agreement"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/partner-exchange
+    type: Concept
+    label: "Partner exchange"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:specification/profit-share-allocation
+    type: Document
+    label: "Profit-share allocation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/profit-share-allocation"]
+  - id: tech:contract/profit-share-allocation
+    type: Document
+    label: "Profit-share allocation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/profit-share-allocation"]
+  - id: tech:term/profit-share-technical-team
+    type: Concept
+    label: "Profit share (Technical Team)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/allocation-proposal
+    type: Concept
+    label: "Allocation proposal"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/agreed-allocation-of-the-profit-share
+    type: Concept
+    label: "Agreed allocation (of the profit share)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+    type: Rule
+    label: "A vendor every product depends on is selected in Component sourcing; its contract is held in Procurement"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement"]
+  - id: tech:specification/shared-vendor-selection
+    type: Document
+    label: "Shared vendor selection (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/shared-vendor-selection"]
+  - id: tech:specification/technical-risk-reporting
+    type: Document
+    label: "Technical risk reporting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/technical-risk-reporting"]
+  - id: tech:contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk
+    type: Document
+    label: "Architecture decision practice (ADRs) to Enterprise risk, technical risk: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk"]
+  - id: tech:contract/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on
+    type: Document
+    label: "Component sourcing (build or buy) to Procurement, selection of vendors every product depends on: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on"]
+  - id: tech:contract/shared-vendor-selection
+    type: Document
+    label: "Shared vendor selection: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/shared-vendor-selection"]
+  - id: tech:contract/technical-risk-reporting
+    type: Document
+    label: "Technical risk reporting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/technical-risk-reporting"]
+  - id: tech:term/shared-vendor
+    type: Concept
+    label: "Shared vendor"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/shared-vendor-selection
+    type: Concept
+    label: "Shared vendor selection"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/reselection
+    type: Concept
+    label: "Reselection"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/analysis-of-candidate-vendors
+    type: Concept
+    label: "Analysis of candidate vendors"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/technical-risk
+    type: Concept
+    label: "Technical risk"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/technical-risk-report
+    type: Concept
+    label: "Technical risk report"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/architecture-decision-record
+    type: Concept
+    label: "Architecture decision record"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:policy/one-standard-billing-service-for-every-product
+    type: Rule
+    label: "There is one standard billing service for every product; the Technical Team sources it and provides the integration"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["tech:catalog/policy/one-standard-billing-service-for-every-product"]
+  - id: tech:specification/billing-service-sourcing
+    type: Document
+    label: "Billing service sourcing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/billing-service-sourcing"]
+  - id: tech:specification/team-risk-reporting
+    type: Document
+    label: "Team risk reporting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/team-risk-reporting"]
+  - id: tech:contract/billing-service-sourcing
+    type: Document
+    label: "Billing service sourcing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/billing-service-sourcing"]
+  - id: tech:contract/component-sourcing-build-or-buy-to-revenue-collection-billing-operations-standard-billing-service
+    type: Document
+    label: "Component sourcing (build or buy) to Revenue collection & billing operations, standard billing service: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/component-sourcing-build-or-buy-to-revenue-collection-billing-operations-standard-billing-service"]
+  - id: tech:contract/team-risk-reporting
+    type: Document
+    label: "Team risk reporting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/team-risk-reporting"]
+  - id: tech:specification/build-or-buy-evaluation
+    type: Document
+    label: "Build-or-buy evaluation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/build-or-buy-evaluation"]
+  - id: tech:contract/build-or-buy-evaluation
+    type: Document
+    label: "Build-or-buy evaluation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/build-or-buy-evaluation"]
+  - id: tech:specification/vendor-and-licence-assessment
+    type: Document
+    label: "Vendor and licence assessment (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/vendor-and-licence-assessment"]
+  - id: tech:contract/vendor-and-licence-assessment
+    type: Document
+    label: "Vendor and licence assessment: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/vendor-and-licence-assessment"]
+  - id: tech:specification/standard-billing-integration
+    type: Document
+    label: "Standard billing integration (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/standard-billing-integration"]
+  - id: tech:contract/standard-billing-integration
+    type: Document
+    label: "Standard billing integration: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/standard-billing-integration"]
+  - id: tech:contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
+    type: Document
+    label: "Reusable frameworks & components to Product engineering, frameworks and standard billing integration: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration"]
+  - id: tech:term/billing-sourcing-result
+    type: Concept
+    label: "Billing sourcing result"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/build-or-buy-outcome
+    type: Concept
+    label: "Build-or-buy outcome"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/vendor-and-licence-assessment
+    type: Concept
+    label: "Vendor and licence assessment"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/standard-billing-integration
+    type: Concept
+    label: "Standard billing integration"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/release-of-the-standard-billing-integration
+    type: Concept
+    label: "Release (of the standard billing integration)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/team-risk
+    type: Concept
+    label: "Team risk"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/team-risk-report
+    type: Concept
+    label: "Team risk report"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:policy/model-providers-watched-in-automation-agent-tooling
+    type: Rule
+    label: "AI model providers are watched in Automation & agent tooling, which tells the teams; each Product Team reports its own agents' risk"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["tech:catalog/policy/model-providers-watched-in-automation-agent-tooling"]
+  - id: tech:specification/component-maintenance-and-release
+    type: Document
+    label: "Component maintenance and release (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/component-maintenance-and-release"]
+  - id: tech:specification/product-team-innovation-intake
+    type: Document
+    label: "Product Team innovation intake (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/product-team-innovation-intake"]
+  - id: tech:contract/product-team-innovation-intake
+    type: Document
+    label: "Product Team innovation intake: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/product-team-innovation-intake"]
+  - id: tech:policy/one-register-of-recommendations-and-adoptions
+    type: Rule
+    label: "The Technical Team keeps one register of what it has recommended and who adopted it"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["tech:catalog/policy/one-register-of-recommendations-and-adoptions"]
+  - id: tech:specification/customer-off-boarding-automation-tooling
+    type: Document
+    label: "Customer off-boarding automation tooling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/customer-off-boarding-automation-tooling"]
+  - id: tech:specification/model-provider-watch
+    type: Document
+    label: "Model provider watch (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/model-provider-watch"]
+  - id: tech:specification/recommendation-and-adoption-register
+    type: Document
+    label: "Recommendation and adoption register (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/recommendation-and-adoption-register"]
+  - id: tech:contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
+    type: Document
+    label: "Automation & agent tooling to Customer success & accounts, tools that automate customer off-boarding: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding"]
+  - id: tech:contract/automation-agent-tooling-to-product-engineering-model-change-notice
+    type: Document
+    label: "Automation & agent tooling to Product engineering, model change notice: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/automation-agent-tooling-to-product-engineering-model-change-notice"]
+  - id: tech:contract/component-maintenance-and-release
+    type: Document
+    label: "Component maintenance and release: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/component-maintenance-and-release"]
+  - id: tech:contract/customer-off-boarding-automation-tooling
+    type: Document
+    label: "Customer off-boarding automation tooling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/customer-off-boarding-automation-tooling"]
+  - id: tech:contract/model-provider-watch
+    type: Document
+    label: "Model provider watch: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/model-provider-watch"]
+  - id: tech:contract/recommendation-and-adoption-register
+    type: Document
+    label: "Recommendation and adoption register: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/recommendation-and-adoption-register"]
+  - id: tech:term/shared-component
+    type: Concept
+    label: "Shared component"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/maintained-reusable-set
+    type: Concept
+    label: "Maintained reusable set"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/release-of-a-shared-component
+    type: Concept
+    label: "Release (of a shared component)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/version-of-a-release
+    type: Concept
+    label: "Version (of a release)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/recommendation-and-adoption-register
+    type: Concept
+    label: "Recommendation and adoption register"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/recommendation-technical-team
+    type: Concept
+    label: "Recommendation (Technical Team)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/adoption
+    type: Concept
+    label: "Adoption"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/adopting-team
+    type: Concept
+    label: "Adopting team"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/off-boarding-tools
+    type: Concept
+    label: "Off-boarding tools"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/built-off-boarding-tools-awaiting-approval
+    type: Concept
+    label: "Built off-boarding tools (awaiting approval)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/approved-off-boarding-tools
+    type: Concept
+    label: "Approved off-boarding tools"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/ai-model-provider
+    type: Concept
+    label: "AI model provider"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/provider-announcement
+    type: Concept
+    label: "Provider announcement"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/model-change-notice
+    type: Concept
+    label: "Model change notice"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/end-of-support-of-a-model
+    type: Concept
+    label: "End of support (of a model)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/team-known-to-depend-on-a-model
+    type: Concept
+    label: "Team known to depend on a model"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/received-innovation
+    type: Concept
+    label: "Received innovation"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/origin-team
+    type: Concept
+    label: "Origin team"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/candidate-topic
+    type: Concept
+    label: "Candidate topic"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/early-view-of-generalization
+    type: Concept
+    label: "Early view of generalization"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/promising-results
+    type: Concept
+    label: "Promising results"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:specification/adoption-documentation
+    type: Document
+    label: "Adoption documentation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/adoption-documentation"]
+  - id: tech:specification/component-intake
+    type: Document
+    label: "Component intake (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/component-intake"]
+  - id: tech:specification/licence-clearance-record-keeping
+    type: Document
+    label: "Licence clearance record keeping (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/licence-clearance-record-keeping"]
+  - id: tech:specification/non-production-isolation
+    type: Document
+    label: "Non-production isolation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/non-production-isolation"]
+  - id: tech:specification/observability-pattern-adoption
+    type: Document
+    label: "Observability pattern adoption (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/observability-pattern-adoption"]
+  - id: tech:specification/progress-tracking
+    type: Document
+    label: "Progress tracking (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/progress-tracking"]
+  - id: tech:contract/adoption-documentation
+    type: Document
+    label: "Adoption documentation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/adoption-documentation"]
+  - id: tech:contract/component-intake
+    type: Document
+    label: "Component intake: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/component-intake"]
+  - id: tech:contract/licence-clearance-record-keeping
+    type: Document
+    label: "Licence clearance record keeping: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/licence-clearance-record-keeping"]
+  - id: tech:contract/non-production-isolation
+    type: Document
+    label: "Non-production isolation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/non-production-isolation"]
+  - id: tech:contract/observability-pattern-adoption
+    type: Document
+    label: "Observability pattern adoption: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/observability-pattern-adoption"]
+  - id: tech:contract/progress-tracking
+    type: Document
+    label: "Progress tracking: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/progress-tracking"]
+  - id: tech:contract/reliability-observability-practices-to-sre-observability-practices-tooling
+    type: Document
+    label: "Reliability & observability practices to SRE, observability practices and tooling: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/reliability-observability-practices-to-sre-observability-practices-tooling"]
+  - id: tech:term/isolation-rules
+    type: Concept
+    label: "Isolation rules"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/isolated-sandbox
+    type: Concept
+    label: "Isolated sandbox"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/isolation-breach
+    type: Concept
+    label: "Isolation breach"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/adoption-documentation
+    type: Concept
+    label: "Adoption documentation"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/packaged-innovation
+    type: Concept
+    label: "Packaged innovation"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/observability-pattern
+    type: Concept
+    label: "Observability pattern"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/observability-practice
+    type: Concept
+    label: "Observability practice"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/progress-of-the-team-s-work
+    type: Concept
+    label: "Progress of the team's work"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/work-systems
+    type: Concept
+    label: "Work systems"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/licence-record
+    type: Concept
+    label: "Licence record"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/candidate-component
+    type: Concept
+    label: "Candidate component"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/intake-check
+    type: Concept
+    label: "Intake check"
     props:
       status: draft
       glossary: tech:catalog/glossary
@@ -15600,3 +16810,860 @@ edges:
     props:
       basis: "ontologies/technical/knowledge-graph/graph.yaml (relates_to edge and uses edges)"
       note: "Same stage (7), and same stage 2 of first-tmlu-agreement; the graph relates TMLU negotiation to TMLU facilitation, 'facilitation of TMLU conversations on request'. Only where the team asks."
+  - from: tech:capability/commitment-matching
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: tech:capability/commitment-matching
+    to: tech:specification/commitment-matching
+    type: documented_by
+  - from: tech:capability/escalation-to-management
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: tech:capability/escalation-to-management
+    to: tech:specification/escalation-to-management
+    type: documented_by
+  - from: tech:capability/graduate-intake
+    to: mgmt:policy/hiring-within-corporate-procedures
+    type: governed_by
+  - from: tech:capability/graduate-intake
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: tech:capability/graduate-intake
+    to: tech:specification/graduate-intake
+    type: documented_by
+  - from: tech:capability/commitment-matching
+    to: tech:contract/commitment-matching
+    type: documented_by
+  - from: tech:capability/team-work-planning
+    to: tech:specification/team-work-planning
+    type: documented_by
+  - from: tech:subdomain/consensus-decisions-escalation
+    to: tech:contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated
+    type: documented_by
+  - from: tech:capability/escalation-to-management
+    to: tech:contract/escalation-to-management
+    type: documented_by
+  - from: tech:capability/graduate-intake
+    to: tech:contract/graduate-intake
+    type: documented_by
+  - from: tech:capability/team-work-planning
+    to: tech:contract/team-work-planning
+    type: documented_by
+  - from: tech:capability/advancement-and-transfer-reporting
+    to: tech:policy/transfer-needs-selection-by-the-receiving-team
+    type: governed_by
+  - from: tech:capability/advancement-and-transfer-reporting
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: tech:capability/advancement-and-transfer-reporting
+    to: tech:specification/advancement-and-transfer-reporting
+    type: documented_by
+  - from: tech:capability/tmlu-record-keeping
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: tech:capability/tmlu-record-keeping
+    to: bss:policy/tmlu-facilitation-holds-no-tmlu-record
+    type: governed_by
+  - from: tech:capability/tmlu-record-keeping
+    to: tech:specification/tmlu-record-keeping
+    type: documented_by
+  - from: tech:capability/advancement-and-transfer-reporting
+    to: tech:contract/advancement-and-transfer-reporting
+    type: documented_by
+  - from: tech:subdomain/advancement-transfer-pathways
+    to: tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
+    type: documented_by
+  - from: tech:capability/tmlu-record-keeping
+    to: tech:contract/tmlu-record-keeping
+    type: documented_by
+  - from: tech:capability/readiness-review
+    to: tech:policy/transfer-needs-selection-by-the-receiving-team
+    type: governed_by
+  - from: tech:capability/readiness-review
+    to: tech:specification/readiness-review
+    type: documented_by
+  - from: tech:capability/readiness-review
+    to: tech:contract/readiness-review
+    type: documented_by
+  - from: tech:capability/graduate-intake
+    to: mgmt:capability/technical-team-placement
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/graduate-intake.md (precondition 2); mgmt:catalog/contract/technical-team-placement"
+      note: "Intake's precondition 2 (the person is placed in the Technical Team as a new hire) holds only because the placement's guarantees 1 and 4 place the new hire and pass the person to the Technical Team. The Management journey puts both in stage 1; tech:journey/graduate-intake puts placement in stage 2 and intake in stage 3."
+  - from: tech:capability/graduate-intake
+    to: tech:capability/new-hire-onboarding
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; ontologies/technical/knowledge-catalog/contracts/graduate-intake.md"
+      note: "Order only: stage 1 before stage 4 of mgmt:journey/technical-team-placement; the graph description receives graduate hires 'into onboarding'. Onboarding also starts for placed people who are not graduates."
+  - from: tech:capability/graduate-intake
+    to: tech:capability/capability-assessment
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/graduate-intake.md (guarantee 2); tech:journey/graduate-intake outcome"
+      note: "Order only: intake schedules the initial assessment that stage 4 makes; the assessment's precondition is an onboarded person, not a schedule."
+  - from: tech:capability/advancement-and-transfer-reporting
+    to: tech:capability/escalation-to-management
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md; ontologies/technical/knowledge-catalog/contracts/advancement-and-transfer-reporting.md"
+      note: "Both are used in stage 5 of tech:journey/mentor-capacity, 'Report of a persistent shortfall to the Management Team'; no source shows either producing a precondition of the other, and which carries a persistent shortfall is open."
+  - from: tech:capability/mentor-capacity-monitoring
+    to: tech:capability/advancement-and-transfer-reporting
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md"
+      note: "Order only: stage 1 before stage 5 of tech:journey/mentor-capacity. Not requires: whether a shortfall is an input to reporting is open."
+  - from: tech:capability/consensus-decision-making
+    to: tech:capability/escalation-to-management
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/escalation-to-management.md precondition 1; Technical domain map, Consensus decisions & escalation"
+      note: "An issue is escalated after the team has sought consensus and not reached it (journey stage 3 before stage 5). Not requires: in this journey stage 5 reports a persistent shortfall and whether a failed consensus is needed there is open."
+  - from: tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
+    to: mgmt:term/advancement-or-transfer-outcome
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
+    to: tech:term/ready-member
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
+    to: tech:term/member-available-for-selection
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
+    to: tech:term/long-unselected-ready-member
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
+    to: mgmt:term/published-role
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated
+    to: mgmt:term/hiring-decision
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated
+    to: tech:term/escalation-to-the-management-team
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated
+    to: bss:term/consensus-facilitation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated
+    to: mgmt:term/direction-outcome-of-an-escalation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/transfer-candidate-availability
+    to: tech:capability/readiness-review
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/transfer-candidate-availability.md (precondition 1); ontologies/technical/knowledge-catalog/contracts/readiness-review.md"
+      note: "Availability's precondition 1 ('A readiness review has found the member ready to transfer') holds only because of the review's guarantees 1 and 3; stage 1 before stage 2 of tech:journey/transfer-to-product-team. An earlier review recorded this edge as missing."
+  - from: tech:capability/member-transfer-handover
+    to: tech:capability/advancement-and-transfer-reporting
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/member-transfer-handover.md (Outputs); ontologies/technical/domain-models/journey-map.md"
+      note: "Stage 4 before stage 7; the hand-over's output 'That the hand-over has been made' comes to reporting. Left as precedes: an advancement is reported with no hand-over."
+  - from: tech:capability/transfer-candidate-availability
+    to: tech:capability/advancement-and-transfer-reporting
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/transfer-candidate-availability.md (Outputs)"
+      note: "Stage 2 before stage 7; availability's output 'Ready members still available' comes to reporting for the long-unselected members."
+  - from: tech:capability/membership-change-handling
+    to: tech:capability/tmlu-record-keeping
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/tmlu-record-keeping.md precondition 2; tech:journey/membership-adjustment-after-transfer stages 2 and 4"
+      note: "The record of a member who transfers is dealt with once the member leaves the team's membership; not requires, because the precondition holds for closing a record only and the capability is used in tech:journey/first-tmlu-agreement without it."
+  - from: tech:capability/responsibility-allocation
+    to: tech:capability/commitment-matching
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/commitment-matching.md (Related capabilities); tech:journey/first-tmlu-agreement stages 1 and 5"
+      note: "Both in stage 4 of the placement journey; first-tmlu-agreement puts the allocation (stage 1) before the matching (stage 5). Order only; no output of the allocation is a settled precondition of the matching."
+  - from: tech:capability/responsibility-allocation
+    to: tech:capability/team-work-planning
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/team-work-planning.md (Related capabilities); tech:catalog/contract/responsibility-allocation guarantee 2"
+      note: "Stage 3 (reallocation of the member's responsibilities) comes before stage 5; the allocation's guarantee 2 makes the allocated commitments available to the Work coordinator for planning. Order only."
+  - from: tech:capability/team-work-planning
+    to: tech:capability/staffing-needs-planning
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/team-work-planning.md (Related capabilities); graph edge tech:role/work-coordinator relates_to tech:capability/staffing-needs-planning"
+      note: "Both in stage 5; the Work coordinator contributes the workload view from the planned work to Staffing needs planning. No fixed order: tech:journey/staffing-plan-review puts Staffing needs planning first."
+  - from: tech:capability/research-partnership-coordination
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/research-partnership-coordination
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/research-partnership-coordination
+    to: tech:specification/research-partnership-coordination
+    type: documented_by
+  - from: tech:capability/tmlu-review
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: tech:capability/tmlu-review
+    to: bss:policy/tmlu-facilitation-holds-no-tmlu-record
+    type: governed_by
+  - from: tech:capability/tmlu-review
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: tech:capability/tmlu-review
+    to: tech:specification/tmlu-review
+    type: documented_by
+  - from: tech:capability/research-partnership-coordination
+    to: tech:contract/research-partnership-coordination
+    type: documented_by
+  - from: tech:capability/tmlu-review
+    to: tech:contract/tmlu-review
+    type: documented_by
+  - from: tech:capability/responsibility-cover-planning
+    to: mgmt:capability/break-glass-access-custody
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Handling a member's resignation, stages 3 and 4); tech:catalog/contract/responsibility-cover-planning"
+      note: "Order of the journey only: cover is planned at stage 3 and the access hand-over is at stage 4; the cover-planning contract leaves what is passed about single-holder critical accounts open."
+  - from: tech:capability/responsibility-allocation
+    to: tech:capability/tmlu-review
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (member-advancement stage 5; tmlu-review-cycle); tech:catalog/contract/tmlu-review"
+      note: "Both in stage 5 'Update of responsibilities and TMLU'; the review is against the responsibilities the member now holds, and the graph says the TMLU is revised 'when responsibilities change'. Not requires: a scheduled review needs no new allocation."
+  - from: tech:capability/tmlu-review
+    to: tech:capability/development-planning
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (member-advancement stages 5 and 6)"
+      note: "Stage 5 before stage 6; order only, how the new development plan and the revised TMLU relate is not recorded."
+  - from: tech:capability/profit-share-allocation
+    to: mgmt:policy/profit-sharing-follows-team-membership
+    type: governed_by
+  - from: tech:capability/profit-share-allocation
+    to: mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support
+    type: governed_by
+  - from: tech:capability/profit-share-allocation
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: tech:capability/profit-share-allocation
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: tech:capability/profit-share-allocation
+    to: tech:specification/profit-share-allocation
+    type: documented_by
+  - from: tech:capability/profit-share-allocation
+    to: tech:contract/profit-share-allocation
+    type: documented_by
+  - from: tech:subdomain/consensus-decisions-escalation
+    to: mgmt:contract/governance-to-tech-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule
+    type: documented_by
+  - from: tech:capability/profit-share-allocation
+    to: bss:capability/profit-participation-calculation
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/profit-share-allocation.md; graph relates_to edge to bss:subdomain/product-economics-profit-participation; trigger of tech:journey/profit-share-allocation-cycle"
+      note: "The share the team allocates is the one calculated for it (contract precondition 1)."
+  - from: tech:capability/profit-share-allocation
+    to: mgmt:capability/bonus-payout
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; mgmt:catalog/contract/bonus-payout"
+      note: "Stage 2 before stages 3 and 4 of mgmt:journey/profit-share-bonus-payout; the bonus payout contract covers a Product Team's allocations only, so it is order and not yet a precondition."
+  - from: tech:subdomain/component-sourcing-build-or-buy
+    to: tech:policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+    type: governed_by
+  - from: tech:capability/shared-vendor-selection
+    to: tech:policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+    type: governed_by
+  - from: tech:capability/shared-vendor-selection
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: tech:capability/shared-vendor-selection
+    to: tech:specification/shared-vendor-selection
+    type: documented_by
+  - from: tech:capability/technical-risk-reporting
+    to: tech:specification/technical-risk-reporting
+    type: documented_by
+  - from: tech:subdomain/architecture-decision-practice-adrs
+    to: tech:contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk
+    type: documented_by
+  - from: tech:subdomain/component-sourcing-build-or-buy
+    to: tech:contract/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on
+    type: documented_by
+  - from: tech:capability/shared-vendor-selection
+    to: tech:contract/shared-vendor-selection
+    type: documented_by
+  - from: tech:capability/technical-risk-reporting
+    to: tech:contract/technical-risk-reporting
+    type: documented_by
+  - from: tech:capability/shared-vendor-selection
+    to: bss:capability/vendor-selection-guidance
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (pt:journey/outside-service-contracting)"
+      note: "Stage 1 before stage 2."
+  - from: tech:contract/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on
+    to: tech:term/shared-vendor
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on
+    to: tech:term/shared-vendor-selection
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on
+    to: tech:term/reselection
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/technical-risk-reporting
+    to: mgmt:capability/enterprise-risk-register
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/context-map.md (Technical Team to Enterprise risk, Technical risk); ontologies/technical/domain-models/journey-map.md (technical risk reporting, stage 2)"
+      note: "A technical risk report is taken into the register."
+  - from: tech:contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk
+    to: tech:term/technical-risk
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk
+    to: tech:term/technical-risk-report
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk
+    to: tech:term/architecture-decision-record
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk
+    to: mgmt:term/enterprise-risk-register
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:subdomain/component-sourcing-build-or-buy
+    to: tech:policy/one-standard-billing-service-for-every-product
+    type: governed_by
+  - from: tech:subdomain/reusable-frameworks-components
+    to: tech:policy/one-standard-billing-service-for-every-product
+    type: governed_by
+  - from: tech:capability/billing-service-sourcing
+    to: tech:policy/one-standard-billing-service-for-every-product
+    type: governed_by
+  - from: tech:capability/standard-billing-integration
+    to: tech:policy/one-standard-billing-service-for-every-product
+    type: governed_by
+  - from: tech:capability/billing-service-sourcing
+    to: tech:policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+    type: governed_by
+  - from: tech:capability/billing-service-sourcing
+    to: tech:specification/billing-service-sourcing
+    type: documented_by
+  - from: tech:capability/team-risk-reporting
+    to: tech:specification/team-risk-reporting
+    type: documented_by
+  - from: tech:capability/billing-service-sourcing
+    to: tech:contract/billing-service-sourcing
+    type: documented_by
+  - from: tech:subdomain/component-sourcing-build-or-buy
+    to: tech:contract/component-sourcing-build-or-buy-to-revenue-collection-billing-operations-standard-billing-service
+    type: documented_by
+  - from: tech:capability/team-risk-reporting
+    to: tech:contract/team-risk-reporting
+    type: documented_by
+  - from: tech:capability/build-or-buy-evaluation
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: tech:capability/build-or-buy-evaluation
+    to: tech:policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+    type: governed_by
+  - from: tech:capability/build-or-buy-evaluation
+    to: tech:policy/one-standard-billing-service-for-every-product
+    type: governed_by
+  - from: tech:capability/build-or-buy-evaluation
+    to: tech:specification/build-or-buy-evaluation
+    type: documented_by
+  - from: tech:capability/build-or-buy-evaluation
+    to: tech:contract/build-or-buy-evaluation
+    type: documented_by
+  - from: tech:capability/vendor-and-licence-assessment
+    to: tech:policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+    type: governed_by
+  - from: tech:capability/vendor-and-licence-assessment
+    to: tech:specification/vendor-and-licence-assessment
+    type: documented_by
+  - from: tech:capability/vendor-and-licence-assessment
+    to: tech:contract/vendor-and-licence-assessment
+    type: documented_by
+  - from: tech:capability/standard-billing-integration
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/standard-billing-integration
+    to: tech:specification/standard-billing-integration
+    type: documented_by
+  - from: tech:capability/standard-billing-integration
+    to: tech:contract/standard-billing-integration
+    type: documented_by
+  - from: tech:subdomain/reusable-frameworks-components
+    to: tech:contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
+    type: documented_by
+  - from: tech:capability/billing-service-sourcing
+    to: tech:capability/shared-vendor-selection
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/billing-service-sourcing.md precondition 4; tech:catalog/contract/shared-vendor-selection guarantee 2"
+      note: "The standard billing service is made known as sourced only because a provider was selected there (precondition 4). Rests on a proposed split between the two capabilities."
+  - from: tech:capability/billing-service-sourcing
+    to: tech:capability/vendor-and-licence-assessment
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md, Sourcing and integrating the standard billing service"
+      note: "Same stage here and in tech:journey/billing-service-sourcing-and-integration stage 2; no source makes one wait for the other."
+  - from: tech:capability/billing-service-sourcing
+    to: mgmt:capability/billing-service-configuration
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Contracting a vendor every product depends on"
+      note: "Order of the journey only (stage 1, then stage 6); the service handed back is what is configured."
+  - from: tech:capability/billing-service-sourcing
+    to: tech:capability/standard-billing-integration
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Contracting a vendor every product depends on"
+      note: "Order of the journey only (stage 1, then stage 6)."
+  - from: tech:capability/vendor-and-licence-assessment
+    to: tech:capability/build-or-buy-evaluation
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md, Deciding to build or buy a technical component"
+      note: "Order only: assessment (stage 2) before the build-or-buy recommendation (stage 3) in tech:journey/build-or-buy-decision; same stage in this journey."
+  - from: tech:capability/vendor-and-licence-assessment
+    to: tech:capability/shared-vendor-selection
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md, Sourcing and integrating the standard billing service"
+      note: "Order only: assessment of providers (stage 2) before selection (stage 3) in tech:journey/billing-service-sourcing-and-integration; same stage in this journey."
+  - from: tech:capability/standard-billing-integration
+    to: tech:capability/shared-vendor-selection
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/standard-billing-integration.md precondition 1; tech:catalog/contract/shared-vendor-selection guarantee 7"
+      note: "Precondition 1 (a billing provider is selected) holds only because of the selection contract's guarantee 7 (the selected vendor's service is made known for integration)."
+  - from: tech:capability/standard-billing-integration
+    to: mgmt:capability/billing-service-configuration
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Contracting a vendor every product depends on"
+      note: "Same stage; no source makes one wait for the other."
+  - from: tech:contract/component-sourcing-build-or-buy-to-revenue-collection-billing-operations-standard-billing-service
+    to: mgmt:term/standard-billing-service
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/component-sourcing-build-or-buy-to-revenue-collection-billing-operations-standard-billing-service
+    to: mgmt:term/billing-requirements
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/component-sourcing-build-or-buy-to-revenue-collection-billing-operations-standard-billing-service
+    to: tech:term/billing-sourcing-result
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
+    to: tech:term/standard-billing-integration
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
+    to: pt:term/standard-billing-service
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
+    to: tech:term/release-of-the-standard-billing-integration
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/escalation-to-management
+    to: mgmt:capability/escalated-deadlock-resolution
+    type: triggers
+    props:
+      basis: "Management context map, Technical Team to Governance; tech:catalog/contract/escalation-to-management guarantee 1"
+      note: "The Technical Team's escalation starts the resolution (contract precondition 1)."
+  - from: tech:capability/team-risk-reporting
+    to: mgmt:capability/enterprise-risk-register
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/team-risk-reporting.md (Related capabilities); mgmt:journey/enterprise-risk-reporting-cycle stages 1 and 2"
+      note: "Stage 1 (collection of risk reports) before stage 2 (translation into the taxonomy); the reported risk is what the register takes in. Not triggers or requires: no context-map row carries the report and the register draws from every domain and team."
+  - from: tech:capability/model-provider-watch
+    to: tech:policy/model-providers-watched-in-automation-agent-tooling
+    type: governed_by
+  - from: tech:subdomain/automation-agent-tooling
+    to: tech:policy/model-providers-watched-in-automation-agent-tooling
+    type: governed_by
+  - from: tech:capability/component-maintenance-and-release
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/component-maintenance-and-release
+    to: tech:policy/one-standard-billing-service-for-every-product
+    type: governed_by
+  - from: tech:capability/component-maintenance-and-release
+    to: tech:specification/component-maintenance-and-release
+    type: documented_by
+  - from: tech:capability/model-provider-watch
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/product-team-innovation-intake
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/product-team-innovation-intake
+    to: mgmt:policy/ip-assignment-reserved-to-the-management-team
+    type: governed_by
+  - from: tech:capability/product-team-innovation-intake
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/product-team-innovation-intake
+    to: tech:specification/product-team-innovation-intake
+    type: documented_by
+  - from: tech:capability/product-team-innovation-intake
+    to: tech:contract/product-team-innovation-intake
+    type: documented_by
+  - from: tech:subdomain/reusable-frameworks-components
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/recommendation-and-adoption-register
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:subdomain/automation-agent-tooling
+    to: bss:contract/contract-support-to-automation-agent-tooling-customer-off-boarding-process
+    type: documented_by
+  - from: tech:capability/customer-off-boarding-automation-tooling
+    to: pt:policy/team-carries-out-customer-off-boarding
+    type: governed_by
+  - from: tech:capability/customer-off-boarding-automation-tooling
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/customer-off-boarding-automation-tooling
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/customer-off-boarding-automation-tooling
+    to: tech:specification/customer-off-boarding-automation-tooling
+    type: documented_by
+  - from: tech:capability/model-provider-watch
+    to: tech:specification/model-provider-watch
+    type: documented_by
+  - from: tech:capability/recommendation-and-adoption-register
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/recommendation-and-adoption-register
+    to: tech:specification/recommendation-and-adoption-register
+    type: documented_by
+  - from: tech:subdomain/automation-agent-tooling
+    to: tech:contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
+    type: documented_by
+  - from: tech:subdomain/automation-agent-tooling
+    to: tech:contract/automation-agent-tooling-to-product-engineering-model-change-notice
+    type: documented_by
+  - from: tech:capability/component-maintenance-and-release
+    to: tech:contract/component-maintenance-and-release
+    type: documented_by
+  - from: tech:capability/customer-off-boarding-automation-tooling
+    to: tech:contract/customer-off-boarding-automation-tooling
+    type: documented_by
+  - from: tech:capability/model-provider-watch
+    to: tech:contract/model-provider-watch
+    type: documented_by
+  - from: tech:capability/recommendation-and-adoption-register
+    to: tech:contract/recommendation-and-adoption-register
+    type: documented_by
+  - from: tech:subdomain/technology-research-experiments
+    to: pt:contract/local-innovation-to-technology-research-experiments-innovations-discovered-locally
+    type: documented_by
+  - from: tech:capability/component-maintenance-and-release
+    to: tech:capability/standard-billing-integration
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md, Sourcing and integrating the standard billing service, stage 5"
+      note: "Same stage (5); no source makes one wait for the other, and how they divide the work is open."
+  - from: tech:capability/component-maintenance-and-release
+    to: tech:capability/recommendation-and-adoption-register
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md, stages 5 and 7"
+      note: "Order only: stage 5 before stage 7."
+  - from: tech:capability/component-maintenance-and-release
+    to: pt:capability/billing-integration-operation
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md, stages 5 and 7"
+      note: "Order only: stage 5 before stage 7; that capability's requires edge is to Standard billing integration."
+  - from: tech:capability/standard-billing-integration
+    to: tech:capability/recommendation-and-adoption-register
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md, stages 5 and 7"
+      note: "Order only: stage 5 before stage 7."
+  - from: tech:capability/recommendation-and-adoption-register
+    to: pt:capability/billing-integration-operation
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md, stage 7"
+      note: "Same stage (7); no source says the embedding is reported to the register or that either waits for the other."
+  - from: tech:capability/customer-off-boarding-automation-tooling
+    to: pt:capability/customer-off-boarding
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/context-map.md (Product Teams, 'Tools that automate customer off-boarding'); pt:catalog/contract/customer-off-boarding (Inputs, open question 1)"
+      note: "Both stage 3; the approved tools are what the team runs when it carries the off-boarding out. Not requires: the Product Team's contract leaves open whether the tools are a condition."
+  - from: tech:capability/customer-off-boarding-automation-tooling
+    to: pt:capability/customer-environment-and-data-migration
+    type: parallel_with
+    props:
+      basis: "bss:journey/subscription-end-data-disposition stage 3"
+      note: "Both stage 3; no source shows either using the other's output."
+  - from: tech:contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
+    to: pt:term/off-boarding-process
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
+    to: tech:term/off-boarding-tools
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
+    to: pt:term/customer-off-boarding
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
+    to: tech:term/tools-development-sandbox
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/model-provider-watch
+    to: bss:capability/vendor-dependency-advice
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (pt:journey/team-vendor-exit)"
+      note: "Stage 1 before stage 2."
+  - from: tech:capability/model-provider-watch
+    to: pt:capability/team-vendor-exit-planning
+    type: precedes
+    props:
+      basis: "ontologies/product-team/knowledge-graph/graph.yaml (pt:journey/team-vendor-exit, hands_from and stages); pt:catalog/contract/team-vendor-exit-planning (Inputs)"
+      note: "Stage 1 before stage 2 of pt:journey/team-vendor-exit; the journey is handed from the model provider watch and the plan's contract takes the notice as an input when the vendor is a model provider. Not requires: the plan also starts on a vendor failure or non-renewal. Not triggers: whether a model ending opens a vendor exit is the team's to decide."
+  - from: tech:capability/model-provider-watch
+    to: pt:capability/reliability-monitoring
+    type: parallel_with
+    props:
+      basis: "pt:journey/team-vendor-exit stage 1"
+      note: "Both in stage 1 as sources of the notice of a vendor's failure or ending; no source shows either using the other's output."
+  - from: tech:capability/model-provider-watch
+    to: pt:capability/key-dependency-tracking
+    type: parallel_with
+    props:
+      basis: "pt:journey/team-vendor-exit stage 1"
+      note: "Both in stage 1; no source shows the watch reading or writing the team's dependency record."
+  - from: tech:contract/automation-agent-tooling-to-product-engineering-model-change-notice
+    to: tech:term/model-change-notice
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/automation-agent-tooling-to-product-engineering-model-change-notice
+    to: tech:term/ai-model-provider
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/automation-agent-tooling-to-product-engineering-model-change-notice
+    to: tech:term/end-of-support-of-a-model
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/automation-agent-tooling-to-product-engineering-model-change-notice
+    to: tech:term/team-known-to-depend-on-a-model
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/adoption-documentation
+    to: pt:policy/team-carries-out-customer-off-boarding
+    type: governed_by
+  - from: tech:capability/adoption-documentation
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/adoption-documentation
+    to: tech:specification/adoption-documentation
+    type: documented_by
+  - from: tech:capability/component-intake
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/component-intake
+    to: tech:specification/component-intake
+    type: documented_by
+  - from: tech:capability/licence-clearance-record-keeping
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/licence-clearance-record-keeping
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/licence-clearance-record-keeping
+    to: tech:specification/licence-clearance-record-keeping
+    type: documented_by
+  - from: tech:capability/non-production-isolation
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/non-production-isolation
+    to: tech:specification/non-production-isolation
+    type: documented_by
+  - from: tech:capability/observability-pattern-adoption
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/observability-pattern-adoption
+    to: tech:specification/observability-pattern-adoption
+    type: documented_by
+  - from: tech:capability/progress-tracking
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: tech:capability/progress-tracking
+    to: tech:specification/progress-tracking
+    type: documented_by
+  - from: tech:capability/adoption-documentation
+    to: tech:contract/adoption-documentation
+    type: documented_by
+  - from: tech:capability/component-intake
+    to: tech:contract/component-intake
+    type: documented_by
+  - from: tech:capability/licence-clearance-record-keeping
+    to: tech:contract/licence-clearance-record-keeping
+    type: documented_by
+  - from: tech:capability/non-production-isolation
+    to: tech:contract/non-production-isolation
+    type: documented_by
+  - from: tech:capability/observability-pattern-adoption
+    to: tech:contract/observability-pattern-adoption
+    type: documented_by
+  - from: tech:capability/progress-tracking
+    to: tech:contract/progress-tracking
+    type: documented_by
+  - from: tech:subdomain/reliability-observability-practices
+    to: tech:contract/reliability-observability-practices-to-sre-observability-practices-tooling
+    type: documented_by
+  - from: tech:capability/non-production-isolation
+    to: tech:capability/sandbox-provisioning
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/non-production-isolation.md; ontologies/technical/knowledge-catalog/contracts/sandbox-provisioning.md"
+      note: "Precondition 1 (the sandbox has been provisioned) holds only because Sandbox provisioning set it up (its guarantee 1 and output 'The provisioned sandbox, for isolation and upkeep')."
+  - from: tech:capability/non-production-isolation
+    to: tech:capability/customer-off-boarding-automation-tooling
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/non-production-isolation.md guarantee 3; customer-off-boarding-automation-tooling contract guarantee 5"
+      note: "Both in stage 3: the sandbox is kept separate while the tools are built and tested in it; neither contract's preconditions name the other's output."
+  - from: tech:capability/customer-off-boarding-automation-tooling
+    to: tech:capability/adoption-documentation
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/adoption-documentation.md precondition 1"
+      note: "Stages 2-3 before 5; only approved tools are documented. Not requires: no agreed link brings the tools to Packaging & dissemination."
+  - from: tech:capability/adoption-documentation
+    to: tech:capability/component-maintenance-and-release
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/adoption-documentation.md"
+      note: "Both stage 5, 'Release and documentation for Product Teams'; no source shows either using the other's output."
+  - from: tech:capability/adoption-documentation
+    to: pt:capability/customer-off-boarding
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/adoption-documentation.md guarantee 4"
+      note: "Order only: stage 5 before stage 6. Not requires: documentation binds no team, and the off-boarding contract leaves open whether the tools are needed."
+  - from: tech:capability/observability-pattern-adoption
+    to: pt:capability/reliability-monitoring
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/observability-pattern-adoption.md (Related capabilities); pt:catalog/contract/reliability-monitoring (Inputs)"
+      note: "Both in stage 3 of pt:journey/production-environment-establishment; Reliability monitoring takes 'Observability practices and tooling' as an input whose need is Open in its contract, so no requires is shown."
+  - from: tech:contract/reliability-observability-practices-to-sre-observability-practices-tooling
+    to: tech:term/observability-practice
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/reliability-observability-practices-to-sre-observability-practices-tooling
+    to: tech:term/observability-pattern
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/reliability-observability-practices-to-sre-observability-practices-tooling
+    to: pt:term/operational-signals
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/reliability-observability-practices-to-sre-observability-practices-tooling
+    to: pt:term/reliability-measurement
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/progress-tracking
+    to: tech:capability/tmlu-review
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/progress-tracking.md; ontologies/technical/knowledge-catalog/contracts/tmlu-review.md (Inputs)"
+      note: "Both in stage 1 of tech:journey/tmlu-commitment-shortfall; TMLU review takes 'Evidence of delivered work against the member's commitments' from Project management. Not requires: the TMLU review contract leaves open whether a review can be held without it."
+  - from: tech:capability/licence-clearance-record-keeping
+    to: tech:capability/vendor-and-licence-assessment
+    type: requires
+    props:
+      basis: "tech:catalog/contract/licence-clearance-record-keeping precondition 1; graph mode reason"
+      note: "A licence record is kept only for an assessment the Sourcing analyst approved; that capability produces it."
+  - from: tech:capability/licence-clearance-record-keeping
+    to: bss:capability/licence-clearance-recording
+    type: parallel_with
+    props:
+      basis: "tech:journey/build-or-buy-decision stage 5 gap"
+      note: "Same stage (5); no source orders them; whether they are one record is open."
+  - from: tech:capability/licence-clearance-record-keeping
+    to: tech:capability/component-intake
+    type: precedes
+    props:
+      basis: "tech:journey/build-or-buy-decision"
+      note: "Order only: stage 5 before stage 6; no source makes a licence record a condition of intake."
+  - from: tech:capability/build-or-buy-evaluation
+    to: tech:capability/component-intake
+    type: precedes
+    props:
+      basis: "tech:journey/build-or-buy-decision; tech:catalog/contract/component-intake"
+      note: "Order only: stage 3 before stage 6; packaged innovations are taken in with no build-or-buy outcome."
+  - from: tech:capability/component-intake
+    to: tech:capability/recommendation-and-adoption-register
+    type: precedes
+    props:
+      basis: "tech:journey/innovation-packaging-and-release; tech:catalog/contract/component-intake"
+      note: "Order only: take-on (stage 4) before register recording (stage 5) in innovation packaging; same stage (6) in build-or-buy."
+  - from: tech:capability/component-maintenance-and-release
+    to: tech:capability/component-intake
+    type: requires
+    props:
+      basis: "tech:catalog/contract/component-maintenance-and-release precondition 1; tech:catalog/contract/component-intake guarantee 1"
+      note: "Its precondition 1, 'The component is in the maintained reusable set', holds only because intake's guarantee 1 made it true. Outside this journey (shared-component-lifecycle, stages 1 and 2)."

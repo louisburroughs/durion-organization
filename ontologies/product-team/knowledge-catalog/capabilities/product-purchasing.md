@@ -1,0 +1,122 @@
+---
+id: pt:catalog/capability/product-purchasing
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/product-purchasing]
+sources:
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - mgmt:catalog/policy/corporate-buying-sits-in-procurement
+  - bss:catalog/policy/procurement-advice-is-advisory
+  - bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
+  - bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
+---
+
+# Product purchasing
+
+Selecting and ordering goods and outside services for the product within the team's buying limits and budget. In the journey "Finding and engaging a recruiting partner for a team" it is where, once the partner contract is signed, the team orders the partner's service (stage 6, "Purchase and payment set-up").
+
+This is a candidate capability (`props.status: candidate`, `basis: map` in the graph). Nothing in this entry is agreed until its steward approves it.
+
+## Where it sits
+
+Subdomain **Purchasing & outside services**, in the Product Team's **Finance** domain (`pt:subdomain/purchasing-outside-services`). The domain map gives the subdomain "Buying for the product and managing the team's own vendors within its limits, with Business Support's sourcing and vendor advice. The Management Team's Payables pays."
+
+The graph relates the capability to three other subdomains:
+
+- **Team budget & P&L** (same domain): the budget purchases must stay within. Context-map row "Team budget & P&L | Purchasing & outside services | spend within budget" ("Purchases stay within the team budget").
+- **Sourcing & purchasing advice** (Business Support Team): sourcing and purchasing advice. Context-map row "Purchasing & outside services | sourcing and vendor advice | Into the Product Team".
+- **Governance** (Management Team): the outside-buying limits. No row of the Product Team context map brings the limits into this subdomain: the map carries "limits, contract signature, escalations" through Consensus decisions & escalation, and Business Support publishes the limits in the service catalog (row "service catalog, service levels", two-way) (open question 3).
+
+The supplier is an external party: the context map connects "Outside service providers" to this subdomain ("services within limits", two-way), through an anti-corruption layer. The map names no external party for a supplier of goods (open question 7).
+
+## Roles
+
+All roles are candidates from the graph. None is agreed.
+
+- **Accountable:** Team purchasing coordinator (`pt:role/team-purchasing-coordinator`).
+- **Contributing:** Team finance steward (`pt:role/team-finance-steward`): confirmation of budget headroom for each purchase.
+- **In "Finding and engaging a recruiting partner for a team", stage 6:** Team purchasing coordinator, beside the Payables specialist (Management Team).
+
+## How it is done
+
+Candidate, from the graph:
+
+- **Mode:** AI-led and human-approved, with AI-autonomous as the secondary mode.
+- **Provider:** in-house.
+- **Reason given in the graph:** "AI can compare options and prepare orders, but spending commits the team; small routine buys within limits could run unattended."
+
+What counts as a small routine buy is not recorded, so nothing here runs unattended (open question 4).
+
+## Starts when
+
+From the triggers and stages of the journeys that use it (candidates):
+
+- A member identifies a good or outside service the product needs (`pt` journey "Buying for the product, from need to payment", trigger; ordering is stage 4).
+- A contract with an outside service provider has been signed and the service is to be ordered (`bss:journey/recruiting-partner-engagement`, stage 6, after stage 5).
+
+## Ends when
+
+- The order the Team purchasing coordinator approved has been placed with the supplier and is recorded, ready for [`purchase-submission-for-payment`](purchase-submission-for-payment.md).
+- Or the drafted order is declined, or does not fit the limits or the budget, and nothing is ordered.
+
+Ordering is not paying: the Management Team's Payables pays (domain map).
+
+## Exceptions
+
+- **The outside-buying limit has no value.** No order can yet be tested against it (`CLAUDE.md`, Known gaps; open question 1).
+- **The purchase is above the outside-buying limit.** What follows is not recorded (Business Support's error `bss.undecided.purchase-above-outside-buying-limit`; open question 1).
+- **The purchase does not fit the team budget.** "Purchases stay within the team budget" (context-map row): no order is placed. What the team does next (the journey map names a budget revision) is the team's own decision and is not written here.
+- **The need is a technical component.** The build-or-buy position comes from the Technical Team (journey "Buying for the product, from need to payment", stage 2). No context-map row carries it to this subdomain (open question 5).
+- **The supplier is a vendor every product depends on.** Contracts with such vendors come into the team from Procurement (row "Contracts with vendors every product depends on"); buying for the corporation sits in Procurement. Whether a team orders under such a contract itself is not recorded (open question 6).
+- **Advice differs from the team's choice.** Sourcing advice decides nothing: the team buys ([`procurement-advice-is-advisory`](../../../business-support/knowledge-catalog/policies/procurement-advice-is-advisory.md)).
+
+## Rules it depends on
+
+- [Buying for the corporation sits in Procurement and is paid through Payables](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md) (`mgmt`, policy), point 2: Product Teams place their own orders within their limits, with Business Support's advice; such a purchase is not placed in Procurement.
+- [Procurement advice is advisory: the team buys](../../../business-support/knowledge-catalog/policies/procurement-advice-is-advisory.md) (`bss`, policy).
+- [The Management Team sets the delegated limits; Business Support publishes them in the service catalog](../../../business-support/knowledge-catalog/policies/delegated-limits-set-by-the-management-team-published-in-the-service-catalog.md) (`bss`, policy).
+
+Recorded statements with no catalog rule entry, not turned into rules here:
+
+- "Purchases stay within the team budget" (Product Team context map, Team budget & P&L to Purchasing & outside services).
+- "Who places a team's orders and manages its vendors? The Product Team itself, within its limits, with Business Support's advice. The Management Team's Payables pays." (domain map, Decisions from review).
+
+No legal point is stated here. What makes an order bind the corporation (Delaware, US), sales and use tax on a purchase (US states, not listed) and the Canadian equivalents are not in the RAG.
+
+## Used by
+
+| Journey | Stage |
+| --- | --- |
+| `bss:journey/recruiting-partner-engagement`, Finding and engaging a recruiting partner for a team | 6, Purchase and payment set-up |
+| Buying for the product, from need to payment (Product Team) | 4, Ordering of the good or service |
+| Planning production capacity and its cost (Product Team) | 4, Purchase of capacity from providers |
+| Product Team journeys on hosting and providers, outside agencies and a paid source | the stage at which the team buys |
+| Business Support journeys on purchase advice and vendor choice | the stage of the team's purchase decision or choice of vendor |
+| Management journeys on purchases within limits and the collection of team purchases | stage 1 of each |
+
+## Specification
+
+[`../specifications/product-purchasing.feature`](../specifications/product-purchasing.feature)
+
+## Contract
+
+[`../contracts/product-purchasing.md`](../contracts/product-purchasing.md) (draft)
+
+## Open questions
+
+1. **The outside-buying limit has no value, and what follows above it is not recorded.** Until both are set, no order can be tested against the limit.
+2. **Whether an order is the Team purchasing coordinator's to approve, or the team's to agree by consensus.** The graph gives approval to a role holder; two Business Support journeys pair this capability with Consensus decision-making ("Team decision and placing of the order", "Team choice of vendor"); this journey does not.
+3. **How the outside-buying limit reaches this subdomain.** The context map routes limits through Consensus decisions & escalation; the graph relates this capability to Governance directly; Business Support publishes the limits in the service catalog. Needs agreement from `pt-management`, `mgmt-strategy-governance` and `bss-service-management`.
+4. **What a "small routine buy" is**, and so whether any order may be placed without a person (graph, secondary mode).
+5. **No context-map row carries the build-or-buy position** from the Technical Team to this subdomain. Needs agreement from `tech-architecture-standards`.
+6. **Whether a team orders for itself under a contract with a vendor every product depends on.** Needs agreement from `mgmt-shared-operations`.
+7. **Suppliers of goods.** The context map names "Outside service providers" only.
+8. **Whether an order needs a signed contract first, and when.** In this journey the contract is signed at stage 5; no source says which purchases need one.
+9. **Personal data.** Where the supplier or its contact is a person, the order identifies that person. Which facts are held, and where, is not recorded.
+10. **What "Purchase and payment set-up" sets up** in the recruiting-partner journey before the partner has delivered anything (see the entry for Purchase submission for payment, open question 1).

@@ -1,0 +1,150 @@
+# Tool design for the capability "Quote comparison". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/quote-comparison, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: bss:journey/purchase-advice, stage 6, and the capability contract only.
+# Kept visible: the comparison is a service to the team and never an approval gate. The team's
+# request and its quotes are input facts. The approval block below is the Sourcing advisor's
+# sampling AFTER the effect, of the comparison only, never of the team's choice of vendor.
+
+id: "bss:tools/operations/quote-comparison"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/quote-comparison"
+contract: "bss:catalog/contract/quote-comparison"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+
+operations:
+  - id: "bss:operation/quote-comparison/issue-quote-comparison"
+    purpose: "Give a team a like-for-like comparison of the vendor quotes it provided."
+    kind: command
+    when_to_use: >-
+      Use it when a team has asked for help comparing vendor quotes and has provided the
+      quotes it obtained. It sets those quotes side by side on a like-for-like basis and
+      hands the comparison to the team.
+    when_not_to_use: >-
+      Do not use it when the team has not asked or has provided no quotes. It never chooses
+      a vendor, accepts or refuses a quote, asks a vendor for a quote, places an order or
+      pays. The comparison binds nobody: the team may set it aside. It assumes no figure for
+      a quote that cannot be compared and no budget or limit. Where the asker is not a
+      Product Team, stop and raise the question. It does not set out sourcing routes or give
+      guidance on choosing a vendor.
+    inputs:
+      - fact: "Request for a comparison: that a team asks for help comparing vendor quotes"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+        required: always
+        note: "Asking is the team's choice. An input fact, not a command the team must have approved."
+      - fact: "The vendors' quotes: the quotes the team obtained from vendors for the purchase"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+        required: always
+        note: "Whether a quote may name a vendor's contact or a vendor who is one person is not recorded (contract open question 6); if it can, this flag changes."
+      - fact: "The purchase requirements"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+        required: open
+        note: "Whether they are the basis of the comparison is not recorded (contract open question 1)."
+      - fact: "The quote-comparison template"
+        from: "bss:subdomain/sourcing-purchasing"
+        personal_data: false
+        required: open
+        note: "None is written yet (contract open question 1)."
+    outputs:
+      - fact: "Quote comparison: the quotes the team provided, set side by side on a like-for-like basis"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+      - fact: "Compared quotes, for guidance on the team's choice of vendor (open: what passes and when is not recorded)"
+        to: "bss:subdomain/vendor-management"
+        personal_data: false
+      - fact: "Record of the comparison (open: whether, where and for how long it is recorded is not decided)"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "bss.not-ready.quotes-not-provided"
+      - "bss.declined.vendor-choice-stays-with-team"
+      - "bss.declined.vendor-request-stays-with-team"
+      - "bss.not-found.no-quote-comparison-template-published"
+      - "bss.undecided.quote-not-comparable"
+      - "bss.undecided.quote-comparison-against-budget-and-limits"
+      - "bss.undecided.quote-content-handling"
+      - "bss.undecided.vendors-under-consideration-handover"
+      - "bss.undecided.advice-for-other-teams"
+    permission: "bss:permission/quote-comparison/issue-quote-comparison"
+    callers:
+      roles:
+        - "bss:role/sourcing-advisor"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/sourcing-advisor"
+      moment: after_effect
+      what_is_approved: "That a sampled comparison handed to a team was sound; never the team's choice of vendor."
+    open: true
+    open_note: "Contract open questions 1, 2, 4 and 6: no template or list of compared elements is written, what is done with a quote that cannot be compared, whether budget and limits are shown, and what a quote may hold and who may see it."
+
+  - id: "bss:operation/quote-comparison/list-quote-comparisons"
+    purpose: "List the quote comparisons handed to teams, for the sampling afterwards."
+    kind: query
+    when_to_use: >-
+      Use it when the Sourcing advisor samples, after the effect, the comparisons handed to
+      teams, or when the Procurement guidance curator looks for what the quote-comparison
+      template should cover.
+    when_not_to_use: >-
+      It changes nothing and corrects nothing. It is never a record of which vendor a team
+      chose or of what a team paid, and never a basis for charging a team.
+    inputs:
+      - fact: "Record of the comparison"
+        from: "bss:subdomain/sourcing-purchasing"
+        personal_data: false
+        required: open
+        note: "Whether and where a comparison is recorded is open (contract open question 6)."
+    outputs:
+      - fact: "Comparisons handed over, for sampling"
+        to: "bss:role/sourcing-advisor"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "bss.not-found.no-quote-comparison-given"
+      - "bss.undecided.quote-comparison-found-wrong-at-review"
+      - "bss.undecided.quote-content-handling"
+    permission: "bss:permission/quote-comparison/list-quote-comparisons"
+    callers:
+      roles:
+        - "bss:role/sourcing-advisor"
+        - "bss:role/procurement-guidance-curator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the sampling covers, and what follows when it finds a comparison wrong, is not recorded (contract open question 8); the record it reads is open (6)."
+
+events:
+  - id: "bss:event/quote-comparison/quote-comparison"
+    direction: emits
+    fact: "A like-for-like comparison of the vendor quotes the team provided"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice"
+    counterpart: "pt:subdomain/purchasing-outside-services"
+    operation: "bss:operation/quote-comparison/issue-quote-comparison"
+
+open_questions:
+  - "No operation for the team to make the request or hand in its quotes: both arrive as input facts. Both context maps show the row 'sourcing and vendor advice' as one-way, out to the team."
+  - "The event refers to the cross-domain contract for 'sourcing and vendor advice', whose 'Exposed' table still marks quote comparison as open."
+  - "The mode's rule puts a review after the effect on the command. It must not be built as a step the team waits on."
+  - "No operation keeps the quote-comparison template: that is the Procurement guidance curator's contribution, with no contract line behind it, and none is written yet."
+  - "No operation asks a vendor for a quote or for a missing figure: the request to vendors is the team's."
+  - "No operation corrects a comparison the sampling finds wrong: what follows is not recorded."
+  - "The vendors' quotes are marked as holding no personal data on an assumption that is to be reviewed (contract open question 6)."
+  - "Other journeys use this capability; those uses are outside this design."

@@ -1,0 +1,192 @@
+# Tool design for the capability "Recovery exercising". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/recovery-exercising, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation records a result the Site reliability engineer has
+# not confirmed, restores production data, sets a requirement or reports to
+# Enterprise risk (no context-map row carries that).
+
+id: "pt:tools/operations/recovery-exercising"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/recovery-exercising"
+contract: "pt:catalog/contract/recovery-exercising"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/recovery-exercising/propose-recovery-result"
+    purpose: "Run a scripted rehearsal of the product's recovery from backup and draft its result against the approved requirements."
+    kind: command
+    when_to_use: >-
+      Use it to rehearse recovery once backups are set up: before the product
+      first serves customers, when requirements newly apply, or when the
+      product changes in a way that affects recovery. The drafted result is
+      not recorded until it is confirmed.
+    when_not_to_use: >-
+      Do not use it to restore production data; that is Backup and restore
+      operation, on the Delivery engineer's approval. It corrects no shortfall.
+    inputs:
+      - fact: "A recorded backup and the restore procedure"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: "Whether the rehearsal uses backed-up customer data is open (contract open question 3)."
+      - fact: "The approved backup and recovery requirements"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: always
+        note: "Not written (contract open question 2)."
+      - fact: "Recovery exercise practice and tooling"
+        from: "tech:subdomain/reliability-observability-practices"
+        personal_data: false
+        required: conditional
+        note: "When it exists."
+    outputs:
+      - fact: "A drafted recovery result, awaiting confirmation"
+        to: "pt:role/site-reliability-engineer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 3, 4]
+    errors:
+      - "pt.not-found.backup-not-found"
+      - "pt.undecided.recovery-rehearsal-against-production"
+    permission: "pt:permission/recovery-exercising/propose-recovery-result"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/delivery-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/site-reliability-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted result of the rehearsal, before it is recorded."
+    open: true
+    open_note: "Contract open question 3: whether a rehearsal may touch production. Running the scripted rehearsal itself is not gated; only its result is."
+
+  - id: "pt:operation/recovery-exercising/approve-recovery-result"
+    purpose: "Confirm a drafted rehearsal result against the approved requirements, so that it is recorded as met or as a shortfall."
+    kind: command
+    when_to_use: >-
+      Use it when the Site reliability engineer has checked the drafted result
+      against the approved requirements and accepts it.
+    when_not_to_use: >-
+      Never called by an AI agent. A shortfall is never confirmed as met.
+    inputs:
+      - fact: "The confirmation"
+        from: "pt:role/site-reliability-engineer"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "A recorded recovery result"
+        to: "pt:subdomain/sre"
+        personal_data: false
+      - fact: "A recorded recovery result"
+        to: "pt:role/delivery-engineer"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-ready.recovery-result-not-confirmed"
+      - "pt.not-ready.backup-and-recovery-requirements-not-approved"
+      - "pt.undecided.go-live-without-met-recovery-rehearsal"
+    permission: "pt:permission/recovery-exercising/approve-recovery-result"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/site-reliability-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted result, as met or as a shortfall."
+    open: true
+    open_note: "Contract open question 4: whether a failed first rehearsal stops the product going live."
+
+  - id: "pt:operation/recovery-exercising/decline-recovery-result"
+    purpose: "Decline a drafted rehearsal result so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when the Site reliability engineer does not accept the drafted
+      result, for instance because the rehearsal did not run as scripted.
+    when_not_to_use: >-
+      Never called by an AI agent. Declining a draft does not turn a shortfall
+      into a result that met the requirements.
+    inputs:
+      - fact: "The confirmation"
+        from: "pt:role/site-reliability-engineer"
+        personal_data: false
+        required: always
+        note: "Here, a decline."
+    outputs:
+      - fact: "That the drafted result does not stand"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "pt.declined.recovery-result-not-accepted"
+    permission: "pt:permission/recovery-exercising/decline-recovery-result"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/site-reliability-engineer"
+      moment: before_effect
+      what_is_approved: "That the drafted result is declined."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/recovery-exercising/read-recovery-results"
+    purpose: "Read the product's recorded recovery results and shortfalls, and the drafts awaiting confirmation."
+    kind: query
+    when_to_use: >-
+      Use it before go-live, before correcting a shortfall, or when the
+      corporate continuity plan asks how the product recovers.
+    when_not_to_use: >-
+      It changes nothing and sends nothing to Enterprise risk.
+    inputs:
+      - fact: "The product asked about"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "A recorded recovery result"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.recovery-result-not-found"
+      - "pt.undecided.recovery-results-to-enterprise-risk"
+    permission: "pt:permission/recovery-exercising/read-recovery-results"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/delivery-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: how results reach Enterprise risk; no context-map row carries them."
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row carries recovery results from SRE to Enterprise risk (contract open question 1)."
+  - "Whether a rehearsal may touch production is open (contract open question 3); until it is decided, a rehearsal must not overwrite production data."
+  - "Recovery from loss of service has no operation; no scenario covers it (contract open question 5)."

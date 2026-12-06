@@ -1,0 +1,93 @@
+---
+id: mgmt:catalog/capability/dispute-settlement-and-resolution
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/dispute-settlement-and-resolution]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Disputes & claims; Decisions from review, who owns disputes and litigation; legal advice from a third-party expert service)
+  - ontologies/management/domain-models/context-map.md (section 3, External legal counsel and Disputes & claims; no row from Disputes & claims to Governance, Accounting & financial reporting or Payables)
+  - ontologies/management/domain-models/journey-map.md (mgmt:journey/lawsuit-defence, stages 6 to 8; mgmt:journey/insurance-claim, stage 4)
+  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
+  - mgmt:catalog/contract/defence-direction
+  - mgmt:catalog/contract/above-limit-contract-signature
+---
+
+# Dispute settlement and resolution
+
+Brings a dispute to its end, by settlement, judgment or withdrawal, and passes what the corporation owes or is owed to the functions that carry it out.
+
+## Where it sits
+
+Disputes & claims subdomain, Risk & Compliance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The graph relates it to Governance ("signature of a settlement above delegated limits; destination of outcomes for board reporting"), to Accounting & financial reporting ("recording of the settlement or award in the books") and to Enterprise risk ("recovery of what the insurance covers; update of the risk register"). Enterprise risk is in the same domain; no context-map row carries anything from Disputes & claims to Governance, Accounting & financial reporting or Payables.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Disputes and claims coordinator (`mgmt:role/disputes-and-claims-coordinator`).
+- Contributing: Enterprise risk officer (`mgmt:role/enterprise-risk-officer`), "insurance recovery and update of the risk register".
+- The journey names the Chief executive officer (`mgmt:role/chief-executive-officer`) at stage 7, beside Above-limit contract signature; what the CEO decides there is not recorded (open question 1).
+
+## How it is done
+
+Candidate. Mode: human-only, with AI-assisted as a secondary mode. Provider: in-house. Reason given in the graph: agreeing to settle or withdraw binds the corporation and needs an accountable person; AI only helps weigh options and hand off. The capability's basis in the graph is `proposal`, not the domain map.
+
+## Starts when
+
+The defence of a claim reaches a settlement, a judgment or a withdrawal that would end it, and the matter is passed on from Defence direction (`mgmt:catalog/contract/defence-direction`, guarantee 4; `mgmt:journey/lawsuit-defence`, stage 7). In other journeys it starts from Claim pursuit or from a customer dispute or chargeback taken over as a claim (graph).
+
+## Ends when
+
+The end of the dispute is recorded with the claim, and what the corporation owes or is owed has been passed on to be carried out: to Enterprise risk for insurance recovery and the risk register (same domain); to the books and for payment over links that are not yet agreed (journey, stage 8).
+
+## Exceptions
+
+Settled by the sources:
+
+- A settlement or a withdrawal by the corporation binds it only on a person's decision; AI helps weigh options and hand off, and agrees nothing (graph, mode reason; candidate).
+- The legal judgement in a settlement comes from outside counsel; a Management role works with it ([policy](../policies/disputes-and-claims-handled-in-disputes-claims.md), point 6).
+- The dispute is ended in Disputes & claims; Business Support's Legal domain supports and does not settle (policy, points 1 and 2).
+- A judgment, or a withdrawal by the other party, ends the dispute without a Durion decision; it is recorded.
+
+Not settled; each is an open question:
+
+- Who in the Management Team decides to settle, and at what level the board is involved (journey gap, stage 6).
+- Whether a settlement is a contract that is tested against a delegated signature limit and signed in Governance, and which limit applies to a matter of the corporation's own (policy, open questions; the limits have no values).
+- Who pays a settlement or a judgment: no capability names it (journey gap, stage 8).
+- Whether the insurer must agree to a settlement (gap in `mgmt:journey/insurance-claim`, stage 3).
+- Whether the corporation appeals a judgment, and who decides.
+- When the legal hold is released once the dispute has ended.
+
+## Rules it depends on
+
+- [Disputes and claims of the corporation are handled in Disputes & claims](../policies/disputes-and-claims-handled-in-disputes-claims.md) (Management Team, draft).
+- [Contracts above a delegated signature limit are signed in Governance](../policies/contracts-above-delegated-limits-signed-in-governance.md) and [The list of who may bind the company is kept in Governance](../policies/signing-authority-kept-in-governance.md) (Management Team, draft): they bear on who signs a settlement; whether they apply is open.
+- No external constraint is linked. What makes a settlement binding, how a judgment is satisfied or appealed, and the court rules and deadlines that apply (US federal law and the law of each US state involved, Delaware for the entity; in Canada, federal and provincial law) are not in the RAG, and no law is stated here.
+
+## Used by
+
+- `mgmt:journey/lawsuit-defence`, stage 7, "Settlement, judgment or withdrawal".
+- Also, in the graph, not taken through phase 5 for this capability: `mgmt:journey/insurance-claim` (stage 4), `mgmt:journey/customer-dispute-claim` (5), `mgmt:journey/escalated-chargeback` (5), `mgmt:journey/supplier-or-third-party-claim` (5), and two Product Team journeys (a customer dispute; an unresolved supplier claim).
+
+## Specification
+
+[`../specifications/dispute-settlement-and-resolution.feature`](../specifications/dispute-settlement-and-resolution.feature)
+
+## Contract
+
+[`../contracts/dispute-settlement-and-resolution.md`](../contracts/dispute-settlement-and-resolution.md) (draft)
+
+## Open questions
+
+1. Who in the Management Team decides to settle or withdraw, and at what level the board is involved; what the CEO does at stage 7. For the steward: it sets who acts at stage 7 and the outcome of the settlement scenario.
+2. Whether a settlement goes to Above-limit contract signature, which tests contracts a team brings above its delegated limit; the policy leaves open whether a settlement is such a contract and which limit applies to a matter of the corporation's own. For the steward: it would change stage 7 of the journey. Needs agreement from `mgmt-strategy-governance`.
+3. No capability names paying a settlement or judgment, and no context-map row carries what the corporation owes from Disputes & claims to Payables (journey gap, stage 8). For the steward: it could add a capability to stage 8. Needs agreement from `mgmt-finance-investor-relations`.
+4. No context-map row carries the settlement or award to Accounting & financial reporting, or the outcome to Governance for board reporting.
+5. Whether the insurer must consent to a settlement, and how what the insurance covers is recovered (Enterprise risk; `mgmt:capability/insurance-programme-management`, open question 1).
+6. Appeal of a judgment: whether it is part of this capability or of Defence direction, and who decides.
+7. Release of the legal hold once the dispute has ended (`mgmt:catalog/capability/lawsuit-and-claim-intake`, open question 4).
+8. What AI may do under the secondary mode: weigh options and prepare the hand-off are named; the limits are not set.
+9. A settlement that gives a customer a credit or refund (`mgmt:journey/customer-dispute-claim`, gap at stage 5); not used in this journey.
+10. Outside evidence is missing; see the notes of this run (`evidence_needed`). No law is stated here.

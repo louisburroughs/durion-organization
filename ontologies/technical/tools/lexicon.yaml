@@ -5,6 +5,70 @@ id: tech:tools/lexicon
 status: draft
 language_default: en
 entries:
+- key: tech:term/adopting-team
+  terms:
+    en:
+    - Adopting team
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/adoption
+  terms:
+    en:
+    - Adoption
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/adoption-documentation
+  terms:
+    en:
+    - Adoption documentation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/advancement-of-a-member
+  terms:
+    en:
+    - Advancement (of a member)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/agreed-allocation-of-the-profit-share
+  terms:
+    en:
+    - Agreed allocation (of the profit share)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/agreed-tmlu
+  terms:
+    en:
+    - Agreed TMLU
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/ai-model-provider
+  terms:
+    en:
+    - AI model provider
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/automation-agent-tooling-to-product-engineering-model-change-notice
+  related: []
 - key: tech:term/allocated-commitments
   terms:
     en:
@@ -22,6 +86,43 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: tech:term/allocation-proposal
+  terms:
+    en:
+    - Allocation proposal
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/analysis-of-candidate-vendors
+  terms:
+    en:
+    - Analysis of candidate vendors
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/approved-off-boarding-tools
+  terms:
+    en:
+    - Approved off-boarding tools
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/architecture-decision-record
+  terms:
+    en:
+    - Architecture decision record
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk
   related: []
 - key: tech:term/assessment-of-a-person
   terms:
@@ -41,6 +142,79 @@ entries:
   operations: []
   documents:
   - tech:contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection
+  related: []
+- key: tech:term/billing-sourcing-result
+  terms:
+    en:
+    - Billing sourcing result
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/component-sourcing-build-or-buy-to-revenue-collection-billing-operations-standard-billing-service
+  related: []
+- key: tech:term/build-or-buy-outcome
+  terms:
+    en:
+    - Build-or-buy outcome
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/built-off-boarding-tools-awaiting-approval
+  terms:
+    en:
+    - Built off-boarding tools (awaiting approval)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/candidate-component
+  terms:
+    en:
+    - Candidate component
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/candidate-topic
+  terms:
+    en:
+    - Candidate topic
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/closed-tmlu-record
+  terms:
+    en:
+    - Closed TMLU record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/commitment-match
+  terms:
+    en:
+    - Commitment match
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/compiled-report
+  terms:
+    en:
+    - Compiled report
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: tech:term/confirmation-of-budget-for-the-hire
   terms:
@@ -64,6 +238,15 @@ entries:
   terms:
     en:
     - Cover gap
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/current-tmlu
+  terms:
+    en:
+    - Current TMLU
   capabilities: []
   rules: []
   operations: []
@@ -96,6 +279,62 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/drafted-work-plan
+  terms:
+    en:
+    - Drafted work plan
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/early-view-of-generalization
+  terms:
+    en:
+    - Early view of generalization
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/end-of-support-of-a-model
+  terms:
+    en:
+    - End of support (of a model)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/automation-agent-tooling-to-product-engineering-model-change-notice
+  related: []
+- key: tech:term/escalation-to-the-management-team
+  terms:
+    en:
+    - Escalation (to the Management Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated
+  related: []
+- key: tech:term/evidence-of-delivered-work
+  terms:
+    en:
+    - Evidence of delivered work
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/evidence-of-growth-through-mentoring
+  terms:
+    en:
+    - Evidence of growth (through mentoring)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/experienced-mentor
   terms:
     en:
@@ -105,10 +344,56 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/fact-about-a-review
+  terms:
+    en:
+    - Fact about a review
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/fact-about-a-tmlu-record
+  terms:
+    en:
+    - Fact about a TMLU record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/first-responsibilities
   terms:
     en:
     - First responsibilities
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/fixed-date-of-a-mandatory-change
+  terms:
+    en:
+    - Fixed date (of a mandatory change)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/shared-services-management-to-project-management-mandatory-cross-team-changes-and-their-dates
+  related: []
+- key: tech:term/graduate-hire
+  terms:
+    en:
+    - Graduate hire
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/graduate-intake
+  terms:
+    en:
+    - Graduate intake
   capabilities: []
   rules: []
   operations: []
@@ -141,6 +426,51 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/intake-check
+  terms:
+    en:
+    - Intake check
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/isolated-sandbox
+  terms:
+    en:
+    - Isolated sandbox
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/isolation-breach
+  terms:
+    en:
+    - Isolation breach
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/isolation-rules
+  terms:
+    en:
+    - Isolation rules
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/joint-experiment
+  terms:
+    en:
+    - Joint experiment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/lab-environment
   terms:
     en:
@@ -152,6 +482,15 @@ entries:
   - tech:operation/sandbox-provisioning/issue-sandbox
   - tech:operation/sandbox-provisioning/record-lab-environment-ready
   - tech:operation/sandbox-provisioning/check-sandbox-ready
+  documents: []
+  related: []
+- key: tech:term/licence-record
+  terms:
+    en:
+    - Licence record
+  capabilities: []
+  rules: []
+  operations: []
   documents: []
   related: []
 - key: tech:term/listing-for-selection
@@ -172,6 +511,35 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/long-unselected-ready-member
+  terms:
+    en:
+    - Long-unselected ready member
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
+  related: []
+- key: tech:term/maintained-reusable-set
+  terms:
+    en:
+    - Maintained reusable set
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/mandatory-cross-team-change
+  terms:
+    en:
+    - Mandatory cross-team change
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/shared-services-management-to-project-management-mandatory-cross-team-changes-and-their-dates
+  related: []
 - key: tech:term/matter-under-decision
   terms:
     en:
@@ -190,6 +558,7 @@ entries:
   operations: []
   documents:
   - tech:contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection
+  - tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
   related: []
 - key: tech:term/membership-change
   terms:
@@ -217,6 +586,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: tech:term/model-change-notice
+  terms:
+    en:
+    - Model change notice
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/automation-agent-tooling-to-product-engineering-model-change-notice
   related: []
 - key: tech:term/move-date
   terms:
@@ -259,6 +638,36 @@ entries:
   - tech:operation/new-hire-onboarding/hand-over-to-assessment
   documents: []
   related: []
+- key: tech:term/observability-pattern
+  terms:
+    en:
+    - Observability pattern
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/reliability-observability-practices-to-sre-observability-practices-tooling
+  related: []
+- key: tech:term/observability-practice
+  terms:
+    en:
+    - Observability practice
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/reliability-observability-practices-to-sre-observability-practices-tooling
+  related: []
+- key: tech:term/off-boarding-tools
+  terms:
+    en:
+    - Off-boarding tools
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
+  related: []
 - key: tech:term/onboarded-person
   terms:
     en:
@@ -269,10 +678,46 @@ entries:
   documents: []
   related:
   - tech:journey/new-hire-onboarding-and-assessment
+- key: tech:term/origin-team
+  terms:
+    en:
+    - Origin team
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/outcome-report
+  terms:
+    en:
+    - Outcome report
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/packaged-innovation
+  terms:
+    en:
+    - Packaged innovation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/pairing-mentor
   terms:
     en:
     - Pairing (mentor)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/partner-exchange
+  terms:
+    en:
+    - Partner exchange
   capabilities: []
   rules: []
   operations: []
@@ -287,10 +732,91 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/planned-work
+  terms:
+    en:
+    - Planned work
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/prepared-evidence
   terms:
     en:
     - Prepared evidence
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/profit-share-technical-team
+  terms:
+    en:
+    - Profit share (Technical Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/progress-of-the-team-s-work
+  terms:
+    en:
+    - Progress of the team's work
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/promising-results
+  terms:
+    en:
+    - Promising results
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/proposed-match
+  terms:
+    en:
+    - Proposed match
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/provider-announcement
+  terms:
+    en:
+    - Provider announcement
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/published-criteria-advancement-and-transfer
+  terms:
+    en:
+    - Published criteria (advancement and transfer)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/readiness-finding
+  terms:
+    en:
+    - Readiness finding
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/readiness-review
+  terms:
+    en:
+    - Readiness review
   capabilities: []
   rules: []
   operations: []
@@ -305,11 +831,21 @@ entries:
   operations: []
   documents:
   - tech:contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection
+  - tech:contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
   related: []
 - key: tech:term/ready-sandbox
   terms:
     en:
     - Ready sandbox
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/received-innovation
+  terms:
+    en:
+    - Received innovation
   capabilities: []
   rules: []
   operations: []
@@ -324,6 +860,70 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/recognised-advancement
+  terms:
+    en:
+    - Recognised advancement
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/recommendation-and-adoption-register
+  terms:
+    en:
+    - Recommendation and adoption register
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/recommendation-technical-team
+  terms:
+    en:
+    - Recommendation (Technical Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/recorded-commitments
+  terms:
+    en:
+    - Recorded commitments
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/referral-of-an-unresolved-issue
+  terms:
+    en:
+    - Referral (of an unresolved issue)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/release-of-a-shared-component
+  terms:
+    en:
+    - Release (of a shared component)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/release-of-the-standard-billing-integration
+  terms:
+    en:
+    - Release (of the standard billing integration)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
+  related: []
 - key: tech:term/remaining-development-needs
   terms:
     en:
@@ -333,6 +933,52 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/replanning
+  terms:
+    en:
+    - Replanning
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/research-agreement
+  terms:
+    en:
+    - Research agreement
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/research-partner
+  terms:
+    en:
+    - Research partner
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/research-partnership
+  terms:
+    en:
+    - Research partnership
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/reselection
+  terms:
+    en:
+    - Reselection
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on
+  related: []
 - key: tech:term/resignation-of-a-team-member
   terms:
     en:
@@ -341,7 +987,27 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/membership-hiring-to-employment-separation-team-members-resignation
+  - mgmt:contract/membership-hiring-to-employment-separation-management-team-members-resignation
   - tech:contract/membership-hiring-to-employment-separation-team-members-resignation
+  related: []
+- key: tech:term/result-of-a-review
+  terms:
+    en:
+    - Result of a review
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/review-conversation
+  terms:
+    en:
+    - Review conversation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: tech:term/revision-of-the-skills-framework
   terms:
@@ -361,6 +1027,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/scheduled-initial-assessment
+  terms:
+    en:
+    - Scheduled initial assessment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/selected-member
   terms:
     en:
@@ -369,6 +1044,53 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: tech:term/shared-component
+  terms:
+    en:
+    - Shared component
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/shared-research-question
+  terms:
+    en:
+    - Shared research question
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/shared-results
+  terms:
+    en:
+    - Shared results
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/shared-vendor
+  terms:
+    en:
+    - Shared vendor
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on
+  related: []
+- key: tech:term/shared-vendor-selection
+  terms:
+    en:
+    - Shared vendor selection
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on
   related: []
 - key: tech:term/single-holder-dependency
   terms:
@@ -397,6 +1119,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/standard-billing-integration
+  terms:
+    en:
+    - Standard billing integration
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
+  related: []
 - key: tech:term/standing-aside
   terms:
     en:
@@ -406,6 +1138,25 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/steps-already-taken
+  terms:
+    en:
+    - Steps already taken
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/team-known-to-depend-on-a-model
+  terms:
+    en:
+    - Team known to depend on a model
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/automation-agent-tooling-to-product-engineering-model-change-notice
+  related: []
 - key: tech:term/team-membership-technical-team
   terms:
     en:
@@ -414,6 +1165,44 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: tech:term/team-risk
+  terms:
+    en:
+    - Team risk
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/team-risk-report
+  terms:
+    en:
+    - Team risk report
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/technical-risk
+  terms:
+    en:
+    - Technical risk
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk
+  related: []
+- key: tech:term/technical-risk-report
+  terms:
+    en:
+    - Technical risk report
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk
   related: []
 - key: tech:term/technical-skills-framework
   terms:
@@ -433,6 +1222,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/tmlu-record
+  terms:
+    en:
+    - TMLU record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/tmlu-review
+  terms:
+    en:
+    - TMLU review
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/tools-development-sandbox
   terms:
     en:
@@ -440,12 +1247,77 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
   related: []
 - key: tech:term/transfer-hand-over
   terms:
     en:
     - Transfer hand-over
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/unmatched-work
+  terms:
+    en:
+    - Unmatched work
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/unresolved-issue
+  terms:
+    en:
+    - Unresolved issue
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/consensus-decisions-escalation-to-governance-escalations
+  related: []
+- key: tech:term/vendor-and-licence-assessment
+  terms:
+    en:
+    - Vendor and licence assessment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/version-of-a-release
+  terms:
+    en:
+    - Version (of a release)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/work-plan-technical-team
+  terms:
+    en:
+    - Work plan (Technical Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/work-systems
+  terms:
+    en:
+    - Work systems
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/workload-view
+  terms:
+    en:
+    - Workload view
   capabilities: []
   rules: []
   operations: []

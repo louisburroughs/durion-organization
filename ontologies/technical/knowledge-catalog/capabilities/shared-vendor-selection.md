@@ -1,0 +1,111 @@
+---
+id: tech:catalog/capability/shared-vendor-selection
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/shared-vendor-selection]
+sources:
+  - ontologies/technical/domain-models/domain-map.md (Architecture & Standards; Component sourcing (build or buy); scope decision "Billing"; Decisions from review, "Does the Technical Team run a mandatory cross-team change, hold a shared vendor's contract, or operate a product whose team cannot?")
+  - ontologies/technical/domain-models/context-map.md (Management Team, "Selection of vendors every product depends on"; "billing requirements ⇄ standard billing service"; subdomain link Component sourcing to Reusable frameworks & components)
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/domain-models/role-map.md
+  - ontologies/management/domain-models/domain-map.md (Decisions from review, "Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider?")
+  - ontologies/management/domain-models/context-map.md (Technical Team, Procurement)
+  - ontologies/management/domain-models/journey-map.md (Contracting a vendor every product depends on; Exiting or replacing a critical vendor)
+  - ontologies/product-team/domain-models/journey-map.md (Contracting an outside service provider)
+  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+  - mgmt:catalog/policy/corporate-buying-sits-in-procurement
+  - mgmt:catalog/contract/shared-vendor-contract-ownership
+  - bss:catalog/contract/contract-support-to-procurement-contract-drafting-for-shared-vendors
+---
+
+# Shared vendor selection
+
+Selects, and when needed reselects, the vendor for a component every product depends on, and hands the choice over for contracting. It selects; it holds no contract, drafts and signs nothing, owns no relationship with the vendor and runs no change that follows from the choice.
+
+## Where it sits
+
+Subdomain **Component sourcing (build or buy)**, in the Technical Team's **Architecture & Standards** domain. The subdomain says where the responsibility sits; it does not act.
+
+The graph relates the capability to:
+
+- the Management Team's **Procurement** subdomain ("the contract and relationship, including supplier risk and exit planning"). The context maps carry it: Technical context map, Management Team, "Component sourcing (build or buy) | Selection of vendors every product depends on | Out to the team"; Management context map, "Technical Team | Procurement | Selection of vendors every product depends on | Into the Management Team". The choice is the first input of [Shared vendor contract ownership](../../../management/knowledge-catalog/capabilities/shared-vendor-contract-ownership.md) (Management Team, draft).
+- Business Support's **Contract support** subdomain ("drafting of the vendor contract"). No context-map row runs between Component sourcing and Contract support; the drafting row runs from Contract support to Procurement (Open questions 6).
+- **Reusable frameworks & components**, in the same domain ("provision of the integration to the selected vendor's service"); context-map row "Component sourcing (build or buy) | Reusable frameworks & components | sourced or built components".
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Sourcing analyst (`tech:role/sourcing-analyst`), who decides with AI analysis (graph mode reason).
+- **Contributing:** Component maintainer (`tech:role/component-maintainer`): "Integration requirements for the selected vendor's service".
+- **Named in a journey stage, not on the capability:** Reference architect (`tech:role/reference-architect`), in `mgmt:journey/shared-vendor-contracting`, stage 1.
+- **On the receiving side:** Corporate buyer (`mgmt:role/corporate-buyer`); the Management graph also has the Chief technology officer (`mgmt:role/chief-technology-officer`) contribute a technical judgement on the vendor's fit to contract ownership.
+
+## How it is done
+
+Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Every product depends on the choice and it is handed over for contracting, so an accountable person decides with AI analysis."
+
+## Starts when
+
+- Products need a component every product depends on and a vendor is to be chosen for it; for the standard billing service, once the billing requirements are set and billing providers have been assessed (`tech:journey/billing-service-sourcing-and-integration`, stages 1 to 3).
+- A shared component's vendor "fails, ends the service, changes terms, or no longer meets requirements" and is to be replaced (`tech:journey/shared-vendor-reselection`, trigger and stage 2; `mgmt:journey/supplier-exit`, stage 3, "Evaluation of replacement vendors").
+- The Management Team declares a change every team must make by a fixed date that needs a replacement vendor or component (`tech:journey/mandatory-change-method-supply`, stage 2).
+- In `pt:journey/outside-service-contracting`, stage 1, "Check for an existing corporate vendor contract": a Product Team about to engage an outside service provider. What that stage asks of this capability is not recorded (Open questions 5).
+
+## Ends when
+
+The Sourcing analyst has decided which vendor every product is to depend on, and the choice has been handed over for contracting (graph description). Contracting, the relationship, the integration and any mandatory change are other capabilities' work.
+
+## Exceptions
+
+Settled by a recorded decision or a catalog rule:
+
+- **Selecting holds no contract.** The contract is held and the relationship owned in Procurement; drafting sits in Business Support's Legal domain ([policy](../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md), points 2 and 3).
+- **Selecting runs no change.** A mandatory change that follows is tracked by the Management Team; the Technical Team supplies the method and tooling (same policy, point 4).
+- **A Product Team's own vendor is not selected here.** Product Teams place their own orders and manage their own vendors within their limits ([Corporate buying sits in Procurement](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md), point 2, Management Team, draft).
+- **AI analysis is not a selection.** The accountable person decides (graph mode reason; candidate).
+
+Not settled; each is an open question:
+
+- What makes a vendor one every product depends on (Open questions 1).
+- Who must agree a selection (Open questions 2).
+- A selected vendor does not pass the later checks, or cannot be contracted (Open questions 3).
+- Who decides that a vendor must be replaced (Open questions 4).
+
+## Rules it depends on
+
+- [A vendor every product depends on is selected in Component sourcing; its contract is held in Procurement](../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md) (Technical Team, draft; written with this entry from two Decisions from review rows).
+- [Corporate buying sits in Procurement](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md) (Management Team, draft), points 1 and 2.
+- Technical domain map, scope decision "Billing": one standard billing service for every product, "most likely a third party to keep PCI compliance and sales-tax handling out of Durion". Recorded; no catalog entry. No requirement of card-data or sales-tax rules is stated here: the RAG holds no source for them (see the notes' evidence needed).
+- Business Support's security and privacy policies are a constraint the Technical Team accepts as it is (repository context-map rule). Vendor security requirements have a Business Support entry (`bss:capability/vendor-security-requirements`); no context-map row brings them to Component sourcing (Open questions 6).
+
+## Used by
+
+- `pt:journey/outside-service-contracting`, "Contracting an outside service provider", stage 1, Check for an existing corporate vendor contract. The specification and contract are written for this journey.
+- Also, in the graphs, not taken through phase 5 here: `tech:journey/billing-service-sourcing-and-integration` (stage 3), `tech:journey/shared-vendor-reselection` (stage 2), `tech:journey/mandatory-change-method-supply` (stage 2), `mgmt:journey/shared-vendor-contracting` (stage 1) and `mgmt:journey/supplier-exit` (stage 3).
+
+## Specification
+
+[`../specifications/shared-vendor-selection.feature`](../specifications/shared-vendor-selection.feature)
+
+## Contract
+
+[`../contracts/shared-vendor-selection.md`](../contracts/shared-vendor-selection.md) (draft). Cross-domain: [`../contracts/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on.md`](../contracts/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on.md) (draft).
+
+## Personal data
+
+None is needed. A selection names a vendor, which is an organization. Where a vendor is a sole trader, or a contact person at a vendor is named, that is personal data held where the work sits, in Component sourcing, and, once handed over, in Procurement; never in this repository.
+
+## Open questions
+
+1. **What makes a vendor one "every product depends on".** No decision defines it; the billing provider is the only example. The Management side stops on the same point (`mgmt.undecided.shared-vendor-not-defined`). Until it is defined, nothing says which choices of vendor sit here and which are a team's own.
+2. **Who must agree a selection.** The graph has one accountable role decide. `mgmt:journey/shared-vendor-contracting`, stage 1, also names the Reference architect; the Management graph has the Chief technology officer give a technical judgement on the vendor's fit; whether the Technical Team's consensus is needed is not recorded.
+3. **A selected vendor fails a later check or cannot be contracted.** In `mgmt:journey/shared-vendor-contracting` screening, security and supplier risk (stage 2) and drafting and negotiation (stage 3) come after selection; in `tech:journey/billing-service-sourcing-and-integration` vendor security requirements are used in stage 2, before selection. Whether the selection then falls and a reselection starts is not recorded.
+4. **Who decides that a vendor must be replaced.** "Who decides to exit a shared vendor is not set" (gap, `mgmt:journey/supplier-exit`, stage 4). Reselection here selects a replacement; it does not decide the exit.
+5. **What `pt:journey/outside-service-contracting`, stage 1, asks of this capability.** The stage checks for an existing corporate vendor contract, which is held in Procurement. Whether a Product Team is told which vendors have been selected, by whom, and before a contract exists, is not recorded; the context-map row to Product Teams is Procurement's ("Contracts with vendors every product depends on"), and no row runs from Component sourcing to a Product Team for it.
+6. **Links the graph has and the context maps do not:** Component sourcing to Contract support ("drafting of the vendor contract"); vendor security requirements into Component sourcing; supplier risk findings from Procurement back to Component sourcing as a trigger for reselection.
+7. **What a selection holds** beyond the vendor chosen: the requirements it was chosen against, the alternatives considered, the licence basis, an exit route. Not recorded. `tech:capability/vendor-and-licence-assessment` and `tech:capability/build-or-buy-evaluation` (same subdomain, no entry yet) may supply some of it.
+8. **Which US states' (and later Canadian provinces') sales-tax handling a billing provider must support** depends on where customers are, which is not listed (gap, `tech:journey/billing-service-sourcing-and-integration`, stage 2). It bears on the assessment before a billing provider is selected.
+9. **Role question, parked:** who holds the Sourcing analyst role is a role question for the Management domain map's open questions.

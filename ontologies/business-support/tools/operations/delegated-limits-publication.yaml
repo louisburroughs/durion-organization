@@ -1,0 +1,121 @@
+# Tool design for the capability "Delegated limits publication". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/delegated-limits-publication, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the Management Team sets the limits. No operation here sets, changes or
+# waives a limit, decides whether a contract is within one, or asks anyone to approve a read.
+
+id: "bss:tools/operations/delegated-limits-publication"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/delegated-limits-publication"
+contract: "bss:catalog/contract/delegated-limits-publication"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+
+operations:
+  - id: "bss:operation/delegated-limits-publication/publish-limits"
+    purpose: "Publish in the service catalog a limit as the Management Team set it."
+    kind: command
+    when_to_use: >-
+      Use it when the Management Team has set or changed a limit for outside buying, delegated
+      contract signature or team pricing and the limit has reached Service catalog & service levels.
+    when_not_to_use: >-
+      Do not use it to set, change or waive a limit; limits are set in Governance.
+      Do not use it to publish a separate limit for service credits and refunds; they fall under
+      the team pricing limit.
+      It never publishes a value the Management Team has not set.
+    inputs:
+      - fact: "The limit as set"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+        note: "Open: no limit has a value, and no cross-domain contract realizes the row from Governance (contract open questions 2 and 5)."
+      - fact: "Explanatory wording"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Who writes and checks it is not recorded (contract open question 3)."
+    outputs:
+      - fact: "The published limits"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 5, 6, 7]
+    errors:
+      - "bss.undecided.delegated-limit-values"
+      - "bss.not-ready.limit-not-received-from-governance"
+      - "bss.not-permitted.limit-set-only-by-the-management-team"
+      - "bss.declined.no-separate-limit-for-credits-and-refunds"
+      - "bss.undecided.limit-explanatory-wording-check"
+      - "bss.undecided.catalog-change-announcement"
+    permission: "bss:permission/delegated-limits-publication/publish-limits"
+    callers:
+      roles:
+        - "bss:role/service-catalog-owner"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2, 3, 5 and 6: the limits' values, the message from Governance, the check of explanatory wording and whether publication passes through an approved catalog change are not decided."
+
+  - id: "bss:operation/delegated-limits-publication/read-published-limits"
+    purpose: "Read the limits as they stand in the service catalog."
+    kind: query
+    when_to_use: >-
+      Use it when a contract is to be checked against the delegated signature limit, or a team
+      wants to know the limit it buys or prices within.
+    when_not_to_use: >-
+      It does not say whether a contract is within the limit or who signs it; that is Signature routing.
+      It does not say who may sign for the company; that list is kept in Governance.
+      Do not read it as an approval of anything.
+    inputs:
+      - fact: "A wish to read a published limit"
+        from: "bss:role/delegated-contract-signatory"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request Business Support approves. In this journey also the Contract counsel."
+    outputs:
+      - fact: "The published limits"
+        to: "bss:subdomain/contract-support"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [3, 4]
+    errors:
+      - "bss.not-found.limit-not-published"
+      - "bss.undecided.delegated-limit-values"
+      - "bss.undecided.published-limits-handover-message"
+      - "bss.undecided.limit-route-to-teams"
+    permission: "bss:permission/delegated-limits-publication/read-published-limits"
+    callers:
+      roles:
+        - "bss:role/service-catalog-owner"
+        - "bss:role/delegated-contract-signatory"
+        - "bss:role/contract-counsel"
+        - "pt:role/team-purchasing-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 and 4: no context-map row carries the published limits to Contract support or to Product Team subdomains other than Purchasing & outside services, so roles of those subdomains are not listed as callers beyond this journey's two."
+
+events:
+  - id: "bss:event/delegated-limits-publication/published-limits"
+    direction: emits
+    fact: "The limits for outside buying, delegated contract signature and team pricing as they stand in the service catalog"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog"
+    counterpart: "pt:subdomain/purchasing-outside-services"
+    operation: "bss:operation/delegated-limits-publication/publish-limits"
+
+open_questions:
+  - "No limit has a value; nothing can be published or checked until the Management Team sets one."
+  - "No event carries the published limits to Contract support, Sales & customer contracts, Pricing & subscriptions or Customer success & accounts: no context-map row or cross-domain contract exists for them."
+  - "The limit as set is named as an input fact, not a consumed event: the row from Governance has no cross-domain contract."
+  - "The check of explanatory wording the graph names has no operation; who checks is not recorded (contract open question 3)."
+  - "No operation announces a changed limit: no capability covers announcing catalog changes."

@@ -1,0 +1,41 @@
+# id: pt:catalog/specification/feedback-loop-closure
+# status: draft
+# steward: TBD
+# capability: pt:capability/feedback-loop-closure
+# sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode and mode reason, role edges),
+#          ontologies/product-team/domain-models/journey-map.md (Agreeing the product roadmap, stages 7 to 9;
+#          Turning customer feedback into roadmap needs, stage 4),
+#          pt:catalog/contract/roadmap-prioritization (guarantees 1 and 2)
+# rules: pt:catalog/invariant/consensus-not-voting
+# Not covered, because undecided: how customers are reached outside the account relationship; what a
+# customer is told about feedback the round did not consider, or about timing; customers who have left
+# or asked not to be contacted.
+# See Open questions in capabilities/feedback-loop-closure.md.
+Feature: Feedback loop closure
+
+  Scenario: Customers are told what became of their feedback once the roadmap is agreed
+    Given the team has agreed its roadmap by consensus
+    And customers gave feedback that the round considered
+    When a reply has been drafted from the agreed roadmap and the Customer insight steward approves it
+    Then the customers who gave the feedback are told what was taken up and what was not
+
+  Scenario: No reply is given until a person has approved it
+    Given a reply has been drafted telling a customer that its feedback was not taken up
+    And the Customer insight steward has not approved it
+    When the reply is to be given
+    Then it is not given to the customer
+
+  Scenario: A reply rests only on the agreed roadmap
+    Given a prioritization proposal exists that the team has not agreed
+    When a reply to customers is to be drafted
+    Then nothing in the proposal is reported to customers as taken up or not taken up
+
+  Scenario: Account customers hear the outcome through the Customer success partner
+    Given a reply to an account customer has been approved
+    When it is given
+    Then it reaches the customer through the Customer success partner
+
+  Scenario: A declined reply is not given
+    Given a reply has been drafted from the agreed roadmap
+    When the Customer insight steward declines it
+    Then it is not given to the customer

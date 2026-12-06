@@ -1,0 +1,200 @@
+# Tool design for the capability "Product Team innovation intake". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/product-team-innovation-intake, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here approves or stops anything in a Product Team, runs
+# anything in production, offers an innovation to another team or assigns intellectual
+# property. A Product Team's sharing is an input fact, never a request to approve.
+
+id: "tech:tools/operations/product-team-innovation-intake"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/product-team-innovation-intake"
+contract: "tech:catalog/contract/product-team-innovation-intake"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Technical Team lab register Durion builds."
+
+operations:
+  - id: "tech:operation/product-team-innovation-intake/record-innovation-received"
+    purpose: "Record that an innovation a Product Team shared is received, with its origin team and in that team's own terms."
+    kind: command
+    when_to_use: >-
+      Use it when a Product Team has shared an innovation it discovered locally, including the harvest
+      of a product being retired. A person holding the Technology researcher role confirms the record;
+      an AI agent may help prepare it.
+    when_not_to_use: >-
+      Do not use it for something the Technical Team found itself, which goes to Technology scouting,
+      or for reusable knowledge that is not an innovation. It approves nothing in the Product Team,
+      restates nothing in general terms and takes in no customer data or personal data.
+    inputs:
+      - fact: "The shared innovation"
+        from: "pt:subdomain/local-innovation"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to approve. Open: whether the member who discovered it is named (contract Inputs)."
+      - fact: "The origin team"
+        from: "pt:subdomain/local-innovation"
+        personal_data: false
+        required: always
+      - fact: "The result of the local trial"
+        from: "pt:subdomain/local-innovation"
+        personal_data: false
+        required: open
+        note: "Open: whether a trial is needed before sharing (entry, open question 4)."
+      - fact: "That the innovation comes from a product being retired"
+        from: "pt:subdomain/local-innovation"
+        personal_data: false
+        required: conditional
+        note: "When the origin team is retiring its product."
+      - fact: "Whether the innovation is recorded as Durion intellectual property"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: when a local innovation needs recording is not decided (contract open question 6)."
+    outputs:
+      - fact: "The received innovation"
+        to: "tech:role/technology-researcher"
+        personal_data: false
+      - fact: "A candidate topic for the research agenda"
+        to: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "tech.not-ready.innovation-not-shared"
+      - "tech.undecided.innovation-source-not-a-product-team"
+      - "tech.undecided.harvest-of-knowledge-other-than-innovations"
+      - "tech.undecided.innovation-material-data-rules-not-stated"
+      - "tech.declined.outside-product-team-innovation-intake"
+    permission: "tech:permission/product-team-innovation-intake/record-innovation-received"
+    callers:
+      roles:
+        - "tech:role/technology-researcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What a harvest holds beyond innovations, a trial before sharing, data in what is shared and other sources are open (contract open questions 3 and 6; entry, open questions 3, 4, 6 and 8)."
+
+  - id: "tech:operation/product-team-innovation-intake/record-early-generalization-view"
+    purpose: "Record a person's early view of how far a received innovation could be generalized."
+    kind: command
+    when_to_use: >-
+      Use it once an innovation is recorded as received and the Innovation generalizer has a first
+      view of how general it could become.
+    when_not_to_use: >-
+      It generalizes and validates nothing: that sits in Generalization & validation. Do not use it
+      to offer the innovation to another team, or to send anything to the origin team.
+    inputs:
+      - fact: "The received innovation"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: always
+      - fact: "An early view of how far the innovation could be generalized"
+        from: "tech:role/innovation-generalizer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The early view of generalization"
+        to: "tech:subdomain/generalization-validation"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [3, 5]
+    errors:
+      - "tech.not-found.received-innovation-not-found"
+      - "tech.not-ready.innovation-receipt-not-confirmed"
+      - "tech.undecided.origin-team-after-retirement-not-defined"
+      - "tech.undecided.findings-reply-to-origin-team-not-defined"
+      - "tech.withdrawn.innovation-withdrawn-by-origin-team"
+      - "tech.declined.outside-product-team-innovation-intake"
+    permission: "tech:permission/product-team-innovation-intake/record-early-generalization-view"
+    callers:
+      roles:
+        - "tech:role/innovation-generalizer"
+        - "tech:role/technology-researcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Where intake ends and Practical experimentation begins, the reply to the origin team and withdrawal are open (contract open questions 2 and 4; entry, open question 7)."
+
+  - id: "tech:operation/product-team-innovation-intake/read-received-innovation"
+    purpose: "Read one received innovation, with its origin team and any early view of generalization."
+    kind: query
+    when_to_use: >-
+      Use it to see what a Product Team shared, in that team's own terms, before investigating it or
+      choosing it for the research agenda.
+    when_not_to_use: >-
+      It changes nothing. What it shows is not a general, reusable asset and is not for another team
+      to adopt as it stands.
+    inputs:
+      - fact: "The received innovation"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The received innovation"
+        to: "tech:role/technology-researcher"
+        personal_data: false
+      - fact: "The early view of generalization"
+        to: "tech:role/innovation-generalizer"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [5]
+    errors:
+      - "tech.not-found.received-innovation-not-found"
+    permission: "tech:permission/product-team-innovation-intake/read-received-innovation"
+    callers:
+      roles:
+        - "tech:role/technology-researcher"
+        - "tech:role/innovation-generalizer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/product-team-innovation-intake/list-received-innovations"
+    purpose: "List the innovations recorded as received, with the origin team of each."
+    kind: query
+    when_to_use: >-
+      Use it to collect candidate topics for the research agenda, or to see what Product Teams have
+      shared.
+    when_not_to_use: >-
+      It changes nothing and ranks nothing: choosing what is investigated sits in Research agenda
+      setting. It is not a catalogue of reusable assets.
+    inputs:
+      - fact: "The received innovation"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A candidate topic for the research agenda"
+        to: "tech:role/technology-researcher"
+        personal_data: false
+    preconditions: []
+    guarantees: [5]
+    errors: []
+    permission: "tech:permission/product-team-innovation-intake/list-received-innovations"
+    callers:
+      roles:
+        - "tech:role/technology-researcher"
+        - "tech:role/innovation-generalizer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is defined: the shared innovation crosses on the context-map row 'innovations discovered locally', for which no cross-domain contract exists; Local innovation (Product Team) owns what is exposed and would emit. It is named here as an input fact only."
+  - "No operation replies to the origin team: no capability covers reporting the findings back and the row runs one way (contract open question 2)."
+  - "No operation runs or records an experiment: where intake ends and Practical experimentation begins is open (contract open question 4)."
+  - "No operation handles a withdrawal by the origin team: what then happens is open (entry, open question 7)."
+  - "No operation takes in reusable knowledge that is not an innovation (contract open question 3)."
+  - "No review of the personal-data flags by Data Management & Security has been done."

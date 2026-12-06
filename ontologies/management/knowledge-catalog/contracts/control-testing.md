@@ -1,0 +1,109 @@
+---
+id: mgmt:catalog/contract/control-testing
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/control-testing
+graph_nodes: [mgmt:capability/control-testing]
+sources:
+  - mgmt:catalog/capability/control-testing
+  - mgmt:catalog/specification/control-testing
+  - mgmt:catalog/policy/obligations-published-once-for-every-domain
+  - mgmt:catalog/contract/board-reporting
+  - mgmt:catalog/contract/enterprise-risk-register
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/knowledge-graph/graph.yaml
+---
+
+# Control testing: capability contract
+
+Promises Enterprise risk that what it receives as control status rests on a test result the Compliance officer has approved, and never on a draft; and promises that a shortfall a test finds is passed on for follow-up. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The required control | A control published with the obligation it meets | Compliance (`mgmt:capability/obligations-register-publication`) | no | always |
+| Evidence of the control's working | What shows whether the control works | The domain that operates the control. Open: which domain, and no context-map row carries it (entry, open questions 2 and 3) | Open: flagged yes until it is decided what evidence may hold | Open |
+| The outside auditor's test result | The result of the auditor's testing of a control | Outside auditor (external party, through an anti-corruption layer; context map, "External auditors, Compliance, Control testing") | no | when the auditor has tested |
+| The approval or the decline | The Compliance officer's decision on a drafted test result | Compliance officer | no | before a result stands as control status |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The drafted test result | Whether the control works, not yet approved | Compliance officer | no |
+| Control status | The approved state of a tested control | Enterprise risk (context map, "Obligations; control status") | no |
+| A shortfall | That an approved result shows a control does not work | Compliance (`mgmt:capability/control-remediation-follow-up`) | no |
+| The control findings | Findings on controls for the board's reporting | Governance. Open: no context-map row (entry, open question 4) | no |
+
+## Preconditions
+
+1. The control to be tested is a required control published with its obligation (scenario "A tested control has a known status once the Compliance officer approves the result"; policy `obligations-published-once-for-every-domain`).
+2. A test has been made and its result drafted, or the outside auditor's result has reached Compliance (same scenario; "Testing by the outside auditor is taken in as control testing").
+3. Before a result stands as control status: the Compliance officer has approved it ("A test result that is not approved is not control status").
+4. For the outside auditor's testing: Governance has arranged the outside auditor ("Testing by the outside auditor is taken in as control testing"; domain map, Decisions from review).
+
+## Guarantees
+
+1. A tested control whose result the Compliance officer has approved has a known control status ("A tested control has a known status once the Compliance officer approves the result").
+2. Nothing is given as control status, or as a finding, until the Compliance officer has approved the result; a draft is never given in its place ("A test result that is not approved is not control status").
+3. Approved control status is reported back to Enterprise risk ("Control status is reported back to Enterprise risk").
+4. A result of the outside auditor's testing is recorded as coming from the outside auditor ("Testing by the outside auditor is taken in as control testing").
+5. A shortfall an approved result shows is passed to control remediation follow-up; control testing agrees no fix ("A shortfall a test finds is passed to remediation follow-up").
+6. Testing changes no obligation and no required control: those are published in the obligations register (policy `obligations-published-once-for-every-domain`; entry, "Rules it depends on").
+
+## Error behaviour
+
+All codes are new in this run and are reported for `errors.md`.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| The control to be tested is not a published required control | `mgmt.not-found.required-control-not-published` | Nothing is tested against an assumed control | Has the control published with its obligation |
+| Control status is asked for and no result has been approved | `mgmt.not-ready.control-test-result-not-approved` | No draft is given as control status (guarantee 2) | Waits; asks the Compliance officer |
+| The Compliance officer does not accept a drafted result | `mgmt.declined.control-test-result-not-accepted` | The draft does not stand; the control has no new status | The test is made or drafted again |
+| An approval or a decline is given for a result that was never drafted | `mgmt.not-found.control-test-result-not-found` | Nothing changes. *Proposed shape:* no scenario covers it | Checks whether a result was drafted |
+| It must be known what a test consists of, how often it is made or what statuses exist | `mgmt.undecided.control-test-method-not-defined` | No status is given on an assumed method | Stops and raises the open question (entry, open question 1) |
+| Evidence is needed from the domain that operates a control and no link carries it, or the operating domain is not recorded | `mgmt.undecided.control-evidence-link-not-agreed` | Nothing is asked for over an assumed link | Stops and raises the open question (entry, open questions 2 and 3) |
+| Findings are to go to Governance for the board's reporting | `mgmt.undecided.control-findings-to-governance-link-not-agreed` | Nothing is passed on an assumed link | Stops and raises the open question (entry, open question 4) |
+| It must be known whether a test belongs to the outside financial audit, a certification audit or control testing | `mgmt.undecided.audit-and-control-testing-split-not-defined` | Nothing is assumed | Stops and raises the open question (entry, open question 5) |
+| The outside auditor's result is late or not delivered | `mgmt.provider-unavailable.auditor-test-result-not-delivered` | The control keeps the status it had; what holds meanwhile is open | Asks through Governance, which arranges the auditor; entry, open question 7 |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/obligations-published-once-for-every-domain`: precondition 1 and guarantee 6.
+- Context map, section 1, Enterprise risk and Compliance, "Obligations; control status" (no catalog entry): guarantee 3.
+- Context map, external parties, External auditors and Compliance (no catalog entry): precondition 4 and guarantee 4.
+- Graph mode (AI-led and human-approved; candidate): precondition 3, guarantee 2 and the declined error. Not a catalog rule.
+
+## Related capabilities
+
+Only edges to capabilities of `mgmt:journey/enterprise-risk-reporting-cycle`.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Control testing | triggers | Control remediation follow-up (`mgmt:capability/control-remediation-follow-up`) | A shortfall an approved result shows is passed on (guarantee 5; that capability's graph description: "the shortfalls that control testing ... find") |
+| Control testing | precedes | Risk assessment and treatment (`mgmt:capability/risk-assessment-and-treatment`) | Stage 3 before stage 4; control status is an input of the assessment. Not `requires`: that contract leaves open whether control status is always needed |
+
+No edge is reported to the enterprise risk register (stage 2): its contract lists control status as an input with "Open" need, and no source orders translation before testing.
+
+## Links
+
+- Capability entry: [`../capabilities/control-testing.md`](../capabilities/control-testing.md)
+- Specification: [`../specifications/control-testing.feature`](../specifications/control-testing.feature)
+- Rules: [`../policies/obligations-published-once-for-every-domain.md`](../policies/obligations-published-once-for-every-domain.md)
+- Decisions: Management domain map, Decisions from review, "Is there an independent audit of Durion's books and controls?"; "Are the board member, the outside auditor and the registered agent roles?"; "Can someone outside Durion hold a role...?"
+- Cross-domain contracts it relies on: none. Control status passes inside the Risk & Compliance domain (shared kernel), so no cross-domain contract is written. The findings to Governance have no context-map row.
+
+## Open questions
+
+1. What a test consists of, its frequency and the statuses a control can have (entry, open question 1).
+2. Who defines and who operates a required control, and how evidence reaches Compliance (entry, open questions 2 and 3).
+3. The link that carries control findings to Governance (entry, open question 4). Its answer decides whether board reporting `requires` this capability.
+4. The split between the kinds of audit and control testing (entry, open question 5).
+5. What the approval tests, and whether the outside auditor's result needs it (entry, open question 6).
+6. The outside auditor's testing being late (entry, open question 7).

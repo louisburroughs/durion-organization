@@ -1,0 +1,30 @@
+# id: pt:catalog/specification/new-account-handover
+# status: draft
+# steward: TBD
+# capability: pt:capability/new-account-handover
+# sources: ontologies/product-team/domain-models/context-map.md (section 1: "new accounts"),
+#          ontologies/product-team/domain-models/journey-map.md (Winning a customer, stages 6 to 8),
+#          ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason)
+# rules: pt:catalog/policy/team-keeps-its-customer-contract-register
+# Not covered, because undecided: what makes a customer won and starts the handover; a handover to
+# Customer onboarding & education; a self-service customer; a handover found wrong on review.
+# See Open questions in capabilities/new-account-handover.md.
+Feature: New account handover
+
+  Scenario: A won customer and its agreed terms are passed to customer success
+    Given a customer has been won
+    And its signed contract has a confirmed entry in the customer contract register
+    When the new account is handed over
+    Then the new account and its agreed terms are passed to Customer success & accounts
+
+  Scenario: The handover changes no term
+    Given a new account is being handed over
+    When its agreed terms are assembled
+    Then they are the terms the customer contract register holds
+    And nothing is agreed or changed with the customer by the handover
+
+  Scenario: Customer success reviews the handover afterwards
+    Given a new account has been handed over with no person present
+    When the Customer success partner reviews the handover
+    Then the review comes after the handover
+    And the handover did not wait for it

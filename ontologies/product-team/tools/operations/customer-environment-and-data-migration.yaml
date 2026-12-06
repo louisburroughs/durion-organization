@@ -1,0 +1,221 @@
+# Tool design for the capability "Customer environment and data migration". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/customer-environment-and-data-migration, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here leads a setup, records a customer's
+# acceptance, builds an integration, grants access or moves data at a
+# vendor exit (contract open question 1).
+
+id: "pt:tools/operations/customer-environment-and-data-migration"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/customer-environment-and-data-migration"
+contract: "pt:catalog/contract/customer-environment-and-data-migration"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product's production operations tooling."
+
+operations:
+  - id: "pt:operation/customer-environment-and-data-migration/propose-migration-result"
+    purpose: "Set up a new customer's environment, map and migrate the customer's data into it, and put the result to the accountable role."
+    kind: command
+    when_to_use: >-
+      Use it when Customer onboarding has stated the customer-specific setup a
+      new customer needs. The result is handed back to nobody until it is
+      approved.
+    when_not_to_use: >-
+      Do not use it without a stated setup, to build an integration, to set up
+      billing or to grant access. Do not use it to return or move data held
+      with a leaving vendor: that use is undecided.
+    inputs:
+      - fact: "The setup request"
+        from: "pt:subdomain/customer-onboarding-education"
+        personal_data: true
+        required: always
+        note: "Personal data where the customer is a person or a contact person is named."
+      - fact: "The customer's data"
+        from: "external party: customers"
+        personal_data: true
+        required: always
+        note: "Whether it holds personal data is not known in advance; how it arrives is open."
+      - fact: "Migration tooling"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: open
+        note: "Whether it is a condition is not recorded."
+      - fact: "The data handling rules for migrated customer data"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Not linked to the capability (contract open question 2)."
+    outputs:
+      - fact: "The migration result"
+        to: "pt:role/delivery-engineer"
+        personal_data: true
+      - fact: "The customer's environment"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3, 4, 5]
+    errors:
+      - "pt.not-ready.customer-setup-not-stated"
+      - "pt.not-permitted.customer-setup-step-done-where-it-sits"
+      - "pt.not-permitted.production-access-granted-in-identity-access-management"
+      - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
+      - "pt.undecided.migrated-customer-data-handling-rules"
+      - "pt.undecided.customer-access-on-environment-setup"
+      - "pt.undecided.failed-migration-or-unaccepted-setup"
+      - "pt.undecided.data-migration-at-vendor-exit"
+    permission: "pt:permission/customer-environment-and-data-migration/propose-migration-result"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+        - "pt:role/product-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "The environment and the migrated data, before they are handed back for the customer's acceptance."
+    open: true
+    open_note: "Contract open questions 1, 2, 3 and 5: a vendor exit, the data handling rules, customer user accounts and a failed migration."
+
+  - id: "pt:operation/customer-environment-and-data-migration/approve-migration-result"
+    purpose: "Approve a migration result, so that the environment and the migrated data are handed back to Customer onboarding for the customer's acceptance."
+    kind: command
+    when_to_use: >-
+      Use it when the accountable role has looked at the environment and the
+      migrated data and accepts the result.
+    when_not_to_use: >-
+      Never called by an AI agent. It is not the customer's acceptance, which
+      is led in Customer onboarding & education.
+    inputs:
+      - fact: "The migration result"
+        from: "pt:subdomain/devops"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "The approval"
+        from: "pt:role/delivery-engineer"
+        personal_data: false
+        required: always
+        note: "Open: whether the Onboarding specialist's view is a condition (contract open question 4)."
+    outputs:
+      - fact: "The migration result"
+        to: "pt:subdomain/customer-onboarding-education"
+        personal_data: true
+      - fact: "The environment the integrations run in"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "pt.not-found.customer-environment-not-found"
+      - "pt.not-ready.migration-result-not-approved"
+    permission: "pt:permission/customer-environment-and-data-migration/approve-migration-result"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "The migration result."
+    open: true
+    open_note: "Contract open questions 4 and 6: what exactly is approved, and no cross-domain contract carries the hand-back."
+
+  - id: "pt:operation/customer-environment-and-data-migration/decline-migration-result"
+    purpose: "Decline a migration result, so that it does not stand and nothing is handed back."
+    kind: command
+    when_to_use: >-
+      Use it when the accountable role does not accept the result.
+    when_not_to_use: >-
+      Never called by an AI agent. It removes no environment and deletes no
+      data: what happens to them is undecided.
+    inputs:
+      - fact: "The migration result"
+        from: "pt:subdomain/devops"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "The approval"
+        from: "pt:role/delivery-engineer"
+        personal_data: false
+        required: always
+        note: "Here: that the role declines."
+    outputs:
+      - fact: "That the result does not stand"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "pt.declined.migration-result-not-accepted"
+      - "pt.not-found.customer-environment-not-found"
+      - "pt.undecided.failed-migration-or-unaccepted-setup"
+    permission: "pt:permission/customer-environment-and-data-migration/decline-migration-result"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "That the result is declined and does not stand."
+    open: true
+    open_note: "Contract open question 5: what happens to the environment and the data already in it."
+
+  - id: "pt:operation/customer-environment-and-data-migration/read-customer-environment-setup"
+    purpose: "Read whether a customer's environment is in place, how far its migration has come and whether the result is approved."
+    kind: query
+    when_to_use: >-
+      Use it to follow a customer's setup, for instance before integrations
+      are built or before the hand-back for acceptance.
+    when_not_to_use: >-
+      It changes nothing and returns none of the customer's data. It does not
+      say whether the customer has accepted the setup.
+    inputs:
+      - fact: "The customer asked about"
+        from: "pt:subdomain/customer-onboarding-education"
+        personal_data: true
+        required: always
+        note: "Personal data where the customer is a person."
+    outputs:
+      - fact: "The customer's environment"
+        to: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
+      - fact: "The migration result"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.customer-environment-not-found"
+    permission: "pt:permission/customer-environment-and-data-migration/read-customer-environment-setup"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+        - "pt:role/onboarding-specialist"
+        - "pt:role/product-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: the row 'Customer onboarding & education | DevOps | Data migration and the environment for a new customer's setup' has no cross-domain contract (contract Links and open question 6)."
+  - "What the capability does at a vendor exit is open (contract open question 1); no operation covers it."
+  - "The customer's data may hold personal data of any kind; the data handling rules are not linked, and the personal-data flags have not been reviewed by Data Management & Security."

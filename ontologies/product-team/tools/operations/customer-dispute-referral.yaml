@@ -1,0 +1,180 @@
+# Tool design for the capability "Customer dispute referral". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/customer-dispute-referral, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a person makes the referral; the Product Team decides nothing in
+# the dispute; card chargebacks are not referred. The contract and the facts can
+# name a person.
+
+id: "pt:tools/operations/customer-dispute-referral"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/customer-dispute-referral"
+contract: "pt:catalog/contract/customer-dispute-referral"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/customer-dispute-referral/check-dispute-signals"
+    purpose: "Flag signals that a customer disagreement over its contract may have become a dispute or claim."
+    kind: query
+    when_to_use: >-
+      Use it when a disagreement with a customer is not settling in the account relationship, or a legal demand has arrived.
+    when_not_to_use: >-
+      It changes nothing and does not decide that a disagreement is a dispute: a person judges that.
+      Do not use it for a card chargeback, which stays with Revenue collection & billing operations.
+    inputs:
+      - fact: "The disagreement and its signals"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+      - fact: "The history of the account"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: conditional
+        note: "When it bears on the dispute."
+    outputs:
+      - fact: "The disagreement and its signals"
+        to: "pt:role/account-executive"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "pt.undecided.dispute-recognition-criteria"
+    permission: "pt:permission/customer-dispute-referral/check-dispute-signals"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+        - "pt:role/customer-success-partner"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No criteria say when a disagreement is a dispute (contract open question 2)."
+
+  - id: "pt:operation/customer-dispute-referral/propose-referral"
+    purpose: "Assemble the register entry of the contract and the facts into a prepared referral for the Account executive."
+    kind: command
+    when_to_use: >-
+      Use it once a disagreement looks like a dispute, to put the contract and the facts before the Account executive.
+    when_not_to_use: >-
+      A prepared referral is not a referral: nothing goes to Disputes & claims from this operation.
+      Do not use it for a card chargeback.
+    inputs:
+      - fact: "The disagreement and its signals"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+      - fact: "The register entry of the contract"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: conditional
+        note: "When the dispute concerns a contract in the register; open otherwise (contract open question 3)."
+      - fact: "The history of the account"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: conditional
+    outputs:
+      - fact: "The prepared referral"
+        to: "pt:role/account-executive"
+        personal_data: true
+    preconditions: [1, 2, 4]
+    guarantees: [2, 3]
+    errors:
+      - "pt.not-found.customer-contract-not-in-register"
+      - "pt.declined.card-chargeback-not-referred"
+      - "pt.undecided.dispute-without-register-entry"
+      - "pt.undecided.dispute-facts-and-safeguards"
+    permission: "pt:permission/customer-dispute-referral/propose-referral"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+        - "pt:role/customer-success-partner"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which facts are supplied, and what may be passed, is open (contract open question 5)."
+
+  - id: "pt:operation/customer-dispute-referral/hand-over-referral"
+    purpose: "Refer the dispute to Disputes & claims with the contract and the facts, as the Account executive's own act."
+    kind: command
+    when_to_use: >-
+      Use it when the Account executive has judged that the disagreement is a dispute or claim and has checked the prepared referral.
+    when_not_to_use: >-
+      Never use it to direct the defence, instruct counsel, settle or ask for a legal hold: those sit in Disputes & claims and Records management & retention.
+      Never use it for a card chargeback.
+    inputs:
+      - fact: "The prepared referral"
+        from: "pt:role/account-executive"
+        personal_data: true
+        required: always
+      - fact: "The judgement that it is a dispute"
+        from: "pt:role/account-executive"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The referral"
+        to: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+      - fact: "The record of the referral"
+        to: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 5, 6]
+    errors:
+      - "pt.not-ready.dispute-referral-not-made"
+      - "pt.declined.card-chargeback-not-referred"
+      - "pt.not-permitted.dispute-decided-in-disputes-claims"
+      - "pt.undecided.dispute-referral-handover-not-agreed"
+      - "pt.undecided.team-need-for-legal-hold"
+      - "pt.undecided.dispute-facts-and-safeguards"
+    permission: "pt:permission/customer-dispute-referral/hand-over-referral"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries the referral from Sales & customer contracts to Disputes & claims (contract open question 1)."
+
+  - id: "pt:operation/customer-dispute-referral/read-referral"
+    purpose: "Show whether a dispute was referred, when and with what."
+    kind: query
+    when_to_use: >-
+      Use it when the team needs to know what it referred, for example to keep the relationship with the customer while the dispute is resolved.
+    when_not_to_use: >-
+      It changes nothing and gives no view of the dispute's progress or outcome: no link returns those to the team.
+    inputs:
+      - fact: "The dispute asked about"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The record of the referral"
+        to: "pt:role/customer-success-partner"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [5]
+    errors:
+      - "pt.not-found.dispute-referral-not-found"
+      - "pt.undecided.dispute-outcome-return-not-agreed"
+    permission: "pt:permission/customer-dispute-referral/read-referral"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+        - "pt:role/customer-success-partner"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the team is told of the dispute's progress and outcome is open (contract open question 1)."
+
+open_questions:
+  - "No event is defined: no cross-domain contract carries the referral to Disputes & claims or the outcome back."
+  - "No criteria say when a disagreement is a dispute; check-dispute-signals flags, it does not decide."
+  - "The personal-data flags have not been reviewed by Data Management & Security."

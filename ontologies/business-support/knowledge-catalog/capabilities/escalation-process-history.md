@@ -1,0 +1,94 @@
+---
+id: bss:catalog/capability/escalation-process-history
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/escalation-process-history]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, mgmt:rag/organizational-operating-model, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/contract/consensus-facilitation, bss:catalog/contract/disagreement-mediation, bss:catalog/capability/escalation-readiness-guidance]
+---
+
+# Escalation process history
+
+Tells the Management Team which earlier steps (direct discussion, renegotiation, conflict coaching) have been taken on an escalated issue, never their content.
+
+## Where it sits
+
+Consensus facilitation & escalation support, in the Coaching & Advice domain of the Business Support Team. (A subdomain says where the responsibility lives; it does not act.)
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: `bss:role/consensus-facilitator`.
+- Contributing: `bss:role/mediator` (label "Conflict coach"): "Confirmation of whether conflict coaching took place, never its content".
+- On the receiving side the graph names Governance (`mgmt:subdomain/governance`: "destination of the list of steps already taken"). `mgmt:journey/escalated-deadlock-resolution`, stage 4, names `mgmt:role/management-consensus-facilitator`. Which Management role asks is not agreed (open question 6).
+
+## How it is done
+
+Candidate, from the graph: **deterministic**, **in-house**. "Which steps were taken is a factual log reportable by rule; a fixed format keeps coaching content out by construction."
+
+No source defines the log or the fixed format (open question 1). The steps the sources name are:
+
+- direct discussion, renegotiation and conflict coaching (domain map, Consensus facilitation & escalation support; graph description);
+- for a hiring decision, consensus facilitation (domain map, Decisions from review, 5 December 2026; glossary, "Steps already taken").
+
+The facts Coaching & Advice holds about its own engagements are "That conflict coaching took place" (`bss:catalog/contract/disagreement-mediation`, Outputs) and "That a facilitated discussion took place" (`bss:catalog/contract/consensus-facilitation`, Outputs). Direct discussion and renegotiation are a team's own steps; no source says how Business Support comes to know of them (open question 1).
+
+## Starts when
+
+An issue a team could not resolve by consensus has been escalated to the Management Team, and the Management Team talks with Business Support to learn which earlier steps have been taken (domain map, Consensus facilitation & escalation support, and Decisions from review, "What is shared on escalation?"). In `mgmt:journey/escalated-deadlock-resolution` that is stage 4, "Consultation on the steps already taken", after the team's escalation in stage 3.
+
+## Ends when
+
+The Management Team (Governance) knows which of the named steps have been taken on the escalated issue (Business Support context map, section 4, Management Team: "escalation: steps already taken"). The resolution of the issue is not part of this capability: it sits in Governance (`mgmt:capability/escalated-deadlock-resolution`).
+
+## Exceptions
+
+- No issue has been escalated: nothing is told. The list of steps already taken crosses the confidentiality wall "on escalation" only (`bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`).
+- Somebody asks what was said in a step: not permitted (same policy). The journey stage carries the gap "The record must carry steps taken only, never coaching content."
+- The Management Team asks for a judgement (whether the team did enough, who is right, what should be decided): declined. "Business Support supports the process only" (context map, section 2, "Coaching & Advice → Product Teams and Management Team"), and only the process history is shared (Decisions from review).
+- The Management Team asks how a step ended (for example whether conflict coaching settled anything): Open. The contract for conflict coaching says the fact that it took place is "never an outcome"; the policy lets "agreed outcomes" cross the wall and does not define them (open question 2).
+- Business Support holds no fact about a step: it says so and reports no step it cannot support. Whether that means the step was not taken is for the team to say (open question 1).
+- It cannot be told whether an engagement Business Support holds a fact about concerned the escalated issue: Open. The fact is kept without anything that was said (open question 1).
+- Conflict coaching was not the applicable step, because the matter was a conduct or wage complaint: the graph has the Consensus facilitator recording this for the process history (`bss:capability/mediation-suitability-screening`). Whether that notice may be shown to the Management Team is Open: it would show that a complaint may exist (open question 3).
+- The escalated issue is the Business Support Team's own: the route is decided for a hiring decision (Decisions from review, 5 December 2026); that Business Support would then report on its own team is the parked point of that decision (open question 5).
+- The deadlock is the Management Team's own, going to the CEO or the CTO: the graph relates this capability to it and `mgmt:journey/mgmt-own-deadlock`, stage 3, uses it; no context-map row carries a process history there. Not covered here (open question 5).
+
+## Rules it depends on
+
+- [`../policies/coaching-content-stays-behind-confidentiality-wall.md`](../policies/coaching-content-stays-behind-confidentiality-wall.md) (`bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`).
+- Business Support domain map, Decisions from review, "What is shared on escalation?": only the process history is shared, not the content of coaching. The policy above cites it.
+- Business Support and Management domain maps, Decisions from review, 5 December 2026: for a hiring decision, consensus facilitation comes before escalation, so it is one of the steps. No policy or invariant in a catalog states it yet.
+- No rule states the escalation procedure, or what the Management Team does with the history. The operating model lists the "escalation procedure" and the "criteria for persistent deadlock" under "To define" (open question 4).
+
+## Used by
+
+- `mgmt:journey/escalated-deadlock-resolution`, stage 4, "Consultation on the steps already taken"
+- `mgmt:journey/mgmt-own-deadlock`, stage 3
+- `bss:journey/escalation-support`, stages 2 and 3
+- `bss:journey/unresolved-issue-escalation`, stage 2
+- `bss:journey/disagreement-mediation`, stage 5
+- `bss:journey/tmlu-commitment-dispute`, stage 7
+- `bss:journey/unfulfilled-commitment-resolution`, stage 4
+- `tech:journey/unresolved-issue-escalation`, stage 2
+
+This entry, its specification and its contract were written for the first of these. The others are not covered where they differ (open question 5).
+
+## Specification
+
+[`../specifications/escalation-process-history.feature`](../specifications/escalation-process-history.feature)
+
+## Contract
+
+[`../contracts/escalation-process-history.md`](../contracts/escalation-process-history.md) (draft). Cross-domain contract for the context-map row to the Management Team: [`../contracts/consensus-facilitation-escalation-support-to-governance-escalation-steps-already-taken.md`](../contracts/consensus-facilitation-escalation-support-to-governance-escalation-steps-already-taken.md) (draft).
+
+## Open questions
+
+1. Where the history comes from. The mode rests on "a factual log" in "a fixed format"; neither is defined. Business Support holds facts about its own engagements only; direct discussion and renegotiation are the team's own steps. An engagement fact is kept without anything that was said, so nothing recorded ties it to a particular issue. The context map also says that inside Coaching & Advice "engagement and case notes stay inside each subdomain; only anonymised patterns are shared", while this capability needs Conflict coaching & advice to confirm, about named people, that conflict coaching took place.
+2. Whether the history may say how a step ended, and what an "agreed outcome" is (policy, open question 1).
+3. Whether the history may show that conflict coaching was not the applicable step.
+4. What the Management Team does with the history: whether an issue may be returned to the team because a step was not taken, and whether any step is required before an escalation, is recorded for hiring decisions only. That is the Management Team's side.
+5. Other uses: the Management Team's own deadlock (to the CEO or the CTO), an unfulfilled TMLU commitment, and the Business Support Team's own escalated issue. None is covered here where it differs.
+6. Which Management role asks, and whether the team that escalated is told what was shared about it.
+7. Whether the history names the people who took part in a step or only the step. Either way it is personal data about a named team's members.
+8. What law bears on what may be disclosed or must be kept (US: federal law and the states where people work, which are not listed; Canada: federal and provincial). No source is in the RAG; none is stated here.

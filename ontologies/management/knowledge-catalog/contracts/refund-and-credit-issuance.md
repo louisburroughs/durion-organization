@@ -1,0 +1,110 @@
+---
+id: mgmt:catalog/contract/refund-and-credit-issuance
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/refund-and-credit-issuance
+graph_nodes: [mgmt:capability/refund-and-credit-issuance]
+sources:
+  - mgmt:catalog/capability/refund-and-credit-issuance
+  - mgmt:catalog/specification/refund-and-credit-issuance
+  - mgmt:catalog/policy/books-kept-per-team-and-consolidated
+  - mgmt:catalog/contract/team-and-consolidated-bookkeeping
+  - mgmt:catalog/contract/billing-service-configuration
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/management/knowledge-graph/graph.yaml
+---
+
+# Refund and credit issuance: capability contract
+
+Promises a Product Team that a service credit or refund it has decided within the team pricing limit is issued to the customer through central billing as decided, never weighed again, and promises Accounting & financial reporting that every credit or refund issued is passed on to be recorded against the team's revenue. Nothing is issued that no team decided. Written for `mgmt:journey/product-financial-wind-down`, stage 2. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The decided credit or refund | That a team has decided a service credit or refund for a customer, and what it is (context map: "Service credits and refunds the team has decided, to be issued through central billing"). An input fact, not a request that is approved. Open: what it carries (entry, open question 3) | Customer success & accounts (Product Team) | yes where the customer is an individual (held in Revenue collection & billing operations) | always |
+| The team pricing limit | The delegated limit credits and refunds fall under (Management glossary, "Team pricing limit") | Governance; published by Business Support in the service catalog. Open: its value, and whether issuance checks it (entry, open question 1) | no | Open |
+| The billing provider's confirmation | That the credit or refund has been carried out in the standard billing service (context map, Billing service provider: two-way) | Billing service provider (external party, through an anti-corruption layer) | as the decided credit or refund | before a credit or refund is treated as issued |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The credit or refund | The credit against fees or the money returned (context map, Customers: "Invoices, payments") | Customers (external party); Billing service provider (external party), which carries it out | yes where the customer is an individual |
+| The credit or refund, for recording | That it was issued, for which team and how much (context map, Revenue collection & billing operations to Accounting & financial reporting: "Revenue by team") | Accounting & financial reporting (same domain) | no: by team, not by customer. Open: whether the customer is named |
+| That the credit or refund was issued | What became of the team's decision. *Proposed:* shape only; no row carries it back | Customer success & accounts (Product Team) | as the decided credit or refund |
+
+## Preconditions
+
+1. A Product Team has decided the credit or refund in Customer success & accounts (`pt:capability/service-credit-and-refund-decisions`; "A credit or refund a Product Team has decided is issued through central billing", first Given).
+2. The team has passed the decision on to be issued (same scenario, second Given).
+3. For recording: the credit or refund has been issued ("An issued credit or refund is passed to the books", Given).
+
+## Guarantees
+
+1. A credit or refund a Product Team has decided within the team pricing limit and passed on is issued to the customer through central billing ("A credit or refund a Product Team has decided is issued through central billing").
+2. Every credit or refund issued is passed on to be recorded against the revenue of the team that decided it ("An issued credit or refund is passed to the books").
+3. Nothing is issued that no Product Team has decided ("Nothing is issued that a Product Team has not decided").
+4. The team's decision is issued as decided and is not approved, changed or refused here ("Issuing does not reopen the team's decision").
+5. No separate limit is applied to credits and refunds: they fall under the team pricing limit (Decisions from review; no scenario, because the limit has no value).
+6. Nothing is issued on an assumed decision at a product's wind-down: who decides the final credits or refunds is not recorded (entry, open question 2; no scenario).
+
+## Error behaviour
+
+Codes marked *new* are proposed in this run's notes and are not in `errors.md` yet. No scenario covers the `undecided`, `not-found` and `provider-unavailable` ones.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A credit or refund is to be issued and no Product Team has decided it or passed it on | `mgmt.not-ready.credit-or-refund-not-decided` (*new*) | Nothing is issued (guarantee 3) | The Product Team decides it in Customer success & accounts and passes it on |
+| The capability is asked to decide, change or refuse a credit or refund | `mgmt.not-permitted.credit-or-refund-decision-sits-in-product-team` (*new*) | Nothing is decided here (guarantee 4) | Takes it to the Product Team's Customer success & accounts |
+| A separate limit for credits and refunds is asked for | `mgmt.declined.no-separate-limit-for-credits-and-refunds` | None is applied (guarantee 5) | Uses the team pricing limit |
+| The decided credit or refund is above the team pricing limit, or the limit has no value and a check is asked for | `mgmt.undecided.credit-or-refund-above-pricing-limit` (*new*) | Nothing is treated as within or outside a limit by assumption | Stops and raises the open question (entry, open question 1) |
+| Final credits or refunds are to be issued for a product that is retired, sold or spun off and no team's decision stands behind them | `mgmt.undecided.final-credits-and-refunds-at-wind-down` (*new*) | Nothing is issued on an assumed decision (guarantee 6) | Stops and raises the open question (entry, open question 2) |
+| The billing provider has not confirmed the credit or refund | `mgmt.provider-unavailable.credit-or-refund-not-confirmed` (*new*) | It is not treated as issued and nothing is passed on for recording | Asks the provider again; Open (entry, open question 4) |
+| A refund fails or is returned | `mgmt.undecided.refund-failed-or-returned` (*new*) | Nothing is corrected by assumption | Stops and raises the open question (entry, open question 4) |
+| The credit or refund is to reach the finance system and no capability or rule covers that interface | `mgmt.undecided.billing-to-finance-system-interface-not-defined` | It is passed on for recording; how it reaches the finance system is not assumed | Stops and raises the open question (entry, open question 5) |
+| A credit or refund is asked about and none is held | `mgmt.not-found.credit-or-refund-not-found` (*new*) | Nothing is returned | Checks whether the team passed its decision on |
+
+## Rules enforced
+
+- Management domain map, Decisions from review, "Who owns what Durion owes a customer after a contract is signed" and "Which Product Team subdomain decides a service credit or refund for a customer?" (no catalog entry): preconditions 1 and 2, guarantees 1, 3 and 4.
+- Management domain map, Decisions from review, "Is there a separate delegated limit for service credits and refunds?" (no catalog entry): guarantee 5.
+- `mgmt:catalog/policy/books-kept-per-team-and-consolidated`: guarantee 2.
+- Context-map design rule (an interface to a Product Team is never a routine approval gate): guarantee 4.
+
+## Related capabilities
+
+Edges to other capabilities of the journey *Financial wind-down of a retired, sold or transferred product* (`mgmt:journey/product-financial-wind-down`).
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Product succession and retirement (`mgmt:capability/product-succession-and-retirement`) | precedes | Refund and credit issuance | Order only: stage 1 (receipt of the decision) before stage 2. The decision to retire is not the decision on a credit or refund, so no `requires` is reported |
+| Product sale and spin-off (`mgmt:capability/product-sale-and-spin-off`) | precedes | Refund and credit issuance | Order only: stage 1 before stage 2 |
+| Refund and credit issuance | parallel_with | Billing service configuration (`mgmt:capability/billing-service-configuration`) | Both are in stage 2; no source says whether billing ends before or after the final credits and refunds |
+| Refund and credit issuance | parallel_with | Product retirement execution (`pt:capability/product-retirement-execution`) | Same stage; no source makes one wait for the other |
+| Refund and credit issuance | precedes | Period close (`mgmt:capability/period-close`) | Order only: stage 2 before stage 5; the credits and refunds issued are in the books the close makes final |
+
+The capability that makes precondition 1 true, the Product Team's *Service credit and refund decisions*, is not a stage of this journey (entry, open question 2).
+
+## Links
+
+- Capability entry: [`../capabilities/refund-and-credit-issuance.md`](../capabilities/refund-and-credit-issuance.md)
+- Specification: [`../specifications/refund-and-credit-issuance.feature`](../specifications/refund-and-credit-issuance.feature)
+- Rules: [`../policies/books-kept-per-team-and-consolidated.md`](../policies/books-kept-per-team-and-consolidated.md)
+- Decisions: Management domain map, Decisions from review, "Who owns what Durion owes a customer after a contract is signed (the register of signed contracts, promised service levels, service credits and refunds)?"; "Which Product Team subdomain decides a service credit or refund for a customer?"; "Is there a separate delegated limit for service credits and refunds?"; "Where does Business Support's advice on service credits and refunds sit?"
+- Cross-domain contracts it relies on: none written. The row "Product Teams, Revenue collection & billing operations: Service credits and refunds the team has decided, to be issued through central billing" has no cross-domain contract; the Product Team owns what is exposed.
+
+## Open questions
+
+1. A credit or refund above the team pricing limit, and whether issuance checks the limit (entry, open question 1). Guarantee 4 says the decision is not weighed; a check against a published limit might still be wanted and no source says.
+2. Who decides the final credits or refunds at a wind-down (entry, open question 2). Guarantee 6 holds until it is decided.
+3. What the decided credit or refund carries (entry, open question 3).
+4. A refund the provider does not confirm, or that fails or is returned (entry, open question 4).
+5. The interface to the finance system (entry, open question 5).
+6. The output "That the credit or refund was issued" is *Proposed* shape with no row behind it.

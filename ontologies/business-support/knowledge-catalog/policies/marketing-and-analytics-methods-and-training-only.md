@@ -1,0 +1,45 @@
+---
+id: bss:catalog/policy/marketing-and-analytics-methods-and-training-only
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+graph_nodes:
+  - bss:domain/marketing-analytics-enablement
+  - bss:capability/analytics-method-library
+  - bss:capability/goal-and-measure-setting-methods
+  - bss:capability/market-and-competitor-research-methods
+rule_kind: application-policy
+sources:
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+---
+
+# Marketing and analytics: methods and training only
+
+Marketing & Analytics Enablement supplies methods and training. Product Teams, and the Management Team, produce their own marketing and their own analytics. Supplying a method produces no team's marketing, research or analysis, sets no goal, measure or target for a team, and is never a routine approval of what a team does with the method.
+
+This is a draft. It restates recorded text and is not agreed until the steward approves it.
+
+## Where it is recorded
+
+- Business Support domain map, Marketing & Analytics Enablement: "Business Support supplies the methods and the training. Product Teams, and the Management Team, produce their own marketing and their own analytics." (`ontologies/business-support/domain-models/domain-map.md`, "Domains and subdomains").
+- The same map, Scope decisions, "Marketing and business analytics": "Business Support provides **methods and training** only. Product Teams and the Management Team produce their own marketing and analytics."
+- Business Support context map, section 2, "Marketing & Analytics Enablement → Product Teams and Management Team", open host service: "Methods, templates and training are published once. Each team produces its own marketing and analysis with them." (`ontologies/business-support/domain-models/context-map.md`).
+- The same map, design principle 2, "Enable, don't gate": "Interfaces carry advice, options and services."
+- The same map, section 4, Product Teams: "Hiring decisions, pricing within limits, customer relationships, marketing and analysis stay with the team."
+
+## What it does not change
+
+- The non-negotiable legal, security, privacy and financial constraints still apply to a team's marketing and analysis, with an explanation and help to meet them (context map, design principle 2). This rule does not state them.
+- The corporate brand and corporate communications sit with the Management Team; product brands stay with Product Teams (Management domain map). This rule moves neither.
+
+## Classification
+
+`application-policy`: a choice about how Durion works that a recorded decision could change.
+
+## Open questions
+
+- Where help with applying a method stops and doing the team's marketing or analysis begins is not defined beyond the scope decision (gap in `bss:journey/method-application-help`, stage 2).
+- The sources name Product Teams and the Management Team. Whether the Technical Team, or Business Support's own domains, use the methods is not recorded.
+- Whether one Business Support-wide rule should replace the per-domain rules (this one, `procurement-advice-is-advisory`, `financial-advice-is-advisory` and `screening-is-advisory`) is for the steward; the same question is open on those entries.

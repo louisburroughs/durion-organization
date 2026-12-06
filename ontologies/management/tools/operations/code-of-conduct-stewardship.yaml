@@ -1,0 +1,171 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/code-of-conduct-stewardship"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/code-of-conduct-stewardship"
+contract: "mgmt:catalog/contract/code-of-conduct-stewardship"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+
+operations:
+  - id: "mgmt:operation/code-of-conduct-stewardship/propose-code-change"
+    purpose: "Draft the code of conduct, or a change to it, for people to decide."
+    kind: command
+    when_to_use: >-
+      Use it when the code of conduct is to be set or a change need has been taken in. The
+      result is a draft that nobody applies.
+    when_not_to_use: >-
+      Do not use it to judge a person's conduct or to answer what the code says today; read the
+      code in force for that. It never brings a code into force.
+    inputs:
+      - fact: "A change need"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: conditional
+        note: "When the draft answers a change need; a team's request arrives as this fact."
+      - fact: "A proposed code, or a change to it"
+        from: "mgmt:role/governance-rules-steward"
+        personal_data: false
+        required: always
+      - fact: "The legal obligations the code must reflect"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: open
+        note: "Open: no context-map row carries them (contract open question 2)."
+    outputs:
+      - fact: "The drafted code, awaiting a decision"
+        to: "mgmt:role/governance-rules-steward"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 4, 5]
+    errors:
+      - "mgmt.undecided.code-of-conduct-decision-authority"
+      - "mgmt.not-permitted.code-of-conduct-set-outside-governance"
+    permission: "mgmt:permission/code-of-conduct-stewardship/propose-code-change"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The content of the code and who decides it are not recorded (contract open question 1)."
+
+  - id: "mgmt:operation/code-of-conduct-stewardship/publish-code"
+    purpose: "Bring a decided code of conduct into force and make it known to every team and to Employment & separation."
+    kind: command
+    when_to_use: >-
+      Use it when people have decided the code of conduct or a change to it.
+    when_not_to_use: >-
+      Never called by an AI agent, and never for a draft nobody has decided. It does not write
+      the catalog text; that is Operating procedure documentation.
+    inputs:
+      - fact: "The drafted code, awaiting a decision"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+      - fact: "The decision on the code or the change"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Open: who decides (contract Inputs)."
+    outputs:
+      - fact: "The code of conduct in force"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: false
+      - fact: "The code of conduct in force"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+      - fact: "The code of conduct in force"
+        to: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: false
+      - fact: "The code of conduct in force"
+        to: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: false
+      - fact: "The decided code, for documentation"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-ready.code-of-conduct-change-not-decided"
+      - "mgmt.undecided.code-of-conduct-decision-authority"
+      - "mgmt.undecided.code-of-conduct-changed-during-investigation"
+    permission: "mgmt:permission/code-of-conduct-stewardship/publish-code"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who decides the code is open, and no row carries it to the Management Team's own teams domain (contract open questions 1 and 2)."
+
+  - id: "mgmt:operation/code-of-conduct-stewardship/read-code"
+    purpose: "Read the code of conduct in force."
+    kind: query
+    when_to_use: >-
+      Use it to learn what the code of conduct says before applying it in a team or measuring
+      conduct against it in an investigation.
+    when_not_to_use: >-
+      Do not read a draft as the code. Reading the code decides nothing about a person.
+    inputs: []
+    outputs:
+      - fact: "The code of conduct in force"
+        to: "open"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "mgmt.not-found.code-of-conduct-not-in-force"
+    permission: "mgmt:permission/code-of-conduct-stewardship/read-code"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/employee-relations-investigator"
+        - "mgmt:role/management-consensus-facilitator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Which roles in the other teams read the code is for their domain agents; every team applies it (policy, point 2)."
+
+events:
+  - id: "mgmt:event/code-of-conduct-stewardship/code-in-force-for-investigations"
+    direction: emits
+    fact: "The code of conduct in force"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-employment-separation-code-of-conduct"
+    counterpart: "mgmt:subdomain/employment-separation"
+    operation: "mgmt:operation/code-of-conduct-stewardship/publish-code"
+  - id: "mgmt:event/code-of-conduct-stewardship/code-in-force-for-product-teams"
+    direction: emits
+    fact: "The code of conduct in force"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-pt-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule"
+    counterpart: "pt:subdomain/consensus-decisions-escalation"
+    operation: "mgmt:operation/code-of-conduct-stewardship/publish-code"
+  - id: "mgmt:event/code-of-conduct-stewardship/code-in-force-for-business-support"
+    direction: emits
+    fact: "The code of conduct in force"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-bss-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule"
+    counterpart: "bss:subdomain/consensus-decisions-escalation"
+    operation: "mgmt:operation/code-of-conduct-stewardship/publish-code"
+  - id: "mgmt:event/code-of-conduct-stewardship/code-in-force-for-technical-team"
+    direction: emits
+    fact: "The code of conduct in force"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-tech-consensus-decisions-escalation-code-of-conduct-and-conflict-of-interest-rule"
+    counterpart: "tech:subdomain/consensus-decisions-escalation"
+    operation: "mgmt:operation/code-of-conduct-stewardship/publish-code"
+
+open_questions:
+  - "No operation records the decision on the code: who decides, and whether the board approves, is open (contract open question 1)."
+  - "No operation takes a change need in: intake is staged on Operating procedure documentation (journey stage 1), and a team's request is an input fact here, not a command."
+  - "No event carries the code to the Management Team's own teams domain or to People-practice training & materials: no context-map row exists."

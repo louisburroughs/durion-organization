@@ -1,0 +1,170 @@
+# Tool design for the capability "Opportunity management". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/opportunity-management, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a person qualifies and closes; an opportunity agrees no terms
+# and binds nobody. A lead can name a person at the prospect.
+
+id: "pt:tools/operations/opportunity-management"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/opportunity-management"
+contract: "pt:catalog/contract/opportunity-management"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer sales and contract application."
+
+operations:
+  - id: "pt:operation/opportunity-management/record-lead-qualification"
+    purpose: "Record the Account executive's decision that a lead is, or is not, a sales opportunity to pursue."
+    kind: command
+    when_to_use: >-
+      Use it when Marketing has handed a lead over and the Account executive has decided whether it is worth pursuing.
+      An AI agent may prepare the case in a session the person is driving.
+    when_not_to_use: >-
+      Never use it with no person present: the rules for qualification by an AI agent alone are not recorded.
+      It agrees no terms and commits nobody.
+    inputs:
+      - fact: "The lead"
+        from: "pt:subdomain/marketing"
+        personal_data: true
+        required: always
+        note: "Open: whether a lead can arrive from elsewhere (contract Inputs)."
+      - fact: "The qualification decision"
+        from: "pt:role/account-executive"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The qualified opportunity"
+        to: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 4]
+    errors:
+      - "pt.not-ready.lead-not-handed-over"
+      - "pt.undecided.opportunity-qualification-rules"
+      - "pt.undecided.prospect-data-safeguards"
+    permission: "pt:permission/opportunity-management/record-lead-qualification"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What makes a lead qualified, and what may be kept about a prospect, are open (contract open questions 2 and 5)."
+
+  - id: "pt:operation/opportunity-management/record-opportunity-outcome"
+    purpose: "Record that an opportunity is closed as won or as lost."
+    kind: command
+    when_to_use: >-
+      Use it when the Account executive closes a qualified opportunity.
+    when_not_to_use: >-
+      Do not use it to record a signed contract: that is the Customer contract register.
+      A won outcome signs nothing and binds nobody.
+    inputs:
+      - fact: "The outcome"
+        from: "pt:role/account-executive"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The recorded outcome"
+        to: "pt:subdomain/sales-customer-contracts"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2, 4]
+    errors:
+      - "pt.not-ready.opportunity-not-qualified"
+      - "pt.not-found.opportunity-not-found"
+      - "pt.undecided.opportunity-won-not-defined"
+      - "pt.withdrawn.prospect-withdrew"
+      - "pt.not-permitted.opportunity-agrees-and-signs-nothing"
+    permission: "pt:permission/opportunity-management/record-opportunity-outcome"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What makes an opportunity won is open (contract open question 1), as is what follows a prospect's withdrawal."
+
+  - id: "pt:operation/opportunity-management/request-contract-for-deal"
+    purpose: "Ask for a contract for the deal and hand the deal facts to Contract support."
+    kind: command
+    when_to_use: >-
+      Use it when a qualified opportunity has reached the contract stage and the Account executive wants a draft contract.
+      The deal and its commercial terms stay the team's.
+    when_not_to_use: >-
+      Do not use it for a purchase of outside services or for support during a negotiation.
+      It agrees nothing with the customer.
+    inputs:
+      - fact: "The deal facts"
+        from: "pt:role/account-executive"
+        personal_data: true
+        required: always
+        note: "Personal data where the customer or a named signatory is a person (contract Inputs, open)."
+    outputs:
+      - fact: "The contract request and the deal facts"
+        to: "bss:subdomain/contract-support"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [3, 4]
+    errors:
+      - "pt.not-ready.opportunity-not-qualified"
+      - "bss.not-ready.contract-deal-facts-not-given"
+    permission: "pt:permission/opportunity-management/request-contract-for-deal"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the request goes through Service request intake or straight to Contract support is not stated (contract open question 3)."
+
+  - id: "pt:operation/opportunity-management/read-opportunity"
+    purpose: "Read an opportunity and its recorded outcome."
+    kind: query
+    when_to_use: >-
+      Use it to see whether a lead was qualified and how the opportunity ended.
+    when_not_to_use: >-
+      It changes nothing. It does not return agreed terms or a signed contract.
+    inputs:
+      - fact: "The opportunity asked about"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The qualified opportunity and its recorded outcome"
+        to: "pt:role/account-executive"
+        personal_data: true
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "pt.not-found.opportunity-not-found"
+    permission: "pt:permission/opportunity-management/read-opportunity"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "pt:event/opportunity-management/contract-request-and-deal-facts"
+    direction: emits
+    fact: "The contract request and the deal facts"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals"
+    counterpart: "bss:subdomain/contract-support"
+    operation: "pt:operation/opportunity-management/request-contract-for-deal"
+
+open_questions:
+  - "The secondary mode (AI-autonomous, for self-service opportunities) has no operation: the rules it would run within are not recorded."
+  - "Leads arrive from Marketing inside the Go-to-Market domain, which shares one model; no event is defined for them."
+  - "The personal-data flags have not been reviewed by Data Management & Security."

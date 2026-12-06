@@ -1,0 +1,184 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/outside-auditor-arrangement"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/outside-auditor-arrangement"
+contract: "mgmt:catalog/contract/outside-auditor-arrangement"
+
+mode: "ai-assisted"
+provider: "third-party"
+
+realization: provider_handover
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a board reporting application."
+
+operations:
+  - id: "mgmt:operation/outside-auditor-arrangement/check-auditor-arranged"
+    purpose: "Check whether an outside auditor stands as arranged for the audit of Durion's books and controls."
+    kind: query
+    when_to_use: >-
+      Use it before supporting an audit of the financial statements or taking in the outside
+      auditor's testing of a control, to learn whether Governance has arranged an auditor.
+    when_not_to_use: >-
+      Do not use it to read the auditor's findings; those reach the board through board reporting.
+      It changes nothing and never names a party that a role holder has not engaged.
+    inputs:
+      - fact: "The call for an audit"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Which audit is asked about. Open: by which link Accounting & financial reporting and Compliance ask (contract open question 3)."
+    outputs:
+      - fact: "That an outside auditor is arranged"
+        to: "open"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2, 3]
+    errors:
+      - "mgmt.not-ready.outside-auditor-not-arranged"
+    permission: "mgmt:permission/outside-auditor-arrangement/check-auditor-arranged"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/financial-controller"
+        - "mgmt:role/compliance-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries the fact to Accounting & financial reporting or Compliance (contract open question 3); the callers outside Governance are the candidate roles of the two contracts that depend on it."
+
+  - id: "mgmt:operation/outside-auditor-arrangement/record-auditor-selection"
+    purpose: "Record which party outside Durion the accountable role holder has selected as the auditor."
+    kind: command
+    when_to_use: >-
+      Use it when an audit is due, or the board or investors call for one, and the Corporate
+      secretary has selected an auditor. An agent may help compare possible auditors in a session
+      the role holder is driving.
+    when_not_to_use: >-
+      Do not use it to engage the auditor: a selection engages nobody.
+      Do not use it to settle whether the board appoints the auditor or whether the firm is chosen in Procurement; both are open.
+    inputs:
+      - fact: "The call for an audit"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+        note: "Also from the board (external party). For investors, open: no link is recorded."
+      - fact: "The auditor selected"
+        from: "mgmt:role/corporate-secretary"
+        personal_data: false
+        required: always
+        note: "Open: a contact at the firm may be a person."
+      - fact: "The chosen supplier, where the firm is chosen in Procurement"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: open
+        note: "Open: no context-map row carries it, and whether the firm is chosen there is not decided (contract open question 2)."
+      - fact: "The board's appointment of the auditor"
+        from: "external party: board of directors and advisors"
+        personal_data: false
+        required: open
+        note: "Open: whether the board itself appoints the auditor is not decided (contract open question 1)."
+    outputs:
+      - fact: "The auditor selected"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "mgmt.undecided.outside-auditor-appointment-by-the-board"
+      - "mgmt.undecided.outside-provider-choice-owner"
+      - "mgmt.undecided.outside-auditor-independence-and-selection-criteria"
+      - "mgmt.undecided.outside-audit-scope-and-timing"
+    permission: "mgmt:permission/outside-auditor-arrangement/record-auditor-selection"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who makes the selection final (the board or the role holder), where the firm is chosen and what a selection is measured against are open (contract open questions 1, 2 and 5)."
+
+  - id: "mgmt:operation/outside-auditor-arrangement/hand-over-audit-engagement"
+    purpose: "Hand the audit engagement to the selected outside auditor: an audit of Durion's books and controls, reported to the board."
+    kind: command
+    when_to_use: >-
+      Use it when the Corporate secretary has selected an auditor and engages it. The auditor
+      stands as arranged once it has taken the engagement.
+    when_not_to_use: >-
+      Do not use it before an auditor is selected. It supplies no books, statements or control
+      results to the auditor; those come from Accounting & financial reporting and Compliance.
+    inputs:
+      - fact: "The auditor selected"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+      - fact: "The auditor's taking of the engagement"
+        from: "external party: external auditors"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The audit engagement"
+        to: "external party: external auditors"
+        personal_data: false
+      - fact: "That an outside auditor is arranged"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 5]
+    errors:
+      - "mgmt.not-ready.outside-auditor-not-selected"
+      - "mgmt.undecided.purchase-contract-and-signature"
+      - "mgmt.provider-unavailable.outside-auditor-does-not-take-engagement"
+    permission: "mgmt:permission/outside-auditor-arrangement/hand-over-audit-engagement"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who signs the engagement and whether its cost needs a confirmation or the board's approval are open (contract open question 5); no row carries the arranged fact to Accounting & financial reporting or Compliance (open question 3)."
+
+  - id: "mgmt:operation/outside-auditor-arrangement/record-auditor-report"
+    purpose: "Record what the outside auditor reports, as coming from the outside auditor, so that it is available to board reporting for the board."
+    kind: command
+    when_to_use: >-
+      Use it when the arranged outside auditor delivers its findings and management letters.
+    when_not_to_use: >-
+      Do not use it to pass anything to the board; that is board reporting.
+      Do not use it to open follow-up of a shortfall in Compliance: no agreed link carries it.
+    inputs:
+      - fact: "The auditor's report"
+        from: "external party: external auditors"
+        personal_data: false
+        required: always
+        note: "Open: whether a finding may name a person; held in Governance."
+    outputs:
+      - fact: "The auditor's findings, for the board"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+      - fact: "The shortfalls the audit found, for follow-up"
+        to: "open"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [4]
+    errors:
+      - "mgmt.not-ready.outside-auditor-not-arranged"
+      - "mgmt.provider-unavailable.outside-auditor-report-not-delivered"
+      - "mgmt.undecided.audit-shortfall-link-not-agreed"
+    permission: "mgmt:permission/outside-auditor-arrangement/record-auditor-report"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How the shortfalls reach Compliance, and what follows a late or missing report, are open (contract open questions 4 and 5)."
+
+open_questions:
+  - "The external auditors are an external party and no cross-domain contract covers the link (contract open question 6), so no event is defined for the hand-over or the hand-back."
+  - "Whether the board itself appoints the auditor is not decided; if it does, record-auditor-selection gains a precondition on the board's decision (contract open question 1)."
+  - "Whether the audit firm is chosen and ordered through Procurement is not decided; no operation here places an order or commits money (contract open question 2)."
+  - "No operation is designed for replacing an auditor or ending an engagement; nothing records how that is done."
+  - "What the law, the corporate documents or investor agreements require of the audit has no source in the RAG (contract open question 7)."

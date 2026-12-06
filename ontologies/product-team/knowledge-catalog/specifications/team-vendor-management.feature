@@ -1,0 +1,47 @@
+# id: pt:catalog/specification/team-vendor-management
+# status: draft
+# steward: TBD
+# capability: pt:capability/team-vendor-management
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/business-support/domain-models/journey-map.md; mgmt:catalog/policy/corporate-buying-sits-in-procurement; bss:catalog/policy/procurement-advice-is-advisory; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything; bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
+# Roles are candidates from the graphs. "Team vendor record" is a proposed name for what the capability keeps.
+# The approval by the Team purchasing coordinator rests on the graph's candidate mode (AI-led and human-approved).
+# Not specified because undecided: who decides a renewal, a renegotiation or an exit; what a performance review
+#          tests; where the signed copy is kept; the retention period for vendor records.
+Feature: Team vendor management
+  Managing the team's own vendors and outside service providers, including their
+  performance and renewals.
+
+  # Journey: bss:journey/contract-request-to-signature, stage 8
+  Scenario: A signed contract is filed and the provider becomes a team vendor
+    Given a contract between the corporation and an outside service provider has been signed
+    And an entry for the provider and its contract has been drafted for the team vendor record
+    When the Team purchasing coordinator approves the entry
+    Then the signed contract is recorded in the team vendor record
+    And the provider is a team vendor
+
+  # Rule: bss policies/contract-signature-by-delegated-authority-or-the-management-team, point 1
+  Scenario: A contract that is not signed is not filed as a vendor contract
+    Given terms have been agreed with an outside service provider
+    And the contract has not been signed
+    When the contract is offered for the team vendor record
+    Then nothing is recorded as a vendor contract
+    And the provider is not a team vendor
+
+  # Rule: mgmt policies/corporate-buying-sits-in-procurement; context map "Contracts with vendors every product depends on"
+  Scenario: A vendor every product depends on is not a team vendor
+    Given a signed contract is with a vendor every product depends on
+    When the contract is offered for the team vendor record
+    Then the vendor is not recorded as a team vendor
+    And the contract and the relationship stay with Procurement of the Management Team
+
+  # Rule: bss policies/procurement-advice-is-advisory
+  Scenario: Vendor advice leaves the decision with the team
+    Given the Vendor relationship advisor of the Business Support Team has given advice about a team vendor
+    Then the Business Support Team neither approves nor refuses anything about the vendor
+    And the team vendor record changes only on the Team purchasing coordinator's approval
+
+  # Rule: bss policies/retention-schedule-and-legal-holds-reach-everything
+  Scenario: Vendor records under a legal hold are kept
+    Given a legal hold covers the team's vendor and purchase records
+    When disposal of those records is asked for
+    Then the records are kept

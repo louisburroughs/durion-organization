@@ -1,0 +1,90 @@
+---
+id: mgmt:catalog/capability/enterprise-risk-register
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/enterprise-risk-register]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Enterprise risk; Organizational well-being; Decisions from review, customer data loss report and AI agents' risk)
+  - ontologies/management/domain-models/context-map.md (rows into Enterprise risk; All domains to Risk & Compliance)
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and mode; none agreed)
+  - mgmt:catalog/contract/capital-planning-to-enterprise-risk-financial-exposure
+  - mgmt:catalog/contract/product-portfolio-management-to-enterprise-risk-product-and-delivery-risk
+  - mgmt:catalog/contract/team-failure-determination
+---
+
+# Enterprise risk register
+
+Collects the risks every domain and team reports in its own terms, including each Product Team's report of its own AI agents' risk and its report after customer data is lost or corrupted without a security breach, and translates them into one enterprise risk taxonomy and register.
+
+## Where it sits
+
+Enterprise risk subdomain, Risk & Compliance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The translation is the anti-corruption layer in Risk & Compliance: the reporting domain or team keeps its own terms and never has to adopt the risk taxonomy.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Enterprise risk officer (`mgmt:role/enterprise-risk-officer`).
+- Contributing: Compliance officer (control status and obligations arising from risks); Continuity and emergency coordinator (continuity and supplier-dependence risks for the register).
+- In the journeys that use it, the reports come from roles of every team, among them the Well-being and safety coordinator, the Portfolio steward, the Treasurer, the Corporate buyer, the Security risk architect (Business Support Team), the Reference architect (Technical Team), and the Team finance steward and the Site reliability engineer (Product Team). Which Product Team role sends delivery risk and AI agent risk is an open role question (domain map, open question 7).
+
+## How it is done
+
+Candidate. Mode: AI-autonomous, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: collecting reports and mapping them to one taxonomy is pattern work AI can do; a role reviews the register afterwards.
+
+## Starts when
+
+A domain or team reports a risk, or a reporting period for enterprise risk opens (`mgmt:journey/enterprise-risk-reporting-cycle`, trigger and stage 1). In `mgmt:journey/portfolio-review-cycle` it is used at stage 2, "Collection of risk signals".
+
+## Ends when
+
+The reported risk is in the register in the enterprise risk taxonomy, and the Enterprise risk officer has reviewed what was recorded.
+
+## Exceptions
+
+Settled by a recorded statement or decision:
+
+- People risk is taken in aggregate only; a fact about one person is not recorded (domain map, Organizational well-being).
+- A Product Team's report of its own AI agents' risk is recorded as its other product risk is (Decisions from review, "Who watches the risk from AI agents...").
+- A Product Team's report after customer data is lost or corrupted without a security breach is received here (Decisions from review, "Which Management subdomain receives the report...").
+
+Not settled; each is an open question:
+
+- The enterprise risk taxonomy is not defined (context map, next steps; gap, `mgmt:journey/enterprise-risk-reporting-cycle`, stage 2).
+- A report arrives over a link no context map records (for example a Product Team's financial risk report: gap, `pt:journey/financial-risk-reporting`, stage 4).
+- The Technical Team sees a risk in a product's decisions that the Product Team has not reported (gap, `tech:journey/technical-risk-reporting`, stage 2).
+- What the review afterwards tests, and what happens to an entry the review finds wrong.
+
+## Rules it depends on
+
+No catalog rule governs this capability yet. It rests on:
+
+- Context map, section 2, "All domains to Risk & Compliance: ACL in Risk & Compliance": each domain reports in its own terms; Risk & Compliance translates; HR sends aggregates only.
+- Domain map, Decisions from review: the customer data loss report and the AI agents' risk go to Enterprise risk; security risk comes from Business Support; technical risk from the Technical Team.
+
+## Used by
+
+- `mgmt:journey/portfolio-review-cycle`, stage 2, "Collection of risk signals".
+- `mgmt:journey/enterprise-risk-reporting-cycle`, stages 1 and 2; `mgmt:journey/risk-treatment`, stage 1.
+- Also, per the journey maps, wherever a domain or team reports a risk: people risk, fraud risk, supplier and continuity risk, insurance, declared emergencies, the customer data loss report and the AI agent risk report (Management); security risk and team risk (Business Support); technical risk and team risk (Technical Team); financial risk, delivery risk and product risk (Product Team).
+
+## Specification
+
+[`../specifications/enterprise-risk-register.feature`](../specifications/enterprise-risk-register.feature)
+
+## Contract
+
+[`../contracts/enterprise-risk-register.md`](../contracts/enterprise-risk-register.md) (draft)
+
+## Open questions
+
+1. The enterprise risk taxonomy: its categories and where it is published. Until it exists no report can be translated.
+2. Risk signals for the portfolio review and for a team failure determination come from the register in the journeys, but no context-map row runs from Enterprise risk to Product portfolio management (team failure determination contract, open question 4). Needs agreement from `mgmt-strategy-governance`.
+3. What a risk report must contain, how often each domain or team reports, and which role in a Product Team reports.
+4. What the Enterprise risk officer's review afterwards tests, the limits the AI works within, and what happens to an entry found wrong.
+5. Which reports have an agreed link: the context maps carry delivery risk, AI agent risk and the data loss report (Product Teams), security risk (Business Support), technical risk (Technical Team), aggregate people risk, product and delivery risk and financial exposure. Supplier risk from Procurement, fraud risk from Finance, continuity risk and a Product Team's financial risk are graph or journey links only.
+6. The level of aggregation that keeps a person unidentifiable in people risk.
+7. Whether a named customer or supplier may appear in a risk entry, and who may read the register.
+8. Whether this capability, not risk appetite reporting, is the Enterprise risk end of the financial exposure and product and delivery risk contracts (those contracts leave it to `mgmt-risk-compliance`; this entry proposes that it is).

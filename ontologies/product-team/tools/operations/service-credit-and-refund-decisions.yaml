@@ -1,0 +1,233 @@
+# Tool design for the capability "Service credit and refund decisions". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/service-credit-and-refund-decisions, to the
+# template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a recommendation changes nothing. The Customer success partner
+# approves each decision before anything is passed to central billing. The
+# capability issues nothing itself, and the team pricing limit has no value yet.
+
+id: "pt:tools/operations/service-credit-and-refund-decisions"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/service-credit-and-refund-decisions"
+contract: "pt:catalog/contract/service-credit-and-refund-decisions"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer sales and contract application."
+
+operations:
+  - id: "pt:operation/service-credit-and-refund-decisions/propose-credit-or-refund-decision"
+    purpose: "Prepare the credit or refund case for a customer and recommend a decision: the request or case, what the contract obliges, any advice received and what is recommended."
+    kind: command
+    when_to_use: >-
+      Use it when a customer asks for a credit or refund, or a missed service level or complaint suggests one is owed.
+      Business Support's advice on the contract or on the financial effect may be included when the team has asked for it.
+    when_not_to_use: >-
+      What it prepares is a recommendation: it decides nothing, passes nothing to central billing and changes nothing for the customer.
+      Do not use it to state that a credit or refund is within the team pricing limit while the limit has no value.
+      Do not wait for Business Support's advice as if it were an approval.
+    inputs:
+      - fact: "The request or the case"
+        from: "pt:subdomain/customer-support"
+        personal_data: true
+        required: always
+        note: "Also from the customer directly; the Support specialist supplies the case facts."
+      - fact: "What the contract obliges"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+        note: "From the customer contract register; no context-map row carries it (contract open question 3)."
+      - fact: "Advice on what the contract obliges"
+        from: "bss:subdomain/contract-support"
+        personal_data: true
+        required: conditional
+        note: "When the team asks for it."
+      - fact: "Advice on the financial effect"
+        from: "bss:subdomain/pricing-budgeting-expense-advisory"
+        personal_data: false
+        required: conditional
+        note: "When the team asks for it."
+      - fact: "The team pricing limit"
+        from: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+        required: open
+        note: "Its value and what it measures are not defined (contract open question 1)."
+    outputs:
+      - fact: "The credit or refund case"
+        to: "pt:role/customer-success-partner"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2, 3, 5, 6, 7]
+    errors:
+      - "pt.not-ready.no-credit-or-refund-case"
+      - "pt.not-found.customer-contract-not-in-register"
+      - "pt.undecided.credit-or-refund-against-pricing-limit"
+      - "pt.declined.no-separate-limit-for-credits-and-refunds"
+      - "pt.not-permitted.matter-reserved-outside-team"
+      - "pt.not-permitted.credit-or-refund-advice-is-not-a-decision"
+      - "pt.undecided.credit-or-refund-handover-not-agreed"
+      - "pt.undecided.credit-or-refund-at-ending-or-wind-down"
+    permission: "pt:permission/service-credit-and-refund-decisions/propose-credit-or-refund-decision"
+    callers:
+      roles:
+        - "pt:role/customer-success-partner"
+        - "pt:role/support-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/customer-success-partner"
+      moment: before_effect
+      what_is_approved: "That the case states the request, what the contract obliges and the recommended decision correctly."
+    open: true
+    open_note: "The team pricing limit has no value, and no row brings the contract's terms or the limit to Customer success & accounts (contract open questions 1 and 3)."
+
+  - id: "pt:operation/service-credit-and-refund-decisions/approve-credit-or-refund-decision"
+    purpose: "Approve the decision on a case; a decided credit or refund is then passed to Revenue collection & billing operations to be issued through central billing."
+    kind: command
+    when_to_use: >-
+      Use it when the Customer success partner has weighed the case and the decision is right, whether a credit or refund is given or none is.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It issues nothing itself: central billing issues the credit or refund.
+      Do not use it on the ground of Business Support's advice alone, or for a credit or refund whose place against the team pricing limit is assumed.
+    inputs:
+      - fact: "The credit or refund case"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: always
+      - fact: "The approval of the decision"
+        from: "pt:role/customer-success-partner"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The decided credit or refund"
+        to: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+      - fact: "The decision, for the customer"
+        to: "external party: customers"
+        personal_data: true
+      - fact: "The cost of decided credits and refunds"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 7]
+    errors:
+      - "pt.not-found.credit-or-refund-case-not-found"
+      - "pt.undecided.credit-or-refund-against-pricing-limit"
+      - "pt.not-permitted.credit-or-refund-issued-through-central-billing"
+      - "pt.not-permitted.credit-or-refund-advice-is-not-a-decision"
+      - "pt.undecided.credit-or-refund-handover-not-agreed"
+      - "pt.undecided.credit-or-refund-at-ending-or-wind-down"
+    permission: "pt:permission/service-credit-and-refund-decisions/approve-credit-or-refund-decision"
+    callers:
+      roles:
+        - "pt:role/customer-success-partner"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/customer-success-partner"
+      moment: before_effect
+      what_is_approved: "That this customer receives the credit or refund the case states, or receives none."
+    open: true
+    open_note: "Whether the decision is one role's or the team's by consensus, what the decided credit or refund carries, how the customer is told and how the cost reaches the budget are open (contract open questions 2, 4, 6 and 7); precondition 3 cannot be checked while the limit has no value (open question 1)."
+
+  - id: "pt:operation/service-credit-and-refund-decisions/decline-credit-or-refund-recommendation"
+    purpose: "Decline a recommended decision that is wrong, so that the case is assessed again."
+    kind: command
+    when_to_use: >-
+      Use it when the Customer success partner finds the recommendation wrong or incomplete.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It is not the decision that no credit or refund is given: approve that decision instead.
+      It passes nothing to central billing.
+    inputs:
+      - fact: "The credit or refund case"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: always
+      - fact: "The approval of the decision"
+        from: "pt:role/customer-success-partner"
+        personal_data: false
+        required: always
+        note: "Here: declined."
+    outputs:
+      - fact: "The credit or refund case"
+        to: "pt:role/customer-success-partner"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "pt.not-found.credit-or-refund-case-not-found"
+      - "pt.declined.credit-or-refund-recommendation-not-accepted"
+    permission: "pt:permission/service-credit-and-refund-decisions/decline-credit-or-refund-recommendation"
+    callers:
+      roles:
+        - "pt:role/customer-success-partner"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/customer-success-partner"
+      moment: before_effect
+      what_is_approved: "That the recommended decision does not stand and nothing changes for the customer."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/service-credit-and-refund-decisions/read-credit-or-refund-case"
+    purpose: "Read a credit or refund case: the request, what the contract obliges, the recommendation, and whether a decision is approved and passed on."
+    kind: query
+    when_to_use: >-
+      Use it to see where a case stands, or which credits and refunds have been decided, for the customer or for the team's budget.
+    when_not_to_use: >-
+      It changes nothing. A recommendation it returns is not a decision.
+      It does not say whether central billing has issued the credit or refund: nothing comes back on the recorded link.
+    inputs:
+      - fact: "The request or the case"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: always
+        note: "Which case is asked about."
+    outputs:
+      - fact: "The credit or refund case"
+        to: "pt:role/customer-success-partner"
+        personal_data: true
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "pt.not-found.credit-or-refund-case-not-found"
+      - "pt.not-ready.credit-or-refund-decision-not-approved"
+    permission: "pt:permission/service-credit-and-refund-decisions/read-credit-or-refund-case"
+    callers:
+      roles:
+        - "pt:role/customer-success-partner"
+        - "pt:role/support-specialist"
+        - "pt:role/team-finance-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "pt:event/service-credit-and-refund-decisions/decided-credit-or-refund"
+    direction: emits
+    fact: "The decided credit or refund"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided"
+    counterpart: "mgmt:subdomain/revenue-collection-billing-operations"
+    operation: "pt:operation/service-credit-and-refund-decisions/approve-credit-or-refund-decision"
+
+open_questions:
+  - "The team pricing limit has no value and no stated measure, so no operation can check a credit or refund against it (contract open question 1)."
+  - "Whether the decision is the Customer success partner's alone or the team's by consensus; the approver here follows the graph's candidate owner (contract open question 2)."
+  - "No operation records what central billing did with a decision: the context-map row is one-way (contract open question 5)."
+  - "No event carries the cost of decided credits and refunds to Team budget & P&L: no context-map row exists (contract open question 4)."
+  - "The Team finance steward reads cases on the evidence of the graph edge to Team budget & P&L; the graph gives that role no edge to this capability."
+  - "The personal-data flags have not been reviewed by Data Management & Security."

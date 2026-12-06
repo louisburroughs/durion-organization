@@ -1,0 +1,190 @@
+# Tool design for the capability "Financial fraud investigation" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/financial-fraud-investigation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a person leads and AI only analyses the transactions; an alert is not a finding;
+# the investigation decides no employee's conduct, pursues no claim, changes no control and books
+# nothing; and no finding crosses to another domain over a link nobody has agreed.
+
+id: "mgmt:tools/operations/financial-fraud-investigation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/financial-fraud-investigation"
+contract: "mgmt:catalog/contract/financial-fraud-investigation"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/financial-fraud-investigation/record-investigation"
+    purpose: "Take up a fraud alert or a report of suspected financial fraud as an investigation and record where it stands."
+    kind: command
+    when_to_use: >-
+      Use it when a fraud control has raised an alert or someone has reported suspected
+      financial fraud, and the Financial controller takes the suspicion up. AI may help
+      gather the payment, expense, card, billing, refund and credit records the case needs.
+    when_not_to_use: >-
+      It makes no finding and treats the alert as what was detected only. It stops where the
+      suspicion concerns the investigator, involves an employee, needs records preserved, or
+      falls outside the areas named.
+    inputs:
+      - fact: "A fraud alert"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: true
+        required: conditional
+        note: "When the suspicion comes from a control (financial fraud controls, same subdomain)."
+      - fact: "A report of suspected fraud"
+        from: "open"
+        personal_data: true
+        required: conditional
+        note: "When the suspicion is reported; who may report and how it arrives is open (contract Inputs)."
+      - fact: "Records relevant to the case"
+        from: "mgmt:subdomain/payables"
+        personal_data: true
+        required: conditional
+        note: "Payment, expense and card records; billing, refund and credit records come from Revenue collection & billing operations."
+      - fact: "Records relevant to the case"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+        required: conditional
+    outputs:
+      - fact: "The investigation record"
+        to: "mgmt:role/financial-controller"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "mgmt.not-ready.fraud-suspicion-not-recorded"
+      - "mgmt.undecided.fraud-investigation-outside-named-areas"
+      - "mgmt.undecided.fraud-investigation-about-investigator"
+      - "mgmt.undecided.fraud-investigation-employee-joining-hr"
+      - "mgmt.undecided.fraud-records-preservation-route"
+    permission: "mgmt:permission/financial-fraud-investigation/record-investigation"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who investigates a suspicion about the investigator, how an employee case joins HR's investigation and how records are preserved are open (contract open questions 2, 3 and 4)."
+
+  - id: "mgmt:operation/financial-fraud-investigation/record-findings"
+    purpose: "Record the facts and the loss the investigation has established."
+    kind: command
+    when_to_use: >-
+      Use it when the Financial controller has established the facts and the loss. AI may
+      prepare the analysis of the transactions; the person leading records the findings.
+    when_not_to_use: >-
+      It decides no outcome about an employee's conduct, changes no control and books
+      nothing. It does not report anything to an authority.
+    inputs:
+      - fact: "The investigation record"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The findings"
+        to: "mgmt:role/financial-controller"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 5, 6]
+    errors:
+      - "mgmt.undecided.fraud-investigation-about-investigator"
+      - "mgmt.not-permitted.conduct-outcome-by-fraud-investigation"
+      - "mgmt.undecided.fraud-report-to-authorities"
+    permission: "mgmt:permission/financial-fraud-investigation/record-findings"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the AI may read and analyse, and reporting to an authority, are open (contract open questions 6 and 7)."
+
+  - id: "mgmt:operation/financial-fraud-investigation/hand-over-findings"
+    purpose: "Report the findings to those who must act on them, including a failure by a supplier or another party for a claim."
+    kind: command
+    when_to_use: >-
+      Use it when findings are established and concern Compliance, Employment & separation,
+      Disputes & claims or Enterprise risk. In the journey on a claim against a supplier or
+      other party, it reports the failure and the loss at stage 1.
+    when_not_to_use: >-
+      It does not take in or pursue a claim and decides no employee's conduct. While no
+      agreed link carries the findings, it stops and the findings stay with the Financial
+      controller.
+    inputs:
+      - fact: "The findings"
+        from: "mgmt:role/financial-controller"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "A report of a failure by a supplier or another party"
+        to: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+      - fact: "The findings"
+        to: "mgmt:subdomain/compliance"
+        personal_data: true
+      - fact: "The findings"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+      - fact: "The findings"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [4, 5, 7]
+    errors:
+      - "mgmt.not-ready.fraud-findings-not-established"
+      - "mgmt.undecided.fraud-findings-handover-not-agreed"
+      - "mgmt.undecided.vendor-issue-to-claim-handover"
+      - "mgmt.not-permitted.claim-pursuit-by-fraud-investigation"
+      - "mgmt.undecided.fraud-investigation-employee-joining-hr"
+    permission: "mgmt:permission/financial-fraud-investigation/hand-over-findings"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries the findings to any of the four destinations, and when a finding becomes a claim is undecided (contract open questions 1 and 5)."
+
+  - id: "mgmt:operation/financial-fraud-investigation/read-findings"
+    purpose: "Read an investigation's record and findings."
+    kind: query
+    when_to_use: >-
+      Use it when the Financial controller reviews where an investigation stands or what
+      it found.
+    when_not_to_use: >-
+      It changes nothing. It is not open to the person the findings concern or to other
+      domains; who else may read them is not recorded.
+    inputs:
+      - fact: "The wish to see findings"
+        from: "mgmt:role/financial-controller"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The findings"
+        to: "mgmt:role/financial-controller"
+        personal_data: true
+    preconditions: [4]
+    guarantees: [2]
+    errors:
+      - "mgmt.not-found.fraud-investigation-not-found"
+    permission: "mgmt:permission/financial-fraud-investigation/read-findings"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who besides the Financial controller may read the findings, and which retention rules bind them, are open (contract open question 7)."
+
+open_questions:
+  - "No event is defined: no cross-domain contract carries fraud findings from Accounting & financial reporting to Compliance, Employment & separation, Disputes & claims or Enterprise risk, because no context-map row exists."
+  - "The Payables specialist and the Billing operations specialist contribute records but call no operation: the records are input facts drawn where they are kept."
+  - "No operation requests a legal hold: Accounting & financial reporting may not request one, and the route through Compliance or Disputes & claims is not recorded."

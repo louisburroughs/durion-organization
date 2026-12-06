@@ -1,0 +1,225 @@
+# Tool design for the capability "Financial statement preparation" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/financial-statement-preparation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a draft is never the company's financial statements; a person approves them;
+# nothing here releases anything outside the company.
+
+id: "mgmt:tools/operations/financial-statement-preparation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/financial-statement-preparation"
+contract: "mgmt:catalog/contract/financial-statement-preparation"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+
+operations:
+  - id: "mgmt:operation/financial-statement-preparation/propose-financial-statements"
+    purpose: "Draft the financial statements of a closed period from the books and put them to the accountable role holder."
+    kind: command
+    when_to_use: >-
+      Use it when the books of a period are closed and its statements are due, or when a due
+      diligence request asks for statements that have not been prepared.
+    when_not_to_use: >-
+      Do not use it for a period that is not closed. A draft stands for nothing and is given to
+      nobody as the company's statements. It chooses no accounting standard: where that is
+      needed and not recorded, it stops.
+    inputs:
+      - fact: "The closed books of the period"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+      - fact: "The wish for statements for a due diligence request"
+        from: "mgmt:subdomain/new-investor-relations"
+        personal_data: false
+        required: conditional
+        note: "In the capital raise journey, stage 4. An input fact, not a request that is approved here."
+    outputs:
+      - fact: "The drafted statements, for approval"
+        to: "mgmt:role/financial-controller"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-ready.period-not-closed"
+      - "mgmt.undecided.financial-statement-content-and-standards"
+    permission: "mgmt:permission/financial-statement-preparation/propose-financial-statements"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "That the draft goes forward for approval; nothing stands as the company's statements on this step."
+    open: true
+    open_note: "Which statements, to which standards and for which periods are open (contract open question 3)."
+
+  - id: "mgmt:operation/financial-statement-preparation/approve-financial-statements"
+    purpose: "Approve drafted statements as the company's financial statements for the period."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the accountable role has read the draft against the closed books.
+    when_not_to_use: >-
+      Never called by an AI agent. It releases nothing outside the company and does not clear
+      anything under the disclosure policy.
+    inputs:
+      - fact: "The drafted statements, for approval"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The company's financial statements"
+        to: "mgmt:subdomain/existing-investor-relations"
+        personal_data: false
+      - fact: "Financial records"
+        to: "mgmt:subdomain/tax-statutory-filings"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3]
+    errors:
+      - "mgmt.not-found.financial-statements-not-prepared"
+      - "mgmt.not-ready.period-not-closed"
+    permission: "mgmt:permission/financial-statement-preparation/approve-financial-statements"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "That these statements, drawn from the closed books, are the company's financial statements for the period."
+    open: true
+    open_note: "Whether anyone beyond the accountable role holder approves is open (contract open question 4)."
+
+  - id: "mgmt:operation/financial-statement-preparation/decline-financial-statements"
+    purpose: "Decline drafted statements."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the accountable role finds that the draft must not stand.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not change statements already approved.
+    inputs:
+      - fact: "The drafted statements, for approval"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That the draft does not stand"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "mgmt.declined.financial-statements-not-approved"
+      - "mgmt.not-found.financial-statements-not-prepared"
+    permission: "mgmt:permission/financial-statement-preparation/decline-financial-statements"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "That the draft is not the company's financial statements."
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/financial-statement-preparation/read-financial-statements"
+    purpose: "Read the company's approved financial statements for a period."
+    kind: query
+    when_to_use: >-
+      Use it inside Finance & Investor Relations: for a report to investors, for a due diligence
+      answer being drafted, or for a filing.
+    when_not_to_use: >-
+      It never returns a draft. Reading is not a release: what leaves the company is approved
+      in due diligence support or investor reporting, after the disclosure gate.
+    inputs:
+      - fact: "Which period the statements are asked for"
+        from: "mgmt:subdomain/new-investor-relations"
+        personal_data: false
+        required: always
+        note: "Or Existing investor relations or Tax & statutory filings."
+    outputs:
+      - fact: "The company's financial statements"
+        to: "mgmt:subdomain/new-investor-relations"
+        personal_data: false
+      - fact: "The company's financial statements"
+        to: "mgmt:subdomain/existing-investor-relations"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2, 5]
+    errors:
+      - "mgmt.not-found.financial-statements-not-prepared"
+      - "mgmt.not-ready.financial-statements-not-approved"
+      - "mgmt.undecided.audited-statements-for-a-raise"
+    permission: "mgmt:permission/financial-statement-preparation/read-financial-statements"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+        - "mgmt:role/investor-relations-officer"
+        - "mgmt:role/treasurer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether statements given in a raise must be audited is open (contract open question 5)."
+
+  - id: "mgmt:operation/financial-statement-preparation/record-audit-answer"
+    purpose: "Record what the accountable role holder gave the outside auditor in answer to a request."
+    kind: command
+    when_to_use: >-
+      Use it when the outside auditor Governance arranged asks for statements or the records
+      behind them, and the accountable role holder answers from the books.
+    when_not_to_use: >-
+      Do not use it when no auditor has been arranged, or to record the auditor's findings:
+      those go to the board. It changes no approved statement.
+    inputs:
+      - fact: "That an outside auditor has been arranged"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+        note: "Open: no context-map row carries it to Accounting & financial reporting."
+      - fact: "The auditor's request"
+        from: "external party: external auditors"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Answers to the auditor"
+        to: "external party: external auditors"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [4]
+    errors:
+      - "mgmt.not-ready.outside-auditor-not-arranged"
+      - "mgmt.undecided.correction-of-approved-statements"
+    permission: "mgmt:permission/financial-statement-preparation/record-audit-answer"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "What is given to the outside auditor in answer to the request."
+    open: true
+    open_note: "How the engagement reaches Accounting, whether records that show persons may be given, and what follows a finding are open (contract open questions 2 and 6). The personal-data flag is set as a precaution."
+
+open_questions:
+  - "No event is defined: the statements pass inside Finance & Investor Relations, the external auditors are an external party, and no cross-domain contract carries anything to or from this capability."
+  - "No operation corrects statements already approved; mgmt.undecided.correction-of-approved-statements is listed where it can surface."
+  - "The mode's rule puts an approval block on the draft and on the audit answer as well as on the approval itself; whether that is wanted is for the Technical Team's method and the steward."

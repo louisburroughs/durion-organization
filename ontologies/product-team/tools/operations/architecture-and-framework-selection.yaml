@@ -1,0 +1,233 @@
+# Tool design for the capability "Architecture and framework selection". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/architecture-and-framework-selection, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here decides an exception to a standard, treats
+# advice as binding, buys anything or lets an AI agent record a choice alone.
+
+id: "pt:tools/operations/architecture-and-framework-selection"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/architecture-and-framework-selection"
+contract: "pt:catalog/contract/architecture-and-framework-selection"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/architecture-and-framework-selection/propose-architecture-decision"
+    purpose: "Draft an architecture or framework choice for the product, with the options researched, the approved standards that apply and the business decision it implements."
+    kind: command
+    when_to_use: >-
+      Use it when the team faces an architecture, framework or technical
+      direction choice and wants the options and the applicable standards set
+      out. The draft records nothing.
+    when_not_to_use: >-
+      Do not use it to ask for an exception; use the exception request. It
+      buys and contracts nothing.
+    inputs:
+      - fact: "The technical choice the team faces"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Approved standards"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: always
+        note: "None is written yet (contract open question 1)."
+      - fact: "Reference architectures, technical standards proposed, frameworks"
+        from: "tech:subdomain/reference-architectures-patterns"
+        personal_data: false
+        required: conditional
+        note: "Advice only; also from Technical standards and Reusable frameworks & components."
+      - fact: "Deployment, operability, reliability and observability considerations"
+        from: "pt:role/delivery-engineer"
+        personal_data: false
+        required: open
+        note: "Also from the Site reliability engineer."
+    outputs:
+      - fact: "A drafted architecture decision"
+        to: "pt:role/product-engineer"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 5, 6]
+    errors:
+      - "pt.undecided.approved-standards-not-written"
+    permission: "pt:permission/architecture-and-framework-selection/propose-architecture-decision"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+        - "pt:role/delivery-engineer"
+        - "pt:role/site-reliability-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: no approved standard is written to check the draft against."
+
+  - id: "pt:operation/architecture-and-framework-selection/record-architecture-decision"
+    purpose: "Record an agreed architecture or framework choice, within the approved standards or on a granted exception, with the business decision it implements."
+    kind: command
+    when_to_use: >-
+      Use it once the team has agreed the choice and it stays within the
+      approved standards, or Standards has granted the exception it needs.
+    when_not_to_use: >-
+      Never use it for a departure Standards has not granted. An AI agent's
+      draft is not a choice until a person records it.
+    inputs:
+      - fact: "The drafted architecture decision"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The team's agreement"
+        from: "pt:role/consensus-facilitator"
+        personal_data: false
+        required: always
+        note: "Which choices need consensus is open (contract open question 2)."
+      - fact: "Standards' decision on an exception"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: conditional
+        note: "When the choice departs from an approved standard."
+    outputs:
+      - fact: "The recorded architecture decision"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: [1, 2, 4]
+    guarantees: [1, 4, 5]
+    errors:
+      - "pt.not-ready.architecture-choice-not-agreed"
+      - "pt.declined.consensus-not-reached"
+      - "pt.declined.choice-departs-from-approved-standard"
+      - "pt.not-ready.standards-exception-not-decided"
+      - "pt.undecided.architecture-choice-decision-scope"
+      - "pt.undecided.approved-standards-not-written"
+    permission: "pt:permission/architecture-and-framework-selection/record-architecture-decision"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 and 3: who must agree a choice, and where the record is kept."
+
+  - id: "pt:operation/architecture-and-framework-selection/request-standards-exception"
+    purpose: "Pass the team's request for an exception to an approved standard, with the need and its reason, to Standards."
+    kind: command
+    when_to_use: >-
+      Use it when an approved standard does not fit the product and the team
+      has agreed to ask for an exception.
+    when_not_to_use: >-
+      It decides nothing: Standards decides after the Technical Team's advice.
+      Do not use it to depart from a reference architecture or other advice,
+      which needs no exception.
+    inputs:
+      - fact: "The technical choice the team faces"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: "Which standard, the need and its reason."
+      - fact: "The team's agreement"
+        from: "pt:role/consensus-facilitator"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "A request for an exception to an approved standard"
+        to: "mgmt:subdomain/standards"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2, 3]
+    errors:
+      - "pt.not-ready.architecture-choice-not-agreed"
+      - "pt.not-permitted.matter-reserved-outside-team"
+    permission: "pt:permission/architecture-and-framework-selection/request-standards-exception"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+        - "pt:role/team-governance-liaison"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 5: no cross-domain contract carries the exception row; how the request is handed over is not written."
+
+  - id: "pt:operation/architecture-and-framework-selection/record-exception-decision"
+    purpose: "Record Standards' decision on the team's request for an exception, and apply it to the product's recorded choice."
+    kind: command
+    when_to_use: >-
+      Use it when Standards' decision comes back: a granted exception is
+      recorded with the choice; on a refusal the product is built to the
+      standard.
+    when_not_to_use: >-
+      It never changes Standards' decision and never records a refused
+      departure as the choice.
+    inputs:
+      - fact: "Standards' decision on an exception"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The recorded architecture decision"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: []
+    guarantees: [3, 4]
+    errors:
+      - "pt.declined.standards-exception-refused"
+      - "pt.not-found.architecture-decision-not-found"
+    permission: "pt:permission/architecture-and-framework-selection/record-exception-decision"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 4: what a refusal means for work already built while the request was pending."
+
+  - id: "pt:operation/architecture-and-framework-selection/read-architecture-decisions"
+    purpose: "Read the product's recorded architecture decisions, the exceptions they rest on and the requests awaiting Standards."
+    kind: query
+    when_to_use: >-
+      Use it before building, deploying or running to a choice, or before
+      proposing a new one.
+    when_not_to_use: >-
+      It changes nothing and is not the register of approved standards.
+    inputs:
+      - fact: "The product asked about"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The recorded architecture decisions and pending requests"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "pt.not-found.architecture-decision-not-found"
+    permission: "pt:permission/architecture-and-framework-selection/read-architecture-decisions"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+        - "pt:role/delivery-engineer"
+        - "pt:role/site-reliability-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: no cross-domain contract carries the row 'Requests for an exception to an approved standard; the decision back'; its meaning is Standards', so it is the Management Team's to write."
+  - "Which choices need the whole team's consensus is open (contract open question 2); the record operation names the Consensus facilitator as the source of agreement for every choice until that is decided."
+  - "Whether the choice of hosting and providers is made here is open (contract open question 4)."

@@ -1,0 +1,206 @@
+# Tool design for the capability "Member departure handover". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/member-departure-handover, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here ends or settles an employment, administers a leave,
+# shows the reason for a departure or an absence, or removes, grants or moves access.
+# An AI agent may help list what is open, in a session a person is driving; it
+# reallocates nothing. No operation shows the content of a TMLU outside the team's
+# own TMLU records.
+
+id: "bss:tools/operations/member-departure-handover"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/member-departure-handover"
+contract: "bss:catalog/contract/member-departure-handover"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+
+operations:
+  - id: "bss:operation/member-departure-handover/list-open-responsibilities-and-work"
+    purpose: "List the responsibilities, commitments and work in progress of a departing or long-absent member that no remaining member has yet agreed to take."
+    kind: query
+    when_to_use: >-
+      Use it when a member of the Business Support Team is leaving or has started a long absence,
+      to see what has to be taken by the remaining members.
+    when_not_to_use: >-
+      It reallocates nothing and proposes no taking member as a decision.
+      It shows no reason for the departure or the absence and nothing of the employment or the leave.
+    inputs:
+      - fact: "That a Business Support Team member has resigned, or is leaving for another reason"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: true
+        required: conditional
+        note: "For a resignation. For another departure the source is open: no context-map row brings it from Employment & separation (contract open question 2)."
+      - fact: "That the member is absent and, if known, until when"
+        from: "open"
+        personal_data: true
+        required: conditional
+        note: "For a long absence. No context-map row brings a notice to the team (contract open question 2)."
+      - fact: "Which of the team's responsibilities the member carries and what the member has committed to"
+        from: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "From the team's own records and its own TMLU records."
+      - fact: "Which of the team's work the member has open"
+        from: "bss:subdomain/project-management"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "What the departing or absent member carries that has no taking member yet"
+        to: "bss:role/bss-tmlu-record-keeper"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [3, 5, 8]
+    errors:
+      - "bss.not-ready.departure-or-absence-not-known"
+      - "bss.undecided.departure-or-absence-notice-to-team"
+    permission: "bss:permission/member-departure-handover/list-open-responsibilities-and-work"
+    callers:
+      roles:
+        - "bss:role/bss-tmlu-record-keeper"
+        - "bss:role/bss-work-coordinator"
+        - "bss:role/bss-membership-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2: how the team learns of a departure it did not start or of a long absence is not recorded."
+
+  - id: "bss:operation/member-departure-handover/record-responsibility-reallocation"
+    purpose: "Record that a remaining member has agreed to take a responsibility or commitment of the departing or absent member, for good or for the absence."
+    kind: command
+    when_to_use: >-
+      Use it when a remaining member has agreed, in person, to take a responsibility or a commitment,
+      or to cover it for a long absence.
+    when_not_to_use: >-
+      Never on a list or a suggestion alone, and never for a member who has not agreed.
+      It does not change the taking member's TMLU, close the departing member's TMLU record or change anybody's access.
+    inputs:
+      - fact: "What the departing or absent member carries that has no taking member yet"
+        from: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "That a remaining member agrees to take a responsibility or a commitment, for good or for the absence"
+        from: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "From the remaining member, in person; the graph has no role for a team member as such."
+    outputs:
+      - fact: "Which remaining member has agreed to take which responsibility or commitment, and whether for good or for the absence"
+        to: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 3, 4, 6, 7]
+    errors:
+      - "bss.not-ready.departure-or-absence-not-known"
+      - "bss.not-ready.taking-member-not-agreed"
+      - "bss.not-permitted.employment-side-not-handled-in-team"
+      - "bss.declined.access-not-changed-in-departure-handover"
+      - "bss.undecided.responsibility-no-member-takes"
+      - "bss.undecided.shared-secrets-handover"
+      - "bss.undecided.return-from-long-absence"
+    permission: "bss:permission/member-departure-handover/record-responsibility-reallocation"
+    callers:
+      roles:
+        - "bss:role/bss-tmlu-record-keeper"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 3, 5, 6 and 8: access for the taking member, whether the reallocation is a consensus decision, a responsibility no member takes, and the return from a long absence."
+
+  - id: "bss:operation/member-departure-handover/record-work-in-progress-handover"
+    purpose: "Record that a piece of the departing or absent member's work in progress has been handed over to the member who takes it."
+    kind: command
+    when_to_use: >-
+      Use it when the work has in fact been handed over to a remaining member who agreed to take it,
+      so that the team's work can be replanned around the change.
+    when_not_to_use: >-
+      It does not replan the team's work; that is Team work planning.
+      Never use it to hand over an account, a password or any other access.
+    inputs:
+      - fact: "Which of the team's work the member has open"
+        from: "bss:subdomain/project-management"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "That a remaining member agrees to take a piece of work"
+        from: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "From the remaining member, in person."
+    outputs:
+      - fact: "That each piece of the member's open work has been handed to the member who takes it"
+        to: "bss:subdomain/project-management"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 3, 7]
+    errors:
+      - "bss.not-ready.departure-or-absence-not-known"
+      - "bss.not-ready.taking-member-not-agreed"
+      - "bss.declined.access-not-changed-in-departure-handover"
+      - "bss.undecided.handover-without-the-member"
+      - "bss.undecided.handover-and-revocation-order"
+      - "bss.undecided.shared-secrets-handover"
+    permission: "bss:permission/member-departure-handover/record-work-in-progress-handover"
+    callers:
+      roles:
+        - "bss:role/bss-tmlu-record-keeper"
+        - "bss:role/bss-work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 4 and 7: the order with access revocation, and a member who cannot take part in the handover."
+
+  - id: "bss:operation/member-departure-handover/read-handover-status"
+    purpose: "Read whether a member's departure or absence handover is complete, and how much is still open."
+    kind: query
+    when_to_use: >-
+      Use it before the member's TMLU record is closed or the team's work is replanned,
+      to see whether every responsibility, commitment and piece of work has a taking member.
+    when_not_to_use: >-
+      It gives a fact about the handover only, never the content of a commitment.
+      It says nothing about the employment, the leave or the member's access.
+    inputs:
+      - fact: "Which remaining member has agreed to take which responsibility or commitment, and whether for good or for the absence"
+        from: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the handover is complete, or what is still open"
+        to: "bss:role/bss-tmlu-record-keeper"
+        personal_data: true
+      - fact: "That the handover is complete, or what is still open"
+        to: "bss:role/bss-work-coordinator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [8]
+    errors:
+      - "bss.not-ready.departure-or-absence-not-known"
+    permission: "bss:permission/member-departure-handover/read-handover-status"
+    callers:
+      roles:
+        - "bss:role/bss-tmlu-record-keeper"
+        - "bss:role/bss-work-coordinator"
+        - "bss:role/bss-membership-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 and 3: whether Identity & access management or the Management Team is told that the handover is complete is not recorded, so neither is a caller."
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row or cross-domain contract links Responsibilities & TMLUs with Identity & access management, Employment & separation or Payroll & benefits (contract open question 1)."
+  - "No operation hands over shared secrets or asks for access for a taking member: what stage 6 of bss:journey/person-access-lifecycle asks of the team is not recorded (contract open question 3)."
+  - "No operation returns responsibilities to a member who comes back from a long absence (contract open question 8)."
+  - "The remaining members' agreement must come from the members themselves, but the graph has no role id for a team member as such; callers are the candidate roles only."

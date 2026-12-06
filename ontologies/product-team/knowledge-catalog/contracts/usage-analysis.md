@@ -1,0 +1,91 @@
+---
+id: pt:catalog/contract/usage-analysis
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/usage-analysis
+graph_nodes: [pt:capability/usage-analysis]
+sources:
+  - pt:catalog/capability/usage-analysis
+  - pt:catalog/specification/usage-analysis
+  - pt:catalog/invariant/consensus-not-voting
+  - pt:catalog/contract/roadmap-prioritization
+  - bss:catalog/policy/privacy-requirements-published-once-for-every-team
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Usage analysis: capability contract
+
+Promises Product roadmap & improvement, and the other roles that use them, that usage insights are produced from prepared data and reported; and promises the team that insights are evidence and decide nothing about the roadmap. It states no law. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| Prepared usage data | Data about how customers use the product, made ready for analysis | Business analytics (Analytics data preparation) | Open: yes where it can be tied to a person using the product; what may be used is open (entry, open question 1) | always |
+| What is to be analysed | The question, or the continuous analysis | Business analyst; Roadmap steward, Pricing steward or another using role | no | when a question is put |
+| The analytics method | How the analysis is done | Business analytics methods & training (Business Support Team), as adopted by the team | no | when the team has adopted one |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| Usage insights | Analysis of how the product is used (Product Team glossary, "Usage insights") | Product roadmap & improvement (context map: "usage insights"); Business analytics (held there); Pricing & subscriptions and Marketing. Open: SRE, Customer success & accounts, Customer feedback & discovery (journeys and graph only; no row) | Open: insights are about usage across customers; whether one may name a person is open |
+
+## Preconditions
+
+1. Data about how customers use the product has been prepared for analysis (`pt:capability/analytics-data-preparation`; scenario "Usage is analysed and usage insights are reported for the roadmap").
+
+## Guarantees
+
+1. Usage insights are recorded and reported to Product roadmap & improvement ("Usage is analysed and usage insights are reported for the roadmap").
+2. No insights are produced from data that has not been prepared ("No insights are produced from data that has not been prepared").
+3. Insights are evidence: they decide nothing about the roadmap, a price or a plan; the team judges them when it uses them ("The team judges the insights when it uses them").
+
+## Error behaviour
+
+`pt.not-ready.analytics-data-not-prepared`, `pt.undecided.customer-data-use-in-analysis`, `pt.undecided.analysis-findings-handover-not-agreed` and `pt.declined.analysis-findings-are-not-a-decision` are defined with the Customer analysis contract; the other code is new with this contract.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| Insights are asked for and the usage data has not been prepared for analysis | `pt.not-ready.analytics-data-not-prepared` | No insights are produced (guarantee 2) | Has the data prepared (Analytics data preparation) |
+| Usage insights are looked for and none are recorded | `pt.not-found.usage-insights-not-found` | Nothing is returned | States what is to be analysed, or waits for the analysis |
+| It must be known what usage data may be analysed, or whether an insight may name a customer or a person | `pt.undecided.customer-data-use-in-analysis` | Nothing that names a person is recorded as an insight | Stops and raises the open question (entry, open question 1) |
+| Insights are to pass to a subdomain other than Product roadmap & improvement outside Go-to-Market, and no context-map row carries them | `pt.undecided.analysis-findings-handover-not-agreed` | Nothing crosses on an unrecorded link | Stops and raises the open question (entry, open question 3) |
+| Insights are asked for as the roadmap, or as a decision on a price or a plan | `pt.declined.analysis-findings-are-not-a-decision` | Nothing is decided (guarantee 3) | Takes the insights to Roadmap prioritization or to the team |
+
+## Rules enforced
+
+- `pt:catalog/invariant/consensus-not-voting`: guarantee 3 (the roadmap is the team's collective decision).
+- Guarantees 1 and 2 rest on the context-map row and the graph's description and mode (candidate).
+- `bss:catalog/policy/privacy-requirements-published-once-for-every-team`: named for the undecided error; no requirement is published to Business analytics.
+
+## Related capabilities
+
+Edges to capabilities of `pt:journey/price-and-plan-change`.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Usage analysis | parallel_with | Market and competitor analysis (`pt:capability/market-and-competitor-analysis`) | Both are stage 1 and neither needs the other |
+
+The edges with Customer analysis (`parallel_with`) and to Plan and subscription design (`precedes`) are in those capabilities' contracts.
+
+## Links
+
+- Capability entry: [`../capabilities/usage-analysis.md`](../capabilities/usage-analysis.md)
+- Specification: [`../specifications/usage-analysis.feature`](../specifications/usage-analysis.feature)
+- Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
+- Decisions: none
+- Cross-domain contracts it relies on: [`business-analytics-to-product-roadmap-improvement-usage-insights`](business-analytics-to-product-roadmap-improvement-usage-insights.md)
+
+## Open questions
+
+1. Usage data and personal data in insights; no law is stated (entry, open question 1). Needs agreement from `bss-data-management-security`.
+2. Whether "usage insights" includes results (entry, open question 2).
+3. No rows to SRE or the Customer Experience subdomains (entry, open question 3). Needs agreement from `pt-product-development` and `pt-customer-experience`.
+4. Whether a role reviews insights afterwards; the tool design names the Business analyst as the accountable role (entry, open question 5).

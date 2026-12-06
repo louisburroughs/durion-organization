@@ -1,0 +1,224 @@
+# Tool design for the capability "Recommendation and adoption register". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/recommendation-and-adoption-register, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the mode is deterministic, so no approval block is written. The register names
+# teams, never a person. No operation requires a team to adopt anything, and none holds a
+# product's own record of what it ships. No vendor or product is named in this file.
+
+id: "tech:tools/operations/recommendation-and-adoption-register"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/recommendation-and-adoption-register"
+contract: "tech:catalog/contract/recommendation-and-adoption-register"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Technical Team lab register Durion builds."
+
+operations:
+  - id: "tech:operation/recommendation-and-adoption-register/record-recommendation"
+    purpose: "Enter in the one register that the Technical Team recommends a component, a framework or a packaged innovation, or that a recommendation is confirmed, changed or withdrawn."
+    kind: command
+    when_to_use: >-
+      Use it when the Technical Team recommends an item, and again when a review confirms, changes
+      or withdraws the recommendation, so that the register shows the item and its standing.
+    when_not_to_use: >-
+      Never for a shared semantic model: those stay in the Shared semantic model registry. Never to
+      make an item binding on a team: a recommendation is not a requirement. It warns no adopting
+      team; notice of a change sits in Component advisory and withdrawal.
+    inputs:
+      - fact: "A recommendation"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: conditional
+        note: "When an item is first entered. Also from Packaging & dissemination, for packaged innovations, and from Reusable frameworks & components itself."
+      - fact: "A change to a recommendation"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: conditional
+        note: "When a recommendation is confirmed, changed or withdrawn."
+    outputs:
+      - fact: "The register entry"
+        to: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 4, 7, 8]
+    errors:
+      - "tech.not-ready.recommendation-not-stated"
+      - "tech.not-found.recommendation-not-in-register"
+      - "tech.declined.shared-semantic-models-are-registered-separately"
+      - "tech.declined.one-register-only"
+      - "tech.declined.recommendation-is-not-a-requirement"
+      - "tech.undecided.what-counts-as-a-recommendation"
+    permission: "tech:permission/recommendation-and-adoption-register/record-recommendation"
+    callers:
+      roles:
+        - "tech:role/component-maintainer"
+        - "tech:role/sourcing-analyst"
+        - "tech:role/innovation-disseminator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What counts as a recommendation beyond components, frameworks and packaged innovations is open (contract open question 1)."
+
+  - id: "tech:operation/recommendation-and-adoption-register/record-adoption"
+    purpose: "Record that a team has adopted an item the register shows as recommended."
+    kind: command
+    when_to_use: >-
+      Use it when a team's adoption of a recommended item is reported or confirmed, for example
+      when a product embeds the standard billing integration, so that the team can be reached
+      later.
+    when_not_to_use: >-
+      Never to record what a product ships: that record is the Product Team's own. Never for an
+      item the register does not show. It approves nothing in a product and asks nothing of the
+      team.
+    inputs:
+      - fact: "An adoption"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Open: the graph names Product engineering's confirmation and, for packaged innovations, Packaging & dissemination; no context-map row carries either. An input fact, never a request the team must have approved."
+    outputs:
+      - fact: "The register entry"
+        to: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [2, 5, 7, 8]
+    errors:
+      - "tech.not-ready.adoption-report-incomplete"
+      - "tech.not-found.recommendation-not-in-register"
+      - "tech.declined.register-is-not-the-shipped-component-record"
+      - "tech.declined.one-register-only"
+      - "tech.undecided.adoption-confirmation-source"
+    permission: "tech:permission/recommendation-and-adoption-register/record-adoption"
+    callers:
+      roles:
+        - "tech:role/component-maintainer"
+        - "tech:role/innovation-disseminator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What makes an adoption count, and whether a team's own role may record it, are open (contract open question 2)."
+
+  - id: "tech:operation/recommendation-and-adoption-register/list-adopting-teams"
+    purpose: "List the teams the register shows as having adopted a recommended item."
+    kind: query
+    when_to_use: >-
+      Use it when the teams that adopted an item must be reached: to warn them of a fault, to tell
+      them a recommendation has changed, or to help them upgrade.
+    when_not_to_use: >-
+      It does not say what a product ships or which release it runs, and it is not proof that no
+      other team uses the item: the register is only as complete as the adoptions recorded. It
+      names teams, never a person.
+    inputs:
+      - fact: "A recommendation"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: always
+        note: "Which recommended item is asked about."
+    outputs:
+      - fact: "The adopting teams of an item"
+        to: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [3, 8]
+    errors:
+      - "tech.not-found.recommendation-not-in-register"
+      - "tech.undecided.register-reconciliation"
+      - "tech.undecided.register-access-from-other-teams"
+    permission: "tech:permission/recommendation-and-adoption-register/list-adopting-teams"
+    callers:
+      roles:
+        - "tech:role/component-maintainer"
+        - "tech:role/sourcing-analyst"
+        - "tech:role/innovation-disseminator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Readers in other teams, and when the register is reconciled with what products ship, are open (contract open questions 3 and 4)."
+
+  - id: "tech:operation/recommendation-and-adoption-register/read-register-entry"
+    purpose: "Read what the register shows for an item: that it is recommended, the standing of the recommendation and the teams recorded as having adopted it."
+    kind: query
+    when_to_use: >-
+      Use it to see whether the Technical Team recommends an item and whether that recommendation
+      has been confirmed, changed or withdrawn.
+    when_not_to_use: >-
+      It is not a list of approved or required components: a recommendation binds no team. It
+      returns no shared semantic model and nothing of what a product ships.
+    inputs:
+      - fact: "A recommendation"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: always
+        note: "Which item is asked about."
+    outputs:
+      - fact: "The register entry"
+        to: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 4, 5, 8]
+    errors:
+      - "tech.not-found.recommendation-not-in-register"
+      - "tech.undecided.register-access-from-other-teams"
+    permission: "tech:permission/recommendation-and-adoption-register/read-register-entry"
+    callers:
+      roles:
+        - "tech:role/component-maintainer"
+        - "tech:role/sourcing-analyst"
+        - "tech:role/innovation-disseminator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Readers in other teams are open (contract open question 4)."
+
+  - id: "tech:operation/recommendation-and-adoption-register/dispose-register-entry"
+    purpose: "Dispose of a register entry when the retention schedule allows it and no legal hold covers it."
+    kind: command
+    when_to_use: >-
+      Use it when the period the retention schedule sets for the register's entries has passed and
+      no legal hold covers the entry.
+    when_not_to_use: >-
+      Never while a legal hold applies, and never while the schedule sets no period for the
+      register: the entry is kept. Withdrawing a recommendation is recorded with
+      record-recommendation and disposes of nothing.
+    inputs:
+      - fact: "The retention and legal-hold rules"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+        note: "No period is recorded, and no context-map row carries the rules or a hold to the Technical Team (contract open questions 5 and 6)."
+    outputs:
+      - fact: "That an entry has been disposed of"
+        to: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [6]
+    errors:
+      - "tech.not-found.recommendation-not-in-register"
+      - "tech.declined.register-entry-under-legal-hold"
+      - "tech.undecided.register-retention-period"
+    permission: "tech:permission/recommendation-and-adoption-register/dispose-register-entry"
+    callers:
+      roles:
+        - "tech:role/component-maintainer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "The retention schedule sets no period for the register, so every call stops on tech.undecided.register-retention-period until one is set (contract open question 6)."
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row or cross-domain contract carries an adoption into the register, the register out to Business Support or the Management Team, or the retention rules and legal holds to it (contract open question 5). They are named as input facts only."
+  - "The mode is deterministic ('a system can update from recommendation and adoption events'), yet every command is called by a role: which events would drive the register by rule alone is not recorded (contract open question 2)."
+  - "No operation reconciles the register with products' shipped-component records: when and against what is not decided (contract open question 3)."
+  - "No operation records a legal hold on the register: how a hold reaches the Technical Team is not recorded (contract open question 6)."
+  - "No caller from another team is listed for the two queries, although journeys in Business Support and the Management Team use the register (contract open question 4)."
+  - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the register names teams, never a person."

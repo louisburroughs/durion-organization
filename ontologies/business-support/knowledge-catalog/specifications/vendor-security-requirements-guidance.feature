@@ -1,0 +1,48 @@
+# id: bss:catalog/specification/vendor-security-requirements-guidance
+# status: draft
+# steward: TBD
+# capability: bss:capability/vendor-security-requirements-guidance
+# sources: ontologies/business-support/knowledge-graph/graph.yaml (the capability's description, mode reason and role edges),
+#          ontologies/business-support/domain-models/domain-map.md (Procurement Advisory; scope decisions "Procurement" and "Funding"),
+#          ontologies/business-support/domain-models/context-map.md (design principle 2; row "vendor security requirements"),
+#          ontologies/business-support/domain-models/journey-map.md (bss:journey/vendor-security-check, outcome),
+#          bss:catalog/contract/security-policy-risk-to-vendor-management-vendor-security-requirements (Permitted interactions)
+# rules: bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/policy/privacy-requirements-published-once-for-every-team
+# Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
+# No scenario covers what follows when a vendor does not meet a requirement, which evidence is acceptable, whether a
+# check must come before the team's choice or the contract, which of this capability and Vendor security requirements
+# holds the check, how the security check and the privacy impact check combine, or a team that is not a Product Team:
+# each is an open question in the capability entry.
+Feature: Vendor security requirements guidance
+  Explains the security requirements vendors must meet and helps a team check a vendor against them.
+  The team decides what to do about the vendor; the guidance never becomes a purchase decision.
+
+  Background:
+    Given security requirements that vendors must meet are published
+
+  Scenario: A team is told which published requirements apply to a vendor and what they ask
+    Given a team is considering a vendor
+    When the team asks which security requirements the vendor must meet
+    Then the team receives an explanation of the published requirements that apply
+    And the explanation states those requirements as published
+    And no security requirement is set, changed or waived by the explanation
+
+  Scenario: The result of a vendor check reaches the team only once it is approved
+    Given a team has asked for help checking a vendor against the requirements
+    And the team has provided the vendor's evidence
+    When the vendor's evidence has been checked against the published requirements
+    Then the result reaches the team only after the Vendor security liaison has approved it
+    And the result says which published requirements the evidence meets and what is missing
+
+  Scenario: A result is not a purchase decision
+    Given a team has received an approved result of a vendor check
+    When the team decides what to do about the vendor
+    Then the decision is the team's own
+    And no vendor is chosen or refused, no order is placed and no payment is made by the Business Support Team
+    And no charge for the check is made to the team
+
+  Scenario: Privacy requirements are not set or checked by this guidance
+    Given the vendor will handle personal data
+    When the vendor is checked against the vendor security requirements
+    Then the result covers the published vendor security requirements only
+    And the privacy requirements remain those published in Privacy & data protection

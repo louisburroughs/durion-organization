@@ -1,0 +1,97 @@
+---
+id: mgmt:catalog/capability/strategic-partnership-planning
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/strategic-partnership-planning]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Strategy & Governance, Strategy; Decisions from review, "Who owns licensing Durion's intellectual property to others, and running a strategic partner once a partnership is agreed?", "How do the executives fit a Management Team that decides by consensus?", "Who owns trade compliance ...?"; open question 6)
+  - ontologies/management/domain-models/context-map.md (section 3, External parties: strategic partners; "Anything leaving the company passes the disclosure gate in Governance and Compliance")
+  - ontologies/management/domain-models/journey-map.md (mgmt:journey/strategic-partnership-planning)
+  - ontologies/technical/domain-models/journey-map.md (tech:journey/research-partnership, stage 2)
+  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - mgmt:catalog/policy/strategic-partnerships-planned-up-to-agreement
+  - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
+  - mgmt:catalog/policy/trade-compliance-programme-and-screening-sit-in-compliance
+  - mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
+  - mgmt:catalog/capability/strategic-theme-setting
+  - mgmt:rag/organizational-operating-model
+---
+
+# Strategic partnership planning
+
+Identifies and plans alliances with strategic partners in support of the corporate goals, up to the point a partnership is agreed.
+
+## Where it sits
+
+Strategy subdomain, Strategy & Governance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The domain map says corporate strategy is informed by strategic partners, and the context map connects strategic partners to Strategy, two-way, for alliances and joint plans ([policy](../policies/strategic-partnerships-planned-up-to-agreement.md), points 1 to 3). Screening the partner sits in Compliance, drafting and negotiation support in Business Support's Legal domain, and signature for the corporation in Governance.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Chief executive officer (`mgmt:role/chief-executive-officer`).
+- Contributing: Chief technology officer (`mgmt:role/chief-technology-officer`; assessment of technology partners and alliances); Portfolio steward (`mgmt:role/portfolio-steward`; fit of a partnership with the product portfolio).
+- In `tech:journey/research-partnership`, stage 2, the Chief technology officer takes part on the Technical Team's behalf; the Technology researcher (`tech:role/technology-researcher`) brings the research partnership in stage 1.
+
+## How it is done
+
+Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: AI can screen and profile partners, but approaching them and shaping an alliance depends on trust between people. (Here "screen" means profiling a partner's fit; it is not the sanctions and export screening that sits in Compliance.)
+
+## Starts when
+
+A potential strategic partner is identified, by Strategy or brought by a team or investor (trigger of `mgmt:journey/strategic-partnership-planning`). In `tech:journey/research-partnership` it is used at stage 2, "Alignment with strategic partnerships".
+
+## Ends when
+
+The partner's fit with the corporate goals is assessed and the opportunity is either taken forward to screening and negotiation of terms, or declined. The partnership counts as agreed only when it is signed for the corporation (journey outcome, stage 4); planning stops there, because running a strategic partner once a partnership is agreed is out of scope for now ([policy](../policies/strategic-partnerships-planned-up-to-agreement.md), point 4).
+
+## Exceptions
+
+Settled by the sources:
+
+- Analysis, profiles and a draft plan are not an agreed partnership: nothing is agreed until the partnership is signed for the corporation (journey outcome; candidate mode).
+- Running the partnership after it is agreed is not taken on here: out of scope for now (decision).
+- Licensing Durion's intellectual property to the partner is not taken on: out of scope for now (same decision).
+- A possible sanctions or export match on the partner is decided in Compliance, not here ([policy](../policies/trade-compliance-programme-and-screening-sit-in-compliance.md)).
+- What is said or given to a potential partner about Durion leaves only after it passes the disclosure gate; internal plans and the portfolio model are never exposed directly ([policy](../policies/disclosure-gate-for-what-leaves-the-company.md), points 2 to 4).
+
+Not settled; each is an open question:
+
+- Who decides to pursue or decline a partnership: the Management Team by consensus, or the CEO (open question 1).
+- The partner is blocked in screening: what follows for the plan (open question 4).
+- The partner withdraws, or negotiation fails, before signature.
+- A partner brought by a Product Team, the Business Support or Technical Team, or an investor: no context-map row carries it to Strategy (open question 3).
+
+## Rules it depends on
+
+- [Strategic partnerships are planned in Strategy, up to the point a partnership is agreed](../policies/strategic-partnerships-planned-up-to-agreement.md) (Management Team, draft; new in this run).
+- [What leaves the company passes the disclosure gate](../policies/disclosure-gate-for-what-leaves-the-company.md) (Management Team, draft).
+- [The trade-compliance programme and the screening sit in Compliance](../policies/trade-compliance-programme-and-screening-sit-in-compliance.md) (Management Team, draft).
+- [Contracts above a delegated signature limit are signed in Governance](../policies/contracts-above-delegated-limits-signed-in-governance.md) (Management Team, draft): the partnership is signed for the corporation at stage 4.
+- [Code of conduct and conflict-of-interest rule set in Governance](../policies/code-of-conduct-and-conflict-of-interest-rule-set-in-governance.md) (Management Team, draft), where the decision to pursue is a consensus decision. What the rule requires is not recorded.
+- No external constraint is stated: the RAG holds no source on what binds a Delaware (US) corporation entering an alliance (antitrust or competition rules on cooperation between companies, US federal or state; Canada's rules). See Open questions.
+
+## Used by
+
+- `mgmt:journey/strategic-partnership-planning`, stage 1, "Identification and fit assessment of the partner".
+- `tech:journey/research-partnership`, stage 2, "Alignment with strategic partnerships" (not taken through phase 5 for this capability's side).
+
+## Specification
+
+[`../specifications/strategic-partnership-planning.feature`](../specifications/strategic-partnership-planning.feature)
+
+## Contract
+
+[`../contracts/strategic-partnership-planning.md`](../contracts/strategic-partnership-planning.md) (draft)
+
+## Open questions
+
+1. Where the decision to pursue or decline a partnership sits: the Management Team's consensus (the rule), or the CEO, who is the accountable role in the graph. The list of decisions that belong to the CEO or the CTO names only the outcome of a complaint (Management domain map, open question 6, tabled). For the steward: it changes the specification's outcome.
+2. Whether a research partnership with a university or the research community counts as a strategic partnership needing the Management Team's agreement (gap, `tech:journey/research-partnership` stage 2; raised by the Technical Team's Experimentation & Innovation agent). For the steward: it changes that journey's stages.
+3. No context-map row carries a potential partner from a Product Team, the Business Support or Technical Team, or Existing investor relations into Strategy, or a partner from Strategy to Compliance (screening), Enterprise risk or Business Support's Contract support. Reported as hand-overs with no row.
+4. What "blocked" in screening means for the plan, and whether negotiation may start while a match awaits Compliance's decision (also open in the screening entry).
+5. Whether a partnership agreement is a contract "above a team's delegated limit" (no team limit applies to a corporate contract; open in the above-limit signature entry, question 5), and whether the board approves a partnership.
+6. What a partnership plan holds, and whether "alliances and joint plans" with partners feed Strategic theme setting as an input (the theme-setting contract takes them from the external party, "when there is any").
+7. Personal data: a partner's profile may name contact persons, owners or representatives. Where that is held, for how long, and under which privacy rules is not recorded. Needs agreement from `bss-data-management-security`.
+8. Outside evidence is missing: whether US federal or state antitrust or competition rules, and Canada's, bear on alliances between competitors, and on what may be shared with a partner. No law is stated here.

@@ -1,0 +1,107 @@
+---
+id: pt:catalog/capability/product-retirement-execution
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/product-retirement-execution]
+sources:
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/domain-map.md (Product Evolution, Product succession & continuity; "What the team decides, and what is reserved"; Decisions from review, product retirement, customer off-boarding, legal holds and the retention schedule)
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team
+  - mgmt:catalog/contract/product-succession-and-retirement
+  - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - mgmt:rag/organizational-operating-model
+---
+
+# Product retirement execution
+
+Carrying out a retirement the Management Team has decided: giving customers notice, returning or deleting their data, ending contracts and switching the product off.
+
+In the journey *Ending and transfer of contracts on product retirement, sale or spin-off* (stage 6, Carrying out of the retirement or transfer) it is where the notices and terminations Business Support has prepared, and that have been signed where a signature is needed, are carried out for a product that is retired. For a product that is sold, spun off or transferred, the same stage uses Product handover instead.
+
+## Where it sits
+
+Subdomain **Product succession & continuity**, in the Product Team's **Product Evolution** domain (Product Team domain map, Decisions from review, "Who carries out a product retirement ...?"). The subdomain says where the responsibility sits; it does not act.
+
+The graph relates the capability to: Product portfolio management (Management Team; "the retirement decision"), Customer success & accounts ("notice to customers and off-boarding of each customer through the account relationship"), Sales & customer contracts ("source of the signed contracts to be ended"), DevOps ("return or deletion of production data and switch-off of the product"), Pricing & subscriptions ("ending of the product's plans and subscriptions") and Records management & retention (Business Support Team; "source of the data rules for returning or deleting customer data").
+
+No context-map row touches it. The row that carries succession decisions into the Product Team ends in New product & ontology proposals, and the rows that carry the off-boarding process and the data rules from Business Support end in Customer success & accounts. See Open questions, 1.
+
+## Roles
+
+All candidates from the graph; none is agreed.
+
+- **Accountable:** Retirement coordinator (`pt:role/retirement-coordinator`).
+- **Contributing:** Team purchasing coordinator (`pt:role/team-purchasing-coordinator`; ending of the team's vendor arrangements at switch-off); Site reliability engineer (`pt:role/site-reliability-engineer`; operational support for data return or deletion and switch-off).
+- **In the journeys, from other roles:** Portfolio steward (`mgmt:role/portfolio-steward`; the decision and the report of completion); Work coordinator (`pt:role/work-coordinator`; planning); Customer success partner (`pt:role/customer-success-partner`; notice and off-boarding); Delivery engineer (`pt:role/delivery-engineer`; switch-off); Contract counsel (`bss:role/contract-counsel`; the prepared notices and terminations); Records manager (`bss:role/records-manager`; keeping or disposal of records).
+
+## How it is done
+
+Candidate, from the graph: mode **AI-assisted**, with a deterministic secondary mode; provider **in-house**. Reason given there: "Customer notice and ending contracts need an accountable person; data return, deletion and switch-off can run as scripted steps."
+
+## Starts when
+
+The Management Team decides to retire the product (trigger of `pt:journey/product-retirement`; `mgmt:journey/product-succession-or-retirement`, stage 4, after the decision at stage 2). In `bss:journey/contract-ending-on-product-retirement-or-sale` it follows the preparation and signature of the notices and terminations (stages 3 to 5).
+
+## Ends when
+
+"Customers are off-boarded, contracts and vendors are ended, records are kept or disposed of by the rules, and the product is switched off" (outcome of `pt:journey/product-retirement`), and completion is reported to the Management Team (stage 9), which closes the product in the portfolio (`mgmt:journey/product-succession-or-retirement`, stage 6). No row carries the report (Open questions, 1).
+
+## Exceptions
+
+Settled by a recorded decision or by the sources:
+
+- **No retirement decided by the Management Team.** Nothing is carried out. Product portfolio management decides the retirement; the team carries it out and does not decide it ([policy](../../../management/knowledge-catalog/policies/product-succession-and-retirement-reserved-to-the-management-team.md), points 1 to 3). Abandoning a product without approval is reserved outside the team (Product Team domain map, "What the team decides, and what is reserved").
+- **Customer data to be deleted is under a legal hold, or the retention schedule says it is kept.** It is not deleted. Legal holds and the retention schedule reach everything Durion holds, including customer data inside a product; Records management & retention sets the rules and whoever holds the record carries them out ([policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md); Product Team domain map, Decisions from review).
+- **A termination or other contract document needs a signature above the delegated limit.** It is signed by the Management Team, not here ([policy](../../../management/knowledge-catalog/policies/contracts-above-delegated-limits-signed-in-governance.md)).
+- **Employment is to end, a member is to move, or intellectual property is to be assigned with the retirement.** None is done here ([only the Management Team ends employment](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md); [IP assignment is reserved](../../../management/knowledge-catalog/policies/ip-assignment-reserved-to-the-management-team.md)).
+- **The product is sold, spun off or transferred, not retired.** Not this capability: Product handover is used (stage 6 of the Business Support journey names both; the graph's description covers a retirement only).
+- **Customer notice or the ending of a contract.** An accountable person gives the notice and ends the contract; no AI agent does either by itself (the graph's reason for the mode; candidate).
+
+Not settled; each is an open question:
+
+- What a customer notice must hold and when it must be given (gap on stage 3 of `pt:journey/product-retirement`).
+- Which parts of the retirement are done here and which in Customer off-boarding, Customer environment closure, the ending of subscriptions, Team vendor exit planning and Production infrastructure operation.
+- A customer who does not answer, or who disputes the ending of the contract.
+- What happens to the team and its members afterwards (gap on stage 9 of `pt:journey/product-retirement`; gap on stage 5 of `mgmt:journey/product-succession-or-retirement`).
+- Telling the shared model registry that the governing team is gone (gap on stage 1 of `tech:journey/shared-model-governance-handover`).
+- A retirement decision that is changed or withdrawn after execution has begun.
+
+## Rules it depends on
+
+- [The succession, transfer and retirement of a product are reserved to the Management Team](../../../management/knowledge-catalog/policies/product-succession-and-retirement-reserved-to-the-management-team.md) (Management Team, draft): point 2 is the decision that the Product Team carries a retirement out, in Product succession & continuity.
+- [The retention schedule and legal holds reach everything](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support Team, draft).
+- [Contracts above delegated limits are signed in Governance](../../../management/knowledge-catalog/policies/contracts-above-delegated-limits-signed-in-governance.md) (Management Team, draft).
+- [The team keeps its customer contract register](../policies/team-keeps-its-customer-contract-register.md) (Product Team, draft): the contracts to be ended are read from it.
+- [Only the Management Team ends employment](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md) (Management Team, draft).
+- [IP assignment is reserved to the Management Team](../../../management/knowledge-catalog/policies/ip-assignment-reserved-to-the-management-team.md) (Management Team, draft).
+- The decision that customer off-boarding is carried out in Customer success & accounts, with DevOps closing the customer's environment and Pricing & subscriptions ending the subscription (Product Team domain map, Decisions from review). No catalog entry states it yet.
+
+## Used by
+
+- `bss:journey/contract-ending-on-product-retirement-or-sale`, "Ending and transfer of contracts on product retirement, sale or spin-off", stage 6, Carrying out of the retirement or transfer.
+- Other journeys in the graphs, not taken through phase 5 for this capability: `pt:journey/product-retirement` (stages 2, 3 and 7), `mgmt:journey/product-succession-or-retirement` (4), `mgmt:journey/product-financial-wind-down` (2), `bss:journey/subscription-end-data-disposition` (4), `tech:journey/shared-model-governance-handover` (1).
+
+## Specification
+
+[`../specifications/product-retirement-execution.feature`](../specifications/product-retirement-execution.feature)
+
+## Contract
+
+[`../contracts/product-retirement-execution.md`](../contracts/product-retirement-execution.md) (draft)
+
+## Open questions
+
+1. **No agreed message carries the retirement.** No context-map row carries the retirement decision to Product succession & continuity (the row "proposals ⇄ venture, succession & failure decisions" ends in New product & ontology proposals), the prepared notices and terminations from Contract support, the data rules from Records management & retention (the row ends in Customer success & accounts), the end of billing to Revenue collection & billing operations, or the report of completion to Product portfolio management. Inside the team, no row links Product succession & continuity with Customer success & accounts, Sales & customer contracts, Pricing & subscriptions or DevOps.
+2. **Coordinating or doing.** The graph's description says the capability gives notice, returns or deletes data, ends contracts and switches off. The decision on off-boarding puts each customer's off-boarding in Customer success & accounts, the closing of the environment in DevOps and the ending of the subscription in Pricing & subscriptions, and `pt:journey/product-retirement` uses separate capabilities for those (stages 4, 5 and 7). Whether this capability does the steps or plans them, has them done where they sit and records them is not recorded.
+3. **Customer notice.** What it must hold, how long before the product ends it must be given, and by which channel are not defined; they depend on the contracts and on where the customers are. No legal point is stated here: no source in the RAG covers what US federal or state law (states not listed) or Canadian federal or provincial law requires on ending a subscription service or on notice to consumers or business customers.
+4. **Return or deletion of customer data.** Which data is returned, kept or deleted comes from the data rules; the rules themselves, the form of a return, the time allowed and the evidence kept are not recorded here. No legal point is stated: no source in the RAG covers US federal or state (states not listed) or Canadian privacy law on deletion or return of personal data at the end of a service.
+5. **What "complete" means and who confirms it.** The parts are named by the graph's description; whether the Retirement coordinator's confirmation is enough, or the team agrees completion by consensus, and what the Portfolio steward is given, are not recorded.
+6. **The team after retirement.** Where the members go next and what becomes of the team's records, TMLUs, budget and profit participation is not decided (journey gaps; Management policy, open question 3).
+7. **A changed or withdrawn decision** after notice has been given is not covered by any source.
+8. **Role question, parked:** who holds the Retirement coordinator role, and whether it exists outside a retirement, is a role question for the Management domain map's open questions.

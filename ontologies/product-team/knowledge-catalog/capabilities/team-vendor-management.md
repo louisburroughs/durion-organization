@@ -1,0 +1,120 @@
+---
+id: pt:catalog/capability/team-vendor-management
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/team-vendor-management]
+sources:
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - mgmt:catalog/policy/corporate-buying-sits-in-procurement
+  - bss:catalog/policy/procurement-advice-is-advisory
+  - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
+---
+
+# Team vendor management
+
+Managing the team's own vendors and outside service providers, including their performance and renewals. In the journey "Contract from request to signature" it is where the signed contract with an outside service provider is filed, and from where the provider is a team vendor.
+
+This is a candidate capability (`props.status: candidate` in the graph). Nothing in this entry is agreed until its steward approves it.
+
+## Where it sits
+
+Subdomain **Purchasing & outside services**, in the Product Team's **Finance** domain (`pt:subdomain/purchasing-outside-services`). The domain map: "Buying for the product and managing the team's own vendors within its limits, with Business Support's sourcing and vendor advice. The Management Team's Payables pays."
+
+The graph relates the capability to two Business Support subdomains:
+
+- **Vendor management** (Procurement & Vendors advice): vendor-management advice, over the context-map row "Purchasing & outside services | sourcing and vendor advice | Into the Product Team".
+- **Records management & retention**: the retention and legal-hold rules the team's vendor and purchase records follow. No context-map row carries the rules to this subdomain; the reach is a recorded decision (domain map, Decisions from review, "How far do legal holds and the retention schedule reach?").
+
+The vendors themselves are external parties ("Outside service providers | Purchasing & outside services | services within limits | Two-way"), met through an anti-corruption layer.
+
+*Proposed:* this entry calls what the capability keeps the **team vendor record**: the team's own record of its vendors and of the signed contracts with them. The name is shape only; no source names the record.
+
+## Roles
+
+Candidates from the graph. None is agreed.
+
+- **Accountable:** Team purchasing coordinator (`pt:role/team-purchasing-coordinator`).
+- **Contributing:** none in the graph.
+- **In "Contract from request to signature", stage 8:** Team purchasing coordinator, beside the Account executive (customer contracts) and the Corporate buyer (Management Team; shared vendors).
+
+## How it is done
+
+Candidate, from the graph:
+
+- **Mode:** AI-led and human-approved, with AI-assisted as the secondary mode.
+- **Provider:** in-house.
+- **Reason given in the graph:** "AI can track performance and renewal dates and recommend action; renewals and vendor relationships need a person's decision."
+
+## Starts when
+
+- A contract with an outside service provider has been signed and is to be filed (`bss:journey/contract-request-to-signature`, stage 8; `pt:journey/outside-service-contracting`, stage 5).
+- A vendor contract approaches renewal, or a periodic vendor review is due (Product Team journey map, "Reviewing and renewing a team vendor").
+- A vendor does not deliver what was agreed (journey "Resolving a dispute with a team vendor"), or the team's vendor contracts are to be inventoried, retrieved or transferred (Business Support and Product Team journeys).
+
+## Ends when
+
+- For the filing: the signed contract is recorded in the team vendor record, on the Team purchasing coordinator's approval, and the provider is a team vendor (outcome of `pt:journey/outside-service-contracting`: "A signed contract with the provider is in place and recorded, and the provider is a team vendor").
+- For a review or renewal: the outcome is not specified here. Whether the decision to renew, renegotiate or exit is the accountable role's or the team's by consensus is open (question 2).
+- A vendor relationship ends when the vendor is exited; the records are then kept for as long as the retention schedule says.
+
+## Exceptions
+
+- **The contract is not signed.** Agreed terms and drafts bind nobody ([Business Support's signature policy](../../../business-support/knowledge-catalog/policies/contract-signature-by-delegated-authority-or-the-management-team.md), point 1); an unsigned contract is not filed as a vendor contract.
+- **The vendor is one every product depends on.** Its contract and the relationship sit in Procurement (Management Team); it is not a team vendor ([`corporate-buying-sits-in-procurement`](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md); context-map row "Contracts with vendors every product depends on"; `bss:catalog/contract/contract-drafting`, guarantee 5).
+- **Advice differs from the team's view.** Vendor advice is advice; the team decides ([`procurement-advice-is-advisory`](../../../business-support/knowledge-catalog/policies/procurement-advice-is-advisory.md)).
+- **A legal hold covers the records.** They are kept while it applies; the team carries the hold out ([`retention-schedule-and-legal-holds-reach-everything`](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)).
+- **The drafted entry is not approved.** It does not stand (graph mode; candidate).
+
+## Rules it depends on
+
+- [Buying for the corporation sits in Procurement](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md) (`mgmt`, policy), point 2: Product Teams manage their own vendors within their limits, with Business Support's advice.
+- [Procurement advice is advisory: the team buys](../../../business-support/knowledge-catalog/policies/procurement-advice-is-advisory.md) (`bss`, policy).
+- [The retention schedule and legal holds reach everything Durion holds](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (`bss`, policy).
+- [Contract signature by delegated authority or the Management Team](../../../business-support/knowledge-catalog/policies/contract-signature-by-delegated-authority-or-the-management-team.md) (`bss`, policy): only a signed contract is filed.
+
+Recorded statement with no Product Team rule entry: "Who places a team's orders and manages its vendors? The Product Team itself, within its limits, with Business Support's advice. The Management Team's Payables pays." (domain map, Decisions from review).
+
+No legal point is stated: how long a contract must be kept (US federal, the states involved, or Canada) is for the retention schedule, and no period for vendor records is recorded.
+
+## Used by
+
+Product Team journeys (journey map):
+
+| Journey | Stage |
+| --- | --- |
+| `pt:journey/outside-service-contracting`, Contracting an outside service provider | 5, Recording of the contract and the vendor |
+| Reviewing and renewing a team vendor | 1, Assessment of vendor performance |
+| Resolving a dispute with a team vendor | 1 and 4 |
+| Transferring a product | 4, Transfer of contracts and vendors |
+
+Other teams' journeys:
+
+| Journey | Stage |
+| --- | --- |
+| `bss:journey/contract-request-to-signature`, Contract from request to signature | 8, Filing of the signed contract |
+| Business Support journeys on contract questions, renewals, retirement inventories, vendor selection, performance review, renewal and exit advice, vendor security | the stage at which the team's vendor record is read or the team decides |
+| Management journeys on supplier failure and on collecting team purchases | 1 |
+
+## Specification
+
+[`../specifications/team-vendor-management.feature`](../specifications/team-vendor-management.feature)
+
+## Contract
+
+[`../contracts/team-vendor-management.md`](../contracts/team-vendor-management.md) (draft)
+
+## Open questions
+
+1. **How the signed contract reaches Purchasing & outside services.** No context-map row carries a signed vendor contract from Contract support or from Governance to this subdomain. Needs agreement from `bss-legal` and `mgmt-strategy-governance`.
+2. **Who decides a renewal, a renegotiation or an exit**: the accountable role (graph mode reason: "a person's decision") or the team by consensus (the journey "Reviewing and renewing a team vendor", stage 3, uses Consensus decision-making). For the steward.
+3. **Where the signed copy is kept.** Stage 8 lists this capability beside Corporate records keeping (Management Team). Whether the team keeps the signed contract, a copy, or only a reference to it is not recorded. Needs agreement from `mgmt-strategy-governance`.
+4. **What a performance review tests, and how often**, is not recorded; Business Support publishes review guidance, which is advice.
+5. **The retention period for vendor and purchase records** is not recorded.
+6. **Personal data.** A vendor's contact or signatory, or a vendor who is a person, makes the record personal data. Which facts are held is not recorded.
+7. **Whether a renewal is a new contract** for the delegated limits (open in Business Support's signature policy, question 4).

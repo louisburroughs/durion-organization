@@ -1,0 +1,153 @@
+# Tool design for the capability "Profit share allocation". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/profit-share-allocation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the split is the team's consensus decision. No operation here
+# decides it, pays a bonus or commits a fund; an AI agent only models options.
+
+id: "pt:tools/operations/profit-share-allocation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/profit-share-allocation"
+contract: "pt:catalog/contract/profit-share-allocation"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+
+operations:
+  - id: "pt:operation/profit-share-allocation/propose-split"
+    purpose: "Draft a proposed split of the period's profit participation between marketing, bonuses and R&D, with the options modelled."
+    kind: command
+    when_to_use: >-
+      Use it when Business Support has calculated the team's profit
+      participation for the period and the team is to decide the split.
+    when_not_to_use: >-
+      A proposal is not the allocation. Do not use it to set the bonus
+      structure, to calculate a member's bonus or to commit a fund to a use.
+    inputs:
+      - fact: "The calculated profit participation for the period, with the explanation of the team P&L"
+        from: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+        required: always
+        note: "No cross-domain contract exists yet for this row (contract open question 6)."
+      - fact: "Budget and P&L context for the options"
+        from: "pt:role/team-finance-steward"
+        personal_data: false
+        required: open
+        note: ""
+      - fact: "Proposals for the marketing share"
+        from: "pt:role/product-marketer"
+        personal_data: false
+        required: open
+        note: "No context-map row carries a proposal into this subdomain."
+    outputs:
+      - fact: "The proposed split, with the options modelled"
+        to: "pt:role/profit-participation-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 5]
+    errors:
+      - "pt.not-ready.profit-participation-not-calculated"
+      - "pt.undecided.profit-share-split-without-distributable-profit"
+      - "pt.undecided.profit-share-use-or-remainder-undefined"
+    permission: "pt:permission/profit-share-allocation/propose-split"
+    callers:
+      roles:
+        - "pt:role/profit-participation-steward"
+        - "pt:role/team-finance-steward"
+        - "pt:role/product-marketer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 and 3: a nil share or a loss, other uses and what is left unallocated."
+
+  - id: "pt:operation/profit-share-allocation/record-agreed-split"
+    purpose: "Record the split of the profit share that the team has agreed by consensus."
+    kind: command
+    when_to_use: >-
+      Use it once the Product Team has reached consensus on the split for the
+      period.
+    when_not_to_use: >-
+      Never on a vote, a tie-breaker, a proposal or a decision from outside the
+      team. It pays nobody and commits no fund.
+    inputs:
+      - fact: "The proposed split"
+        from: "pt:subdomain/profit-participation-allocation"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the Product Team has agreed the split by consensus"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "No context-map row carries it (contract open question 4)."
+    outputs:
+      - fact: "The agreed split: the portions for marketing, bonuses and R&D"
+        to: "pt:subdomain/profit-participation-allocation"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "pt.not-ready.profit-participation-not-calculated"
+      - "pt.declined.consensus-not-reached"
+      - "pt.declined.vote-or-tie-breaker"
+      - "pt.not-permitted.profit-share-allocated-outside-the-team"
+      - "pt.not-found.profit-share-split-not-found"
+      - "pt.undecided.profit-share-split-revision"
+      - "pt.undecided.personal-stake-in-decision"
+    permission: "pt:permission/profit-share-allocation/record-agreed-split"
+    callers:
+      roles:
+        - "pt:role/profit-participation-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 4 and 5: whether the split is a consensus decision is for the steward; where the agreed split is kept; and how an agreed split is changed."
+
+  - id: "pt:operation/profit-share-allocation/read-split"
+    purpose: "Read the team's split of its profit share for a period, and whether it is agreed."
+    kind: query
+    when_to_use: >-
+      Use it to learn the bonus portion before bonus allocations are
+      calculated, or the marketing and R&D portions before funds are committed.
+    when_not_to_use: >-
+      It changes nothing. A proposed split is not returned as the allocation.
+      It shows no member's bonus.
+    inputs:
+      - fact: "The team and the period asked about"
+        from: "pt:subdomain/profit-participation-allocation"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The split and its portions, and whether the team has agreed it"
+        to: "pt:subdomain/profit-participation-allocation"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.profit-share-split-not-found"
+      - "pt.not-ready.profit-share-split-not-agreed"
+    permission: "pt:permission/profit-share-allocation/read-split"
+    callers:
+      roles:
+        - "pt:role/profit-participation-steward"
+        - "pt:role/team-finance-steward"
+        - "pt:role/product-marketer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: nothing leaves the subdomain from this capability. The funds and the bonus allocations cross from Marketing fund allocation, R&D fund allocation and Bonus structure design."
+  - "The calculated profit participation is named as an input fact; Business Support's cross-domain contract for it does not exist yet (contract open question 6)."
+  - "A builder cannot fix the recording of the agreed split until it is decided whether it is kept here, in the team decision record, or both (contract open question 4)."

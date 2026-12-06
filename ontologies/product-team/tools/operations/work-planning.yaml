@@ -1,0 +1,188 @@
+# Tool design for the capability "Work planning". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/work-planning, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the team manages its own projects and there is no project
+# manager role above it. No operation here changes the roadmap, a TMLU or an
+# allocation, matches work to a member, decides a retirement or carries out a
+# step of one. The mode is ai-led-human-approved: a drafted plan is the team's
+# planned work only once it is approved.
+
+id: "pt:tools/operations/work-planning"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/work-planning"
+contract: "pt:catalog/contract/work-planning"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team work planning application."
+
+operations:
+  - id: "pt:operation/work-planning/read-planned-work"
+    purpose: "Read the team's planned work."
+    kind: query
+    when_to_use: >-
+      Use it to see the work the team has planned for itself, for matching it to members' commitments,
+      tracking progress, building to it, or preparing a new plan. In a retirement, use it to see the
+      steps of the retirement as planned work.
+    when_not_to_use: >-
+      It changes nothing. A draft that is not approved is not returned as planned work. It does not say
+      which member does the work (that is a commitment match) and shows nothing of a TMLU.
+    inputs:
+      - fact: "The work already planned"
+        from: "pt:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The work the team has planned for itself"
+        to: "pt:subdomain/project-management"
+        personal_data: false
+      - fact: "The work the team has planned for itself"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+      - fact: "The steps of the retirement as planned work"
+        to: "pt:role/retirement-coordinator"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 6]
+    errors:
+      - "pt.not-found.planned-work-not-found"
+      - "pt.not-ready.work-plan-not-approved"
+      - "pt.undecided.planned-work-handover-not-agreed"
+    permission: "pt:permission/work-planning/read-planned-work"
+    callers:
+      roles:
+        - "pt:role/work-coordinator"
+        - "pt:role/product-engineer"
+        - "pt:role/retirement-coordinator"
+        - "pt:role/roadmap-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries planned retirement work to the Retirement coordinator or beyond Product engineering (contract open question 2)."
+
+  - id: "pt:operation/work-planning/propose-work-plan"
+    purpose: "Draft a work plan from roadmap items, or from the steps of a decided retirement, and put it forward for approval."
+    kind: command
+    when_to_use: >-
+      Use it when agreed roadmap items have been handed on for planning, or when the Management Team
+      has decided to retire the product and the retirement plan has been passed on. The draft is not
+      the team's planned work until it is approved.
+    when_not_to_use: >-
+      Never to plan retirement work for a retirement that is not decided, and never to change the
+      agreed roadmap, a TMLU or an allocation or to match work to a member. It carries out no step of a
+      retirement. Where work competes in scope, time or capacity, use Trade-off reporting.
+    inputs:
+      - fact: "Which agreed roadmap items are handed on for planning"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: conditional
+        note: "When the roadmap starts the planning."
+      - fact: "The steps of a decided retirement, the contracts to be ended and the data to be returned, kept or deleted"
+        from: "pt:role/retirement-coordinator"
+        personal_data: false
+        required: conditional
+        note: "When a retirement starts the planning. No context-map row carries it (contract open question 2)."
+      - fact: "The work already planned"
+        from: "pt:subdomain/project-management"
+        personal_data: false
+        required: conditional
+        note: "When replanning. What happens to it when a retirement is planned is open (contract open question 4)."
+    outputs:
+      - fact: "The work proposed to be planned, not yet approved"
+        to: "pt:role/work-coordinator"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 4, 5, 6]
+    errors:
+      - "pt.not-ready.nothing-to-plan-from"
+      - "pt.not-ready.product-retirement-not-decided"
+      - "pt.declined.planning-changes-no-roadmap-or-commitment"
+      - "pt.undecided.retirement-work-against-roadmap"
+      - "pt.undecided.retirement-decision-changed"
+    permission: "pt:permission/work-planning/propose-work-plan"
+    callers:
+      roles:
+        - "pt:role/work-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/work-coordinator"
+      moment: before_effect
+      what_is_approved: "The drafted work plan, before the work in it becomes the team's planned work."
+    open: true
+    open_note: "Whether work that is not a roadmap item is planned the same way, and what happens to roadmap work when a retirement is planned, are open (contract open questions 1 and 4)."
+
+  - id: "pt:operation/work-planning/approve-work-plan"
+    purpose: "Approve a drafted work plan, so that the work in it becomes the team's planned work."
+    kind: command
+    when_to_use: >-
+      Use it when the members have approved the drafted plan and a person holding the Work coordinator
+      role records that for the team.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves the plan only: it changes no roadmap, TMLU or
+      allocation, matches no work to a member, and is not a consensus decision on a trade-off.
+    inputs:
+      - fact: "The work proposed to be planned, not yet approved"
+        from: "pt:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the drafted plan is approved, or is not"
+        from: "pt:role/work-coordinator"
+        personal_data: false
+        required: always
+        note: "For the members. How the members approve is open (contract open question 3)."
+    outputs:
+      - fact: "The work the team has planned for itself"
+        to: "pt:subdomain/project-management"
+        personal_data: false
+      - fact: "The work the team has planned for itself"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+      - fact: "The steps of the retirement as planned work"
+        to: "pt:role/retirement-coordinator"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "pt.not-found.work-plan-draft-not-found"
+      - "pt.declined.work-plan-not-accepted"
+      - "pt.undecided.work-plan-approval-by-members"
+    permission: "pt:permission/work-planning/approve-work-plan"
+    callers:
+      roles:
+        - "pt:role/work-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/work-coordinator"
+      moment: before_effect
+      what_is_approved: "That the drafted plan becomes the team's planned work."
+    open: true
+    open_note: "The graph says the members approve each plan; whether that is a consensus decision, each member's own approval or the accountable role's is open (contract open question 3)."
+
+events:
+  - id: "pt:event/work-planning/planned-work"
+    direction: emits
+    fact: "The work the team has planned for itself, from an approved plan"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/project-management-to-product-engineering-planned-work"
+    counterpart: "pt:subdomain/product-engineering"
+    operation: "pt:operation/work-planning/approve-work-plan"
+
+open_questions:
+  - "No event carries the retirement plan in or the planned retirement work out to Product succession & continuity: no context-map row or cross-domain contract links it with Project management (contract open question 2); both are named as facts only."
+  - "The row 'roadmap items' has no cross-domain contract yet; its owner is Product roadmap & improvement, so the roadmap items are named as an input fact."
+  - "The graph has no role id for a team member as such, so 'members approve each plan' cannot be expressed in callers.roles or approver_role; the Work coordinator stands in, as a proposal."
+  - "No operation records what follows when a plan is not approved: it is not recorded (contract open question 3)."
+  - "Planned work is flagged as not personal data on the proposal that it names work and not a member; no review by Data Management & Security has been done."

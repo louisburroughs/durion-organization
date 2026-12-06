@@ -1,0 +1,88 @@
+---
+id: tech:catalog/contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: tech:subdomain/consensus-decisions-escalation
+  to: mgmt:subdomain/governance
+  carries: Hiring decisions escalated when consensus is still not reached after facilitation
+  maps: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
+graph_nodes: [tech:subdomain/consensus-decisions-escalation, mgmt:subdomain/governance]
+sources: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, tech:catalog/capability/escalation-to-management, tech:catalog/specification/escalation-to-management, tech:catalog/contract/escalation-to-management, mgmt:catalog/contract/common-consensus-decision-making]
+---
+
+# Consensus decisions & escalation to Governance, hiring decisions escalated: cross-domain contract
+
+Promises Governance (Management Team) that a hiring decision of the Technical Team reaches it only when consensus is still not reached after Business Support's consensus facilitation; and promises the team that what comes back is direction, not its decision.
+
+## Context-map link realized
+
+- Technical Team context map, section 4, Management Team: "Consensus decisions & escalation | Hiring decisions escalated when consensus is still not reached after facilitation | Out to the team" (`ontologies/technical/domain-models/context-map.md`).
+- Management Team context map, Technical Team: "Technical Team | Governance | The Technical Team's own hiring decisions escalated when consensus is still not reached after facilitation | Into the Management Team" (`ontologies/management/domain-models/context-map.md`).
+
+The two maps word it nearly the same: the Management map adds "The Technical Team's own". The Management map has a like row for the Business Support Team, and for Product Teams "escalated deadlocks in" on a two-way row; this contract covers the Technical Team's row only. Both rows run one way, from the team to the Management Team (open question 1).
+
+## Owner
+
+Consensus decisions & escalation (Technical Team, Team Management) owns what is exposed: the hiring decision as the team escalates it. Governance (Management Team) receives it and owns its resolution ("resolving escalated deadlocks", Management domain map). (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| The escalated hiring decision | That the Technical Team has not reached consensus on a hiring decision (to open a vacancy, or to select a candidate), and which of the two it is. What else it holds is Open (open question 2) | Open: a selection concerns candidates, whose records are held in the team's Membership & hiring | Once the team's members judge that consensus has failed and Business Support's consensus facilitation has been tried |
+| That consensus facilitation has been tried | That Business Support's consensus facilitation was tried and consensus is still not reached | no | With the escalated hiring decision |
+
+## Required
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+| The outcome of the escalation | Direction to the team on the hiring decision. No context-map row carries it back (open question 1) | Open | Before the team returns to its own consensus on the matter |
+
+## Permitted interactions
+
+This is an **agreed message** from the team to the Management Team, on the team's own initiative. It is not an approval gate: the Management Team approves no vacancy and no selection through it.
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| Consensus decisions & escalation (Technical Team) | Escalate a hiring decision on which consensus is still not reached after facilitation; take the direction back to the team's own consensus | Escalate a hiring decision before consensus facilitation has been tried; treat the outcome as the team's decision, open a vacancy on it or hand anybody over for employment on it (Management domain map, Decisions from review, 5 December 2026) |
+| Governance (Management Team) | Resolve the escalated deadlock by giving direction to the team | Make the team's decision to open the vacancy or its selection: the outcome "only returns the matter to the team" (same decision) |
+
+The Management Team learns which earlier steps have been taken from Business Support, never the content of coaching (Business Support domain map, Decisions from review, "What is shared on escalation?"); that is a separate link, not this one.
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| Hiring decision | Management Team | Proposed term; not yet in a glossary. The decision's wording: "a hiring decision (to open the vacancy, or to select a candidate)" |
+| Escalation (to the Management Team) | Technical Team | Proposed term; not yet in a glossary |
+| Consensus facilitation | Business Support Team | Proposed term; not yet in a glossary. The service of `bss:capability/consensus-facilitation` |
+| Direction (outcome of an escalation) | Management Team | Proposed term; not yet in a glossary. The decision's wording: "The escalation gives direction" |
+
+## Error behaviour
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| A hiring decision is to be escalated and consensus facilitation has not been tried | `tech.not-ready.consensus-facilitation-not-tried` | Nothing; nothing is escalated |
+| The team's members have not judged that consensus has failed | `tech.not-ready.failed-consensus-not-judged-by-members` | Nothing; nothing is escalated |
+| The outcome is to be used as the team's decision | `tech.declined.escalation-outcome-not-the-teams-decision` | Nothing; the team returns to its own consensus |
+| The team reaches consensus after escalating | `tech.withdrawn.escalated-issue-resolved-in-team` | Open: the handling is not recorded (open question 4) |
+
+## Links
+
+- Capability contracts on each side: [`escalation-to-management.md`](escalation-to-management.md); Management Team side: `mgmt:capability/escalated-deadlock-resolution` has no contract yet.
+- Specifications: [`../specifications/escalation-to-management.feature`](../specifications/escalation-to-management.feature)
+- Rules: [Consensus decision-making (common)](../../../management/knowledge-catalog/contracts/common-consensus-decision-making.md), guarantee 8.
+- Decisions: Technical domain map, Decisions from review, "Where does a hiring decision go when the team cannot reach consensus on it?" (5 December 2026); Management domain map, Decisions from review, the two rows of 5 December 2026 on the route and on what the outcome yields.
+
+## Open questions
+
+1. No context-map row carries the outcome back to the team: both maps show the link one way. The "Required" row rests on the decision of 5 December 2026 only.
+2. What an escalated hiring decision holds, and whether anything about a candidate crosses. Not recorded.
+3. Which Management role receives and resolves it (`tech:journey/unresolved-issue-escalation`, stage 3, gap).
+4. What happens when the team reaches consensus after escalating, and when it still cannot after the matter is returned.
+5. Whether the rows of the three teams (Product Team, Business Support, Technical) should be one contract written once. The other rows have no contract yet.
+6. Whether the escalation of matters that are not hiring decisions gets a row and a contract of its own, or this row is widened.

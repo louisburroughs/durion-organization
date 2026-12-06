@@ -1,0 +1,54 @@
+# id: tech:catalog/specification/shared-vendor-selection
+# status: draft
+# steward: TBD
+# capability: tech:capability/shared-vendor-selection
+# sources: ontologies/technical/domain-models/domain-map.md (Component sourcing (build or buy); Decisions from
+#          review, "Does the Technical Team run a mandatory cross-team change, hold a shared vendor's contract,
+#          or operate a product whose team cannot?"),
+#          ontologies/management/domain-models/domain-map.md (Decisions from review, "Who holds the contract and
+#          owns the relationship with a vendor every product depends on, such as the billing provider?"),
+#          ontologies/technical/domain-models/context-map.md (Management Team, "Selection of vendors every
+#          product depends on"),
+#          ontologies/technical/domain-models/journey-map.md (Reselecting the vendor for a shared component)
+# rules: tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement,
+#        mgmt:catalog/policy/corporate-buying-sits-in-procurement
+# Not covered, because undecided: what makes a vendor one every product depends on; who besides the
+# Sourcing analyst must agree a selection; what follows when a selected vendor fails a later check or cannot
+# be contracted; who decides that a vendor must be replaced; what a Product Team contracting its own outside
+# service provider is told about selected vendors (pt:journey/outside-service-contracting, stage 1).
+# See Open questions in capabilities/shared-vendor-selection.md.
+Feature: Shared vendor selection
+
+  Scenario: The vendor for a component every product depends on is selected and the choice handed over for contracting
+    Given products need a component every product depends on
+    And the requirements the vendor must meet are stated
+    When the Sourcing analyst decides which vendor every product is to depend on
+    Then the shared vendor selection is recorded in Component sourcing
+    And the choice is handed over to Procurement for contracting
+    And the Component maintainer can state the integration requirements for the selected vendor's service
+
+  Scenario: Analysis of vendors is not a selection until the Sourcing analyst has decided
+    Given an analysis of candidate vendors has been prepared with AI
+    When the Sourcing analyst has not decided
+    Then no vendor is selected
+    And nothing is handed over for contracting
+
+  Scenario: Selecting a vendor holds no contract and runs no change
+    Given a shared vendor selection has been handed over for contracting
+    When the contract with the vendor is drafted, signed and held
+    Then the contract is held and the relationship owned in Procurement
+    And the Technical Team holds no contract with the vendor and has drafted and signed none
+    And a mandatory change that follows from the choice is tracked by the Management Team
+
+  Scenario: A replacement vendor is selected when the vendor of a shared component must be replaced
+    Given it is recognised that the vendor of a component every product depends on must be replaced
+    When the Sourcing analyst decides on the replacement vendor
+    Then the reselection is recorded in Component sourcing
+    And the choice is handed over to Procurement for contracting
+    And the contract with the earlier vendor stays held in Procurement until it is closed there
+
+  Scenario: A Product Team's own outside service provider is not selected here
+    Given a Product Team engages an outside service provider for its own product
+    When shared vendor selection is asked to choose that provider
+    Then no vendor is selected in Component sourcing
+    And the Product Team selects and manages its own vendor within its limits

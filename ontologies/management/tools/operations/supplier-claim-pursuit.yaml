@@ -1,0 +1,205 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/supplier-claim-pursuit.
+id: "mgmt:tools/operations/supplier-claim-pursuit"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/supplier-claim-pursuit"
+contract: "mgmt:catalog/contract/supplier-claim-pursuit"
+
+mode: "ai-assisted"
+provider: "third-party"
+
+realization: provider_handover
+realization_note: "The provider is third-party in the graph; the operations describe the decision, the hand-over of direction to outside counsel and what comes back, not counsel's work."
+
+operations:
+  - id: "mgmt:operation/supplier-claim-pursuit/record-pursuit-decision"
+    purpose: "Record a person's decision whether to pursue a recorded claim of the corporation, and how hard, with the assessment it was made on."
+    kind: command
+    when_to_use: >-
+      Use it when a claim by the corporation against a supplier or any other party is recorded
+      and a person has decided, on the prepared assessment, whether to pursue it.
+    when_not_to_use: >-
+      It never records a decision an AI agent or an assessment alone has made. It agrees nothing
+      with the other party, and it does not decide when a supplier failure has become a claim.
+    inputs:
+      - fact: "The claim record"
+        from: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+        required: always
+      - fact: "The assessment of the claim"
+        from: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+        required: always
+      - fact: "The vendor relationship and performance record, for a claim"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: open
+        note: "Open: no context-map row carries it (contract open question 3)."
+      - fact: "A team's report of a supplier failure"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+        required: open
+        note: "Open: no context-map row carries it, and whether the team pursues it itself is open (contract open questions 3 and 5)."
+      - fact: "A fraud finding that caused a loss"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: true
+        required: open
+        note: "Open: no context-map row carries it (contract open question 3)."
+      - fact: "Legal advice and case support"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: true
+        required: conditional
+        note: "When supplied, under the cross-domain contract; it directs nothing."
+      - fact: "The decision to pursue"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Who decides is open (contract open question 1); the graph's owner is the Disputes and claims coordinator."
+    outputs:
+      - fact: "The pursuit decision"
+        to: "mgmt:subdomain/disputes-claims"
+        personal_data: false
+      - fact: "The record of the pursuit"
+        to: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+      - fact: "The matter, for its end"
+        to: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 4, 5]
+    errors:
+      - "mgmt.not-found.claim-not-found"
+      - "mgmt.not-permitted.claim-pursued-without-a-persons-decision"
+      - "mgmt.not-permitted.claim-pursued-outside-disputes-claims"
+      - "mgmt.undecided.claim-pursuit-decision-authority"
+      - "mgmt.undecided.vendor-issue-to-claim-handover"
+      - "mgmt.undecided.jurisdictions-not-listed"
+    permission: "mgmt:permission/supplier-claim-pursuit/record-pursuit-decision"
+    callers:
+      roles:
+        - "mgmt:role/disputes-and-claims-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who decides whether a claim is worth pursuing, and how the reports that start a claim arrive, are open (contract open questions 1 and 3)."
+
+  - id: "mgmt:operation/supplier-claim-pursuit/hand-over-pursuit-direction"
+    purpose: "Hand over to outside counsel the direction decided in Disputes & claims for pursuing a claim, and record it with the claim."
+    kind: command
+    when_to_use: >-
+      Use it when a claim is recorded, a person has decided to pursue it, and outside counsel is
+      instructed for it.
+    when_not_to_use: >-
+      It is not the instruction that engages counsel (Outside counsel instruction). It agrees
+      nothing with the other party and gives no legal judgement of its own.
+    inputs:
+      - fact: "The claim record"
+        from: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+        required: always
+      - fact: "The pursuit decision"
+        from: "mgmt:subdomain/disputes-claims"
+        personal_data: false
+        required: always
+      - fact: "That outside counsel is instructed"
+        from: "mgmt:subdomain/disputes-claims"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The direction to counsel"
+        to: "external party: external legal counsel"
+        personal_data: true
+      - fact: "The record of the pursuit"
+        to: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 3, 5]
+    errors:
+      - "mgmt.not-found.claim-not-found"
+      - "mgmt.not-permitted.claim-pursued-without-a-persons-decision"
+      - "mgmt.not-ready.outside-counsel-not-instructed"
+      - "mgmt.declined.settlement-not-agreed-in-claim-pursuit"
+      - "mgmt.undecided.counsel-need-for-claim-pursuit"
+      - "mgmt.undecided.jurisdictions-not-listed"
+    permission: "mgmt:permission/supplier-claim-pursuit/hand-over-pursuit-direction"
+    callers:
+      roles:
+        - "mgmt:role/disputes-and-claims-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "When outside counsel is needed for a pursuit is open (contract open question 2)."
+
+  - id: "mgmt:operation/supplier-claim-pursuit/record-counsel-report"
+    purpose: "Record with the claim what outside counsel advises and reports on the pursuit, and pass the matter on when it reaches its end."
+    kind: command
+    when_to_use: >-
+      Use it when counsel's assessment, or its report of what has happened in the pursuit, comes
+      back. Where it shows recovery, a settlement or a reason to abandon the claim, the matter is
+      passed to dispute settlement and resolution.
+    when_not_to_use: >-
+      It decides nothing on the advice and agrees nothing with the other party.
+    inputs:
+      - fact: "Counsel's advice and report"
+        from: "external party: external legal counsel"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The record of the pursuit"
+        to: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+      - fact: "The matter, for its end"
+        to: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+    preconditions: [1, 3]
+    guarantees: [3, 5]
+    errors:
+      - "mgmt.not-found.claim-not-found"
+      - "mgmt.provider-unavailable.outside-counsel-not-delivering"
+      - "mgmt.declined.settlement-not-agreed-in-claim-pursuit"
+    permission: "mgmt:permission/supplier-claim-pursuit/record-counsel-report"
+    callers:
+      roles:
+        - "mgmt:role/disputes-and-claims-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What follows when counsel does not deliver is open (Outside counsel instruction, entry open question 7)."
+
+  - id: "mgmt:operation/supplier-claim-pursuit/read-pursuit"
+    purpose: "Read the record of a pursuit: the decision, the directions given, counsel's advice and reports, and where it stands."
+    kind: query
+    when_to_use: >-
+      Use it in Disputes & claims to follow a claim the corporation is pursuing.
+    when_not_to_use: >-
+      It is not a way to pass counsel's advice outside the roles named: who else may read a
+      pursuit is not recorded.
+    inputs:
+      - fact: "Which claim is asked about"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The record of the pursuit"
+        to: "open"
+        personal_data: true
+    preconditions: []
+    guarantees: [1, 3]
+    errors:
+      - "mgmt.not-found.claim-not-found"
+    permission: "mgmt:permission/supplier-claim-pursuit/read-pursuit"
+    callers:
+      roles:
+        - "mgmt:role/disputes-and-claims-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who may read a pursuit record, and how privilege is kept, are open (contract open question 7)."
+
+open_questions:
+  - "Who decides whether a claim is worth pursuing is open (contract open question 1); the decision operation names the graph's owner as caller only as a candidate."
+  - "External legal counsel is an external party; no contract covers the link, so no event is defined."
+  - "Reports from Procurement, a Product Team and Accounting & financial reporting are input facts with no context-map row; Business Support's case support arrives under bss:catalog/contract/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support, which Business Support emits."

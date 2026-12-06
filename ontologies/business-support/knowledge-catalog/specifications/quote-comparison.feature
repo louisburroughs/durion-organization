@@ -1,0 +1,46 @@
+# id: bss:catalog/specification/quote-comparison
+# status: draft
+# steward: TBD
+# capability: bss:capability/quote-comparison
+# sources: ontologies/business-support/knowledge-graph/graph.yaml (the capability's description, mode reason and edges),
+#          ontologies/business-support/domain-models/domain-map.md (Procurement Advisory; scope decisions "Procurement" and "Funding";
+#          Decisions from review, "Who buys, and who advises?"),
+#          ontologies/business-support/domain-models/context-map.md (design principle 2; row "sourcing and vendor advice"),
+#          ontologies/business-support/domain-models/journey-map.md (bss:journey/purchase-advice, stages 6 and 7),
+#          bss:catalog/contract/purchase-requirements-definition (the request to vendors stays with the team)
+# rules: bss:catalog/policy/procurement-advice-is-advisory
+# Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
+# No scenario covers which elements of a quote are compared, a quote that cannot be put on the same basis as the
+# others, whether the comparison shows the quotes against the budget or the outside-buying limits (no limit has a
+# value), a team that is not a Product Team, what a quote may hold and who may see it, or the sampling after the
+# comparison is handed over: each is an open question in the capability entry.
+Feature: Quote comparison
+  Helps a Product Team compare vendor quotes on a like-for-like basis before it chooses.
+  The team chooses and places its own order; the comparison never becomes a choice or an approval.
+
+  Background:
+    Given a Product Team that has obtained quotes from vendors for a purchase
+    And the team has provided those quotes
+
+  Scenario: A team receives a like-for-like comparison of the quotes it provided
+    When the team asks the Business Support Team for help comparing the quotes
+    Then the team receives a comparison of those quotes on a like-for-like basis
+    And which quote the team takes stays the team's decision
+
+  Scenario: The team chooses and buys; the comparison chooses nothing and approves nothing
+    Given the team has received a quote comparison
+    When the team chooses a vendor and places its order
+    Then the choice is the team's own and the team places its own order
+    And no approval from the Business Support Team is needed for the choice
+    And no vendor is chosen, no quote is accepted or refused, no order is placed and no payment is made by the Business Support Team
+    And no charge for the comparison is made to the team
+
+  Scenario: The team sets the comparison aside and its own choice stands
+    Given the team has received a quote comparison
+    When the team chooses on a ground the comparison does not show
+    Then the vendor is the one the team chose
+
+  Scenario: Only the quotes the team obtained are compared
+    When a quote comparison is prepared for the team
+    Then the quotes compared are the ones the team provided
+    And no request for a quote is sent to a vendor by the Business Support Team

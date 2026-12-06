@@ -1,0 +1,141 @@
+---
+id: pt:catalog/contract/customer-off-boarding
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/customer-off-boarding
+graph_nodes: [pt:capability/customer-off-boarding]
+sources:
+  - pt:catalog/capability/customer-off-boarding
+  - pt:catalog/specification/customer-off-boarding
+  - pt:catalog/policy/team-carries-out-customer-off-boarding
+  - pt:catalog/policy/team-keeps-its-customer-contract-register
+  - pt:catalog/contract/subscription-order-handling
+  - pt:catalog/contract/product-retirement-execution
+  - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - bss:catalog/contract/contract-ending-and-transfer-support
+  - mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Customer off-boarding: capability contract
+
+Promises a departing customer that the end of its subscription is carried out by the published off-boarding process, that nothing irreversible happens to its service or its data until a person has approved the case, and that its data is returned, kept or deleted only as the data rules say. It promises Records management & retention that data a legal hold or the retention schedule keeps is not deleted, and it promises Pricing & subscriptions, DevOps and the Management Team that off-boarding calls for the ending of the subscription, the closure of the environment and the stopping of billing where each sits and does none of them itself. It states no law. The grouping of inputs and outputs, and the name "off-boarding case", are *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The ending | That a customer has cancelled or does not renew, or that the product's retirement requires every customer to be off-boarded | External party: customers (context map, section 3, "renewals, reviews"); Customer success & accounts (a recorded non-renewal; same subdomain); Product succession & continuity (a decided retirement; graph: "start of off-boarding of every customer when a product is retired"; Open: no context-map row). Open: an unpaid stopped subscription (open question 3) | Open: yes where the customer is a person or a contact person is named | always |
+| What the contract obliges at the end | The signed contract's ending terms | Sales & customer contracts (customer contract register; graph: "source of the signed contract and what it obliges at the end"). Open: no context-map row | Open, as above | always |
+| The off-boarding process | The process the team carries out | Contract support, Business Support Team (context map, section 4: "The customer off-boarding process the team carries out") | no | always |
+| The data rules | What is returned, kept or deleted, and whether a legal hold covers any of it | Records management & retention, Business Support Team (context map, section 4: "Data rules for customer off-boarding (what is returned, kept or deleted)") | no | before any data is returned or deleted |
+| The tools that automate off-boarding | The tools the team runs on its own product | Automation & agent tooling, Technical Team (context map, section 4: "Tools that automate customer off-boarding") | no | Open (open question 1) |
+| What the customer agrees on data return | What it wants returned and how | External party: customers (*Off-boarding a customer*, stage 3) | yes; the customer's contact; held in Customer success & accounts | before data is returned |
+| The approval of the case | Approved or declined | Customer success partner | no | before anything irreversible |
+| That a step has been done where it sits | That the subscription is ended, billing stopped, the environment closed, the data returned, kept or deleted | Pricing & subscriptions; Revenue collection & billing operations (Management Team); DevOps. Open: no context-map row carries any of them back | no | to record completion |
+| The reasons for leaving | What the customer says in the exit conversation | External party: customers | Open: yes where a person is named | when the customer gives them |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The off-boarding case | The ending, what the contract obliges at the end, the steps of the process and how the data rules apply to this customer | Customer success partner | Open, as above |
+| The call to end the subscription | That the customer is off-boarded | Pricing & subscriptions (Subscription order handling, input "That the customer is off-boarded"). Open: no context-map row | Open, as above |
+| The call to close the environment | That the customer's environment and access are to be closed and its data returned or deleted | DevOps (Customer environment closure; *Closing a departing customer's environment*, stage 1). Open: no context-map row | Open, as above |
+| The call to stop billing | That billing on the ended subscription is to stop | Revenue collection & billing operations, Management Team (graph: "stopping of billing on the ended subscription"). Open: no context-map row; billing data already crosses from Pricing & subscriptions (open question 2) | Open, as above |
+| The reasons for leaving | What the customer said | Customer feedback & discovery (graph: "destination of the reasons customers give for leaving"; same domain) | Open, as above |
+| Confirmation of completion | That the off-boarding is complete | External party: customers; for a retirement, the Retirement coordinator (Product retirement execution, input "That a step has been done where it sits") | Open, as above |
+
+## Preconditions
+
+1. There is an ending: the customer has cancelled or does not renew, or the Management Team has decided to retire the product (scenarios "An off-boarding is carried out by the published process and ends complete" and "Every customer of a product is off-boarded only on a retirement the Management Team has decided").
+2. The off-boarding process has been supplied to the team (scenario "An off-boarding is carried out by the published process and ends complete"; `bss:capability/off-boarding-process-development`).
+3. To return or delete customer data: the data rules are available, and no legal hold or retention rule keeps the data that is to be deleted (same scenario; scenario "Customer data under a legal hold or kept by the retention schedule is not deleted"; `bss:capability/subscription-end-data-handling`).
+4. To call for the ending of the subscription, the closure of the environment or the return or deletion of data: the Customer success partner has approved the off-boarding case (scenario "Nothing irreversible happens until a person has approved the case").
+5. To record the off-boarding as complete: the subscription is ended, the environment is closed and the data is returned, kept or deleted as the data rules say (scenario "An off-boarding is carried out by the published process and ends complete"). Open: whether the stopping of billing and the recording of reasons are conditions too (open question 6).
+
+## Guarantees
+
+1. The off-boarding follows the process supplied from Contract support, and no other ("An off-boarding is carried out by the published process and ends complete").
+2. Nothing irreversible is called for (the ending of the subscription, the closure of the environment, the return or deletion of data) until the Customer success partner has approved the case; a prepared case changes nothing ("Nothing irreversible happens until a person has approved the case"; rests on the candidate mode).
+3. Customer data is returned, kept or deleted only as the data rules say; data a legal hold or the retention schedule keeps is kept, and the off-boarding is not recorded as complete on the ground that it was deleted ("Customer data under a legal hold or kept by the retention schedule is not deleted").
+4. Off-boarding ends no subscription, closes no environment and stops no billing itself: it calls for each where it sits (Pricing & subscriptions, DevOps, Revenue collection & billing operations) and records that it was done ("An off-boarding is carried out by the published process and ends complete"; off-boarding rule, statement 2).
+5. The off-boarding is recorded as complete only when precondition 5 holds, and completion is then confirmed to the customer (same scenario).
+6. No customer is off-boarded on the ground of a retirement the Management Team has not decided; off-boarding decides no retirement ("Every customer of a product is off-boarded only on a retirement the Management Team has decided").
+7. The reasons a customer gives for leaving are recorded and passed to Customer feedback & discovery ("The reasons a customer gives for leaving reach Customer feedback & discovery").
+8. It stops and resumes no service for non-payment, and decides no service credit or refund (capability entry, Exceptions; no scenario).
+
+## Error behaviour
+
+`pt.declined.customer-data-under-legal-hold`, `pt.not-ready.product-retirement-not-decided`, `pt.not-found.customer-contract-not-in-register`, `pt.not-permitted.matter-reserved-outside-team` and `pt.undecided.retirement-step-ownership` exist; the other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| An off-boarding is asked for and the customer has not cancelled, does not fail to renew, and no retirement is decided | `pt.not-ready.no-subscription-ending` | No case is prepared and nothing changes for the customer | Records the cancellation or non-renewal first |
+| Every customer of a product is to be off-boarded and the Management Team has not decided the retirement | `pt.not-ready.product-retirement-not-decided` | No customer is off-boarded on that ground (guarantee 6) | Waits for the Management Team's decision |
+| Off-boarding is asked to decide a retirement | `pt.not-permitted.matter-reserved-outside-team` | Nothing is decided here (guarantee 6) | Takes it to Product portfolio management (Management Team) |
+| A case is to be prepared and the off-boarding process has not been supplied to the team | `pt.not-ready.off-boarding-process-not-published` | No case is prepared on an assumed process (guarantee 1). Open: what the team does meanwhile | Asks Contract support (Business Support Team) for the process |
+| A case is to be prepared and the customer's contract is not in the register | `pt.not-found.customer-contract-not-in-register` | Nothing is assumed about what the contract obliges at the end | Has the register brought up to date in Sales & customer contracts |
+| Customer data is to be returned or deleted and the data rules are not available | `pt.not-ready.off-boarding-data-rules-not-available` | No data is returned or deleted (precondition 3) | Asks Records management & retention (Business Support Team) for the data rules |
+| Customer data is to be deleted and a legal hold or a retention rule keeps it | `pt.declined.customer-data-under-legal-hold` | The data is kept (guarantee 3) | Waits for Records management & retention to lift the hold or for the retention period to pass |
+| An irreversible step is called for and the Customer success partner has not approved the case | `pt.not-ready.off-boarding-case-not-approved` | Nothing is ended, closed, returned or deleted (guarantee 2) | Has the Customer success partner approve or decline the case |
+| The Customer success partner declines the prepared case | `pt.declined.off-boarding-case-not-accepted` | The case does not stand and nothing changes for the customer | Has the case prepared again, or leaves the customer's subscription as it is |
+| The off-boarding is to be recorded as complete and a step is not done | `pt.not-ready.off-boarding-steps-not-complete` | The off-boarding is not recorded as complete and no completion is confirmed to the customer (guarantee 5) | Has the remaining step done where it sits, then asks again |
+| Off-boarding is asked to end the subscription, close the environment or stop billing itself, to stop or resume service for non-payment, or to decide a credit or refund | `pt.not-permitted.off-boarding-step-done-where-it-sits` | None of it is done here (guarantees 4 and 8) | Takes each to where it sits: Pricing & subscriptions, DevOps, Revenue collection & billing operations, or the credit and refund decision in Customer success & accounts |
+| An off-boarding is looked for and none exists for the customer | `pt.not-found.off-boarding-not-found` | Nothing is changed | Checks whether an ending was recorded |
+| A call or a confirmation is to cross to another domain and no agreed message carries it | `pt.undecided.off-boarding-handover-not-agreed` | Nothing passes on an unrecorded link | Stops and raises the open question (open question 2) |
+| A subscription stopped for non-payment is to pass to off-boarding and no rule says when | `pt.undecided.off-boarding-after-non-payment` | No customer is off-boarded on an assumed period | Stops and raises the open question (open question 3) |
+| It must be said what is returned, in what form or by when, or what notice the customer is owed, and no rule says | `pt.undecided.customer-data-return-terms` | Nothing is returned or deleted on an assumed term | Stops and raises the open question (open question 4) |
+| It must be said whether a step of a retirement is done here or in Product retirement execution | `pt.undecided.retirement-step-ownership` | Open: nothing is done twice or assumed done | Stops and raises the open question (open question 5) |
+| The customer withdraws its cancellation before the subscription is ended | `pt.withdrawn.customer-withdrew-cancellation` | Nothing further is called for. Open: what happens to a step already done | Open (open question 7) |
+
+## Rules enforced
+
+- `pt:catalog/policy/team-carries-out-customer-off-boarding`: preconditions 2 and 3, guarantees 1 and 4.
+- `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: precondition 3 and guarantee 3.
+- `mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team`: precondition 1 and guarantee 6.
+- `pt:catalog/policy/team-keeps-its-customer-contract-register`: the input "What the contract obliges at the end" is read from the register.
+- `pt:catalog/policy/subscription-fees-by-card-on-file-or-prepayment`: guarantee 8 (central billing stops service for non-payment).
+- Guarantee 2 rests on the graph's candidate mode and its reason; no rule in a catalog states it.
+
+## Related capabilities
+
+Report only; proposed, not in a graph. Edges to capabilities of `mgmt:journey/product-succession-or-retirement`.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Customer off-boarding | requires | Subscription-end data handling (`bss:capability/subscription-end-data-handling`) | Precondition 3 holds only because that capability supplied the data rules (stage 3 before stage 4; context-map row "Data rules for customer off-boarding") |
+| Product succession and retirement (`mgmt:capability/product-succession-and-retirement`) | precedes | Customer off-boarding | Stage 2 before stage 4. Not `requires`: precondition 1 also holds for a cancellation or a non-renewal; within this journey the decision is the only ground |
+| Contract ending and transfer support (`bss:capability/contract-ending-and-transfer-support`) | precedes | Customer off-boarding | Stage 3 before stage 4: the notices and terminations are prepared before customers are off-boarded. Mere order |
+| Customer off-boarding | parallel_with | Product retirement execution (`pt:capability/product-retirement-execution`) | Both are stage 4; the retirement is recorded as complete only when customers have been off-boarded (that contract's input "That a step has been done where it sits") |
+
+Not reported: an edge with Product handover (`pt:capability/product-handover`). It is at stage 4 as the alternative to a retirement (a succession or transfer), where no customer is off-boarded.
+
+## Links
+
+- Capability entry: [`../capabilities/customer-off-boarding.md`](../capabilities/customer-off-boarding.md)
+- Specification: [`../specifications/customer-off-boarding.feature`](../specifications/customer-off-boarding.feature)
+- Rules: [`../policies/team-carries-out-customer-off-boarding.md`](../policies/team-carries-out-customer-off-boarding.md), [`retention-schedule-and-legal-holds-reach-everything`](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md), [`product-succession-and-retirement-reserved-to-the-management-team`](../../../management/knowledge-catalog/policies/product-succession-and-retirement-reserved-to-the-management-team.md), [`../policies/team-keeps-its-customer-contract-register.md`](../policies/team-keeps-its-customer-contract-register.md), [`../policies/subscription-fees-by-card-on-file-or-prepayment.md`](../policies/subscription-fees-by-card-on-file-or-prepayment.md)
+- Decisions: Product Team domain map, Decisions from review, "Who owns the end of a customer subscription (off-boarding)?", "Which subdomains hold customer off-boarding in each team?", "How far do legal holds and the retention schedule reach?", "Who carries out a product retirement?" and "Who stops and resumes service on non-payment, and who tells the customer?"
+- Cross-domain contracts it relies on: none written. Three context-map rows end in Customer success & accounts (the off-boarding process and the data rules from Business Support, the tools from the Technical Team); each is owned on the other side and none has a contract yet. Inside the team, the other sides are [`subscription-order-handling`](subscription-order-handling.md) and [`product-retirement-execution`](product-retirement-execution.md).
+
+## Open questions
+
+1. The off-boarding process, the data rules and the tools are not in the repository or not built; what the team does when a subscription ends before they exist, and whether the tools are a condition of off-boarding at all.
+2. No context-map row links Customer success & accounts with DevOps, Pricing & subscriptions, Sales & customer contracts or Product succession & continuity for off-boarding, and none carries the stopping of billing to Revenue collection & billing operations; whether billing stops on the billing data that already crosses from Pricing & subscriptions, or on a separate call, is not recorded.
+3. When a subscription stopped for non-payment ends and passes to off-boarding.
+4. What is returned, in what form and by when; what is kept and deleted, with what evidence; what notice or period of access the customer is owed. No legal point is stated; US federal and state law (states not listed), Canadian federal and provincial law and the customer contracts would bear on it and no source is in the RAG.
+5. Which steps of a retirement are done here and which in Product retirement execution.
+6. Whether the stopping of billing and the recording of reasons are conditions of completion; a customer may give no reasons.
+7. A withdrawn cancellation, a customer who does not answer on data return, and a credit or refund due at the ending.
+8. Whether a case has one approval or one for each irreversible step, and who approves the cases of a retirement.
+9. Whether customer user accounts inside a product fall under Identity & access management or the Product Team alone, and how deletion reaches backups (journey gaps).
+10. Guarantee 8 has no scenario.

@@ -1,0 +1,218 @@
+# Tool design for the capability "Model provider watch". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/model-provider-watch, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: pt:journey/team-vendor-exit, stage 1, and the capability contract only.
+# Kept visible: no operation here changes a product, chooses a replacement model, reports a
+# Product Team's agent risk or runs a mandatory change. The approval blocks are the Model provider
+# watcher's review AFTER the effect; they must not be built as a step a notice waits on.
+
+id: "tech:tools/operations/model-provider-watch"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/model-provider-watch"
+contract: "tech:catalog/contract/model-provider-watch"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Technical Team lab register Durion builds."
+
+operations:
+  - id: "tech:operation/model-provider-watch/record-provider-announcement"
+    purpose: "Record that an AI model provider has announced a change to a model, its deprecation or its end of support."
+    kind: command
+    when_to_use: >-
+      Use it when a provider's announcement about a model is detected, whether or not any team is
+      yet known to depend on the model. The record is what the review afterwards reads.
+    when_not_to_use: >-
+      Do not use it for a vendor that is not an AI model provider. It tells no team anything and
+      changes nothing in any product. Do not record a guess when the provider's announcements
+      cannot be read.
+    inputs:
+      - fact: "The provider announcement"
+        from: "external party: AI model providers"
+        personal_data: false
+        required: always
+        note: "Open: through whom it is received (contract open question 7)."
+      - fact: "The limits of unattended notice"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Which providers and models are watched is not recorded (contract open question 3)."
+    outputs:
+      - fact: "The record of announcements and notices"
+        to: "tech:role/model-provider-watcher"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 5]
+    errors:
+      - "tech.provider-unavailable.model-provider-announcements-not-readable"
+      - "tech.undecided.model-watch-limits-not-set"
+      - "tech.declined.outside-model-provider-watch"
+    permission: "tech:permission/model-provider-watch/record-provider-announcement"
+    callers:
+      roles:
+        - "tech:role/model-provider-watcher"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/model-provider-watcher"
+      moment: after_effect
+      what_is_approved: "That what was recorded matches what the provider announced, and that no announcement was missed."
+    open: true
+    open_note: "Contract open questions 3 and 7: the limits of the watch, and through whom announcements are received."
+
+  - id: "tech:operation/model-provider-watch/list-teams-known-to-depend-on-model"
+    purpose: "List the teams known to depend on the model an announcement affects."
+    kind: query
+    when_to_use: >-
+      Use it after an announcement is recorded and before a notice is given, to find whom to tell.
+    when_not_to_use: >-
+      It changes nothing. It is not a record of which products use which model: it returns only
+      what is known from adopted integrations, and it assumes no dependency.
+    inputs:
+      - fact: "The provider announcement"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+      - fact: "The teams known to depend on the model"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Known only from the register of adopted integrations; no context-map row carries it and no record covers models used outside an integration (contract open question 1)."
+    outputs:
+      - fact: "The teams known to depend on the model"
+        to: "tech:role/model-provider-watcher"
+        personal_data: false
+      - fact: "That no team is known to depend on the model"
+        to: "tech:role/model-provider-watcher"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [5]
+    errors:
+      - "tech.not-found.no-provider-announcement"
+      - "tech.not-found.no-team-known-to-depend-on-model"
+      - "tech.undecided.model-dependency-record"
+    permission: "tech:permission/model-provider-watch/list-teams-known-to-depend-on-model"
+    callers:
+      roles:
+        - "tech:role/model-provider-watcher"
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: where the record of which products depend on which model sits."
+
+  - id: "tech:operation/model-provider-watch/issue-model-change-notice"
+    purpose: "Tell a team known to depend on a model which model is affected and what the provider announced."
+    kind: command
+    when_to_use: >-
+      Use it when an announcement is recorded and a team is known to depend on the affected model.
+      The notice goes to the team in Product engineering without waiting for a person.
+    when_not_to_use: >-
+      Do not use it on an assumed dependency. It changes nothing in the product, chooses no
+      replacement and reports nobody's risk. It is not a mandatory change and not an approval
+      gate: the team decides what to do. Where the notice is wanted in another subdomain, stop
+      and raise the question.
+    inputs:
+      - fact: "The provider announcement"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+      - fact: "The teams known to depend on the model"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "See the list operation; contract open question 1."
+    outputs:
+      - fact: "The model change notice"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+      - fact: "The record of announcements and notices"
+        to: "tech:role/model-provider-watcher"
+        personal_data: false
+      - fact: "Migration guidance (open: whether it is part of the notice)"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "tech.not-found.no-provider-announcement"
+      - "tech.not-found.no-team-known-to-depend-on-model"
+      - "tech.undecided.model-dependency-record"
+      - "tech.undecided.model-watch-limits-not-set"
+      - "tech.undecided.model-notice-handover-not-agreed"
+      - "tech.undecided.model-notice-timing-and-guidance"
+      - "tech.declined.outside-model-provider-watch"
+    permission: "tech:permission/model-provider-watch/issue-model-change-notice"
+    callers:
+      roles:
+        - "tech:role/model-provider-watcher"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/model-provider-watcher"
+      moment: after_effect
+      what_is_approved: "That the notice given was true to the provider's announcement and went to the teams known to depend on the model; never what a team does with it."
+    open: true
+    open_note: "Contract open questions 1, 2, 3, 4 and 6: who depends on the model, receivers other than Product engineering, the limits, timing and guidance."
+
+  - id: "tech:operation/model-provider-watch/list-model-change-notices"
+    purpose: "List the announcements detected and the notices given, for the review afterwards or for a team asking what it was told."
+    kind: query
+    when_to_use: >-
+      Use it when the Model provider watcher reviews missed or false alerts after the effect, or
+      when a team asks what was announced about a model it depends on.
+    when_not_to_use: >-
+      It changes and corrects nothing. It is not an assessment of any team's agent risk.
+    inputs:
+      - fact: "The record of announcements and notices"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The record of announcements and notices"
+        to: "tech:role/model-provider-watcher"
+        personal_data: false
+      - fact: "The model change notice"
+        to: "pt:role/product-engineer"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 4]
+    errors:
+      - "tech.not-found.no-provider-announcement"
+      - "tech.undecided.model-notice-found-wrong-at-review"
+    permission: "tech:permission/model-provider-watch/list-model-change-notices"
+    callers:
+      roles:
+        - "tech:role/model-provider-watcher"
+        - "tech:role/agent-tooling-engineer"
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 5: what the review covers and what follows a missed or false alert."
+
+events:
+  - id: "tech:event/model-provider-watch/model-change-notice"
+    direction: emits
+    fact: "Which model is affected and what the provider announced"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/automation-agent-tooling-to-product-engineering-model-change-notice"
+    counterpart: "pt:subdomain/product-engineering"
+    operation: "tech:operation/model-provider-watch/issue-model-change-notice"
+
+open_questions:
+  - "pt:journey/team-vendor-exit, stage 1, names the Site reliability engineer and the Team purchasing coordinator; the only recorded row ends in Product engineering, so no operation serves those roles (contract open question 2)."
+  - "No operation records which products depend on which model: no capability keeps that record (contract open question 1)."
+  - "No operation corrects a notice found false at the review: what follows is not recorded (contract open question 5)."
+  - "The secondary mode (deterministic) has no operation of its own: which part of the watch is plain code is not recorded."
+  - "No operation carries the notice to the Management Team or to Experimentation & Innovation: no context-map row (contract open question 6)."
+  - "Other journeys use this capability; those uses are outside this design."

@@ -1,0 +1,239 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/vendor-sourcing-and-selection.
+# Scope: finding, comparing and choosing a supplier for a need of the corporation
+# (journey mgmt:journey/benefits-programme-renewal, stage 3; mgmt:journey/corporate-purchase, stage 2).
+id: "mgmt:tools/operations/vendor-sourcing-and-selection"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/vendor-sourcing-and-selection"
+contract: "mgmt:catalog/contract/vendor-sourcing-and-selection"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a corporate purchasing application."
+
+operations:
+  - id: "mgmt:operation/vendor-sourcing-and-selection/request-supplier-offers"
+    purpose: "Ask suppliers for quotes or proposals for a stated need of the corporation."
+    kind: command
+    when_to_use: >-
+      Use it when a need for a purchase has been stated for the corporation and suppliers are to be
+      found and asked what they offer.
+    when_not_to_use: >-
+      Do not use it for a Product Team's own purchase or for a vendor every product depends on. It
+      chooses nobody and commits nothing, and it never carries a fact about a person.
+    inputs:
+      - fact: "The need for a purchase"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From the subdomain that has the need. From another Management domain no context-map row carries it (contract open question 1)."
+      - fact: "The requirements"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: what a need must state before sourcing starts. For workplace technology, from the Workplace technology planner."
+      - fact: "That the need and budget are confirmed"
+        from: "mgmt:subdomain/team-budget"
+        personal_data: false
+        required: open
+        note: "Open: whether it is required before sourcing."
+    outputs:
+      - fact: "The request for quotes or proposals"
+        to: "external party: suppliers"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [3, 4, 5, 6]
+    errors:
+      - "mgmt.not-ready.purchase-need-not-stated"
+      - "mgmt.not-permitted.product-team-own-purchase"
+      - "mgmt.not-permitted.shared-vendor-selected-in-technical-team"
+      - "mgmt.undecided.purchase-need-handover-not-agreed"
+      - "mgmt.undecided.outside-provider-choice-owner"
+      - "mgmt.undecided.purchase-without-confirmed-budget"
+      - "mgmt.provider-unavailable.no-supplier-offer"
+    permission: "mgmt:permission/vendor-sourcing-and-selection/request-supplier-offers"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-buyer"
+      moment: before_effect
+      what_is_approved: "That suppliers are asked for quotes or proposals for this need, and what they are told of it."
+    open: true
+    open_note: "Whether a confirmed budget is a condition, what a need must state, and where another domain's outside provider is chosen are open (contract open questions 1 and 3)."
+
+  - id: "mgmt:operation/vendor-sourcing-and-selection/propose-supplier-choice"
+    purpose: "Compare the quotes and proposals received for a need and propose a supplier for the Corporate buyer to approve."
+    kind: command
+    when_to_use: >-
+      Use it when suppliers have given quotes or proposals for a stated need of the corporation.
+    when_not_to_use: >-
+      Do not use it before any quote or proposal has arrived. A proposed choice is not a chosen
+      supplier: nothing may be ordered from it.
+    inputs:
+      - fact: "Quotes and proposals"
+        from: "external party: suppliers"
+        personal_data: true
+        required: always
+        note: "Personal data only where a supplier's contact is a person; open (entry open question 8)."
+      - fact: "The technical judgement on candidate suppliers"
+        from: "mgmt:role/chief-technology-officer"
+        personal_data: false
+        required: conditional
+        note: "When technology is sourced. Open: whether it binds the choice."
+      - fact: "The screening result"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: open
+        note: "Open: whether screening is a condition of a choice; no context-map row carries it."
+    outputs:
+      - fact: "The proposed supplier, for screening"
+        to: "open"
+        personal_data: false
+      - fact: "The chosen supplier"
+        to: "mgmt:role/corporate-buyer"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [2, 3, 4]
+    errors:
+      - "mgmt.not-ready.no-quote-or-proposal-received"
+      - "mgmt.undecided.supplier-checks-before-choice"
+      - "mgmt.undecided.supplier-selection-criteria"
+      - "mgmt.withdrawn.purchase-need-withdrawn"
+    permission: "mgmt:permission/vendor-sourcing-and-selection/propose-supplier-choice"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-buyer"
+      moment: before_effect
+      what_is_approved: "The choice: which supplier is chosen for the need."
+    open: true
+    open_note: "What a choice is measured against and whether screening or security requirements are conditions are open (contract open question 2; entry open question 5). The output named 'The chosen supplier' is only proposed until approve-supplier-choice."
+
+  - id: "mgmt:operation/vendor-sourcing-and-selection/approve-supplier-choice"
+    purpose: "Approve a proposed choice, so that the supplier stands as chosen for the need."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role accepts the proposed supplier.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves no order, no contract and no benefits programme.
+    inputs:
+      - fact: "The chosen supplier"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+        note: "As proposed."
+    outputs:
+      - fact: "The chosen supplier"
+        to: "mgmt:subdomain/procurement"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3]
+    errors:
+      - "mgmt.not-found.supplier-choice-not-found"
+      - "mgmt.undecided.supplier-checks-before-choice"
+      - "mgmt.withdrawn.purchase-need-withdrawn"
+    permission: "mgmt:permission/vendor-sourcing-and-selection/approve-supplier-choice"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-buyer"
+      moment: before_effect
+      what_is_approved: "That this supplier is chosen for the corporation's need."
+    open: true
+    open_note: "Who approves a choice, and whether this approval and the approval of the order are one or two, is open (contract open question 4); the approver here is the capability's candidate owner. For a benefits provider, its relation to the approval of the programme is open (contract open question 3)."
+
+  - id: "mgmt:operation/vendor-sourcing-and-selection/decline-supplier-choice"
+    purpose: "Decline a proposed choice, so that no supplier stands as chosen."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role does not accept the proposed supplier.
+    when_not_to_use: >-
+      Never called by an AI agent. Do not use it to end a relationship with a supplier already
+      chosen and ordered from.
+    inputs:
+      - fact: "The chosen supplier"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+        note: "As proposed."
+    outputs:
+      - fact: "The declined choice"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "mgmt.declined.supplier-choice-not-accepted"
+      - "mgmt.not-found.supplier-choice-not-found"
+    permission: "mgmt:permission/vendor-sourcing-and-selection/decline-supplier-choice"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-buyer"
+      moment: before_effect
+      what_is_approved: "That the proposed choice is declined and no supplier is chosen."
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/vendor-sourcing-and-selection/check-supplier-choice"
+    purpose: "Tell whether a supplier has been chosen for a need of the corporation, or what the choice is waiting for."
+    kind: query
+    when_to_use: >-
+      Use it before an order is prepared, or when the subdomain that has the need asks where the
+      sourcing stands.
+    when_not_to_use: >-
+      It changes nothing. It does not tell whether an order was placed or a contract signed.
+    inputs:
+      - fact: "The need for a purchase"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The chosen supplier"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-ready.purchase-need-not-stated"
+      - "mgmt.not-ready.supplier-choice-not-approved"
+      - "mgmt.not-found.supplier-choice-not-found"
+    permission: "mgmt:permission/vendor-sourcing-and-selection/check-supplier-choice"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+        - "mgmt:role/workplace-technology-planner"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/well-being-and-safety-coordinator"
+        - "mgmt:role/trade-compliance-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "The need for a purchase is an input fact, not a command: a subdomain that asks Procurement to source is not approved or declined as a requester. From another Management domain no context-map row or cross-domain contract carries it, so no event is defined."
+  - "Requests to suppliers and their quotes cross to an external party through an anti-corruption layer (context map, Suppliers and Procurement); no contract for that link exists, so no event is defined."
+  - "No operation sends a proposed supplier to Compliance for screening: no context-map row links Procurement and Compliance, and whether screening is a condition is open."
+  - "The mode's rule puts an approval block on every command; on request-supplier-offers and propose-supplier-choice it is the Corporate buyer's go-ahead for what leaves or is proposed, not a second approval of the choice."

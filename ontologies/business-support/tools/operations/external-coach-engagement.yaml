@@ -1,0 +1,210 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/external-coach-engagement, for
+# bss:journey/capacity-shortfall-response, stage 4.
+# Kept visible: the operations describe the hand-over to an outside coaching provider and what
+# comes back, not the provider's work. No operation buys, signs, or stores anything said in coaching.
+
+id: "bss:tools/operations/external-coach-engagement"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/external-coach-engagement"
+contract: "bss:catalog/contract/external-coach-engagement"
+
+mode: "ai-assisted"
+provider: "third-party"
+
+realization: provider_handover
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+
+operations:
+  - id: "bss:operation/external-coach-engagement/record-need-scope"
+    purpose: "Record the coaching need that in-house coaching cannot meet, as a Durion role holder scoped it."
+    kind: command
+    when_to_use: >-
+      Use it when the Self-management coach has recognised that a coaching need exceeds
+      in-house coaching, for example after the Business Support Team has chosen outside help
+      as its remedy for a capacity shortfall. AI may help with the paperwork.
+    when_not_to_use: >-
+      Do not use it to choose a provider, to buy, or to agree terms. Do not put into the
+      scope anything said in coaching: what may be told to a provider is open. Do not use it
+      for an outside mediator; none is arranged.
+    inputs:
+      - fact: "The coaching need"
+        from: "bss:role/self-management-coach"
+        personal_data: true
+        required: always
+        note: "In the shortfall journey also the team's choice of remedy; what that hands over is open (contract open question 8)."
+    outputs:
+      - fact: "The scoped need"
+        to: "bss:subdomain/team-individual-coaching"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [4, 5, 6]
+    errors:
+      - "bss.declined.outside-mediator-not-arranged"
+      - "bss.undecided.outside-coaching-for-capacity-shortfall"
+      - "bss.undecided.outside-coaching-confidentiality-terms"
+    permission: "bss:permission/external-coach-engagement/record-need-scope"
+    callers:
+      roles:
+        - "bss:role/self-management-coach"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a capacity shortfall alone is a need that exceeds in-house coaching, and what of the need may leave the engagement, are open (contract open questions 1 and 3)."
+
+  - id: "bss:operation/external-coach-engagement/hand-over-coaching-need"
+    purpose: "Hand the scoped coaching need to the outside coaching provider under contract."
+    kind: command
+    when_to_use: >-
+      Use it when the need is scoped and an outside coaching provider is under contract. A
+      person holding the Self-management coach role drives it.
+    when_not_to_use: >-
+      Do not use it before a provider is under contract: this operation buys and signs
+      nothing. Do not use it to pass on anything said in coaching.
+    inputs:
+      - fact: "The scoped need"
+        from: "bss:subdomain/team-individual-coaching"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "That a provider is under contract"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "The buyer is not decided (contract open question 2)."
+    outputs:
+      - fact: "The scoped need"
+        to: "external party: outside coaching provider"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 3, 6]
+    errors:
+      - "bss.not-ready.coaching-need-not-scoped"
+      - "bss.not-ready.no-outside-coaching-provider-contracted"
+      - "bss.not-permitted.signing-outside-signature-authority"
+      - "bss.undecided.outside-coaching-buyer-and-budget"
+      - "bss.undecided.delegated-limit-values"
+      - "bss.undecided.outside-coaching-confidentiality-terms"
+      - "bss.provider-unavailable.outside-coaching-provider-not-delivered"
+    permission: "bss:permission/external-coach-engagement/hand-over-coaching-need"
+    callers:
+      roles:
+        - "bss:role/self-management-coach"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who buys and whose budget pays, and what the provider may be told, are open (contract open questions 2 and 3)."
+
+  - id: "bss:operation/external-coach-engagement/record-translated-terms"
+    purpose: "Record the provider's terms as translated into Business Support's own terms at the edge."
+    kind: command
+    when_to_use: >-
+      Use it when the provider's terms, methods or wording come back and the Self-management
+      coach has put them into Business Support's own terms for the team or colleague coached.
+    when_not_to_use: >-
+      Do not use it to adopt the provider's terms as Business Support's own, or to agree
+      contract terms: those are agreed and signed elsewhere.
+    inputs:
+      - fact: "The provider's terms"
+        from: "external party: outside coaching provider"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The provider's terms, translated"
+        to: "bss:subdomain/team-individual-coaching"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2, 3, 5]
+    errors:
+      - "bss.not-ready.no-outside-coaching-provider-contracted"
+      - "bss.not-permitted.signing-outside-signature-authority"
+    permission: "bss:permission/external-coach-engagement/record-translated-terms"
+    callers:
+      roles:
+        - "bss:role/self-management-coach"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "bss:operation/external-coach-engagement/record-outside-coaching-given"
+    purpose: "Record what comes back from the provider: that outside coaching was given, and nothing of its content."
+    kind: command
+    when_to_use: >-
+      Use it when the provider has coached on the need that was handed over.
+    when_not_to_use: >-
+      Do not use it to record anything that was said or an outcome of the coaching. Do not
+      use it to say that the need is met or the engagement closed: who says so is open.
+    inputs:
+      - fact: "What the provider hands back"
+        from: "external party: outside coaching provider"
+        personal_data: true
+        required: always
+        note: "Only that coaching was given; anything more is open (contract open question 3)."
+    outputs:
+      - fact: "That outside coaching was given"
+        to: "bss:subdomain/team-individual-coaching"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 6]
+    errors:
+      - "bss.provider-unavailable.outside-coaching-provider-not-delivered"
+      - "bss.undecided.outside-coaching-confidentiality-terms"
+      - "bss.undecided.team-coaching-engagement-end"
+    permission: "bss:permission/external-coach-engagement/record-outside-coaching-given"
+    callers:
+      roles:
+        - "bss:role/self-management-coach"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "What the provider may report back and when the engagement ends are open (contract open questions 3 and 6)."
+
+  - id: "bss:operation/external-coach-engagement/read-engagement-status"
+    purpose: "See where an outside coaching engagement stands: scoped, handed over, or coaching given."
+    kind: query
+    when_to_use: >-
+      Use it to find out whether a need has been handed to an outside provider and whether
+      coaching has been given, for example when the Business Support Team follows up its
+      remedy for a capacity shortfall.
+    when_not_to_use: >-
+      It returns nothing that was said, to anyone, and it is not evidence that a contract is
+      signed or that the need is met.
+    inputs:
+      - fact: "The scoped need"
+        from: "bss:subdomain/team-individual-coaching"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "That outside coaching was given"
+        to: "bss:role/bss-work-coordinator"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [6]
+    errors:
+      - "bss.not-ready.coaching-need-not-scoped"
+      - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
+    permission: "bss:permission/external-coach-engagement/read-engagement-status"
+    callers:
+      roles:
+        - "bss:role/self-management-coach"
+        - "bss:role/bss-work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row links the Business Support Team's own Team Management with Team & individual coaching, so what the work coordinator may see of an engagement is open (contract open question 8)."
+
+events: []
+
+open_questions:
+  - "The link to Training & coaching providers is an external-party row; no contract covers it, so no event is defined for the hand-over or the hand-back (contract open question 7)."
+  - "Who buys the outside coaching and whose budget pays is not decided; no operation buys or signs (contract open question 2)."
+  - "Confidentiality terms with the provider are not defined; no operation passes or stores anything said in coaching (contract open question 3)."
+  - "Whether the capability covers a capacity shortfall rather than a lack of expertise is not decided (contract open question 1)."
+  - "When the engagement ends is open; no operation closes it (contract open question 6)."
+  - "Facts about the need are marked personal data because they concern a named team or colleague; to be reviewed by Data Management & Security."

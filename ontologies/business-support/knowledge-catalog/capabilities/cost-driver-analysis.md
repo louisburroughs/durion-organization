@@ -1,0 +1,94 @@
+---
+id: bss:catalog/capability/cost-driver-analysis
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/cost-driver-analysis]
+sources:
+  - mgmt:rag/organizational-operating-model
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/business-support/knowledge-graph/graph.yaml
+---
+
+# Cost driver analysis
+
+Identifies and measures what drives a product's costs, so the team can see which activities and resources move its results. It informs; it decides nothing about the team's spending, budget or prices.
+
+This entry is a draft of a **candidate** capability (`props.status: candidate`, `basis: proposal` in the graph: proposed by the domain agent, not taken from a domain map). Nothing here is agreed until the steward approves it. It was written for `bss:journey/pricing-advice`, stage 3; the capability's other journeys were not examined.
+
+## Where it sits
+
+Subdomain **Product economics & profit participation**, in the **Financial Advisory** domain of the Business Support Team (`bss:subdomain/product-economics-profit-participation`). The domain map gives the subdomain "Explaining each team's numbers: product-level P&L with consistent cost allocation, built from the books the Management Team keeps, and calculating each team's profit participation under the Management Team's rules". The domain map does not name cost drivers; the capability is a proposal that rests on "explaining each team's numbers".
+
+The graph relates the capability to three other places:
+
+- **Accounting & financial reporting** (Management Team), the "source of the team books and actuals the analysis is built from". Both context maps carry the row "team books & actuals", into Business Support.
+- **Pricing, budgeting & expense advisory** (Business Support, same domain), the "use of the cost drivers to ground expense and budget advice". Inside the Financial Advisory domain the two subdomains share a model (context map, "Inside each domain"); the row between them carries "product results" ("Advice is grounded in real product results").
+- **Team budget & P&L** (Product Team, Finance), the "destination of the analysis, for the team's own budget decisions". No context-map row names a cost driver analysis going out to a team; the only row out of this subdomain to Product Teams is "team P&L explained, profit participation" (Open questions, 3).
+
+## Roles
+
+All roles are candidates from the graph; none is agreed.
+
+- **Accountable:** Product economics analyst (`bss:role/product-economics-analyst`).
+- **Contributing:** Pricing and budget advisor (`bss:role/pricing-and-budget-advisor`), for the "use of the cost drivers in expense and budget advice".
+- **On the asking side** in `bss:journey/pricing-advice`: the journey map names the Pricing steward (`pt:role/pricing-steward`) at stage 1; no role of the team is named at stage 3.
+
+## How it is done
+
+Candidate, from the graph: mode **AI-led and human-approved**, provider **in-house**. Reason given there: "AI can find and measure drivers from the data, but causal claims that steer a team's decisions need a role's review."
+
+## Starts when
+
+In `bss:journey/pricing-advice` (stage 3, "Analysis of product results and cost drivers"): a Product Team has asked for pricing advice (stage 1), the published team pricing limit has been checked (stage 2), and the product's results are being analysed beside Product P&L reporting, before pricing options are prepared (stage 4).
+
+Outside this journey the graph uses it after the product-level P&L is built for a closed period (`bss:journey/product-pl-explanation`, stage 4). Whether the analysis is made for every period, on each request, or both is not recorded (Open questions, 1).
+
+## Ends when
+
+The cost drivers of the product stand identified and measured, reviewed by the accountable role, held in Product economics & profit participation and available to Pricing, budgeting & expense advisory. Whether, and over which message, the analysis also reaches the team is Open (Open questions, 3). The capability ends with an analysis: never with a decision, an approval, a refusal or a change to the books.
+
+## Exceptions
+
+- **No team books and actuals have been received.** Nothing can be analysed; see the Product P&L reporting contract for the same condition.
+- **The product has no actual figures yet** (a new or proposed product). Not settled; the Pricing advice and Budget planning advice entries raise the same point.
+- **The cost allocation method is not defined.** Whether drivers are measured on costs as the books record them or on costs as allocated to the product is not recorded, and no cost allocation method is agreed (journey map, `bss:journey/product-pl-explanation`, stage 2 gap). Open questions, 2.
+- **The reviewing role does not accept a causal claim.** Nothing is made available as the analysis; it is prepared again. This follows the candidate mode, not a rule.
+- **A driver would show one person's pay.** Payroll costs are recorded in each team's books (Management context map); whether what is handed over shows one person's pay is not recorded (Product P&L reporting contract, open question 5). Not settled; Open questions, 6.
+
+## Rules it depends on
+
+- [Financial advice is advisory](../policies/financial-advice-is-advisory.md) (`bss:catalog/policy/financial-advice-is-advisory`, draft): the analysis informs the team and the advice built on it; the team decides.
+- [Books kept per team and consolidated](../../../management/knowledge-catalog/policies/books-kept-per-team-and-consolidated.md) (Management Team, draft): the books the analysis is built from are the Management Team's.
+
+Not rule entries, but recorded in the domain map: finance transactions (revenue collection, accounting, payables and tax) are handled by the Management Team, and Business Support keeps product economics "to explain each team's numbers" (Decisions from review, "Who handles finance transactions?"), so this capability never records or corrects anything in the books; and teams are not charged for Business Support's services (scope decision "Funding").
+
+No rule defines what a cost driver is or how one is measured (Open questions, 4).
+
+## Used by
+
+- `bss:journey/pricing-advice`, "Advising a team on pricing", **stage 3**, "Analysis of product results and cost drivers", with Product P&L reporting.
+- Other Business Support journeys (journey map; not examined): `bss:journey/product-pl-explanation` (stage 4), `bss:journey/cost-allocation-method-upkeep` (1), and the journeys whose stages read "Costing of the plan against product results" (2), "Analysis of the variance and its causes" (2) and "Economic view for the decision" (1).
+
+## Specification
+
+[`../specifications/cost-driver-analysis.feature`](../specifications/cost-driver-analysis.feature)
+
+## Contract
+
+[`../contracts/cost-driver-analysis.md`](../contracts/cost-driver-analysis.md) (draft)
+
+## Open questions
+
+1. **When the analysis is made**: for each closed period, on each request for advice, or both; and whether it may rest on a period that is not closed (the Product P&L reporting entry asks the same of the view).
+2. **What the analysis is built from.** The graph names the team books and actuals; the journeys place it beside or after the product-level P&L view, whose costs are assigned by a cost allocation method that is not defined. Whether the analysis needs the view, the allocated costs, or only the books is not recorded.
+3. **Whether the analysis reaches the team, and how.** The graph has Team budget & P&L as its destination; no context-map row carries it, and in `bss:journey/pricing-advice` the team receives pricing options at stage 4, not the analysis. Needs agreement from `pt-finance`.
+4. **What a "cost driver" is and how one is measured.** In no glossary and in no domain map; "activities and resources" is the graph's wording only.
+5. **Which teams it is made for.** The domain map scopes financial advice to Product Teams; a team without a product has no product costs to analyse.
+6. **Personal data.** Whether the team books and actuals, and so a driver, can show one person's pay. Needs agreement from `mgmt-finance-investor-relations` and `bss-data-management-security`.
+7. **Is the analysis recorded, and for how long?** Retention would sit with Records management & retention (`bss-data-management-security`).
+8. **The capability itself, its mode and the role names** are candidates; the capability is a proposal with no line in the domain map.

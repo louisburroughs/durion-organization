@@ -1,0 +1,201 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/corporate-continuity-planning.
+# Scope: drafting, approving and reading the corporation's own continuity plan
+# (journey mgmt:journey/supplier-exit, stage 2).
+id: "mgmt:tools/operations/corporate-continuity-planning"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/corporate-continuity-planning"
+contract: "mgmt:catalog/contract/corporate-continuity-planning"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+
+operations:
+  - id: "mgmt:operation/corporate-continuity-planning/propose-continuity-plan"
+    purpose: "Draft the corporation's continuity plan, or a revision of it, from the inputs gathered."
+    kind: command
+    when_to_use: >-
+      Use it when the plan is due for review, when a change in people, systems, suppliers or funding
+      affects it, or when a critical vendor's assessed supplier risk is to be checked against it.
+    when_not_to_use: >-
+      Do not use it to decide a vendor exit, to declare an emergency or to set a product's backup and
+      recovery requirements. A draft never stands as the plan until it is approved.
+    inputs:
+      - fact: "The accepted supplier risk assessment, and the exit plan where one exists"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: conditional
+        note: "Always in the supplier-exit journey. Open: no context-map row carries it (contract open question 3)."
+      - fact: "The financial exposure"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: false
+        required: always
+      - fact: "The approved product backup and recovery requirements"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: open
+        note: "Open: no context-map row carries it."
+      - fact: "The emergency access arrangements"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: false
+        required: open
+        note: "Which accounts are held, never the credentials. Open: no context-map row carries it."
+      - fact: "The Management Team's own key-person dependency"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "By role only; whether it names people is open (contract open question 6)."
+      - fact: "Risk scenarios and supplier exposure"
+        from: "mgmt:role/enterprise-risk-officer"
+        personal_data: false
+        required: always
+      - fact: "A Product Team's recovery results"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "When reported (pt:journey/backup-and-recovery-assurance, stage 8). Open: no context-map row."
+      - fact: "What exercises of the plan showed"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: conditional
+        note: "When an exercise has been held."
+    outputs:
+      - fact: "The draft plan or revision"
+        to: "mgmt:role/continuity-and-emergency-coordinator"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [3, 4, 5, 6, 7]
+    errors:
+      - "mgmt.undecided.continuity-plan-content-not-defined"
+      - "mgmt.undecided.continuity-input-link-not-agreed"
+      - "mgmt.not-permitted.continuity-plan-is-not-a-decision"
+      - "mgmt.not-ready.supplier-risk-assessment-not-accepted"
+    permission: "mgmt:permission/corporate-continuity-planning/propose-continuity-plan"
+    callers:
+      roles:
+        - "mgmt:role/continuity-and-emergency-coordinator"
+        - "mgmt:role/enterprise-risk-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/continuity-and-emergency-coordinator"
+      moment: before_effect
+      what_is_approved: "That the draft goes forward for approval as the corporation's plan; nothing stands yet."
+    open: true
+    open_note: "What the plan must hold and how often it is reviewed are open (contract open question 2); four inputs cross no context-map row (open question 3)."
+
+  - id: "mgmt:operation/corporate-continuity-planning/approve-continuity-plan"
+    purpose: "Approve a drafted plan or revision so that it stands as the corporation's continuity plan."
+    kind: command
+    when_to_use: >-
+      Use it when the role holder accountable for the plan has reviewed the draft and commits the
+      corporation to it.
+    when_not_to_use: >-
+      Never called by an AI agent. Approving the plan exits no vendor, declares no emergency and sets
+      no product's requirements.
+    inputs:
+      - fact: "The draft plan or revision"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The corporate continuity plan"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 6]
+    errors:
+      - "mgmt.undecided.continuity-plan-approver-not-set"
+      - "mgmt.not-found.continuity-plan-not-found"
+    permission: "mgmt:permission/corporate-continuity-planning/approve-continuity-plan"
+    callers:
+      roles:
+        - "mgmt:role/continuity-and-emergency-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/continuity-and-emergency-coordinator"
+      moment: before_effect
+      what_is_approved: "The corporation's continuity plan, as what the corporation commits to."
+    open: true
+    open_note: "Who approves the plan is a recorded gap (contract open question 1); the accountable role stands in until it is set."
+
+  - id: "mgmt:operation/corporate-continuity-planning/decline-continuity-plan"
+    purpose: "Decline a drafted plan or revision, so that it does not stand and the plan last approved remains."
+    kind: command
+    when_to_use: >-
+      Use it when the role holder accountable for the plan does not commit the corporation to a draft.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not withdraw the plan last approved.
+    inputs:
+      - fact: "The draft plan or revision"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The decline of a draft"
+        to: "mgmt:role/enterprise-risk-officer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "mgmt.declined.continuity-plan-declined"
+      - "mgmt.undecided.continuity-plan-approver-not-set"
+    permission: "mgmt:permission/corporate-continuity-planning/decline-continuity-plan"
+    callers:
+      roles:
+        - "mgmt:role/continuity-and-emergency-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/continuity-and-emergency-coordinator"
+      moment: before_effect
+      what_is_approved: "That the draft does not stand, and the reason."
+    open: true
+    open_note: "Who approves or declines the plan is a recorded gap (contract open question 1)."
+
+  - id: "mgmt:operation/corporate-continuity-planning/read-continuity-plan"
+    purpose: "Read the corporation's continuity plan as last approved."
+    kind: query
+    when_to_use: >-
+      Use it when the plan is to be exercised, used in a declared emergency, or checked for the loss
+      of a critical vendor.
+    when_not_to_use: >-
+      Do not use it to read a draft as if it stood. It changes nothing.
+    inputs:
+      - fact: "The wish to read the plan"
+        from: "mgmt:role/continuity-and-emergency-coordinator"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The corporate continuity plan"
+        to: "mgmt:role/continuity-and-emergency-coordinator"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-ready.continuity-plan-not-approved"
+      - "mgmt.not-found.continuity-plan-not-found"
+    permission: "mgmt:permission/corporate-continuity-planning/read-continuity-plan"
+    callers:
+      roles:
+        - "mgmt:role/continuity-and-emergency-coordinator"
+        - "mgmt:role/enterprise-risk-officer"
+        - "mgmt:role/corporate-buyer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether other domains and teams may read the plan, and in what form, is open (contract open question 4)."
+
+open_questions:
+  - "Who approves the plan is a recorded gap (Keeping the corporate continuity plan ready, stage 3); every approval names the accountable role until it is set."
+  - "No events are defined: the plan crosses no context-map row, so no cross-domain contract carries it to other domains or teams."
+  - "The financial exposure is consumed under capital-planning-to-enterprise-risk-financial-exposure; the other inputs have no row (contract open question 3)."

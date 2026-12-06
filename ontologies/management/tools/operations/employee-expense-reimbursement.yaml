@@ -1,0 +1,170 @@
+# Tool design for the capability "Employee expense reimbursement" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/employee-expense-reimbursement, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: only a claim within the expense rules is paid without a person; a claim
+# outside them is held for a role holder; every expense is charged to the team it belongs to.
+# The expense rules are not recorded anywhere, so every operation that needs them is open.
+
+id: "mgmt:tools/operations/employee-expense-reimbursement"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/employee-expense-reimbursement"
+contract: "mgmt:catalog/contract/employee-expense-reimbursement"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+
+operations:
+  - id: "mgmt:operation/employee-expense-reimbursement/record-expense-claim"
+    purpose: "Record an employee's expense claim and the team it belongs to."
+    kind: command
+    when_to_use: >-
+      Use it when an employee makes an expense claim. The claim is taken in as a fact; making
+      it is not a request that anyone here approves.
+    when_not_to_use: >-
+      It checks and pays nothing. Do not use it for spend on a company card, or for a
+      purchase a team has made from a supplier. It never guesses the team a claim belongs to.
+    inputs:
+      - fact: "The expense claim"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From the employee; no role or context-map row carries it (contract open question 3)."
+      - fact: "The team's accounts in the books"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The expense claim, recorded"
+        to: "mgmt:subdomain/payables"
+        personal_data: true
+    preconditions: [1, 3]
+    guarantees: [2]
+    errors:
+      - "mgmt.not-ready.expense-claim-team-not-stated"
+      - "mgmt.not-ready.team-accounts-not-opened"
+    permission: "mgmt:permission/employee-expense-reimbursement/record-expense-claim"
+    callers:
+      roles:
+        - "mgmt:role/payables-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/payables-specialist"
+      moment: after_effect
+      what_is_approved: "Afterwards, that recorded claims name the team they belong to."
+    open: true
+    open_note: "How a claim reaches Payables and who may make one are open: no role in a graph is the claiming employee, so the claimant is not a caller (contract open question 3)."
+
+  - id: "mgmt:operation/employee-expense-reimbursement/check-expense-claim"
+    purpose: "Check a recorded claim against the expense rules: within them, or outside them and held for a role holder."
+    kind: query
+    when_to_use: >-
+      Use it on every recorded claim before anything is paid.
+    when_not_to_use: >-
+      It pays nothing and decides no exception. Where no expense rules are recorded it stops
+      and treats nothing as within the rules.
+    inputs:
+      - fact: "The expense claim"
+        from: "mgmt:subdomain/payables"
+        personal_data: true
+        required: always
+      - fact: "The expense rules"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Not recorded anywhere (contract open question 1)."
+    outputs:
+      - fact: "The outcome of the check"
+        to: "mgmt:subdomain/payables"
+        personal_data: true
+      - fact: "A claim held as an exception"
+        to: "mgmt:role/payables-specialist"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [3]
+    errors:
+      - "mgmt.undecided.expense-rules-not-defined"
+      - "mgmt.not-found.expense-claim-not-found"
+      - "mgmt.undecided.team-confirmation-of-expense-claim"
+    permission: "mgmt:permission/employee-expense-reimbursement/check-expense-claim"
+    callers:
+      roles:
+        - "mgmt:role/payables-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "The expense rules, and whether the team confirms a claim, are open (contract open questions 1 and 2)."
+
+  - id: "mgmt:operation/employee-expense-reimbursement/issue-expense-reimbursement"
+    purpose: "Reimburse a claim that is within the expense rules, charge it to its team and pass it on for recording."
+    kind: command
+    when_to_use: >-
+      Use it for a claim the check found within the expense rules, or one a role holder has
+      decided to reimburse as an exception.
+    when_not_to_use: >-
+      Never use it for a claim outside the rules that no role holder has decided. It does not
+      pay outside an approved payment run and changes no team's budget.
+    inputs:
+      - fact: "The outcome of the check"
+        from: "mgmt:subdomain/payables"
+        personal_data: true
+        required: always
+      - fact: "The role holder's decision on an exception"
+        from: "mgmt:role/payables-specialist"
+        personal_data: true
+        required: conditional
+        note: "When the claim is outside the rules."
+      - fact: "The approved payment run"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: true
+        required: conditional
+        note: "When the reimbursement is paid in a payment run. Open: payment with payroll."
+    outputs:
+      - fact: "The reimbursement due"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: true
+      - fact: "The reimbursement"
+        to: "open"
+        personal_data: true
+      - fact: "The reimbursed expense, for recording by team"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: true
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "mgmt.undecided.expense-rules-not-defined"
+      - "mgmt.not-ready.expense-exception-not-decided"
+      - "mgmt.declined.expense-claim-outside-rules"
+      - "mgmt.withdrawn.expense-claim-withdrawn"
+      - "mgmt.undecided.reimbursement-payment-route"
+      - "mgmt.not-ready.payment-run-not-approved"
+      - "mgmt.undecided.expense-ai-limits-not-set"
+      - "mgmt.provider-unavailable.bank-payment-not-confirmed"
+    permission: "mgmt:permission/employee-expense-reimbursement/issue-expense-reimbursement"
+    callers:
+      roles:
+        - "mgmt:role/payables-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/payables-specialist"
+      moment: after_effect
+      what_is_approved: "Afterwards, that the reimbursements paid were within the expense rules and charged to the right team."
+    open: true
+    open_note: "The expense rules, the limits AI pays within, what the review afterwards tests and payment with payroll are open (contract open questions 1, 4 and 5). Until the rules exist nothing is within them, so nothing is paid without a person."
+
+open_questions:
+  - "No operation records the role holder's decision on an exception: the validator requires every command of an AI-autonomous capability to be unattended, and a person's decision cannot be. The decision is named as an input fact; how the secondary mode (AI-led and human-approved) is written is for the Technical Team's method."
+  - "No event is defined: the reimbursed expense passes inside Finance & Investor Relations, and no cross-domain contract carries a claim in or a reimbursement out."
+  - "No operation hands a reimbursement to Payroll & benefits: no context-map row carries it."
+  - "Every fact here is about an employee's own spending and is flagged as personal data; Data Management & Security has not reviewed the flags or the unattended AI access."

@@ -1,0 +1,126 @@
+---
+id: pt:catalog/contract/product-purchasing
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/product-purchasing
+graph_nodes: [pt:capability/product-purchasing]
+sources:
+  - pt:catalog/capability/product-purchasing
+  - pt:catalog/specification/product-purchasing
+  - mgmt:catalog/policy/corporate-buying-sits-in-procurement
+  - bss:catalog/policy/procurement-advice-is-advisory
+  - bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
+  - bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Product purchasing: capability contract
+
+Promises a Product Team that nothing is ordered for its product until the accountable role has approved the order, that an order placed is within the outside-buying limit and the team budget, and that the choice of what to buy and from whom is the team's own. Written for `bss:journey/recruiting-partner-engagement`, stage 6 ("Purchase and payment set-up"); the capability's other journeys were read for triggers only. The capability sits in **Purchasing & outside services** (`pt:subdomain/purchasing-outside-services`). It is a draft of a candidate capability; all roles named are candidates, and the grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The need | The good or outside service the product needs, and from which supplier the team wants it | The Product Team; Team purchasing coordinator | Open: yes where the supplier or its contact is a person; held in Purchasing & outside services (question 7) | always |
+| The confirmation of budget headroom | Whether the purchase fits the team budget (fits / does not fit) | Team budget & P&L; Team finance steward (row "spend within budget"; graph, contributing role) | no | always |
+| The outside-buying limit | The published limit an order is tested against | Governance sets it (Management Team); Business Support publishes it in the service catalog. Open: it has no value, and no row brings it to this subdomain (questions 2 and 4) | no | always |
+| Sourcing and vendor advice | Business Support's advice on options and suppliers; defined by `bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice` | Sourcing & purchasing advice (Business Support Team), row "sourcing and vendor advice" | no | when the team asked for it |
+| The signed contract | That a contract with the provider has been signed | Open: defined by `pt:catalog/contract/outside-service-contracting` and Business Support's signature routing; which purchases need one is not recorded (question 5) | Open, as the need | Open |
+| The approval of the order | That the accountable role approves or declines the drafted order | Team purchasing coordinator. Open: whether the team's consensus is needed instead (question 1) | no | always, before an order is placed |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The order | What the team orders, from which supplier, for what amount | External party: outside service provider (row "services within limits", two-way). Open: suppliers of goods have no row (question 6) | Open, as the need |
+| The record of the order | That the order was placed, with the supplier, the amount and the team | Purchasing & outside services, for `pt:capability/purchase-submission-for-payment`; Team purchasing coordinator | Open, as the need |
+| The expected spend | What the order commits against the team budget | Team budget & P&L; Team finance steward (same domain) | no |
+
+## Preconditions
+
+1. A need for a good or an outside service for the product has been stated (scenario "An order within the limit and the budget is placed once it is approved", first Given; trigger of the Product Team journey "Buying for the product, from need to payment").
+2. The outside-buying limit is published, so the order can be tested against it (same scenario; made true by `mgmt:capability/delegated-limit-setting` and `bss:capability/delegated-limits-publication`). The limit has no value today (question 2).
+3. The Team finance steward has confirmed whether the purchase fits the team budget (same scenario; graph, contributing role; row "spend within budget").
+4. Before an order is placed: the Team purchasing coordinator has approved the drafted order (scenario "A drafted order commits nothing until it is approved"; rests on the candidate mode and its reason in the graph).
+
+## Guarantees
+
+1. An approved order that is within the outside-buying limit and fits the team budget is placed with the supplier and recorded for submission for payment (scenario "An order within the limit and the budget is placed once it is approved").
+2. A drafted order commits nothing: no order is placed and the team is committed to no spend before the Team purchasing coordinator approves it; a declined draft does not stand (scenarios "A drafted order commits nothing until it is approved" and "An order the Team purchasing coordinator declines does not stand").
+3. No order is placed for a purchase that does not fit the team budget (scenario "A purchase that does not fit the team budget is not ordered"; row "spend within budget").
+4. The choice of what to buy and from whom stays with the Product Team: advice neither approves nor refuses the purchase, and the team's own purchase is not placed in Procurement (scenario "Sourcing advice leaves the choice of supplier with the team"; `bss:catalog/policy/procurement-advice-is-advisory`; `mgmt:catalog/policy/corporate-buying-sits-in-procurement`, point 2).
+5. Ordering pays nothing: the Management Team's Payables pays (domain map; no scenario).
+
+It promises nothing about the supplier's delivery, about signature of a contract, or about what follows above the limit (question 2).
+
+## Error behaviour
+
+Codes marked *new* are proposed in this run's notes for the team's `contracts/errors.md`. No scenario covers the `undecided` rows; they stop and raise the open question.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| An order is to be drafted and no need has been stated (precondition 1) | `pt.not-ready.purchase-need-not-stated` (*new*) | No order is drafted | State the need, then start again |
+| The order is to be tested against the outside-buying limit and the limit has no value (precondition 2) | `mgmt.undecided.outside-buying-limit-not-defined` | Nothing is treated as within or above a limit by assumption | Stop and raise the open question with Governance (question 2) |
+| The purchase is above the published outside-buying limit | `bss.undecided.purchase-above-outside-buying-limit` | No order is placed; no limit is waived | Stop and raise the open question (question 2) |
+| An order is to be approved and the Team finance steward has not confirmed the budget headroom (precondition 3) | `pt.not-ready.budget-headroom-not-confirmed` (*new*) | No order is placed | Ask the Team finance steward for the confirmation |
+| The purchase does not fit the team budget | `pt.declined.purchase-not-within-budget` (*new*) | No order is placed (guarantee 3) | The team decides what to do next; it is not decided here |
+| An order is asked about, or is to be placed, and only a draft exists that is not approved (precondition 4) | `pt.not-ready.order-not-approved` (*new*) | Nothing is placed; the draft is not given as an order (guarantee 2) | Take the draft to the Team purchasing coordinator |
+| The Team purchasing coordinator declines the drafted order | `pt.declined.order-not-accepted` (*new*) | The draft does not stand; nothing is ordered (guarantee 2) | Change the order and propose it again |
+| An order is looked for and none is recorded | `pt.not-found.order-not-found` (*new*) | Nothing is returned | Check whether an order was drafted |
+| It must be known whether the order needs the team's consensus or the coordinator's approval alone | `pt.undecided.order-approval-route` (*new*) | Nothing is placed on an assumed authority | Stop and raise the open question (question 1) |
+| An order is to be placed with no person present, as a small routine buy | `pt.undecided.unattended-routine-buy` (*new*) | Nothing is placed without a person's approval | Stop and raise the open question (question 3) |
+| It must be known whether the purchase needs a signed contract before the order | `pt.undecided.purchase-contract-before-order` (*new*) | Open | Stop and raise the open question (question 5) |
+| The supplier is a vendor every product depends on | `pt.undecided.order-under-shared-vendor-contract` (*new*) | Open: the shared contract and the relationship stay with Procurement | Stop and raise the open question (entry, open question 6) |
+| The build-or-buy position is to reach this subdomain from the Technical Team | `pt.undecided.vendor-contract-handover-not-agreed` | Nothing crosses on an unrecorded link | Stop and raise the open question (entry, open question 5) |
+
+Failures of the advice are defined by Business Support's contracts, not here.
+
+## Rules enforced
+
+- `mgmt:catalog/policy/corporate-buying-sits-in-procurement`, point 2: guarantee 4; the shared-vendor error.
+- `bss:catalog/policy/procurement-advice-is-advisory` (Business Support's rule; honoured from the team's side): guarantee 4.
+- `bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog`: precondition 2; nothing here sets or waives a limit.
+- Product Team context map, "Purchases stay within the team budget" (no catalog entry): precondition 3 and guarantee 3.
+- Precondition 4 and guarantee 2 rest on the candidate mode in the graph, not on a catalog rule.
+
+## Related capabilities
+
+Edges within `bss:journey/recruiting-partner-engagement` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/outside-service-contracting` | precedes | `pt:capability/product-purchasing` | Stage 5 before stage 6. Mere order: no source says which purchases need a signed contract (question 5) |
+| `bss:capability/signature-routing` | precedes | `pt:capability/product-purchasing` | Stage 5 before stage 6. Mere order, as above |
+| `pt:capability/purchase-submission-for-payment` | requires | `pt:capability/product-purchasing` | Submission's precondition 1 (a recorded order) holds only because this capability placed and recorded the order |
+
+Not reported: an edge to `mgmt:capability/team-purchase-payment` (same stage; it rests on the submission, not on the order).
+
+## Links
+
+- Capability entry: [`../capabilities/product-purchasing.md`](../capabilities/product-purchasing.md)
+- Specification: [`../specifications/product-purchasing.feature`](../specifications/product-purchasing.feature)
+- Rules: [`corporate-buying-sits-in-procurement`](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md); [`procurement-advice-is-advisory`](../../../business-support/knowledge-catalog/policies/procurement-advice-is-advisory.md); [`delegated-limits-set-by-the-management-team-published-in-the-service-catalog`](../../../business-support/knowledge-catalog/policies/delegated-limits-set-by-the-management-team-published-in-the-service-catalog.md)
+- Decisions (domain map "Decisions from review" row, ADR or DDR): Product Team domain map, "Who places a team's orders and manages its vendors?".
+- Cross-domain contracts it relies on: [`sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice`](../../../business-support/knowledge-catalog/contracts/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md) and [`service-catalog-service-levels-to-purchasing-outside-services-service-catalog`](../../../business-support/knowledge-catalog/contracts/service-catalog-service-levels-to-purchasing-outside-services-service-catalog.md) (Business Support's). None is written for the row "Team budget & P&L | Purchasing & outside services | spend within budget": both ends are in one domain and may share a model.
+
+## Open questions
+
+For the steward:
+
+1. **Whether an order is the Team purchasing coordinator's to approve, or the team's to agree by consensus** (entry, open question 2). The answer would change precondition 4, guarantee 2 and the scenarios on approval.
+
+Parked:
+
+2. **The outside-buying limit has no value, and what follows above it is not recorded.**
+3. **What a "small routine buy" is**, and whether such an order may be placed with no person present (graph, secondary mode).
+4. **How the limit reaches this subdomain**: through Consensus decisions & escalation, through the service catalog, or both. Needs agreement from `pt-management`, `mgmt-strategy-governance` and `bss-service-management`.
+5. **Whether an order needs a signed contract first, and when.**
+6. **Suppliers of goods** have no external party in the context map.
+7. **Personal data** in the need and the order where the supplier or its contact is a person; Data Management & Security has not reviewed the flags.

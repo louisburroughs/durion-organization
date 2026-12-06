@@ -1,0 +1,179 @@
+# Tool design for the capability "Investor feedback handling" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/investor-feedback-handling, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: nothing is passed on that the role holder has not confirmed, nothing is said
+# to an investor beyond the disclosure policy, and nothing here commits the strategy.
+
+id: "mgmt:tools/operations/investor-feedback-handling"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/investor-feedback-handling"
+contract: "mgmt:catalog/contract/investor-feedback-handling"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an investor relations workspace."
+
+operations:
+  - id: "mgmt:operation/investor-feedback-handling/record-investor-feedback"
+    purpose: "Record feedback an investor or shareholder has given."
+    kind: command
+    when_to_use: >-
+      Use it when the person holding the investor relations role has heard feedback from an
+      investor or shareholder, on any occasion. The record stays in Existing investor relations.
+    when_not_to_use: >-
+      Do not use it for a board nomination, a vote or a request for a report: those have
+      capabilities of their own. It passes nothing to Strategy and tells the investor nothing.
+    inputs:
+      - fact: "Feedback from an investor or shareholder"
+        from: "external party: existing investors and shareholders"
+        personal_data: true
+        required: always
+      - fact: "The disclosure policy"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+        note: "For what is said to the investor while feedback is gathered."
+    outputs:
+      - fact: "The feedback as gathered"
+        to: "mgmt:subdomain/existing-investor-relations"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [3, 4]
+    errors:
+      - "mgmt.not-found.disclosure-policy-not-in-force"
+      - "mgmt.not-permitted.information-beyond-disclosure-policy-in-feedback-exchange"
+      - "mgmt.not-permitted.strategy-commitment-in-feedback-exchange"
+      - "mgmt.undecided.investor-feedback-outside-strategy"
+    permission: "mgmt:permission/investor-feedback-handling/record-investor-feedback"
+    callers:
+      roles:
+        - "mgmt:role/investor-relations-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How and how often feedback is gathered, and where feedback that is not about strategy goes, are open (contract open questions 2 and 5)."
+
+  - id: "mgmt:operation/investor-feedback-handling/propose-feedback-summary"
+    purpose: "Prepare a summary of gathered feedback for the role holder to confirm."
+    kind: command
+    when_to_use: >-
+      Use it when feedback has been gathered and is to be passed to Strategy. An AI agent may
+      draw the themes together in a session the role holder is driving.
+    when_not_to_use: >-
+      A summary that is not confirmed is not the investors' feedback and goes nowhere. It
+      adds no view of its own on the strategy.
+    inputs:
+      - fact: "The feedback as gathered"
+        from: "mgmt:subdomain/existing-investor-relations"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The summary for confirmation"
+        to: "mgmt:role/investor-relations-officer"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2, 5]
+    errors:
+      - "mgmt.not-found.investor-feedback-not-gathered"
+      - "mgmt.undecided.investor-feedback-attribution"
+    permission: "mgmt:permission/investor-feedback-handling/propose-feedback-summary"
+    callers:
+      roles:
+        - "mgmt:role/investor-relations-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a summary may name an investor, and what it may leave out, are open (contract open questions 1 and 6)."
+
+  - id: "mgmt:operation/investor-feedback-handling/hand-over-investor-feedback"
+    purpose: "Pass confirmed investor feedback to Strategy."
+    kind: command
+    when_to_use: >-
+      Use it when the person holding the investor relations role confirms the feedback and
+      it is to inform the strategy, on Strategy's wish or after a report has gone out.
+    when_not_to_use: >-
+      Never called by an AI agent with no person present. It sets no theme or goal and is no
+      reply to the investor. It passes nothing that names an investor while attribution is
+      undecided.
+    inputs:
+      - fact: "The confirmation of a summary"
+        from: "mgmt:role/investor-relations-officer"
+        personal_data: false
+        required: always
+      - fact: "The wish to have investor feedback for the strategy"
+        from: "mgmt:subdomain/strategy"
+        personal_data: false
+        required: conditional
+        note: "When Strategy asks. An input fact, not a request that is approved."
+    outputs:
+      - fact: "Investor feedback"
+        to: "mgmt:subdomain/strategy"
+        personal_data: true
+    preconditions: [1, 3]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "mgmt.not-ready.investor-feedback-not-confirmed"
+      - "mgmt.not-found.investor-feedback-not-gathered"
+      - "mgmt.undecided.investor-feedback-attribution"
+      - "mgmt.undecided.investor-feedback-outside-strategy"
+      - "mgmt.undecided.reply-to-investor-feedback"
+    permission: "mgmt:permission/investor-feedback-handling/hand-over-investor-feedback"
+    callers:
+      roles:
+        - "mgmt:role/investor-relations-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Attribution, the split with Strategy's investor feedback intake and whether an investor hears what became of the feedback are open (contract open questions 1, 3 and 4). Flagged as personal data until attribution is decided."
+
+  - id: "mgmt:operation/investor-feedback-handling/list-investor-feedback"
+    purpose: "List the feedback gathered, and what has been passed to Strategy."
+    kind: query
+    when_to_use: >-
+      Use it inside Existing investor relations to see what investors have said and what
+      has already been passed on.
+    when_not_to_use: >-
+      It is not Strategy's view of the feedback: Strategy receives what is handed over. It
+      changes nothing.
+    inputs:
+      - fact: "The wish to see gathered feedback"
+        from: "mgmt:role/investor-relations-officer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The feedback as gathered"
+        to: "mgmt:role/investor-relations-officer"
+        personal_data: true
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "mgmt.not-found.investor-feedback-not-gathered"
+    permission: "mgmt:permission/investor-feedback-handling/list-investor-feedback"
+    callers:
+      roles:
+        - "mgmt:role/investor-relations-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "mgmt:event/investor-feedback-handling/investor-feedback"
+    direction: emits
+    fact: "Investor feedback"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/existing-investor-relations-to-strategy-investor-feedback"
+    counterpart: "mgmt:subdomain/strategy"
+    operation: "mgmt:operation/investor-feedback-handling/hand-over-investor-feedback"
+
+open_questions:
+  - "The Chief executive officer is a contributing role in the graph (receipt of investor feedback for strategy) and is not a caller here: receipt is on Strategy's side of the cross-domain contract."
+  - "No operation replies to an investor: whether and how an investor hears what became of the feedback is open."
+  - "The disclosure policy comes over Governance's cross-domain contract; it is named as an input fact, with no event on this side."

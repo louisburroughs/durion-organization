@@ -1,0 +1,82 @@
+---
+id: bss:catalog/contract/market-and-competitor-research-methods
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: bss:capability/market-and-competitor-research-methods
+graph_nodes: [bss:capability/market-and-competitor-research-methods]
+sources: [bss:catalog/capability/market-and-competitor-research-methods, bss:catalog/specification/market-and-competitor-research-methods, bss:catalog/policy/marketing-and-analytics-methods-and-training-only, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md]
+---
+
+# Market and competitor research methods: capability contract
+
+Promises a team approved methods for sizing a market and analysing competitors and substitute products for its own product. It sits in Marketing methods & training. Business Support supplies methods, not research: it makes no team's study.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| Method need | That a team lacks a research method, or that one no longer fits | Marketing, Business analytics (Product Team). For the Management Team's Strategy: Open, no context-map row (entry, open questions 1 and 2) | no | when a method is drafted or revised on a team's need; picking a method up needs no request |
+| Analysis methods for what the research produces | Which analytics methods fit the market and customer data a study produces | Business analytics methods & training (candidate role `bss:role/analytics-methods-steward`, same domain) | no | when a method is drafted or revised |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| Market and competitor research methods | The approved methods; no study, market size or finding about any competitor | Marketing, Business analytics (Product Team). Strategy (Management Team): Open (entry, open questions 1 and 2). Whether they are published through the Marketing method library is open (entry, open question 3) | no |
+| Proposed method awaiting approval | A drafted new or revised method | Marketing methods steward | no |
+
+## Preconditions
+
+1. One of the entry's starting events has occurred (entry, "Starts when"). Picking a method up needs no request and no approval (scenario "A team studies its own market with the methods").
+2. For a method to be provided: the Marketing methods steward has approved it (scenario "A team studies its own market with the methods"; graph mode, candidate).
+
+## Guarantees
+
+1. A team that picks the methods up holds approved methods and makes its own study with them; no team needs an approval to use them (scenario "A team studies its own market with the methods").
+2. Business Support makes no market or competitor study for a team; the study stays the team's own work (scenario "Business Support supplies methods, not research").
+3. A draft that is not approved is never among the methods provided (scenario "A method that is not approved is not provided").
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A research method is looked for and none is approved for the need | `bss.not-found.no-research-method-published` | Nothing is presented as a method | Raises the method need; its own study does not wait on the method |
+| A drafted method is to be relied on and the Marketing methods steward has not approved it | `bss.not-ready.research-method-not-approved` | Only approved methods are provided | Takes the draft to approval, or uses an approved method |
+| The Marketing methods steward declines a drafted method | `bss.declined.research-method-draft-not-accepted` | The draft does not stand | Changes the draft and proposes it again |
+| Business Support is asked to produce a team's marketing, research or analysis | `bss.declined.marketing-and-analysis-stay-with-team` | The team still holds the methods | Makes its own study; may ask for training or for help applying a method |
+| The methods are asked for the Management Team's corporate market intelligence | `bss.undecided.research-methods-for-corporate-market-intelligence` | Nothing changes for Product Teams | Stops and raises the open question (entry, open questions 1 and 2) |
+| A method would state a legal limit on researching competitors or on using market and customer data, and no source says what it must state | `bss.undecided.legal-limits-of-competitor-research` | No method states a legal rule on a guess | Stops and raises the open question (entry, open question 5) |
+| A method is to be revised or retired | `bss.undecided.method-revision-or-retirement` | The method stays as last approved | Stops and raises the open question (entry, open question 4) |
+
+## Rules enforced
+
+- `bss:catalog/policy/marketing-and-analytics-methods-and-training-only`: guarantee 2, error `bss.declined.marketing-and-analysis-stay-with-team`.
+- Guarantee 1 (no approval to use) rests on the Business Support context map, design principles 1 and 2; no policy entry states them yet.
+
+## Related capabilities
+
+Edges within `mgmt:journey/corporate-strategy-cycle`.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `bss:capability/market-and-competitor-research-methods` | precedes | `mgmt:capability/market-intelligence-gathering` | The methods are selected before the Management Team uses them (`bss:journey/management-team-method-support`, stage 2 before stage 4). Not `requires`: no source makes a method a condition, and whether the capability serves corporate market intelligence is open |
+| `bss:capability/market-and-competitor-research-methods` | parallel_with | `bss:capability/analytics-method-library` | Both at stage 1; no source orders them |
+
+## Links
+
+- Capability entry: [`../capabilities/market-and-competitor-research-methods.md`](../capabilities/market-and-competitor-research-methods.md)
+- Specification: [`../specifications/market-and-competitor-research-methods.feature`](../specifications/market-and-competitor-research-methods.feature)
+- Rules: [`../policies/marketing-and-analytics-methods-and-training-only.md`](../policies/marketing-and-analytics-methods-and-training-only.md)
+- Decisions: Business Support domain map, Scope decisions, "Marketing and business analytics".
+- Cross-domain contracts it relies on: none exists. The rows "marketing methods, training", Out to the team, for Product Teams and for the Management Team (Brand & corporate communications) have no cross-domain contract; neither was written here, because neither carries this journey's hand-over to Strategy. The Product Team's side is `pt:catalog/contract/market-and-competitor-analysis`.
+
+## Open questions
+
+1. Whether the capability serves corporate market intelligence, and the missing row to Strategy (entry, open questions 1 and 2).
+2. Whether the methods are published through the Marketing method library (entry, open question 3).
+3. Revision and retirement (entry, open question 4).
+4. Legal limits on competitor research and on the use of market and customer data (entry, open question 5). United States federal and state law first, the states not listed; Canada after.
+5. Help with applying a method has no input, output or guarantee here: its boundary is not defined (entry, open question 6).

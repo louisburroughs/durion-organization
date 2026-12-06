@@ -1,0 +1,178 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/escalation-process-history, for
+# mgmt:journey/escalated-deadlock-resolution, stage 4.
+# Kept visible: the Management Team's question is an input fact, not something approved.
+# No operation stores, reads or returns anything that was said in coaching or in a
+# facilitated discussion, an outcome of a step, or a judgement on the issue.
+
+id: "bss:tools/operations/escalation-process-history"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/escalation-process-history"
+contract: "bss:catalog/contract/escalation-process-history"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+
+operations:
+  - id: "bss:operation/escalation-process-history/check-conflict-coaching-took-place"
+    purpose: "Confirm, for an escalated issue, whether conflict coaching took place, and nothing of its content."
+    kind: query
+    when_to_use: >-
+      Use it when a team has escalated an issue and the steps already taken are being put
+      together, to learn from Conflict coaching & advice whether conflict coaching is one
+      of them.
+    when_not_to_use: >-
+      Do not use it when no issue has been escalated. It returns nothing that was said, no
+      outcome and no view on the people. It does not say that conflict coaching was not
+      the applicable step: whether that may be shown is open.
+    inputs:
+      - fact: "That an issue has been escalated"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: always
+        note: "Personal data depends on the matter. Never the positions taken on the issue."
+      - fact: "That conflict coaching took place"
+        from: "bss:subdomain/mediation-conflict-resolution"
+        personal_data: true
+        required: conditional
+        note: "When held. How an engagement is tied to the escalated issue is open (contract open question 1)."
+    outputs:
+      - fact: "The steps already taken"
+        to: "bss:role/consensus-facilitator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2, 3, 5]
+    errors:
+      - "bss.not-ready.issue-not-escalated"
+      - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
+      - "bss.undecided.process-history-source-and-matching"
+      - "bss.undecided.coaching-not-applicable-in-process-history"
+    permission: "bss:permission/escalation-process-history/check-conflict-coaching-took-place"
+    callers:
+      roles:
+        - "bss:role/mediator"
+        - "bss:role/consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "How an engagement fact is tied to an issue, and how a fact about named people passes between the two subdomains, are open (contract open question 1). No AI agent is given here because the fact comes from a human-only capability; no source decides it."
+
+  - id: "bss:operation/escalation-process-history/issue-steps-already-taken"
+    purpose: "Tell the Management Team which earlier steps have been taken on an escalated issue."
+    kind: command
+    when_to_use: >-
+      Use it when a team has escalated an issue and the Management Team has asked which
+      earlier steps have been taken. It reports, by rule and in a fixed form, the named
+      steps about which Business Support holds a fact, and says where it holds none.
+    when_not_to_use: >-
+      Do not use it without an escalation, or to tell anyone but the Management Team. It
+      carries nothing that was said, no outcome of a step, no judgement and no
+      recommendation. It reports no step that no held fact supports.
+    inputs:
+      - fact: "That an issue has been escalated"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: always
+        note: "Personal data depends on the matter."
+      - fact: "The Management Team's question"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+        note: "An input fact, not something approved."
+      - fact: "That conflict coaching took place"
+        from: "bss:subdomain/mediation-conflict-resolution"
+        personal_data: true
+        required: conditional
+        note: "When held."
+      - fact: "That a facilitated discussion took place"
+        from: "bss:subdomain/consensus-facilitation-escalation-support"
+        personal_data: true
+        required: conditional
+        note: "When held."
+      - fact: "That direct discussion or renegotiation took place"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "No source says how Business Support comes to know a team's own steps (contract open question 1)."
+    outputs:
+      - fact: "The steps already taken"
+        to: "mgmt:subdomain/governance"
+        personal_data: true
+      - fact: "That Business Support holds no fact about a step"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5, 6]
+    errors:
+      - "bss.not-ready.issue-not-escalated"
+      - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
+      - "bss.declined.process-history-gives-no-judgement"
+      - "bss.undecided.process-history-source-and-matching"
+      - "bss.undecided.step-outcome-in-process-history"
+      - "bss.undecided.coaching-not-applicable-in-process-history"
+      - "bss.undecided.process-history-outside-team-escalation"
+    permission: "bss:permission/escalation-process-history/issue-steps-already-taken"
+    callers:
+      roles:
+        - "bss:role/consensus-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The log and the fixed form are not defined, and the source of a team's own steps is open (contract open question 1); whether the people in a step are named is open (contract open question 7)."
+
+  - id: "bss:operation/escalation-process-history/read-steps-already-taken"
+    purpose: "Read the steps already taken that were told to the Management Team on an escalated issue."
+    kind: query
+    when_to_use: >-
+      Use it when the Management Team, resolving an escalated issue, or the Consensus
+      facilitator wants to see again which steps were reported.
+    when_not_to_use: >-
+      It returns nothing when no issue has been escalated, and nothing that was said. A
+      team does not use it to learn about its members' engagements; whether the team that
+      escalated may read what was shared about it is open.
+    inputs:
+      - fact: "That an issue has been escalated"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: always
+        note: "Personal data depends on the matter."
+    outputs:
+      - fact: "The steps already taken"
+        to: "mgmt:subdomain/governance"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "bss.not-ready.issue-not-escalated"
+      - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
+    permission: "bss:permission/escalation-process-history/read-steps-already-taken"
+    callers:
+      roles:
+        - "mgmt:role/management-consensus-facilitator"
+        - "bss:role/consensus-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which Management role asks, and whether the escalating team may read it, are open (contract open question 6)."
+
+events:
+  - id: "bss:event/escalation-process-history/steps-already-taken"
+    direction: emits
+    fact: "The steps already taken on an escalated issue, never what was said"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/consensus-facilitation-escalation-support-to-governance-escalation-steps-already-taken"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "bss:operation/escalation-process-history/issue-steps-already-taken"
+
+open_questions:
+  - "The factual log and the fixed form the mode rests on are not defined, and no source says how Business Support learns of a team's own steps or ties an engagement to an issue (contract open question 1)."
+  - "Whether the history may say how a step ended, or that conflict coaching was not the applicable step, is not decided; no operation carries either (contract open questions 2 and 3)."
+  - "The Management Team's own deadlock and the Business Support Team's own escalated issue have no operation of their own (contract open question 5)."
+  - "Which Management role asks is not agreed; the caller named is the role the journey stage names (contract open question 6)."
+  - "The Management Team's question has no context-map row of its own, so it is an input fact and no event is consumed."

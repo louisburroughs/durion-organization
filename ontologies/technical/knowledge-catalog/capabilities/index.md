@@ -6,23 +6,51 @@ What the business can do. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
+| [Adoption documentation](adoption-documentation.md) | Documents packaged innovations so that a team can understand and adopt them without the originators. | draft |
+| [Advancement and transfer reporting](advancement-and-transfer-reporting.md) | Reports advancement and transfer outcomes to the Management Team, including members who are ready but have remained unselected for a long time, so the team is seen to be neither second-class nor a holding area. | draft |
+| [Billing service sourcing](billing-service-sourcing.md) | Sources the one standard billing service for every product, most likely a third party so card data and sales-tax handling stay with the provider. | draft |
+| [Build-or-buy evaluation](build-or-buy-evaluation.md) | Decides, for a technical component, whether to source it or build it. | draft |
 | [Capability assessment](capability-assessment.md) | Assesses what a new hire or developing employee can already do and where they need to grow. | draft |
+| [Commitment matching](commitment-matching.md) | Matching planned work to the commitments members have made in their TMLUs. | draft |
+| [Component intake](component-intake.md) | Takes packaged innovations and sourced or built components into the maintained reusable set. | draft |
+| [Component maintenance and release](component-maintenance-and-release.md) | Maintains, versions and releases the shared frameworks and components that products embed. | draft |
 | [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.md) | Applying the code of conduct and the conflict-of-interest rule in the Technical Team's own consensus decisions, including a member declaring an interest and standing aside. | draft |
 | [Consensus decision-making](consensus-decision-making.md) | Making the Technical Team's own collective decisions by consensus among its members. | draft |
+| [Customer off-boarding automation tooling](customer-off-boarding-automation-tooling.md) | Builds the tools that automate the end of a customer subscription, following the process Business Support develops, for each Product Team to run on its own product. | draft |
 | [Development planning](development-planning.md) | Turns an assessment into a development plan that mentoring then works from. | draft |
+| [Escalation to Management](escalation-to-management.md) | Taking issues the Technical Team cannot resolve by consensus to the Management Team for resolution. | draft |
+| [Graduate intake](graduate-intake.md) | Receives graduate hires coming from universities and the research community into onboarding. | draft |
 | [Hiring within corporate procedures](hiring-within-corporate-procedures.md) | Hiring selected members in line with corporate personnel and budget procedures. | draft |
+| [Licence clearance record keeping](licence-clearance-record-keeping.md) | Keeps the record of the licence assessment behind each component the Technical Team recommends, so the basis for the recommendation can be shown later. | draft |
 | [Member selection](member-selection.md) | Choosing who joins the Technical Team as one of its own members. | draft |
 | [Member transfer handover](member-transfer-handover.md) | Supports a selected member's move out of the Technical Team by handing over, with the member, what the receiving team needs to know about the member's skills and remaining development needs. | draft |
 | [Membership change handling](membership-change-handling.md) | Receiving a member's resignation and passing it to Employment & separation, and adjusting the Technical Team's membership when a member leaves or is selected by another team. | draft |
 | [Mentor capacity monitoring](mentor-capacity-monitoring.md) | Tracks whether the team has enough experienced mentors for the people it is developing and raises shortfalls. | draft |
 | [Mentor matching](mentor-matching.md) | Pairs each developing member with an experienced mentor suited to their development plan. | draft |
+| [Model provider watch](model-provider-watch.md) | Watches AI model providers for model changes and end of support, and tells the teams when a model they depend on changes or is ending. | draft |
 | [New-hire onboarding](new-hire-onboarding.md) | Welcomes new hires and developing employees placed in the Technical Team and gets them working in its lab environment. | draft |
+| [Non-production isolation](non-production-isolation.md) | Keeps the Technical Team's tools-development sandboxes separate from any production system and from the Product Teams' own product-development sandboxes. | draft |
+| [Observability pattern adoption](observability-pattern-adoption.md) | Turns the observability patterns in the reference architectures into practices and tooling Product Teams can use (graph description, unchanged in meaning). | draft |
 | [Operating budget planning](operating-budget-planning.md) | Preparing and agreeing the Technical Team's operating budget. | draft |
+| [Product Team innovation intake](product-team-innovation-intake.md) | Receiving innovations that Product Teams discover locally and investigating them through experiments. | draft |
+| [Profit-share allocation](profit-share-allocation.md) | Allocating the Technical Team's agreed percentage of total company profits among its members. | draft |
+| [Progress tracking](progress-tracking.md) | Tracking the progress of the team's work and making it visible to its members. | draft |
+| [Readiness review](readiness-review.md) | Judges a member's readiness to advance or transfer against the published criteria, using the growth shown through mentoring. | draft |
+| [Recommendation and adoption register](recommendation-and-adoption-register.md) | Keeps the Technical Team's one register of what it has recommended, covering components, frameworks and packaged innovations, and of which teams adopted each one. | draft |
+| [Research partnership coordination](research-partnership-coordination.md) | Working with universities and the research community on shared research questions and experiments. | draft |
 | [Responsibility allocation](responsibility-allocation.md) | Allocating the Technical Team's responsibilities among its members. | draft |
 | [Responsibility cover planning](responsibility-cover-planning.md) | Identifying responsibilities, knowledge and tool or sandbox access held by a single Technical Team member and arranging a second member able to cover each, and reallocating a member's responsibilities and planning cover during a long... | draft |
 | [Sandbox provisioning](sandbox-provisioning.md) | Sets up the non-production environments in which the Technical Team develops and tests its tools. | draft |
+| [Shared vendor selection](shared-vendor-selection.md) | Selects, and when needed reselects, the vendor for a component every product depends on, and hands the choice over for contracting. | draft |
 | [Staffing needs planning](staffing-needs-planning.md) | Working out which skills and how many members the team needs, including enough experienced mentors. | draft |
+| [Standard billing integration](standard-billing-integration.md) | Provides the integration each product embeds to use the one standard billing service. | draft |
+| [Team risk reporting](team-risk-reporting.md) | Identifies the risks to the Technical Team's own work, commitments and budget and reports them to the Management Team. | draft |
+| [Team work planning](team-work-planning.md) | Planning the Technical Team's own work across its experiments, methods and tooling, including the method and tooling it supplies for a mandatory cross-team change in time for its fixed date. | draft |
+| [Technical risk reporting](technical-risk-reporting.md) | Surfaces technical risk found in architecture decisions to the Management Team. | draft |
 | [Technical skills framework](technical-skills-framework.md) | Describes the technical skills and levels that capability assessments, development plans and advancement criteria for people placed in the Technical Team are measured against. | draft |
 | [TMLU negotiation](tmlu-negotiation.md) | Negotiating each member's Team Member Letter of Understanding (TMLU) with the team. | draft |
+| [TMLU record keeping](tmlu-record-keeping.md) | Keeping the Technical Team's own Team Member Letter of Understanding (TMLU) records current and accessible to the team, and carrying out the retention schedule and any legal hold on them. | draft |
+| [TMLU review](tmlu-review.md) | Reviewing each member's Team Member Letter of Understanding (TMLU) against what was agreed and revising it when responsibilities change. | draft |
 | [Transfer candidate availability](transfer-candidate-availability.md) | Makes members who are ready available for selection by a Product Team or the Business Support Team, which decides the transfer. | draft |
 | [Vacancy definition](vacancy-definition.md) | Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |
+| [Vendor and licence assessment](vendor-and-licence-assessment.md) | Assesses technology vendors, open-source components and their licences for technical fit before a component is sourced. | draft |

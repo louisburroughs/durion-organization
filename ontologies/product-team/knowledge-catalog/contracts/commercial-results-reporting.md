@@ -1,0 +1,122 @@
+---
+id: pt:catalog/contract/commercial-results-reporting
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/commercial-results-reporting
+graph_nodes: [pt:capability/commercial-results-reporting]
+sources:
+  - pt:catalog/capability/commercial-results-reporting
+  - pt:catalog/specification/commercial-results-reporting
+  - pt:catalog/invariant/consensus-not-voting
+  - pt:catalog/contract/budget-tracking-and-variance
+  - bss:catalog/policy/marketing-and-analytics-methods-and-training-only
+  - bss:catalog/policy/privacy-requirements-published-once-for-every-team
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Commercial results reporting: capability contract
+
+Promises a Product Team that its product's commercial results are reported to it from prepared data, with figures computed the same way every time, and that the report decides nothing. Written for `pt:journey/budget-tracking-and-variance`, stage 1 ("Collection of spend and revenue reports"). The capability sits in **Business analytics** (`pt:subdomain/business-analytics`). It is a draft of a candidate capability; all roles named are candidates, and the grouping of inputs and outputs is *Proposed*. It states no law.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| Prepared data about the product's commercial results | Data made ready for analysis | Business analytics (`pt:capability/analytics-data-preparation`) | Open; flagged yes until decided: a customer may be a person, and what may be used is open (question 6). Held in Business analytics | always |
+| Billing and revenue data | What the product billed and what was collected | Open: no capability or context-map row brings it to the team (question 2) | Open | Open |
+| The team's agreed sales targets and marketing goals | The goals the results are set against | Sales & customer contracts and Marketing (`pt:capability/sales-target-setting`, `pt:capability/marketing-goal-setting`; same domain) | no | when goals are agreed |
+| The period reported on | The period the results cover | Business analyst; Open: no rule defines the periods (question 4) | no | always |
+| The reporting standard and metric definitions | How results are measured so teams compare like with like | Business analytics methods & training (Business Support Team), as adopted by the team | no | Open (question 5) |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The commercial results report: the figures | The product's commercial results for the period, against the team's goals or as baselines | Business analytics (held there); the Product Team; roles of Go-to-Market. Open: Team budget & P&L and Product roadmap & improvement (graph and journeys only; no row; questions 3 and 7) | Open: no, if the report shows results for the product only (question 6) |
+| The commercial results report: the commentary | Commentary added by AI, marked as commentary | As above | As above |
+
+Nothing leaves the team from this capability.
+
+## Preconditions
+
+1. Data about the product's commercial results has been prepared for analysis (scenario "Commercial results are reported to the team against its goals"; made true by `pt:capability/analytics-data-preparation`).
+2. The period reported on has been stated (entry, "Starts when"; which periods exist is open, question 4).
+
+Agreed goals are not a precondition: the report is used to prepare baselines before goals are agreed (scenario "Results are reported as baselines before goals are agreed").
+
+## Guarantees
+
+1. A commercial results report is recorded and the team's roles can read it; it sets the results against the team's agreed goals ("Commercial results are reported to the team against its goals").
+2. Where no goals are agreed, the report gives the results as baselines and says so ("Results are reported as baselines before goals are agreed").
+3. The figures are computed the same way every time: the same prepared data gives the same figures. Commentary added by AI is marked as commentary and kept apart from the figures ("The same data gives the same figures"; rests on the candidate mode).
+4. No report is produced from data that has not been prepared ("No report is produced from data that has not been prepared").
+5. The report decides nothing: it changes no budget, target, price or roadmap, and the decision stays with the role or the team that makes it ("The report decides nothing"; `pt:catalog/invariant/consensus-not-voting`). It is not a record in the books and not the product P&L (entry, Exceptions).
+
+It promises nothing about which results the report holds, about billing and revenue data being included or complete, or about the report reaching another domain (questions 1, 2, 3 and 7).
+
+## Error behaviour
+
+Codes marked *new* are proposed in the notes for the team's `contracts/errors.md`; the others exist there. No scenario covers the `undecided` rows.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A report is asked for and the data has not been prepared (precondition 1) | `pt.not-ready.analytics-data-not-prepared` | No report is produced (guarantee 4) | Has the data prepared (Analytics data preparation) |
+| A report is looked for and none is recorded for the period | `pt.not-found.commercial-results-report-not-found` (*new*) | Nothing is returned | Has the report made |
+| The report is asked for as a decision on a budget, a target, a price or the roadmap | `pt.declined.analysis-findings-are-not-a-decision` | Nothing is decided (guarantee 5) | Takes the report to the role or the team that decides |
+| It must be known which results or measures the report holds, or by which metric definitions | `pt.undecided.commercial-results-content-undefined` (*new*) | No result is reported on an assumed definition | Stops and raises the open question (questions 1 and 5) |
+| The report is asked for a period no rule defines | `pt.undecided.commercial-results-period-undefined` (*new*) | Open | Stops and raises the open question (question 4) |
+| Billing or revenue data from central billing is to be included and nothing brings it to the team | `pt.undecided.billing-and-revenue-data-source-undefined` (*new*) | The report says that it is not included; nothing is assumed | Stops and raises the open question (question 2) |
+| It must be known whether the report may show results for a named customer or a person | `pt.undecided.customer-data-use-in-analysis` | Nothing that names a person is recorded in the report | Stops and raises the open question (question 6) |
+| The report is to pass to a subdomain outside Go-to-Market and no context-map row carries it | `pt.undecided.analysis-findings-handover-not-agreed` | Nothing crosses on an unrecorded link | Stops and raises the open question (questions 3 and 7) |
+
+## Rules enforced
+
+- `pt:catalog/invariant/consensus-not-voting`: guarantee 5.
+- `bss:catalog/policy/marketing-and-analytics-methods-and-training-only`: the reporting standard enters as a method the team uses; it sets no goal or target (Inputs).
+- `bss:catalog/policy/privacy-requirements-published-once-for-every-team`: named for the undecided error; no requirement is published to Business analytics.
+- Guarantees 3 and 4 rest on the graph's mode and its reason (candidate), not on a catalog rule. The absence of an approval rests on the candidate mode (deterministic).
+
+## Related capabilities
+
+Edges within `pt:journey/budget-tracking-and-variance` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/commercial-results-reporting` | parallel_with | `mgmt:capability/budget-spend-tracking` | Both in stage 1, "Collection of spend and revenue reports"; no source shows either using the other's output |
+| `pt:capability/commercial-results-reporting` | parallel_with | `mgmt:capability/company-card-administration` | As above |
+| `pt:capability/commercial-results-reporting` | parallel_with | `mgmt:capability/employee-expense-reimbursement` | As above |
+| `pt:capability/commercial-results-reporting` | parallel_with | `bss:capability/team-usage-reporting` | As above |
+| `pt:capability/commercial-results-reporting` | precedes | `pt:capability/budget-tracking-and-variance` | Stage 1 before stage 3. Mere order: that contract's preconditions do not need the report, and it leaves the source of revenue actuals open |
+
+Not reported: `requires` on `pt:capability/analytics-data-preparation` (it makes precondition 1 true, but it is not a capability of this journey).
+
+## Links
+
+- Capability entry: [`../capabilities/commercial-results-reporting.md`](../capabilities/commercial-results-reporting.md)
+- Specification: [`../specifications/commercial-results-reporting.feature`](../specifications/commercial-results-reporting.feature)
+- Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md); [`marketing-and-analytics-methods-and-training-only`](../../../business-support/knowledge-catalog/policies/marketing-and-analytics-methods-and-training-only.md); [`privacy-requirements-published-once-for-every-team`](../../../business-support/knowledge-catalog/policies/privacy-requirements-published-once-for-every-team.md)
+- Decisions (domain map "Decisions from review" row, ADR or DDR): none.
+- Cross-domain contracts it relies on: none. No context-map row carries the report out of Go-to-Market, and none brings billing or revenue data in.
+
+## Open questions
+
+For the steward:
+
+3. **Whether this report is the source of revenue actuals for the budget comparison**, or whether they come from the Management Team's central billing (entry, open question 3). The answer would add a context-map row, could change stage 1 of the journey, and would make the `precedes` edge a `requires`. Needs agreement from `pt-finance` and `mgmt-finance-investor-relations`.
+
+Parked (numbers follow the entry):
+
+1. What "commercial results" hold.
+2. Where billing and revenue data for the report comes from. Needs agreement from `mgmt-finance-investor-relations`.
+4. The reporting period and how often.
+5. Whether the report must follow Business Support's reporting standards. Needs agreement from `bss-marketing-analytics-enablement`.
+6. Customer data and personal data in the report; no law is stated. Needs agreement from `bss-data-management-security`.
+7. How the report reaches Product roadmap & improvement. Needs agreement from `pt-product-evolution`.
+8. Figures found wrong after use; review of the AI commentary.
+9. "Commercial results" and "product results".

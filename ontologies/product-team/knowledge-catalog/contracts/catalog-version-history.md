@@ -1,0 +1,113 @@
+---
+id: pt:catalog/contract/catalog-version-history
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/catalog-version-history
+graph_nodes: [pt:capability/catalog-version-history]
+sources:
+  - pt:catalog/capability/catalog-version-history
+  - pt:catalog/specification/catalog-version-history
+  - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - bss:catalog/policy/who-may-request-a-legal-hold
+  - pt:catalog/contract/product-handover
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - guidelines/product-ontology/README.md
+---
+
+# Catalog version history: capability contract
+
+Promises the team, and whoever must answer for what the product's rules were, that the version of a term or rule in force at a given time, and who approved it, can be established from the history, and that no earlier version is lost when meaning changes. It promises that the history judges, approves and corrects nothing. It sits in **Catalog stewardship & change control** (Product Team, Product Ontology domain). The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The approved meaning of a term or rule | A term, policy, invariant, state model or specification whose meaning has been approved | Catalog stewardship & change control (Meaning approval, `pt:capability/meaning-approval`) | no (Open: open question 6) | to record a version |
+| Who approved it | The approver of the meaning | Catalog stewardship & change control (Meaning approval) | Open: yes if a person is recorded, held in Catalog stewardship & change control; whether a role, the team or a person is recorded is not decided (open question 4) | to record a version |
+| When the version came into force | A point in time | Catalog stewardship & change control | no. Which moment counts is Open (open question 2) | to record a version |
+| Which term or rule, and which time, is asked about | A question about the history | Catalog steward; Contract and tool curator; Continuity steward | no | to establish a version in force |
+| The versions of contracts, API documentation, permissions and the MCP catalog generated from the catalog | A fact about what was generated | Contracts & MCP tool catalog (same domain; Contract and tool curator) | no | to record the tie |
+| That a legal hold covers catalog history the team holds, or no longer does | A fact about the records | Records management & retention, Business Support Team. No context-map row carries it to this subdomain (open question 3) | Open: whether a hold names a person is not recorded | when a hold is applied or lifted |
+| How long catalog history is kept | The retention schedule's rule for this kind of record | Records management & retention, Business Support Team. No period is recorded and no row carries it (open question 3) | no | to dispose of history |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The recorded version | That a version of a term or rule is in the history, with when it came into force and who approved it | Catalog stewardship & change control (Approved knowledge publishing; Catalog change control) | Open (open question 4) |
+| The version in force at a given time | Which version of a term or rule was in force, and who approved it | Catalog steward; Contract and tool curator; Continuity steward | Open (open question 4) |
+| The tie to the catalog version | Which catalog version a contract, the API documentation, the permissions record or the MCP catalog was generated from | Contracts & MCP tool catalog (Contract and tool curator) | no |
+| Whether the history is complete for a handover | Open: what "complete" means is not defined (open question 1) | Continuity steward, Product succession & continuity. No context-map row carries it (reported in the run's notes) | no |
+
+## Preconditions
+
+1. To record a version: the meaning has been approved (scenario "An approved version is recorded in the history"; capability entry, Exceptions).
+2. To record the tie: the catalog version named is in the history (scenario "Contracts and tools are tied to the catalog version they were generated from").
+3. To dispose of history: the retention schedule allows it and no legal hold covers it (scenario "Catalog history under a legal hold is kept"; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`). No period is recorded, so this cannot yet hold (open question 3).
+
+## Guarantees
+
+1. Each approved version recorded is in the history with when it came into force and who approved it (scenario "An approved version is recorded in the history").
+2. The version of a term or rule in force at a given time, and who approved it, can be established (scenario "The version in force at a given time is established").
+3. An earlier version stays in the history as it was approved when meaning changes or an error is corrected, with when it ceased to be in force; no version is rewritten or removed by a later one (scenario "An earlier version stays in the history when meaning changes").
+4. The history shows which catalog version contracts and the MCP catalog were generated from (scenario "Contracts and tools are tied to the catalog version they were generated from").
+5. History a legal hold covers is kept, and the team sets no legal hold and no retention period of its own (scenario "Catalog history under a legal hold is kept").
+6. It records only approved meaning, and it approves, judges and corrects nothing (capability entry, Exceptions; rests on the capability's candidate mode; no scenario).
+
+## Error behaviour
+
+Codes marked (new) are reported in the run's notes for `errors.md`.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A version is to be recorded and the meaning has not been approved | `pt.not-ready.meaning-not-approved-for-version` (new) | Nothing is recorded (guarantee 6) | Take the meaning to Meaning approval |
+| A version, or the version in force at a time, is looked for and the history holds none | `pt.not-found.catalog-version-not-found` (new) | Nothing is changed | Check the term or rule and the time asked about; a term never approved has no version |
+| A tie is to be recorded, or an entry published, and the catalog version has not been recorded | `pt.not-ready.catalog-version-not-recorded` (new) | No tie is recorded (precondition 2) | Have the version recorded first |
+| An earlier version is to be changed or removed | `pt.not-permitted.catalog-history-not-rewritten` (new) | The earlier version stays as it was approved (guarantee 3) | Take a change of meaning to Catalog change control, or an error to Catalog error correction; either adds a version |
+| The capability is asked to approve or correct meaning | `pt.not-permitted.history-approves-and-corrects-nothing` (new) | Nothing is approved or corrected here (guarantee 6) | Take it to Meaning approval or Catalog error correction |
+| Disposal of history is asked for and a legal hold covers it | `pt.declined.catalog-history-under-legal-hold` (new) | The history is kept (guarantee 5) | Wait for Records management & retention (Business Support Team) to lift the hold |
+| Disposal of history is asked for and no retention period is set for it | `pt.undecided.catalog-history-retention-period` (new) | The history is kept | Stop and raise the open question (open question 3) |
+| It must be said when a version came into force and no rule says which moment counts | `pt.undecided.version-in-force-not-defined` (new) | Open | Stop and raise the open question (open question 2) |
+| It must be said who approved and no rule says whether a role, the team or a person is recorded | `pt.undecided.approver-of-meaning-not-defined` (new) | Open | Stop and raise the open question (open question 4) |
+| It must be said whether the history is complete for a handover, what passes to the receivers or who holds it afterwards | `pt.undecided.catalog-history-in-product-transfer` (new) | Open: the ontology passes by Product handover | Stop and raise the open question (open question 1) |
+
+## Rules enforced
+
+- `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: precondition 3 and guarantee 5; the errors `pt.declined.catalog-history-under-legal-hold` and `pt.undecided.catalog-history-retention-period`.
+- `bss:catalog/policy/who-may-request-a-legal-hold`: guarantee 5 (the team sets no hold of its own).
+- Guarantees 1, 2, 3 and 6 rest on the graph's description and mode reason, and on product ontology guidelines rule 2 (Established) and rule 11 (Proposed, not ratified); no policy or invariant in a catalog states them.
+
+## Related capabilities
+
+Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/product-transfer` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/catalog-version-history` | parallel_with | `pt:capability/product-handover` | Both at stage 2 of `pt:journey/product-transfer`; the Continuity steward contributes "Completeness of the history for handover". In `pt:journey/ontology-handover-readiness` the history (stage 2) comes before the hand-over (stage 4), so the steward may prefer `precedes` (open question 1) |
+
+The edge `pt:capability/approved-knowledge-publishing` requires `pt:capability/catalog-version-history` is reported in the [approved knowledge publishing contract](approved-knowledge-publishing.md).
+
+## Links
+
+- Capability entry: [`../capabilities/catalog-version-history.md`](../capabilities/catalog-version-history.md)
+- Specification: [`../specifications/catalog-version-history.feature`](../specifications/catalog-version-history.feature)
+- Rules: [`retention-schedule-and-legal-holds-reach-everything`](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md), [`who-may-request-a-legal-hold`](../../../business-support/knowledge-catalog/policies/who-may-request-a-legal-hold.md)
+- Decisions: Product Team domain map, Decisions from review, "How far do legal holds and the retention schedule reach?"
+- Cross-domain contracts it relies on: none written. No context-map row links Catalog stewardship & change control with Records management & retention or with Product succession & continuity, so none could be written (reported in the run's notes).
+
+## Open questions
+
+1. What makes the history complete for a handover, whether the whole history passes to a receiving team or successors, who holds it and carries out retention and legal holds afterwards, and whether history under a legal hold may pass (`pt:journey/product-transfer`, stage 2).
+2. Which moment a version is "in force" from: approval, publication, or the release of the behaviour.
+3. No retention period is recorded for catalog history, no context-map row brings the retention schedule or a legal hold to this subdomain, and whether the history of approved meaning is ever disposed of is not recorded.
+4. Whether the approver recorded is a role, the team or a person (gap on stage 4 of `pt:journey/meaning-approval`), and so whether the history holds personal data.
+5. Whether the tie to contract and tool versions is recorded here or in Contracts & MCP tool catalog, and for which generated things.
+6. Whether the evidence behind an approved version is part of the history, and what personal data that would bring (`pt:journey/ontology-records-request`, stage 2, with Research privacy safeguards).
+7. Guarantee 6 has no scenario.
+8. No legal point is stated. What US federal or state law (states not listed) or Canadian law requires of records kept for a dispute or under a legal hold has no source in the RAG.

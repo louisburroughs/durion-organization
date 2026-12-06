@@ -1,0 +1,81 @@
+---
+id: pt:catalog/capability/new-account-handover
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/new-account-handover]
+sources:
+  - ontologies/product-team/domain-models/domain-map.md (Go-to-Market; Customer Experience)
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - pt:catalog/contract/customer-contract-register
+  - pt:catalog/contract/opportunity-management
+  - pt:catalog/policy/team-keeps-its-customer-contract-register
+---
+
+# New account handover
+
+Passes a won customer and its agreed terms to customer success to start the relationship. (Graph description; candidate capability, `props.basis: proposal`.)
+
+## Where it sits
+
+Sales & customer contracts subdomain, Go-to-Market domain, Product Team. (A subdomain says where the responsibility lives; it does not act.) The new account goes to Customer success & accounts, in the Customer Experience domain (context map, section 1: "Sales & customer contracts | Customer success & accounts | new accounts | A sale starts a customer relationship"). The graph also relates the capability to Customer onboarding & education ("onboarding of the new customer"); no context-map row carries anything there from Sales & customer contracts (open question 2).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Account executive (`pt:role/account-executive`).
+- Contributing: Customer success partner (`pt:role/customer-success-partner`): "Receipt of the new account and its agreed terms".
+- In *Winning a customer*, stage 8, the Onboarding specialist (`pt:role/onboarding-specialist`) is also named.
+
+## How it is done
+
+Candidate. Mode: AI-autonomous, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: AI can assemble the won customer's terms into a handover on a fixed trigger; customer success reviews outcomes afterwards. The fixed trigger is not named (open question 1).
+
+## Starts when
+
+A customer has been won. In *Winning a customer* the handover is stage 8, after the contract is signed (stage 5), entered in the register with its promised service levels (stage 6) and the subscription activated (stage 7).
+
+## Ends when
+
+The new account and its agreed terms have been passed to Customer success & accounts (journey outcome: "the account is handed over"). The Customer Experience journey that follows starts with "Receipt of the new account and its terms".
+
+## Exceptions
+
+Settled by a recorded rule:
+
+- The handover agrees nothing and changes no term. Terms are agreed in [Customer terms negotiation](customer-terms-negotiation.md); what the team owes the customer after signature is what the [contract register](customer-contract-register.md) holds ([the team keeps its own customer contract register](../policies/team-keeps-its-customer-contract-register.md)).
+
+Not settled; each is an open question:
+
+- What makes a customer "won", and so what starts the handover.
+- A self-service customer, who has no signed contract in the register.
+- A handover that customer success finds wrong or incomplete when it reviews it.
+
+## Rules it depends on
+
+- [The team keeps its own customer contract register, with the service levels promised to each customer](../policies/team-keeps-its-customer-contract-register.md) (Product Team, draft): the agreed terms handed over are the ones the register holds.
+- Context map, section 1: "new accounts". A recorded link, realized in the [cross-domain contract](../contracts/sales-customer-contracts-to-customer-success-accounts-new-accounts.md).
+
+## Used by
+
+- `pt:journey/lead-to-signed-contract` (*Winning a customer*), stage 8, "Handover of the new account".
+- Product Team journey map, Customer Experience: the journey that starts with "Receipt of the new account and its terms" (stage 1).
+
+## Specification
+
+[`../specifications/new-account-handover.feature`](../specifications/new-account-handover.feature)
+
+## Contract
+
+[`../contracts/new-account-handover.md`](../contracts/new-account-handover.md) (draft)
+
+## Open questions
+
+1. What starts the handover: agreed terms, a signed contract, a confirmed register entry or an active subscription. The journey orders them; no rule makes any of them a condition, and what makes an opportunity "won" is itself open (Opportunity management, open question 1).
+2. Whether the handover also goes to Customer onboarding & education. The graph relates the two and the journey names the Onboarding specialist; no context-map row carries it.
+3. What a handover holds beyond "the won customer and its agreed terms", and whether it names contact persons at the customer (personal data).
+4. How a self-service customer reaches Customer success & accounts: it has standard terms and no register entry of a signed contract.
+5. What customer success reviews afterwards, and what follows when it finds a fault.

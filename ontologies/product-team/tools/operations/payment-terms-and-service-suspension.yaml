@@ -1,0 +1,132 @@
+# Tool design for the capability "Subscription payment terms". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/payment-terms-and-service-suspension, to the
+# template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: card on file or prepayment only, never credit; the team never
+# stops or resumes service for non-payment. Payment details are never a fact here.
+
+id: "pt:tools/operations/payment-terms-and-service-suspension"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/payment-terms-and-service-suspension"
+contract: "pt:catalog/contract/payment-terms-and-service-suspension"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: the standard billing service."
+
+operations:
+  - id: "pt:operation/payment-terms-and-service-suspension/record-payment-terms"
+    purpose: "Set a subscription up to be paid by card on file or by prepayment."
+    kind: command
+    when_to_use: >-
+      Use it when a subscription order has been taken and the customer has given a card to keep on file or has chosen prepayment.
+    when_not_to_use: >-
+      Never use it to set up payment on credit or by invoice.
+      It carries no payment details and collects nothing: collection is central billing's.
+    inputs:
+      - fact: "The subscription order"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: always
+      - fact: "The way of paying"
+        from: "external party: customers"
+        personal_data: false
+        required: always
+        note: "Card on file or prepayment only; never the payment details themselves."
+    outputs:
+      - fact: "The subscription's payment terms"
+        to: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-ready.no-subscription-order"
+      - "pt.not-ready.payment-method-not-given"
+      - "pt.declined.customer-credit-not-agreed"
+      - "pt.provider-unavailable.billing-service-not-reachable"
+    permission: "pt:permission/payment-terms-and-service-suspension/record-payment-terms"
+    callers:
+      roles:
+        - "pt:role/pricing-steward"
+        - "pt:role/delivery-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "What follows when no usable payment method is given is open (contract open question 3)."
+
+  - id: "pt:operation/payment-terms-and-service-suspension/read-payment-terms"
+    purpose: "Read how a subscription is set up to be paid."
+    kind: query
+    when_to_use: >-
+      Use it before a subscription is activated, or to answer how a customer pays.
+    when_not_to_use: >-
+      It changes nothing and returns no payment details.
+    inputs:
+      - fact: "The subscription asked about"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The subscription's payment terms"
+        to: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.subscription-payment-terms-not-found"
+      - "pt.provider-unavailable.billing-service-not-reachable"
+    permission: "pt:permission/payment-terms-and-service-suspension/read-payment-terms"
+    callers:
+      roles:
+        - "pt:role/pricing-steward"
+        - "pt:role/delivery-engineer"
+        - "pt:role/account-executive"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/payment-terms-and-service-suspension/read-service-stop-status"
+    purpose: "Read whether a customer's service has been stopped or resumed for non-payment, as central billing reports it."
+    kind: query
+    when_to_use: >-
+      Use it when the team needs to see what has happened to its customer.
+    when_not_to_use: >-
+      It stops, resumes and sends nothing: Revenue collection & billing operations does all of it.
+      It does not say why a payment failed.
+    inputs:
+      - fact: "The status of service for non-payment"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The status of service for non-payment, as central billing reports it"
+        to: "pt:subdomain/customer-support"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3, 4]
+    errors:
+      - "pt.not-found.subscription-payment-terms-not-found"
+      - "pt.not-permitted.service-stop-sits-in-central-billing"
+      - "pt.undecided.payment-terms-split-with-central-billing"
+    permission: "pt:permission/payment-terms-and-service-suspension/read-service-stop-status"
+    callers:
+      roles:
+        - "pt:role/pricing-steward"
+        - "pt:role/support-specialist"
+        - "pt:role/customer-success-partner"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Where the team reads the status, and the split with the Management Team's non-payment capabilities, are open (contract open questions 1 and 2)."
+
+open_questions:
+  - "No event is defined: the status row is owned on the Management side and no cross-domain contract for it is written."
+  - "No operation changes a payment method later: what happens then is open."
+  - "The personal-data flags assume payment details never pass through these operations; not reviewed by Data Management & Security."

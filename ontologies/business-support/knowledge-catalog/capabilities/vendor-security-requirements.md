@@ -1,0 +1,112 @@
+---
+id: bss:catalog/capability/vendor-security-requirements
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/vendor-security-requirements]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/policy/privacy-requirements-published-once-for-every-team]
+---
+
+# Vendor security requirements
+
+Defines the security requirements vendors must meet and helps assess vendors against them.
+
+This entry is written for the journey *Contract from request to signature* (`bss:journey/contract-request-to-signature`, stage 3). What the capability does in the fourteen other journeys that use it is covered only as far as the graph's description reaches.
+
+## Where it sits
+
+Security policy & risk, in the Data Management & Security domain of the Business Support Team: "Security policies, standards and security risk assessment" (Business Support domain map). (A subdomain says where the responsibility lives; it does not act.)
+
+The requirements leave the subdomain by one recorded link: Security policy & risk to Vendor management advice, "vendor security requirements", "Vendors must meet security requirements" (Business Support context map, section 1). Vendor management advice, in Procurement Advisory, gives "guidance ... on the security requirements vendors must meet" (domain map); that guidance is a different capability, Vendor security requirements guidance (`bss:capability/vendor-security-requirements-guidance`, no catalog entry yet). The graph also relates this capability to the Management Team's Procurement, for "the corporation's own vendors and ... vendors every product depends on"; no context-map row carries that (open question 2).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Security risk architect (`bss:role/security-risk-architect`), "responsibility for Durion's security policies and standards and for security risk assessments, offered to Product Teams with help to meet them".
+- Contributing: Vendor security liaison (`bss:role/vendor-security-liaison`), "translation of the requirements into vendor checks and vendor evidence review". This is the role the journey names at stage 3.
+- Contributing: Privacy officer (`bss:role/privacy-officer`), "privacy requirements for vendors handling personal data".
+- Beside it at stage 3: the Regulatory advisor (`bss:role/regulatory-advisor`), accountable for the legal and trade side of the same stage. The Contract counsel (`bss:role/contract-counsel`) drafts the contract at stage 4.
+
+## How it is done
+
+Candidate, from the graph: **AI-led and human-approved**, **in-house**. "AI can assess vendor evidence against the requirements; a role approves the requirements and each assessment result."
+
+## Starts when
+
+- Vendor security requirements are to be written or changed. What starts that (a changed security policy, a risk assessment, an incident, a law) is not recorded (open question 6).
+- A team asks for a vendor to be assessed against the published requirements (`bss:journey/vendor-security-check`; `bss:journey/vendor-security-assessment`, trigger: a team "considers buying from or renewing a vendor that will touch Durion data or systems").
+- In `bss:journey/contract-request-to-signature`, stage 3 ("Identification of the regulatory, trade and privacy terms the contract must carry"): a contract request has been taken in and a starting template chosen (stages 1 and 2), and the published vendor security requirements that bear on the contract are to be identified before drafting (stage 4).
+
+## Ends when
+
+- For the requirements: the requirements the Security risk architect has approved are published.
+- For an assessment: the team that asked has an approved result saying which published requirements the vendor's evidence meets and what is missing (`bss:journey/vendor-security-check`, outcome: "The team knows whether the vendor meets the requirements and what is missing, and decides what to do").
+- In the contract journey: the published requirements that bear on the contract are known to the Vendor security liaison before the contract is drafted. How they reach Contract support is not recorded (open question 2).
+
+## Exceptions
+
+Settled by a recorded source:
+
+- **Nothing is a vendor security requirement until it is approved and published**, and no assessment result is passed on until it is approved (graph, mode reason; candidate).
+- **An assessment result is not a purchase decision.** A Product Team places its own orders and manages its own vendors within its limits; the Management Team buys for the corporation ([policy](../policies/procurement-advice-is-advisory.md); domain map, Decisions from review, "Who buys, and who advises?"). The result says what is met and what is missing. What a result of "not met" obliges the buyer to do is not decided (open question 3).
+- **The capability drafts and signs no contract.** Contract terms are drafted in Contract support (domain map, Legal); this capability changes only the published requirements and its own assessment results.
+- **Privacy requirements are not set here.** They are published in Privacy & data protection ([policy](../policies/privacy-requirements-published-once-for-every-team.md)); the Privacy officer contributes them for vendors that handle personal data (graph).
+
+Not settled; each is an open question:
+
+- The content of the requirements: none is in the repository.
+- Whether the requirements bear on a customer or partner contract, where Durion is not the buyer (open question 1).
+- What follows when a vendor does not meet a requirement (open question 3).
+- Which evidence from a vendor is acceptable (open question 4).
+- Whether an assessment must be done before a vendor contract is signed (open question 5).
+
+## Rules it depends on
+
+- [Procurement advice is advisory: the team buys](../policies/procurement-advice-is-advisory.md) (Business Support Team, draft): the result of an assessment chooses no vendor and approves no purchase. Its "What it does not change" section records that the non-negotiable security constraints still apply, with an explanation and help to meet them.
+- [Privacy requirements are published once, for every team, with help to meet them](../policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft): the source of the privacy side of a vendor's requirements.
+- Context-map coupling "Data Management & Security → other domains: Open host service, published language" and "→ Product Teams: Conformist" (Business Support context map, section 2). A context-map statement, not yet a catalog rule (the same open point is recorded on `bss:catalog/capability/security-awareness-guidance`, open question 7).
+- No rule in any catalog states that vendors must meet security requirements. The only text is the context-map row's reason, "Vendors must meet security requirements". No policy was written from it: a context-map reason is not a domain-map statement, a decision or the operating model (open question 7).
+
+## Used by
+
+- `bss:journey/contract-request-to-signature`, stage 3, "Identification of the regulatory, trade and privacy terms the contract must carry"
+- `bss:journey/vendor-security-assessment`, stage 2
+- `bss:journey/vendor-security-check`, stage 1
+- `bss:journey/vendor-selection-advice`, stage 3
+- `bss:journey/contract-template-upkeep`, stage 3
+- `bss:journey/external-training-programme-adoption`, stage 3
+- `bss:journey/buying-rule-change-propagation`, stage 1
+- `mgmt:journey/internal-system-lifecycle`, stage 2
+- `mgmt:journey/corporate-vendor-lifecycle`, stage 2
+- `mgmt:journey/shared-vendor-contracting`, stage 2
+- `pt:journey/outside-service-contracting`, stage 2
+- `tech:journey/agent-framework-recommendation`, stage 2
+- `tech:journey/model-integration-provision`, stage 1
+- `tech:journey/build-or-buy-decision`, stage 2
+- `tech:journey/billing-service-sourcing-and-integration`, stage 2
+
+## Specification
+
+[`../specifications/vendor-security-requirements.feature`](../specifications/vendor-security-requirements.feature)
+
+## Contract
+
+[`../contracts/vendor-security-requirements.md`](../contracts/vendor-security-requirements.md) (draft). Cross-domain contract for the one context-map row that carries the requirements out of the subdomain: [`../contracts/security-policy-risk-to-vendor-management-vendor-security-requirements.md`](../contracts/security-policy-risk-to-vendor-management-vendor-security-requirements.md) (draft).
+
+## Evidence
+
+Nothing in the Business Support or Management RAG covers security requirements for vendors, in any jurisdiction. This entry states no law, standard or contractual duty. Whether US federal or state law, Canadian law, a payment-card or other industry standard, or a customer commitment obliges Durion to set or check security requirements for its vendors is listed as evidence needed.
+
+## Open questions
+
+1. **What this capability gives a customer or partner contract.** Stage 3 of the contract journey uses it for every contract request, and the journey covers customer, partner and vendor contracts. The capability is about vendors. Whether it applies only when the counterparty is a vendor, or also when a customer asks Durion to accept the customer's own security terms (where Durion is the vendor), is not recorded. The stage's name ("regulatory, trade and privacy terms") does not mention security terms at all.
+2. **No context-map row carries the requirements to Contract support**, to the Management Team's Procurement, to the Technical Team or to a Product Team. The only row is to Vendor management advice. Product Teams and the Technical Team receive "security policies"; whether vendor security requirements are part of those is not recorded. In the contract journey the requirements therefore reach the Contract counsel by no agreed message.
+3. **What follows when a vendor does not meet a requirement**: an exception, a compensating control, or not buying. Recorded as a gap in `bss:journey/vendor-security-check`, stage 4. Until it is decided, a result of "not met" is information for the buyer and nothing more can be specified.
+4. **Which evidence from a vendor is acceptable** is not recorded (gap in `bss:journey/vendor-security-check`, stage 2), nor how a vendor's evidence reaches Security policy & risk: no external-party row links a vendor to this subdomain, so the evidence comes through the team that asks.
+5. **Whether an assessment is required before a vendor contract is signed, or is a service a team may ask for.** The contract journey has no assessment stage; stage 3 identifies terms only. The repository's rule is that Business Support enables rather than gates, and that security policies are accepted as they are. Nothing records which holds here.
+6. **Two capabilities assess vendors.** This one "helps assess vendors against" the requirements, with each result approved by a role; Vendor security requirements guidance (`bss:capability/vendor-security-requirements-guidance`, Vendor management advice) is "helping a team check a vendor against them", where "a role approves each assessment". Which of the two holds the assessment and which role approves the result is not recorded. This entry describes the assessment as the graph describes it here. Needs agreement from `bss-procurement-advisory`.
+7. **Whether "vendors must meet security requirements" becomes a catalog policy**, in which team, and of what kind. It is a context-map reason today.
+8. **What starts a change to the requirements**, how a change is made known, and what happens to vendors already assessed or contracted under the earlier version.
+9. **Whether a vendor's evidence holds personal data** (for example details of the vendor's people). This entry assumes the assessment holds none; to be reviewed.
+10. **The content of the requirements** is not in the repository, and neither are Durion's security policies, so no requirement can be stated or applied today.

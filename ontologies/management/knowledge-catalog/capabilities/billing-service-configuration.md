@@ -1,0 +1,106 @@
+---
+id: mgmt:catalog/capability/billing-service-configuration
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/billing-service-configuration]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Revenue collection & billing operations; Decisions from review, "Is the standard billing service part of the finance system?" and "Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider?")
+  - ontologies/management/domain-models/context-map.md (section 1, Workplace technology & support to Revenue collection & billing operations; section 3, Billing service provider, Product Teams and Technical Team with Revenue collection & billing operations)
+  - ontologies/management/domain-models/journey-map.md (journeys that use the capability; the gap "Who may change a plan's configuration is not stated")
+  - ontologies/product-team/domain-models/domain-map.md (Pricing & subscriptions; DevOps)
+  - ontologies/product-team/domain-models/context-map.md (Billing service provider and Pricing & subscriptions; Pricing & subscriptions, "billing data")
+  - ontologies/product-team/domain-models/journey-map.md (Introducing or changing prices and plans, stage 6 and its gap)
+  - ontologies/technical/domain-models/context-map.md (Component sourcing, "billing requirements ⇄ standard billing service")
+  - ontologies/management/knowledge-catalog/glossary.md (Finance system, Configuration change (finance system), Shared vendor, Delegated limits)
+  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+---
+
+# Billing service configuration
+
+Configures the standard billing service and looks after the data in it, as a system separate from the finance system.
+
+## Where it sits
+
+Revenue collection & billing operations subdomain, Finance & Investor Relations domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) By decision, the billing service is separate from the finance system: its configuration and data sit here, the vendor relationship with the billing provider sits in Procurement, and staff accounts and access to the provider's console sit in Workplace technology & support. The configuration and data of the finance system sit in Accounting & financial reporting. The Technical Team sources the one standard billing service and provides the integration; each Product Team embeds and runs billing in its product (DevOps) and sets its prices and plans within the pricing limit (Pricing & subscriptions). The Product Team graph holds a capability of the same name (`pt:capability/billing-service-configuration`); see Open questions 1.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Billing operations specialist (`mgmt:role/billing-operations-specialist`).
+- Contributing: Financial controller (consistency of billing data with the separate finance system).
+- In `pt:journey/price-and-plan-change`, stage 6 names the Pricing steward and the Delivery engineer (Product Team) beside the Billing operations specialist.
+
+## How it is done
+
+Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can prepare and test configuration changes; a role holder approves each because errors charge every customer wrongly.
+
+## Starts when
+
+A stated need calls for a change to what the standard billing service is set up to hold or do.
+
+In `pt:journey/price-and-plan-change`, stage 6 ("Configuration in the billing service"), the need is that a Product Team has agreed new or revised prices and plans by consensus (stage 5) and they are to go live in billing.
+
+## Ends when
+
+The change a role holder has approved is in effect in the billing service, or a declined change does not stand and the configuration is unchanged. In the journey the outcome is: agreed prices and plans are live in billing, within the pricing limit.
+
+## Exceptions
+
+Settled by a map, a decision or a catalog entry:
+
+- The billing service is not part of the finance system: nothing configured here changes the finance system's configuration or data (Decisions from review, "Is the standard billing service part of the finance system?").
+- Staff accounts and access to the provider's console are not granted here; they sit in Workplace technology & support (same decision; context map, Workplace technology & support to Revenue collection & billing operations).
+- The contract and the relationship with the billing provider are not held here; they sit in Procurement (Decisions from review, shared vendor).
+- Prices and plans are the Product Team's to set within the pricing limit: configuration does not weigh, approve or refuse a team's agreed prices (Product Team domain map, Pricing & subscriptions; an interface to a Product Team is never a routine approval gate).
+- Sales tax is handled by the billing provider (domain map, Tax & statutory filings).
+
+Not settled; each is an open question:
+
+- Which part of putting prices and plans live is the team's own plan setup and which is the Management Team's configuration (gap in the journey, stage 6).
+- A price or plan to be configured falls outside the team pricing limit, or the limit has no value (gap in the journey, stage 4).
+- A change that would charge existing subscribers differently: notice and migration have no capability (gap in the journey, stage 7).
+- A change is found to be wrong after it took effect.
+- The billing provider does not confirm a change.
+- What looking after the data covers (correction, retention, disposal) under Business Support's security and privacy policy for billing data.
+
+## Rules it depends on
+
+- "Is the standard billing service part of the finance system?" (Management domain map, Decisions from review): no; configuration and data here, vendor relationship in Procurement, staff access in Workplace technology & support. Recorded as a decision; no catalog entry.
+- "Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider?" (Management domain map, Decisions from review): Procurement.
+- Delegated limits (Management glossary): the team pricing limit is set in Governance and published by Business Support in the service catalog; its value is not yet defined.
+- Business Support's security and privacy policies (Data Management & Security): one of the constraints a team must accept as they are. Which policy binds billing data is not in a catalog; see Open questions 6.
+- The approval of each change rests on the capability's candidate mode, not on a recorded rule.
+
+## Used by
+
+- `pt:journey/price-and-plan-change`, stage 6, "Configuration in the billing service".
+- Also, per the graphs: `mgmt:journey/product-billing-setup` (stage 2), `mgmt:journey/venture-financial-setup` (stage 5), `mgmt:journey/product-financial-wind-down` (stage 2), `mgmt:journey/shared-vendor-contracting` (stage 6), `pt:journey/billing-integration-change` (stage 3) and `tech:journey/billing-service-sourcing-and-integration` (stage 6); not examined for this entry.
+
+## Specification
+
+[`../specifications/billing-service-configuration.feature`](../specifications/billing-service-configuration.feature)
+
+## Contract
+
+[`../contracts/billing-service-configuration.md`](../contracts/billing-service-configuration.md) (draft). No cross-domain contract was written: no context-map row carries a team's agreed prices and plans to Revenue collection & billing operations to be configured (see the run notes, hand-overs without a row); on the row "Product Teams, Revenue collection & billing operations: Billing data from each product's embedded billing" the Product Team owns what is exposed; the row from Workplace technology & support is that subdomain's to write.
+
+## Personal data
+
+The configuration is not personal data by kind. The data in the billing service includes customers' identities and payment records; where a customer is an individual that is personal data, held in the billing service (Revenue collection & billing operations) and flagged in the contract. Card details are handled by the billing service provider; nothing in this entry says they are held by Durion.
+
+## Evidence
+
+No outside evidence is in the RAG for this capability. Nothing in this entry states a legal, tax or security rule. See the run notes, evidence needed.
+
+## Open questions
+
+1. **The split with the Product Team's capability of the same name.** Both graphs hold a billing service configuration capability; the domain map puts the configuration and data here, and the Product Team sets prices and plans. Who may change a plan's configuration is not stated (Management journey map, *Setting up billing for a new product*, stage 2; Product Team journey map, stage 6). The contract stops on `mgmt.undecided.billing-configuration-split-with-team-plan-setup`.
+2. What happens when a price or plan to be configured is outside the team pricing limit, and what is checked while the limit has no value. Whether configuration checks the limit at all is not stated.
+3. Whether, and how, a change is tested before it is approved (the graph's reason says AI can prepare and test; no source says what a test must show).
+4. Who may approve a change, and whether the Financial controller's view on consistency with the finance system is needed before approval.
+5. What happens when a change is wrong after it took effect, and how customers charged wrongly are put right.
+6. What looking after the billing data covers, and which of Business Support's security and privacy policies bind it.
+7. How a need reaches this capability from a Product Team and from the Technical Team (billing requirements): no row carries a configuration need.
+8. Outside rules that bear on billing configuration (card-data security, sales tax on new plans, notice to customers of a price change; US federal and the states involved, then Canada) have no source in the RAG.

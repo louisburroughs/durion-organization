@@ -5,10 +5,47 @@ id: pt:tools/lexicon
 status: draft
 language_default: en
 entries:
+- key: pt:term/above-limit-signature-request
+  terms:
+    en:
+    - Above-limit signature request
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/account-health
+  terms:
+    en:
+    - Account health
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/agreed-commercial-terms
+  terms:
+    en:
+    - Agreed commercial terms
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/sales-customer-contracts-to-customer-success-accounts-new-accounts
+  related: []
 - key: pt:term/agreed-exchange
   terms:
     en:
     - Agreed exchange
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/agreed-measures
+  terms:
+    en:
+    - Agreed measures
   capabilities: []
   rules: []
   operations: []
@@ -22,6 +59,128 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: pt:term/agreed-order
+  terms:
+    en:
+    - Agreed order
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/agreed-terms
+  terms:
+    en:
+    - Agreed terms
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/analysis-question
+  terms:
+    en:
+    - Analysis question
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/approved-backup-and-recovery-requirements
+  terms:
+    en:
+    - Approved backup and recovery requirements
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/approved-catalog
+  terms:
+    en:
+    - Approved catalog
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/catalog-stewardship-change-control-to-customer-onboarding-education-approved-knowledge
+  - pt:contract/catalog-stewardship-change-control-to-customer-support-grounded-answers
+  - pt:contract/catalog-stewardship-change-control-to-marketing-accurate-positioning
+  related: []
+- key: pt:term/approved-standard
+  terms:
+    en:
+    - Approved standard
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/architecture-decision
+  terms:
+    en:
+    - Architecture decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/at-risk-flag
+  terms:
+    en:
+    - At-risk flag
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/backup
+  terms:
+    en:
+    - Backup
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/baselines-commercial
+  terms:
+    en:
+    - Baselines (commercial)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/billing-data
+  terms:
+    en:
+    - Billing data
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/pricing-subscriptions-to-revenue-collection-billing-operations-billing-data
+  related: []
+- key: pt:term/billing-setup
+  terms:
+    en:
+    - Billing setup
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/body-of-feedback
+  terms:
+    en:
+    - Body of feedback
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs
   related: []
 - key: pt:term/bonus-allocation
   terms:
@@ -53,10 +212,46 @@ entries:
   - pt:contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations
   - pt:contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure
   related: []
+- key: pt:term/budget-comparison
+  terms:
+    en:
+    - Budget comparison
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/budget-effect
+  terms:
+    en:
+    - Budget effect
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/budget-headroom
+  terms:
+    en:
+    - Budget headroom
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/business-model-outline
   terms:
     en:
     - Business model outline
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/calculated-profit-participation
+  terms:
+    en:
+    - Calculated profit participation
   capabilities: []
   rules: []
   operations: []
@@ -72,10 +267,128 @@ entries:
   documents:
   - bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
   related: []
+- key: pt:term/capacity-plan
+  terms:
+    en:
+    - Capacity plan
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/card-on-file
+  terms:
+    en:
+    - Card on file
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/catalog-version-history
+  terms:
+    en:
+    - Catalog version history
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/channel-findings
+  terms:
+    en:
+    - Channel findings
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/closure-call
+  terms:
+    en:
+    - Closure call
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/closure-confirmed
+  terms:
+    en:
+    - Closure confirmed
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/collective-decision
   terms:
     en:
     - Collective decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/commercial-results
+  terms:
+    en:
+    - Commercial results
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/commercial-results-report
+  terms:
+    en:
+    - Commercial results report
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/commitment-comparison
+  terms:
+    en:
+    - Commitment comparison
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/commitment-match
+  terms:
+    en:
+    - Commitment match
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/committed-r-d-fund
+  terms:
+    en:
+    - Committed R&D fund
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/profit-participation-allocation-to-product-roadmap-improvement-r-d-fund
+  related: []
+- key: pt:term/conflict-coaching-and-advice
+  terms:
+    en:
+    - Conflict coaching and advice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/conflict-of-interest-rule
+  terms:
+    en:
+    - Conflict-of-interest rule
   capabilities: []
   rules: []
   operations: []
@@ -92,10 +405,55 @@ entries:
   - bss:contract/people-practice-training-materials-to-membership-hiring-training
   - bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
   related: []
+- key: pt:term/continuity-concern
+  terms:
+    en:
+    - Continuity concern
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/continuity-plan
+  terms:
+    en:
+    - Continuity plan
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/corporate-rules-for-a-bonus-structure
   terms:
     en:
     - Corporate rules (for a bonus structure)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/cover-arrangement-in-a-long-absence
+  terms:
+    en:
+    - Cover arrangement (in a long absence)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/cover-plan
+  terms:
+    en:
+    - Cover plan
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/credit-or-refund-case
+  terms:
+    en:
+    - Credit or refund case
   capabilities: []
   rules: []
   operations: []
@@ -110,10 +468,133 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/current-tmlu
+  terms:
+    en:
+    - Current TMLU
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/customer-contract
+  terms:
+    en:
+    - Customer contract
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/customer-contract-register
+  terms:
+    en:
+    - Customer contract register
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/sales-customer-contracts-to-customer-success-accounts-new-accounts
+  - pt:contract/sales-customer-contracts-to-sre-service-levels-promised-to-each-customer
+  related: []
+- key: pt:term/customer-dispute
+  terms:
+    en:
+    - Customer dispute
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/customer-environment
+  terms:
+    en:
+    - Customer environment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/customer-findings
+  terms:
+    en:
+    - Customer findings
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/customer-off-boarding
+  terms:
+    en:
+    - Customer off-boarding
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/contract-support-to-automation-agent-tooling-customer-off-boarding-process
+  - bss:contract/contract-support-to-customer-success-accounts-customer-off-boarding-process
+  - tech:contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
+  related: []
+- key: pt:term/customer-retirement-notice
+  terms:
+    en:
+    - Customer retirement notice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/data-rules-for-a-retirement
+  terms:
+    en:
+    - Data rules (for a retirement)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/data-rules-for-off-boarding
+  terms:
+    en:
+    - Data rules (for off-boarding)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/deadlock-escalation
+  terms:
+    en:
+    - Deadlock escalation
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/consensus-decisions-escalation-to-governance-escalations
+  related: []
+- key: pt:term/deal-facts-for-a-vendor-contract
+  terms:
+    en:
+    - Deal facts (for a vendor contract)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/decision-entry
   terms:
     en:
     - Decision entry
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/declared-interest
+  terms:
+    en:
+    - Declared interest
   capabilities: []
   rules: []
   operations: []
@@ -128,10 +609,55 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/delegated-signature-authority
+  terms:
+    en:
+    - Delegated signature authority
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/delegated-signature-limit-as-the-team-uses-it
+  terms:
+    en:
+    - Delegated signature limit (as the team uses it)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/departing-member
+  terms:
+    en:
+    - Departing member
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/detection-of-a-failing-or-degraded-product
+  terms:
+    en:
+    - Detection (of a failing or degraded product)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/discovery-findings
   terms:
     en:
     - Discovery findings
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/dispute-referral
+  terms:
+    en:
+    - Dispute referral
   capabilities: []
   rules: []
   operations: []
@@ -146,10 +672,100 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/drafted-assessment
+  terms:
+    en:
+    - Drafted assessment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/drafted-division-of-a-domain
   terms:
     en:
     - Drafted division (of a domain)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/drafted-escalation
+  terms:
+    en:
+    - Drafted escalation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/drafted-forecast
+  terms:
+    en:
+    - Drafted forecast
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/drafted-need
+  terms:
+    en:
+    - Drafted need
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/drafted-outcome-conclusion
+  terms:
+    en:
+    - Drafted outcome conclusion
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/drafted-revenue-expectations
+  terms:
+    en:
+    - Drafted revenue expectations
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/drafted-roadmap-item
+  terms:
+    en:
+    - Drafted roadmap item
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/drafted-succession-case
+  terms:
+    en:
+    - Drafted succession case
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/embedded-billing-integration
+  terms:
+    en:
+    - Embedded billing integration
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/exception-to-an-approved-standard
+  terms:
+    en:
+    - Exception to an approved standard
   capabilities: []
   rules: []
   operations: []
@@ -182,6 +798,69 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/expansion-opportunity
+  terms:
+    en:
+    - Expansion opportunity
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/expansion-proposal
+  terms:
+    en:
+    - Expansion proposal
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/expansion-signals
+  terms:
+    en:
+    - Expansion signals
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/fact-about-a-tmlu-record
+  terms:
+    en:
+    - Fact about a TMLU record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/feedback-reply
+  terms:
+    en:
+    - Feedback reply
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/financial-exposure-from-vendor-commitments
+  terms:
+    en:
+    - Financial exposure (from vendor commitments)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/financial-risk-report
+  terms:
+    en:
+    - Financial risk report
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/first-commitments
   terms:
     en:
@@ -191,6 +870,25 @@ entries:
   operations: []
   documents:
   - bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
+  related: []
+- key: pt:term/forecast-assumptions
+  terms:
+    en:
+    - Forecast assumptions
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/forecast-of-revenue-and-costs
+  terms:
+    en:
+    - Forecast (of revenue and costs)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/pricing-subscriptions-to-team-budget-pl-revenue-expectations
   related: []
 - key: pt:term/formation-of-a-team-s-first-members
   terms:
@@ -219,10 +917,55 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/hand-back-of-responsibilities
+  terms:
+    en:
+    - Hand-back (of responsibilities)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/handover-confirmation
   terms:
     en:
     - Handover confirmation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/harvest-of-a-retiring-product
+  terms:
+    en:
+    - Harvest (of a retiring product)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/health-judgement
+  terms:
+    en:
+    - Health judgement
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/help-request
+  terms:
+    en:
+    - Help request
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/improvement-to-the-product
+  terms:
+    en:
+    - Improvement (to the product)
   capabilities: []
   rules: []
   operations: []
@@ -241,6 +984,36 @@ entries:
   terms:
     en:
     - Innovation
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/local-innovation-to-technology-research-experiments-innovations-discovered-locally
+  related: []
+- key: pt:term/innovation-sharing
+  terms:
+    en:
+    - Innovation sharing
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/local-innovation-to-technology-research-experiments-innovations-discovered-locally
+  related: []
+- key: pt:term/innovation-write-up
+  terms:
+    en:
+    - Innovation write-up
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/local-innovation-to-technology-research-experiments-innovations-discovered-locally
+  related: []
+- key: pt:term/intended-result-of-a-roadmap-item
+  terms:
+    en:
+    - Intended result (of a roadmap item)
   capabilities: []
   rules: []
   operations: []
@@ -264,6 +1037,33 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/lead
+  terms:
+    en:
+    - Lead
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/load-forecast
+  terms:
+    en:
+    - Load forecast
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/long-absence
+  terms:
+    en:
+    - Long absence
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/market-question
   terms:
     en:
@@ -282,10 +1082,55 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/marketing-effectiveness-insights
+  terms:
+    en:
+    - Marketing effectiveness insights
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/marketing-portion-marketing-fund
+  terms:
+    en:
+    - Marketing portion (marketing fund)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/matter-without-consensus
+  terms:
+    en:
+    - Matter without consensus
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/member-available-for-selection
   terms:
     en:
     - Member available for selection
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/member-concerned
+  terms:
+    en:
+    - Member concerned
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/members-intentions-and-circumstances
+  terms:
+    en:
+    - Members' intentions and circumstances
   capabilities: []
   rules: []
   operations: []
@@ -301,6 +1146,15 @@ entries:
   documents: []
   related:
   - pt:journey/member-hiring
+- key: pt:term/migration-result
+  terms:
+    en:
+    - Migration result
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/negotiated-commitments-negotiated-tmlu
   terms:
     en:
@@ -309,6 +1163,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: pt:term/new-account
+  terms:
+    en:
+    - New account
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/sales-customer-contracts-to-customer-success-accounts-new-accounts
   related: []
 - key: pt:term/new-member
   terms:
@@ -332,6 +1196,63 @@ entries:
   terms:
     en:
     - New product idea referral
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/non-renewal
+  terms:
+    en:
+    - Non-renewal
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/off-boarding-case
+  terms:
+    en:
+    - Off-boarding case
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/off-boarding-complete
+  terms:
+    en:
+    - Off-boarding complete
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/off-boarding-process
+  terms:
+    en:
+    - Off-boarding process
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/contract-support-to-automation-agent-tooling-customer-off-boarding-process
+  - bss:contract/contract-support-to-customer-success-accounts-customer-off-boarding-process
+  - tech:contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
+  related: []
+- key: pt:term/on-call-arrangement
+  terms:
+    en:
+    - On-call arrangement
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/on-call-duty
+  terms:
+    en:
+    - On-call duty
   capabilities: []
   rules: []
   operations: []
@@ -363,13 +1284,54 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets
   - bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
   - bss:contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports
+  - bss:contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
+  - mgmt:contract/payables-to-team-budget-pl-spend-against-budget
+  - pt:contract/pricing-subscriptions-to-team-budget-pl-revenue-expectations
+  related: []
+- key: pt:term/operational-signals
+  terms:
+    en:
+    - Operational signals
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/reliability-observability-practices-to-sre-observability-practices-tooling
   related: []
 - key: pt:term/opportunity-assessment
   terms:
     en:
     - Opportunity assessment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/opportunity-outcome-won-or-lost
+  terms:
+    en:
+    - Opportunity outcome (won or lost)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/order-of-the-team
+  terms:
+    en:
+    - Order (of the team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/outcome-judgement
+  terms:
+    en:
+    - Outcome judgement
   capabilities: []
   rules: []
   operations: []
@@ -384,10 +1346,174 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/outside-service-provider
+  terms:
+    en:
+    - Outside service provider
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/personal-stake
+  terms:
+    en:
+    - Personal stake
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/plan
+  terms:
+    en:
+    - Plan
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/plan-definition
+  terms:
+    en:
+    - Plan definition
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/plan-rules
+  terms:
+    en:
+    - Plan rules
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/planned-spend
+  terms:
+    en:
+    - Planned spend
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/planned-work
+  terms:
+    en:
+    - Planned work
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/product-roadmap-improvement-to-project-management-roadmap-items
+  - pt:contract/project-management-to-product-engineering-planned-work
+  related: []
+- key: pt:term/plans-and-prices
+  terms:
+    en:
+    - Plans and prices
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/portfolio-decisions-funding-and-capacity-received
+  terms:
+    en:
+    - Portfolio decisions, funding and capacity received
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/possible-stake
+  terms:
+    en:
+    - Possible stake
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/prepared-closure
+  terms:
+    en:
+    - Prepared closure
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/prepared-data-for-analysis
+  terms:
+    en:
+    - Prepared data (for analysis)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/prepared-referral
+  terms:
+    en:
+    - Prepared referral
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/prepared-usage-data
+  terms:
+    en:
+    - Prepared usage data
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/prepayment
+  terms:
+    en:
+    - Prepayment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/price-proposal
+  terms:
+    en:
+    - Price proposal
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/prioritization-proposal
+  terms:
+    en:
+    - Prioritization proposal
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/product-handover
   terms:
     en:
     - Product handover
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/product-health
+  terms:
+    en:
+    - Product health
   capabilities: []
   rules: []
   operations: []
@@ -403,10 +1529,65 @@ entries:
   documents:
   - pt:contract/new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology
   related: []
+- key: pt:term/product-p-l
+  terms:
+    en:
+    - Product P&L
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/product-results-report
+  terms:
+    en:
+    - Product results report
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/product-roadmap-improvement-to-product-portfolio-management-product-results
+  related: []
+- key: pt:term/product-retirement
+  terms:
+    en:
+    - Product retirement
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/product-team
   terms:
     en:
     - Product Team
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/production-access
+  terms:
+    en:
+    - Production access
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/production-and-infrastructure-cost-forecast
+  terms:
+    en:
+    - Production and infrastructure cost forecast
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/production-change
+  terms:
+    en:
+    - Production change
   capabilities: []
   rules: []
   operations: []
@@ -420,8 +1601,55 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/product-economics-profit-participation-to-profit-participation-allocation-profit-participation
   - mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
   - pt:contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations
+  related: []
+- key: pt:term/promised-service-level
+  terms:
+    en:
+    - Promised service level
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/sales-customer-contracts-to-sre-service-levels-promised-to-each-customer
+  related: []
+- key: pt:term/proposed-commitment-of-the-r-d-fund
+  terms:
+    en:
+    - Proposed commitment (of the R&D fund)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/proposed-continuity-plan
+  terms:
+    en:
+    - Proposed continuity plan
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/proposed-entry-customer-contract
+  terms:
+    en:
+    - Proposed entry (customer contract)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/proposed-match
+  terms:
+    en:
+    - Proposed match
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: pt:term/proposed-ontology
   terms:
@@ -434,10 +1662,132 @@ entries:
   - pt:contract/new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology
   - pt:contract/new-product-ontology-proposals-to-product-portfolio-management-proposals
   related: []
+- key: pt:term/proposed-setup
+  terms:
+    en:
+    - Proposed setup
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/proposed-split
+  terms:
+    en:
+    - Proposed split
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/prospect
+  terms:
+    en:
+    - Prospect
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/published-language
+  terms:
+    en:
+    - Published language
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/catalog-stewardship-change-control-to-customer-onboarding-education-approved-knowledge
+  - pt:contract/catalog-stewardship-change-control-to-customer-support-grounded-answers
+  - pt:contract/catalog-stewardship-change-control-to-marketing-accurate-positioning
+  related: []
+- key: pt:term/purchase-for-payment-from-a-product-team
+  terms:
+    en:
+    - Purchase for payment (from a Product Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/questions-and-complaints
+  terms:
+    en:
+    - Questions and complaints
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/r-d-fund
+  terms:
+    en:
+    - R&D fund
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/profit-participation-allocation-to-product-roadmap-improvement-r-d-fund
+  related: []
+- key: pt:term/r-d-portion
+  terms:
+    en:
+    - R&D portion
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/reading-of-the-product-p-l
+  terms:
+    en:
+    - Reading of the product P&L
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/reasons-for-leaving
+  terms:
+    en:
+    - Reasons for leaving
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/receipt-confirmation
+  terms:
+    en:
+    - Receipt confirmation
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/purchasing-outside-services-to-payables-purchases-for-payment
+  related: []
 - key: pt:term/receivers-of-a-product
   terms:
     en:
     - Receivers (of a product)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/recovery-rehearsal
+  terms:
+    en:
+    - Recovery rehearsal
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/recovery-result
+  terms:
+    en:
+    - Recovery result
   capabilities: []
   rules: []
   operations: []
@@ -452,10 +1802,113 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/refund
+  terms:
+    en:
+    - Refund
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/pricing-budgeting-expense-advisory-to-customer-success-accounts-advice-on-the-financial-effect
+  related: []
+- key: pt:term/refund-to-a-customer
+  terms:
+    en:
+    - Refund (to a customer)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided
+  related: []
+- key: pt:term/register-entry-customer-contract
+  terms:
+    en:
+    - Register entry (customer contract)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/reliability-measurement
+  terms:
+    en:
+    - Reliability measurement
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/reliability-observability-practices-to-sre-observability-practices-tooling
+  related: []
+- key: pt:term/reliability-target-team-s-own
+  terms:
+    en:
+    - Reliability target (team's own)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/remedy-for-a-key-dependency
   terms:
     en:
     - Remedy (for a key dependency)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/removal-from-the-team
+  terms:
+    en:
+    - Removal from the team
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/mediation-conflict-resolution-to-consensus-decisions-escalation-conflict-coaching
+  related: []
+- key: pt:term/renewal-conversation
+  terms:
+    en:
+    - Renewal conversation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/renewal-of-a-customer
+  terms:
+    en:
+    - Renewal (of a customer)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/renewal-outcome
+  terms:
+    en:
+    - Renewal outcome
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/renewal-preparation
+  terms:
+    en:
+    - Renewal preparation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/renewal-signals
+  terms:
+    en:
+    - Renewal signals
   capabilities: []
   rules: []
   operations: []
@@ -488,6 +1941,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/resignation-of-a-team-member
+  terms:
+    en:
+    - Resignation (of a team member)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/membership-hiring-to-employment-separation-team-members-resignation
+  related: []
 - key: pt:term/responsibility
   terms:
     en:
@@ -512,10 +1975,151 @@ entries:
   - pt:operation/responsibility-allocation/hand-over-allocation-finding
   documents: []
   related: []
+- key: pt:term/restore
+  terms:
+    en:
+    - Restore
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/result-indicators
+  terms:
+    en:
+    - Result indicators
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/retirement-complete
+  terms:
+    en:
+    - Retirement complete
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/retirement-plan
+  terms:
+    en:
+    - Retirement plan
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/return-of-membership
   terms:
     en:
     - Return of membership
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/revenue-expectation-assumptions
+  terms:
+    en:
+    - Revenue expectation assumptions
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/revenue-expectations
+  terms:
+    en:
+    - Revenue expectations
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/pricing-subscriptions-to-team-budget-pl-revenue-expectations
+  related: []
+- key: pt:term/review-conversation
+  terms:
+    en:
+    - Review conversation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/review-result
+  terms:
+    en:
+    - Review result
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/roadmap-agreed-roadmap
+  terms:
+    en:
+    - Roadmap (agreed roadmap)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/business-analytics-to-product-roadmap-improvement-usage-insights
+  - pt:contract/customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs
+  - pt:contract/product-roadmap-improvement-to-project-management-roadmap-items
+  - pt:contract/profit-participation-allocation-to-product-roadmap-improvement-r-d-fund
+  related: []
+- key: pt:term/roadmap-item
+  terms:
+    en:
+    - Roadmap item
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/product-roadmap-improvement-to-project-management-roadmap-items
+  related: []
+- key: pt:term/runbook
+  terms:
+    en:
+    - Runbook
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/sales-opportunity
+  terms:
+    en:
+    - Sales opportunity
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/screening-referral
+  terms:
+    en:
+    - Screening referral
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/screening-result-as-the-team-records-it
+  terms:
+    en:
+    - Screening result (as the team records it)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/second-source
+  terms:
+    en:
+    - Second source
   capabilities: []
   rules: []
   operations: []
@@ -535,6 +2139,157 @@ entries:
   - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
   - tech:contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection
   related: []
+- key: pt:term/service-credit
+  terms:
+    en:
+    - Service credit
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/pricing-budgeting-expense-advisory-to-customer-success-accounts-advice-on-the-financial-effect
+  - pt:contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided
+  related: []
+- key: pt:term/setup-request
+  terms:
+    en:
+    - Setup request
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/shared-innovation
+  terms:
+    en:
+    - Shared innovation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/shortfall-recovery
+  terms:
+    en:
+    - Shortfall (recovery)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/signature-route
+  terms:
+    en:
+    - Signature route
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/spend-report-as-the-team-uses-it
+  terms:
+    en:
+    - Spend report (as the team uses it)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/split-of-the-profit-share
+  terms:
+    en:
+    - Split (of the profit share)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/profit-participation-allocation-to-product-roadmap-improvement-r-d-fund
+  related: []
+- key: pt:term/standard-billing-service
+  terms:
+    en:
+    - Standard billing service
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
+  related: []
+- key: pt:term/stated-need
+  terms:
+    en:
+    - Stated need
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs
+  related: []
+- key: pt:term/stopped-service-status
+  terms:
+    en:
+    - Stopped-service status
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/subscription
+  terms:
+    en:
+    - Subscription
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/pricing-subscriptions-to-revenue-collection-billing-operations-billing-data
+  related: []
+- key: pt:term/subscription-change
+  terms:
+    en:
+    - Subscription change
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/subscription-numbers
+  terms:
+    en:
+    - Subscription numbers
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/subscription-order
+  terms:
+    en:
+    - Subscription order
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/subscription-payment-terms
+  terms:
+    en:
+    - Subscription payment terms
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/pricing-subscriptions-to-revenue-collection-billing-operations-billing-data
+  related: []
+- key: pt:term/succession-case
+  terms:
+    en:
+    - Succession case
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/successor-member
   terms:
     en:
@@ -553,6 +2308,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/team-pricing-limit-as-the-team-uses-it
+  terms:
+    en:
+    - Team pricing limit (as the team uses it)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/team-rebuild
   terms:
     en:
@@ -566,6 +2330,52 @@ entries:
   terms:
     en:
     - Team removal
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/membership-hiring-to-employment-separation-team-members-resignation
+  related: []
+- key: pt:term/team-s-own-tmlu-records
+  terms:
+    en:
+    - Team's own TMLU records
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/team-s-side-of-a-departure
+  terms:
+    en:
+    - Team's side (of a departure)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/team-vendor
+  terms:
+    en:
+    - Team vendor
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/team-vendor-record
+  terms:
+    en:
+    - Team vendor record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/tie-to-the-catalog-version
+  terms:
+    en:
+    - Tie to the catalog version
   capabilities: []
   rules: []
   operations: []
@@ -598,12 +2408,105 @@ entries:
   operations: []
   documents:
   - bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
+  - mgmt:contract/governance-to-employment-separation-original-tmlus
+  - mgmt:contract/governance-to-tmlu-facilitation-tmlu-procedures
   - pt:contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure
+  related: []
+- key: pt:term/trade-off
+  terms:
+    en:
+    - Trade-off
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/trade-off-report
+  terms:
+    en:
+    - Trade-off report
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: pt:term/transfer-of-a-member
   terms:
     en:
     - Transfer (of a member)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/uncovered-responsibility
+  terms:
+    en:
+    - Uncovered responsibility
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/unmatched-work
+  terms:
+    en:
+    - Unmatched work
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/unplanned-need
+  terms:
+    en:
+    - Unplanned need
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/unresolved-issue
+  terms:
+    en:
+    - Unresolved issue
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/usage-insights
+  terms:
+    en:
+    - Usage insights
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/business-analytics-to-product-roadmap-improvement-usage-insights
+  related: []
+- key: pt:term/variance
+  terms:
+    en:
+    - Variance
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/vendor-dependency-assessment
+  terms:
+    en:
+    - Vendor dependency assessment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/vendor-exit-plan
+  terms:
+    en:
+    - Vendor exit plan
   capabilities: []
   rules: []
   operations: []
@@ -627,4 +2530,32 @@ entries:
   operations: []
   documents:
   - pt:contract/new-product-ontology-proposals-to-product-portfolio-management-proposals
+  related: []
+- key: pt:term/version-in-force
+  terms:
+    en:
+    - Version in force
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/who-does-what
+  terms:
+    en:
+    - Who does what
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/work-plan
+  terms:
+    en:
+    - Work plan
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/project-management-to-product-engineering-planned-work
   related: []

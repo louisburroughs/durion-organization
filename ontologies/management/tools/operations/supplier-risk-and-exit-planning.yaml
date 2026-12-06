@@ -1,0 +1,266 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/supplier-risk-and-exit-planning.
+# Scope: assessing the risk of losing a vendor the corporation or every product depends on, and
+# preparing how Durion would leave or replace it (journey mgmt:journey/shared-vendor-contracting, stage 2).
+id: "mgmt:tools/operations/supplier-risk-and-exit-planning"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/supplier-risk-and-exit-planning"
+contract: "mgmt:catalog/contract/supplier-risk-and-exit-planning"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a corporate purchasing application."
+
+operations:
+  - id: "mgmt:operation/supplier-risk-and-exit-planning/propose-supplier-risk-assessment"
+    purpose: "Prepare an assessment of the risk of losing a vendor the corporation or every product depends on, for the Corporate buyer to accept."
+    kind: command
+    when_to_use: >-
+      Use it when a vendor every product will depend on has been selected by the Technical Team, when a
+      corporate vendor Durion depends on is to be assessed, or when a failure, a change of terms or an
+      announced end of service prompts a review.
+    when_not_to_use: >-
+      Do not use it for a Product Team's own vendor. A prepared assessment is not an accepted one, and
+      it drafts, signs or ends no contract.
+    inputs:
+      - fact: "The vendor to assess"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "A vendor every product depends on comes from the Technical Team's Component sourcing; a corporate vendor from Procurement."
+      - fact: "What depends on the vendor"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: no source says where this comes from (contract open question 6)."
+      - fact: "The contract position"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: conditional
+        note: "When a contract is held. Open: whether a signed contract names a person."
+      - fact: "What prompted a review"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "When a review is prompted."
+    outputs:
+      - fact: "The accepted supplier risk assessment"
+        to: "mgmt:role/corporate-buyer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [3, 4, 6]
+    errors:
+      - "mgmt.not-ready.vendor-for-risk-assessment-not-identified"
+      - "mgmt.not-permitted.product-team-own-vendor"
+      - "mgmt.undecided.shared-vendor-not-defined"
+      - "mgmt.undecided.supplier-risk-criteria-not-defined"
+      - "mgmt.undecided.shared-vendor-work-division"
+    permission: "mgmt:permission/supplier-risk-and-exit-planning/propose-supplier-risk-assessment"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-buyer"
+      moment: before_effect
+      what_is_approved: "The assessment of the risk of losing this vendor."
+    open: true
+    open_note: "What the risk is measured against and which vendors count as depended on are open (entry open questions 3 and 4). The output named 'The accepted supplier risk assessment' is only prepared until approve-assessment-or-plan."
+
+  - id: "mgmt:operation/supplier-risk-and-exit-planning/propose-exit-plan"
+    purpose: "Prepare how Durion would leave or replace a vendor, for the Corporate buyer to accept."
+    kind: command
+    when_to_use: >-
+      Use it when a supplier risk assessment has been accepted for the vendor and a plan for leaving or
+      replacing it is to be prepared.
+    when_not_to_use: >-
+      Do not use it to decide an exit, to select a replacement or to end a contract: a replacement for
+      a vendor every product depends on is selected in the Technical Team, and who decides an exit is
+      not set.
+    inputs:
+      - fact: "The accepted supplier risk assessment"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+      - fact: "The technical judgement on replacement vendors"
+        from: "mgmt:role/chief-technology-officer"
+        personal_data: false
+        required: conditional
+        note: "Open: whether it binds."
+      - fact: "The planning of the mandatory cross-team change"
+        from: "mgmt:role/shared-services-agreement-owner"
+        personal_data: false
+        required: conditional
+        note: "For a vendor every product depends on."
+    outputs:
+      - fact: "The accepted exit plan"
+        to: "mgmt:role/corporate-buyer"
+        personal_data: false
+      - fact: "The need for replacement vendors to be evaluated"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [3, 4, 5, 6]
+    errors:
+      - "mgmt.not-ready.supplier-risk-assessment-not-accepted"
+      - "mgmt.not-permitted.product-team-own-vendor"
+      - "mgmt.not-permitted.shared-vendor-selected-in-technical-team"
+      - "mgmt.undecided.supplier-risk-criteria-not-defined"
+      - "mgmt.undecided.replacement-vendor-request-not-agreed"
+      - "mgmt.undecided.vendor-exit-data-return"
+    permission: "mgmt:permission/supplier-risk-and-exit-planning/propose-exit-plan"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-buyer"
+      moment: before_effect
+      what_is_approved: "The plan for how Durion would leave or replace this vendor."
+    open: true
+    open_note: "What an exit plan must hold, whether it covers the return of Durion's data, and how a need for replacement vendors reaches the Technical Team are open (contract open questions 3 and 5; entry open questions 4 and 9)."
+
+  - id: "mgmt:operation/supplier-risk-and-exit-planning/approve-assessment-or-plan"
+    purpose: "Accept a prepared supplier risk assessment or exit plan, so that it stands for the vendor."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role accepts what was prepared.
+    when_not_to_use: >-
+      Never called by an AI agent. It decides no exit, approves no contract and chooses no replacement.
+    inputs:
+      - fact: "The accepted supplier risk assessment"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: conditional
+        note: "As prepared, when an assessment is accepted."
+      - fact: "The accepted exit plan"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: conditional
+        note: "As prepared, when a plan is accepted."
+    outputs:
+      - fact: "The accepted supplier risk assessment"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+      - fact: "The accepted exit plan"
+        to: "mgmt:subdomain/shared-services-management"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "mgmt.not-found.supplier-risk-position-not-found"
+      - "mgmt.undecided.risk-report-link-not-agreed"
+      - "mgmt.undecided.shared-vendor-exit-decision"
+      - "mgmt.undecided.supplier-risk-before-contract"
+    permission: "mgmt:permission/supplier-risk-and-exit-planning/approve-assessment-or-plan"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-buyer"
+      moment: before_effect
+      what_is_approved: "That this assessment or plan stands for the vendor."
+    open: true
+    open_note: "Who accepts is the capability's candidate owner; whether the Chief technology officer's judgement binds, and how the accepted assessment reaches Enterprise risk (no context-map row), are open (contract open questions 3 and 4)."
+
+  - id: "mgmt:operation/supplier-risk-and-exit-planning/decline-assessment-or-plan"
+    purpose: "Decline a prepared supplier risk assessment or exit plan, so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role does not accept what was prepared.
+    when_not_to_use: >-
+      Never called by an AI agent. Do not use it to decide against exiting a vendor: no exit is decided
+      here either way.
+    inputs:
+      - fact: "The accepted supplier risk assessment"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: conditional
+        note: "As prepared."
+      - fact: "The accepted exit plan"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: conditional
+        note: "As prepared."
+    outputs:
+      - fact: "The declined assessment or plan"
+        to: "mgmt:subdomain/procurement"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "mgmt.declined.supplier-risk-assessment-declined"
+      - "mgmt.declined.exit-plan-declined"
+      - "mgmt.not-found.supplier-risk-position-not-found"
+    permission: "mgmt:permission/supplier-risk-and-exit-planning/decline-assessment-or-plan"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-buyer"
+      moment: before_effect
+      what_is_approved: "That what was prepared is declined and does not stand."
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/supplier-risk-and-exit-planning/read-supplier-risk-position"
+    purpose: "Tell what supplier risk assessment and exit plan stand as accepted for a vendor, or what they are waiting for."
+    kind: query
+    when_to_use: >-
+      Use it when inputs on critical suppliers are gathered, when a contract with a newly selected
+      vendor is being prepared, or when an exit is being considered.
+    when_not_to_use: >-
+      It changes nothing. It does not tell whether an exit was decided or a contract ended, and an
+      absent assessment is not a finding that there is no risk.
+    inputs:
+      - fact: "The vendor to assess"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The accepted supplier risk assessment"
+        to: "open"
+        personal_data: false
+      - fact: "The accepted exit plan"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3]
+    errors:
+      - "mgmt.not-found.supplier-risk-position-not-found"
+      - "mgmt.not-ready.supplier-risk-assessment-not-accepted"
+      - "mgmt.not-ready.exit-plan-not-accepted"
+    permission: "mgmt:permission/supplier-risk-and-exit-planning/read-supplier-risk-position"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+        - "mgmt:role/shared-services-agreement-owner"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/enterprise-risk-officer"
+        - "mgmt:role/continuity-and-emergency-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No event is defined: no context-map row or cross-domain contract carries supplier risk from Procurement to Enterprise risk, or a request for replacement vendors to the Technical Team's Component sourcing."
+  - "The selected vendor is an input fact from the Technical Team's cross-domain contract, not a command: the Technical Team is not approved or declined as a requester."
+  - "Who decides to exit a shared vendor is a recorded gap, so no operation decides or records an exit."
+  - "The mode's rule puts an approval block on every command; on the two propose operations it is the Corporate buyer's acceptance of what was prepared, given through approve-assessment-or-plan, not a second approval."
+  - "Whether readers in other teams (a Product Team, Business Support's vendor advice) may read the position is open; only Management roles are listed."

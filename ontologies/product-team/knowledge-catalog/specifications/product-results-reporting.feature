@@ -1,0 +1,49 @@
+# id: pt:catalog/specification/product-results-reporting
+# status: draft
+# steward: TBD
+# capability: pt:capability/product-results-reporting
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/management/domain-models/context-map.md; ontologies/management/domain-models/domain-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; pt:catalog/contract/operating-budget-planning
+# Roles are candidates from the Product Team graph. No amounts, periods or thresholds are stated because none is recorded.
+# The approval by the Roadmap steward rests on the graph's candidate mode (AI-led and human-approved) and its reason.
+# "Product results report" is a proposed name (shape only).
+# Not specified because undecided: how a team asks for funding beyond its budget and which Management capability decides it
+#          (pt:journey/budget-revision, stage 4, gap); which results are reported, how often and for which period;
+#          whether the team must agree a report by consensus before it is sent; how funding and capacity received reach
+#          Team budget & P&L and the roadmap; what is reported for a product with no results or not yet profitable;
+#          what the team does when it disagrees with a portfolio decision.
+Feature: Product results reporting
+  Reporting product results to the Management Team and taking in its portfolio
+  decisions, funding and capacity.
+
+  # Journey: pt:journey/product-results-and-portfolio-exchange, stages 2 and 3. Graph: mode reason.
+  Scenario: Approved product results go to Product portfolio management
+    Given a product results report has been drafted from the product's figures and the Business analyst's usage and results analysis
+    When the Roadmap steward approves the draft
+    And the approved report is handed to the Management Team
+    Then Product portfolio management holds the product results report the Roadmap steward approved
+
+  # Graph: "a role holder answers for what goes to the Management Team".
+  Scenario: A draft the Roadmap steward has not approved does not go to the Management Team
+    Given a product results report has been drafted
+    And the Roadmap steward has not approved it
+    When the product results are to be handed to the Management Team
+    Then nothing is handed over
+    And a report handed over earlier stands as it was sent
+
+  Scenario: A draft the Roadmap steward declines does not stand
+    Given a product results report has been drafted
+    When the Roadmap steward declines the draft
+    Then the draft does not stand as the product results report
+    And nothing is handed to the Management Team
+
+  # Journey: pt:journey/product-results-and-portfolio-exchange, stage 6. Management domain map: Product portfolio management.
+  Scenario: Portfolio decisions, funding and capacity are held as they were received
+    Given Product portfolio management has passed portfolio decisions, funding and capacity to the Product Team
+    When they are recorded in Product roadmap & improvement
+    Then the Product Team holds them as they were received
+    And nothing in them is made, changed or interpreted by the recording
+
+  # Rules: pt invariants/consensus-not-voting. Catalog: pt:catalog/contract/operating-budget-planning (a revised agreed budget is the team's consensus decision).
+  Scenario: Funding received does not by itself revise the operating budget
+    Given funding from the Management Team has been recorded as received
+    Then the team's operating budget is unchanged until the Product Team agrees a revised budget by consensus

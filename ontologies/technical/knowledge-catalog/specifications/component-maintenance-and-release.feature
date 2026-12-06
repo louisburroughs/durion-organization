@@ -1,0 +1,50 @@
+# id: tech:catalog/specification/component-maintenance-and-release
+# status: draft
+# steward: TBD
+# capability: tech:capability/component-maintenance-and-release
+# sources: ontologies/technical/domain-models/domain-map.md (Reusable frameworks & components; purpose,
+#          "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decision
+#          "Production operations"),
+#          ontologies/technical/domain-models/context-map.md (Product Teams, "frameworks, standard billing
+#          integration"),
+#          ontologies/technical/knowledge-graph/graph.yaml (candidate description, mode and reason)
+# rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
+#        tech:catalog/policy/one-standard-billing-service-for-every-product
+# Not covered, because undecided: how the work divides with Standard billing integration; what is checked
+# before a release is approved; what a version means and how long an earlier release stays available; how
+# adopting teams are told of a release and whether a team must ever take one; whether what products do not
+# embed is released here; planned retirement. See Open questions in
+# capabilities/component-maintenance-and-release.md.
+Feature: Component maintenance and release
+
+  Scenario: A release of a shared component is available only once the Component maintainer has approved it
+    Given a shared component is in the maintained reusable set
+    And a release of the component has been drafted
+    When the Component maintainer approves the release
+    Then the release is available to every Product Team for embedding
+    And the release is identified by its own version
+
+  Scenario: A drafted release that is not approved is not available
+    Given a release of a shared component has been drafted
+    When the Component maintainer has not approved it
+    Then the release is available to no team
+    And every product keeps the release it embeds
+
+  Scenario: A declined release does not stand
+    Given a release of a shared component has been drafted
+    When the Component maintainer declines it
+    Then the release is available to no team
+    And the releases already available are unchanged
+
+  Scenario: Shared components are provided to Product Teams and run by them
+    Given a release of a shared component is available
+    When a Product Team embeds it in its product
+    Then the product changes only by the Product Team's own embedding of the release
+    And the Technical Team embeds, deploys and runs nothing in the product
+
+  Scenario: A release binds no team
+    Given a release of a shared component is available
+    And no approved standard requires the component
+    When a Product Team does not embed the release
+    Then nothing is required of the Product Team by the release
+    And the release stays available

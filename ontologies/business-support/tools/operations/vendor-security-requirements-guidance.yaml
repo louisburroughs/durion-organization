@@ -1,0 +1,264 @@
+# Tool design for the capability "Vendor security requirements guidance". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/vendor-security-requirements-guidance, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: bss:journey/recruiting-partner-engagement, stage 3, and the capability contract only.
+# Kept visible: the approval below is of the RESULT of a vendor check, before the team
+# receives it. It is never an approval of the team's request, of the vendor or of a purchase.
+# The team's request is an input fact.
+
+id: "bss:tools/operations/vendor-security-requirements-guidance"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/vendor-security-requirements-guidance"
+contract: "bss:catalog/contract/vendor-security-requirements-guidance"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+
+operations:
+  - id: "bss:operation/vendor-security-requirements-guidance/read-applicable-vendor-security-requirements"
+    purpose: "Explain to a team which published vendor security requirements apply to a vendor and what they ask."
+    kind: query
+    when_to_use: >-
+      Use it when a team asks which security requirements a vendor must meet, at selection,
+      renewal or after a change at the vendor. It states the published requirements as
+      published and changes nothing.
+    when_not_to_use: >-
+      It never states a draft as a requirement and never sets, changes or waives one. It is
+      not a statement that a vendor meets the requirements: use the check for that. It does
+      not explain privacy requirements, which are published in Privacy & data protection.
+    inputs:
+      - fact: "Request for an explanation or a check"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From the team that asks; no context-map row carries it to Vendor management advice (contract open question 3). An input fact, not a command."
+      - fact: "The vendor and what it will handle"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From the team that asks. Whether a vendor can be one person is not recorded (contract open question 7)."
+      - fact: "The published vendor security requirements"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+        note: "None is written yet (contract open question 8)."
+    outputs:
+      - fact: "Explanation of the requirements that apply"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 6]
+    errors:
+      - "bss.not-ready.vendor-security-requirements-not-approved"
+      - "bss.not-found.no-vendor-security-requirement-published"
+      - "bss.undecided.vendor-security-requirements-handover-message"
+      - "bss.undecided.advice-for-other-teams"
+    permission: "bss:permission/vendor-security-requirements-guidance/read-applicable-vendor-security-requirements"
+    callers:
+      roles:
+        - "bss:role/vendor-security-liaison"
+        - "bss:role/vendor-relationship-advisor"
+        - "bss:role/procurement-guidance-curator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "The graph's secondary mode lets an explanation reach a team without a prior review. The team that asks is 'open': no context-map row links it to Vendor management advice (contract open question 3)."
+
+  - id: "bss:operation/vendor-security-requirements-guidance/propose-vendor-check-result"
+    purpose: "Check a vendor's evidence against the published requirements and prepare the result for approval."
+    kind: command
+    when_to_use: >-
+      Use it when a team has asked for help checking a vendor and has provided the vendor's
+      evidence. Nothing reaches the team until a person approves the result.
+    when_not_to_use: >-
+      Do not use it to check against a draft, to say whether the team may buy, or to say what
+      a vendor that does not meet a requirement must do, which is not decided. Do not use it
+      where it cannot be told whether the evidence may be relied on. It checks no privacy
+      requirement.
+    inputs:
+      - fact: "Request for an explanation or a check"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From the team that asks; an input fact, never something this operation approves. In the recruiting-partner journey, whether the team asks or the stage runs for every partner found is open (contract open question 2)."
+      - fact: "The vendor and what it will handle"
+        from: "open"
+        personal_data: false
+        required: always
+      - fact: "The vendor's evidence"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Provided through the team that asks. Which evidence is acceptable, and whether it holds personal data, are open (contract open questions 4 and 7)."
+      - fact: "The published vendor security requirements"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The proposed result of the vendor check, awaiting approval"
+        to: "bss:role/vendor-security-liaison"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [2, 3, 6]
+    errors:
+      - "bss.not-ready.vendor-evidence-not-provided"
+      - "bss.not-found.no-vendor-security-requirement-published"
+      - "bss.not-ready.vendor-security-requirements-not-approved"
+      - "bss.undecided.vendor-evidence-acceptable"
+      - "bss.undecided.vendor-check-holder"
+      - "bss.undecided.advice-for-other-teams"
+    permission: "bss:permission/vendor-security-requirements-guidance/propose-vendor-check-result"
+    callers:
+      roles:
+        - "bss:role/vendor-security-liaison"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/vendor-security-liaison"
+      moment: before_effect
+      what_is_approved: "The result of the vendor check, before it is passed to the team that asked."
+    open: true
+    open_note: "Which of this capability and Vendor security requirements holds the check, and which role approves, is open (contract open question 1); which evidence is acceptable is open (4)."
+
+  - id: "bss:operation/vendor-security-requirements-guidance/approve-vendor-check-result"
+    purpose: "Approve a proposed result of a vendor check so that it is passed to the team that asked."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has reviewed the proposed result
+      against the vendor's evidence and the published requirements.
+    when_not_to_use: >-
+      An AI agent never calls it. It chooses or refuses no vendor and approves or refuses no
+      purchase; the team decides what to do with the result. It says nothing about what a
+      vendor that does not meet a requirement must do.
+    inputs:
+      - fact: "The proposed result of the vendor check, awaiting approval"
+        from: "bss:subdomain/vendor-management"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved result of the vendor check"
+        to: "open"
+        personal_data: false
+      - fact: "The record of the approval"
+        to: "bss:subdomain/vendor-management"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [3, 4, 5, 6]
+    errors:
+      - "bss.undecided.vendor-non-conformance-handling"
+      - "bss.undecided.vendor-check-holder"
+      - "bss.undecided.vendor-security-requirements-handover-message"
+    permission: "bss:permission/vendor-security-requirements-guidance/approve-vendor-check-result"
+    callers:
+      roles:
+        - "bss:role/vendor-security-liaison"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/vendor-security-liaison"
+      moment: before_effect
+      what_is_approved: "The result of the vendor check, before it is passed to the team that asked."
+    open: true
+    open_note: "No context-map row carries a result to the team that asked or on to Security policy & risk (contract open questions 3 and 4); what follows a result of not met is open (4)."
+
+  - id: "bss:operation/vendor-security-requirements-guidance/decline-vendor-check-result"
+    purpose: "Decline a proposed result of a vendor check so that it is not passed on."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has reviewed the proposed result and
+      does not accept it. Nothing reaches the team, and the evidence is checked again.
+    when_not_to_use: >-
+      An AI agent never calls it. It is not a refusal of the vendor or of the purchase, and
+      it is not a result of "not met": that is an approved result.
+    inputs:
+      - fact: "The proposed result of the vendor check, awaiting approval"
+        from: "bss:subdomain/vendor-management"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The record of the approval"
+        to: "bss:subdomain/vendor-management"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [3, 5]
+    errors:
+      - "bss.declined.vendor-check-result-not-accepted"
+    permission: "bss:permission/vendor-security-requirements-guidance/decline-vendor-check-result"
+    callers:
+      roles:
+        - "bss:role/vendor-security-liaison"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/vendor-security-liaison"
+      moment: before_effect
+      what_is_approved: "That the proposed result is not accepted and is not passed on."
+    open: true
+    open_note: "What happens beyond a new check is not recorded."
+
+  - id: "bss:operation/vendor-security-requirements-guidance/read-vendor-check-result"
+    purpose: "Read the approved result of a vendor check."
+    kind: query
+    when_to_use: >-
+      Use it when a role needs to know how a vendor's evidence stood against the published
+      requirements, for example when the security check is placed in vendor selection or
+      renewal.
+    when_not_to_use: >-
+      It never returns an unapproved result. It is not a statement that the team may buy
+      from the vendor, and it does not say whether a vendor may be chosen or contracted
+      without a check, which is not decided.
+    inputs:
+      - fact: "The vendor and what it will handle"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved result of the vendor check"
+        to: "bss:role/vendor-relationship-advisor"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [3, 4, 5]
+    errors:
+      - "bss.not-ready.vendor-check-result-not-approved"
+      - "bss.not-found.no-vendor-check-result"
+      - "bss.declined.vendor-check-is-not-a-purchase-decision"
+      - "bss.undecided.vendor-check-required"
+    permission: "bss:permission/vendor-security-requirements-guidance/read-vendor-check-result"
+    callers:
+      roles:
+        - "bss:role/vendor-security-liaison"
+        - "bss:role/vendor-relationship-advisor"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether, where and for how long a result is recorded is open (contract open question 9); whether the Privacy officer or the Security risk architect may read it is not recorded (4 and 6)."
+
+events:
+  - id: "bss:event/vendor-security-requirements-guidance/vendor-check-result"
+    direction: emits
+    fact: "The approved result of a vendor check: which published vendor security requirements the vendor's evidence meets and what is missing"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice"
+    counterpart: "pt:subdomain/purchasing-outside-services"
+    operation: "bss:operation/vendor-security-requirements-guidance/approve-vendor-check-result"
+
+open_questions:
+  - "No operation for the team to make the request or hand in the vendor's evidence: both arrive as input facts, and no context-map row carries them (contract open question 3)."
+  - "The event refers to the cross-domain contract for 'sourcing and vendor advice', the only row towards a Product Team; that row names Sourcing & purchasing advice, not Vendor management advice, and its 'Vendor advice' line is open."
+  - "Which of this capability and Vendor security requirements holds the check, and which role approves, is open (contract open question 1); the approver here is the capability's accountable role, as the graph has it."
+  - "What follows when a vendor does not meet a requirement is open (contract open question 4); no exception or non-conformance operation is designed, and nothing passes a result to Security policy & risk."
+  - "Whether a check is required before a choice or a contract is open (contract open question 2); no check operation that a choice or a signature could depend on is designed."
+  - "No operation joins this result with the privacy impact check of the same vendor (contract open question 6)."
+  - "The vendor's evidence is marked as holding no personal data on an assumption that is to be reviewed (contract open question 7)."
+  - "Other journeys use this capability; those uses are outside this design."

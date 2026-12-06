@@ -1,0 +1,92 @@
+---
+id: mgmt:catalog/capability/control-testing
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/control-testing]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance; Decisions from review, independent audit; outside auditor as a role)
+  - ontologies/management/domain-models/context-map.md (Enterprise risk and Compliance, "Obligations; control status"; External auditors and Compliance, "Control testing"; Risk & Compliance shared kernel; Risk & Compliance to all domains)
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and mode; none agreed)
+  - mgmt:catalog/policy/obligations-published-once-for-every-domain
+  - mgmt:catalog/contract/board-reporting
+  - mgmt:catalog/contract/enterprise-risk-register
+---
+
+# Control testing
+
+Tests whether the controls that meet each obligation work, including testing by external auditors, and reports control status back to enterprise risk and the findings to Governance for board reporting.
+
+## Where it sits
+
+Compliance subdomain, Risk & Compliance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) Risk, obligation and control are a shared kernel inside Risk & Compliance (context map, section 2), so control status passes to Enterprise risk inside one domain. External auditors connect to Compliance as an external party, through an anti-corruption layer (context map, external parties: "External auditors, Compliance, Control testing, Two-way").
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Compliance officer (`mgmt:role/compliance-officer`).
+- Contributing: Enterprise risk officer (receipt of control status into the risk register); Outside auditor (testing of controls as part of the outside audit; a role held outside Durion, which still connects as an external party: domain map, Decisions from review).
+- In the journeys that use it, the Financial controller, the Treasurer, the Standards steward and the Corporate secretary also appear at its stages (`mgmt:journey/control-testing-cycle`, stages 2, 3 and 6).
+
+## How it is done
+
+Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: many tests can be coded or run by AI on evidence; a role holder must approve results reported to Governance and auditors.
+
+## Starts when
+
+A control testing period opens, or an external audit is scheduled (`mgmt:journey/control-testing-cycle`, trigger). In `mgmt:journey/enterprise-risk-reporting-cycle` it is used at stage 3, "Intake of control status from Compliance", after a reporting period for enterprise risk opens.
+
+## Ends when
+
+Every control that was tested has a known status approved by the Compliance officer, the control status is with Enterprise risk, and the findings are available to Governance for the board's reporting (`mgmt:journey/control-testing-cycle`, outcome; graph description).
+
+## Exceptions
+
+Settled by a recorded statement:
+
+- A test result that the Compliance officer has not approved is not control status and is not reported as a finding (graph mode and its reason; candidate).
+- Testing by the outside auditor is part of this capability; the auditor is arranged by Governance and reports to the board (domain map, Decisions from review, "Is there an independent audit of Durion's books and controls?").
+- A shortfall a test finds is followed up in `mgmt:capability/control-remediation-follow-up`, not here (that capability's graph description).
+
+Not settled; each is an open question:
+
+- The split between the outside financial audit (Governance), certification audits (Standards) and control testing (Compliance) (gap, `mgmt:journey/control-testing-cycle`, stage 3).
+- No context-map row carries audit and control findings from Compliance to Governance (board reporting contract, open question 4).
+- What a test consists of, how often a control is tested, and what statuses a control can have.
+- How evidence reaches Compliance from the domain that operates a control: no context-map row carries it.
+
+## Rules it depends on
+
+- [`mgmt:catalog/policy/obligations-published-once-for-every-domain`](../policies/obligations-published-once-for-every-domain.md): the controls tested are the required controls published with the obligations.
+- Context map, section 1, Enterprise risk and Compliance (both ways), "Obligations; control status" ("controls report back"); no catalog entry.
+- Context map, external parties, External auditors and Compliance, "Control testing"; no catalog entry.
+
+No catalog rule says how a control is tested.
+
+## Used by
+
+- `mgmt:journey/enterprise-risk-reporting-cycle`, stage 3.
+- `mgmt:journey/control-testing-cycle`, stages 1, 2, 3, 5 and 7.
+- Also, per the journey map: `mgmt:journey/annual-financial-statements-and-audit` (3), `mgmt:journey/fraud-prevention-strategy-cycle` (3), `mgmt:journey/regulatory-requirement-to-standard` (6), `mgmt:journey/standard-non-conformance` (1), `mgmt:journey/certification-and-external-audit` (3), `mgmt:journey/board-reporting-cycle` (1), `mgmt:journey/outside-audit-cycle` (2).
+
+## Specification
+
+[`../specifications/control-testing.feature`](../specifications/control-testing.feature)
+
+## Contract
+
+[`../contracts/control-testing.md`](../contracts/control-testing.md) (draft)
+
+## Open questions
+
+1. What a control test consists of, how often each control is tested, which controls are tested in a period, and what statuses a control can have. No source states any of them.
+2. Who defines a required control and which domain operates it (Management glossary, "Required control": not decided). Until then it is not known whom a test draws evidence from.
+3. How evidence of a control's working reaches Compliance from the domain that operates it. No context-map row carries it (the treasury controls contract raises the same point for its controls).
+4. No context-map row carries audit and control findings from Compliance to Governance; the graph edge is the only source. Needs agreement from `mgmt-strategy-governance`.
+5. The split between the outside financial audit (Governance), certification audits (Standards) and control testing (Compliance), and what the outside auditor's testing hands to Compliance as distinct from what it reports to the board.
+6. What the Compliance officer's approval tests, and whether a result the outside auditor gives needs that approval at all or stands as the auditor gave it.
+7. What happens when the outside auditor's testing is late or not delivered.
+8. Whether control status is needed for every enterprise risk report (the risk appetite reporting and risk assessment contracts both leave "whether always" open).
+9. Jurisdiction: whether any law (US federal, Delaware, a US state, or Canada) requires particular control testing or attestation of Durion is not in the RAG; listed as evidence needed, no law is stated here.

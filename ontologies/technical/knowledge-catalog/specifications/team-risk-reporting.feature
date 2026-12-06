@@ -1,0 +1,49 @@
+# id: tech:catalog/specification/team-risk-reporting
+# status: draft
+# steward: TBD
+# capability: tech:capability/team-risk-reporting
+# sources: ontologies/technical/domain-models/domain-map.md (Team Management; Project management),
+#          ontologies/technical/domain-models/journey-map.md (Reporting the team's own risks),
+#          ontologies/management/domain-models/domain-map.md (Enterprise risk),
+#          ontologies/management/domain-models/journey-map.md (Reporting the enterprise risk position),
+#          mgmt:catalog/contract/enterprise-risk-register (guarantees 2 and 4),
+#          tech:catalog/capability/technical-risk-reporting
+# rules: none in a catalog (see "Rules it depends on" in the entry)
+# Not covered, because undecided: how the report is carried to Enterprise risk (no context-map row);
+# what a team risk is and how it is described; when reporting happens and whether a report is given
+# when there is nothing to report; whether the team agrees the report by consensus; a breached
+# sandbox isolation; a fixed date that cannot be met; a dependency on a single member; one report or
+# two with Technical risk reporting; what comes back from the Management Team.
+# See Open questions in capabilities/team-risk-reporting.md.
+Feature: Team risk reporting
+
+  Scenario: The team's risks are reported to the Management Team once the report is approved
+    Given a reporting period for enterprise risk has opened
+    And a team risk report has been drafted from the Technical Team's work, commitments and budget
+    When the Work coordinator approves the report
+    Then the team's risks are reported to the Management Team, in Enterprise risk
+    And the report is in the Technical Team's own terms, not in the enterprise risk taxonomy
+
+  Scenario: A drafted report reports nothing until the Work coordinator has approved it
+    Given a team risk report has been drafted
+    When the Work coordinator has not approved the report
+    Then nothing is reported to the Management Team
+    And the enterprise risk position rests on nothing in the drafted report
+
+  Scenario: Reporting agrees no treatment and changes no plan
+    Given a team risk report has been approved and the Management Team has it
+    When the report is given
+    Then no treatment of any risk is agreed by the report
+    And the Technical Team's work plan, its members' TMLUs and its operating budget are unchanged by the report
+
+  Scenario: Technical risk found in architecture decisions is not reported as team risk
+    Given a recorded architecture decision shows a technical risk
+    When a team risk report is drafted
+    Then the technical risk is not reported in the team risk report
+    And reporting it stays with Technical risk reporting, in Architecture decision practice (ADRs)
+
+  Scenario: A team risk report names no member
+    Given a risk to the team's work rests on one member's commitment
+    When a team risk report is drafted
+    Then the report names the work or the commitment at risk
+    And the report names no member

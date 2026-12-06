@@ -1,0 +1,131 @@
+---
+id: tech:catalog/capability/tmlu-record-keeping
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/tmlu-record-keeping]
+sources:
+  - mgmt:rag/organizational-operating-model
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - pt:catalog/policy/team-keeps-its-own-tmlu-records
+  - bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record
+  - tech:catalog/capability/tmlu-negotiation
+  - tech:catalog/contract/tmlu-negotiation
+  - tech:catalog/capability/membership-change-handling
+---
+
+# TMLU record keeping
+
+Keeping the Technical Team's own Team Member Letter of Understanding (TMLU) records current and accessible to the team, and carrying out the retention schedule and any legal hold on them. In *Transferring a member to a Product Team* it is used when the Technical Team's membership and responsibilities are adjusted after a Product Team has selected the member.
+
+## Where it sits
+
+Subdomain **Responsibilities & TMLUs**, in the Technical Team's **Team Management** domain ("negotiating, recording and reviewing each member's TMLU. The team keeps its own TMLU records", Technical domain map). The subdomain says where the responsibility sits; it does not act.
+
+The graph relates the capability to:
+
+- Governance, Management Team: "the TMLU procedures and termination-case originals".
+- Records management & retention, Business Support Team: "the retention and legal-hold rules the team carries out on the records it keeps".
+
+Neither has a context-map row to the Technical Team (Open questions 1). The Technical context map says the five Team Management subdomains have no recorded links inside the team.
+
+## Roles
+
+All candidates from the graph; none is agreed.
+
+- **Accountable:** TMLU steward (`tech:role/tmlu-steward`): "keeping the Technical Team's TMLU records and the cycle of negotiating, recording and reviewing each member's TMLU" (graph).
+- **Contributing:** none in the graph.
+- **In `tech:journey/transfer-to-product-team`, stage 5:** Membership coordinator (`tech:role/membership-coordinator`) and TMLU steward.
+- **On the other sides:** Records manager (`bss:role/records-manager`), who sets the retention rule or the hold (`tech:journey/team-records-retention-and-hold`, stage 1); Governance rules steward (`mgmt:role/governance-rules-steward`), for the original in a termination case (`mgmt:journey/termination-tmlu-custody`, stage 2).
+
+The member whose TMLU is kept is a Technical Team member; no role in the graph stands for "a member", so none is named.
+
+## How it is done
+
+Candidate, from the graph: mode **deterministic**; provider **in-house**. Reason given there: "Storing, versioning, access control, retention and legal hold on confidential records are rule-driven and need no case-by-case judgement."
+
+The rules that would drive it (who in the team may see what, the retention period, the TMLU procedures) are not recorded yet (Open questions 2 to 4).
+
+## Starts when
+
+One of, from the journeys that use it:
+
+- The team has agreed a member's first TMLU (`tech:journey/first-tmlu-agreement`, stage 4, "Recording of the TMLU").
+- The team has agreed a revised TMLU (`tech:journey/tmlu-review-cycle`, stage 4; `tech:journey/tmlu-commitment-shortfall`, stage 4; `tech:journey/long-absence-cover`, stage 4).
+- A member leaves the team's membership. In `tech:journey/transfer-to-product-team` (stage 5, "Adjustment of Technical Team membership and responsibilities") that is after a Product Team has selected the member and the hand-over has been made; `tech:journey/membership-adjustment-after-transfer` names the stage "Closure of the member's Technical Team TMLU record" (stage 4), and `tech:journey/member-resignation` "Closure of the member's TMLU record" (stage 5).
+- A TMLU record reaches the end of its retention period, or a legal hold is issued (`tech:journey/team-records-retention-and-hold`, trigger).
+
+## Ends when
+
+The team's TMLU records are current: an agreed TMLU is held as the member's TMLU, a member who has left has no current TMLU in the team, and the records are kept, held or disposed of as Records management & retention requires (`tech:journey/team-records-retention-and-hold`, outcome).
+
+*Proposed:* "closed" as the word for the record of a member who has left the team's membership; it is the journeys' word, and no source says what closing does to the record.
+
+## Exceptions
+
+Settled by a source:
+
+- **The record is the team's.** "The team keeps its own TMLU records" (Technical domain map); "Each team keeps its own. The Management Team holds the original copy for cases that lead to termination" (Business Support domain map, Decisions from review, "Who keeps TMLU records?"). Business Support's TMLU facilitation holds none ([TMLU facilitation supports the process and holds no TMLU record](../../../business-support/knowledge-catalog/policies/tmlu-facilitation-holds-no-tmlu-record.md)).
+- **Nothing is recorded as a member's TMLU before the team has agreed it.** Nothing stands as the member's TMLU on the negotiation alone ([TMLU negotiation contract](../contracts/tmlu-negotiation.md), guarantee 2).
+- **Retention and legal holds reach these records, and the team carries them out.** "Everything Durion holds: ... and the records each team keeps itself. Records management & retention sets the rules and whoever holds the record carries them out" (Technical domain map, Decisions from review, "How far do legal holds and the retention schedule reach?").
+- **Originals for termination cases are Governance's.** "Governance, which also holds the original TMLUs for termination cases" (Management domain map, Decisions from review, "Who owns the TMLU procedures?").
+- **No individual TMLU is ever recorded in this repository.**
+
+Not settled; each is an open question:
+
+- Whether the TMLU record moves with a member who transfers, or stays closed in the Technical Team (`tech:journey/membership-adjustment-after-transfer`, stage 4, gap).
+- When custody of an original passes from the team to Governance (`mgmt:journey/termination-tmlu-custody`, stage 2, gap).
+- How long a TMLU record is kept, and from when the period runs.
+- Who in the team may see the content of another member's TMLU.
+- How the team confirms to Records management that it has carried out a hold or a disposal (`tech:journey/team-records-retention-and-hold`, stage 4, gap).
+
+## Rules it depends on
+
+No rule in the Technical Team's catalog governs this capability, and none was written.
+
+- [The team keeps its own TMLU records](../../../product-team/knowledge-catalog/policies/team-keeps-its-own-tmlu-records.md) (Product Team catalog). The Technical domain map states the same for this team; whether the Technical Team gets its own entry, or one entry serves every team, is parked (Open questions 9).
+- [TMLU facilitation supports the process and holds no TMLU record](../../../business-support/knowledge-catalog/policies/tmlu-facilitation-holds-no-tmlu-record.md) (Business Support catalog).
+- The retention schedule and legal holds: recorded decision "How far do legal holds and the retention schedule reach?" (Technical, Management and Business Support domain maps, Decisions from review). No catalog entry exists; the rules are set in Records management & retention (Business Support Team).
+- The TMLU procedures, in Governance (Management domain map); no catalog entry yet.
+
+The operating model ("Maintain the agreement in a controlled record"; "confidential personnel records, and restricted AI access for gap/dependency analysis") is evidence, not policy.
+
+## Used by
+
+- `tech:journey/transfer-to-product-team`, "Transferring a member to a Product Team", stage 5, Adjustment of Technical Team membership and responsibilities.
+- Other journeys in the graphs, not taken through phase 5 yet: `tech:journey/first-tmlu-agreement` (stage 4), `tech:journey/tmlu-review-cycle` (4), `tech:journey/tmlu-commitment-shortfall` (4), `tech:journey/member-resignation` (5), `tech:journey/membership-adjustment-after-transfer` (4), `tech:journey/long-absence-cover` (4), `tech:journey/team-records-retention-and-hold` (2 and 3); Business Support's `bss:journey/tmlu-establishment-for-new-member` (4) and `bss:journey/legal-hold` (4); the Management Team's `mgmt:journey/termination-tmlu-custody` (2). The full list is in [`../../domain-models/journey-map.md`](../../domain-models/journey-map.md).
+
+## Specification
+
+[`../specifications/tmlu-record-keeping.feature`](../specifications/tmlu-record-keeping.feature)
+
+## Contract
+
+[`../contracts/tmlu-record-keeping.md`](../contracts/tmlu-record-keeping.md) (draft)
+
+## Personal data
+
+A member's TMLU and every earlier version of it are personal to the member and confidential to the team. They are held in the team's own TMLU records, in Responsibilities & TMLUs; none is stored in this repository, and no individual TMLU is ever recorded here. Other capabilities learn only a fact about a record (for example that a member has a current TMLU), never its content.
+
+## Open questions
+
+1. **No context-map row links Responsibilities & TMLUs (Technical Team) with Records management & retention** (the retention schedule and legal-hold notices in, any confirmation back) **or with Governance** (the TMLU procedures in, an original out for a termination case). The graph relates the capability to both; the Business Support context map's rows for the Technical Team do not include Records management & retention, and the Management context map carries originals only between Governance and Employment & separation.
+2. **How long a TMLU record is kept**, from when the period runs (the member leaving the team, leaving Durion, or the TMLU being superseded), and whether earlier versions follow the same period. The retention schedule has no catalog entry.
+3. **Who in the team may see what.** The graph says "accessible to the team" and "access control"; the operating model says "confidential personnel records". Whether every member may read every member's TMLU, and whether "restricted AI access for gap/dependency analysis" (operating model, proposed) is allowed, is not decided.
+4. **What the TMLU procedures require of a record** (what it holds, how agreement is shown, whether versions are kept). They sit in Governance and are not in a catalog.
+5. **Does the TMLU record move with a member who transfers, or stay closed in the Technical Team?** The journey gap. The Product Team negotiates a new TMLU with the member (`tech:journey/transfer-to-product-team`, stage 6); nothing says whether it sees the old one.
+6. **When custody of an original passes to Governance**, what "the original" is where the team's record is the only one, and what stays with the team afterwards.
+7. **How the team confirms a hold or a disposal** to Records management, and how the team learns that a hold is lifted.
+8. **What "current" requires** when a member's responsibilities change before the TMLU is revised, and how a temporary revision during a long absence (`tech:journey/long-absence-cover`, stage 4) is kept apart from the standing TMLU.
+9. **Whether "the team keeps its own TMLU records" gets a Technical Team catalog entry**, or one entry for every team in the Management catalog.
+10. **Which law applies to a TMLU as an employment record**, including how long it must be kept and a member's right to see it: none is stated. US federal law first, then the states involved, which are not listed; Canada differs by province. The RAG holds no source.
+11. **Role question, parked:** who holds the TMLU steward role is a role question for the Management domain map's open questions.

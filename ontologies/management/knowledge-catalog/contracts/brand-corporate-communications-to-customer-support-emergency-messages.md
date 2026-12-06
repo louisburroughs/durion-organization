@@ -1,0 +1,94 @@
+---
+id: mgmt:catalog/contract/brand-corporate-communications-to-customer-support-emergency-messages
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: mgmt:subdomain/brand-corporate-communications
+  to: pt:subdomain/customer-support
+  carries: "Approved outside messages in a declared emergency, which the team delivers to its own customers"
+  maps:
+    - ontologies/management/domain-models/context-map.md
+    - ontologies/product-team/domain-models/context-map.md
+graph_nodes:
+  - mgmt:subdomain/brand-corporate-communications
+  - pt:subdomain/customer-support
+  - mgmt:capability/corporate-communications
+sources:
+  - ontologies/management/domain-models/context-map.md (section 3, Other Durion teams: Product Teams and Brand & corporate communications; section 1, Enterprise risk to Brand & corporate communications)
+  - ontologies/product-team/domain-models/context-map.md (Management Team, Customer support row)
+  - ontologies/management/domain-models/domain-map.md (Decisions from review, "Who coordinates and approves what Durion says outside during a declared emergency?")
+  - mgmt:catalog/capability/corporate-communications
+  - mgmt:catalog/specification/corporate-communications
+  - mgmt:catalog/contract/corporate-communications
+  - mgmt:catalog/policy/outside-communications-in-the-corporations-name
+---
+
+# Approved outside messages in a declared emergency: cross-domain contract
+
+Promises a Product Team that, in a declared emergency, the outside message it delivers to its own customers has been approved in Brand & corporate communications, and that delivery to its customers stays the team's. Outside a declared emergency this contract carries nothing: a team's own customer messages are the team's.
+
+## Context-map link realized
+
+| Team | Subdomain | What flows | Direction |
+| --- | --- | --- | --- |
+| Product Teams | Brand & corporate communications | Approved outside messages in a declared emergency, which the team delivers to its own customers | Out to the team |
+
+Shown in [`ontologies/management/domain-models/context-map.md`](../../domain-models/context-map.md) (section 3) and in [`ontologies/product-team/domain-models/context-map.md`](../../../product-team/domain-models/context-map.md), which names the receiving subdomain: "Customer support | Approved outside messages in a declared emergency, which the team delivers to its own customers | Into the Product Team". The two maps word what flows the same way.
+
+## Owner
+
+Brand & corporate communications subdomain, Strategy & Governance domain, Management Team. It owns the approved message. Customer support (Product Team) is its customer and owns the delivery to the team's customers. A subdomain says where the responsibility lives; the accountable role is a separate question.
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| The approved outside message | What Durion says outside about the emergency, approved for every outside audience | no | When an emergency is declared and the message is approved (corporate communications contract, guarantees 1 and 5) |
+| A change to the approved message | A fact about the message | no | Open (open question 2) |
+
+## Required
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+| Nothing is recorded as needed from the Product Team on this link | Open: whether the team says what its customers need to hear, or confirms delivery (open question 1) | no | Open |
+
+## Permitted interactions
+
+Kind of interface: a published constraint with help to meet it, limited to a declared emergency by a recorded decision (Management domain map, Decisions from review, "Who coordinates and approves what Durion says outside during a declared emergency?"). It is not a routine approval gate: outside a declared emergency the team's messages to its own customers need no approval from the Management Team.
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| Brand & corporate communications | Coordinate and approve what Durion says outside during a declared emergency, for every outside audience | Deliver to a Product Team's customers in the team's place; approve a team's customer messages outside a declared emergency |
+| Customer support (Product Team) | Deliver the approved message to its own customers | Open: whether the team may add to or adapt the approved message for its customers (open question 3) |
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| Declared emergency | none | An emergency Enterprise risk has declared (Management domain map); in no glossary |
+| Approved outside message | none | Wording of the context-map row; in no glossary |
+
+## Error behaviour
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| A message is asked for as an emergency message and no emergency is declared | `mgmt.not-ready.emergency-not-declared` | The team's own customer messages stay the team's |
+| A message is passed to the team that has not been approved | `mgmt.not-ready.communication-not-approved` | The team waits for the approved message |
+| The team needs to change or add to the approved message for its customers | `mgmt.undecided.emergency-message-adaptation` | Stop and raise the open question |
+
+## Links
+
+- Capability contracts on each side: Brand & corporate communications: [`corporate-communications`](corporate-communications.md). Customer support (Product Team): none written yet.
+- Specifications: [`../specifications/corporate-communications.feature`](../specifications/corporate-communications.feature)
+- Rules: [`../policies/outside-communications-in-the-corporations-name.md`](../policies/outside-communications-in-the-corporations-name.md)
+- Decisions: Management domain map, Decisions from review, "Who coordinates and approves what Durion says outside during a declared emergency?".
+
+## Open questions
+
+1. Whether anything flows back from the team (what its customers are asking, that the message was delivered). The row is one-way.
+2. How a change to an approved message reaches the team.
+3. Whether the team may adapt the approved message. Needs agreement from `pt-customer-experience`.
+4. The Business Support and Technical Teams have no such row; whether they speak outside in a declared emergency is not recorded.

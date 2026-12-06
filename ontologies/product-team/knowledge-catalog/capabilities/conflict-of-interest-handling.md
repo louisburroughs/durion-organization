@@ -1,0 +1,107 @@
+---
+id: pt:catalog/capability/conflict-of-interest-handling
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/conflict-of-interest-handling]
+sources:
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/domain-map.md (Management, "Consensus decisions & escalation")
+  - ontologies/product-team/domain-models/context-map.md (Management Team table, "Code of conduct and conflict-of-interest rule")
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/management/domain-models/domain-map.md (Decisions from review, "Who sets the code of conduct and the conflict-of-interest rule for consensus decisions?")
+  - ontologies/management/domain-models/context-map.md
+  - mgmt:catalog/policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
+  - pt:catalog/invariant/consensus-not-voting
+  - pt:catalog/contract/consensus-decision-making
+---
+
+# Conflict of interest handling
+
+Recognizing when a member has a personal stake in a team decision, such as a removal, a bonus allocation or a TMLU review, and applying the conflict-of-interest rule set in Governance so the decision can still be made and stand.
+
+The team does not set the rule: Governance, in the Management Team, sets it and every team applies it. The rule's content is not in a catalog or in the RAG, so this entry says where the application sits and what the sources settle, and leaves what the rule requires open.
+
+## Where it sits
+
+Subdomain **Consensus decisions & escalation**, in the Product Team's **Management** domain (the team's own self-management, not the Management Team). A subdomain says where the responsibility sits; it does not act.
+
+The graph relates the capability to:
+
+- Governance (Management Team): "the conflict-of-interest rule the team applies". Both context maps carry it: Product Team context map, "Consensus decisions & escalation | Code of conduct and conflict-of-interest rule | Into the Product Team"; Management context map, "Product Teams | Governance | Code of conduct and conflict-of-interest rule | Out to the team".
+- Membership & hiring ("source of removal decisions where a decider may be a party"), Responsibilities & TMLUs ("source of TMLU reviews where a decider may be a party"), both in the same domain.
+- Profit participation allocation, Finance domain ("source of bonus allocations in which the deciders share"). No context-map row runs from it to Consensus decisions & escalation (open question 5).
+- Consensus facilitation & escalation support, Business Support Team ("possible facilitation of a decision in which members have a stake"); the context-map row is "conflict coaching".
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Consensus facilitator (`pt:role/consensus-facilitator`).
+- **Contributing:** Profit participation steward (`pt:role/profit-participation-steward`; "Identification of stakes in bonus allocation decisions"); Membership coordinator (`pt:role/membership-coordinator`; "Identification of stakes in removal decisions"); TMLU steward (`pt:role/tmlu-steward`; "Identification of stakes in TMLU reviews").
+- **Acting for themselves:** the team's members, who "must declare interests" (graph mode reason). The graph has no role for "a member of the team" (open question 8).
+
+## How it is done
+
+Candidate, from the graph: mode **AI-assisted**, with secondary mode **deterministic**; provider **in-house**. Reason given there: "The rule can be checked mechanically against known stakes, but members must declare interests and judge whether a decision stands."
+
+What "known stakes" are and where they are held is not recorded (open question 4).
+
+## Starts when
+
+A matter is before the team for a consensus decision and a member may have a personal stake in it (`pt:journey/consensus-decision`, stage 2, "Check for conflicts of interest"). In `pt:journey/tmlu-agreement` this is stage 3, Agreement of the TMLU by consensus; in `pt:journey/tmlu-review` stage 4; in `pt:journey/member-removal` stage 2.
+
+## Ends when
+
+The stakes members have in the matter are known to the team and the conflict-of-interest rule has been applied, so that the decision can be made and stand; or no member has a stake in it. The decision itself is not part of this capability: it is reached in [Consensus decision-making](consensus-decision-making.md).
+
+## Exceptions
+
+Settled by a source:
+
+- **The team sets no rule of its own.** Governance sets the rule and every team applies it ([Management policy](../../../management/knowledge-catalog/policies/code-of-conduct-and-conflict-of-interest-rule-set-in-governance.md)).
+- **A member declares the member's own interest.** AI may check a matter against known stakes; it declares nothing for a member and does not judge whether a decision stands (graph mode reason, a candidate).
+- **Handling a stake does not turn the decision into a vote.** The decision is still reached by consensus ([consensus, never voting](../invariants/consensus-not-voting.md)).
+
+Not settled; each is an open question:
+
+- What counts as a personal stake, and what the rule requires of a member who has one (declaring, standing aside, something else).
+- A bonus allocation, in which every decider shares.
+- The member whose own TMLU or removal is being decided.
+- A stake the member does not declare, or one that comes to light after the decision.
+- A decision in which so many members have a stake that few or none remain.
+
+## Rules it depends on
+
+- [The code of conduct and the conflict-of-interest rule are set in Governance and applied by every team](../../../management/knowledge-catalog/policies/code-of-conduct-and-conflict-of-interest-rule-set-in-governance.md) (Management Team, draft). It says where the rule is set, not what it contains.
+- [Consensus, never voting](../invariants/consensus-not-voting.md) (Product Team, draft).
+- No Product Team rule was written for this capability: the rule is Governance's.
+
+## Used by
+
+- `pt:journey/tmlu-agreement`, "Agreeing a member's TMLU", stage 3, Agreement of the TMLU by consensus.
+- Not taken through phase 5 yet: `pt:journey/consensus-decision` (stage 2), `pt:journey/tmlu-review` (4), `pt:journey/member-removal` (2).
+
+## Specification
+
+[`../specifications/conflict-of-interest-handling.feature`](../specifications/conflict-of-interest-handling.feature)
+
+## Contract
+
+[`../contracts/conflict-of-interest-handling.md`](../contracts/conflict-of-interest-handling.md) (draft)
+
+## Personal data
+
+That a named member has a personal stake in a matter, what kind of stake it is, and how the rule was applied to the member are personal data. *Proposed:* they are held in the team's own records, in Consensus decisions & escalation; no source says where. None is stored in this repository.
+
+## Open questions
+
+1. **The content of the conflict-of-interest rule is not recorded**: what counts as a stake, whether every stake must be declared, when a member stands aside and who says so. Needs agreement from `mgmt-strategy-governance`. The Consensus decision-making contract stops on the same point (`pt.undecided.personal-stake-in-decision`).
+2. **Decisions in which every member has a stake.** The graph names a bonus allocation, "in which the deciders share"; if a stake disqualified a decider, nobody could decide it. No source says how the rule treats it.
+3. **The member whose own matter it is** (their TMLU, their removal): whether they take part (`pt:journey/member-removal`, stage 2, gap). In `pt:journey/tmlu-agreement` the member is necessarily a party to their own TMLU; what the rule asks of the other members is not recorded.
+4. **Known stakes.** The mode reason speaks of checking "against known stakes"; no source says whether stakes are declared once and kept, or per matter, where they are held, or for how long. Retention follows Business Support's rules, which no context-map row carries to this subdomain.
+5. **No context-map row** from Profit participation allocation to Consensus decisions & escalation for bonus allocations to be decided.
+6. **An undeclared stake**, a stake found after the decision, and too few members remaining: what follows is not recorded, nor whether the 5 December 2026 route for a failed hiring consensus applies.
+7. **Whether the code of conduct is applied here too.** The context-map row carries both the code and the rule; the graph description names the rule only. The Technical Team's counterpart applies both.
+8. **Role question, parked:** who holds the Consensus facilitator role, who handles the matter when the facilitator has the stake, and whether "member" needs a role of its own.
+9. **Law.** Whether any law bears on members' interests in a team's decisions is not stated here: the RAG holds no source. US federal law first, then Delaware for the entity and the states involved, which are not listed; Canada differs by province.

@@ -1,0 +1,176 @@
+# Tool design for the capability "Accounting policy maintenance" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/accounting-policy-maintenance, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a draft is never the policy the books follow, publishing changes nothing in
+# the finance system, and no accounting standard is stated until that choice is decided.
+
+id: "mgmt:tools/operations/accounting-policy-maintenance"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/accounting-policy-maintenance"
+contract: "mgmt:catalog/contract/accounting-policy-maintenance"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+
+operations:
+  - id: "mgmt:operation/accounting-policy-maintenance/propose-accounting-policy"
+    purpose: "Prepare the draft of a new or changed accounting policy for a matter the books must treat."
+    kind: command
+    when_to_use: >-
+      Use it when a matter the books must treat has no published policy, or a published
+      policy no longer serves. An AI agent may research and draft in a session the
+      accountable role holder is driving.
+    when_not_to_use: >-
+      A draft is not a policy and nothing follows it. Do not use it to state which accounting
+      standards the books follow, the revenue recognition policy or the cost allocation
+      method as settled: those are not decided and the call stops.
+    inputs:
+      - fact: "The matter that needs a policy, or the policy that needs to change"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+      - fact: "The financial reporting obligations the policy must meet"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: conditional
+        note: "When an obligation bears on the matter. Open: no context-map row carries them."
+      - fact: "The accounting standards the books follow"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Not chosen (contract open question 1)."
+    outputs:
+      - fact: "The draft of the policy"
+        to: "mgmt:role/financial-controller"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 5]
+    errors:
+      - "mgmt.undecided.accounting-standards-not-chosen"
+      - "mgmt.undecided.revenue-recognition-policy-not-defined"
+      - "mgmt.undecided.cost-allocation-method-owner"
+      - "mgmt.not-ready.financial-reporting-obligations-not-published"
+    permission: "mgmt:permission/accounting-policy-maintenance/propose-accounting-policy"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The standards the books follow, the revenue recognition policy and the owner of the cost allocation method are open (contract open questions 1, 2 and 5)."
+
+  - id: "mgmt:operation/accounting-policy-maintenance/publish-accounting-policy"
+    purpose: "Set an accounting policy and publish it as the one the books follow."
+    kind: command
+    when_to_use: >-
+      Use it when the accountable role holder has decided the treatment for a matter and
+      stands behind it. From then the per-team and consolidated books follow the policy.
+    when_not_to_use: >-
+      Never called by an AI agent. It changes nothing in the finance system, and it does
+      not reopen a closed period: what a changed policy does to closed periods is not decided.
+    inputs:
+      - fact: "The draft of the policy"
+        from: "mgmt:role/financial-controller"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The published accounting policy"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 4, 5]
+    errors:
+      - "mgmt.not-ready.accounting-policy-not-set"
+      - "mgmt.undecided.accounting-standards-not-chosen"
+      - "mgmt.undecided.accounting-policy-agreement-beyond-controller"
+      - "mgmt.undecided.accounting-policy-change-and-closed-periods"
+      - "mgmt.not-permitted.finance-system-change-by-policy-statement"
+    permission: "mgmt:permission/accounting-policy-maintenance/publish-accounting-policy"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who agrees a policy besides the accountable role holder, from when a changed policy applies, and to whom it is published are open (contract open questions 3, 4 and 6)."
+
+  - id: "mgmt:operation/accounting-policy-maintenance/record-finance-system-requirement"
+    purpose: "State what the finance system must do to apply a published policy."
+    kind: command
+    when_to_use: >-
+      Use it when a published policy is one the finance system does not yet apply. The
+      statement is what finance system configuration takes as the change needed.
+    when_not_to_use: >-
+      It does not configure, test or approve anything in the finance system, and it is not
+      a request for platform work.
+    inputs:
+      - fact: "The published accounting policy"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "What the finance system must do to apply the policy"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [3, 4]
+    errors:
+      - "mgmt.not-ready.accounting-policy-not-set"
+      - "mgmt.not-permitted.finance-system-change-by-policy-statement"
+    permission: "mgmt:permission/accounting-policy-maintenance/record-finance-system-requirement"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The finance system configuration contract does not yet take a policy change as its input (contract open question 7)."
+
+  - id: "mgmt:operation/accounting-policy-maintenance/read-accounting-policy"
+    purpose: "Read the published accounting policy for a matter."
+    kind: query
+    when_to_use: >-
+      Use it when an entry is recorded, a period is closed or the statements are prepared
+      and the treatment of a matter is needed.
+    when_not_to_use: >-
+      It returns no draft and assumes no treatment where no policy is published. It is not
+      advice to a team on its numbers; Business Support explains those.
+    inputs:
+      - fact: "The wish to read a published policy"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+        note: "Or from another subdomain of Finance & Investor Relations. An input fact, not a request that is approved."
+    outputs:
+      - fact: "The published accounting policy"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-found.accounting-policy-not-published"
+      - "mgmt.undecided.revenue-recognition-policy-not-defined"
+    permission: "mgmt:permission/accounting-policy-maintenance/read-accounting-policy"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+        - "mgmt:role/billing-operations-specialist"
+        - "mgmt:role/payables-specialist"
+        - "mgmt:role/treasurer"
+      ai_agent: unattended
+      on_behalf_of: not_applicable
+    open: true
+    open_note: "Who outside Finance & Investor Relations may read the policies (Business Support, the teams, the outside auditor) has no context-map row (contract open question 6)."
+
+open_questions:
+  - "No event is defined: no cross-domain contract carries the accounting policies out of Accounting & financial reporting or the financial reporting obligations into it."
+  - "Business Support's product economics analyst is not a caller of read-accounting-policy, although the graph says team numbers are explained under the policies: no context-map row carries them."
+  - "Which accounting standards the books follow is not decided; every command lists mgmt.undecided.accounting-standards-not-chosen where it can surface."

@@ -1,0 +1,214 @@
+# Tool design for the capability "Deadlock escalation" (Product Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/deadlock-escalation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the mode is AI-assisted. An AI agent may assemble the record of steps
+# already taken and draft the escalation in a session a person is driving; no command
+# runs with no person present, and nothing is taken to the Management Team on a draft
+# alone. No operation resolves an issue, none holds the content of coaching, and none
+# makes the outcome of an escalation the team's decision.
+
+id: "pt:tools/operations/deadlock-escalation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/deadlock-escalation"
+contract: "pt:catalog/contract/deadlock-escalation"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+
+operations:
+  - id: "pt:operation/deadlock-escalation/propose-escalation"
+    purpose: "Draft the escalation of an unresolved issue: what the issue is and which steps the team has already taken."
+    kind: command
+    when_to_use: >-
+      Use it when the team has sought consensus on an issue and not reached it, to prepare the case the
+      team's members will decide on. An AI agent may assemble the record of steps already taken and draft
+      the escalation in a session a person is driving.
+    when_not_to_use: >-
+      A draft takes nothing to the Management Team and is not the members' decision to escalate.
+      It never holds what was said in coaching: it names the steps only.
+      Do not use it to ask Business Support for help (Facilitation, coaching and advice requests) or for an
+      emergency that cannot wait for consensus (Emergency referral and response).
+    inputs:
+      - fact: "A matter the team must decide collectively and has not decided"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: "Personal data depends on the matter (a TMLU matter concerns a member; a selection concerns candidates)."
+      - fact: "Which steps the team has taken to resolve the issue; never the content of coaching"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: "Personal data depends on the matter."
+    outputs:
+      - fact: "A drafted escalation, kept in the team"
+        to: "pt:role/consensus-facilitator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [5, 6]
+    errors:
+      - "pt.not-ready.consensus-not-sought"
+      - "pt.undecided.escalation-content"
+      - "pt.undecided.escalation-without-failed-consensus"
+      - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
+    permission: "pt:permission/deadlock-escalation/propose-escalation"
+    callers:
+      roles:
+        - "pt:role/consensus-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What an escalation holds is open (contract open question 5); so is a referral without a failed consensus (open question 8)."
+
+  - id: "pt:operation/deadlock-escalation/hand-over-escalation"
+    purpose: "Take an issue the team cannot resolve by consensus to the Management Team (Governance) for resolution."
+    kind: command
+    when_to_use: >-
+      Use it when the team's members have themselves decided to escalate; for a hiring decision, only once
+      Business Support's consensus facilitation has been tried and consensus is still not reached.
+    when_not_to_use: >-
+      Never on a draft alone and never by an AI agent. It resolves nothing and decides nothing for the
+      team: the issue stays undecided. Do not use it for a hiring decision before consensus facilitation.
+      It passes on no content of coaching.
+    inputs:
+      - fact: "A matter the team must decide collectively and has not decided"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: "Personal data depends on the matter."
+      - fact: "That the team's members have decided to escalate the issue"
+        from: "pt:role/consensus-facilitator"
+        personal_data: false
+        required: always
+        note: "The decision is the members'; the graph has no role for a team member as such. How it is reached is open (contract open question 4)."
+      - fact: "Which steps the team has taken to resolve the issue; never the content of coaching"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: "Personal data depends on the matter."
+      - fact: "That Business Support's consensus facilitation was tried on the matter and consensus is still not reached"
+        from: "bss:subdomain/consensus-facilitation-escalation-support"
+        personal_data: false
+        required: conditional
+        note: "When the issue is a hiring decision. Open for other matters (contract open question 3). No Product Team context-map row carries it (open question 2)."
+    outputs:
+      - fact: "That the team has an issue it cannot resolve by consensus, what the issue is and which steps have been taken"
+        to: "mgmt:subdomain/governance"
+        personal_data: true
+      - fact: "That the issue is escalated and still undecided"
+        to: "pt:role/consensus-facilitator"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 5, 6, 7]
+    errors:
+      - "pt.not-ready.consensus-not-sought"
+      - "pt.not-ready.escalation-not-decided-by-members"
+      - "pt.not-ready.consensus-facilitation-not-tried"
+      - "pt.undecided.persistent-deadlock-criteria"
+      - "pt.undecided.escalation-procedure-not-defined"
+      - "pt.undecided.who-decides-to-escalate"
+      - "pt.undecided.escalation-content"
+      - "pt.undecided.escalation-without-failed-consensus"
+      - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
+    permission: "pt:permission/deadlock-escalation/hand-over-escalation"
+    callers:
+      roles:
+        - "pt:role/team-governance-liaison"
+        - "pt:role/consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "The escalation procedure, the steps that must come first for a matter that is not a hiring decision, how the members decide and which Management role receives it are open (contract open questions 1, 3, 4 and 9)."
+
+  - id: "pt:operation/deadlock-escalation/record-escalation-outcome"
+    purpose: "Record what the Management Team returned on an escalated issue and route it back to the team."
+    kind: command
+    when_to_use: >-
+      Use it when the Management Team has given its outcome on an issue the team escalated. For a hiring
+      decision the outcome is recorded as direction, and the matter goes back to the team's own consensus.
+    when_not_to_use: >-
+      Never to record the outcome as the team's decision on a hiring matter, to open a vacancy or to hand
+      anybody over for employment. It does not record a decision of the team: that is Team decision record.
+      It does not cover the team resolving the issue itself after escalating: that handling is not decided.
+    inputs:
+      - fact: "What the Management Team returns on the escalated issue"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: always
+        note: "Personal data depends on the matter."
+    outputs:
+      - fact: "For a hiring decision, direction to the team; for any other matter, open"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "pt.not-found.no-escalated-issue"
+      - "pt.declined.escalation-outcome-not-the-teams-decision"
+      - "pt.undecided.escalation-outcome-for-other-matters"
+      - "pt.withdrawn.escalated-issue-resolved-in-team"
+    permission: "pt:permission/deadlock-escalation/record-escalation-outcome"
+    callers:
+      roles:
+        - "pt:role/team-governance-liaison"
+        - "pt:role/consensus-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the outcome is for the team when the matter is not a hiring decision, and what follows when the team resolves the issue itself or still cannot reach consensus, are open (contract open questions 6 and 7)."
+
+  - id: "pt:operation/deadlock-escalation/read-escalation"
+    purpose: "Read where an unresolved issue stands: drafted, escalated, or returned with an outcome."
+    kind: query
+    when_to_use: >-
+      Use it to see whether an issue has been taken to the Management Team and whether an outcome has come
+      back, for example before the team takes a returned hiring decision up again.
+    when_not_to_use: >-
+      It changes nothing. It does not say that the team has decided the matter, and it shows nothing of
+      what was said in coaching or of what Business Support told the Management Team.
+    inputs:
+      - fact: "A matter the team must decide collectively and has not decided"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the issue is drafted, escalated and still undecided, or returned with an outcome"
+        to: "pt:role/consensus-facilitator"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "pt.not-found.no-escalated-issue"
+    permission: "pt:permission/deadlock-escalation/read-escalation"
+    callers:
+      roles:
+        - "pt:role/consensus-facilitator"
+        - "pt:role/team-governance-liaison"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "pt:event/deadlock-escalation/issue-escalated"
+    direction: emits
+    fact: "That the team has an issue it cannot resolve by consensus, what the issue is and which steps have been taken"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/consensus-decisions-escalation-to-governance-escalations"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "pt:operation/deadlock-escalation/hand-over-escalation"
+
+open_questions:
+  - "The outcome coming back is named as an input fact of record-escalation-outcome, not as a consumed event; the emitting side is Governance (mgmt:capability/escalated-deadlock-resolution)."
+  - "No operation asks Business Support for consensus facilitation or for escalation readiness guidance: those are Business Support's capabilities; that facilitation was tried is an input fact, and no Product Team context-map row carries it."
+  - "The members' decision to escalate must come from the members, but the graph has no role id for a team member as such; the callers are the candidate Consensus facilitator and Team governance liaison roles only."
+  - "Whether the event carries personal data depends on what an escalation holds, which is open (contract open question 5); it is flagged true until decided."
+  - "No operation withdraws an escalation; what happens when the team resolves the issue itself after escalating is open (contract open question 7)."

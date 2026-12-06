@@ -1,0 +1,82 @@
+---
+id: bss:catalog/contract/security-policy-risk-to-enterprise-risk-security-risk
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: bss:subdomain/security-policy-risk
+  to: mgmt:subdomain/enterprise-risk
+  carries: security risk
+  maps: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
+graph_nodes: [bss:subdomain/security-policy-risk, mgmt:subdomain/enterprise-risk]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, bss:catalog/capability/security-risk-assessment, bss:catalog/specification/security-risk-assessment]
+---
+
+# Security policy & risk to Enterprise risk, security risk: cross-domain contract
+
+Promises Enterprise risk (Management Team) the security risks that Security policy & risk has rated and the Security risk architect has approved, so that the enterprise risk register can reflect them. It carries no assessment to a Product Team; no context-map row does.
+
+## Context-map link realized
+
+- Business Support context map, section 4, Management Team: "Security policy & risk | security risk | Out to the team" (`ontologies/business-support/domain-models/context-map.md`).
+- Management context map: "Business Support Team | Enterprise risk | Security risk | Into the Management Team" (`ontologies/management/domain-models/context-map.md`).
+
+The Business Support map names the Management Team and no subdomain; the Management map names Enterprise risk and no Business Support subdomain. The two are read together here; the graph agrees (`bss:capability/security-risk-assessment` relates to `mgmt:subdomain/enterprise-risk`, "destination of security risk").
+
+## Owner
+
+Security policy & risk (Business Support Team, Data Management & Security) owns the meaning of the security risk it rates. Enterprise risk (Management Team, Risk & Compliance) is its customer and owns the enterprise risk register. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| The rated security risk | A security risk to Durion's data, systems or products, its rating and the recommended treatment | no | Once the Security risk architect (candidate role) has approved the assessment it comes from |
+
+## Required
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+
+Nothing by this row: it runs one way, out to the Management Team. The journey map notes that the rating scale "should align with the Management Team's enterprise risk method"; no row carries that method to Security policy & risk (open question 1).
+
+## Permitted interactions
+
+An **agreed message**: rated security risk is passed to Enterprise risk. It is not an approval of the assessment by Enterprise risk, and not an acceptance of the risk.
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| Security policy & risk | Pass approved, rated security risk | Pass a rating the Security risk architect has not approved; record a risk as accepted |
+| Enterprise risk | Receive the rated security risk for the enterprise risk register | Open: whether it may change a rating, and who accepts a risk left untreated (open question 2) |
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| Security risk | Business Support | In the Business Support glossary |
+| Risk rating | Open | In no glossary; the scale is not defined |
+| Enterprise risk register | Open | The Management Team's term; not checked in the Management glossary in this run |
+
+## Error behaviour
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| Enterprise risk relies on a rating that is not approved | `bss.not-ready.security-risk-assessment-not-approved` | Waits for the approval |
+| A risk is to be passed and no rating scale is defined | `bss.undecided.security-risk-rating-scale` | Raises the open question |
+| It is asked who accepts a security risk left untreated | `bss.undecided.security-risk-treatment-and-acceptance` | Raises the open question |
+
+## Links
+
+- Capability contracts on each side: [`security-risk-assessment.md`](security-risk-assessment.md). Enterprise risk side: the Management catalog's contracts for the enterprise risk register and risk assessment and treatment, where written.
+- Specifications: [`../specifications/security-risk-assessment.feature`](../specifications/security-risk-assessment.feature)
+- Rules: none in a catalog.
+- Decisions: none recorded on this link. Business Support domain map, Decisions from review, "Insurance: part of the Management Team's enterprise risk".
+
+## Open questions
+
+1. The rating scale is not defined, and no row carries the Management Team's enterprise risk method to Security policy & risk (gap in `bss:journey/security-risk-assessment-cycle`, stage 3). Needs agreement from `mgmt-risk-compliance`.
+2. Who accepts a security risk left untreated is not decided (gap in the same journey, stage 5).
+3. Whether every rated security risk crosses, or only those above some level (capability entry, open question 7).
+4. The two context maps name different ends of the link (a team on one side, a subdomain on the other); whether each should name both subdomains is for the maps' owners.

@@ -1,0 +1,256 @@
+# Tool design for the capability "Financial risk reporting". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/financial-risk-reporting, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a report decides nothing. No operation here changes the
+# budget or the forecast, or writes to the enterprise risk register. No
+# context-map row carries the report to Enterprise risk, so the hand-over
+# is open and no event is written.
+
+id: "pt:tools/operations/financial-risk-reporting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/financial-risk-reporting"
+contract: "pt:catalog/contract/financial-risk-reporting"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+
+operations:
+  - id: "pt:operation/financial-risk-reporting/propose-financial-risk-report"
+    purpose: "Draft a report of the financial risks identified in the product's budget, forecast and P&L, for the accountable role to approve."
+    kind: command
+    when_to_use: >-
+      Use it when a budget, forecast or P&L review reveals a financial risk,
+      or when a portfolio review collects the product's financial risks.
+    when_not_to_use: >-
+      A draft reports nothing. Do not use it for delivery risk, the risk from
+      the team's own AI agents or a data-loss report: those leave from DevOps
+      and SRE. It never ranks a risk against an assumed threshold.
+    inputs:
+      - fact: "The agreed operating budget and the comparison with actuals"
+        from: "pt:subdomain/team-budget-pl"
+        personal_data: true
+        required: conditional
+        note: "At least one of budget, forecast or P&L. Flagged until it is decided whether the spend report behind the comparison shows spend by person."
+      - fact: "The forecast, with its assumptions"
+        from: "pt:subdomain/team-budget-pl"
+        personal_data: false
+        required: conditional
+        note: "At least one of budget, forecast or P&L."
+      - fact: "The product P&L"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "At least one of the three. No context-map row brings the P&L to this subdomain (contract open question 6)."
+      - fact: "Financial exposure from the team's vendor commitments"
+        from: "pt:role/team-purchasing-coordinator"
+        personal_data: false
+        required: conditional
+        note: "When the team has vendor commitments."
+      - fact: "Advice on the risk"
+        from: "bss:subdomain/pricing-budgeting-expense-advisory"
+        personal_data: false
+        required: conditional
+        note: "When the team asked for it. Advice, never an approval."
+    outputs:
+      - fact: "The drafted financial risk report, awaiting approval"
+        to: "pt:role/team-finance-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3, 4]
+    errors:
+      - "pt.not-ready.financial-risk-sources-not-available"
+      - "pt.undecided.financial-risk-criteria-undefined"
+    permission: "pt:permission/financial-risk-reporting/propose-financial-risk-report"
+    callers:
+      roles:
+        - "pt:role/team-finance-steward"
+        - "pt:role/team-purchasing-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/team-finance-steward"
+      moment: before_effect
+      what_is_approved: "The drafted financial risk report, before it is the team's report."
+    open: true
+    open_note: "Contract open questions 4, 5 and 7: what counts as a financial risk, whether the report carries the team's response, and people costs."
+
+  - id: "pt:operation/financial-risk-reporting/approve-financial-risk-report"
+    purpose: "Approve the drafted report so that it is the team's financial risk report."
+    kind: command
+    when_to_use: >-
+      Use it when the accountable role has read the drafted report against
+      the budget, the forecast and the P&L it was drawn from.
+    when_not_to_use: >-
+      Never called by an AI agent. It changes no budget and no forecast, and
+      it passes nothing to Enterprise risk.
+    inputs:
+      - fact: "The drafted financial risk report"
+        from: "pt:subdomain/team-budget-pl"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the accountable role approves the drafted report"
+        from: "pt:role/team-finance-steward"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The team's agreement on what it reports and how it responds"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: open
+        note: "Whether a report needs it to stand is open (contract open question 1)."
+    outputs:
+      - fact: "The financial risk report: the risks identified and what each was read from"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "pt.not-found.financial-risk-report-not-found"
+      - "pt.undecided.financial-risk-report-agreement-route"
+    permission: "pt:permission/financial-risk-reporting/approve-financial-risk-report"
+    callers:
+      roles:
+        - "pt:role/team-finance-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/team-finance-steward"
+      moment: before_effect
+      what_is_approved: "The drafted financial risk report, before it is the team's report."
+    open: true
+    open_note: "Contract open question 1: whether the team's consensus is needed for the report to stand."
+
+  - id: "pt:operation/financial-risk-reporting/decline-financial-risk-report"
+    purpose: "Decline the drafted report so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when the drafted report misstates a risk or the accountable role
+      does not accept it.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not withdraw a report already
+      approved.
+    inputs:
+      - fact: "The drafted financial risk report"
+        from: "pt:subdomain/team-budget-pl"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the accountable role declines the drafted report"
+        from: "pt:role/team-finance-steward"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the draft does not stand; an earlier approved report is unchanged"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "pt.declined.financial-risk-report-not-accepted"
+      - "pt.not-found.financial-risk-report-not-found"
+    permission: "pt:permission/financial-risk-reporting/decline-financial-risk-report"
+    callers:
+      roles:
+        - "pt:role/team-finance-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/team-finance-steward"
+      moment: before_effect
+      what_is_approved: "That the drafted report is declined and does not stand."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/financial-risk-reporting/read-financial-risk-report"
+    purpose: "Read the team's approved financial risk report."
+    kind: query
+    when_to_use: >-
+      Use it to see the financial risks the team has reported for its product.
+    when_not_to_use: >-
+      It changes nothing. A draft that is not approved is not returned as the
+      report. It is not the enterprise risk register and says nothing about
+      how a risk was assessed or treated there.
+    inputs:
+      - fact: "The team and the product asked about"
+        from: "pt:subdomain/team-budget-pl"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The financial risk report"
+        to: "pt:role/team-finance-steward"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2, 5]
+    errors:
+      - "pt.not-found.financial-risk-report-not-found"
+      - "pt.not-ready.financial-risk-report-not-approved"
+      - "pt.undecided.financial-risk-report-handover-not-agreed"
+    permission: "pt:permission/financial-risk-reporting/read-financial-risk-report"
+    callers:
+      roles:
+        - "pt:role/team-finance-steward"
+        - "pt:role/team-purchasing-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 and 3: no context-map row carries the report outside the team, so only Product Team roles are callers."
+
+  - id: "pt:operation/financial-risk-reporting/hand-over-financial-risk-report"
+    purpose: "Pass the team's approved financial risk report to Enterprise risk for the enterprise risk register."
+    kind: command
+    when_to_use: >-
+      Use it once the report is approved and a link to Enterprise risk has
+      been agreed. Today no such link exists, so it can pass nothing.
+    when_not_to_use: >-
+      Never for a draft. It writes nothing to the enterprise risk register
+      itself and asks for no approval from the Management Team.
+    inputs:
+      - fact: "The financial risk report"
+        from: "pt:subdomain/team-budget-pl"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The report, for the enterprise risk register"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 5]
+    errors:
+      - "pt.not-ready.financial-risk-report-not-approved"
+      - "pt.not-found.financial-risk-report-not-found"
+      - "pt.undecided.financial-risk-report-handover-not-agreed"
+    permission: "pt:permission/financial-risk-reporting/hand-over-financial-risk-report"
+    callers:
+      roles:
+        - "pt:role/team-finance-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/team-finance-steward"
+      moment: before_effect
+      what_is_approved: "That the approved report is passed outside the team."
+    open: true
+    open_note: "Contract open questions 2 and 3: no context-map row carries the report to Enterprise risk or to the portfolio review, so the destination is open and no event is written."
+
+events: []
+
+open_questions:
+  - "No event is written: no cross-domain contract exists for the report to Enterprise risk, because no context-map row carries it (contract open question 2)."
+  - "The graph destination is mgmt:subdomain/enterprise-risk; the hand-over's output is left open until both teams' context maps show the link."
+  - "Whether the team's consensus is an input every report needs is open (contract open question 1); if it is, approval by one role is not enough and the design changes."

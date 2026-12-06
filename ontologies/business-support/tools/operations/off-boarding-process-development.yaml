@@ -1,0 +1,223 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/off-boarding-process-development.
+
+id: "bss:tools/operations/off-boarding-process-development"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/off-boarding-process-development"
+contract: "bss:catalog/contract/off-boarding-process-development"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+
+operations:
+  - id: "bss:operation/off-boarding-process-development/propose-off-boarding-process"
+    purpose: "Put a drafted or revised off-boarding process before the Contract counsel."
+    kind: command
+    when_to_use: >-
+      Use it when there is a ground to develop or revise the process and the contract
+      ending terms have been reviewed. An AI agent may draft in a session a person holding
+      the Contract counsel or Regulatory advisor role drives.
+    when_not_to_use: >-
+      Do not use it to write a data rule or a legal judgement into the process: data rules
+      come approved from Records management & retention, and legal questions go to the
+      third-party expert service. A proposed process is not the current one and changes
+      nothing for a Product Team.
+    inputs:
+      - fact: "The ground for developing or revising"
+        from: "bss:subdomain/contract-support"
+        personal_data: false
+        required: always
+      - fact: "What customer contracts provide for their ending"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+        note: "Kinds of term. Open: no context-map row carries it. Personal data where a contract reviewed names a person."
+      - fact: "Advice on what a contract obliges at its ending"
+        from: "bss:subdomain/contract-support"
+        personal_data: true
+        required: conditional
+        note: "When the design raises such a question."
+      - fact: "The legal constraints on the ending of a subscription"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: conditional
+        note: "When the design raises such a question."
+      - fact: "The approved data rules"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: conditional
+        note: "Before the process says anything about data. Open: no context-map row carries them to Contract support."
+    outputs:
+      - fact: "The drafted process"
+        to: "bss:role/contract-counsel"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [2, 3, 4]
+    errors:
+      - "bss.not-ready.contract-ending-terms-not-reviewed"
+      - "bss.not-ready.off-boarding-data-rules-not-approved"
+      - "bss.not-found.no-off-boarding-data-rules-published"
+      - "bss.declined.data-rules-set-in-records-management"
+      - "bss.declined.legal-question-goes-to-expert-service"
+      - "bss.undecided.data-rule-against-contract-term"
+      - "bss.undecided.off-boarding-process-scope"
+      - "bss.undecided.contract-support-handover-message"
+    permission: "bss:permission/off-boarding-process-development/propose-off-boarding-process"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+        - "bss:role/regulatory-advisor"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries the ending terms or the data rules to Contract support, and whether one process serves every product is open (contract open questions 1 and 2)."
+
+  - id: "bss:operation/off-boarding-process-development/publish-off-boarding-process"
+    purpose: "Make a drafted or revised off-boarding process the current one for Product Teams and for those who build the tools."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Contract counsel role has led the design and is
+      satisfied that what the process says about data is what the approved data rules say.
+    when_not_to_use: >-
+      An AI agent never calls it. It carries out, approves and refuses no off-boarding, and
+      it does not say what happens to an off-boarding already under way.
+    inputs:
+      - fact: "The drafted process"
+        from: "bss:subdomain/contract-support"
+        personal_data: false
+        required: always
+      - fact: "The approved data rules"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: open
+        note: "Whether the process may be published before the data rules are approved is open (contract open question 3)."
+    outputs:
+      - fact: "The published off-boarding process"
+        to: "pt:subdomain/customer-success-accounts"
+        personal_data: false
+      - fact: "The process the tools automate"
+        to: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+      - fact: "The record of publication"
+        to: "bss:subdomain/contract-support"
+        personal_data: false
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 5, 6]
+    errors:
+      - "bss.not-permitted.off-boarding-process-published-without-role-holder"
+      - "bss.not-ready.contract-ending-terms-not-reviewed"
+      - "bss.not-ready.off-boarding-data-rules-not-approved"
+      - "bss.undecided.off-boarding-under-way-on-revision"
+      - "bss.undecided.contract-support-handover-message"
+    permission: "bss:permission/off-boarding-process-development/publish-off-boarding-process"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    open: true
+    open_note: "Where the process is published (the journey uses service catalog publication; no row), who besides the Contract counsel releases it, and the process reaching DevOps and Pricing & subscriptions are open (contract open questions 1 and 7)."
+
+  - id: "bss:operation/off-boarding-process-development/record-off-boarding-feedback"
+    purpose: "Record what a team that carried the process out says about how it works in use."
+    kind: command
+    when_to_use: >-
+      Use it when feedback from a team that carried out an off-boarding has reached Contract
+      support and may be a ground to revise the process. The feedback is an input fact; a
+      team is not asked to approve anything.
+    when_not_to_use: >-
+      Do not use it to change the process: a revision is proposed and published by its own
+      operations. Do not record anything that identifies a customer or a person.
+    inputs:
+      - fact: "Feedback from teams that carried the process out"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: false
+        required: always
+        note: "Open: the context-map row runs out to the team only. Recorded without what identifies a customer or a person."
+    outputs:
+      - fact: "The ground for developing or revising"
+        to: "bss:subdomain/contract-support"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "bss.undecided.contract-support-handover-message"
+      - "bss.undecided.departure-from-off-boarding-process"
+    permission: "bss:permission/off-boarding-process-development/record-off-boarding-feedback"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries feedback back from Customer success & accounts (contract open question 1)."
+
+  - id: "bss:operation/off-boarding-process-development/read-off-boarding-process"
+    purpose: "Read the current off-boarding process and the record of its publication."
+    kind: query
+    when_to_use: >-
+      Use it when a Product Team is to carry out an off-boarding, when the tools that
+      automate it are built or revised, or when the process is reviewed.
+    when_not_to_use: >-
+      It never returns a draft as the process, and it says nothing about one customer's
+      off-boarding or one customer's contract.
+    inputs:
+      - fact: "The ground for developing or revising"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Which product or contract form is meant, if the process differs by product (contract open question 2)."
+    outputs:
+      - fact: "The published off-boarding process"
+        to: "pt:role/customer-success-partner"
+        personal_data: false
+      - fact: "The record of publication"
+        to: "bss:role/contract-counsel"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [1, 7]
+    errors:
+      - "bss.not-found.no-off-boarding-process-published"
+      - "bss.declined.off-boarding-carried-out-by-the-product-team"
+    permission: "bss:permission/off-boarding-process-development/read-off-boarding-process"
+    callers:
+      roles:
+        - "bss:role/contract-counsel"
+        - "bss:role/regulatory-advisor"
+        - "bss:role/records-manager"
+        - "bss:role/privacy-officer"
+        - "pt:role/customer-success-partner"
+        - "pt:role/site-reliability-engineer"
+        - "tech:role/off-boarding-automation-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "bss:event/off-boarding-process-development/published-off-boarding-process"
+    direction: emits
+    fact: "The customer off-boarding process the team carries out, as currently published"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/contract-support-to-customer-success-accounts-customer-off-boarding-process"
+    counterpart: "pt:subdomain/customer-success-accounts"
+    operation: "bss:operation/off-boarding-process-development/publish-off-boarding-process"
+  - id: "bss:event/off-boarding-process-development/off-boarding-process-for-automation"
+    direction: emits
+    fact: "The customer off-boarding process the tools automate, as currently published"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/contract-support-to-automation-agent-tooling-customer-off-boarding-process"
+    counterpart: "tech:subdomain/automation-agent-tooling"
+    operation: "bss:operation/off-boarding-process-development/publish-off-boarding-process"
+
+open_questions:
+  - "No context-map row carries the contract ending terms, the data rules or feedback to Contract support, or the process to DevOps and Pricing & subscriptions (contract open question 1); the two events are for the two rows that exist."
+  - "Whether the published process binds a Product Team, and whether a team may depart from it, is open (contract open question 7); no operation grants or refuses a departure."
+  - "Whether one process serves every product, and how it covers a product's retirement or a subscription stopped for non-payment, is open (contract open questions 2 and 5)."
+  - "Publication is designed here as this capability's own operation; the journey also uses service catalog publication at the same stage and no source says which publishes."

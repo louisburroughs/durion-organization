@@ -1,0 +1,100 @@
+---
+id: mgmt:catalog/contract/payables-to-team-budget-pl-spend-against-budget
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: mgmt:subdomain/payables
+  to: pt:subdomain/team-budget-pl
+  carries: "Expense and company-card spend reported against the team's budget"
+  maps:
+    - ontologies/management/domain-models/context-map.md
+    - ontologies/product-team/domain-models/context-map.md
+graph_nodes:
+  - mgmt:subdomain/payables
+  - pt:subdomain/team-budget-pl
+sources:
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - mgmt:catalog/capability/team-spend-reporting
+  - mgmt:catalog/specification/team-spend-reporting
+  - mgmt:catalog/policy/spend-reported-back-to-each-team
+---
+
+# Spend against budget to a Product Team: cross-domain contract
+
+What a Product Team may expect of the spend report the Management Team's Payables issues about it: its expense and company-card spend set against its budget, in agreement with its books, as information and never as an approval.
+
+## Context-map link realized
+
+The two maps word the row identically:
+
+- Management context map, team interfaces: `| Product Teams | Payables | Expense and company-card spend reported against the team's budget | Out to the team |` (`ontologies/management/domain-models/context-map.md`). This table does not name the Product Team subdomain.
+- Product Team context map, "Management Team": `| Team budget & P&L | Expense and company-card spend reported against the team's budget | Into the Product Team |` (`ontologies/product-team/domain-models/context-map.md`). This table does not name the Management Team subdomain.
+
+The two ends are joined by the identical text and by the graph, which relates `mgmt:capability/team-spend-reporting` to `pt:subdomain/team-budget-pl` ("destination of the Product Team's spend against its budget").
+
+## Owner
+
+**Payables**, Finance & Investor Relations domain, Management Team, owns the meaning of the spend report and so governs this contract. **Team budget & P&L** (Product Team, Finance) is its customer and owns the team's budget and every decision on it. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| The spend report | The team's expense and company-card spend for the period covered, set against its budget. Open: whether supplier spend is included | Open; flagged yes until decided: whether the report shows which person claimed or spent is not recorded. Held in Payables | Once issued. The schedule and the period are Open |
+
+## Required
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+| Nothing on this row | The row is one-way ("Out to the team"; "Into the Product Team"). The team's purchases cross on the separate row "Purchases the team has made within its limits, for payment" | no | – |
+| The team's budget | Open: the report sets spend against the team's budget, but no context-map row carries the budget to the Management Team (gap in `pt:journey/operating-budget-setting`, stage 6) | no | Open |
+
+## Permitted interactions
+
+Kind of interface: a **service**: information the team may read. It is not an approval gate (policy `spend-reported-back-to-each-team`, point 4).
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| Team budget & P&L (Product Team) | Read its own spend report beside its budget, its product results and its forecast; decide for itself what, if anything, to do about the spend | Be required to approve, accept or act on the report |
+| Payables (Management Team) | Issue the report from the spend recorded in the team's books | Approve, refuse or change the team's budget or spending through the report; show spend that the books do not hold |
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| Spend report | mgmt | Proposed with the capability entry; not yet in the glossary |
+| The books | mgmt | |
+| Actuals | mgmt | |
+| Operating budget | pt | What the spend is set against |
+
+## Error behaviour
+
+Codes are defined in [`errors.md`](errors.md); raised by the capability contract.
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| The team asks for its spend report and none has been issued for that period | `mgmt.not-found.spend-report-not-issued` | Asks again once the report has been issued |
+| The team's budget is not available to set the spend against | `mgmt.undecided.team-budget-not-available-for-spend-report` | Open; the question is raised with the steward |
+| A spend report of the team is asked for by someone other than that team | `mgmt.undecided.spend-report-readers` | Open; the team's own report stays available to it |
+
+## Links
+
+- Capability contracts on each side: [`team-spend-reporting.md`](team-spend-reporting.md) (Management Team). Product Team side: Budget tracking and variance (`pt:capability/budget-tracking-and-variance`) has no catalog entry or contract yet.
+- Specifications: [`../specifications/team-spend-reporting.feature`](../specifications/team-spend-reporting.feature)
+- Rules: [`../policies/spend-reported-back-to-each-team.md`](../policies/spend-reported-back-to-each-team.md)
+- Decisions: Management domain map, Decisions from review, "Who owns employee expenses, company cards and financial fraud?"
+
+## Open questions
+
+1. How the team's agreed budget reaches Payables so that spend can be set against it. Needs agreement from `pt-finance`.
+2. Whether supplier spend is part of the report: the row says "expense and company-card spend"; the graph description of the capability adds supplier spend.
+3. The schedule and the period of the report.
+4. Whether the report shows which person claimed or spent. If it does, Data Management & Security (Business Support) must review the personal-data cells.
+5. Whether Business Support's advisors may read a Product Team's spend report for budget advice (`bss:journey/budget-planning-advice`, stage 2), or receive it only from the team. No context-map row carries it to Financial Advisory. Needs agreement from `bss-financial-advisory` and `pt-finance`.
+6. The identically worded rows from Payables to the Business Support Team and to the Technical Team (each team's Team budget & profit-share allocation) have no cross-domain contract; this contract covers Product Teams only.

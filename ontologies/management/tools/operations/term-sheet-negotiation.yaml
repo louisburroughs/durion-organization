@@ -1,0 +1,185 @@
+# Tool design for the capability "Term sheet negotiation" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/term-sheet-negotiation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: modelling and comparing terms agrees nothing; a person who may bind the
+# company agrees a term sheet; agreeing files nothing and receives no capital.
+
+id: "mgmt:tools/operations/term-sheet-negotiation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/term-sheet-negotiation"
+contract: "mgmt:catalog/contract/term-sheet-negotiation"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an investor relations workspace."
+
+operations:
+  - id: "mgmt:operation/term-sheet-negotiation/propose-term-comparison"
+    purpose: "Model the terms on offer and compare options for the people who negotiate."
+    kind: command
+    when_to_use: >-
+      Use it when a prospective investor has put terms forward, or the people negotiating want
+      options compared against the capital plan.
+    when_not_to_use: >-
+      It agrees nothing and sends nothing to the prospective investor. It gives no legal advice
+      on the terms. It does not change the capital plan.
+    inputs:
+      - fact: "The terms on offer"
+        from: "external party: prospective investors"
+        personal_data: true
+        required: always
+      - fact: "The capital plan and the funding need"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Modelled terms and compared options"
+        to: "mgmt:role/investor-relations-officer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2]
+    errors:
+      - "mgmt.not-ready.funding-need-not-sized"
+      - "mgmt.undecided.legal-support-for-financing-documents"
+    permission: "mgmt:permission/term-sheet-negotiation/propose-term-comparison"
+    callers:
+      roles:
+        - "mgmt:role/investor-relations-officer"
+        - "mgmt:role/treasurer"
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who gives legal advice on the terms is open (contract open question 2)."
+
+  - id: "mgmt:operation/term-sheet-negotiation/record-term-assessment"
+    purpose: "Record the assessment of the terms on offer against the capital plan."
+    kind: command
+    when_to_use: >-
+      Use it when the role holder for the capital plan has assessed the terms, before anything
+      is agreed.
+    when_not_to_use: >-
+      It agrees nothing. Where the terms do not fit the capital plan it stops: what then
+      happens is not decided.
+    inputs:
+      - fact: "The terms on offer"
+        from: "mgmt:subdomain/new-investor-relations"
+        personal_data: true
+        required: always
+      - fact: "The assessment of the terms against the capital plan"
+        from: "mgmt:role/treasurer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The assessment of the terms against the capital plan"
+        to: "mgmt:subdomain/new-investor-relations"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1]
+    errors:
+      - "mgmt.not-ready.funding-need-not-sized"
+      - "mgmt.undecided.terms-outside-capital-plan"
+    permission: "mgmt:permission/term-sheet-negotiation/record-term-assessment"
+    callers:
+      roles:
+        - "mgmt:role/treasurer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What follows when the terms do not fit the capital plan is open (contract open question 4)."
+
+  - id: "mgmt:operation/term-sheet-negotiation/record-term-sheet-agreed"
+    purpose: "Record that a person who may bind the company has agreed a term sheet with a prospective investor."
+    kind: command
+    when_to_use: >-
+      Use it when the terms have been negotiated and assessed and a person the signing
+      authority register shows may bind the company in this matter has agreed them.
+    when_not_to_use: >-
+      Never called by an AI agent. It files no offering and receives no capital. Do not use it
+      on an assumed authority: where nothing records who may sign financing documents, it stops.
+    inputs:
+      - fact: "The terms on offer"
+        from: "mgmt:subdomain/new-investor-relations"
+        personal_data: true
+        required: always
+      - fact: "The assessment of the terms against the capital plan"
+        from: "mgmt:subdomain/new-investor-relations"
+        personal_data: false
+        required: always
+      - fact: "That the person agreeing may bind the company"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: always
+        note: "Open: no row carries it to New investor relations, and nothing records who may sign financing documents."
+      - fact: "Approval of the terms by the board or by consensus"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: whether one is needed (contract open question 3)."
+    outputs:
+      - fact: "The agreed term sheet"
+        to: "external party: prospective investors"
+        personal_data: true
+      - fact: "The agreed term sheet"
+        to: "mgmt:subdomain/new-investor-relations"
+        personal_data: true
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "mgmt.not-ready.terms-not-assessed-against-capital-plan"
+      - "mgmt.undecided.signing-authority-not-defined"
+      - "mgmt.not-permitted.signatory-not-on-signing-list"
+      - "mgmt.undecided.term-sheet-approval-authority"
+      - "mgmt.undecided.legal-support-for-financing-documents"
+      - "mgmt.withdrawn.prospective-investor-withdrew"
+    permission: "mgmt:permission/term-sheet-negotiation/record-term-sheet-agreed"
+    callers:
+      roles:
+        - "mgmt:role/investor-relations-officer"
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who may agree and sign for the company, and whether the board or the team's consensus approves first, are open (contract open questions 1 and 3). The callers are the candidate roles of the graph, not a statement of who may sign."
+
+  - id: "mgmt:operation/term-sheet-negotiation/record-negotiation-ended"
+    purpose: "Record that a negotiation ended without a term sheet."
+    kind: command
+    when_to_use: >-
+      Use it when the company's people end the negotiation or the prospective investor withdraws.
+    when_not_to_use: >-
+      It does not end the raise and decides nothing about other prospective investors.
+    inputs:
+      - fact: "The terms on offer"
+        from: "mgmt:subdomain/new-investor-relations"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "That the negotiation ended without a term sheet"
+        to: "mgmt:subdomain/new-investor-relations"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [4]
+    errors:
+      - "mgmt.declined.term-sheet-not-agreed"
+      - "mgmt.withdrawn.prospective-investor-withdrew"
+    permission: "mgmt:permission/term-sheet-negotiation/record-negotiation-ended"
+    callers:
+      roles:
+        - "mgmt:role/investor-relations-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What is kept of the negotiation in the investor record is open (entry open question 7)."
+
+open_questions:
+  - "No event is defined: the term sheet is agreed with an external party, and no cross-domain contract carries anything to or from this capability."
+  - "No operation checks signing authority here: that check belongs to the signing authority register in Governance, and no context-map row carries it to New investor relations."
+  - "Business Support's Contract counsel is named in the journey stage but is not a caller: no capability or context-map row covers legal support of financing documents."

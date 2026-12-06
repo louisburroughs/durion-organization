@@ -1,0 +1,204 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/subscription-end-data-handling, for one journey only:
+# deciding the succession, transfer or retirement of a product
+# (mgmt:journey/product-succession-or-retirement, stage 3).
+#
+# Kept visible: the data rules are a published constraint with help to meet it. The Records
+# manager approves the rules, never a retirement or an off-boarding. A Product Team reading
+# the rules is a query, not a request that waits on an approval.
+
+id: "bss:tools/operations/subscription-end-data-handling"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/subscription-end-data-handling"
+contract: "bss:catalog/contract/subscription-end-data-handling"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+
+operations:
+  - id: "bss:operation/subscription-end-data-handling/read-data-rules"
+    purpose: "Read the approved data rules for a product: what customer data is returned, kept as a company record or deleted."
+    kind: query
+    when_to_use: >-
+      Use it when a product is to be retired and its customers off-boarded, to learn what is
+      to happen to each kind of customer data before any is returned or deleted, and when the
+      contract, data and customer obligations are checked after the decision.
+    when_not_to_use: >-
+      It returns kinds of data and their rule, never customer data. It is not an approval of
+      a retirement or an off-boarding, and it does not say whether a legal hold covers
+      particular data: check for a hold for that. A draft that is not approved is never returned.
+    inputs:
+      - fact: "The product whose customers are to be off-boarded"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "For this journey the decision comes from Product portfolio management; no context-map row carries it (contract open question 1)."
+    outputs:
+      - fact: "The approved data rules"
+        to: "pt:subdomain/customer-success-accounts"
+        personal_data: false
+      - fact: "The record of the approval"
+        to: "bss:subdomain/records-management-retention"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [1, 2, 5, 7]
+    errors:
+      - "bss.not-found.no-off-boarding-data-rules-published"
+      - "bss.not-ready.off-boarding-data-rules-not-approved"
+      - "bss.declined.data-rules-approve-nothing"
+      - "bss.undecided.customer-data-on-succession-or-transfer"
+      - "bss.undecided.off-boarding-data-rules-handover-message"
+    permission: "bss:permission/subscription-end-data-handling/read-data-rules"
+    callers:
+      roles:
+        - "bss:role/records-manager"
+        - "bss:role/contract-counsel"
+        - "bss:role/privacy-officer"
+        - "pt:role/customer-success-partner"
+        - "pt:role/retirement-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "The context-map row carries the rules to Customer success & accounts only; the Retirement coordinator and the Contract counsel are listed although no row carries the rules to Product succession & continuity or Contract support (contract open question 1). No data rule is written yet (6)."
+
+  - id: "bss:operation/subscription-end-data-handling/propose-data-rules"
+    purpose: "Draft the data rules for a product: for each identified kind of customer data, returned, kept as a company record or deleted."
+    kind: command
+    when_to_use: >-
+      Use it when a product's customers are to be off-boarded and no approved data rules
+      cover the product, or the kinds of customer data it holds have changed. Nothing is
+      supplied until a person approves the draft.
+    when_not_to_use: >-
+      Do not draft on an assumed list of customer data, an assumed retention period or an
+      assumed privacy requirement: stop and raise the missing one. Do not use it to settle a
+      difference between a customer contract and a rule, or for a product that is succeeded
+      or transferred. It touches no customer data.
+    inputs:
+      - fact: "The product whose customers are to be off-boarded"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to be approved."
+      - fact: "The customer data in scope"
+        from: "bss:role/data-steward"
+        personal_data: false
+        required: always
+        note: "Kinds of data and where they are held, never the data. How the Product Team's knowledge of what its product holds comes in is open (contract open question 1)."
+      - fact: "The published retention periods"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+        note: "None is published yet."
+      - fact: "The privacy requirements for return and deletion of personal data"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: conditional
+        note: "When a kind of customer data is personal data. None is published yet."
+      - fact: "The data-return and deletion terms the customer contract carries"
+        from: "bss:subdomain/contract-support"
+        personal_data: false
+        required: open
+        note: "No context-map row carries them; whether they are needed before approval is open (contract open question 3). The flag is to be reviewed: a contract can name a person."
+      - fact: "The legal holds in force"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+        note: "Whether a hold covers a kind of data in scope, not what the hold's scope names."
+    outputs:
+      - fact: "The drafted data rules"
+        to: "bss:role/records-manager"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 4, 6]
+    errors:
+      - "bss.not-found.customer-data-in-scope-not-identified"
+      - "bss.not-found.no-retention-period-published"
+      - "bss.not-found.no-privacy-requirement-published"
+      - "bss.undecided.data-rule-against-contract-term"
+      - "bss.undecided.customer-data-on-succession-or-transfer"
+      - "bss.undecided.kept-records-of-a-retired-system"
+      - "bss.undecided.off-boarding-data-rules-handover-message"
+    permission: "bss:permission/subscription-end-data-handling/propose-data-rules"
+    callers:
+      roles:
+        - "bss:role/records-manager"
+        - "bss:role/data-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/records-manager"
+      moment: before_effect
+      what_is_approved: "The data rules for the product, before they are supplied to anyone who carries out an off-boarding."
+    open: true
+    open_note: "What the data rules contain and whether they are per product is open (contract open question 6); the inputs they rest on are not published; what is kept as a company record once the product is switched off is open (5)."
+
+  - id: "bss:operation/subscription-end-data-handling/approve-data-rules"
+    purpose: "Approve the drafted data rules for a product, so that they are supplied to the Product Team that carries out the off-boarding."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has reviewed the draft against the
+      retention schedule, the legal holds in force and the privacy requirements.
+    when_not_to_use: >-
+      An AI agent never calls it. It approves the rules only: not the retirement, which is
+      the Management Team's decision, and not an off-boarding, which is the Product Team's.
+      It returns, keeps and deletes no data and lifts no legal hold.
+    inputs:
+      - fact: "The drafted data rules"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+      - fact: "The Records manager's approval"
+        from: "bss:role/records-manager"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved data rules"
+        to: "pt:subdomain/customer-success-accounts"
+        personal_data: false
+      - fact: "The record of the approval"
+        to: "bss:subdomain/records-management-retention"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5, 7]
+    errors:
+      - "bss.declined.off-boarding-data-rules-not-accepted"
+      - "bss.declined.customer-data-handled-by-its-holder"
+      - "bss.undecided.off-boarding-data-rules-handover-message"
+      - "bss.undecided.off-boarding-data-evidence"
+    permission: "bss:permission/subscription-end-data-handling/approve-data-rules"
+    callers:
+      roles:
+        - "bss:role/records-manager"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/records-manager"
+      moment: before_effect
+      what_is_approved: "The data rules for the product, before they are supplied to anyone who carries out an off-boarding."
+    open: true
+    open_note: "Whether more than this role's approval is needed, for example the Privacy officer's for rules on personal data, is open (contract open question 8). Only the hand-over to Customer success & accounts has a context-map row (1)."
+
+events:
+  - id: "bss:event/subscription-end-data-handling/data-rules-for-customer-off-boarding"
+    direction: emits
+    fact: "The approved data rules: what customer data is returned, kept as a company record or deleted"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/records-management-retention-to-customer-success-accounts-data-rules-for-customer-off-boarding"
+    counterpart: "pt:subdomain/customer-success-accounts"
+    operation: "bss:operation/subscription-end-data-handling/approve-data-rules"
+
+open_questions:
+  - "No operation records or reads evidence of return, keeping or deletion: what the evidence is, who keeps it and whether it is checked are open (contract open question 4), although the capability's description says 'with evidence'."
+  - "No event carries the data rules to Product succession & continuity, Contract support or Automation & agent tooling, and none brings the retirement decision or the customer data in scope in: no context-map row exists (contract open question 1)."
+  - "No operation covers a product that is succeeded or transferred (contract open question 2)."
+  - "No decline or withdraw operation is designed: a draft the Records manager does not accept is returned by approve-data-rules as declined, and how approved rules are replaced or withdrawn is not recorded."
+  - "The secondary mode is deterministic (execution and evidence follow rules once approved); that work is done by the Product Team that holds the data, outside these operations."
+  - "Every fact is marked as not personal data because the rules and the list name kinds of data only. This has not been reviewed against a privacy requirement; none is published."

@@ -1,0 +1,200 @@
+# Tool design for the capability "Vendor and licence assessment". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/vendor-and-licence-assessment, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here gives a legal opinion, checks a vendor's security, screens
+# anybody, weighs supplier risk, selects a vendor or buys anything. No vendor, component or
+# licence is named anywhere in this file.
+
+id: "tech:tools/operations/vendor-and-licence-assessment"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/vendor-and-licence-assessment"
+contract: "tech:catalog/contract/vendor-and-licence-assessment"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a component sourcing record Durion builds."
+
+operations:
+  - id: "tech:operation/vendor-and-licence-assessment/propose-vendor-assessment"
+    purpose: "Draft an assessment of the technical fit of a vendor or an open-source component, and its licence, for a stated need."
+    kind: command
+    when_to_use: >-
+      Use it when a component may be sourced and a vendor, an open-source component or a licence is to
+      be looked at first. An AI agent may read the vendor's material and the licence and draft the
+      assessment. The draft is not an assessment until it is approved.
+    when_not_to_use: >-
+      Do not use it for a legal opinion on a licence, a security check, sanctions or export screening,
+      or supplier risk. It selects and buys nothing. A legal doubt is named in the draft, not decided.
+    inputs:
+      - fact: "The subject and the need"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: always
+        note: "A sole trader as vendor would make this personal data, held in Component sourcing. Open: how a request from another team arrives (contract open question 6)."
+      - fact: "The vendor's material"
+        from: "external party: technology vendor or open-source community"
+        personal_data: false
+        required: conditional
+        note: "When a vendor is assessed. Through an anti-corruption layer."
+      - fact: "The licence"
+        from: "external party: technology vendor or open-source community"
+        personal_data: false
+        required: conditional
+        note: "When a licence applies."
+    outputs:
+      - fact: "The drafted assessment, awaiting approval"
+        to: "tech:role/sourcing-analyst"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 4, 5]
+    errors:
+      - "tech.not-ready.assessment-subject-not-stated"
+      - "tech.declined.assessment-is-technical-fit-only"
+      - "tech.provider-unavailable.vendor-material-not-obtained"
+      - "tech.undecided.vendor-assessment-criteria-not-defined"
+    permission: "tech:permission/vendor-and-licence-assessment/propose-vendor-assessment"
+    callers:
+      roles:
+        - "tech:role/sourcing-analyst"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/sourcing-analyst"
+      moment: before_effect
+      what_is_approved: "The drafted assessment, before it stands or anything is sourced on it."
+    open: true
+    open_note: "What technical fit is assessed against is open (contract open question 2)."
+
+  - id: "tech:operation/vendor-and-licence-assessment/approve-vendor-assessment"
+    purpose: "Approve a drafted assessment, so that it stands as the vendor and licence assessment for that need."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Sourcing analyst role has read the draft and agrees it states
+      the technical fit. Where the draft raises a legal doubt, approving names the doubt as referred on.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves no purchase, no selection and no licence as lawful to
+      use. It decides no legal doubt.
+    inputs:
+      - fact: "A drafted assessment"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline of the draft"
+        from: "tech:role/sourcing-analyst"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The vendor and licence assessment"
+        to: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+      - fact: "A legal doubt about a licence, referred on"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 4, 5]
+    errors:
+      - "tech.not-found.vendor-assessment-not-found"
+      - "tech.declined.assessment-is-technical-fit-only"
+      - "tech.undecided.licence-doubt-referral-not-defined"
+    permission: "tech:permission/vendor-and-licence-assessment/approve-vendor-assessment"
+    callers:
+      roles:
+        - "tech:role/sourcing-analyst"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/sourcing-analyst"
+      moment: before_effect
+      what_is_approved: "That the drafted assessment stands as the statement of technical fit."
+    open: true
+    open_note: "Where a legal doubt is referred, and on which link, is open (contract open question 1); the output has no destination."
+
+  - id: "tech:operation/vendor-and-licence-assessment/decline-vendor-assessment"
+    purpose: "Decline a drafted assessment, so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Sourcing analyst role does not accept the draft.
+    when_not_to_use: >-
+      Never called by an AI agent. It rejects no vendor and no component: it only leaves the draft
+      without effect. An earlier approved assessment is unchanged.
+    inputs:
+      - fact: "A drafted assessment"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline of the draft"
+        from: "tech:role/sourcing-analyst"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That no assessment stands"
+        to: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2, 3]
+    errors:
+      - "tech.not-found.vendor-assessment-not-found"
+      - "tech.declined.vendor-assessment-not-accepted"
+    permission: "tech:permission/vendor-and-licence-assessment/decline-vendor-assessment"
+    callers:
+      roles:
+        - "tech:role/sourcing-analyst"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/sourcing-analyst"
+      moment: before_effect
+      what_is_approved: "That the drafted assessment does not stand."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/vendor-and-licence-assessment/read-vendor-assessment"
+    purpose: "Read the approved assessment of technical fit for a vendor or an open-source component."
+    kind: query
+    when_to_use: >-
+      Use it when options are compared in Build-or-buy evaluation, when a shared vendor is selected, or
+      when billing providers are compared.
+    when_not_to_use: >-
+      It never returns a draft as an assessment. It answers no legal, security, screening or
+      supplier-risk question. It does not say that a component may be shipped in a product.
+    inputs:
+      - fact: "The subject and the need"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The vendor and licence assessment"
+        to: "tech:role/sourcing-analyst"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 2]
+    errors:
+      - "tech.not-found.vendor-assessment-not-found"
+      - "tech.not-ready.vendor-assessment-not-approved"
+      - "tech.undecided.vendor-assessment-validity-not-defined"
+    permission: "tech:permission/vendor-and-licence-assessment/read-vendor-assessment"
+    callers:
+      roles:
+        - "tech:role/sourcing-analyst"
+        - "tech:role/component-maintainer"
+        - "tech:role/reference-architect"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How long an assessment stands, and whether a Product Team or Business Support role may read one, are open (contract open questions 4 and 6); none is a caller."
+
+open_questions:
+  - "No operation hands a legal doubt to Business Support: the graph says doubts are referred on and no context-map row carries the referral (contract open question 1)."
+  - "No operation serves a Product Team or Business Support: three of their journeys use the capability and no context-map row carries a request or an assessment (contract open question 6)."
+  - "No events: no cross-domain contract carries anything out of Component sourcing for this capability."
+  - "No review of the personal-data flags by Data Management & Security has been done; a sole trader or a named maintainer would make several flags true."

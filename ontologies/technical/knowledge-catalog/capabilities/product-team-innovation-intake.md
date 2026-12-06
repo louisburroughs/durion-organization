@@ -1,0 +1,132 @@
+---
+id: tech:catalog/capability/product-team-innovation-intake
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/product-team-innovation-intake]
+sources:
+  - mgmt:rag/organizational-operating-model
+  - ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation; Technology research & experiments; the rules "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decision "Production operations")
+  - ontologies/technical/domain-models/context-map.md (design principles 1 to 3; subdomain links "promising results" and "sandboxes for experiments"; domain coupling "Product Teams to Experimentation & Innovation, ACL in Experimentation & Innovation"; Product Teams, "Technology research & experiments, innovations discovered locally, Into the Technical Team")
+  - ontologies/technical/domain-models/journey-map.md (Investigating an innovation a Product Team discovered; Setting the research agenda)
+  - ontologies/technical/domain-models/role-map.md
+  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/product-team/domain-models/domain-map.md (Product Evolution, Local innovation)
+  - ontologies/product-team/domain-models/context-map.md (Technical Team, "Local innovation, innovations discovered locally, Out to the Technical Team")
+  - ontologies/product-team/domain-models/journey-map.md (Retiring a product, stages 6 to 9; Sharing a local innovation with the Technical Team)
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+---
+
+# Product Team innovation intake
+
+Receiving innovations that Product Teams discover locally and investigating them through experiments. It receives and investigates; it approves nothing in a Product Team, offers nothing to other teams for reuse and runs nothing in production.
+
+## Where it sits
+
+Subdomain **Technology research & experiments**, in the Technical Team's **Experimentation & Innovation** domain. The subdomain says where the responsibility sits; it does not act.
+
+One row carries what arrives, shown in both teams' context maps:
+
+- Technical context map, Product Teams: "Technology research & experiments | innovations discovered locally | Into the Technical Team".
+- Product Team context map, Technical Team: "Local innovation | innovations discovered locally | Out to the Technical Team".
+
+The coupling is recorded as "Product Teams to Experimentation & Innovation: ACL in Experimentation & Innovation. Innovations arrive in a team's own terms and are generalized before anyone else reuses them" (Technical context map, section 2). The row runs one way. Nothing recorded carries a reply from this subdomain to the origin team (Open questions 2).
+
+Inside the team, promising results pass from this subdomain to Generalization & validation (subdomain link "promising results"), and the sandboxes for experiments come from Tools-development sandboxes (subdomain link "sandboxes for experiments").
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Technology researcher (`tech:role/technology-researcher`).
+- **Contributing:** Innovation generalizer (`tech:role/innovation-generalizer`): "Early view of how far a local innovation could be generalized".
+- **On the Product Team's side:** Innovation liaison (`pt:role/innovation-liaison`), accountable for Innovation sharing (`pt:capability/innovation-sharing`).
+- **In `pt:journey/product-retirement`,** stage 8, and in `pt:journey/local-innovation-sharing`, stage 5, the Product Team journey map names the Innovation liaison and the Innovation generalizer, and not the Technology researcher who is accountable for this capability (Open questions 9).
+
+## How it is done
+
+Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Understanding a Product Team's innovation depends on conversation and trust with that team; AI helps record and investigate it."
+
+## Starts when
+
+- A Product Team shares an innovation it discovered and trialled locally (`tech:journey/innovation-intake-and-experiment`, trigger; a candidate journey).
+- In `pt:journey/product-retirement`, stage 8, "Harvest of reusable knowledge and innovations": the team retiring its product hands over what is worth reusing, through Innovation sharing, after the product is switched off in stage 7 (a candidate journey).
+
+Whether an innovation must have been trialled locally before it is received is not recorded: the Technical journey's trigger says "discovered and trialled", and nothing says a retiring team's harvest has been trialled (Open questions 4).
+
+## Ends when
+
+*Proposed* boundary, drawn from the candidate journeys and not from a decision: the innovation is recorded as received, with its origin team and in that team's own terms, and is available as a candidate topic for the research agenda (`tech:journey/research-agenda-cycle`, stage 1; `tech:journey/innovation-intake-and-experiment`, stages 2 and 3).
+
+The graph description also gives this capability "investigating them through experiments". In the candidate journey the experiment itself is run in Practical experimentation (stage 5) and its findings recorded there (stage 6), ending with the innovation "either put forward for generalization or closed with what was learned". Where intake ends and Practical experimentation begins is not recorded (Open questions 1).
+
+## Exceptions
+
+Settled by a domain map, a context map or a catalog rule:
+
+- **Intake is not a gate.** Product Teams are customers; an interface to them is a service or a published constraint, never a routine approval gate (context-map design rules). The Technical Team demonstrates and does not police (Technical domain map, purpose). Receiving an innovation asks no approval of the Product Team and changes nothing about the team's use of its innovation in its own product.
+- **Nothing is run in production.** The Technical Team runs nothing in production; it runs only its own tools-development sandboxes (Technical domain map, purpose and scope decision "Production operations"; [Tools-development sandboxes are non-production](../policies/tools-development-sandboxes-are-non-production.md), draft).
+- **Nothing is reused as received.** An innovation arrives in its origin team's terms and is generalized before anyone else reuses it (Technical context map, design principle 3 and section 2). Intake offers nothing to other teams; generalizing sits in Generalization & validation and packaging in Packaging & dissemination.
+- **Intake assigns no intellectual property.** Assigning Durion's intellectual property is reserved to the Management Team ([policy](../../../management/knowledge-catalog/policies/ip-assignment-reserved-to-the-management-team.md), draft).
+
+Not settled; each is an open question:
+
+- The harvest of a retiring product holds reusable knowledge that is not an innovation, for example the product's ontology or a semantic model (Open questions 3).
+- The origin team no longer exists when the investigation needs the conversation with it (Open questions 5).
+- What is shared holds customer data or personal data, or the records it rests on were disposed of in stage 6 of the retirement (Open questions 6).
+- The origin team withdraws what it shared (Open questions 7).
+- Something like an innovation arrives from a team that is not a Product Team, or what arrives is a post-incident finding (Open questions 8).
+
+## Rules it depends on
+
+- [Tools-development sandboxes are non-production](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft). Its point 1 restates the team-wide rule that the Technical Team runs nothing in production. It lists as not settled which data may enter a sandbox, and whether joint experiments with a Product Team run in the Technical Team's sandboxes on the same terms as the team's own work.
+- [Assigning intellectual property is reserved to the Management Team](../../../management/knowledge-catalog/policies/ip-assignment-reserved-to-the-management-team.md) (Management Team, draft).
+- [The retention schedule and legal holds reach everything Durion holds](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support Team, draft): the record of a received innovation is a record the team keeps itself.
+- "Product Teams are customers. Interfaces to them are services or published constraints with help to meet them, never routine approval gates" (context-map design rules). Recorded; no catalog entry.
+- "Generalize at the boundary" (Technical context map, design principle 3). Recorded; no catalog entry.
+- "Demonstrate, don't police" and "Practices and tooling, not execution" (Technical domain map, purpose). Recorded; no catalog entry.
+
+No rule was written for this capability. The operating model gives the lifecycle "discover, share, experiment, generalize, validate, package and disseminate" as *proposed* (Figure 2) and says "Innovation begins anywhere; the Technical Team helps make it reusable"; the Technical context map lists recording the innovation lifecycle as a catalog entry among its next steps "when this map is agreed". It is not agreed, so no lifecycle entry or state model was written (Open questions 10).
+
+## Used by
+
+- `pt:journey/product-retirement`, "Retiring a product", stage 8, Harvest of reusable knowledge and innovations (this run).
+- `pt:journey/local-innovation-sharing`, "Sharing a local innovation with the Technical Team", stage 5, Handoff to the Technical Team.
+- `tech:journey/innovation-intake-and-experiment`, "Investigating an innovation a Product Team discovered", stage 2, Intake of the innovation.
+- `tech:journey/research-agenda-cycle`, "Setting the research agenda", stage 1, Collection of candidate topics.
+- `tech:journey/ontology-method-development`, stage 1, Identification of the method gap.
+- `tech:journey/generator-language-validation`, stage 1, Intake of the generator and its origin.
+- `tech:journey/agent-framework-recommendation`, stage 1, Scouting and intake of the candidate.
+- `tech:journey/agent-incident-learning`, stage 2, and `tech:journey/incident-practice-learning`, stage 3. Both stages carry a gap: no capability or agreed message carries post-incident findings from a Product Team to the Technical Team, and "the innovation intake is the nearest route". The specification and contract promise nothing for those stages (Open questions 8).
+
+Only the first journey is taken through phases 5 to 8 in this run.
+
+## Specification
+
+[`../specifications/product-team-innovation-intake.feature`](../specifications/product-team-innovation-intake.feature)
+
+## Contract
+
+[`../contracts/product-team-innovation-intake.md`](../contracts/product-team-innovation-intake.md) (draft). No cross-domain contract exists for the row "innovations discovered locally". Local innovation (Product Team) owns what is exposed, so that contract is not this capability's to write.
+
+## Personal data
+
+An innovation is recorded with its origin team, not with a member. Whether the member who discovered it is named in what a team shares is not recorded; if so, that is a fact about an identifiable person, held where the work sits, in Technology research & experiments, and never in this repository. What a team shares may also rest on customer data from its product; which data may enter a sandbox is not stated (Open questions 6).
+
+No law is stated here. Which rules bear on moving customer data or personal data from a product into an experiment (US federal law first, then the states involved, which are not listed; Canada differs federally and by province; going beyond the US and Canada would change the answer again) has no source in the RAG.
+
+## Open questions
+
+1. **Where intake ends and Practical experimentation begins.** The graph description gives intake both receiving and "investigating them through experiments"; the candidate journey runs and records the experiment in Practical experimentation. Both sit in one subdomain with the same accountable role. The boundary under "Ends when" is proposed.
+2. **Reply to the origin team.** "No capability covers reporting the findings back to the origin team" (gap, `tech:journey/innovation-intake-and-experiment`, stage 6). The context-map row runs one way, into the Technical Team. The Product Team's journey ends with Innovation adoption reporting, which reports adoption and not an experiment's findings. Needs agreement from `pt-product-evolution`.
+3. **What the harvest of a retiring product holds.** Stage 8 of `pt:journey/product-retirement` is named "Harvest of reusable knowledge and innovations"; this capability and the row behind it carry innovations only. Whether reusable knowledge that is not an innovation (the product's ontology, a semantic model the team built, lessons) comes through this intake, through the Shared semantic model registry (where the team that built a model governs it) or nowhere is not decided. Needs agreement from `tech-knowledge-engineering` and `pt-product-evolution`.
+4. **Trial before sharing.** Whether an innovation must have been trialled locally before it is received, and whether a retiring team's harvest is exempt, is not recorded.
+5. **The origin team after retirement.** "What happens to the team and its members after retirement is not decided" (gap, `pt:journey/product-retirement`, stage 9). The mode reason rests intake on "conversation and trust with that team"; with whom the conversation is held once the team no longer exists is not recorded. Needs agreement from `pt-product-evolution` and `mgmt-strategy-governance`.
+6. **Data in what is shared, and timing in a retirement.** Which data may enter a sandbox "belong[s] to Business Support's security and privacy policies and [is] not yet stated" (sandbox policy, "Not settled by this rule"). In a retirement, records are kept or disposed of in stage 6 and the product is switched off in stage 7, before the harvest in stage 8; whether the harvest must be received while the product and its records still exist, and what an experiment may then use, is not recorded. Needs agreement from `bss-data-management-security`.
+7. **Withdrawal.** Nothing says whether an origin team may withdraw what it shared, or what then happens to a record or an experiment in hand.
+8. **Other sources and post-incident findings.** The row names Product Teams only. Whether the Business Support Team or the Management Team shares innovations by this route, and whether post-incident findings come through it (two candidate journeys use it as "the nearest route" and record a gap), is not decided. Needs agreement from `tech-ai-agent-engineering` and `tech-delivery-practices-tooling` for the findings.
+9. **Roles in stage 8.** The Product Team journey map names the Innovation generalizer for the Technical Team's side of the hand-over; the graph makes the Technology researcher accountable and the Innovation generalizer contributing. Role question, parked for the Management domain map's open questions.
+10. **Recording as Durion intellectual property.** "When a local innovation needs to be recorded as Durion IP is not decided" (gap, `pt:journey/local-innovation-sharing`, stage 4). Whether intake waits for it, or looks for it at all, is not recorded. Needs agreement from `pt-product-evolution`; the recording sits in Business Support's Intellectual property support.
+11. **The innovation lifecycle** (discover, share, experiment, generalize, validate, package, disseminate) is proposed in the operating model and not agreed; no state model exists for an innovation.
+12. **How a received innovation is ranked** on the research agenda against scouting results and stated needs is not decided (gap, `tech:journey/innovation-intake-and-experiment`, stage 3). It belongs to Research agenda setting.
+13. **What a record of a received innovation holds,** where it is kept and for how long (the retention schedule reaches it; its periods are not stated here).

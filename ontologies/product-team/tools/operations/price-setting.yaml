@@ -1,0 +1,181 @@
+# Tool design for the capability "Price setting". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/price-setting, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a proposal is not a price until the team has agreed it; a price
+# outside the team pricing limit is not set; the limit has no value yet.
+
+id: "pt:tools/operations/price-setting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/price-setting"
+contract: "pt:catalog/contract/price-setting"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer sales and contract application."
+
+operations:
+  - id: "pt:operation/price-setting/record-price-proposal"
+    purpose: "Record a price proposal for the team: the proposed prices and what they rest on."
+    kind: command
+    when_to_use: >-
+      Use it when the Pricing steward has a proposal to put to the team, prepared with an AI agent's analysis of options if wanted.
+    when_not_to_use: >-
+      Never use it with no person present.
+      A recorded proposal is not the product's price and changes nothing in billing.
+    inputs:
+      - fact: "The plans to be priced"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: always
+      - fact: "Findings for the proposal"
+        from: "pt:subdomain/business-analytics"
+        personal_data: false
+        required: conditional
+        note: "When available."
+      - fact: "Pricing advice"
+        from: "bss:subdomain/pricing-budgeting-expense-advisory"
+        personal_data: false
+        required: conditional
+        note: "When the team asked for it. Open: the row lands in Team budget & P&L."
+    outputs:
+      - fact: "The price proposal"
+        to: "pt:role/pricing-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3, 4, 5]
+    errors:
+      - "pt.not-ready.plans-not-defined"
+      - "pt.undecided.pricing-inputs-handover-not-agreed"
+      - "pt.undecided.revised-price-for-existing-subscribers"
+    permission: "pt:permission/price-setting/record-price-proposal"
+    callers:
+      roles:
+        - "pt:role/pricing-steward"
+        - "pt:role/business-analyst"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How advice reaches Pricing & subscriptions, and prices for existing subscribers, are open (contract open questions 4 and 5)."
+
+  - id: "pt:operation/price-setting/check-price-against-limit"
+    purpose: "Tell whether a proposed price is within the published team pricing limit."
+    kind: query
+    when_to_use: >-
+      Use it on every proposal before it goes to the team, and when the limit is set or changed.
+    when_not_to_use: >-
+      It changes nothing and approves nothing.
+      While the limit has no value it answers only that no result can be given.
+    inputs:
+      - fact: "The price proposal"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: always
+      - fact: "The team pricing limit"
+        from: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+        required: always
+        note: "Open: its value is not defined and no row lands it in Pricing & subscriptions."
+    outputs:
+      - fact: "Whether the proposed price is within the limit"
+        to: "pt:role/pricing-steward"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1]
+    errors:
+      - "pt.not-found.price-proposal-not-found"
+      - "pt.declined.price-outside-team-pricing-limit"
+      - "bss.undecided.price-outside-pricing-limit"
+      - "bss.not-found.limit-not-published"
+      - "bss.undecided.delegated-limit-values"
+    permission: "pt:permission/price-setting/check-price-against-limit"
+    callers:
+      roles:
+        - "pt:role/pricing-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The limit has no value and nothing says what it measures (contract open question 1)."
+
+  - id: "pt:operation/price-setting/publish-agreed-prices"
+    purpose: "Make the prices the team has agreed stand as the product's prices, for sales, billing setup and revenue expectations."
+    kind: command
+    when_to_use: >-
+      Use it when the team has agreed a proposal by consensus and the proposal is within the team pricing limit.
+    when_not_to_use: >-
+      Never use it for a proposal the team has not agreed, or for a price outside the limit.
+      It sets nothing up in billing: that is Billing service configuration.
+    inputs:
+      - fact: "The price proposal"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: always
+      - fact: "The team's agreement"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The product's prices"
+        to: "pt:subdomain/sales-customer-contracts"
+        personal_data: false
+      - fact: "The product's prices"
+        to: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 5]
+    errors:
+      - "pt.not-ready.prices-and-plans-not-agreed"
+      - "pt.not-found.price-proposal-not-found"
+      - "pt.declined.price-outside-team-pricing-limit"
+      - "bss.undecided.delegated-limit-values"
+    permission: "pt:permission/price-setting/publish-agreed-prices"
+    callers:
+      roles:
+        - "pt:role/pricing-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether every price needs the team's consensus is open (contract open question 3)."
+
+  - id: "pt:operation/price-setting/read-prices"
+    purpose: "Read the product's prices as the team has agreed them, or a proposal marked as a proposal."
+    kind: query
+    when_to_use: >-
+      Use it when negotiating terms, setting up billing, forecasting revenue or reviewing prices against a changed limit.
+    when_not_to_use: >-
+      It changes nothing and never gives a proposal as the product's price.
+    inputs:
+      - fact: "Which prices are asked about"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The product's prices"
+        to: "pt:subdomain/sales-customer-contracts"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "pt.not-found.price-proposal-not-found"
+      - "pt.not-ready.prices-and-plans-not-agreed"
+    permission: "pt:permission/price-setting/read-prices"
+    callers:
+      roles:
+        - "pt:role/pricing-steward"
+        - "pt:role/account-executive"
+        - "pt:role/business-analyst"
+        - "pt:role/team-finance-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No event is defined: the prices pass to Sales & customer contracts inside one domain; the pass to Team budget & P&L is Revenue expectation forecasting's own contract."
+  - "No operation asks Governance about a price outside the limit: no route is described."

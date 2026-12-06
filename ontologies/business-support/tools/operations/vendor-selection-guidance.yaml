@@ -1,0 +1,154 @@
+# Tool design for the capability "Vendor selection guidance". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/vendor-selection-guidance, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: pt:journey/outside-service-contracting, stage 2, and
+# bss:journey/recruiting-partner-engagement, stage 4, and the capability contract only.
+# Kept visible: the guidance is a service to the team and never an approval gate. The team's
+# request is an input fact. The approval block below is the Vendor relationship advisor's
+# review AFTER the effect, of the guidance only, never of the team's criteria or choice of vendor.
+
+id: "bss:tools/operations/vendor-selection-guidance"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/vendor-selection-guidance"
+contract: "bss:catalog/contract/vendor-selection-guidance"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+
+operations:
+  - id: "bss:operation/vendor-selection-guidance/issue-vendor-selection-guidance"
+    purpose: "Give a team guidance on the criteria and steps for choosing a vendor, tailored to what it is buying."
+    kind: command
+    when_to_use: >-
+      Use it when a team has asked for guidance on choosing a vendor and has stated what it is
+      buying and the vendors it is considering. It tailors the standing selection guidance to
+      the case and, where security criteria are stated, states the published vendor security
+      requirements as published.
+    when_not_to_use: >-
+      Do not use it when the team has not asked. It never chooses, approves or refuses a
+      vendor, signs a contract, places an order or pays, and never sets, changes or waives a
+      security requirement. The guidance binds nobody: the team may set it aside. It carries
+      out no sanctions or export screening and no vendor security check. Where the asker is not
+      a Product Team, stop and raise the question. It does not compare quotes or set out
+      sourcing routes.
+    inputs:
+      - fact: "Request for guidance: that a team asks for guidance on choosing a vendor"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+        required: always
+        note: "Asking is the team's choice. An input fact, not a command the team must have approved."
+      - fact: "What the team is buying: the need the team has decided to buy for, as the team states it"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+        required: always
+      - fact: "The vendors under consideration"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+        required: always
+        note: "From the team, or handed over from Sourcing & purchasing advice (bss:subdomain/sourcing-purchasing). Whether a vendor can be one person is not recorded (contract open question 8); if it can, this flag changes."
+      - fact: "Compared quotes"
+        from: "bss:subdomain/sourcing-purchasing"
+        personal_data: false
+        required: conditional
+        note: "When quotes were compared; Quote comparison has no catalog entry yet."
+      - fact: "The published vendor security requirements"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: conditional
+        note: "When the guidance states security criteria."
+      - fact: "The standing selection guidance"
+        from: "bss:subdomain/vendor-management"
+        personal_data: false
+        required: always
+        note: "None is written yet (contract open question 1)."
+    outputs:
+      - fact: "Vendor selection guidance: the criteria and steps for the team's choice, tailored to what it is buying"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+      - fact: "Record of the guidance (open: whether, where and for how long it is recorded is not decided)"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "bss.not-ready.vendors-under-consideration-not-stated"
+      - "bss.declined.vendor-choice-stays-with-team"
+      - "bss.not-found.no-vendor-security-requirement-published"
+      - "bss.not-found.no-vendor-selection-checklist-published"
+      - "bss.undecided.vendor-check-before-choice"
+      - "bss.undecided.vendor-sanctions-screening-route"
+      - "bss.undecided.advice-for-other-teams"
+    permission: "bss:permission/vendor-selection-guidance/issue-vendor-selection-guidance"
+    callers:
+      roles:
+        - "bss:role/vendor-relationship-advisor"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/vendor-relationship-advisor"
+      moment: after_effect
+      what_is_approved: "That the guidance handed to the team was sound; never the team's criteria or its choice of vendor."
+    open: true
+    open_note: "Contract open questions 1, 4, 5 and 6: no standing guidance is written, whether a check must come before the choice, how a vendor reaches sanctions and export screening, and which teams may ask."
+
+  - id: "bss:operation/vendor-selection-guidance/list-vendor-selection-guidance"
+    purpose: "List the vendor selection guidance handed to teams, for the review afterwards."
+    kind: query
+    when_to_use: >-
+      Use it when the Vendor relationship advisor reviews, after the effect, the guidance
+      that was handed to teams, or when the Procurement guidance curator looks for what the
+      vendor selection checklist should cover.
+    when_not_to_use: >-
+      It changes nothing and corrects nothing. It is never a record of which vendor a team
+      chose or of how a vendor performed, and never a basis for charging a team.
+    inputs:
+      - fact: "Record of the guidance"
+        from: "bss:subdomain/vendor-management"
+        personal_data: false
+        required: open
+        note: "Whether and where the guidance is recorded is open (contract open question 9)."
+    outputs:
+      - fact: "Guidance handed over, for review"
+        to: "bss:role/vendor-relationship-advisor"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "bss.not-found.no-vendor-selection-guidance-given"
+      - "bss.undecided.vendor-selection-guidance-found-wrong-at-review"
+    permission: "bss:permission/vendor-selection-guidance/list-vendor-selection-guidance"
+    callers:
+      roles:
+        - "bss:role/vendor-relationship-advisor"
+        - "bss:role/procurement-guidance-curator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the review afterwards covers, and what follows when it finds guidance wrong, is not recorded (contract open question 7); the record it reads is open (9)."
+
+events:
+  - id: "bss:event/vendor-selection-guidance/vendor-selection-guidance"
+    direction: emits
+    fact: "Guidance on the criteria and steps for the team's choice of vendor"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice"
+    counterpart: "pt:subdomain/purchasing-outside-services"
+    operation: "bss:operation/vendor-selection-guidance/issue-vendor-selection-guidance"
+
+open_questions:
+  - "No operation for the team to make the request: the request, the need and the vendors under consideration arrive as input facts. Both context maps show the row 'sourcing and vendor advice' as one-way, out to the team."
+  - "The event refers to the cross-domain contract for 'sourcing and vendor advice', whose row names Sourcing & purchasing advice, not Vendor management advice, and whose 'Vendor advice' line is open (contract open question 2)."
+  - "The mode's rule puts a review after the effect on the command. It must not be built as a step the team waits on."
+  - "No operation keeps the standing guidance or the vendor selection checklist: that is the Procurement guidance curator's contribution, with no contract line behind it, and none is written yet."
+  - "No operation sends a vendor to sanctions and export screening or asks for a vendor security check: no source records either route from this capability."
+  - "No operation corrects guidance the review finds wrong: what follows is not recorded."
+  - "Other journeys use this capability; those uses are outside this design."

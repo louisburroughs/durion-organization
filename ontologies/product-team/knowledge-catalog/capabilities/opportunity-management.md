@@ -1,0 +1,84 @@
+---
+id: pt:catalog/capability/opportunity-management
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/opportunity-management]
+sources:
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - bss:catalog/contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals
+  - bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
+---
+
+# Opportunity management
+
+Qualifies leads and works each sales opportunity through to a won or lost outcome. (Graph description; candidate capability, `props.basis: proposal`.)
+
+## Where it sits
+
+Sales & customer contracts subdomain, Go-to-Market domain, Product Team. (A subdomain says where the responsibility lives; it does not act.) Leads come from Marketing, in the same domain, which shares one model with it ("Customer, lead, plan, price", context map, section 2).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Account executive (`pt:role/account-executive`).
+- Contributing: none recorded in the graph. In the journey *Winning a customer*, stage 1, the Product marketer (`pt:role/product-marketer`) hands the leads over through Lead generation.
+
+## How it is done
+
+Candidate. Mode: AI-assisted, with AI-autonomous as a secondary mode. Provider: in-house. Reason given in the graph: negotiated sales rest on trust between people; AI qualifies leads and handles self-service opportunities within set rules. The "set rules" are not recorded anywhere (open question 2).
+
+## Starts when
+
+A lead is handed over from Marketing (context map, section 1: "Marketing | Sales & customer contracts | leads"; graph: Marketing is the "source of the leads").
+
+## Ends when
+
+The opportunity has a recorded outcome, won or lost (graph description). In `bss:journey/contract-request-to-signature` its part is stage 1: a customer opportunity reaches the contract stage and the team asks for a contract for the deal ("Comes from: Go-to-Market: a customer opportunity reaching the contract stage").
+
+## Exceptions
+
+Settled by a recorded rule:
+
+- An opportunity agrees no terms and signs nothing. Terms are agreed in [Customer terms negotiation](customer-terms-negotiation.md); a contract is signed only under delegated authority within the limits or by the Management Team above them ([contract signature rule](../../../business-support/knowledge-catalog/policies/contract-signature-by-delegated-authority-or-the-management-team.md), Business Support Team).
+- The deal stays the team's: asking Business Support for a draft hands over the deal facts, not the decision ([cross-domain contract](../../../business-support/knowledge-catalog/contracts/contract-support-to-sales-customer-contracts-contract-drafts-for-deals.md), Permitted interactions).
+
+Not settled; each is an open question:
+
+- What makes a lead qualified, and what an AI agent may decide alone for a self-service opportunity.
+- What makes an opportunity won (agreed terms, a signed contract or an active subscription).
+- A prospect that trade screening does not clear (`pt:capability/customer-screening-referral`; no entry written yet).
+- A prospect who withdraws.
+
+## Rules it depends on
+
+- [Contract support prepares; a contract is signed under delegated authority within the limits, and by the Management Team above them](../../../business-support/knowledge-catalog/policies/contract-signature-by-delegated-authority-or-the-management-team.md) (Business Support Team, draft): an opportunity binds nobody.
+- Context map, section 1: "Marketing | Sales & customer contracts | leads" and "Sales & customer contracts | Customer success & accounts | new accounts". Recorded links, not catalog rules.
+- No rule on how a prospect's personal data is handled in sales is recorded (open question 4).
+
+## Used by
+
+- `bss:journey/contract-request-to-signature`, stage 1, "Intake of the contract request".
+- `pt:journey` *Winning a customer*, stage 1, "Capture and qualification of the lead" (Product Team journey map).
+
+## Specification
+
+[`../specifications/opportunity-management.feature`](../specifications/opportunity-management.feature)
+
+## Contract
+
+[`../contracts/opportunity-management.md`](../contracts/opportunity-management.md) (draft)
+
+## Open questions
+
+1. What makes an opportunity "won": the journey *Winning a customer* ends with a signed contract, recorded and handed over; the graph description says only "won or lost".
+2. The "set rules" within which AI qualifies leads and handles self-service opportunities are not recorded. Until they are, no scenario lets an AI agent qualify or close an opportunity alone.
+3. Whether a lead can reach Sales & customer contracts other than from Marketing (the journey's trigger names a referral and self-service sign-up as well).
+4. A lead names a prospect and often a contact person. No privacy requirement for sales is published to this subdomain: the only privacy row into the Product Team lands in Knowledge acquisition & practitioner research. What US federal and state law, and Canadian law, require for contacting prospects and keeping their details is not in the RAG (evidence needed; the states are not listed).
+5. Whether every customer contract must be requested from Business Support. The domain map says "Business Support drafts contracts"; the drafting contract says nothing obliges a team to ask.
+6. Whether trade screening must be complete before an opportunity moves to negotiation (*Winning a customer* puts screening at stage 2; `bss:journey/contract-request-to-signature` has no screening stage for the customer).

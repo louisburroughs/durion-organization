@@ -1,0 +1,35 @@
+---
+id: mgmt:catalog/policy/people-risk-reported-in-aggregate-only
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+graph_nodes: [mgmt:capability/aggregate-people-risk-reporting, mgmt:subdomain/organizational-well-being, mgmt:subdomain/enterprise-risk]
+rule_kind: application-policy
+sources:
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+---
+
+# People risk is reported in aggregate only
+
+Draft. Not agreed until the steward approves it.
+
+1. **Aggregates only.** People-risk signals reach Enterprise risk from Organizational well-being in aggregate, never as individual data.[^1]
+2. **Personal data stays inside Human Resources.** What the aggregate is made from stays in the Human Resources subdomain that holds it.[^2]
+3. **In Human Resources' own terms.** People risk is reported in Human Resources' own terms (the context map's example is "an attrition trend"); Risk & Compliance translates it into its risk taxonomy, and Human Resources never has to adopt that taxonomy.[^3]
+
+## Classification
+
+`application-policy`: a choice Durion has made about what crosses from Human Resources to Risk & Compliance, stated in the Management domain map and context map (both draft). It is not written here as an external constraint: the RAG holds no source on the privacy or employment law that may also bear on it (US federal and state, Canada), and none is stated.
+
+## Open questions
+
+- The level of aggregation that keeps a person unidentifiable in a small company is not decided (gap in `mgmt:journey/people-risk-reporting`, stage 1). Until it is, this rule says what may not cross and not how small a group may be.
+- Whether the rule also binds a people-risk signal a team reports itself (gap in `mgmt:journey/mgmt-key-person-dependency`, stage 5) is not recorded; the domain map states it for Organizational well-being, and the context map for "HR".
+- Whether a named role (not a person) may appear in a people-risk report, for example a single-person dependency on one role, is not recorded.
+- Outside evidence is missing: which US federal and state rules, and which Canadian rules, bear on passing workforce health, complaint or attrition information inside an employer.
+
+[^1]: `ontologies/management/domain-models/domain-map.md`, Human Resources, Organizational well-being row ("aggregate people-risk signals for enterprise risk (never individual data)"); `ontologies/management/domain-models/context-map.md`, section 1, row "Organizational well-being | Enterprise risk | Aggregate people risk (no individual data)".
+[^2]: `ontologies/management/domain-models/domain-map.md`, Human Resources ("Personal data stays inside this domain"); `ontologies/management/domain-models/context-map.md`, section 2, Human Resources ("Personal data stays inside this domain").
+[^3]: `ontologies/management/domain-models/context-map.md`, section 2, "All domains → Risk & Compliance" ("Each domain reports in its own terms ... HR sends aggregates only").

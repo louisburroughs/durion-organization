@@ -1,0 +1,189 @@
+# Tool design for the capability "Account expansion". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/account-expansion, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: AI may identify an opportunity from usage, but a person
+# decides to pursue it and puts the proposal to the customer. Account
+# expansion agrees no terms, sets no price and changes no subscription.
+
+id: "pt:tools/operations/account-expansion"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/account-expansion"
+contract: "pt:catalog/contract/account-expansion"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer sales and contract application."
+
+operations:
+  - id: "pt:operation/account-expansion/record-expansion-opportunity"
+    purpose: "Record that an existing customer could use more of the product, and what shows it."
+    kind: command
+    when_to_use: >-
+      Use it when an account review, a usage pattern or a customer request shows an opportunity for an existing customer.
+    when_not_to_use: >-
+      Recording an opportunity puts nothing to the customer and decides nothing.
+      Do not use it for a prospect with no signed contract: that is a sales opportunity.
+      Never with no person present.
+    inputs:
+      - fact: "What shows the opportunity"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: always
+        note: "Usage and customer analysis come from Business analytics; no context-map row carries them here (contract open question 1). Personal data where a person is named or usage is that of named users."
+    outputs:
+      - fact: "The expansion opportunity"
+        to: "pt:role/customer-success-partner"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 4]
+    errors:
+      - "pt.not-found.customer-contract-not-in-register"
+      - "pt.undecided.usage-data-for-expansion"
+      - "pt.undecided.expansion-handover-not-agreed"
+    permission: "pt:permission/account-expansion/record-expansion-opportunity"
+    callers:
+      roles:
+        - "pt:role/customer-success-partner"
+        - "pt:role/business-analyst"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What use of usage data to propose an expansion is permitted, and the link from Business analytics, are open (contract open questions 1 and 4)."
+
+  - id: "pt:operation/account-expansion/record-pursuit-decision"
+    purpose: "Record the Customer success partner's decision to pursue an expansion opportunity with the customer, or not to."
+    kind: command
+    when_to_use: >-
+      Use it when the Customer success partner has decided whether to pursue a recorded opportunity.
+      A decision not to pursue closes the opportunity.
+    when_not_to_use: >-
+      Never called by an AI agent by itself: the decision is a person's.
+      It agrees nothing with the customer.
+    inputs:
+      - fact: "The decision to pursue"
+        from: "pt:role/customer-success-partner"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That the opportunity is closed"
+        to: "pt:subdomain/customer-success-accounts"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 5]
+    errors:
+      - "pt.not-ready.no-expansion-opportunity"
+      - "pt.declined.expansion-opportunity-closed"
+      - "pt.undecided.expansion-beyond-set-plans"
+    permission: "pt:permission/account-expansion/record-pursuit-decision"
+    callers:
+      roles:
+        - "pt:role/customer-success-partner"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether pursuing an expansion that commits the team's capacity needs the team's consensus is open (contract open question 5)."
+
+  - id: "pt:operation/account-expansion/record-proposal-outcome"
+    purpose: "Record the proposal put to the customer and the customer's answer: accepted and brought to be agreed, or declined and closed."
+    kind: command
+    when_to_use: >-
+      Use it when the Customer success partner has put an expansion proposal to the customer and the customer has answered.
+      An accepted proposal is brought to Sales & customer contracts; a declined one closes the opportunity; what the customer said is passed on as expansion signals.
+    when_not_to_use: >-
+      Never use it before the Customer success partner has decided to pursue the opportunity, and never with no person present.
+      It agrees no terms, signs nothing, sets no price and changes no subscription.
+    inputs:
+      - fact: "The current terms"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+      - fact: "The plans and prices"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: always
+      - fact: "What the customer answers"
+        from: "external party: customers"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The expansion proposal"
+        to: "external party: customers"
+        personal_data: true
+      - fact: "The expansion to be agreed"
+        to: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+      - fact: "That the opportunity is closed"
+        to: "pt:subdomain/customer-success-accounts"
+        personal_data: false
+      - fact: "Expansion signals"
+        to: "pt:subdomain/customer-feedback-discovery"
+        personal_data: false
+    preconditions: [2, 3, 4]
+    guarantees: [2, 3, 4, 5, 6]
+    errors:
+      - "pt.not-ready.no-expansion-opportunity"
+      - "pt.not-ready.expansion-pursuit-not-decided"
+      - "pt.not-ready.prices-and-plans-not-set"
+      - "pt.not-ready.expansion-proposal-not-accepted"
+      - "pt.declined.expansion-opportunity-closed"
+      - "pt.not-permitted.expansion-agrees-no-terms"
+      - "pt.undecided.expansion-beyond-set-plans"
+      - "pt.undecided.expansion-handover-not-agreed"
+      - "pt.withdrawn.customer-withdrew-expansion"
+    permission: "pt:permission/account-expansion/record-proposal-outcome"
+    callers:
+      roles:
+        - "pt:role/customer-success-partner"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries the expansion to Sales & customer contracts; an opportunity beyond the set plans and a withdrawal are open (contract open questions 1, 3 and 6)."
+
+  - id: "pt:operation/account-expansion/read-expansion-opportunity"
+    purpose: "Read an expansion opportunity: what shows it, the decision, the proposal and how it ended."
+    kind: query
+    when_to_use: >-
+      Use it to see where an opportunity stands, for the negotiation of expanded terms or for an account review.
+    when_not_to_use: >-
+      It changes nothing. What it returns is not agreed terms and not a signed contract.
+    inputs:
+      - fact: "The expansion opportunity"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: always
+        note: "Which customer's opportunity is asked about."
+    outputs:
+      - fact: "The expansion opportunity"
+        to: "pt:role/customer-success-partner"
+        personal_data: true
+      - fact: "The expansion to be agreed"
+        to: "pt:role/account-executive"
+        personal_data: true
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "pt.not-found.expansion-opportunity-not-found"
+      - "pt.not-permitted.agreed-terms-not-a-signed-contract"
+    permission: "pt:permission/account-expansion/read-expansion-opportunity"
+    callers:
+      roles:
+        - "pt:role/customer-success-partner"
+        - "pt:role/account-executive"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: no cross-domain contract carries an expansion to Sales & customer contracts (no context-map row), and expansion signals stay inside the Customer Experience domain."
+  - "The Business analyst records opportunities on the journey's evidence (Expanding an existing customer account, stage 1); the graph gives that role no edge to this capability."
+  - "The personal-data flags have not been reviewed by Data Management & Security."

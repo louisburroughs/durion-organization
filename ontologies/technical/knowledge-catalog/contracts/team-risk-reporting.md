@@ -1,0 +1,117 @@
+---
+id: tech:catalog/contract/team-risk-reporting
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/team-risk-reporting
+graph_nodes: [tech:capability/team-risk-reporting]
+sources:
+  - tech:catalog/capability/team-risk-reporting
+  - tech:catalog/specification/team-risk-reporting
+  - mgmt:catalog/contract/enterprise-risk-register
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+---
+
+# Team risk reporting: capability contract
+
+Promises the Management Team that what reaches Enterprise risk as the Technical Team's own delivery and financial risk has been approved by the Work coordinator, is in the team's own terms and names no member; and promises the Technical Team that a report agrees no treatment and changes no work plan, TMLU or budget. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| Progress of the team's work | How the team's planned work stands (`tech:capability/progress-tracking`; `tech:journey/team-risk-reporting`, stage 1) | Project management; Work coordinator (`tech:role/work-coordinator`) | no | always |
+| The work plan and members' commitments | The planned work and how it is matched to members' TMLU commitments, including unmatched work (graph mode reason: "plans, commitments") | Project management; the commitments themselves are held in Responsibilities & TMLUs, same domain | yes: a commitment is one member's; held in the team's own TMLU records | always |
+| Spend against the operating budget | Where spending diverges from the team's operating budget (`tech:capability/budget-tracking`; graph edge "source of budget risk") | Team budget & profit-share allocation; Team budget steward (`tech:role/team-budget-steward`) | no | always |
+| What a team risk is, and how it is described | The terms a risk to the team's work, commitments or budget is put in. Open: nothing is defined (entry, open question 2) | Open | no | Open |
+| A reporting point | That a reporting period for enterprise risk has opened, or a reporting point of the team's own has fallen due. Open: when reporting happens (entry, open question 3) | Enterprise risk (Management Team); an input fact, not a request to approve | no | Open |
+| The Work coordinator's approval | That the drafted report may go to the Management Team as it stands | Work coordinator | no | always |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| A drafted team risk report, awaiting approval | The risks found to the team's work, commitments and budget; it reports nothing | Work coordinator | no |
+| The team's risks, reported | The approved report of the Technical Team's delivery and financial risk, in the team's own terms | Enterprise risk (Management Team), by the graph edge "destination of the team's delivery and financial risk"; taken up in the Enterprise risk register (`mgmt:capability/enterprise-risk-register`). Open: no context-map row carries it (entry, open question 1) | no |
+| That nothing was reported | That no team risk was found, or that the risk is not one this capability reports | Whoever asked | no |
+
+## Preconditions
+
+1. A reporting point has been reached: a reporting period for enterprise risk has opened, or a new risk to the team's work or budget has appeared (specification, first scenario, Given; `mgmt:journey/enterprise-risk-reporting-cycle`, trigger; `tech:journey/team-risk-reporting`, trigger). Open: what a reporting point is (entry, open question 3).
+2. A team risk report has been drafted (graph mode reason; specification, "A drafted report reports nothing until the Work coordinator has approved it").
+3. The Work coordinator has approved the report (graph mode; same scenario).
+
+## Guarantees
+
+1. Nothing is reported to the Management Team until the Work coordinator has approved the report; a drafted report reports nothing, and the enterprise risk position rests on nothing in it ("A drafted report reports nothing until the Work coordinator has approved it").
+2. An approved report of the team's risks reaches the Management Team, in Enterprise risk ("The team's risks are reported to the Management Team once the report is approved"). Open: over which agreed link (entry, open question 1).
+3. The report is in the Technical Team's own terms; the team does not translate it into the enterprise risk taxonomy (same scenario; `mgmt:catalog/contract/enterprise-risk-register`, guarantee 2).
+4. A report agrees no treatment of any risk and changes no work plan, TMLU or operating budget ("Reporting agrees no treatment and changes no plan").
+5. Technical risk found in architecture decisions is not reported as team risk; it stays with Technical risk reporting ("Technical risk found in architecture decisions is not reported as team risk").
+6. A report names no member ("A team risk report names no member"; `mgmt:catalog/contract/enterprise-risk-register`, guarantee 4). *Proposed shape.*
+
+## Error behaviour
+
+All codes are new in this run and are reported for `errors.md`.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A report is to reach the Management Team, or to be read as reported, and the Work coordinator has not approved it | `tech.not-ready.team-risk-report-not-approved` | Nothing is reported (guarantee 1) | Puts the drafted report to the Work coordinator; the Management side waits or asks for the report |
+| A report is to be approved and none has been drafted | `tech.not-ready.team-risk-report-not-drafted` | Nothing is approved or reported | Drafts the report first |
+| The Work coordinator declines the drafted report | `tech.declined.team-risk-report-not-accepted` | The draft does not stand and nothing is reported | Changes the draft and proposes it again |
+| A report is asked for and no risk to the team's work, commitments or budget is found | `tech.not-found.no-team-risk-to-report` | Open: whether a report saying so is given | Nothing; asks again at the next reporting point |
+| A report is asked about and none exists | `tech.not-found.no-team-risk-report` | Nothing is returned; a draft is not returned in its place | Checks which report is meant |
+| The capability is asked to assess, rank, treat or accept a risk, or to change a work plan, a TMLU or the budget | `tech.declined.outside-team-risk-reporting` | Nothing changes (guarantee 4) | Enterprise risk for assessment and treatment; Team work planning, Responsibilities & TMLUs or Team budget & profit-share allocation for the change |
+| A technical risk found in architecture decisions is put forward to be reported as team risk | `tech.declined.technical-risk-not-reported-as-team-risk` | It is not reported under this contract (guarantee 5) | Takes it to Technical risk reporting (`tech:capability/technical-risk-reporting`) |
+| A drafted report names a member | `tech.not-permitted.member-named-in-team-risk-report` | The draft is not approved or reported as it stands (guarantee 6) | Names the work or the commitment at risk instead and proposes again |
+| An approved report is to be carried to Enterprise risk, and no context-map row carries it | `tech.undecided.team-risk-report-link-not-agreed` | The approved report stands in the Technical Team; nothing is carried on an assumed link | Stops and raises the open question (entry, open question 1) |
+| It is needed what makes something a team risk, or how it is described or rated, and nothing is defined | `tech.undecided.team-risk-not-defined` | Open | Stops and raises the open question (entry, open question 2) |
+| It is needed when reporting happens, and no reporting point is agreed | `tech.undecided.team-risk-reporting-point-not-defined` | Open | Stops and raises the open question (entry, open question 3) |
+| A breached sandbox isolation, a fixed date that cannot be met or a dependency on a single member is put forward, and no rule says whether or how it is reported here | `tech.undecided.team-risk-scope-not-defined` | Nothing is reported under this contract on an assumption | Stops and raises the open question (entry, open questions 5, 6 and 8) |
+| It is needed whether the team must agree the report by consensus before it is approved, and no rule says | `tech.undecided.team-risk-report-agreement-not-defined` | Open | Stops and raises the open question (entry, open question 4) |
+
+## Rules enforced
+
+No catalog policy or invariant governs this capability (entry, "Rules it depends on"). Recorded lines the guarantees rest on, none with a catalog entry:
+
+- Management domain map, Enterprise risk ("drawing delivery, financial ... risk from every domain and team"): guarantee 2.
+- `mgmt:catalog/contract/enterprise-risk-register` (draft), guarantees 2 and 4: guarantees 3 and 6.
+- Graph mode (AI-led and human-approved; candidate): guarantee 1.
+- `tech:catalog/capability/technical-risk-reporting` (draft) and the context-map row "technical risk": guarantee 5.
+
+## Related capabilities
+
+Edges to other capabilities of `mgmt:journey/enterprise-risk-reporting-cycle` only. Report only; proposed.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Team risk reporting | precedes | Enterprise risk register (`mgmt:capability/enterprise-risk-register`) | Stage 1 ("Collection of risk reports from domains and teams") before stage 2 ("Translation into the enterprise risk taxonomy"); the reported risk is what the register takes in (guarantee 2). Not `triggers` or `requires`: no context-map row carries the report, and the register draws risk from every domain and team |
+
+No edge to the other stage 1 capabilities (Business Support's Team risk reporting, Technical risk reporting, Financial risk reporting, Security risk assessment, Aggregate people risk reporting, Cash flow and treasury management, Supplier risk and exit planning, Revenue concentration monitoring, Team failure determination) is reported: no source relates them to this capability. No edge to Control testing, Control remediation follow-up, Risk assessment and treatment, Risk appetite reporting, Board reporting or Risk insight sharing is reported: no source shows this report reaching them except through the register; an edge from Risk insight sharing back to this capability, if any, is that contract's to report.
+
+## Links
+
+- Capability entry: [`../capabilities/team-risk-reporting.md`](../capabilities/team-risk-reporting.md)
+- Specification: [`../specifications/team-risk-reporting.feature`](../specifications/team-risk-reporting.feature)
+- Rules: none in a catalog.
+- Decisions: none recorded on the Technical Team's own risk reporting.
+- Cross-domain contracts it relies on: none. No context-map row carries the report, so none was written (entry, open question 1).
+
+## Open questions
+
+1. No context-map row carries the team's delivery and financial risk to Enterprise risk; guarantee 2 and the second output rest on a graph edge and the Management domain map only (entry, open question 1).
+2. What a team risk is and how it is described (entry, open question 2).
+3. When reporting happens, and whether a report is given when there is nothing to report; precondition 1 rests on it (entry, open question 3).
+4. Whether the team agrees the report by consensus before the Work coordinator approves it (entry, open question 4).
+5. A breached sandbox isolation, a fixed date that cannot be met and a dependency on a single member (entry, open questions 5, 6 and 8).
+6. One report or two with Technical risk reporting, and which role sends it (entry, open question 7).
+7. Nothing takes in what comes back from the Management Team: risk insight (stage 6 of the journey) and agreed treatments have no row to Project management (entry, open question 9).
+8. Whether the Team budget steward approves the financial part of the report (entry, open question 10).
+9. Guarantee 6 is a proposed shape resting on the register's draft contract; no rule of the Technical Team's own says a report names no member. No law is stated; no source in the RAG.

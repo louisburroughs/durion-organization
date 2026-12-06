@@ -1,0 +1,204 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/workplace-technology-planning.
+# Scope: stating the requirements for a new or replacement internal system the workplace
+# technology plan calls for (journey mgmt:journey/internal-system-lifecycle, stage 1).
+id: "mgmt:tools/operations/workplace-technology-planning"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/workplace-technology-planning"
+contract: "mgmt:catalog/contract/workplace-technology-planning"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a corporate purchasing application."
+
+operations:
+  - id: "mgmt:operation/workplace-technology-planning/propose-system-requirements"
+    purpose: "Draft the requirements for an internal system the plan calls for, from the owning function's needs, for the Workplace technology planner to approve."
+    kind: command
+    when_to_use: >-
+      Use it when the workplace technology plan calls for a new or replacement internal system
+      and the function that owns the system has stated what it needs from it.
+    when_not_to_use: >-
+      It makes no requirements stand. Do not use it to make or change the plan, to source or buy
+      anything, or to decide how a system is configured or what data it holds.
+    inputs:
+      - fact: "That the plan calls for the system"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: false
+        required: always
+      - fact: "The owning function's needs"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Open: no context-map row carries the needs to Workplace technology & support; the owner of a system other than HR/payroll, finance and billing is not decided."
+      - fact: "The state of the current systems"
+        from: "mgmt:role/workplace-technology-administrator"
+        personal_data: false
+        required: conditional
+        note: "When a system is replaced."
+      - fact: "Recurring problems and needs"
+        from: "mgmt:role/workplace-support-agent"
+        personal_data: false
+        required: conditional
+        note: "When there are any; by kind, never by person."
+      - fact: "Market and cost input"
+        from: "mgmt:role/corporate-buyer"
+        personal_data: false
+        required: open
+      - fact: "The security policies"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+        note: "Open: no context-map row carries them to the Management Team."
+    outputs:
+      - fact: "The drafted system requirements"
+        to: "mgmt:role/workplace-technology-planner"
+        personal_data: false
+      - fact: "A need about a system's configuration or data"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [3, 4, 5]
+    errors:
+      - "mgmt.not-ready.system-not-called-for-in-workplace-technology-plan"
+      - "mgmt.not-ready.owning-function-needs-not-stated"
+      - "mgmt.undecided.owning-function-of-internal-system-not-defined"
+      - "mgmt.undecided.security-and-access-policies-not-defined"
+      - "mgmt.undecided.system-needs-in-conflict"
+      - "mgmt.undecided.system-requirements-beyond-plan-funding"
+      - "mgmt.not-permitted.sourcing-and-buying-sit-in-procurement"
+      - "mgmt.not-permitted.system-configuration-or-data-change"
+    permission: "mgmt:permission/workplace-technology-planning/propose-system-requirements"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-planner"
+        - "mgmt:role/workplace-technology-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/workplace-technology-planner"
+      moment: before_effect
+      what_is_approved: "The system requirements: what is needed from the internal system."
+    open: true
+    open_note: "How the owning function's needs cross, which function owns any other system, and what follows when needs conflict or do not fit the funding are open (contract open questions 2, 3 and 5)."
+
+  - id: "mgmt:operation/workplace-technology-planning/approve-system-requirements"
+    purpose: "Approve drafted system requirements, so that they stand for sourcing to work from."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role accepts the drafted requirements.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves no purchase, no supplier and no configuration or
+      data of a system, and it does not agree the workplace technology plan.
+    inputs:
+      - fact: "The drafted system requirements"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The system requirements"
+        to: "mgmt:subdomain/procurement"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3]
+    errors:
+      - "mgmt.not-found.system-requirements-not-stated"
+      - "mgmt.undecided.plan-changed-after-system-requirements"
+    permission: "mgmt:permission/workplace-technology-planning/approve-system-requirements"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-planner"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/workplace-technology-planner"
+      moment: before_effect
+      what_is_approved: "That these system requirements stand for the internal system."
+    open: true
+    open_note: "Whether the owning function must also accept the requirements, and whether the approver is the planner, are open (contract open question 1); the approver is the capability's candidate owner."
+
+  - id: "mgmt:operation/workplace-technology-planning/decline-system-requirements"
+    purpose: "Decline drafted system requirements, so that they do not stand."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role does not accept the drafted requirements.
+    when_not_to_use: >-
+      Never called by an AI agent. Do not use it for requirements already approved.
+    inputs:
+      - fact: "The drafted system requirements"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The drafted system requirements"
+        to: "mgmt:subdomain/workplace-technology-support"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "mgmt.declined.system-requirements-not-accepted"
+      - "mgmt.not-found.system-requirements-not-stated"
+    permission: "mgmt:permission/workplace-technology-planning/decline-system-requirements"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-planner"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/workplace-technology-planner"
+      moment: before_effect
+      what_is_approved: "That the drafted requirements are declined and do not stand."
+    open: true
+    open_note: "On what grounds requirements are declined is not recorded (contract, error behaviour)."
+
+  - id: "mgmt:operation/workplace-technology-planning/read-system-requirements"
+    purpose: "Give the approved requirements for an internal system, or tell that none stands yet."
+    kind: query
+    when_to_use: >-
+      Use it to work from the system requirements, for example when sourcing starts, or to find
+      out whether requirements are drafted, approved or declined.
+    when_not_to_use: >-
+      It changes nothing. It never gives a draft as the approved requirements, and it does not
+      give the workplace technology plan.
+    inputs:
+      - fact: "That the plan calls for the system"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The system requirements"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 3]
+    errors:
+      - "mgmt.not-found.system-requirements-not-stated"
+      - "mgmt.not-ready.system-requirements-not-approved"
+    permission: "mgmt:permission/workplace-technology-planning/read-system-requirements"
+    callers:
+      roles:
+        - "mgmt:role/workplace-technology-planner"
+        - "mgmt:role/workplace-technology-administrator"
+        - "mgmt:role/corporate-buyer"
+        - "mgmt:role/payroll-and-benefits-administrator"
+        - "mgmt:role/financial-controller"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "Only the requirements for one internal system are designed. Making and agreeing the plan, the review of current systems, the refresh decision for a device and capital spending planning have no contract yet."
+  - "The owning functions' roles are callers of the read only. Their needs are an input fact; no context-map row carries them, so no event is defined."
+  - "No event is defined for the security policies either: they cross from Business Support with no context-map row."
+  - "Whether approved system requirements are a condition of sourcing is open (contract open question 6)."

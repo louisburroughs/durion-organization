@@ -1,0 +1,225 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/corporate-communications"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/corporate-communications"
+contract: "mgmt:catalog/contract/corporate-communications"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+
+operations:
+  - id: "mgmt:operation/corporate-communications/propose-communication"
+    purpose: "Draft a communication in the corporation's name for an outside audience, from the matter to be communicated."
+    kind: command
+    when_to_use: >-
+      Use it when something needs to be said in Durion's name to an outside audience, for example
+      the announcement of a product's sale or spin-off. Nothing leaves the company on a draft.
+    when_not_to_use: >-
+      Do not use it for a communication under a product brand, which stays with the Product Team,
+      or for an announcement to all teams inside the company. It decides nothing about the matter.
+    inputs:
+      - fact: "The matter to communicate"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From the subdomain whose matter it is (Product portfolio management in the sale journey). Personal data depends on the matter; whether a communication may name a person is open."
+      - fact: "That an emergency is declared"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: conditional
+        note: "For an emergency message only."
+    outputs:
+      - fact: "The drafted communication"
+        to: "mgmt:role/brand-communications-steward"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [4, 6]
+    errors:
+      - "mgmt.not-permitted.product-brand-communication"
+      - "mgmt.not-ready.emergency-not-declared"
+      - "mgmt.undecided.sale-announcement-timing"
+    permission: "mgmt:permission/corporate-communications/propose-communication"
+    callers:
+      roles:
+        - "mgmt:role/brand-communications-steward"
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/brand-communications-steward"
+      moment: before_effect
+      what_is_approved: "That the draft goes forward to the disclosure gate and to approval; never its release."
+    open: true
+    open_note: "No context-map row brings the matter in from another domain, and when a sale may be announced is open (entry open questions 2 and 7)."
+
+  - id: "mgmt:operation/corporate-communications/approve-communication"
+    purpose: "Approve a drafted communication as what the corporation says."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has read the draft and stands behind it as
+      a statement in the corporation's name.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not release the communication, and it is not the
+      disclosure gate.
+    inputs:
+      - fact: "The drafted communication"
+        from: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The approval of the communication"
+        to: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 3]
+    errors:
+      - "mgmt.undecided.communication-approver-by-kind"
+    permission: "mgmt:permission/corporate-communications/approve-communication"
+    callers:
+      roles:
+        - "mgmt:role/brand-communications-steward"
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/brand-communications-steward"
+      moment: before_effect
+      what_is_approved: "That the communication is what the corporation says to this audience."
+    open: true
+    open_note: "Who approves which kind of message is not decided (journey gap; entry open question 1)."
+
+  - id: "mgmt:operation/corporate-communications/decline-communication"
+    purpose: "Withhold a drafted communication, with reasons."
+    kind: command
+    when_to_use: >-
+      Use it when the person holding the approving role decides the draft is not to be released.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not undo the matter the draft was about, and it does
+      not withdraw a communication already released.
+    inputs:
+      - fact: "The drafted communication"
+        from: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The withholding with reasons"
+        to: "open"
+        personal_data: false
+    preconditions: []
+    guarantees: [3]
+    errors:
+      - "mgmt.declined.communication-withheld"
+    permission: "mgmt:permission/corporate-communications/decline-communication"
+    callers:
+      roles:
+        - "mgmt:role/brand-communications-steward"
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/brand-communications-steward"
+      moment: before_effect
+      what_is_approved: "That the draft is withheld, and the reasons given."
+    open: true
+    open_note: "What follows a withholding beyond the draft not being released is not recorded."
+
+  - id: "mgmt:operation/corporate-communications/publish-communication"
+    purpose: "Release an approved communication that has passed the disclosure gate to its outside audience."
+    kind: command
+    when_to_use: >-
+      Use it when the communication is approved and has passed the disclosure gate. In a declared
+      emergency it also passes the approved outside message to the Product Team that delivers it.
+    when_not_to_use: >-
+      Do not use it for a draft, or for a communication the gate has not cleared. It does not
+      deliver to a Product Team's customers; the team does that.
+    inputs:
+      - fact: "The approval of the communication"
+        from: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+        required: always
+      - fact: "That the communication has passed the disclosure gate"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+        note: "Compliance's half of the gate comes from mgmt:subdomain/compliance; how the halves combine is open."
+    outputs:
+      - fact: "The released communication"
+        to: "external party: outside audience"
+        personal_data: true
+      - fact: "The approved outside message in a declared emergency"
+        to: "pt:subdomain/customer-support"
+        personal_data: false
+    preconditions: [2, 3, 4]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "mgmt.not-ready.communication-not-approved"
+      - "mgmt.not-ready.communication-not-cleared-at-disclosure-gate"
+      - "mgmt.not-ready.emergency-not-declared"
+      - "mgmt.undecided.communication-channel-and-audience"
+    permission: "mgmt:permission/corporate-communications/publish-communication"
+    callers:
+      roles:
+        - "mgmt:role/brand-communications-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/brand-communications-steward"
+      moment: before_effect
+      what_is_approved: "That this approved and cleared communication leaves the company now, to this audience."
+    open: true
+    open_note: "Precondition 4 applies to an emergency message only. The channel is not decided, and whether approval and release are one step or two is not stated (contract open questions 1 and 4)."
+
+  - id: "mgmt:operation/corporate-communications/list-communications"
+    purpose: "List the communications released in the corporation's name, and the drafts awaiting the gate, approval or release."
+    kind: query
+    when_to_use: >-
+      Use it to see what has been said in Durion's name, or where a draft stands.
+    when_not_to_use: >-
+      Do not use it to read the decision behind a communication. A draft listed here has reached
+      no outside audience.
+    inputs: []
+    outputs:
+      - fact: "The released communication"
+        to: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: true
+      - fact: "The drafted communication"
+        to: "mgmt:role/brand-communications-steward"
+        personal_data: true
+    preconditions: []
+    guarantees: [1, 3]
+    errors:
+      - "mgmt.not-found.communication-not-found"
+    permission: "mgmt:permission/corporate-communications/list-communications"
+    callers:
+      roles:
+        - "mgmt:role/brand-communications-steward"
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/governance-rules-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "mgmt:event/corporate-communications/emergency-message-approved"
+    direction: emits
+    fact: "The approved outside message in a declared emergency"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/brand-corporate-communications-to-customer-support-emergency-messages"
+    counterpart: "pt:subdomain/customer-support"
+    operation: "mgmt:operation/corporate-communications/publish-communication"
+
+open_questions:
+  - "No operation corrects or withdraws a released communication: how that is done is open (mgmt.undecided.communication-correction-or-withdrawal)."
+  - "The disclosure gate's outcome is an input fact from Governance and Compliance, which sit in different domains; no cross-domain contract carries Compliance's half."
+  - "The mode's rule puts an approval block on propose-communication and publish-communication; the journey names one approval (stage 3)."

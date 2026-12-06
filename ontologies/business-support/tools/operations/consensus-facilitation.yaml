@@ -1,0 +1,199 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/consensus-facilitation, for
+# bss:journey/new-team-self-management-start, stage 5.
+# Kept visible: facilitation is a service a team asks for and never a gate. No operation stores
+# anything that was said in a facilitated discussion, and none records the team's decision.
+
+id: "bss:tools/operations/consensus-facilitation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/consensus-facilitation"
+contract: "bss:catalog/contract/consensus-facilitation"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: manual
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+
+operations:
+  - id: "bss:operation/consensus-facilitation/request-consensus-facilitation"
+    purpose: "Ask Business Support to facilitate a team's discussion of a decision it must reach by consensus."
+    kind: command
+    when_to_use: >-
+      Use it when a team wants help reaching consensus on a collective decision, for example
+      a newly formed team making its first decisions, or a team that could not reach
+      consensus on a hiring decision and must try facilitation before it escalates.
+    when_not_to_use: >-
+      A team that does not want facilitation does not need it: nothing waits for it. Do not
+      use it for a disagreement between people; that is conflict coaching. Do not use it to
+      ask the facilitator to decide the matter.
+    inputs:
+      - fact: "Request for consensus facilitation"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "An input fact, not something approved. No context-map row carries it from a Product Team (contract open question 1); what intake may record is open (contract open question 6)."
+      - fact: "The matter to decide"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: "As the team words it; personal data depends on the matter."
+      - fact: "That the matter is a hiring decision"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: conditional
+        note: "When the facilitation follows a failed hiring consensus."
+    outputs:
+      - fact: "That the request for consensus facilitation was received"
+        to: "bss:role/consensus-facilitator"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [6]
+    errors:
+      - "bss.undecided.consensus-facilitation-for-team-without-link"
+      - "bss.undecided.consensus-facilitation-of-own-team"
+      - "bss.undecided.confidential-request-record"
+      - "bss.undecided.service-request-withdrawn-or-changed"
+    permission: "bss:permission/consensus-facilitation/request-consensus-facilitation"
+    callers:
+      roles:
+        - "pt:role/consensus-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries the request from a Product Team, its routing is not recorded, and whether a new team asks or is offered facilitation is open (contract open questions 1, 2 and 3). Callers in the other teams are not defined (contract open question 9)."
+
+  - id: "bss:operation/consensus-facilitation/propose-discussion-plan"
+    purpose: "Prepare an agenda and a summary of the options for a facilitated discussion, for the facilitator to use or leave."
+    kind: command
+    when_to_use: >-
+      Use it when the Consensus facilitator prepares the discussion of a team that has asked
+      for facilitation and wants help with the agenda and with setting out the options.
+    when_not_to_use: >-
+      It does not facilitate: a person facilitates the live discussion. It recommends no
+      option and decides nothing for the team or the facilitator. Do not give it anything a
+      team said in a discussion; whether AI may read that is open.
+    inputs:
+      - fact: "Request for consensus facilitation"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The matter to decide"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "What the team says in the discussion"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "Stays in the engagement; what AI may be given of it is open (contract open question 5)."
+    outputs:
+      - fact: "Agenda and summary of the options"
+        to: "bss:role/consensus-facilitator"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2]
+    errors:
+      - "bss.not-ready.consensus-facilitation-not-requested"
+      - "bss.declined.facilitator-does-not-decide"
+      - "bss.undecided.facilitation-content-given-to-ai"
+    permission: "bss:permission/consensus-facilitation/propose-discussion-plan"
+    callers:
+      roles:
+        - "bss:role/consensus-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What AI may be given of what a team says is open (contract open question 5)."
+
+  - id: "bss:operation/consensus-facilitation/record-facilitation-given"
+    purpose: "Record that a facilitated discussion took place for a team, as a fact about the engagement and nothing of its content."
+    kind: command
+    when_to_use: >-
+      Use it when the Consensus facilitator has facilitated the discussion of the team that
+      asked. The fact is what an escalation later shows as a step already taken.
+    when_not_to_use: >-
+      Do not use it to record anything that was said, a member's position, or the team's
+      decision: the decision is recorded in the team. Do not use it to say that the matter
+      is deadlocked or that the facilitation has ended; both are open.
+    inputs:
+      - fact: "Request for consensus facilitation"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the matter is a hiring decision"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: conditional
+        note: "So that the order before escalation can be shown (contract guarantee 4)."
+    outputs:
+      - fact: "That a facilitated discussion took place"
+        to: "bss:subdomain/consensus-facilitation-escalation-support"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 3, 4, 5]
+    errors:
+      - "bss.not-ready.consensus-facilitation-not-requested"
+      - "bss.declined.facilitator-does-not-decide"
+      - "pt.declined.vote-or-tie-breaker"
+      - "pt.declined.consensus-not-reached"
+      - "pt.undecided.persistent-deadlock-criteria"
+      - "bss.undecided.consensus-facilitation-end-and-note"
+    permission: "bss:permission/consensus-facilitation/record-facilitation-given"
+    callers:
+      roles:
+        - "bss:role/consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "When a facilitation ends and whether its outcome may be noted are open (contract open question 4); the criteria for persistent deadlock are not defined (contract open question 7)."
+
+  - id: "bss:operation/consensus-facilitation/read-facilitation-status"
+    purpose: "See whether a facilitation a team asked for has been received or has taken place."
+    kind: query
+    when_to_use: >-
+      Use it to find out where a requested facilitation stands, for example before a team
+      escalates a hiring decision.
+    when_not_to_use: >-
+      It returns nothing that was said, to anyone, and it does not say what the team decided.
+      Somebody outside the facilitation does not use it: on escalation the Management Team
+      asks for the steps already taken, which is another capability.
+    inputs:
+      - fact: "Request for consensus facilitation"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That a facilitated discussion took place"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [5]
+    errors:
+      - "bss.not-ready.consensus-facilitation-not-requested"
+      - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
+    permission: "bss:permission/consensus-facilitation/read-facilitation-status"
+    callers:
+      roles:
+        - "bss:role/consensus-facilitator"
+        - "pt:role/consensus-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No context-map row carries consensus facilitation to a Product Team, so no cross-domain contract and no event exist (contract open question 1)."
+  - "What intake, service usage and usage reports may record of a confidential service is not decided (contract open question 6)."
+  - "When a facilitation ends and whether its outcome may be noted is not decided; no operation stores anything said or the team's decision (contract open question 4)."
+  - "What AI may be given of what a team says is not decided (contract open question 5)."
+  - "Callers in the Technical, Business Support and Management Teams are not defined; their journeys are not covered (contract open question 9)."

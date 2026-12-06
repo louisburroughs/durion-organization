@@ -1,0 +1,122 @@
+---
+id: bss:catalog/capability/member-departure-handover
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/member-departure-handover]
+sources:
+  - ontologies/business-support/domain-models/domain-map.md (Team Management; Decisions from review, "Where is a team member's resignation handled?", "Where does a team member's long absence sit?", "Who holds the company-wide view of key-person dependency?")
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/journey-map.md
+  - mgmt:catalog/invariant/only-management-ends-employment
+  - bss:catalog/policy/access-follows-access-policy
+  - bss:catalog/contract/access-revocation
+---
+
+# Member departure handover
+
+Reallocating a departing or long-absent member's responsibilities and commitments among the remaining members, planning cover for a long absence and handing over the work in progress. In the journey *Granting, changing and removing a person's access* it is the Business Support Team's own side of the last stage, when one of its members leaves.
+
+## Where it sits
+
+Subdomain **Responsibilities & TMLUs**, in the Business Support Team's **Team Management** domain ("Also reallocating responsibilities and planning cover in a member's long absence", domain map). A subdomain says where the responsibility sits; it does not act.
+
+The graph relates the capability to:
+
+- Membership & hiring (same domain): "receipt of the resignation that starts a departure handover".
+- Project management (same domain): "replanning of the team's work around the change".
+- Identity & access management (Data Management & Security): "revocation or transfer of the member's access".
+- Employment & separation (Management Team): "handling of the employment side of the departure".
+- Payroll & benefits (Management Team): "administration of the leave in a member's long absence".
+
+No context-map row carries any of the three relations that leave the domain (open question 1).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Business Support TMLU record keeper (`bss:role/bss-tmlu-record-keeper`).
+- **Contributing:** Business Support membership coordinator (`bss:role/bss-membership-coordinator`): "Receipt of the resignation that starts the handover". Business Support work coordinator (`bss:role/bss-work-coordinator`): "Replanning of the team's work around the departure or absence".
+- **In `bss:journey/person-access-lifecycle`, stage 6:** the journey names the Access administrator (`bss:role/access-administrator`) and the Records manager (`bss:role/records-manager`) for the stage, not a Team Management role.
+
+The departing or absent member and the remaining members are Business Support Team members; no role in the graph stands for "a member", so none is named.
+
+## How it is done
+
+Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "AI can list open work and commitments; remaining members must agree who takes each and do the handover."
+
+## Starts when
+
+One of, from the journeys that use it:
+
+- A Business Support Team member's resignation has been received in the team (`bss:journey/member-resignation`, stage 3; `mgmt:journey/voluntary-separation`, stage 3).
+- The team learns that a member is leaving for another reason: a termination, a transfer out or another separation (`bss:journey/member-departure-other-separation`, stage 2), or a death (`mgmt:journey/death-in-service`, stage 4). How the team learns of a departure it did not start is a gap in those journeys (open question 2).
+- A member starts a long absence (`bss:journey/long-absence-cover`, stage 2).
+- In `bss:journey/person-access-lifecycle`, stage 6, "Retirement of the identity and handover of shared secrets": when a member of the team leaves and the member's identity is to be retired.
+
+## Ends when
+
+The departing or absent member's responsibilities and commitments are carried by remaining members who agreed to take them, the work in progress has been handed over and, for a long absence, cover is planned for the absence ("The departing member's responsibilities, commitments and work are carried by remaining members", outcome of `bss:journey/member-departure-other-separation`; "The absent member's responsibilities are covered for the absence", outcome of `bss:journey/long-absence-cover`).
+
+Closing the member's TMLU record, replanning the team's work, removing access and deciding whether to refill the place are separate stages with their own capabilities (`bss:journey/member-resignation`, stages 4 to 6). None is done here.
+
+## Exceptions
+
+Settled by the sources:
+
+- **The handover does not end or settle the employment.** The employment side of a departure sits in Employment & separation, Management Team (domain map, Decisions from review, "Where is a team member's resignation handled?"; [Only the Management Team ends employment](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md)).
+- **The handover does not administer the leave.** "Administering the leave sits in Payroll & benefits. Reallocating the absent member's responsibilities and planning cover sit in the member's own team, in Responsibilities & TMLUs" (domain map, Decisions from review).
+- **The handover does not remove, grant or move access.** Identity & access management "grants, reviews and revokes access under the access policy" (domain map, Decisions from review, 4 December 2026; [Access follows the access policy](../policies/access-follows-access-policy.md)). The graph's relation says only that access is revoked or transferred there.
+- **A person agrees to take each responsibility.** AI may list the open work and commitments; it reallocates nothing (graph mode and mode reason, candidates).
+- **The cover is the team's own to arrange.** "Each team manages its own" key-person dependency, "including the Management, Business Support and Technical Teams" (domain map, Decisions from review).
+
+Not settled; each is an open question:
+
+- What the team hands to Identity & access management at the "handover of shared secrets", and what a shared secret is.
+- What the team is told of a departure it did not start, or of a long absence, and by whom.
+- The member cannot take part in the handover (an immediate departure, a death, an absence already begun).
+- No remaining member agrees to take a responsibility or a commitment.
+- The return of responsibilities to a member who comes back from a long absence.
+
+## Rules it depends on
+
+No new rule is written for this capability. It depends on:
+
+- [Only the Management Team ends employment](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md) (Management Team, draft).
+- [Access follows the access policy](../policies/access-follows-access-policy.md) (Business Support Team, draft): the member's access is changed in Identity & access management, under the policy, not here.
+- The decisions "Where is a team member's resignation handled?", "Where does a team member's long absence sit?" and "Who holds the company-wide view of key-person dependency?" (Business Support domain map, Decisions from review). No catalog entry states them for the Business Support Team; the Product Team's entry for the third is [The team manages its own key-person dependency](../../../product-team/knowledge-catalog/policies/team-manages-its-own-key-person-dependency.md) (draft), linked for comparison (parked).
+- "Who keeps TMLU records?": "Each team keeps its own" (same table). The departing member's commitments are read from, and stay in, the team's own TMLU records.
+
+## Used by
+
+- `bss:journey/person-access-lifecycle`, "Granting, changing and removing a person's access", stage 6, Retirement of the identity and handover of shared secrets.
+- Not taken through phase 5 yet: `bss:journey/member-resignation` (stage 3), `bss:journey/member-departure-other-separation` (stage 2), `bss:journey/long-absence-cover` (stage 2); Management Team: `mgmt:journey/voluntary-separation` (stage 3), `mgmt:journey/death-in-service` (stage 4).
+
+## Specification
+
+[`../specifications/member-departure-handover.feature`](../specifications/member-departure-handover.feature)
+
+## Contract
+
+[`../contracts/member-departure-handover.md`](../contracts/member-departure-handover.md) (draft)
+
+## Personal data
+
+That a member is leaving or is on long absence, which responsibilities and commitments the member carried and who takes each are personal data, held in Responsibilities & TMLUs in the team's own records. The reason for a departure or an absence is never an input here: the employment record is held in Human Resources and the leave in Payroll & benefits (Management Team). The content of a TMLU stays in the team's own TMLU records. None of these is stored in this repository.
+
+## Open questions
+
+1. **No context-map row carries anything between Responsibilities & TMLUs and Identity & access management, Employment & separation or Payroll & benefits.** The only row from Team Management to the Management Team for a departure is "Membership & hiring | A team member's resignation, passed on for the employment side". The graph's relations are candidates.
+2. **How the team learns of a departure it did not start, or of a long absence, and what it is told.** Gaps in `bss:journey/member-departure-other-separation` (stage 1), `bss:journey/long-absence-cover` (stage 1) and `mgmt:journey/death-in-service` (stage 1).
+3. **What "handover of shared secrets" asks of the team.** The stage in `bss:journey/person-access-lifecycle` uses this capability, but no source says what a shared secret is, what the team hands over, to which role, or whether "transfer of the member's access" means that a remaining member is given the access a reallocated responsibility needs.
+4. **The order with access revocation.** `bss:journey/person-access-lifecycle` puts revocation at stage 5 and this handover at stage 6; `bss:journey/member-resignation` puts the handover at stage 3 and revocation at stage 5. A handover of work in progress may need the departing member's access; no source orders the two.
+5. **Where this capability ends and Responsibility allocation and Responsibility cover planning begin.** The three are used together in one stage of three journeys; the graph gives no line between "reallocating" here and "deciding which member carries which of the team's responsibilities" there.
+6. **How a reallocated commitment reaches the taking member's TMLU.** `bss:journey/responsibility-reallocation` renegotiates affected TMLUs; the departure journeys have no such stage.
+7. **Whether the reallocation is a consensus decision of the team**, or an agreement between the members concerned. The mode reason says "remaining members must agree who takes each".
+8. **No remaining member takes a responsibility**, and whether that states a staffing need (`bss:journey/member-resignation`, stage 6).
+9. **The member cannot take part in the handover.**
+10. **The return from a long absence** (`bss:journey/long-absence-cover`, stage 4, gap), and what length makes an absence long.
+11. **Law on leave, job protection during an absence and what a team may be told of either:** none is stated. US federal law first, then the states involved, which are not listed; Canada differs by province. The RAG holds no source.
+12. **Role question, parked:** who holds the Business Support TMLU record keeper role is a role question for the Management domain map's open questions.

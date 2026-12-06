@@ -1,0 +1,80 @@
+---
+id: pt:catalog/capability/payment-terms-and-service-suspension
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/payment-terms-and-service-suspension]
+sources:
+  - ontologies/product-team/domain-models/domain-map.md (Go-to-Market; Decisions from review, customer credit, non-payment)
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - pt:catalog/policy/subscription-fees-by-card-on-file-or-prepayment
+---
+
+# Subscription payment terms
+
+Sets up each subscription to be paid by card on file or prepayment, leaving the stopping and resuming of service on non-payment to central billing. (Graph description; candidate capability, `props.basis: proposal`. The graph id still ends in `payment-terms-and-service-suspension`; the label is "Subscription payment terms".)
+
+## Where it sits
+
+Pricing & subscriptions subdomain, Go-to-Market domain, Product Team. (A subdomain says where the responsibility lives; it does not act.) Collecting the payments, stopping and resuming service on non-payment and telling the customer sit in Revenue collection & billing operations (Management Team). The embedded billing integration it works through is run in DevOps.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Pricing steward (`pt:role/pricing-steward`).
+- Contributing: Delivery engineer (`pt:role/delivery-engineer`): "Payment method setup in the embedded billing integration".
+
+## How it is done
+
+Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: card on file or prepayment is a fixed setting applied to each subscription by the billing service.
+
+## Starts when
+
+A subscription order is taken (*Winning a customer*, stage 7, "Activation of the subscription"; *Self-service sign-up to an active subscription*, stage 3, "Taking of the order and payment method").
+
+## Ends when
+
+The subscription is set up to be paid by card on file or by prepayment. From then on, collection and any stopping or resuming of service are central billing's; the team sees the status.
+
+## Exceptions
+
+Settled by a recorded decision ([policy](../policies/subscription-fees-by-card-on-file-or-prepayment.md)):
+
+- A customer asks to pay on credit: no customer credit is set up.
+- Service is to be stopped or resumed for non-payment, or the customer told: not done here. Revenue collection & billing operations does all of it; the Product Team does not act but can see what has happened.
+
+Not settled; each is an open question:
+
+- A customer gives no payment method, or the one given cannot be used.
+- A customer changes its payment method later.
+
+## Rules it depends on
+
+- [Subscription fees are paid by card on file or prepayment; non-payment stops service, and central billing does the stopping](../policies/subscription-fees-by-card-on-file-or-prepayment.md) (Product Team, draft).
+
+## Used by
+
+- `pt:journey/lead-to-signed-contract` (*Winning a customer*), stage 7, "Activation of the subscription".
+- Product Team journey map: *Self-service sign-up to an active subscription*, stage 3; the Customer Experience journey that starts with "Visibility of the stopped-service status" (stage 1).
+- Management journey map: the non-payment journey, stage 3, "Stop of service and in-app notice to the customer", with the gap that this capability sits in the Product Team graph although the stop is done in Revenue collection & billing operations.
+
+## Specification
+
+[`../specifications/payment-terms-and-service-suspension.feature`](../specifications/payment-terms-and-service-suspension.feature)
+
+## Contract
+
+[`../contracts/payment-terms-and-service-suspension.md`](../contracts/payment-terms-and-service-suspension.md) (draft)
+
+## Open questions
+
+1. How this capability and the Management Team's non-payment capabilities divide the work (gap in the Management journey map, stage 3). By decision the team does not act on non-payment; this entry reads the capability as the setting-up of payment terms and the team's view of the status only.
+2. Where the team sees the status: the context-map row lands in Customer support; the graph relates this capability to Customer support and to Customer success & accounts. No row lands in Pricing & subscriptions or Customer success & accounts.
+3. What happens when no usable payment method is given, and whether a subscription can be active without one.
+4. A customer's payment method is financial data and, for a person, personal data. Where it is held (the billing service provider, an external party) and what law and standards apply to taking and keeping it (US federal and the customers' states, which are not listed; then Canada) are not in the RAG. No rule is stated.
+5. The capability's slug no longer matches its label; ids are stable, so only the label changed.

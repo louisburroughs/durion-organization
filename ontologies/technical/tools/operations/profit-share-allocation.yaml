@@ -1,0 +1,206 @@
+# Tool design for the capability "Profit-share allocation" (Technical Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/profit-share-allocation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the mode is human-only. No AI agent may call any operation here.
+# How members share is settled by the members themselves, by consensus; the
+# operations only record that a proposal was prepared and that the team agreed an
+# allocation, so that others can rely on the fact. No operation decides a share,
+# calculates the team's share or pays anybody.
+
+id: "tech:tools/operations/profit-share-allocation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/profit-share-allocation"
+contract: "tech:catalog/contract/profit-share-allocation"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: manual
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+
+operations:
+  - id: "tech:operation/profit-share-allocation/read-allocation-status"
+    purpose: "Read whether, for a period, the team's calculated share has been received, a proposal prepared and an allocation agreed."
+    kind: query
+    when_to_use: >-
+      Use it to see where the team's allocation for a period stands, for example before the team is asked
+      to agree it or before it is passed on for payout.
+    when_not_to_use: >-
+      It gives a fact about the allocation as a whole, never a member's share.
+      It does not say whether anything has been paid; paying sits in Payroll & benefits.
+    inputs:
+      - fact: "The period the share is for"
+        from: "tech:subdomain/team-budget-profit-share-allocation"
+        personal_data: false
+        required: always
+        note: "Open: what a period is."
+    outputs:
+      - fact: "That the calculated share is received, a proposal is prepared, or the allocation is agreed"
+        to: "tech:role/team-budget-steward"
+        personal_data: false
+      - fact: "That the calculated share is received, a proposal is prepared, or the allocation is agreed"
+        to: "tech:role/consensus-facilitator"
+        personal_data: false
+    preconditions: []
+    guarantees: [6]
+    errors:
+      - "tech.not-found.no-profit-share-allocation"
+    permission: "tech:permission/profit-share-allocation/read-allocation-status"
+    callers:
+      roles:
+        - "tech:role/team-budget-steward"
+        - "tech:role/consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/profit-share-allocation/record-allocation-proposal"
+    purpose: "Record the allocation proposal the Team budget steward has prepared for the team's members to weigh."
+    kind: command
+    when_to_use: >-
+      Use it when the team's calculated share for a period has reached the team and a person holding the
+      Team budget steward role has prepared how the share would be allocated among the members.
+    when_not_to_use: >-
+      A recorded proposal is not the team's allocation and is never passed on to be paid.
+      Never by or for an AI agent. It does not calculate or change the team's share.
+    inputs:
+      - fact: "The team's calculated share"
+        from: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+        required: always
+        note: "On Business Support's context-map row 'profit participation'; the Technical Team's map has no matching row (contract open question 6)."
+      - fact: "The period the share is for"
+        from: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+        required: always
+        note: "Open: what a period is."
+      - fact: "Who the team's members are"
+        from: "tech:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: "Open: whom the allocation covers when membership changed within the period (contract open question 4)."
+      - fact: "The allocation proposal"
+        from: "tech:role/team-budget-steward"
+        personal_data: true
+        required: always
+        note: "A member's proposed share; stays in the team's own records."
+      - fact: "The basis for allocating among members"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "None is decided (contract open question 1)."
+    outputs:
+      - fact: "The allocation proposal"
+        to: "tech:subdomain/team-budget-profit-share-allocation"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2, 3, 4, 6]
+    errors:
+      - "tech.not-ready.calculated-share-not-received"
+      - "tech.not-permitted.profit-share-allocation-by-ai-agent"
+      - "tech.declined.outside-profit-share-allocation"
+      - "tech.undecided.profit-share-allocation-basis-not-defined"
+      - "tech.undecided.profit-share-use-not-defined"
+      - "tech.undecided.profit-share-coverage-on-membership-change"
+      - "tech.undecided.allocation-total-against-calculated-share"
+    permission: "tech:permission/profit-share-allocation/record-allocation-proposal"
+    callers:
+      roles:
+        - "tech:role/team-budget-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 3, 4 and 7: the basis for allocating, uses other than the members, coverage when membership changed, and the rule for the arithmetic."
+
+  - id: "tech:operation/profit-share-allocation/record-agreed-allocation"
+    purpose: "Record that the team's members have agreed, by consensus, how the team's share is allocated among them."
+    kind: command
+    when_to_use: >-
+      Use it when the team's members have themselves reached consensus on the allocation for the period.
+      From then on that allocation, and nothing else, is the team's allocation.
+    when_not_to_use: >-
+      Never on a majority, a vote, a tie-breaker or one role's say, and never by or for an AI agent.
+      It does not reach the consensus: that is Consensus decision-making. It pays nothing.
+    inputs:
+      - fact: "The allocation proposal"
+        from: "tech:subdomain/team-budget-profit-share-allocation"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "That the team has reached consensus on the allocation"
+        from: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The agreed allocation"
+        to: "tech:subdomain/team-budget-profit-share-allocation"
+        personal_data: true
+      - fact: "That no allocation is agreed"
+        to: "tech:role/team-budget-steward"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 4, 5, 6]
+    errors:
+      - "tech.not-ready.allocation-proposal-not-prepared"
+      - "tech.not-ready.profit-share-allocation-not-agreed"
+      - "mgmt.declined.consensus-not-reached"
+      - "mgmt.declined.vote-or-tie-breaker"
+      - "mgmt.undecided.personal-stake-in-decision"
+      - "tech.undecided.escalation-procedure-not-defined"
+      - "tech.not-permitted.profit-share-allocation-by-ai-agent"
+    permission: "tech:permission/profit-share-allocation/record-agreed-allocation"
+    callers:
+      roles:
+        - "tech:role/team-budget-steward"
+        - "tech:role/consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 and 8: what follows a failed consensus on the allocation, and how a personal stake that every member has is handled."
+
+  - id: "tech:operation/profit-share-allocation/hand-over-agreed-allocation"
+    purpose: "Pass the team's agreed allocation on to be paid out through payroll."
+    kind: command
+    when_to_use: >-
+      Use it when the team has agreed its allocation by consensus and it is to be paid.
+    when_not_to_use: >-
+      Never for a proposal the team has not agreed. It pays nothing and asks nobody to approve the team's
+      decision. Never by or for an AI agent.
+    inputs:
+      - fact: "The agreed allocation"
+        from: "tech:subdomain/team-budget-profit-share-allocation"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "The agreed allocation, for payout"
+        to: "mgmt:subdomain/payroll-benefits"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [2, 5, 6]
+    errors:
+      - "tech.not-ready.profit-share-allocation-not-agreed"
+      - "tech.undecided.allocation-hand-over-to-payroll-not-defined"
+      - "mgmt.withdrawn.bonus-allocation-withdrawn"
+      - "tech.not-permitted.profit-share-allocation-by-ai-agent"
+    permission: "tech:permission/profit-share-allocation/hand-over-agreed-allocation"
+    callers:
+      roles:
+        - "tech:role/team-budget-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 5: no context-map row and no payout contract carries the Technical Team's allocation to Payroll & benefits; the destination rests on the graph relation and the journey only."
+
+open_questions:
+  - "No event is written: no cross-domain contract carries the calculated share into the team or the agreed allocation to Payroll & benefits (contract open questions 5 and 6)."
+  - "The mode's secondary mode is deterministic ('only the arithmetic is rule-based'), and no rule for the arithmetic is recorded; no check operation is written for it (contract open question 7)."
+  - "The members agree the allocation themselves, but the graph has no role id for a team member as such; callers are the candidate roles only, and they record the members' agreement without deciding it."
+  - "Who within the team may read a member's allocation is not recorded, so no operation reads one (contract open question 9)."

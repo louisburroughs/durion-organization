@@ -1,0 +1,104 @@
+---
+id: pt:catalog/contract/plan-and-subscription-design
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/plan-and-subscription-design
+graph_nodes: [pt:capability/plan-and-subscription-design]
+sources:
+  - pt:catalog/capability/plan-and-subscription-design
+  - pt:catalog/specification/plan-and-subscription-design
+  - pt:catalog/policy/prices-and-plans-within-the-team-pricing-limit
+  - pt:catalog/policy/team-keeps-its-customer-contract-register
+  - pt:catalog/invariant/consensus-not-voting
+  - pt:catalog/contract/customer-contract-register
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Plan and subscription design: capability contract
+
+Promises the team, and Sales & customer contracts which sells the plans, that each of the product's plans states what it includes and the service levels and guarantees it offers, and that a plan is the product's only once the team has agreed it. It states no law. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| What calls for new or revised plans | A new product, a market or cost change, findings or a launch | Pricing steward | no | always |
+| Findings behind the tiers | Usage and customer analysis | Business analytics (Business analyst) | no; findings are about the customer base, not a named person | when available |
+| The service levels promised to each customer | The promised levels in confirmed register entries | Sales & customer contracts (Customer contract register; context map row) | Open: no where the customer is an organization | when customers hold promised levels |
+| The team's agreement | That the team has agreed the plans by consensus | Consensus decisions & escalation (team decision record) | no | for plans to stand |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The drafted plan definitions | Each plan, what it includes and the service levels and guarantees it offers | The team (Consensus decision-making); Pricing steward | no |
+| The product's plans | The plans the team has agreed (Product Team glossary, "Plans and prices") | Sales & customer contracts (context map: "plans & prices"); Pricing & subscriptions (Price setting; Billing service configuration) | no |
+
+## Preconditions
+
+1. New or revised plans are called for (entry, "Starts when"; scenario "A plan states what it includes and the service levels it offers").
+2. Where customers hold promised service levels, their register entries are confirmed (`pt:capability/customer-contract-register`; scenario "Promised service levels are read from the contract register").
+
+## Guarantees
+
+1. Each plan definition states what the plan includes and the service levels and guarantees it offers ("A plan states what it includes and the service levels it offers").
+2. A plan is the product's plan only once the team has agreed it by consensus; a draft is not ("A drafted plan is not the product's plan until the team has agreed it"; "The team agrees its plans").
+3. Promised service levels are read from the contract register; plan design keeps no record of its own of what was promised ("Promised service levels are read from the contract register").
+4. A plan definition is drafted with a person: an AI agent models tiers and drafts, and never defines a plan alone (rests on the candidate mode; no scenario).
+5. Plan design sets no price, promises nothing to a particular customer and changes nothing in the billing service (entry, "Ends when"; no scenario).
+
+## Error behaviour
+
+`pt.not-found.customer-contract-not-in-register`, `pt.not-ready.register-entry-not-confirmed` and `pt.undecided.register-entry-content` exist; `pt.not-ready.prices-and-plans-not-agreed` is defined with the Price setting contract; the other codes are new with this contract.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| The product's plans are asked for, or are to be passed on, and the team has not agreed them | `pt.not-ready.prices-and-plans-not-agreed` | A draft is not given as the product's plans (guarantee 2) | Takes the draft to the team's consensus decision |
+| A plan definition is looked for and none is recorded | `pt.not-found.plan-definition-not-found` | Nothing is returned | Has one drafted |
+| Promised service levels are needed and the register holds no entry | `pt.not-found.customer-contract-not-in-register` | Nothing is assumed about what was promised | Checks with the Account executive |
+| Only a proposed register entry exists | `pt.not-ready.register-entry-not-confirmed` | Nothing is read from a proposed entry | Waits for the Account executive's confirmation |
+| It must be known what a plan definition, a service level or a guarantee must hold | `pt.undecided.plan-definition-content` | Nothing is assumed | Stops and raises the open question (entry, open question 1) |
+| It must be known whether the team can keep a service level a plan offers, or who confirms it | `pt.undecided.plan-service-level-deliverability` | The plan is not recorded as confirmed deliverable | Stops and raises the open question (entry, open question 2) |
+| A plan with subscribers is to be changed or withdrawn | `pt.undecided.plan-change-with-existing-subscribers` | No subscriber is moved on an assumption | Stops and raises the open question (entry, open question 4) |
+
+## Rules enforced
+
+- `pt:catalog/policy/prices-and-plans-within-the-team-pricing-limit` (point 1): the plans are the team's own.
+- `pt:catalog/policy/team-keeps-its-customer-contract-register` (point 3): precondition 2 and guarantee 3.
+- `pt:catalog/invariant/consensus-not-voting`: guarantee 2 (a reading: see entry, open question 3).
+- Guarantee 4 rests on the graph's mode (candidate).
+
+## Related capabilities
+
+Edges to capabilities of `pt:journey/price-and-plan-change`.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Plan and subscription design | parallel_with | Customer contract register (`pt:capability/customer-contract-register`) | Both are stage 2: plan design reads the promised service levels while it designs; the reading is needed only where customers hold promised levels |
+| Customer analysis (`pt:capability/customer-analysis`) | precedes | Plan and subscription design | Evidence is gathered (stage 1) before plans are designed (stage 2); no rule makes findings a condition |
+| Usage analysis (`pt:capability/usage-analysis`) | precedes | Plan and subscription design | As above |
+| Plan and subscription design | precedes | Consensus decision-making (`pt:capability/consensus-decision-making`) | The draft comes before the team's agreement (stages 2 and 5) |
+
+The edge from Price setting (`requires`) is in that capability's contract.
+
+## Links
+
+- Capability entry: [`../capabilities/plan-and-subscription-design.md`](../capabilities/plan-and-subscription-design.md)
+- Specification: [`../specifications/plan-and-subscription-design.feature`](../specifications/plan-and-subscription-design.feature)
+- Rules: [`../policies/prices-and-plans-within-the-team-pricing-limit.md`](../policies/prices-and-plans-within-the-team-pricing-limit.md), [`../policies/team-keeps-its-customer-contract-register.md`](../policies/team-keeps-its-customer-contract-register.md), [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
+- Decisions: Product Team domain map, Decisions from review, "Which Product Team subdomain keeps the record of service levels promised to customers?"
+- Cross-domain contracts it relies on: none. The row from Sales & customer contracts stays inside the Go-to-Market domain.
+
+## Open questions
+
+1. What a plan definition, a service level and a guarantee hold (entry, open question 1).
+2. Who confirms a service level can be kept (entry, open question 2). Needs agreement from `pt-product-development`.
+3. Whether every plan needs the team's consensus (entry, open question 3).
+4. Plans with existing subscribers (entry, open question 4).
+5. Law on what a plan's terms must state; no law is stated (entry, open question 7).

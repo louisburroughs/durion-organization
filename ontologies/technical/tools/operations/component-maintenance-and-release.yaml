@@ -1,0 +1,251 @@
+# Tool design for the capability "Component maintenance and release". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/component-maintenance-and-release, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here embeds, deploys or runs a component in a product, and no
+# operation requires a team to take a release. No vendor or product is named in this file.
+
+id: "tech:tools/operations/component-maintenance-and-release"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/component-maintenance-and-release"
+contract: "tech:catalog/contract/component-maintenance-and-release"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a shared component registry."
+
+operations:
+  - id: "tech:operation/component-maintenance-and-release/propose-component-release"
+    purpose: "Draft a release of a shared component, with the version it is to carry, for the Component maintainer to approve."
+    kind: command
+    when_to_use: >-
+      Use it when a component in the maintained reusable set is to be released for the first time,
+      when a change to it is to be released, or when a corrected release of a faulty component is
+      needed. An AI agent may draft the release. The draft is available to no team until it is
+      approved.
+    when_not_to_use: >-
+      Do not use it to change what a product has embedded: that is the Product Team's own change.
+      Do not use it for something that has not been taken into the maintained reusable set.
+    inputs:
+      - fact: "The component to be released"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: always
+      - fact: "A drafted release"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: always
+      - fact: "That a corrected release is needed"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: conditional
+        note: "When the release corrects a fault found in a released component."
+    outputs:
+      - fact: "The drafted release, awaiting approval"
+        to: "tech:role/component-maintainer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "tech.not-found.component-not-in-reusable-set"
+      - "tech.undecided.component-release-scope"
+      - "tech.undecided.component-versioning-scheme"
+    permission: "tech:permission/component-maintenance-and-release/propose-component-release"
+    callers:
+      roles:
+        - "tech:role/component-maintainer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/component-maintainer"
+      moment: before_effect
+      what_is_approved: "The drafted release, before it is available to any team."
+    open: true
+    open_note: "Whether the standard billing integration and tooling products do not embed are released here, and what a version means, are open (contract open questions 1, 3 and 5)."
+
+  - id: "tech:operation/component-maintenance-and-release/approve-component-release"
+    purpose: "Approve a drafted release, so that it may be made available to Product Teams."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Component maintainer role has read the drafted release and
+      agrees that products may embed it.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves nothing in any product and changes no product. It
+      does not publish the release.
+    inputs:
+      - fact: "A drafted release"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline of the release"
+        from: "tech:role/component-maintainer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The drafted release, awaiting approval"
+        to: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1]
+    errors:
+      - "tech.not-found.component-release-draft-not-found"
+      - "tech.undecided.component-release-checks"
+    permission: "tech:permission/component-maintenance-and-release/approve-component-release"
+    callers:
+      roles:
+        - "tech:role/component-maintainer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/component-maintainer"
+      moment: before_effect
+      what_is_approved: "That the drafted release may be made available."
+    open: true
+    open_note: "What must be checked before a release is approved is open (contract open question 2)."
+
+  - id: "tech:operation/component-maintenance-and-release/decline-component-release"
+    purpose: "Decline a drafted release, so that it is available to no team."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Component maintainer role does not accept the drafted
+      release.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no release already available and changes no
+      product: withdrawing a faulty release sits in Component advisory and withdrawal.
+    inputs:
+      - fact: "A drafted release"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline of the release"
+        from: "tech:role/component-maintainer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That a drafted release is not available"
+        to: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [3, 4]
+    errors:
+      - "tech.not-found.component-release-draft-not-found"
+      - "tech.declined.component-release-not-accepted"
+      - "tech.declined.component-withdrawal-sits-in-advisory-and-withdrawal"
+    permission: "tech:permission/component-maintenance-and-release/decline-component-release"
+    callers:
+      roles:
+        - "tech:role/component-maintainer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/component-maintainer"
+      moment: before_effect
+      what_is_approved: "That the drafted release does not stand."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/component-maintenance-and-release/publish-component-release"
+    purpose: "Make an approved release of a shared component available, under its version, to every Product Team for embedding."
+    kind: command
+    when_to_use: >-
+      Use it once the Component maintainer has approved the release, so that Product Teams can
+      take it.
+    when_not_to_use: >-
+      It embeds, deploys and runs nothing in any product and changes no product by itself. It
+      requires no team to take the release and sets no date by which one must. It warns nobody of a
+      fault and withdraws nothing.
+    inputs:
+      - fact: "A drafted release"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: always
+        note: "An approved release only."
+      - fact: "The approval or the decline of the release"
+        from: "tech:role/component-maintainer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A release of the shared component"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [1, 2, 5, 6, 7, 8]
+    errors:
+      - "tech.not-ready.component-release-not-approved"
+      - "tech.not-found.component-not-in-reusable-set"
+      - "tech.declined.components-are-provided-not-run"
+      - "tech.undecided.component-release-notice-and-uptake"
+    permission: "tech:permission/component-maintenance-and-release/publish-component-release"
+    callers:
+      roles:
+        - "tech:role/component-maintainer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/component-maintainer"
+      moment: before_effect
+      what_is_approved: "The release, before it is available to any Product Team."
+    open: true
+    open_note: "How adopting teams are told of a release, and whether a team must ever take one, are open (contract open question 4)."
+
+  - id: "tech:operation/component-maintenance-and-release/read-component-release"
+    purpose: "Read which releases of a shared component are available, with their versions, and which is the latest."
+    kind: query
+    when_to_use: >-
+      Use it when a product is to embed a shared component, when a team checks whether it embeds
+      the latest release, or when a corrected release is looked for.
+    when_not_to_use: >-
+      It never returns a draft as a release. It says nothing about which release a product runs or
+      which teams adopted the component: the recommendation and adoption register holds adoptions.
+    inputs:
+      - fact: "The component to be released"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: "Which component is asked about. An input fact, not a request to approve. Also asked from within the Technical Team."
+    outputs:
+      - fact: "A release of the shared component"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 2, 3]
+    errors:
+      - "tech.not-found.component-not-in-reusable-set"
+      - "tech.not-found.no-component-release-published"
+    permission: "tech:permission/component-maintenance-and-release/read-component-release"
+    callers:
+      roles:
+        - "tech:role/component-maintainer"
+        - "tech:role/sourcing-analyst"
+        - "pt:role/product-engineer"
+        - "pt:role/delivery-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "tech:event/component-maintenance-and-release/component-release-published"
+    direction: emits
+    fact: "A release of the shared component"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration"
+    counterpart: "pt:subdomain/product-engineering"
+    operation: "tech:operation/component-maintenance-and-release/publish-component-release"
+
+open_questions:
+  - "The cross-domain contract the event refers to still marks its 'Frameworks' row open; the event rests on the context-map row 'frameworks, standard billing integration' it realizes (contract open question 7)."
+  - "Standard billing integration has its own propose, approve, decline and publish operations for the integration; whether a release of the integration also passes through these is open (contract open question 1)."
+  - "No operation withdraws a release or warns adopters: that sits in Component advisory and withdrawal, which has no entry yet. No operation retires a healthy component (contract open question 6)."
+  - "No operation records a release or an adoption in the register: whether a release is itself a recommendation is open."
+  - "The secondary mode is deterministic (pipelines version and build); which steps run by rule alone is not recorded."

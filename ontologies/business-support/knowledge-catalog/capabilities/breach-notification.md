@@ -1,0 +1,109 @@
+---
+id: bss:catalog/capability/breach-notification
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/breach-notification]
+sources:
+  - ontologies/business-support/domain-models/domain-map.md (Data Management & Security, Privacy & data protection)
+  - ontologies/business-support/domain-models/context-map.md (section 1, breach notification triggers and legal requirements; section 3, Data protection authorities; section 4, Management Team, privacy obligations)
+  - ontologies/management/domain-models/domain-map.md (Decisions from review, outside communications during a declared emergency; who leads a government inquiry)
+  - ontologies/business-support/domain-models/journey-map.md (Advising a team when a vendor fails to deliver, stage 2; Notifying a personal data breach)
+  - ontologies/business-support/knowledge-graph/graph.yaml
+  - bss:catalog/policy/privacy-requirements-published-once-for-every-team
+  - bss:catalog/policy/security-incidents-coordinated-below-declared-emergency
+  - mgmt:catalog/policy/outside-communications-in-the-corporations-name
+  - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
+  - mgmt:catalog/policy/compliance-leads-every-government-inquiry
+  - bss:catalog/capability/security-incident-response
+---
+
+# Breach notification
+
+Decides whether a security incident triggers notification duties and prepares the notices to authorities and affected people (graph description, candidate).
+
+This entry is written for one journey: *Advising a team when a vendor fails to deliver* (`bss:journey/vendor-failure-advice`, stage 2, "Escalation of a security or data incident at the vendor"). There a security or data incident at a team's vendor is assessed for notification duties once Security incident response has handed on its facts and scope. The delivery of notices, and the full path in *Notifying a personal data breach* (`bss:journey/personal-data-breach-notification`), are covered only as far as the sources reach; most of that path is open.
+
+This entry states no law. No source in the RAG covers breach notification duties in any jurisdiction (see Evidence).
+
+## Where it sits
+
+Privacy & data protection subdomain, Data Management & Security domain, Business Support Team: "Privacy requirements, data protection impact checks and breach notification" (Business Support domain map). (A subdomain says where the responsibility lives; it does not act.)
+
+The graph relates the capability to Security operations & incident response, "source of breach notification triggers"; to Regulatory & compliance advisory, "advice on legal duties"; to the Management Team's Compliance, "destination of privacy obligations"; and to the Management Team's Brand & corporate communications, "coordination and approval of outside messages when the breach is part of a declared emergency".
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Privacy officer (`bss:role/privacy-officer`).
+- Contributing: Security incident responder (`bss:role/security-incident-responder`), "Incident facts and scope that trigger the notification assessment".
+- Regulatory advisor (`bss:role/regulatory-advisor`): named with Breach notification at stage 2 of `bss:journey/personal-data-breach-notification`, through Legal constraint explanation.
+
+## How it is done
+
+Candidate, from the graph. Mode: AI-assisted. Provider: **third-party**. Reason: "Whether notice duties apply across jurisdictions needs outside legal expertise; a Durion role works closely with it and carries the decision." So the outside expertise assesses, and the Privacy officer decides.
+
+Which outside service this is, and how it is engaged, is not recorded: the context map links External law firms to the Legal domain's subdomains only, not to Privacy & data protection (open question 2).
+
+## Starts when
+
+- In general: "A security incident is found to involve, or possibly involve, personal data" (trigger of `bss:journey/personal-data-breach-notification`, candidate), carried by the context-map row "Security operations & incident response | Privacy & data protection | breach notification triggers".
+- In this journey: Security incident response has handed on the facts and scope of a security or data incident at a team's vendor that involves, or may involve, personal data (stage 2).
+
+## Ends when
+
+- "Every notification duty is assessed and met, or the decision not to notify is recorded with its reasons" (outcome of `bss:journey/personal-data-breach-notification`, candidate).
+- In this journey, as far as the sources settle it: the Privacy officer's decision, with its reasons, is recorded, and where notices are needed they are prepared. How they are approved and delivered is open (open questions 4 and 5).
+
+## Exceptions
+
+Settled by a recorded source:
+
+- **The decision is the Privacy officer's.** The outside expertise assesses whether notice duties apply; a Durion role "carries the decision" (graph mode reason, candidate).
+- **It starts from the incident's facts.** It does not investigate or contain the incident; Security incident response hands on the triggers (context-map row; graph).
+- **A decision not to notify is recorded with its reasons** (journey outcome, candidate).
+- **In a declared emergency**, what Durion says outside is coordinated and approved in the Management Team's Brand & corporate communications, for every outside audience ([Management policy](../../../management/knowledge-catalog/policies/outside-communications-in-the-corporations-name.md), point 3; graph edge).
+
+Not settled; each is an open question:
+
+- Which jurisdictions' duties apply: the US states (and possibly Canadian provinces) whose residents' data Durion holds are not recorded (gap in `bss:journey/personal-data-breach-notification`, stage 2).
+- Who notifies when Durion holds data for a business customer, or when the breach is at Durion's vendor: the contracts decide, and no standard term is recorded (same journey, stage 3 gap).
+- Who approves an outside notice outside a declared emergency (same journey, stage 4 gap).
+- Whether notices to an authority go from Privacy & data protection (context-map external-party row) or through the Management Team's Compliance and its disclosure gate (see Open questions).
+
+## Rules it depends on
+
+- [Privacy requirements are published once, for every team](../policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft). No requirement on breaches is written.
+- [Security incidents are coordinated in Business Support below the level of a declared emergency](../policies/security-incidents-coordinated-below-declared-emergency.md) (Business Support Team, draft; written in this run).
+- [Communications in the corporation's name sit in Brand & corporate communications](../../../management/knowledge-catalog/policies/outside-communications-in-the-corporations-name.md) (Management Team, draft), point 3.
+- [What leaves the company passes the disclosure gate](../../../management/knowledge-catalog/policies/disclosure-gate-for-what-leaves-the-company.md) (Management Team, draft): whether a breach notice is "anything leaving the company" in its sense is not recorded (that policy's own open question).
+- [Compliance leads every government inquiry or audit](../../../management/knowledge-catalog/policies/compliance-leads-every-government-inquiry.md) (Management Team, draft): its open question asks how it fits a privacy inquiry and the Data protection authorities row.
+
+## Used by
+
+- `bss:journey/vendor-failure-advice`, stage 2, "Escalation of a security or data incident at the vendor", beside Security incident response (`bss:capability/security-incident-response`).
+- Also, per the graphs and not covered by this entry: `bss:journey/personal-data-breach-notification` (2 to 5), `bss:journey/security-incident-response` (5), `bss:journey/non-breach-customer-data-loss` (4), `mgmt:journey/cross-team-emergency` (4), `mgmt:journey/lost-or-stolen-device` (3), `mgmt:journey/emergency-communications` (2), `pt:journey/security-incident-product-side` (6).
+
+## Specification
+
+[`../specifications/breach-notification.feature`](../specifications/breach-notification.feature)
+
+## Contract
+
+[`../contracts/breach-notification.md`](../contracts/breach-notification.md) (draft)
+
+## Evidence
+
+Nothing in the Business Support or Management RAG covers breach notification duties. This entry states no law. Needed, as evidence and not stated here: the US federal and state rules on notifying authorities and affected people after a breach of personal data (which depend on the states where the affected people live, not recorded), and in Canada the federal rules for reporting a breach of security safeguards and any provincial rules; and, for a breach at a vendor, what law and contract require of the vendor and of Durion. The RAG holds one Office of the Privacy Commissioner of Canada page on retention and disposal (`ontologies/business-support/rag/manifest.yaml`), which does not cover breach reporting.
+
+## Open questions
+
+1. **Which jurisdictions apply.** The US states (and Canadian provinces) of the people whose data is involved are not recorded, so the duties that apply cannot be listed.
+2. **The outside expertise.** The graph makes the capability third-party, but no context-map row links an outside expert to Privacy & data protection. Whether it is the Legal domain's third-party expert service reached through Regulatory & compliance advisory (row "legal requirements"; graph "advice on legal duties"), or a separate engagement, is not recorded.
+3. **Who notifies for a breach at a vendor.** The vendor, Durion, or Durion's business customer, depending on the contracts; no standard term is recorded. In this journey the team holds the vendor contract.
+4. **Who approves a notice outside a declared emergency.**
+5. **Who delivers notices to authorities.** The Business Support context map has "Data protection authorities | Privacy & data protection | notifications, inquiries | Two-way"; the Management Team has Compliance lead every government inquiry as single point of contact, a disclosure gate in Governance and Compliance for anything leaving the company, and Regulator relationship management at the delivery stage of the breach journey. Which holds for a breach notice is not recorded (reported as a cross-team conflict).
+6. **What reaches the outside expertise about people.** The assessment may need the kinds and numbers of people affected and where they live; whether any person's identity may go to the outside service is not decided (same point as `bss.undecided.personal-data-to-legal-expert-service`).
+7. **What the record of the decision holds**, who may read it and how long it is kept.
+8. **How privacy obligations pass to Compliance** (context-map row "privacy obligations", two-way; graph "destination of privacy obligations"): whether a breach decision is reported to Compliance is not recorded.

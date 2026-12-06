@@ -1,0 +1,170 @@
+# Tool design for the capability "Billing provider management" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/billing-provider-management, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: day-to-day work never changes the contract with the provider, grants
+# no console access and changes no configuration; a person deals with the provider.
+
+id: "mgmt:tools/operations/billing-provider-management"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/billing-provider-management"
+contract: "mgmt:catalog/contract/billing-provider-management"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: the standard billing service."
+
+operations:
+  - id: "mgmt:operation/billing-provider-management/record-provider-matter"
+    purpose: "Record a matter in the billing provider's handling of card payments or sales tax that is to be taken up with the provider."
+    kind: command
+    when_to_use: >-
+      Use it when something in the provider's handling of card payments or sales tax needs
+      taking up, once the signed contract with the provider is held in Procurement. An AI
+      agent may prepare the matter in a session a person is driving.
+    when_not_to_use: >-
+      It puts nothing to the provider. Do not use it for the terms of the contract or the
+      vendor relationship (Procurement), for console access (Workplace technology & support)
+      or for a configuration change (billing service configuration).
+    inputs:
+      - fact: "That the contract is held"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+      - fact: "The matter"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+        required: always
+        note: "Flagged because a matter may concern an individual customer's payment. An input fact, not a request that is approved."
+    outputs:
+      - fact: "That a matter is not handled here"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 3, 4, 6]
+    errors:
+      - "mgmt.not-found.shared-vendor-contract-not-held"
+      - "mgmt.not-ready.provider-matter-not-stated"
+      - "mgmt.not-permitted.provider-contract-matter-sits-in-procurement"
+      - "mgmt.not-permitted.console-access-outside-workplace-technology"
+      - "mgmt.not-permitted.billing-configuration-change-outside-configuration"
+      - "mgmt.undecided.provider-matter-to-procurement-handover"
+    permission: "mgmt:permission/billing-provider-management/record-provider-matter"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who else may state a matter, and how a vendor performance matter reaches Procurement, are open (contract open questions 1 and 5)."
+
+  - id: "mgmt:operation/billing-provider-management/request-provider-action"
+    purpose: "Put a recorded matter to the billing provider."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the accountable role takes a recorded matter up with the
+      provider.
+    when_not_to_use: >-
+      Not without a person present: the working relationship is held by a person. It changes
+      no contract and no configuration, and shares no customer data on an assumption.
+    inputs:
+      - fact: "The matter"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The matter as raised"
+        to: "external party: billing service provider"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 3, 7]
+    errors:
+      - "mgmt.not-found.shared-vendor-contract-not-held"
+      - "mgmt.not-found.provider-matter-not-found"
+      - "mgmt.undecided.customer-data-shared-with-billing-provider"
+    permission: "mgmt:permission/billing-provider-management/request-provider-action"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What customer data may be shared with the provider is open (contract open question 6)."
+
+  - id: "mgmt:operation/billing-provider-management/record-provider-outcome"
+    purpose: "Record what became of a matter once the billing provider has answered, and make the provider's sales tax handling available for review."
+    kind: command
+    when_to_use: >-
+      Use it when the provider has answered a matter that was raised with it.
+    when_not_to_use: >-
+      Do not use it before the provider has answered. It prepares and files no tax return
+      and records nothing in the books.
+    inputs:
+      - fact: "The provider's answer"
+        from: "external party: billing service provider"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The outcome of the matter"
+        to: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+      - fact: "The provider's sales tax handling, for review"
+        to: "mgmt:role/financial-controller"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2, 5]
+    errors:
+      - "mgmt.provider-unavailable.billing-provider-not-answered"
+      - "mgmt.not-found.provider-matter-not-found"
+      - "mgmt.undecided.sales-tax-work-division-with-oversight"
+    permission: "mgmt:permission/billing-provider-management/record-provider-outcome"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What is kept about an outcome, and what the sales tax review needs, are open (contract open questions 2 and 3)."
+
+  - id: "mgmt:operation/billing-provider-management/read-provider-matter"
+    purpose: "Read a matter raised with the billing provider and what became of it."
+    kind: query
+    when_to_use: >-
+      Use it to see whether a matter has been raised with the provider, is awaiting an
+      answer or has an outcome.
+    when_not_to_use: >-
+      It changes nothing. It returns neither the contract with the provider nor the
+      configuration of the billing service.
+    inputs:
+      - fact: "The matter"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The outcome of the matter"
+        to: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "mgmt.not-found.provider-matter-not-found"
+    permission: "mgmt:permission/billing-provider-management/read-provider-matter"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No event is defined: no cross-domain contract carries a hand-over from this capability; the hand-over to Procurement has no context-map row."
+  - "The graph gives AI the monitoring of the provider's service; no operation monitors, because what is monitored and against which service levels is not recorded."
+  - "The personal-data flags are set where a matter may concern an individual customer's payment; Data Management & Security has not reviewed them."

@@ -1,0 +1,112 @@
+---
+id: mgmt:catalog/contract/period-close
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/period-close
+graph_nodes: [mgmt:capability/period-close]
+sources:
+  - mgmt:catalog/capability/period-close
+  - mgmt:catalog/specification/period-close
+  - mgmt:catalog/policy/books-kept-per-team-and-consolidated
+  - mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support
+  - mgmt:catalog/contract/team-and-consolidated-bookkeeping
+  - mgmt:catalog/contract/funding-envelope-accounting
+  - mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-team-books-and-actuals
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/knowledge-graph/graph.yaml
+---
+
+# Period close: capability contract
+
+Promises everyone who plans or reports from the books that a period counts as closed, and its actuals as final, only once a role holder has approved the close, and that the actuals of a closed period are not changed afterwards. Closing decides nothing for a team. Written for `mgmt:journey/product-financial-wind-down`, stage 5. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| That the period has ended | Which financial period is to be closed. Open: what a period is (entry, open question 1) | Accounting & financial reporting | no | always |
+| The period's books | The per-team and consolidated books for the period (bookkeeping contract) | Accounting & financial reporting | no for the close; the entries follow the bookkeeping contract | always |
+| The cut-offs and reconciliations for the period | That billing and collection data, payables, expenses and card spend are cut off, and bank and cash are reconciled (graph, contributing roles) | Billing operations specialist; Payables specialist; Treasurer (same domain). Open: whether each is confirmed, and what else must be complete (entry, open question 2) | no | Open |
+| The approval or the decline of a proposed close | A role holder's decision on the close | Financial controller (candidate role). Open: who may approve (entry, open question 7) | no | always, before a period is closed |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The proposed close, awaiting approval | The period's books with reconciliations and accruals run, ready for a role holder | Financial controller | no |
+| That the period is closed | That the period's per-team and consolidated books are closed and final (Management glossary, "Closed period") | Accounting & financial reporting; subdomains of Finance & Investor Relations that rely on closed actuals | no |
+| Actuals | The period's actuals, final (context map, Accounting & financial reporting to Capital planning: "Actuals") | Capital planning (same domain). To Business Support they travel as team books and actuals, under that cross-domain contract | no |
+
+## Preconditions
+
+1. The period has ended ("A period is closed once a role holder has approved the close", first Given).
+2. For a period to be closed: a close has been proposed for it (same scenario, second Given).
+3. For a period to be closed: a role holder has approved the proposed close (same scenario, When; rests on the capability's candidate mode).
+
+## Guarantees
+
+1. A period's per-team and consolidated books are closed, and its actuals final, only once a role holder has approved the close ("A period is closed once a role holder has approved the close").
+2. A proposed close that no role holder has approved leaves the period open; its actuals are not given as final ("A proposed close that is not approved leaves the period open").
+3. A declined close does not stand; the period stays open and the close can be proposed again ("A declined close does not stand").
+4. The actuals of a closed period are not changed by an item that arrives afterwards ("The actuals of a closed period are not changed").
+5. Closing approves or refuses no spending of a team and changes no budget ("Closing the books decides nothing for a team").
+6. No team's accounts are closed for good, and no profit participation is settled, on an assumption when a product ends: neither is defined (entry, open questions 3 and 4; no scenario).
+7. No closed period is reopened here: whether one can be is not recorded (entry, open question 6; no scenario).
+
+## Error behaviour
+
+Codes marked *new* are proposed in this run's notes and are not in `errors.md` yet. No scenario covers the `undecided` and `not-found` ones.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A close is to be proposed for a period that has not ended | `mgmt.not-ready.period-not-ended` (*new*) | Nothing is proposed | Waits for the period to end |
+| It must be settled what a period is, or by when it is closed | `mgmt.undecided.financial-period-not-defined` (*new*) | Nothing is assumed about the period | Stops and raises the open question (entry, open question 1) |
+| It must be settled what must be complete before a close is proposed, and a cut-off or reconciliation is missing | `mgmt.undecided.close-readiness-not-defined` (*new*) | The period stays open | Stops and raises the open question (entry, open question 2) |
+| A period is to be closed, or its actuals are asked for as final, and no role holder has approved the close | `mgmt.not-ready.period-not-closed` | The period is not treated as closed (guarantee 2) | Waits for the period close, or takes the proposed close to approval |
+| The role holder declines a proposed close | `mgmt.declined.period-close-not-accepted` (*new*) | The period stays open (guarantee 3) | Completes what is missing and proposes the close again |
+| A close is asked about, approved or declined and none has been proposed for the period | `mgmt.not-found.period-close-not-found` (*new*) | Nothing is changed | Checks the period |
+| An item arrives that belongs to a closed period | `mgmt.undecided.entry-for-closed-period` | The closed period's actuals are unchanged (guarantee 4) | Stops and raises the open question (entry, open question 6) |
+| A closed period is to be reopened | `mgmt.undecided.reopening-a-closed-period` (*new*) | The period stays closed (guarantee 7) | Stops and raises the open question (entry, open question 6) |
+| A team's accounts are to be closed for good because its product is retired, sold or spun off | `mgmt.undecided.team-accounts-closing-at-wind-down` (*new*) | The accounts stay as they are (guarantee 6) | Stops and raises the open question (entry, open question 4) |
+| Profit participation is to be settled for a product that ends mid-period | `mgmt.undecided.profit-participation-for-a-product-ending-mid-period` (*new*) | Nothing is settled on an assumed rule (guarantee 6) | Stops and raises the open question (entry, open question 3; journey gap, stage 5) |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/books-kept-per-team-and-consolidated`: guarantee 1 (per-team and consolidated books) and guarantee 5 (point 5).
+- Management glossary, "Closed period" and "Actuals" (final once the period is closed): guarantees 1 and 4.
+- `mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support`: guarantee 6 (no rule covers a product that ends mid-period, so nothing is settled).
+- The capability's candidate mode (graph: "a role holder must approve the close because it makes the figures final"): precondition 3, guarantees 1 to 3. A candidate, not a rule.
+
+## Related capabilities
+
+Edges to other capabilities of the journey *Financial wind-down of a retired, sold or transferred product* (`mgmt:journey/product-financial-wind-down`).
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Period close | parallel_with | Profit participation calculation (`bss:capability/profit-participation-calculation`) | Both are in stage 5. Whether the calculation may rest on a period that is not closed is open in that contract, so neither `requires` nor `precedes` is reported |
+| Period close | precedes | Capital allocation (`mgmt:capability/capital-allocation`) | Order only: stage 5 before stage 6. The context map carries actuals to Capital planning; no contract there states the close as a precondition of releasing an envelope |
+| Period close | precedes | Cash flow and treasury management (`mgmt:capability/cash-flow-and-treasury-management`) | Order only: stage 5 before stage 6 |
+
+The edges from fixed-asset accounting, provision and liability accounting and refund and credit issuance to this capability (`precedes`) are reported from their contracts.
+
+## Links
+
+- Capability entry: [`../capabilities/period-close.md`](../capabilities/period-close.md)
+- Specification: [`../specifications/period-close.feature`](../specifications/period-close.feature)
+- Rules: [`../policies/books-kept-per-team-and-consolidated.md`](../policies/books-kept-per-team-and-consolidated.md), [`../policies/profit-participation-rules-set-by-management-applied-by-business-support.md`](../policies/profit-participation-rules-set-by-management-applied-by-business-support.md)
+- Decisions: Management domain map, Responsibilities confirmed in review ("The books: per-team and consolidated accounts, the period close and financial statements").
+- Cross-domain contracts it relies on: [`accounting-financial-reporting-to-product-economics-profit-participation-team-books-and-actuals`](accounting-financial-reporting-to-product-economics-profit-participation-team-books-and-actuals.md) (closed actuals reach Business Support under it).
+
+## Open questions
+
+1. What a period is and by when it is closed (entry, open question 1).
+2. What must be complete before a close is proposed (entry, open question 2). The third input is open for that reason, and no precondition states it.
+3. Profit participation for a product that ends mid-period, and the closing of a team's accounts for good (entry, open questions 3 and 4). Guarantee 6 holds until they are decided.
+4. Reopening a closed period, and where an item for a closed period goes (entry, open question 6).
+5. Who approves a close (entry, open question 7).
+6. What announces that a period is closed (entry, open question 8): the output "That the period is closed" has no row of its own.

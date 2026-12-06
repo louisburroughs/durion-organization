@@ -1,0 +1,196 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/team-failure-determination"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/team-failure-determination"
+contract: "mgmt:catalog/contract/team-failure-determination"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a portfolio and workforce planning workspace Durion builds."
+
+operations:
+  - id: "mgmt:operation/team-failure-determination/check-signals"
+    purpose: "Compare a product's results and risk signals with what is monitored, and say whether they suggest its team is failing."
+    kind: query
+    when_to_use: >-
+      Use it to watch product results and risk signals by rule and to bring a product to the
+      attention of the people who determine.
+    when_not_to_use: >-
+      It determines nothing and records nothing. A result that suggests failure is not a
+      determination, and it never rests on a fact about a named member.
+    inputs:
+      - fact: "The product's results"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From the product's Product Team (context-map row 'product results back')."
+      - fact: "Risk signals"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+      - fact: "The criteria for failing"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: not defined (contract open question 1)."
+    outputs:
+      - fact: "The signals put before the people who determine"
+        to: "mgmt:role/portfolio-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "mgmt.not-ready.product-results-missing"
+      - "mgmt.undecided.failing-criteria-not-defined"
+      - "mgmt.undecided.failure-of-team-other-than-product-team"
+    permission: "mgmt:permission/team-failure-determination/check-signals"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+        - "mgmt:role/enterprise-risk-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Which signals are monitored and against what is not recorded: the criteria for failing are not defined."
+
+  - id: "mgmt:operation/team-failure-determination/propose-determination"
+    purpose: "Prepare, for the people who determine, the case for and against a team being failing."
+    kind: command
+    when_to_use: >-
+      Use it when results or signals suggest a Product Team is failing and the people who
+      determine need the results and signals set out.
+    when_not_to_use: >-
+      Do not use it to record a determination or to choose a response. It never judges a
+      named member.
+    inputs:
+      - fact: "The product's results"
+        from: "open"
+        personal_data: false
+        required: always
+      - fact: "Risk signals"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The signals put before the people who determine"
+        to: "mgmt:role/portfolio-steward"
+        personal_data: false
+      - fact: "The signals put before the people who determine"
+        to: "mgmt:role/chief-executive-officer"
+        personal_data: false
+      - fact: "The signals put before the people who determine"
+        to: "mgmt:role/chief-technology-officer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3, 6]
+    errors:
+      - "mgmt.not-ready.product-results-missing"
+      - "mgmt.undecided.failing-criteria-not-defined"
+      - "mgmt.undecided.team-hearing-before-determination"
+      - "mgmt.not-permitted.team-failure-determination-reserved-to-management-team"
+    permission: "mgmt:permission/team-failure-determination/propose-determination"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the team is heard before the determination is open (contract error behaviour; entry, open question 3)."
+
+  - id: "mgmt:operation/team-failure-determination/record-determination"
+    purpose: "Record the determination people of the Management Team have made: the team is failing, or it is not."
+    kind: command
+    when_to_use: >-
+      Use it when the determination has been made by people and is to be recorded with what
+      it rests on.
+    when_not_to_use: >-
+      Never called by an AI agent, never on a team's own declaration and never from signals
+      alone. It ends nobody's employment and chooses no response.
+    inputs:
+      - fact: "The determination made"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Open: how the determination is reached and by whom (contract open question 1)."
+      - fact: "The product's results"
+        from: "open"
+        personal_data: false
+        required: always
+      - fact: "Risk signals"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The recorded determination"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+      - fact: "The product and delivery risk"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5, 6]
+    errors:
+      - "mgmt.not-ready.team-failure-determination-not-made"
+      - "mgmt.not-permitted.team-failure-determination-reserved-to-management-team"
+      - "mgmt.undecided.team-failure-decision-authority"
+      - "mgmt.undecided.failure-determination-as-termination-referral"
+      - "mgmt.undecided.failure-of-team-other-than-product-team"
+    permission: "mgmt:permission/team-failure-determination/record-determination"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "How the determination is reached, what the team is told and whether it refers a termination case are open (contract open questions 1 to 3)."
+
+  - id: "mgmt:operation/team-failure-determination/read-determination"
+    purpose: "Read the recorded determination for a Product Team and what it rests on."
+    kind: query
+    when_to_use: >-
+      Use it to learn whether a determination is recorded for a team before choosing a
+      response or assessing the risk.
+    when_not_to_use: >-
+      Do not read the absence of a determination as a finding that the team is not failing.
+      It is not a record about any member.
+    inputs: []
+    outputs:
+      - fact: "The recorded determination"
+        to: "open"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 4]
+    errors:
+      - "mgmt.not-found.team-failure-determination-not-found"
+    permission: "mgmt:permission/team-failure-determination/read-determination"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/enterprise-risk-officer"
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether Employment & separation reads a determination for a termination case, and which Product Team roles may read their own team's, is open (contract open questions 2 and 3)."
+
+events:
+  - id: "mgmt:event/team-failure-determination/product-and-delivery-risk-passed"
+    direction: emits
+    fact: "The product and delivery risk"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/product-portfolio-management-to-enterprise-risk-product-and-delivery-risk"
+    counterpart: "mgmt:subdomain/enterprise-risk"
+    operation: "mgmt:operation/team-failure-determination/record-determination"
+
+open_questions:
+  - "No event tells the Product Team: the row 'decisions on new ventures, succession and failure' has a cross-domain contract for the venture decision only."
+  - "No operation refers a termination case: whether a determination of failing does so is open, and no context-map row reaches Employment & separation."
+  - "No operation hears the team: the hearing is a proposal in the journey, with no capability."
+  - "check-signals follows the graph's secondary mode (deterministic); the criteria it would apply are not defined."

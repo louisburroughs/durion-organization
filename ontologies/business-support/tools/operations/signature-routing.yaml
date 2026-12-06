@@ -1,0 +1,233 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/signature-routing.
+
+id: "bss:tools/operations/signature-routing"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/signature-routing"
+contract: "bss:catalog/contract/signature-routing"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a corporate records and signing application."
+
+operations:
+  - id: "bss:operation/signature-routing/check-contract-against-signature-limit"
+    purpose: "Tell whether a final contract is within the published delegated signature limit or above it."
+    kind: query
+    when_to_use: >-
+      Use it when a final contract has been prepared for signature and its value and type
+      are stated, to learn which way it goes.
+    when_not_to_use: >-
+      It gives no legal advice and no view of the deal, and it changes nothing. It never
+      assumes a limit: where no value is published it gives no result.
+    inputs:
+      - fact: "The contract's value and type"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Who states them, and what they are, is open (contract open question 4)."
+      - fact: "The delegated signature limit"
+        from: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+        required: always
+        note: "As published in the service catalog; it has no value yet."
+    outputs:
+      - fact: "The routing result"
+        to: "bss:role/delegated-contract-signatory"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [3, 5]
+    errors:
+      - "bss.undecided.delegated-limit-values"
+      - "bss.not-ready.contract-not-ready-for-signature-routing"
+      - "bss.undecided.signature-limit-for-contract-change-or-ending"
+    permission: "bss:permission/signature-routing/check-contract-against-signature-limit"
+    callers:
+      roles:
+        - "bss:role/delegated-contract-signatory"
+        - "bss:role/contract-counsel"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "The limit has no value and its measure is not defined, so there is nothing to check against yet (contract open question 4)."
+
+  - id: "bss:operation/signature-routing/record-routing-result"
+    purpose: "Record the result of the check for a final contract and tell the team that asked."
+    kind: command
+    when_to_use: >-
+      Use it once the check has given a result, so that the team that asked and the
+      Contract counsel can rely on it.
+    when_not_to_use: >-
+      Do not use it to sign, or to record that a contract is signed. For a contract within
+      the limit it says only that the contract is signed under the delegated authority;
+      who signs is open.
+    inputs:
+      - fact: "The final contract"
+        from: "bss:role/contract-counsel"
+        personal_data: true
+        required: always
+        note: "Personal data where the counterparty or a named signatory is a person."
+      - fact: "The routing result"
+        from: "bss:subdomain/contract-support"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The routing result"
+        to: "open"
+        personal_data: false
+      - fact: "The record of the routing"
+        to: "bss:subdomain/contract-support"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 3, 4]
+    errors:
+      - "bss.undecided.delegated-limit-values"
+      - "bss.undecided.delegated-signature-authority-holder"
+      - "bss.undecided.contract-support-handover-message"
+      - "bss.not-permitted.signing-outside-signature-authority"
+    permission: "bss:permission/signature-routing/record-routing-result"
+    callers:
+      roles:
+        - "bss:role/delegated-contract-signatory"
+        - "bss:role/contract-counsel"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "The result goes to the team that asked; for requesters with no context-map row the hand-over is open, and so is who signs within the limit (contract open questions 1 and 3)."
+
+  - id: "bss:operation/signature-routing/hand-over-contract-for-management-signature"
+    purpose: "Send a final contract found above the delegated signature limit to the Management Team's Governance for signature."
+    kind: command
+    when_to_use: >-
+      Use it when the recorded result says the contract is above the limit.
+    when_not_to_use: >-
+      Do not use it for a contract within the limit. It signs nothing and binds nobody,
+      and it does not choose who signs: that is Governance's.
+    inputs:
+      - fact: "The final contract"
+        from: "bss:subdomain/contract-support"
+        personal_data: true
+        required: always
+      - fact: "The routing result"
+        from: "bss:subdomain/contract-support"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The contract for signature"
+        to: "mgmt:subdomain/governance"
+        personal_data: true
+      - fact: "The record of the routing"
+        to: "bss:subdomain/contract-support"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 4]
+    errors:
+      - "bss.declined.within-limit-contract-not-sent-for-management-signature"
+      - "bss.not-found.no-signature-routing-result"
+      - "bss.undecided.delegated-limit-values"
+      - "bss.not-permitted.signing-outside-signature-authority"
+    permission: "bss:permission/signature-routing/hand-over-contract-for-management-signature"
+    callers:
+      roles:
+        - "bss:role/delegated-contract-signatory"
+        - "bss:role/contract-counsel"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a customer contract goes this way or by the Product Team's own row to Governance is open (contract open question 2)."
+
+  - id: "bss:operation/signature-routing/record-signature-outcome"
+    purpose: "Record what came back from Governance for a contract that was sent on, signed or returned with reasons, and tell the team that asked."
+    kind: command
+    when_to_use: >-
+      Use it when Governance has made its signature decision known for a contract this
+      capability sent on.
+    when_not_to_use: >-
+      Do not use it to record who signed: that stays in Governance. Do not use it for a
+      contract signed under the delegated authority.
+    inputs:
+      - fact: "The signature decision"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+        note: "Signed or returned with reasons only; the identity of the signatory is not taken in."
+    outputs:
+      - fact: "The signature outcome"
+        to: "open"
+        personal_data: false
+      - fact: "The record of the routing"
+        to: "bss:subdomain/contract-support"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [6]
+    errors:
+      - "bss.not-found.no-signature-routing-result"
+      - "bss.undecided.contract-support-handover-message"
+    permission: "bss:permission/signature-routing/record-signature-outcome"
+    callers:
+      roles:
+        - "bss:role/delegated-contract-signatory"
+        - "bss:role/contract-counsel"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row names anything coming back from Governance, and what a team may do with a return with reasons is open (cross-domain contract open question 2; entry open question 6)."
+
+  - id: "bss:operation/signature-routing/read-routing-result"
+    purpose: "Read the recorded routing result, and the signature outcome where there is one, for a contract."
+    kind: query
+    when_to_use: >-
+      Use it when the team that asked, the Contract counsel or the Delegated contract
+      signatory needs to know which way a contract went.
+    when_not_to_use: >-
+      What it returns is never proof of signature and never the signed contract.
+    inputs:
+      - fact: "The final contract"
+        from: "bss:subdomain/contract-support"
+        personal_data: false
+        required: always
+        note: "Which contract is meant; the contract itself is not returned."
+    outputs:
+      - fact: "The routing result"
+        to: "open"
+        personal_data: false
+      - fact: "The signature outcome"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3, 4]
+    errors:
+      - "bss.not-found.no-signature-routing-result"
+    permission: "bss:permission/signature-routing/read-routing-result"
+    callers:
+      roles:
+        - "bss:role/delegated-contract-signatory"
+        - "bss:role/contract-counsel"
+        - "pt:role/account-executive"
+        - "pt:role/team-purchasing-coordinator"
+        - "mgmt:role/corporate-buyer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which roles of the requesting teams may read a result is not designed beyond the three the journey names (contract open question 3)."
+
+events:
+  - id: "bss:event/signature-routing/contract-above-delegated-limit"
+    direction: emits
+    fact: "The contract for signature"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/contract-support-to-governance-contracts-above-delegated-limits"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "bss:operation/signature-routing/hand-over-contract-for-management-signature"
+
+open_questions:
+  - "No operation signs a contract within the limit: where the delegated authority sits is open (contract open question 1). If it sits here, a human-only signing operation is missing."
+  - "The delegated signature limit has no value and no measure, so the check has nothing to run against."
+  - "Whether renewals, amendments and endings are tested against the same limits is open; five journeys of those kinds use this capability."
+  - "The signature decision coming back from Governance is an input fact here; no context-map row or cross-domain contract carries it."
+  - "Facts are marked personal data because a final contract may name a person; to be reviewed by Data Management & Security."

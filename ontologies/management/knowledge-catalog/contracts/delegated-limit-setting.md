@@ -1,0 +1,103 @@
+---
+id: mgmt:catalog/contract/delegated-limit-setting
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/delegated-limit-setting
+graph_nodes: [mgmt:capability/delegated-limit-setting]
+sources:
+  - mgmt:catalog/capability/delegated-limit-setting
+  - mgmt:catalog/specification/delegated-limit-setting
+  - mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
+  - bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
+  - bss:catalog/contract/delegated-limits-publication
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+---
+
+# Delegated limit setting: capability contract
+
+Promises every team that a delegated limit in force is one the Management Team decided, and never a draft; promises Business Support that the limit it publishes reaches it as it was set; and promises a team that setting a limit approves nothing the team decides within it. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources. No limit has a value yet.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| A ground for setting or revising a limit | That limits are first needed, are due for review, or that a team or Finance shows a limit no longer fits | Governance (journey trigger; candidate); a team, as a request. Open: no context-map row carries a team's request | no | when a limit is set or revised |
+| Evidence on the current limits | Spend against budgets, and what teams were advised on pricing and buying; in aggregate, never about a person | Payables; Business Support's Pricing, budgeting & expense advisory (journey stage 1; candidates). Open: no context-map row carries either to Governance | no | Open: whether a limit may be drafted without it |
+| Risk and capital input | The risk a candidate limit carries and what the capital position allows | Enterprise risk (context-map row "Risk appetite reporting"); Capital planning. Open: no row from Capital planning to Governance | no | Open: as above |
+| A drafted limit | A draft; never the limit | Governance rules steward (graph; candidate) | no | always |
+| The decision on the drafted limit | That the Management Team has decided it. Open: whether the board must approve (entry, open question 2) | The Management Team's consensus decision (journey stage 4; candidate) | no | before a limit is in force |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The delegated limits in force | The limits for outside buying, delegated contract signature and team pricing, as set | Service catalog & service levels, Business Support (context-map row; [cross-domain contract](governance-to-service-catalog-service-levels-delegated-limits.md)). Open: Product Teams directly (entry, open question 4) | no |
+| The decided limits, for documentation | The text to document as an operating rule | Operating procedure documentation (Governance; journey stage 6) | no |
+
+## Preconditions
+
+1. For a limit to be in force: the Management Team has decided it ("A decided limit is in force and is passed on for publication as it was set"). Open: by whom exactly, and whether the board must approve.
+2. For a limit to be read: one is in force ("A drafted limit that is not decided is not a limit"). Open: none has a value yet.
+
+## Guarantees
+
+1. A delegated limit in force is the limit as the Management Team decided it ("A decided limit is in force and is passed on for publication as it was set").
+2. A decided limit is passed to Service catalog & service levels as it was set (same scenario; context-map row).
+3. A draft is never given as the limit, and nothing undecided is passed on for publication ("A drafted limit that is not decided is not a limit").
+4. No separate limit is set for service credits and refunds; they fall under the team pricing limit ("No separate limit is set for service credits and refunds").
+5. Setting a limit approves no price, purchase or contract: what a team decides within a limit is the team's own decision ("Setting a limit decides nothing a team decides within it").
+6. Setting a limit publishes nothing: publication sits in Business Support's service catalog (Business Support policy, point 2). No scenario.
+
+## Error behaviour
+
+Codes are defined in the Management Team's [`errors.md`](errors.md); all are new with this contract.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A drafted limit is to be put in force or passed on and the Management Team has not decided it | `mgmt.not-ready.delegated-limit-not-decided` | The limits in force stand; nothing is passed on (guarantee 3) | Takes the draft to the decision |
+| A limit is asked for and none is in force | `mgmt.not-found.delegated-limit-not-set` | No draft and no assumed value is given in its place | Stops; no limit is assumed. The values are not yet defined (entry, open question 1) |
+| A separate limit for service credits and refunds is asked for | `mgmt.declined.no-separate-limit-for-credits-and-refunds` | None is set (guarantee 4) | Uses the team pricing limit |
+| No rule says who decides a limit, or whether the board must approve it | `mgmt.undecided.delegated-limit-decision-authority` | No limit comes into force on an assumed authority | Stops and raises the open question (entry, open question 2) |
+| A limit of a kind the domain map does not name is asked for (for example a "spending" limit) | `mgmt.undecided.delegated-limit-kind-not-named` | Nothing is set | Stops and raises the open question (entry, open question 3) |
+| A limit is changed and a commitment made under the earlier limit is still running | `mgmt.undecided.delegated-limit-change-effect` | Open | Stops and raises the open question (entry, open question 6) |
+
+## Rules enforced
+
+- `bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog`: point 1 (precondition 1, guarantee 1), point 2 (guarantees 2 and 6), point 3 (guarantee 4).
+- `mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance`, point 3: the delegated signature limit is one of the limits set here.
+- Product Team context map, design principle 4, and operating model, decision rights (not catalog entries): guarantee 5.
+- No external constraint is enforced: no law on delegated authority is in the RAG.
+
+## Related capabilities
+
+Edges inside `mgmt:journey/delegated-limit-setting`.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Risk assessment and treatment (`mgmt:capability/risk-assessment-and-treatment`) | precedes | Delegated limit setting | Stage 2 comes before stage 3; no source makes the input a precondition |
+| Capital allocation (`mgmt:capability/capital-allocation`) | precedes | Delegated limit setting | The same |
+| Delegated limit setting | parallel_with | Reserved authority definition (`mgmt:capability/reserved-authority-definition`) | Both are in stage 3, "Drafting of the limits"; no source gives an order |
+| Delegated limit setting | precedes | Consensus decision-making (`mgmt:capability/consensus-decision-making`) | The limit is drafted (stage 3) before the decision (stage 4) |
+| Delegated limits publication (`bss:capability/delegated-limits-publication`) | requires | Delegated limit setting | That contract's precondition 1: the Management Team has set the limit to be published |
+| Operating procedure documentation (`mgmt:capability/operating-procedure-documentation`) | requires | Delegated limit setting | That contract's precondition 1: the decided text comes from the capability that set the rule (stage 6) |
+
+## Links
+
+- Capability entry: [`../capabilities/delegated-limit-setting.md`](../capabilities/delegated-limit-setting.md)
+- Specification: [`../specifications/delegated-limit-setting.feature`](../specifications/delegated-limit-setting.feature)
+- Rules: [`../policies/contracts-above-delegated-limits-signed-in-governance.md`](../policies/contracts-above-delegated-limits-signed-in-governance.md); [Business Support policy](../../../business-support/knowledge-catalog/policies/delegated-limits-set-by-the-management-team-published-in-the-service-catalog.md)
+- Decisions: Management domain map, "Responsibilities confirmed in review" (setting limits, Governance); Decisions from review, "Is there a separate delegated limit for service credits and refunds?".
+- Cross-domain contracts it relies on: [`governance-to-service-catalog-service-levels-delegated-limits`](governance-to-service-catalog-service-levels-delegated-limits.md) (draft, written with this contract).
+
+## Open questions
+
+1. Who decides a limit and whether the board must approve (entry, open question 2). Precondition 1 cannot be tested until then.
+2. No limit has a value, so precondition 2 cannot yet be met.
+3. Whether the limits also go to Product Teams directly, and whether a "spending" limit exists (entry, open questions 3 and 4). No cross-domain contract was written for the Product Teams row for that reason.
+4. The evidence inputs have no context-map rows, apart from Enterprise risk's "Risk appetite reporting".
+5. Guarantee 6 has no scenario.

@@ -1,0 +1,190 @@
+# Tool design for the capability "Billing service configuration" (Product Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/billing-service-configuration, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: nothing changes in billing until the Pricing steward approves;
+# only what the team agreed is set up. The split with the Management Team's
+# capability of the same name is not drawn.
+
+id: "pt:tools/operations/billing-service-configuration"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/billing-service-configuration"
+contract: "pt:catalog/contract/billing-service-configuration"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: the standard billing service."
+
+operations:
+  - id: "pt:operation/billing-service-configuration/propose-billing-setup"
+    purpose: "Prepare the setup of the team's agreed plans and prices in the billing service, showing what would change."
+    kind: command
+    when_to_use: >-
+      Use it when the team has agreed new or revised plans or prices, or the setup has drifted from what was agreed.
+    when_not_to_use: >-
+      Never use it for a price or plan the team has not agreed.
+      What it prepares is a proposal: the billing service is unchanged until it is approved.
+    inputs:
+      - fact: "The product's plans"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: always
+      - fact: "The product's prices"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: always
+      - fact: "The setup as it stands"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The proposed setup"
+        to: "pt:role/pricing-steward"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 4]
+    errors:
+      - "pt.not-ready.prices-and-plans-not-agreed"
+      - "pt.not-permitted.billing-setup-sets-no-prices"
+      - "pt.undecided.billing-configuration-split-with-central-billing"
+      - "pt.undecided.revised-price-for-existing-subscribers"
+      - "pt.provider-unavailable.billing-service-not-reachable"
+    permission: "pt:permission/billing-service-configuration/propose-billing-setup"
+    callers:
+      roles:
+        - "pt:role/pricing-steward"
+        - "pt:role/delivery-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/pricing-steward"
+      moment: before_effect
+      what_is_approved: "That the proposed setup states the plans and prices the team agreed."
+    open: true
+    open_note: "Which parts of the setup are the team's is open (contract open question 1), as is the effect on existing subscribers (open question 3)."
+
+  - id: "pt:operation/billing-service-configuration/approve-billing-setup"
+    purpose: "Approve a proposed setup so that it takes effect in the billing service."
+    kind: command
+    when_to_use: >-
+      Use it when the Pricing steward has checked the proposed setup against what the team agreed and it is right.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It agrees no price or plan: those are the team's.
+    inputs:
+      - fact: "The proposed setup"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline"
+        from: "pt:role/pricing-steward"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The plans and prices as set up in the billing service"
+        to: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+      - fact: "The plans and prices as set up in the billing service"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.billing-setup-not-found"
+      - "pt.not-ready.prices-and-plans-not-agreed"
+      - "pt.undecided.billing-configuration-split-with-central-billing"
+      - "pt.provider-unavailable.billing-service-not-reachable"
+    permission: "pt:permission/billing-service-configuration/approve-billing-setup"
+    callers:
+      roles:
+        - "pt:role/pricing-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/pricing-steward"
+      moment: before_effect
+      what_is_approved: "That the setup takes effect and customers are billed on it."
+    open: true
+    open_note: "Whether anything is needed from central billing before a setup is live is open (contract open question 2)."
+
+  - id: "pt:operation/billing-service-configuration/decline-billing-setup"
+    purpose: "Decline a proposed setup that does not state what the team agreed."
+    kind: command
+    when_to_use: >-
+      Use it when the Pricing steward finds the proposed setup wrong or incomplete.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It does not undo a setup already in effect.
+    inputs:
+      - fact: "The proposed setup"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That the proposed setup does not stand"
+        to: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "pt.not-found.billing-setup-not-found"
+      - "pt.declined.billing-setup-not-accepted"
+    permission: "pt:permission/billing-service-configuration/decline-billing-setup"
+    callers:
+      roles:
+        - "pt:role/pricing-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/pricing-steward"
+      moment: before_effect
+      what_is_approved: "That the proposed setup is declined and is to be corrected."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/billing-service-configuration/read-billing-setup"
+    purpose: "Read the plans and prices as they are set up in the billing service, or a proposed setup marked as a proposal."
+    kind: query
+    when_to_use: >-
+      Use it before an order is taken, to check the setup against what the team agreed, or to run the integration.
+    when_not_to_use: >-
+      It changes nothing and never gives a proposed setup as the one in effect.
+    inputs:
+      - fact: "Which plan or price is asked about"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The plans and prices as set up in the billing service"
+        to: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.billing-setup-not-found"
+      - "pt.not-ready.billing-setup-not-approved"
+      - "pt.provider-unavailable.billing-service-not-reachable"
+    permission: "pt:permission/billing-service-configuration/read-billing-setup"
+    callers:
+      roles:
+        - "pt:role/pricing-steward"
+        - "pt:role/delivery-engineer"
+        - "pt:role/account-executive"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No event is defined: no context-map row carries a plan's setup to DevOps or to Revenue collection & billing operations."
+  - "The secondary mode (deterministic) would fit a setup copied unchanged from agreed plans and prices; no rule says when a setup needs no approval, so every setup is approved."
+  - "No operation corrects a setup found wrong after customers were billed: what follows is open."

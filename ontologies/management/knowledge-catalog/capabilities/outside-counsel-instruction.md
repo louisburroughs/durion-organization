@@ -1,0 +1,93 @@
+---
+id: mgmt:catalog/capability/outside-counsel-instruction
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/outside-counsel-instruction]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Disputes & claims; Decisions from review, who owns disputes and litigation; legal advice from a third-party expert service)
+  - ontologies/management/domain-models/context-map.md (section 3, External legal counsel and Disputes & claims; Business Support Team and Disputes & claims; Suppliers and Payables)
+  - ontologies/management/domain-models/journey-map.md (mgmt:journey/lawsuit-defence, stages 5 and 9)
+  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
+  - mgmt:catalog/policy/corporate-buying-sits-in-procurement
+  - mgmt:catalog/contract/lawsuit-and-claim-intake
+  - bss:catalog/contract/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support
+---
+
+# Outside counsel instruction
+
+Selects, instructs and oversees the outside lawyers who act for the corporation in a dispute.
+
+## Where it sits
+
+Disputes & claims subdomain, Risk & Compliance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) External legal counsel is an external party that connects to Disputes & claims through an anti-corruption layer ("Instructions on disputes and litigation; advice and representation back", two-way). The graph relates the capability to Procurement ("handling of the engagement as a corporate purchase"), to Payables ("payment of counsel's invoices") and to Business Support's Regulatory & compliance advisory ("briefing of counsel on the legal background and earlier advice"). Business Support's own engagement of law firms (`bss:capability/outside-counsel-engagement`) excludes counsel for disputes and litigation. Directing the case once counsel acts is `mgmt:capability/defence-direction`.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Disputes and claims coordinator (`mgmt:role/disputes-and-claims-coordinator`).
+- Contributing: none in the graph. The journey names the Corporate buyer (`mgmt:role/corporate-buyer`) at stage 5, for Corporate purchasing, and the Payables specialist at stage 9, for paying counsel.
+
+## How it is done
+
+Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: choosing and overseeing lawyers rests on trust, confidentiality and judgement; AI helps compare firms, draft instructions and review bills. Counsel's own work is outside; this capability is Durion's part in choosing, instructing and overseeing.
+
+## Starts when
+
+A claim by or against the corporation is recorded in Disputes & claims and needs outside counsel (`mgmt:journey/lawsuit-defence`, stage 5, after intake at stage 2 and the insurer's notification at stage 4). In other journeys: a customer dispute taken over as a claim, or a claim the corporation pursues (graph).
+
+## Ends when
+
+Counsel has been instructed for the claim and the instruction is recorded, so that the defence can be directed (stage 6); oversight goes on while counsel acts, including the review of counsel's bills before they are paid in Payables (stage 9).
+
+## Exceptions
+
+Settled by the sources:
+
+- Counsel for a dispute is instructed from Disputes & claims; Business Support's Legal domain supports the case and does not instruct counsel for it ([policy](../policies/disputes-and-claims-handled-in-disputes-claims.md), points 1 and 2; `bss:capability/outside-counsel-engagement`, exceptions).
+- A Management role instructs outside counsel and works with the result; the legal judgement is counsel's (policy, point 6).
+- AI compares firms, drafts instructions and reviews bills; a role holder chooses and instructs (graph, mode reason; candidate).
+- Counsel's invoices are paid in Payables, not here (graph edge; journey stage 9).
+
+Not settled; each is an open question:
+
+- Whether the engagement of counsel is always bought through Procurement, and how the need reaches Procurement (no context-map row; policy open question).
+- Who signs the engagement with the firm, and against which delegated limit (the limits have no values).
+- Whether the insurer chooses or approves counsel (gap in `mgmt:journey/insurance-claim`, stage 3).
+- What the choice of a firm tests, including a conflict of interest on the firm's side.
+- Who approves counsel's bill for payment, and how the reviewed bill reaches Payables.
+- Counsel that does not deliver, or is replaced.
+
+## Rules it depends on
+
+- [Disputes and claims of the corporation are handled in Disputes & claims](../policies/disputes-and-claims-handled-in-disputes-claims.md) (Management Team, draft).
+- [Buying for the corporation sits in Procurement and is paid through Payables](../policies/corporate-buying-sits-in-procurement.md) (Management Team, draft): its open question asks whether outside counsel is always bought through Procurement.
+- [Legal advice comes from a third-party expert service](../../../business-support/knowledge-catalog/policies/legal-advice-from-third-party-expert-service.md) (Business Support Team, draft): the briefing material Business Support supplies comes from that service.
+- No external constraint is linked. Rules on engaging lawyers, conflicts of interest, who may appear for a corporation, and protection of what passes between the corporation and its counsel (US federal law, Delaware and the law of each US state involved; in Canada, federal and provincial law and law-society rules) are not in the RAG, and no law is stated here.
+
+## Used by
+
+- `mgmt:journey/lawsuit-defence`, stage 5, "Instruction of outside counsel".
+- Also, in the graph, not taken through phase 5 for this capability: `mgmt:journey/customer-dispute-claim` (stage 4), `mgmt:journey/supplier-or-third-party-claim` (4), and `bss:journey/dispute-case-support` (5).
+
+## Specification
+
+[`../specifications/outside-counsel-instruction.feature`](../specifications/outside-counsel-instruction.feature)
+
+## Contract
+
+[`../contracts/outside-counsel-instruction.md`](../contracts/outside-counsel-instruction.md) (draft)
+
+## Open questions
+
+1. Whether the engagement of counsel is always a corporate purchase placed in Procurement, and the order of the instruction and the order at stage 5; no context-map row carries a need from Disputes & claims to Procurement. Needs agreement from `mgmt-shared-operations`.
+2. Who signs the engagement with the firm, and against which delegated limit; the limits have no values. Needs agreement from `mgmt-strategy-governance`.
+3. Whether the insurer chooses or approves counsel, or pays it directly. For the steward: it could change who acts at stage 5 of `mgmt:journey/lawsuit-defence` and the outcome of the instruction scenario.
+4. What choosing a firm tests (expertise, the places where it may act, a conflict of interest); nothing is recorded.
+5. Who approves counsel's bill for payment, and how the reviewed bill reaches Payables (no context-map row from Disputes & claims to Payables; counsel's invoice arrives on the Suppliers row). Needs agreement from `mgmt-finance-investor-relations`.
+6. Whether Business Support's third-party expert service's analysis may go to counsel in the briefing, or only the legal background and earlier advice (raised by `bss-legal`; the graph names background and earlier advice).
+7. What follows when counsel cannot act, does not deliver or is replaced.
+8. Who besides the coordinator may read an engagement and its instructions, which are confidential.
+9. Outside evidence is missing; see the notes of this run (`evidence_needed`). No law is stated here.

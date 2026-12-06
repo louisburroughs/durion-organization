@@ -1,0 +1,172 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/analytics-method-library.
+
+id: "bss:tools/operations/analytics-method-library"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/analytics-method-library"
+contract: "bss:catalog/contract/analytics-method-library"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+
+operations:
+  - id: "bss:operation/analytics-method-library/propose-method-release"
+    purpose: "Prepare a new or revised shared analytics method for approval."
+    kind: command
+    when_to_use: >-
+      Use it when an analytics method is drafted or revised: on a team's method need, after
+      a changed data-governance or privacy requirement, on feedback from training, or at the
+      library's review. Nothing is published until a person approves it.
+    when_not_to_use: >-
+      It produces no team's analysis and gathers no market intelligence. It does not retire
+      a method and does not take a team's product-specific or sensitive practice into the
+      library: no rule covers either, so stop and raise the open question.
+    inputs:
+      - fact: "Method need"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "From a Product Team's Business analytics or the Management Team's Strategy; no context-map row carries it from Service request intake to this subdomain (contract open question 4)."
+      - fact: "Changed data-governance or privacy requirement"
+        from: "bss:domain/data-management-security"
+        personal_data: false
+        required: conditional
+        note: "When a requirement that touches a method changes."
+      - fact: "Feedback on how usable the methods are"
+        from: "bss:role/marketing-analytics-trainer"
+        personal_data: false
+        required: conditional
+        note: "When there is any; nothing about an individual."
+      - fact: "A team's own practice"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Whether a product-specific or competitively sensitive practice may be shared is not decided (contract open question 5)."
+    outputs:
+      - fact: "Proposed release awaiting approval"
+        to: "bss:role/analytics-methods-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "bss.declined.marketing-and-analysis-stay-with-team"
+      - "bss.undecided.method-revision-or-retirement"
+      - "bss.undecided.method-check-before-publication"
+      - "bss.undecided.team-practice-sharing"
+    permission: "bss:permission/analytics-method-library/propose-method-release"
+    callers:
+      roles:
+        - "bss:role/analytics-methods-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/analytics-methods-steward"
+      moment: before_effect
+      what_is_approved: "The new or revised analytics method, before any team can pick it up."
+    open: true
+    open_note: "Whether the data-governance and privacy check is a condition of publication (contract open question 3), revision and retirement (open question 2) and the sharing of a team's practice (open question 5) are open."
+
+  - id: "bss:operation/analytics-method-library/approve-method-release"
+    purpose: "Approve a proposed analytics method so that it is published in the shared library."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has read the proposed method and
+      judges it sound. Declining leaves what was last published as it is.
+    when_not_to_use: >-
+      An AI agent never calls it. It approves a method only, never a team's analysis or
+      what a team concludes with the method, and it is not an approval a team needs before
+      using a published method.
+    inputs:
+      - fact: "Proposed release awaiting approval"
+        from: "bss:subdomain/business-analytics-methods-training"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Published analytics method"
+        to: "pt:subdomain/business-analytics"
+        personal_data: false
+      - fact: "Published analytics method"
+        to: "mgmt:subdomain/strategy"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 2]
+    errors:
+      - "bss.declined.analytics-method-draft-not-accepted"
+      - "bss.undecided.method-check-before-publication"
+    permission: "bss:permission/analytics-method-library/approve-method-release"
+    callers:
+      roles:
+        - "bss:role/analytics-methods-steward"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/analytics-methods-steward"
+      moment: before_effect
+      what_is_approved: "The new or revised analytics method, before any team can pick it up."
+    open: true
+    open_note: "Which Management subdomain receives the methods is open (contract open question 1); how a published method is listed in the service catalog has no context-map row (open question 4)."
+
+  - id: "bss:operation/analytics-method-library/read-published-method"
+    purpose: "Pick up a published shared analytics method."
+    kind: query
+    when_to_use: >-
+      Use it whenever a team wants a shared analytics method for its own analysis, for
+      example when the Management Team gathers market intelligence for the corporate
+      strategy. It needs no request and no approval.
+    when_not_to_use: >-
+      It shows no draft that has not been approved, and it returns a method, never an
+      analysis. Reading a method is not a condition of any team's work.
+    inputs:
+      - fact: "Method need"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "What the team wants a method for; the methods need no request."
+    outputs:
+      - fact: "Published analytics method"
+        to: "pt:subdomain/business-analytics"
+        personal_data: false
+      - fact: "Published analytics method"
+        to: "mgmt:subdomain/strategy"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 4]
+    errors:
+      - "bss.not-found.no-analytics-method-published"
+      - "bss.not-ready.analytics-method-not-approved"
+    permission: "bss:permission/analytics-method-library/read-published-method"
+    callers:
+      roles:
+        - "pt:role/business-analyst"
+        - "mgmt:role/portfolio-steward"
+        - "mgmt:role/chief-executive-officer"
+        - "bss:role/analytics-methods-steward"
+        - "bss:role/marketing-analytics-trainer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Which Management subdomain uses the methods is open (contract open question 1). No row carries the methods to the Technical Team, so none of its roles is a caller."
+
+events:
+  - id: "bss:event/analytics-method-library/analytics-method-published"
+    direction: emits
+    fact: "Published analytics method"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/business-analytics-methods-training-to-strategy-analytics-methods-training"
+    counterpart: "mgmt:subdomain/strategy"
+    operation: "bss:operation/analytics-method-library/approve-method-release"
+
+open_questions:
+  - "No operation revises or retires a published method: no capability covers versioning or retirement (contract open question 2)."
+  - "No operation answers a team's question on applying a method: where that help stops is not defined (contract open question 7)."
+  - "The row 'analytics methods, training', Out to the team, for Product Teams has no cross-domain contract, so no event to Business analytics (Product Team) is written."
+  - "The method need from Service request intake and the listing of a published method in the service catalog cross to Service Management with no context-map row (contract open question 4)."

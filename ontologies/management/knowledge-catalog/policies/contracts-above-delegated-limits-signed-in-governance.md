@@ -1,0 +1,41 @@
+---
+id: mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+graph_nodes: [mgmt:capability/above-limit-contract-signature, mgmt:capability/delegated-limit-setting, mgmt:capability/signing-authority-register, mgmt:subdomain/governance]
+rule_kind: application-policy
+sources:
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - mgmt:rag/organizational-operating-model
+---
+
+# Contracts above a delegated signature limit are signed in Governance
+
+Draft. Not agreed until the steward approves it.
+
+1. **A team signs within its limit.** A team may sign a contract within its delegated signature limit. It may not sign an external contract above it.[^1]
+2. **Above the limit, Governance.** Signing contracts above delegated limits sits in Governance (Strategy & Governance, Management Team). It is a reserved decision of the Management Team.[^2]
+3. **Who sets and who publishes the limit.** The limit for delegated contract signature is set in Governance and published by Business Support in its service catalog.[^3]
+4. **Who may sign.** The list of who may sign for or bind the company is kept in Governance.[^4]
+5. **What the signature does not move.** What Durion owes a customer after a contract is signed stays with the Product Team, within delegated limits.[^5]
+
+## Classification
+
+`application-policy`: a choice of the operating model, recorded in the domain map, that a later decision could change. The value of the limit would be a `configurable-policy`; none is defined, so no entry states one.
+
+## Open questions
+
+- The values of the delegated signature limits are not defined (operating model, "To define"; `CLAUDE.md`, Known gaps). Until they are, no contract can be tested against one.
+- Who on the list signs which kind of contract, and what the review tests, are not recorded.
+- Which contracts need the board's approval before signature depends on Delaware (US) law and the corporate documents, neither of which is in the RAG; no rule is stated here. Canada is not covered.
+- The other limits Governance sets (outside buying, team pricing) are not stated here; this entry covers signature only.
+
+[^1]: `mgmt:rag/organizational-operating-model`, Product Teams and decision rights (evidence, a working draft): a team may not "sign external contracts above delegated limits".
+[^2]: `ontologies/management/domain-models/domain-map.md`, Governance row ("signing contracts above delegated limits"); `ontologies/product-team/domain-models/context-map.md`, design principle 4 ("The Management Team decides on ... contracts above delegated limits").
+[^3]: `ontologies/management/domain-models/domain-map.md`, Governance row and "Responsibilities confirmed in review"; Decisions from review, "Is there a separate delegated limit for service credits and refunds?" ("that Governance already sets and Business Support publishes in the service catalog").
+[^4]: `ontologies/management/domain-models/domain-map.md`, Decisions from review, "Who keeps the corporation's own records and the list of who may bind it ...?".
+[^5]: `ontologies/management/domain-models/domain-map.md`, Decisions from review, "Who owns what Durion owes a customer after a contract is signed ...?".

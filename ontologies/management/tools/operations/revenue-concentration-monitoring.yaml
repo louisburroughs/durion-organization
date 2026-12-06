@@ -1,0 +1,123 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/revenue-concentration-monitoring.
+id: "mgmt:tools/operations/revenue-concentration-monitoring"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/revenue-concentration-monitoring"
+contract: "mgmt:catalog/contract/revenue-concentration-monitoring"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an enterprise risk register application."
+
+operations:
+  - id: "mgmt:operation/revenue-concentration-monitoring/record-concentration-thresholds"
+    purpose: "Record the thresholds and rules revenue concentration is measured against."
+    kind: command
+    when_to_use: >-
+      Use it when the Enterprise risk officer sets or changes what counts as a large client or
+      key account and at what level dependence is an exposure.
+    when_not_to_use: >-
+      Do not use it to set a limit on a team's sales or pricing: it is a measure of risk and
+      binds no team. An AI agent never sets a threshold by itself.
+    inputs:
+      - fact: "The thresholds and rules"
+        from: "mgmt:role/enterprise-risk-officer"
+        personal_data: false
+        required: always
+        note: "Open: none recorded (contract precondition 1)."
+    outputs:
+      - fact: "The thresholds and rules in force"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "mgmt.undecided.concentration-thresholds-not-set"
+    permission: "mgmt:permission/revenue-concentration-monitoring/record-concentration-thresholds"
+    callers:
+      roles:
+        - "mgmt:role/enterprise-risk-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No threshold or rule is recorded, and how dependence is measured is not defined (contract open question 1)."
+
+  - id: "mgmt:operation/revenue-concentration-monitoring/record-concentration-measure"
+    purpose: "Measure revenue concentration from the revenue data against the thresholds in force, and feed the exposure into the enterprise risk register."
+    kind: command
+    when_to_use: >-
+      Use it when risk is collected for a period: a reporting period for enterprise risk
+      opens, or a portfolio review is due.
+    when_not_to_use: >-
+      Do not use it without thresholds in force or from an assumed source of revenue data.
+      It changes no customer contract, price, account or book entry, and it does not assess
+      or treat the exposure.
+    inputs:
+      - fact: "Revenue data"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Open: its source and the link that carries it (contract precondition 2). Flagged until it is decided whether a customer is named."
+      - fact: "The thresholds and rules"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Revenue concentration exposure"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "mgmt.undecided.concentration-thresholds-not-set"
+      - "mgmt.undecided.revenue-data-source-for-concentration"
+      - "mgmt.not-ready.revenue-data-for-concentration-not-available"
+      - "mgmt.undecided.customer-named-in-concentration-measure"
+    permission: "mgmt:permission/revenue-concentration-monitoring/record-concentration-measure"
+    callers:
+      roles:
+        - "mgmt:role/enterprise-risk-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Neither precondition can hold today: no thresholds are set and the source of revenue by customer is not agreed (contract open questions 1 and 2). How often the measure is made is open (open question 4)."
+
+  - id: "mgmt:operation/revenue-concentration-monitoring/read-concentration-exposure"
+    purpose: "Read the measured exposure from dependence on large clients and key accounts, and the thresholds it was measured against."
+    kind: query
+    when_to_use: >-
+      Use it in Enterprise risk when the risk picture is assessed or reported.
+    when_not_to_use: >-
+      It is not a sales report or a customer list. An absent measure is not a finding that
+      there is no concentration. It changes nothing.
+    inputs: []
+    outputs:
+      - fact: "Revenue concentration exposure"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: true
+      - fact: "The thresholds and rules in force"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+    preconditions: []
+    guarantees: [3]
+    errors:
+      - "mgmt.not-found.concentration-measure-not-found"
+      - "mgmt.undecided.customer-named-in-concentration-measure"
+    permission: "mgmt:permission/revenue-concentration-monitoring/read-concentration-exposure"
+    callers:
+      roles:
+        - "mgmt:role/enterprise-risk-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who may read the measure beyond the Enterprise risk officer, and whether it names a customer, are open (contract open question 3)."
+
+open_questions:
+  - "No event is defined: the feed to the enterprise risk register stays inside Enterprise risk, and large clients and key accounts are an external party, not a domain."
+  - "No operation takes revenue data in from Finance: no context-map row or cross-domain contract carries revenue by customer to Enterprise risk (contract open question 2)."
+  - "The personal-data flags need review by Data Management & Security (Business Support)."

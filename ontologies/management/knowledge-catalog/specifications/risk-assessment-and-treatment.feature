@@ -1,0 +1,43 @@
+# id: mgmt:catalog/specification/risk-assessment-and-treatment
+# status: draft
+# steward: TBD
+# capability: mgmt:capability/risk-assessment-and-treatment
+# sources: ontologies/management/knowledge-graph/graph.yaml (description, edges and mode; a proposal),
+#          ontologies/management/domain-models/context-map.md (Enterprise risk and Compliance; All domains
+#          to Risk & Compliance), ontologies/management/domain-models/journey-map.md (Treating an
+#          enterprise risk)
+# rules: none in the catalog
+# Not covered, because undecided: the risk input to delegated limits; a residual risk above the risk
+# appetite; no agreement on a treatment; the scoring and ranking method; a risk with no clear owner.
+# See Open questions in capabilities/risk-assessment-and-treatment.md.
+Feature: Risk assessment and treatment
+
+  Scenario: A risk in the register is assessed and ranked against the risk appetite
+    Given a risk is in the enterprise risk register
+    And Governance has set a risk appetite
+    When the Enterprise risk officer assesses the risk
+    Then the risk is ranked among the risks in the register
+    And the assessment says how the risk stands against the risk appetite
+
+  Scenario: A treatment is agreed with the domain or team that owns the risk
+    Given a risk in the register has been assessed
+    When the Enterprise risk officer and the owning domain or team agree how the risk is to be treated
+    Then the agreed treatment is recorded against the risk
+    And what the owning domain or team owns is changed only by that domain or team
+
+  Scenario: A treatment the owner has not agreed is not recorded as agreed
+    Given a treatment has been put to the domain or team that owns a risk
+    And the owning domain or team has not agreed it
+    When the state of the risk is read
+    Then the risk shows no agreed treatment
+
+  Scenario: An agreed treatment is followed up until it is done
+    Given a treatment has been agreed for a risk
+    When the treatment is reported as done
+    Then the register shows the risk's current state
+
+  Scenario: An obligation a treatment creates passes to Compliance
+    Given a treatment has been agreed for a risk
+    And the treatment creates an obligation or a control
+    When the treatment is recorded
+    Then Compliance knows of the obligation the treatment creates

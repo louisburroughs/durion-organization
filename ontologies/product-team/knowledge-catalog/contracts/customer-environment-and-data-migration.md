@@ -1,0 +1,116 @@
+---
+id: pt:catalog/contract/customer-environment-and-data-migration
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/customer-environment-and-data-migration
+graph_nodes: [pt:capability/customer-environment-and-data-migration]
+sources:
+  - pt:catalog/capability/customer-environment-and-data-migration
+  - pt:catalog/specification/customer-environment-and-data-migration
+  - pt:catalog/contract/production-infrastructure-operation
+  - pt:catalog/contract/outside-service-contracting
+  - bss:catalog/contract/contract-ending-and-transfer-support
+  - mgmt:catalog/contract/supplier-risk-and-exit-planning
+  - bss:catalog/policy/access-follows-access-policy
+  - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Customer environment and data migration: capability contract
+
+Promises Customer onboarding & education that, on a stated setup, a new customer's environment is set up and its data migrated, and that the result is handed back for the customer's acceptance only once the accountable role has approved it. It promises the customer nothing directly: the setup and its acceptance are led in Customer onboarding & education. Written for `pt:journey/team-vendor-exit`, stage 4 ("Return of data and closure of the contract"), where what the capability does is not recorded (open question 1); the contract therefore states the capability as the graph describes it, from `pt:journey/customer-environment-setup`, and stops with an `undecided` code at a vendor exit. The capability sits in **DevOps** (`pt:subdomain/devops`). It is a draft of a candidate capability; all roles named are candidates, and the grouping of inputs and outputs and the names "setup request" and "migration result" are *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The setup request | The customer-specific setup a new customer needs: its environment and the data to be migrated | Customer onboarding & education; Onboarding specialist (context map: "Data migration and the environment for a new customer's setup") | Open: yes where the customer is a person or a contact person is named; held in Customer onboarding & education | always |
+| The customer's data | The data the customer brings to be migrated | External party: customers, through Customer onboarding & education. Open: how it arrives | Open: yes where it holds personal data, which is not recorded and not known in advance (open question 2). Held in the customer's environment, in DevOps | always for a migration |
+| Migration tooling | The tooling the data is mapped and migrated with | Product engineering; Product engineer (graph edge; same domain) | no | Open |
+| The approval | That the accountable role approves or declines the migration result | Delivery engineer | no | always, before the hand-back |
+| The data handling rules for migrated customer data | How the data is classified and what privacy requires of it | Open: not linked to the capability (journey gap; open question 2) | no | Open |
+| Data returned from a leaving vendor | Open (open question 1) | Open | Open | Open |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The customer's environment | That the customer's environment is in place in the product | DevOps; for hand-back, Customer onboarding & education | no |
+| The migration result | That the customer's data is in its environment, and what was and was not migrated | Delivery engineer, for approval; once approved, Customer onboarding & education; Onboarding specialist (`pt:journey/customer-environment-setup`, stage 6) | Open, as the customer's data |
+| The environment the integrations run in | That the environment is available for integration building | Product engineering (graph edge of `pt:capability/customer-integration-building`: "provision of the customer's environment the integrations run in"; same domain) | no |
+
+## Preconditions
+
+1. Customer onboarding has stated the customer-specific setup the customer needs (scenario "A new customer's environment is set up, its data migrated and the result handed back for acceptance"; `pt:journey/customer-environment-setup`, stage 1, Customer onboarding).
+2. Before the environment and migrated data are handed back: the Delivery engineer has approved the migration result (scenario "A migration result is not handed back until the Delivery engineer has approved it"; rests on the candidate mode and its reason).
+
+## Guarantees
+
+1. On a stated setup, the customer's environment is set up and its data migrated into it, and the approved result is handed back to Customer onboarding for the customer's acceptance ("A new customer's environment is set up, its data migrated and the result handed back for acceptance").
+2. Nothing is handed back before the Delivery engineer has approved the result, and a declined result does not stand ("A migration result is not handed back until the Delivery engineer has approved it").
+3. It leads no setup, records no acceptance by the customer and builds no integration ("The setup is led, and accepted by the customer, in Customer onboarding and not here").
+4. It grants no access to the environment ("Access to a customer's environment is not granted here"; `bss:catalog/policy/access-follows-access-policy`).
+5. It sets up no billing for the customer, buys nothing from a provider and signs or ends no contract with a vendor (capability entry, Where it sits and Exceptions; `pt:journey/customer-environment-setup`, stage 5 is Billing integration operation; no scenario).
+
+It promises nothing about how long a migration takes, what happens to a failed or partial migration, how migrated data is classified, or what it does at a vendor exit (open questions 1, 2 and 5).
+
+## Error behaviour
+
+`pt.provider-unavailable.cloud-or-technology-provider-unavailable` and `pt.not-permitted.production-access-granted-in-identity-access-management` exist; the other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` or `provider-unavailable` rows.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| An environment is to be set up or data migrated and no setup has been stated from Customer onboarding (precondition 1) | `pt.not-ready.customer-setup-not-stated` | No environment is set up and no data is migrated | Has the Onboarding specialist state the setup |
+| The result is to be handed back and the Delivery engineer has not approved it (precondition 2) | `pt.not-ready.migration-result-not-approved` | Nothing is handed back (guarantee 2) | Takes the result to the Delivery engineer |
+| The Delivery engineer declines the migration result | `pt.declined.migration-result-not-accepted` | The result does not stand; nothing is handed back. Open: what happens to the environment and the data already in it (open question 5) | Has the migration done again |
+| A customer's environment or migration result is looked for and none exists | `pt.not-found.customer-environment-not-found` | Nothing is changed | Checks whether a setup was stated |
+| The capability is asked to lead the setup, record the customer's acceptance, build an integration or set up billing | `pt.not-permitted.customer-setup-step-done-where-it-sits` | None of it is done here (guarantees 3 and 5) | Takes it to where it sits: Customer onboarding & education, Product engineering, or Billing integration operation in DevOps |
+| The capability is asked to grant access to the environment | `pt.not-permitted.production-access-granted-in-identity-access-management` | No access is changed here (guarantee 4) | Passes an access request to Identity & access management (Business Support Team) |
+| The cloud or technology provider the environment runs on is unavailable | `pt.provider-unavailable.cloud-or-technology-provider-unavailable` | No environment or migration is recorded as complete | Tries again; a failing product is handled as a product incident |
+| It must be said how migrated customer data is classified or what privacy requires of it | `pt.undecided.migrated-customer-data-handling-rules` | Open: no rule is linked | Stops and raises the open question (open question 2) |
+| It must be said whether the customer's users' access falls under Identity & access management | `pt.undecided.customer-access-on-environment-setup` | Open | Stops and raises the open question (open question 3) |
+| A migration fails part-way, or the customer does not accept the setup | `pt.undecided.failed-migration-or-unaccepted-setup` | Open: nothing is removed on an assumed rule | Stops and raises the open question (open question 5) |
+| The capability is called at a vendor exit, to return or move data held with a leaving vendor | `pt.undecided.data-migration-at-vendor-exit` | Nothing is moved, returned or deleted under this contract | Stops and raises the open question (open question 1) |
+
+## Rules enforced
+
+- `bss:catalog/policy/access-follows-access-policy`: guarantee 4.
+- `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: reaches migrated customer data; it shows in no precondition or guarantee yet (open question 2).
+- Precondition 2 and guarantee 2 rest on the candidate mode in the graph, not on a catalog rule. Guarantee 3 rests on a domain-map decision for which no policy entry exists.
+
+## Related capabilities
+
+Edges within `pt:journey/team-vendor-exit` only. Report only; proposed, not in a graph. All three are weak: they rest on stage order alone, because what this capability does at stage 4 is open.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/outside-service-contracting` | precedes | `pt:capability/customer-environment-and-data-migration` | Stage 3 before stage 4. Mere order |
+| `pt:capability/customer-environment-and-data-migration` | parallel_with | `bss:capability/contract-ending-and-transfer-support` | Both in stage 4; no source shows either using the other's output |
+| `pt:capability/customer-environment-and-data-migration` | precedes | `mgmt:capability/supplier-risk-and-exit-planning` | Stage 4 before stage 5. Mere order |
+
+## Links
+
+- Capability entry: [`../capabilities/customer-environment-and-data-migration.md`](../capabilities/customer-environment-and-data-migration.md)
+- Specification: [`../specifications/customer-environment-and-data-migration.feature`](../specifications/customer-environment-and-data-migration.feature)
+- Rules: [`access-follows-access-policy`](../../../business-support/knowledge-catalog/policies/access-follows-access-policy.md), [`retention-schedule-and-legal-holds-reach-everything`](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)
+- Decisions (domain map "Decisions from review" row, ADR or DDR): Product Team domain map, "Where does customer-specific setup sit when a new customer starts (configuration, data migration, integration, customer acceptance)?"
+- Cross-domain contracts it relies on: none written. The row "Customer onboarding & education | DevOps | Data migration and the environment for a new customer's setup" has no contract. It was not written here: the existing contracts take the row's "From" side as the owner of what is exposed, which makes it Customer onboarding & education's to write, while the row's text names what DevOps does (open question 6).
+
+## Open questions
+
+Question 1 is for the steward; the rest are parked.
+
+1. **What the capability does at a vendor exit** (stage 4, "Return of data and closure of the contract"): whether recovering the team's data from a leaving vendor and moving it to the replacement is this capability with a wider meaning, another capability, or one that does not exist yet. Would change the stage's capability or this capability's description, and add scenarios.
+2. **Data handling rules for migrated customer data** (classification, privacy): not linked. No law is stated.
+3. **Customer user accounts:** Identity & access management or the Product Team alone.
+4. **What the Delivery engineer approves**, and whether the Onboarding specialist's view is a condition.
+5. **A failed or partial migration, and a customer that does not accept.**
+6. **What the setup request must hold, and which side owns what the context-map row carries.**
+7. **The line with Production infrastructure operation**, which also provides a customer's environment.
+8. **Guarantee 5 has no scenario.**

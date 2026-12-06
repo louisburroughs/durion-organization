@@ -1,0 +1,254 @@
+# Tool design for the capability "Catalog version history" (Product Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/catalog-version-history, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the mode is deterministic, so no command carries an approval:
+# approval of meaning happens before, in Meaning approval. No operation
+# changes or removes an earlier version. The rules that would drive several
+# operations (which moment is "in force", who is recorded as approver, the
+# retention period) are not recorded, so those operations are marked open.
+
+id: "pt:tools/operations/catalog-version-history"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/catalog-version-history"
+contract: "pt:catalog/contract/catalog-version-history"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product ontology repository Durion builds."
+
+operations:
+  - id: "pt:operation/catalog-version-history/record-approved-version"
+    purpose: "Record an approved version of a term or rule in the history, with when it came into force and who approved it."
+    kind: command
+    when_to_use: >-
+      Use it when meaning has been approved, changed or corrected in the catalog, so that the version in
+      force can be established later.
+    when_not_to_use: >-
+      Never for evidence, a proposal or a draft. It approves, judges and corrects nothing, and it never
+      changes or removes an earlier version: a later version is added beside it.
+    inputs:
+      - fact: "The approved meaning of a term or rule"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+        note: "From Meaning approval."
+      - fact: "Who approved it"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: true
+        required: open
+        note: "Whether a role, the team or a person is recorded is not decided; flagged as personal data until it is (contract open question 4)."
+      - fact: "When the version came into force"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: open
+        note: "Which moment counts (approval, publication or release) is not decided (contract open question 2)."
+    outputs:
+      - fact: "The recorded version"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 3, 6]
+    errors:
+      - "pt.not-ready.meaning-not-approved-for-version"
+      - "pt.not-permitted.catalog-history-not-rewritten"
+      - "pt.not-permitted.history-approves-and-corrects-nothing"
+      - "pt.undecided.version-in-force-not-defined"
+      - "pt.undecided.approver-of-meaning-not-defined"
+    permission: "pt:permission/catalog-version-history/record-approved-version"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What is recorded as the moment in force and as the approver depends on contract open questions 2 and 4."
+
+  - id: "pt:operation/catalog-version-history/read-version-in-force"
+    purpose: "Establish which version of a term or rule was in force at a given time, and who approved it."
+    kind: query
+    when_to_use: >-
+      Use it when an error has been found and it must be known since when, when a dispute, a legal hold or a
+      records request asks what the product's rules were at a time, or when the ontology is prepared for a
+      handover.
+    when_not_to_use: >-
+      It does not say whether the version was right, and it produces no record for a dispute: production is
+      Records production in the Business Support Team. For today's approved language, read the published
+      language instead.
+    inputs:
+      - fact: "Which term or rule, and which time, is asked about"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Any of the calling roles."
+    outputs:
+      - fact: "The version in force at a given time"
+        to: "open"
+        personal_data: true
+    preconditions: []
+    guarantees: [2, 3]
+    errors:
+      - "pt.not-found.catalog-version-not-found"
+      - "pt.undecided.version-in-force-not-defined"
+    permission: "pt:permission/catalog-version-history/read-version-in-force"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+        - "pt:role/contract-and-tool-curator"
+        - "pt:role/continuity-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which moment counts as in force is not decided (contract open question 2); the output is flagged as personal data until it is decided who is recorded as approver (open question 4)."
+
+  - id: "pt:operation/catalog-version-history/record-generated-version-tie"
+    purpose: "Record which catalog version contracts, API documentation, permissions and the MCP catalog were generated from."
+    kind: command
+    when_to_use: >-
+      Use it when contracts, API documentation, the permissions record or the MCP catalog have been
+      generated, so that each can be traced to the catalog version it came from.
+    when_not_to_use: >-
+      It generates and checks nothing: compatibility and generation sit in Contracts & MCP tool catalog. It
+      cannot name a catalog version that is not in the history.
+    inputs:
+      - fact: "The versions of contracts, API documentation, permissions and the MCP catalog generated from the catalog"
+        from: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The tie to the catalog version"
+        to: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [4]
+    errors:
+      - "pt.not-ready.catalog-version-not-recorded"
+    permission: "pt:permission/catalog-version-history/record-generated-version-tie"
+    callers:
+      roles:
+        - "pt:role/contract-and-tool-curator"
+        - "pt:role/catalog-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the tie is recorded here or in Contracts & MCP tool catalog, and for which generated things, is not recorded (contract open question 5)."
+
+  - id: "pt:operation/catalog-version-history/check-history-completeness"
+    purpose: "Tell whether the history is complete for a handover of the ontology."
+    kind: query
+    when_to_use: >-
+      Use it when the ontology is being prepared for successors or passed to a receiving team, to find
+      approved entries with no recorded version or no recorded approver.
+    when_not_to_use: >-
+      It hands nothing over: the ontology passes by Product handover. It does not say whether the receivers
+      are ready.
+    inputs:
+      - fact: "Which term or rule, and which time, is asked about"
+        from: "pt:role/continuity-steward"
+        personal_data: false
+        required: always
+        note: "For a handover: the whole catalog."
+    outputs:
+      - fact: "Whether the history is complete for a handover"
+        to: "pt:role/continuity-steward"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.undecided.catalog-history-in-product-transfer"
+    permission: "pt:permission/catalog-version-history/check-history-completeness"
+    callers:
+      roles:
+        - "pt:role/continuity-steward"
+        - "pt:role/catalog-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What makes the history complete for a handover is not defined, so every call stops on pt.undecided.catalog-history-in-product-transfer beyond listing entries with no recorded version (contract open question 1)."
+
+  - id: "pt:operation/catalog-version-history/record-legal-hold"
+    purpose: "Record that a legal hold is applied to, or lifted from, catalog history the team holds."
+    kind: command
+    when_to_use: >-
+      Use it when Records management & retention tells the team that a legal hold covers catalog history it
+      holds, or that the hold is lifted.
+    when_not_to_use: >-
+      The team sets no hold of its own and lifts none by itself. It produces no record for whoever asked
+      for the hold.
+    inputs:
+      - fact: "That a legal hold covers catalog history the team holds, or no longer does"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+        note: "No context-map row carries it to Catalog stewardship & change control (contract open question 3). Whether a hold names a person is not recorded."
+    outputs:
+      - fact: "That a legal hold is applied or lifted on the catalog history"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+    preconditions: []
+    guarantees: [5]
+    errors:
+      - "pt.not-found.catalog-version-not-found"
+    permission: "pt:permission/catalog-version-history/record-legal-hold"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How a hold reaches the team and how the team confirms it are not recorded (contract open question 3)."
+
+  - id: "pt:operation/catalog-version-history/dispose-catalog-history"
+    purpose: "Dispose of catalog history when the retention schedule allows it and no legal hold covers it."
+    kind: command
+    when_to_use: >-
+      Use it only when the retention schedule sets a period for catalog history, the period has passed and
+      no legal hold covers the history.
+    when_not_to_use: >-
+      Never while a legal hold applies or while the schedule sets no period: the history is kept. It is not
+      the way to correct a wrong version, which stays in the history.
+    inputs:
+      - fact: "How long catalog history is kept"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+        note: "No period is recorded and no context-map row carries the schedule to the team (contract open question 3)."
+      - fact: "That a legal hold covers catalog history the team holds, or no longer does"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+        note: "As recorded by record-legal-hold."
+    outputs:
+      - fact: "That catalog history has been disposed of"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [5]
+    errors:
+      - "pt.declined.catalog-history-under-legal-hold"
+      - "pt.undecided.catalog-history-retention-period"
+      - "pt.not-found.catalog-version-not-found"
+    permission: "pt:permission/catalog-version-history/dispose-catalog-history"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "No retention period is set for catalog history and whether it is ever disposed of is not recorded, so every call stops on pt.undecided.catalog-history-retention-period (contract open question 3)."
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row or cross-domain contract links Catalog stewardship & change control with Records management & retention or with Product succession & continuity (contract, Links)."
+  - "No operation passes the history to a receiving team or successors, or changes who holds it: what passes and who holds it afterwards are not recorded (contract open question 1)."
+  - "No operation produces records for a dispute or a request: that is Records production in the Business Support Team (pt:journey/ontology-records-request, stage 4)."
+  - "No operation records the evidence behind a version: whether it is part of the history is not recorded (contract open question 6)."
+  - "The approver is flagged as personal data until it is decided whether a role, the team or a person is recorded; the flags have not been reviewed by Data Management & Security."

@@ -1,0 +1,121 @@
+---
+id: bss:catalog/contract/vendor-security-requirements-guidance
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: bss:capability/vendor-security-requirements-guidance
+graph_nodes: [bss:capability/vendor-security-requirements-guidance]
+sources:
+  - bss:catalog/capability/vendor-security-requirements-guidance
+  - bss:catalog/specification/vendor-security-requirements-guidance
+  - bss:catalog/policy/procurement-advice-is-advisory
+  - bss:catalog/policy/privacy-requirements-published-once-for-every-team
+  - bss:catalog/contract/security-policy-risk-to-vendor-management-vendor-security-requirements
+  - bss:catalog/contract/vendor-security-requirements
+  - bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+---
+
+# Vendor security requirements guidance: capability contract
+
+Promises a team that asks an explanation of the published security requirements a vendor must meet, and, where it asks for a check, a result of how the vendor's evidence stands against them that a role has approved before the team receives it. It sits in Vendor management advice. It explains and checks; it sets no requirement, chooses or refuses no vendor and approves or refuses no purchase. Written for `bss:journey/recruiting-partner-engagement`, stage 3; the capability's other journeys were not examined (capability entry, "Used by").
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| Request for an explanation or a check | That a team asks which requirements a vendor must meet, or asks for help checking a vendor | The team that asks. Open: no context-map row carries it from a Product Team to Vendor management advice (Open question 3). In this journey, whether the team asks or the stage runs for every partner found is Open (Open question 2) | no | always |
+| The vendor and what it will handle | Which vendor is considered, and for what purchase; in this journey, a recruiting partner that will handle candidate data | The team that asks; in this journey the fitting partners come from Recruiting partner sourcing (`bss:capability/recruiting-partner-search`) | no. Whether a vendor can be one person is not recorded (Open question 7) | always |
+| The published vendor security requirements | The security requirements vendors must meet, as published | Security policy & risk, over the row "vendor security requirements" (cross-domain contract exists) | no | always |
+| The vendor's evidence | What the vendor shows about its security | The team that asks; no external-party row links a vendor to this subdomain. Open: which evidence is acceptable (Open question 4) | Open: assumed no (Open question 7) | when a vendor is checked |
+| Vendor security checklist | The checklist kept for self-service use (graph, Procurement guidance curator's contribution) | Vendor management advice. Not written | no | Open |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| Explanation of the requirements that apply | Which published vendor security requirements apply to the vendor and what they ask | The team that asked | no |
+| The approved result of the vendor check | Which published requirements the vendor's evidence meets and what is missing | The team that asked | no (subject to Open question 7) |
+| The record of the approval | That a role approved the result before it was passed on | Vendor management advice | no |
+
+Whether a result also passes to Security policy & risk (for a risk assessment or a non-conformance) or to Privacy & data protection is Open: no context-map row carries it (Open question 4).
+
+## Preconditions
+
+1. A team has asked for the explanation or the check (scenarios "A team is told which published requirements apply to a vendor and what they ask" and "The result of a vendor check reaches the team only once it is approved"). The request is the team's; it is an input fact, never something this capability approves. Nothing requires a team to ask, as far as is recorded (Open question 2).
+2. Vendor security requirements have been approved and published (specification, Background); made true by Vendor security requirements (`bss:capability/vendor-security-requirements`, Security policy & risk), which is not a capability of this journey.
+3. For a check: the team has named the vendor and provided the vendor's evidence (scenario "The result of a vendor check reaches the team only once it is approved").
+
+## Guarantees
+
+1. The team receives an explanation of the published requirements that apply, stated as published. Scenario: "A team is told which published requirements apply to a vendor and what they ask".
+2. No security requirement is set, changed or waived, and a draft is never treated as a requirement. Same scenario; cross-domain contract `security-policy-risk-to-vendor-management-vendor-security-requirements`, Permitted interactions.
+3. No result of a vendor check reaches the team until a role has approved it. Scenario: "The result of a vendor check reaches the team only once it is approved".
+4. An approved result says which published requirements the vendor's evidence meets and what is missing. Same scenario.
+5. A result chooses or refuses no vendor and approves or refuses no purchase; the decision about the vendor is the team's; no order is placed, nothing is paid and the team is charged nothing. Scenario: "A result is not a purchase decision".
+6. A result covers the published vendor security requirements only; it sets and checks no privacy requirement. Scenario: "Privacy requirements are not set or checked by this guidance".
+
+## Error behaviour
+
+Codes are defined in [`errors.md`](errors.md) where marked existing; the others are new and in this run's notes. The `undecided` ones stop and raise the open question.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A requirement is to be explained or checked against and it is still a draft | `bss.not-ready.vendor-security-requirements-not-approved` (existing) | The draft is explained as nothing and applied to no vendor (guarantee 2) | Uses what is published; waits for the approval |
+| No published requirement covers the vendor or the matter (precondition 2) | `bss.not-found.no-vendor-security-requirement-published` (existing) | No requirement is stated that has not been published as one (guarantees 1 and 2) | Raises the need with the Security risk architect |
+| A check is asked for and the vendor's evidence has not been provided (precondition 3) | `bss.not-ready.vendor-evidence-not-provided` (existing) | Nothing is checked on a guess | Provides the evidence, then asks again |
+| A result is to be relied on and no role has approved it | `bss.not-ready.vendor-check-result-not-approved` | No result is passed on (guarantee 3) | Waits for the approval |
+| The approving role declines a proposed result | `bss.declined.vendor-check-result-not-accepted` | No result is passed on. Open: what happens beyond a new check | Has the evidence checked again |
+| The capability is asked whether the team may buy from the vendor, or to choose or refuse it | `bss.declined.vendor-check-is-not-a-purchase-decision` | No vendor is chosen or refused and no purchase approved or refused (guarantee 5) | The team decides, with the result in hand |
+| It cannot be told whether the vendor's evidence is of a kind that may be relied on | `bss.undecided.vendor-evidence-acceptable` (existing) | Open | Stops and raises the open question (Open question 4) |
+| A vendor does not meet a requirement and the team asks what it must do | `bss.undecided.vendor-non-conformance-handling` (existing) | The result stands as approved (guarantee 4); no vendor is chosen or refused (guarantee 5). Open: what follows | Stops and raises the open question (Open question 4) |
+| It must be known which of this capability and Vendor security requirements holds the check, or which role approves the result | `bss.undecided.vendor-check-holder` | Open; no result is passed on unapproved (guarantee 3) | Stops and raises the open question (Open question 1) |
+| It must be known whether a vendor may be chosen or contracted without a check | `bss.undecided.vendor-check-required` | No check is made a condition of the choice or the contract by an unrecorded rule | Stops and raises the open question (Open question 2) |
+| A request, the vendor's evidence or a result is to pass to or from a subdomain or team no context-map row links for it | `bss.undecided.vendor-security-requirements-handover-message` (existing) | Open | Stops and raises the open question (Open questions 3 and 4) |
+| The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: Open question 5 |
+| A result is looked for and none exists for the vendor | `bss.not-found.no-vendor-check-result` | Nothing is returned as a result | Asks for a check |
+
+## Rules enforced
+
+- `bss:catalog/policy/procurement-advice-is-advisory`: guarantee 5 and the declined error `vendor-check-is-not-a-purchase-decision`.
+- `bss:catalog/policy/privacy-requirements-published-once-for-every-team`: guarantee 6.
+- Cross-domain contract `security-policy-risk-to-vendor-management-vendor-security-requirements`, Permitted interactions: guarantees 1 and 2. Not a catalog rule.
+- Graph mode reason ("a role approves each assessment"; candidate): guarantee 3 and the two approval errors. Not a catalog rule.
+
+## Related capabilities
+
+Edges within `bss:journey/recruiting-partner-engagement` only. Precondition 2 rests on `bss:capability/vendor-security-requirements`, which this journey does not use, so no edge to it is reported here.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `bss:capability/recruiting-partner-search` | precedes | `bss:capability/vendor-security-requirements-guidance` | Stage 2 before stage 3. The partners to check come from the search, but a team may name a vendor itself, so not `requires` |
+| `bss:capability/vendor-security-requirements-guidance` | parallel_with | `bss:capability/data-protection-impact-checks` | Same stage 3; no source orders them or joins their results (Open question 6) |
+| `bss:capability/vendor-security-requirements-guidance` | precedes | `bss:capability/vendor-selection-guidance` | Stage 3 before stage 4. Whether the check must come before the choice is Open (Open question 2), so not `requires` |
+| `bss:capability/vendor-security-requirements-guidance` | precedes | `pt:capability/team-vendor-management` | Stage 3 before stage 4, "Choice of partner by the team" |
+
+## Links
+
+- Capability entry: [`../capabilities/vendor-security-requirements-guidance.md`](../capabilities/vendor-security-requirements-guidance.md)
+- Specification: [`../specifications/vendor-security-requirements-guidance.feature`](../specifications/vendor-security-requirements-guidance.feature)
+- Rules: [`../policies/procurement-advice-is-advisory.md`](../policies/procurement-advice-is-advisory.md); [`../policies/privacy-requirements-published-once-for-every-team.md`](../policies/privacy-requirements-published-once-for-every-team.md)
+- Decisions: none recorded on this capability. Business Support domain map, Scope decisions, "Procurement" and "Data management & security"; Decisions from review, "Who buys, and who advises?".
+- Cross-domain contracts it relies on: [`security-policy-risk-to-vendor-management-vendor-security-requirements.md`](security-policy-risk-to-vendor-management-vendor-security-requirements.md), over the row "vendor security requirements" (exists; this capability is its customer side). Towards a Product Team the only row is "sourcing and vendor advice", realized by [`sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md`](sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md) (exists; its "Vendor advice" line is Open and its row names another subdomain). No cross-domain contract is written from this side.
+
+## Open questions
+
+Questions 1, 2 and 6 are for the steward (the answer would change a stage, a capability's owner or a specification outcome); the rest are parked.
+
+1. Which of this capability and Vendor security requirements holds the vendor check, and which role approves its result (entry, open question 1). Would change a capability's owner and the approving role in the second scenario.
+2. Whether the check is required before the team's choice or the contract, and whether stage 3 runs for every partner found or only on the team's request (entry, open question 2). Would decide whether Vendor selection guidance `requires` this capability and add a scenario.
+3. No context-map row carries a request, evidence or a result between Vendor management advice and a Product Team, the Technical Team or the Management Team (entry, open question 3).
+4. What follows a result of "not met"; which evidence is acceptable; and no row carries a result on to Security policy & risk (entry, open question 4).
+5. Which teams may ask (entry, open question 5).
+6. How the security check and the privacy impact check at stage 3 relate: one result to the team or two, and whether either waits for the other (entry, open question 6).
+7. Whether a vendor's evidence holds personal data, and whether a vendor can be one person (entry, open question 7).
+8. No requirement and no security policy is written yet, so precondition 2 cannot hold today (`bss:catalog/contract/vendor-security-requirements`, open question 7); how a changed requirement becomes known here (entry, open question 8).
+9. The record of a check, the service level and the vendor security checklist (entry, open question 9).
+10. Outside law and standards: whether any law (United States federal and the states involved, which are not listed; then Canada, federal and provincial), standard or customer commitment obliges Durion to check a vendor's security, in particular a vendor that handles candidates' personal data. The RAG holds nothing on it.

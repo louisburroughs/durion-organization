@@ -1,0 +1,86 @@
+---
+id: pt:catalog/contract/local-innovation-to-technology-research-experiments-innovations-discovered-locally
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: pt:subdomain/local-innovation
+  to: tech:subdomain/technology-research-experiments
+  carries: innovations discovered locally
+  maps: [ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/context-map.md]
+graph_nodes: [pt:subdomain/local-innovation, tech:subdomain/technology-research-experiments]
+sources: [ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/product-team/knowledge-graph/graph.yaml, ontologies/technical/knowledge-graph/graph.yaml, pt:catalog/capability/innovation-sharing, pt:catalog/specification/innovation-sharing, pt:catalog/contract/innovation-sharing, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, mgmt:rag/organizational-operating-model]
+---
+
+# Local innovation to Technology research & experiments, innovations discovered locally: cross-domain contract
+
+Promises Technology research & experiments (Technical Team) that an innovation a Product Team hands over is one the team's accountable role approved for sharing, in the team's own terms; and promises the Product Team that handing it over asks for no approval and assigns nothing.
+
+## Context-map link realized
+
+- Product Team context map, Technical Team: "Local innovation | innovations discovered locally | Out to the Technical Team" (`ontologies/product-team/domain-models/context-map.md`).
+- Technical context map, Product Teams: "Technology research & experiments | innovations discovered locally | Into the Technical Team" (`ontologies/technical/domain-models/context-map.md`).
+
+The two maps word what crosses the same way. Each names only its own side's subdomain; together they give the two ends in the front matter. The Product Team graph's edge from `pt:capability/innovation-sharing` names a different Technical subdomain, Generalization & validation; this contract follows the maps (open question 1).
+
+## Owner
+
+Local innovation (Product Team, Product Evolution) owns the meaning of what it exposes: the innovation as the team discovered it. Technology research & experiments is its customer for that fact. What the Technical Team makes of it (the experiment, the general form, the packaged asset) is owned on the Technical Team's side (Technical domain map, Experimentation & Innovation). (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| The shared innovation | The approved write-up of an innovation discovered in the team, in the team's own terms. Open: what it must contain (open question 3) | no (*Proposed:* it names no person and no customer) | When the Innovation liaison has approved the write-up (`pt:catalog/contract/innovation-sharing`, precondition 2) |
+
+## Required
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+| Nothing is recorded | The row runs one way, out to the Technical Team. Whether the Technical Team owes the team an acknowledgement, its findings or a report of adoption on this link is open (open question 2) | no | Open |
+
+## Permitted interactions
+
+This is an **agreed message**: the Product Team hands an innovation over. It is not a request for approval, and nothing in the team's product or roadmap waits on the Technical Team (context-map design rules; the Product Team context map: "The Technical Team runs nothing for the team").
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| Local innovation (Product Team) | Hand over an innovation whose write-up its accountable role has approved, in the team's own terms | Hand over a write-up that is not approved; assign intellectual property by sharing (`mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team`) |
+| Technology research & experiments (Technical Team) | Receive the innovation and investigate it through experiments (Technical domain map; `tech:capability/product-team-innovation-intake`); the Technical Team translates it into a general form at its own boundary (Technical context map, design rule 3) | Reuse the team's internal model as it arrived: "no product's internal model leaks into what other teams reuse" (Technical context map, design rule 3). Open: whether it may decline an innovation (open question 2) |
+
+What comes back to Product Teams as packaged reusable assets crosses on another row ("Product engineering | packaged reusable assets | Into the Product Team") and is not covered here.
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| Innovation | Product Team | In the glossary; "not defined further". The Technical glossary has no entry; the Technical context map's shared model for Experimentation & Innovation names "innovation" |
+| Innovation write-up | Product Team | Proposed term; not yet in a glossary |
+| Innovation sharing | Product Team | Proposed term; not yet in a glossary |
+
+## Error behaviour
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| The Innovation liaison has not approved the write-up | `pt.not-ready.innovation-sharing-not-approved` | Nothing: nothing has been handed over |
+| The Innovation liaison declined the write-up | `pt.declined.innovation-sharing-not-accepted` | Nothing: nothing is handed over |
+| The hand-over is treated as an assignment of intellectual property | `pt.not-permitted.sharing-assigns-no-intellectual-property` | Take the assignment to Intellectual property support (Business Support Team) |
+| The write-up would hold customer information or name a person | `pt.undecided.innovation-write-up-content-undefined` | Nothing until the open question is answered |
+| The Technical Team cannot or does not take the innovation in | Open: the code belongs to the Technical Team's side | Open |
+
+## Links
+
+- Capability contracts on each side: [`innovation-sharing.md`](innovation-sharing.md); Technical side: the contract of `tech:capability/product-team-innovation-intake`, in the Technical catalog.
+- Specifications: [`../specifications/innovation-sharing.feature`](../specifications/innovation-sharing.feature)
+- Rules: [`ip-assignment-reserved-to-the-management-team`](../../../management/knowledge-catalog/policies/ip-assignment-reserved-to-the-management-team.md)
+- Decisions: none recorded on this link. Product Team domain map, Product Evolution row "Local innovation"; Technical domain map, Experimentation & Innovation.
+
+## Open questions
+
+1. Which Technical subdomain is the other end: Technology research & experiments (both context maps; where the Technical Team's intake sits) or Generalization & validation (the Product Team graph's edge from `pt:capability/innovation-sharing`). Needs agreement from `tech-experimentation-innovation`.
+2. Whether the Technical Team may decline an innovation, and whether an acknowledgement, the findings of an experiment or a report of adoption come back on this link or another. The Technical journey map records a gap ("No capability covers reporting the findings back to the origin team"); no context-map row carries a reply. Needs agreement from `tech-experimentation-innovation`.
+3. What a write-up must contain, and whether it may hold customer information or name the member who made the discovery. Business Support's security and privacy policies apply to every team; none in a catalog speaks to this hand-over.
+4. Whether an innovation must be recorded as Durion IP before it crosses, and who owns what the Technical Team makes of it. Ownership of Durion's IP sits in Product portfolio management (`mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team`, point 1); nothing says more.
+5. Whether the same link carries the harvest at a product's retirement when the team may no longer exist to answer the Technical Team's questions (`pt:journey/product-retirement`, stage 9 gap).

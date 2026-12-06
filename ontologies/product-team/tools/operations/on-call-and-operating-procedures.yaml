@@ -1,0 +1,242 @@
+# Tool design for the capability "On-call and operating procedures". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/on-call-and-operating-procedures, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here places on-call duty on a member who has not
+# agreed, decides a transfer or sets a commitment in a TMLU.
+
+id: "pt:tools/operations/on-call-and-operating-procedures"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/on-call-and-operating-procedures"
+contract: "pt:catalog/contract/on-call-and-operating-procedures"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product's production operations tooling."
+
+operations:
+  - id: "pt:operation/on-call-and-operating-procedures/record-on-call-duty"
+    purpose: "Record which members have agreed among themselves to take on on-call duty for the product."
+    kind: command
+    when_to_use: >-
+      Use it when the members have agreed who is on call, when the arrangement
+      is revised, or when members of a receiving team take on duty for a
+      transferred product.
+    when_not_to_use: >-
+      Never use it to place duty on a member who has not agreed. It sets no
+      commitment in a TMLU and decides nothing about pay for on-call time.
+    inputs:
+      - fact: "The members' agreement on who is on call"
+        from: "pt:subdomain/sre"
+        personal_data: true
+        required: always
+        note: "Which member has agreed to be on call."
+    outputs:
+      - fact: "The on-call arrangement"
+        to: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 2, 5]
+    errors:
+      - "pt.not-permitted.on-call-duty-without-members-agreement"
+      - "pt.undecided.nobody-takes-on-call-duty"
+      - "pt.undecided.on-call-cover-during-product-transfer"
+      - "pt.undecided.on-call-terms-not-defined"
+    permission: "pt:permission/on-call-and-operating-procedures/record-on-call-duty"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/tmlu-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 to 4: cover during a transfer, what happens when nobody agrees, the terms of on-call, and no context-map row to Responsibilities & TMLUs."
+
+  - id: "pt:operation/on-call-and-operating-procedures/propose-runbook"
+    purpose: "Draft or update a runbook for running the product or handling an incident."
+    kind: command
+    when_to_use: >-
+      Use it when a runbook is missing or out of date, after an incident
+      review, or when members or the product change. The draft is not worked
+      from until it is approved.
+    when_not_to_use: >-
+      Do not use it to change production; a runbook describes steps and
+      carries none out.
+    inputs:
+      - fact: "A drafted or updated runbook"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Incident and reliability practices"
+        from: "tech:subdomain/reliability-observability-practices"
+        personal_data: false
+        required: open
+        note: "Offered, not imposed."
+    outputs:
+      - fact: "The drafted runbook, awaiting approval"
+        to: "pt:role/site-reliability-engineer"
+        personal_data: false
+    preconditions: []
+    guarantees: [3]
+    errors: []
+    permission: "pt:permission/on-call-and-operating-procedures/propose-runbook"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/incident-coordinator"
+        - "pt:role/delivery-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/site-reliability-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted runbook, before the members on call work from it."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/on-call-and-operating-procedures/approve-runbook"
+    purpose: "Approve a drafted runbook so that the members on call work from it."
+    kind: command
+    when_to_use: >-
+      Use it when the accountable role has read the draft and accepts its steps.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves the runbook only and places
+      nobody on call.
+    inputs:
+      - fact: "The drafted runbook, awaiting approval"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the accountable role approves the draft"
+        from: "pt:role/site-reliability-engineer"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The approved runbooks"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [3]
+    errors:
+      - "pt.not-found.on-call-arrangement-or-runbook-not-found"
+    permission: "pt:permission/on-call-and-operating-procedures/approve-runbook"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/site-reliability-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted runbook, before the members on call work from it."
+    open: true
+    open_note: "Contract open question 6: whether a runbook approved in the handing-over team must be approved again in the receiving team."
+
+  - id: "pt:operation/on-call-and-operating-procedures/decline-runbook"
+    purpose: "Decline a drafted runbook so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when the accountable role does not accept the draft.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no approved runbook: an
+      earlier approved runbook stays as it is.
+    inputs:
+      - fact: "The drafted runbook, awaiting approval"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the accountable role declines the draft"
+        from: "pt:role/site-reliability-engineer"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the draft does not stand as a runbook"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: []
+    guarantees: [3]
+    errors:
+      - "pt.declined.runbook-not-accepted"
+      - "pt.not-found.on-call-arrangement-or-runbook-not-found"
+    permission: "pt:permission/on-call-and-operating-procedures/decline-runbook"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/site-reliability-engineer"
+      moment: before_effect
+      what_is_approved: "That the drafted runbook is declined and does not stand."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/on-call-and-operating-procedures/read-on-call-and-runbooks"
+    purpose: "Read who is on call for the product and the approved runbooks they work from."
+    kind: query
+    when_to_use: >-
+      Use it to reach whoever is on call when the product is failing, to check
+      readiness before a product goes live, or to take the approved runbooks
+      into a product handover once a transfer is decided.
+    when_not_to_use: >-
+      It changes nothing. A draft that is not approved is not returned as a
+      runbook. For a handover it is used only after the Management Team's
+      decision.
+    inputs:
+      - fact: "The product asked about"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The Management Team's decision on a transfer"
+        from: "pt:subdomain/product-succession-continuity"
+        personal_data: false
+        required: conditional
+        note: "When runbooks are taken for a handover. No context-map row carries it to SRE."
+    outputs:
+      - fact: "The on-call arrangement"
+        to: "pt:subdomain/sre"
+        personal_data: true
+      - fact: "The approved runbooks, for a handover"
+        to: "pt:subdomain/product-succession-continuity"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [3, 4]
+    errors:
+      - "pt.not-found.on-call-arrangement-or-runbook-not-found"
+      - "pt.not-ready.runbook-not-approved"
+      - "pt.not-ready.product-handover-not-decided"
+    permission: "pt:permission/on-call-and-operating-procedures/read-on-call-and-runbooks"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/incident-coordinator"
+        - "pt:role/delivery-engineer"
+        - "pt:role/continuity-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 4: no context-map row carries the runbooks to Product succession & continuity. Precondition 3 applies only when runbooks are taken for a handover."
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row, and so no cross-domain contract, carries the on-call record to Responsibilities & TMLUs or the runbooks to Product succession & continuity (contract open question 4)."
+  - "Who answers for the product out of hours during a transfer is open (contract open question 1); a builder cannot fix when one team's arrangement ends and the other's begins."
+  - "The terms of on-call (hours, response, rotation, compensation) are not recorded (contract open question 3); no operation carries a schedule."
+  - "The route to Business Support's security operations given to members on call is not recorded (contract open question 5); no operation reaches it."
+  - "The read operation returns who is on call, which is personal data, to the Incident coordinator and others; who in the team may see it has not been reviewed by Data Management & Security."

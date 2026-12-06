@@ -1,0 +1,98 @@
+---
+id: mgmt:catalog/capability/credit-facility-management
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/credit-facility-management]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Capital planning; Decisions from review, "Who keeps the corporation's own records and the list of who may bind it")
+  - ontologies/management/domain-models/context-map.md (section 1, Governance to Capital planning; section 2, Finance & Investor Relations to investors and regulators; section 3, external parties, Banks & lenders)
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - mgmt:catalog/capability/cash-flow-and-treasury-management
+---
+
+# Credit facility management
+
+Arranges and maintains credit facilities with banks and lenders, including covenant reporting. In the journey *Allocating capital and funding envelopes across the product portfolio* it supplies one thing: the credit facilities in place and the borrowing capacity available under them, as a funding source for the forecast (stage 2). This entry also records what the maps settle about arranging a facility and reporting on its covenants; approval to borrow is not settled.
+
+## Where it sits
+
+Capital planning subdomain, Finance & Investor Relations domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The domain map gives Capital planning "credit facilities". Banks and lenders are an external party that connects to Capital planning, two-way, for "Credit facilities, covenants, covenant reporting" (Management context map, section 3).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Treasurer (`mgmt:role/treasurer`).
+- Contributing: Financial controller (`mgmt:role/financial-controller`): financial figures for covenant reporting.
+- In the journey *Arranging and maintaining a credit facility* the journey map also names the Corporate secretary (signing authority register) and Business Support's Contract counsel at the arrangement stage; neither is a contributor to this capability in the graph.
+
+## How it is done
+
+Candidate. Mode: AI-assisted, with an AI-led and human-approved part. Provider: in-house. Reason given in the graph: arranging facilities rests on trust with lenders and needs a person; AI can draft covenant reports for approval.
+
+## Starts when
+
+In this journey: a forecast of available cash and funding sources is being made (stage 2) and the facilities in place are a funding source for it. In its own journey: the cash plan shows a need for borrowing capacity (trigger of `mgmt:journey/credit-facility-lifecycle`, candidate), a covenant report falls due, or a facility comes up for renewal or is no longer needed.
+
+## Ends when
+
+In this journey: the credit facilities in place, and the borrowing capacity available under each, are known in Durion's own terms and available to the forecast. In its own journey: a facility is in place, its covenants are reported and it is renewed or closed when no longer needed (outcome of `mgmt:journey/credit-facility-lifecycle`, candidate).
+
+## Exceptions
+
+Settled by a recorded decision or a map:
+
+- A lender's terms (its covenant terms, its wording for a facility) are translated at the edge: a facility is kept in Durion's own terms and the lender's model never becomes a Management Team term (Management context map, section 3, "Every external interface goes through an anti-corruption layer").
+- A facility agreement is signed by someone who is not on Governance's list of who may bind the corporation: the facility is not recorded as in place. Governance keeps that list, the signatories and the bank mandate (Management domain map, Decisions from review).
+- A covenant report has been drafted and no role holder has approved it: it does not go to the lender (graph, mode reason; a candidate).
+- A covenant report is to leave the company: it passes the disclosure gate in Governance and Compliance like anything else that leaves (Management context map, section 3). How that gate works for a lender is not recorded; see Open questions.
+- There is no facility in place: the borrowing capacity available is none, and that is the answer the forecast gets.
+
+Not settled; each is an open question:
+
+- Borrowing is to be approved. Who may approve borrowing is not recorded (gap in `mgmt:journey/credit-facility-lifecycle`, stage 2).
+- A covenant is at risk or is not met.
+- The financial figures for a covenant report are from a period that is not closed.
+- A facility's covenants limit what the capital allocation may do (capital allocation entry, open question 9).
+
+## Rules it depends on
+
+- "Every external interface goes through an anti-corruption layer ... Anything leaving the company passes the disclosure gate in Governance and Compliance" (Management context map, section 3). Recorded on the map; no catalog entry.
+- "Capital planning operates the bank controls under the authority Governance records" (Management context map, Governance to Capital planning, "Signing authority and the bank mandate"; Management domain map, Decisions from review). Recorded; no catalog entry.
+- "Funding gaps and commitments are risk" (Management context map, Capital planning to Enterprise risk). A facility is a commitment; whether this capability reports on that link is open ([financial exposure contract](../contracts/capital-planning-to-enterprise-risk-financial-exposure.md), open question 2).
+- "Only disclosed figures leave the domain" (Management context map, section 2, Finance & Investor Relations).
+- [Obligations are published once, for every domain](../policies/obligations-published-once-for-every-domain.md) (Management Team, draft): any legal obligation that bears on borrowing would reach this capability that way. None is published.
+
+## Used by
+
+- `mgmt:journey/portfolio-capital-allocation`, stage 2, "Forecast of available cash and funding sources" (the journey this entry was written for).
+- Also, in the Management graph: `mgmt:journey/credit-facility-lifecycle` (stage 3, arrangement with the lender; stage 4, covenant reporting; stage 5, renewal or closure), its home journey; `mgmt:journey/cash-and-payment-run-cycle` (stage 6, escalation of a forecast shortfall).
+
+## Specification
+
+[`../specifications/credit-facility-management.feature`](../specifications/credit-facility-management.feature)
+
+## Contract
+
+[`../contracts/credit-facility-management.md`](../contracts/credit-facility-management.md) (draft)
+
+## Personal data
+
+None in what this entry covers. A facility is the corporation's. The name of a person who signs for the corporation is held in Governance's records, not here.
+
+## Evidence
+
+No outside evidence is in the RAG for this capability, and no facility agreement or corporate document is in it. Nothing in this entry states a legal rule. Points still needed are in Open question 8.
+
+## Open questions
+
+1. **Who may approve borrowing.** The journey map leaves it open between Management Team consensus, the CEO and the board (gap in `mgmt:journey/credit-facility-lifecycle`, stage 2). No scenario arranges a facility; the specification says only what makes a facility count as in place.
+2. How the borrowing capacity of a facility enters the forecast of available cash and funding sources (cash flow and treasury management entry, open question 3).
+3. How the disclosure gate in Governance and Compliance applies to a covenant report: who passes it, and whether each report is passed or a standing arrangement covers reports a facility agreement requires. No context-map row runs from Capital planning to Governance or Compliance for it.
+4. What happens when a covenant is at risk or is not met, and whether that is reported to Enterprise risk as financial exposure.
+5. Whether covenant figures may come from a period that is not closed.
+6. Who approves a covenant report: the graph names only the accountable role. A role question (Management domain map, open questions).
+7. How Business Support's legal support for the facility agreement is asked for: the journey map names Contract counsel at the arrangement stage; this entry rests on no context-map row for it.
+8. Outside evidence is missing (US first, Delaware for the entity, federal law and the states involved; then Canada): whether the corporation's governing documents or Delaware corporate law reserve approval of borrowing to the board; what lending, security-interest or disclosure law requires of a borrower and its covenant reports; what an investor agreement says about taking on debt. None is in the RAG, and nothing here states it.

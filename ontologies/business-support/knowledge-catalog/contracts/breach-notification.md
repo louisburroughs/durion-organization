@@ -1,0 +1,110 @@
+---
+id: bss:catalog/contract/breach-notification
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: bss:capability/breach-notification
+graph_nodes: [bss:capability/breach-notification]
+sources:
+  - bss:catalog/capability/breach-notification
+  - bss:catalog/specification/breach-notification
+  - bss:catalog/capability/security-incident-response
+  - bss:catalog/policy/security-incidents-coordinated-below-declared-emergency
+  - mgmt:catalog/policy/outside-communications-in-the-corporations-name
+  - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
+  - mgmt:catalog/policy/compliance-leads-every-government-inquiry
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+---
+
+# Breach notification: capability contract
+
+Promises Security operations & incident response, and through it the affected team, that the facts of a security incident involving personal data are assessed for notification duties with outside legal expertise, that the Privacy officer decides and the decision is recorded with its reasons, and that in a declared emergency no outside notice leaves without Brand & corporate communications' approval. Written for one journey: *Advising a team when a vendor fails to deliver* (`bss:journey/vendor-failure-advice`, stage 2). It states no law.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| Breach notification triggers | The incident's facts and scope where personal data is, or may be, involved | Security operations & incident response, Security incident responder (context-map row, same domain) | yes where the scope names the kinds of personal data and the people affected; held in Privacy & data protection once received | always |
+| The personal data involved | Which kinds of personal data, whose, and under which jurisdictions | Privacy & data protection (Personal data inventory, same subdomain). Open: the US states and Canadian provinces are not recorded (open question 1) | no (kinds and jurisdictions, not values) | always |
+| The outside assessment | Whether notice duties apply, by jurisdiction, and to whom | Third-party outside legal expertise (graph provider). Open: which service, and by which route (open question 2) | Open (open question 6) | always |
+| The Privacy officer's decision | Whether Durion notifies, and the reasons | Privacy officer | no | always |
+| The terms of the contracts involved | Who notifies under the vendor's contract and any customer contract | Open: the team holds its vendor contracts; Contract obligation advice (Legal) is used at stage 3 of the breach journey (open question 3) | no | when a vendor or a customer is involved |
+| The emergency status | That the Management Team has declared an emergency the breach is part of | Enterprise risk (Management Team), through Security incident escalation | no | when there is one |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The question put to the outside expertise | The incident's facts and scope as needed for the assessment | External party: third-party outside legal expertise. Open (open question 2) | Open (open question 6) |
+| The recorded decision | Notify or not, with the reasons and the outside assessment it rests on | Held in Privacy & data protection; Security incident responder informed | no, unless the reasons name a person (open question 7) |
+| The prepared notices | Draft notices to authorities and to affected people | Privacy officer; in a declared emergency, Brand & corporate communications (Management Team) for approval. Open outside an emergency (open question 4) | yes where a notice is addressed to an affected person |
+
+## Preconditions
+
+1. Breach notification triggers have been handed on by Security operations & incident response (scenario "The assessment starts from the triggers Security incident response hands on"; context-map row).
+2. To decide: the outside assessment has been received (scenario "Outside expertise assesses and the Privacy officer decides").
+3. To prepare notices: the Privacy officer has decided that Durion notifies (graph description; *Proposed* order, no scenario covers it).
+4. For a notice in a declared emergency: Brand & corporate communications approves it before it leaves (scenario "In a declared emergency an outside notice is approved in Brand & corporate communications").
+
+## Guarantees
+
+1. Whether the incident triggers notification duties is assessed from the facts Security incident response handed on; the incident is not investigated or contained here ("The assessment starts from the triggers Security incident response hands on").
+2. The Privacy officer decides; the outside assessment alone is never the decision ("Outside expertise assesses and the Privacy officer decides"; graph mode reason).
+3. A decision not to notify is recorded with its reasons ("A decision not to notify is recorded with its reasons"; journey outcome).
+4. In a declared emergency, what is said outside is coordinated and approved in Brand & corporate communications, and no notice leaves without that approval ("In a declared emergency an outside notice is approved in Brand & corporate communications"; `mgmt:catalog/policy/outside-communications-in-the-corporations-name`, point 3).
+5. No law is stated or applied by assumption: where the jurisdictions or the duty are not known, the question is raised rather than a duty assumed absent (entry, Evidence; *Proposed* shape).
+6. Nothing is delivered to an authority or to affected people by this contract: delivery, and who approves a notice outside a declared emergency, are open (entry, open questions 4 and 5; *Proposed* shape pending those decisions).
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| An assessment is asked for and no triggers have been handed on | `bss.not-ready.breach-notification-triggers-not-received` | Nothing is assessed | Security incident response hands on the facts and scope |
+| The jurisdictions of the people affected are not recorded | `bss.undecided.breach-notification-jurisdictions` | No duty is assumed to apply or not to apply (guarantee 5) | Stops and raises the open question (open question 1) |
+| The outside expertise does not deliver its assessment | `bss.provider-unavailable.breach-expert-assessment-not-delivered` | No decision is recorded as resting on it | Open: no rule says what follows; raise it |
+| The outside expertise's route is not defined, or what may go to it about people is not decided | `bss.undecided.breach-expert-service-route` | Nothing about a person goes out by assumption | Stops and raises the open question (open questions 2 and 6) |
+| Notices are to be prepared and no decision to notify is recorded | `bss.not-ready.notification-decision-not-recorded` | No notice is prepared | Waits for the Privacy officer's decision |
+| It is not decided who notifies under the vendor's or a customer's contract | `bss.undecided.notifying-party-under-contract` | No notice is prepared for a party that may not be Durion's to notify | Stops and raises the open question (open question 3) |
+| A notice is to leave during a declared emergency without Brand & corporate communications' approval | `bss.not-permitted.outside-notice-in-declared-emergency-not-approved` | The notice does not leave (guarantee 4) | Takes it to Brand & corporate communications |
+| A notice is to be approved or delivered outside a declared emergency, and no approver or delivery route is decided | `bss.undecided.breach-notice-approval-and-delivery` | Nothing is delivered (guarantee 6) | Stops and raises the open question (open questions 4 and 5) |
+| A recorded decision asked for does not exist | `bss.not-found.no-notification-decision-recorded` | Nothing is changed | Checks which incident is meant |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/outside-communications-in-the-corporations-name`, point 3: guarantee 4 and its error.
+- `bss:catalog/policy/security-incidents-coordinated-below-declared-emergency`: whether an emergency is declared is the Management Team's, not this capability's (input "The emergency status").
+- `mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company` and `mgmt:catalog/policy/compliance-leads-every-government-inquiry`: not applied here; whether they govern a breach notice is open (open question 5), so delivery is held open (guarantee 6).
+- The graph's mode and provider (AI-assisted, third-party, candidate): guarantee 2.
+
+## Related capabilities
+
+Edges to capabilities of this journey only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Breach notification | requires | Security incident response (`bss:capability/security-incident-response`) | Precondition 1 holds only because Security incident response handed on the triggers (context-map row "breach notification triggers"). Reported also, from the other side, as Security incident response `triggers` Breach notification |
+| Breach notification | precedes | Contract obligation advice (`bss:capability/contract-obligation-advice`) | Stage 2 before stage 3. Mere order; who notifies under a contract (open question 3) is not shown to rest on that stage's advice in this journey |
+
+## Links
+
+- Capability entry: [`../capabilities/breach-notification.md`](../capabilities/breach-notification.md)
+- Specification: [`../specifications/breach-notification.feature`](../specifications/breach-notification.feature)
+- Rules: [`../policies/security-incidents-coordinated-below-declared-emergency.md`](../policies/security-incidents-coordinated-below-declared-emergency.md), [`../../../management/knowledge-catalog/policies/outside-communications-in-the-corporations-name.md`](../../../management/knowledge-catalog/policies/outside-communications-in-the-corporations-name.md), [`../../../management/knowledge-catalog/policies/disclosure-gate-for-what-leaves-the-company.md`](../../../management/knowledge-catalog/policies/disclosure-gate-for-what-leaves-the-company.md), [`../../../management/knowledge-catalog/policies/compliance-leads-every-government-inquiry.md`](../../../management/knowledge-catalog/policies/compliance-leads-every-government-inquiry.md)
+- Decisions: Management domain map, Decisions from review, "Who coordinates and approves what Durion says outside during a declared emergency?"; Business Support domain map, Decisions from review, "Does Business Support lead emergencies that cross teams?"
+- Cross-domain contracts it relies on: none written. The row "Regulatory & compliance advisory → Privacy & data protection, legal requirements" has a contract (`bss:catalog/contract/regulatory-compliance-advisory-to-privacy-data-protection-legal-requirements`), but it carries standing legal requirements, not an assessment of one incident. No contract exists for the "privacy obligations" row with Compliance or for the Data protection authorities row.
+
+## Open questions
+
+1. Which US states and Canadian provinces apply (entry, open question 1).
+2. Which outside expertise assesses, and by which route (entry, open question 2).
+3. Who notifies for a breach at a vendor, or for data held for a business customer (entry, open question 3).
+4. Who approves a notice outside a declared emergency (entry, open question 4).
+5. Who delivers notices to authorities: Privacy & data protection by the external-party row, or Compliance under its single-point-of-contact rule and the disclosure gate (entry, open question 5). Needs agreement from `mgmt-risk-compliance`.
+6. What may go to the outside expertise about people (entry, open question 6).
+7. What the record of the decision holds, who may read it, how long it is kept (entry, open question 7).
+8. What the law requires, in the US (federal and the states involved) and in Canada: no source in the RAG (entry, Evidence).

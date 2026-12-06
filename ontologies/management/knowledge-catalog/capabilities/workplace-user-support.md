@@ -1,0 +1,94 @@
+---
+id: mgmt:catalog/capability/workplace-user-support
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/workplace-user-support]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Shared Operations, Workplace technology & support; Decisions from review, who runs workplace technology and buys for the corporation; who declares and coordinates an emergency; where granting a new employee's access sits, 4 December 2026)
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md (Equipping a new joiner, stage 6; Resolving a workplace support request)
+  - ontologies/management/knowledge-graph/graph.yaml
+  - mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
+  - mgmt:catalog/contract/joiner-and-leaver-setup
+---
+
+# Workplace user support
+
+Helping the people who use the corporation's devices, software and services when something goes wrong or they need assistance.
+
+**Scope of this draft.** Written for the journey *Equipping a new joiner* (`mgmt:journey/workplace-joiner-equipping`, stage 6, "First-day support"): a new employee who has a problem with, or needs help with, the workplace device, the company software or the accounts on the first day. The same capability resolves every workplace support request (`mgmt:journey/workplace-support-request`); vendor escalation, lost or stolen devices and the measurement of support are not described here.
+
+## Where it sits
+
+Workplace technology & support subdomain, Shared Operations domain, Management Team: "support for the people who use them, within Business Support's security and access policies" (Management domain map). A subdomain says where the responsibility lives; it does not act.
+
+What it does not hold:
+
+- **Granting access.** Access is granted, reviewed and revoked in Business Support's Identity & access management (Decisions from review, 4 December 2026).
+- **Security incidents.** Business Support handles its security incidents below the level of a declared emergency (Decisions from review, "Who declares and coordinates an emergency..."); the support journey hands a suspected one to Security incident response (`bss:capability/security-incident-response`).
+- **Explaining the security policies.** In this journey's stage 6 that is Business Support's Security awareness guidance (`bss:capability/security-awareness-guidance`), listed beside this capability.
+- **How support is offered and measured.** That is Workplace service management (`mgmt:capability/workplace-service-management`, same subdomain; no catalog entry yet).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Workplace support agent (`mgmt:role/workplace-support-agent`).
+- Contributing: Workplace technology administrator (`mgmt:role/workplace-technology-administrator`; resolution of requests that need administrative access).
+
+## How it is done
+
+Candidate. Mode: AI-autonomous, with an AI-assisted secondary mode. Provider: in-house. Reason given in the graph: AI can resolve most support requests within set limits; a person takes the cases it cannot, and outcomes are reviewed afterwards. The limits are not set anywhere in the repository.
+
+## Starts when
+
+A person reports a fault or asks for help or a change with workplace technology (trigger of *Resolving a workplace support request*). In this journey: the new employee does so on the first day, after the device, the accounts and the company software are set up and recorded (stages 2 to 5).
+
+## Ends when
+
+The problem is resolved or the request fulfilled, and the person confirms (outcome of *Resolving a workplace support request*). For the joiner journey, the outcome is a joiner able to work "from day one".
+
+## Exceptions
+
+None of these is settled by a recorded decision; each is an open question.
+
+- The request cannot be resolved within the limits set for AI: a person takes it (graph mode reason, candidate). What the limits are is not set.
+- The request needs administrative access: it passes to the Workplace technology administrator (graph relation, candidate).
+- The person does not confirm, or withdraws the request.
+- The new employee cannot reach support at all because the device or the accounts do not work.
+- The fault lies with a vendor (escalation is a later stage of the support journey, with Corporate vendor management).
+
+Settled by a recorded decision:
+
+- The person needs access that the accounts do not have: support grants none; access is granted in Identity & access management.
+- A security incident is suspected: it is Business Support's to handle, not support's. How it is handed over has no context-map row.
+
+## Rules it depends on
+
+- [Workplace technology stays within Business Support's security and access policies](../policies/workplace-technology-within-security-and-access-policies.md) (Management Team, draft): support is given within those policies.
+- [Access follows access policy](../../../business-support/knowledge-catalog/policies/access-follows-access-policy.md) (Business Support Team, draft).
+
+## Used by
+
+- `mgmt:journey/workplace-joiner-equipping`, stage 6, "First-day support".
+- Also, per the graph, and not covered by this draft: `mgmt:journey/workplace-support-request` (stages 1 and 2), `mgmt:journey/lost-or-stolen-device` (stage 1), `mgmt:journey/device-lifecycle-and-disposal` (stage 3) and `mgmt:journey/vendor-performance-issue` (stage 1).
+
+## Specification
+
+[`../specifications/workplace-user-support.feature`](../specifications/workplace-user-support.feature)
+
+## Contract
+
+[`../contracts/workplace-user-support.md`](../contracts/workplace-user-support.md) (draft)
+
+## Open questions
+
+1. **The limits within which AI resolves a request on its own** are not set, nor is who sets them (Workplace service management defines how support is "offered, requested and resolved", and has no entry). Until they are set, no rule says which requests a person must take.
+2. **What first-day support adds to an ordinary support request.** The stage lists the capability with no gap and no description: whether support reaches out to every new employee on the first day, or only answers when asked, is not recorded.
+3. **How a new employee asks for help when the device or the accounts do not work**, and whether support may talk to a person before the first day.
+4. **The hand-over of a suspected security incident** to Business Support's Security incident response has no context-map row; nor does the request for access to Identity & access management from support (the one row between Workplace technology & support and Identity & access management carries the joiner signal and the accounts created).
+5. **How support and Security awareness guidance work together in stage 6** (one after the other, or support passing the guidance on) is not recorded.
+6. **What is kept about a support request**, and for how long. A request names the person and may describe what they were doing; the retention schedule reaches "everything Durion holds" (Decisions from review) and no rule for support records is in the repository.
+7. **When the person does not confirm**: whether a request closes without confirmation, and after what, is not recorded.
+8. **Who reviews outcomes afterwards, and how often.** The graph's reason says outcomes are reviewed; this draft names the accountable role as reviewer.

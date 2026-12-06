@@ -1,0 +1,40 @@
+# id: tech:catalog/specification/non-production-isolation
+# status: draft
+# steward: TBD
+# capability: tech:capability/non-production-isolation
+# sources: ontologies/technical/domain-models/domain-map.md (Tools-development sandboxes; scope decision
+#          "Production operations"; Decisions from review, "Lab environments"),
+#          ontologies/technical/domain-models/journey-map.md (Building customer off-boarding automation, stage 3;
+#          Providing a tools-development sandbox, stage 4; Restoring a breached sandbox isolation, stage 1),
+#          tech:catalog/contract/sandbox-provisioning (output "The provisioned sandbox, for isolation and upkeep"),
+#          tech:catalog/contract/customer-off-boarding-automation-tooling (guarantee 5)
+# rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
+# Not covered, because undecided: which data may enter a sandbox (including customer data for testing the
+# off-boarding tools); what the isolation rules hold; whether work stops while a breach is open; how a breach is
+# reported to Business Support; how a breach is found.
+# See Open questions in capabilities/non-production-isolation.md.
+Feature: Non-production isolation
+
+  Scenario: A provisioned sandbox is kept separate from production and from Product Teams' sandboxes
+    Given a tools-development sandbox has been provisioned
+    When the Sandbox steward's isolation rules are applied to it
+    Then the sandbox reaches no production system
+    And the sandbox reaches no Product Team's product-development sandbox
+
+  Scenario: Off-boarding tools are tested only in an isolated sandbox
+    Given off-boarding tools are to be tested in a tools-development sandbox
+    When the sandbox is kept separate
+    Then the tools under test reach no production system of any product
+    And nothing is run in a Product Team's production environment by the Technical Team
+
+  Scenario: A sandbox is not connected to production or to a Product Team's sandbox on request
+    Given a tools-development sandbox exists
+    When it is asked to be connected to a production system or to a Product Team's product-development sandbox
+    Then the connection is not made
+    And the sandbox stays separate
+
+  Scenario: A sandbox found reaching production is recorded as a breach
+    Given a tools-development sandbox is found to reach a production system or a Product Team's sandbox
+    When the finding is recorded
+    Then the breach of isolation is recorded against that sandbox
+    And the Sandbox steward knows of the breach

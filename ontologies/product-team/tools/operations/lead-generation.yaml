@@ -1,0 +1,140 @@
+# Tool design for the capability "Lead generation". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/lead-generation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a lead qualifies nothing and commits nobody. A lead can name
+# a person at the prospect.
+
+id: "pt:tools/operations/lead-generation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/lead-generation"
+contract: "pt:catalog/contract/lead-generation"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer sales and contract application."
+
+operations:
+  - id: "pt:operation/lead-generation/record-lead"
+    purpose: "Record a prospect's captured interest as a lead."
+    kind: command
+    when_to_use: >-
+      Use it when a prospect has shown interest through marketing.
+    when_not_to_use: >-
+      Do not use it to qualify the prospect or to score it: no scoring rule is recorded.
+      It agrees nothing with the prospect.
+    inputs:
+      - fact: "The prospect's interest"
+        from: "external party: prospects"
+        personal_data: true
+        required: always
+      - fact: "Where the interest came from"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: open
+        note: "Open: referral and self-service sign-up (contract open question 3)."
+    outputs:
+      - fact: "The lead"
+        to: "pt:subdomain/marketing"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-ready.no-prospect-interest-to-capture"
+      - "pt.undecided.lead-scoring-rules"
+      - "pt.undecided.prospect-data-safeguards"
+      - "pt.undecided.lead-from-outside-marketing"
+    permission: "pt:permission/lead-generation/record-lead"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-marketer"
+      moment: after_effect
+      what_is_approved: "The quality of the leads captured, reviewed afterwards."
+    open: true
+    open_note: "What makes interest a lead, and what may be kept about a prospect, are open (contract open questions 1 and 2)."
+
+  - id: "pt:operation/lead-generation/hand-over-lead"
+    purpose: "Hand a recorded lead to Sales & customer contracts."
+    kind: command
+    when_to_use: >-
+      Use it when a lead has been recorded.
+    when_not_to_use: >-
+      It does not qualify the lead: that is the Account executive's, in Opportunity management.
+      Do not hold a lead back on a score; no scoring rule is recorded.
+    inputs:
+      - fact: "The lead"
+        from: "pt:subdomain/marketing"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The lead"
+        to: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+      - fact: "The leads handed over, for review"
+        to: "pt:role/product-marketer"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 2, 3]
+    errors:
+      - "pt.not-found.lead-not-found"
+      - "pt.not-permitted.lead-generation-qualifies-nothing"
+      - "pt.undecided.lead-scoring-rules"
+    permission: "pt:permission/lead-generation/hand-over-lead"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-marketer"
+      moment: after_effect
+      what_is_approved: "The quality of the leads handed over, reviewed afterwards."
+    open: true
+    open_note: "Whether every lead is handed over or only leads above a score is open (contract open question 1)."
+
+  - id: "pt:operation/lead-generation/list-leads"
+    purpose: "List the leads captured and handed over."
+    kind: query
+    when_to_use: >-
+      Use it for the Product marketer's review of lead quality, or for the Account executive to see what has arrived.
+    when_not_to_use: >-
+      It changes nothing and does not show whether a lead was qualified: that is Opportunity management's.
+    inputs:
+      - fact: "Which leads are asked about"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The leads handed over, for review"
+        to: "pt:role/product-marketer"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "pt.not-found.lead-not-found"
+    permission: "pt:permission/lead-generation/list-leads"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+        - "pt:role/account-executive"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No event is defined: Marketing and Sales & customer contracts are in one domain and no cross-domain contract carries the lead."
+  - "The secondary mode (deterministic) would fit capture from a fixed form; no rule says when capture needs no review."
+  - "The personal-data flags have not been reviewed by Data Management & Security."

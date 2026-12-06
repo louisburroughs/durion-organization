@@ -1,0 +1,111 @@
+---
+id: mgmt:catalog/contract/enterprise-risk-register
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/enterprise-risk-register
+graph_nodes: [mgmt:capability/enterprise-risk-register]
+sources:
+  - mgmt:catalog/capability/enterprise-risk-register
+  - mgmt:catalog/specification/enterprise-risk-register
+  - mgmt:catalog/contract/capital-planning-to-enterprise-risk-financial-exposure
+  - mgmt:catalog/contract/product-portfolio-management-to-enterprise-risk-product-and-delivery-risk
+  - mgmt:catalog/contract/team-failure-determination
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/knowledge-graph/graph.yaml
+---
+
+# Enterprise risk register: capability contract
+
+Promises every domain and team that a risk it reports in its own terms is recorded in the one enterprise risk register, translated there and not by the reporter, with nothing about one person kept; and promises the rest of Enterprise risk a register whose entries the Enterprise risk officer reviews afterwards. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| A risk report | A risk in the reporter's own terms: delivery, financial, technical, security or aggregate people risk; a Product Team's AI agent risk; supplier, continuity or fraud risk | The reporting domain or team (context-map rows into Enterprise risk; graph edges). Open: which links are agreed (entry, open question 5) | no; people risk in aggregate only | always |
+| The report after customer data loss without a security breach | The event and the actions the Product Team has taken | SRE (Product Team) (context map; decision) | Open: flagged yes until it is decided whether the report may identify a customer | when such a loss has happened |
+| Financial exposure | A funding gap or commitment an approved cash forecast shows | Capital planning (cross-domain contract) | no | when reported |
+| Product and delivery risk | The risk that comes with a determination that a team is failing | Product portfolio management (cross-domain contract) | no | when reported |
+| Revenue concentration exposure | The exposure from dependence on large clients and key accounts | Enterprise risk (`mgmt:capability/revenue-concentration-monitoring`) | Open, as that contract | when measured |
+| Control status | The state of controls that bear on a risk | Compliance (context map, "Obligations; control status") | no | Open |
+| The enterprise risk taxonomy | The one set of terms risks are translated into | Enterprise risk. Open: not defined | no | always |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The risk entry | The risk in the enterprise risk taxonomy, with the report as given and who reported it (a domain or team, never a person) | Enterprise risk (assessment and treatment; risk appetite reporting) | no |
+| Entries awaiting review | What was recorded and not yet reviewed | Enterprise risk officer | no |
+| Risk signals | Risks about a product and its team, for the portfolio review and a team failure determination | Product portfolio management. Open: no context-map row (entry, open question 2) | no |
+
+## Preconditions
+
+1. A domain or team has reported a risk, and the report says which domain, team or product it comes from (scenario "A risk reported in a domain's own terms is recorded in the enterprise risk taxonomy").
+2. The enterprise risk taxonomy exists (same scenario; entry, open question 1). Not defined today, so recording stops on `mgmt.undecided.risk-taxonomy-not-defined`.
+
+## Guarantees
+
+1. A reported risk is recorded in the register in the enterprise risk taxonomy, and the report is kept as the domain or team gave it ("A risk reported in a domain's own terms is recorded in the enterprise risk taxonomy").
+2. The translation is done in Risk & Compliance: the reporting domain or team never has to adopt the risk taxonomy (same scenario; context map, section 2).
+3. What was recorded is reviewed afterwards by the Enterprise risk officer, and the register shows which entries have been reviewed ("What was recorded is reviewed afterwards by the Enterprise risk officer").
+4. Nothing about one person is recorded: people risk is in aggregate only ("People risk is recorded in aggregate only").
+5. A Product Team's report of its own AI agents' risk is recorded as its other product risk is, and stays the team's to report ("A Product Team's report of its own AI agents' risk is recorded as its other product risk is").
+6. A Product Team's report after customer data is lost or corrupted without a security breach is recorded with the actions taken ("A Product Team's report after customer data loss without a security breach is recorded").
+7. Recording a risk decides nothing about it: it is not an assessment, a treatment or an approval of anything the reporter does (entry, "Where it sits"; the cross-domain contracts into Enterprise risk).
+
+## Error behaviour
+
+All codes are new in this run and are reported for `errors.md`, except where marked.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| The enterprise risk taxonomy is needed and not defined | `mgmt.undecided.risk-taxonomy-not-defined` | The report is kept as given; nothing is recorded in an assumed taxonomy | Stops and raises the open question (entry, open question 1) |
+| A report does not say which domain, team or product it comes from | `mgmt.not-ready.risk-report-source-not-stated` | Nothing is recorded. *Proposed shape:* no scenario covers it | States the source and reports again |
+| A report holds a fact about one person | `mgmt.not-permitted.individual-data-in-risk-reporting` (new in this agent's run for `mgmt:journey/cash-and-payment-run-cycle`) | Nothing about the person is recorded (guarantee 4) | Reports the aggregate |
+| A report arrives over a link no context map records | `mgmt.undecided.risk-report-link-not-agreed` | Open | Stops and raises the open question (entry, open question 5) |
+| A risk is asked for and the register does not hold it | `mgmt.not-found.risk-not-in-register` (new in this agent's run for `mgmt:journey/delegated-limit-setting`) | The absence is not a finding that there is no risk | Asks the domain or team whether it has reported |
+| Risk signals are asked for by the portfolio review or a team failure determination | `mgmt.undecided.risk-signals-to-portfolio-not-agreed` | Nothing is passed on an assumed link | Stops and raises the open question (entry, open question 2) |
+| It must be known what the review afterwards tests, or what happens to an entry found wrong | `mgmt.undecided.risk-register-review-not-defined` | The entry stands as recorded and shows as not reviewed | Stops and raises the open question (entry, open question 4) |
+| Financial exposure is needed and its content is not defined | `mgmt.undecided.financial-exposure-content-not-defined` (existing) | See the financial exposure contract | Stops and raises the open question |
+
+## Rules enforced
+
+- Context map, section 2, "All domains to Risk & Compliance: ACL in Risk & Compliance" (no catalog entry): guarantees 1, 2 and 7.
+- Domain map, Organizational well-being ("never individual data"; no catalog entry): guarantee 4.
+- Domain map, Decisions from review (AI agents' risk; the customer data loss report): guarantees 5 and 6.
+- Graph mode (AI-autonomous, reviewed afterwards; candidate): guarantee 3.
+
+## Related capabilities
+
+Only edges to capabilities of `mgmt:journey/portfolio-review-cycle`.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Revenue concentration monitoring (`mgmt:capability/revenue-concentration-monitoring`) | triggers | Enterprise risk register | The monitoring "feeds it into the enterprise risk picture" (graph description); both are used at stage 2 |
+| Technical risk reporting (`tech:capability/technical-risk-reporting`) | triggers | Enterprise risk register | A technical risk report is taken into the register (context map, Technical Team to Enterprise risk, "Technical risk"; `tech:journey/technical-risk-reporting`, stage 2); both are used at stage 2 |
+| Financial risk reporting (`pt:capability/financial-risk-reporting`) | precedes | Enterprise risk register | Stage 1 before stage 2. Not `triggers`: no agreed link carries a Product Team's financial risk report (gap, `pt:journey/financial-risk-reporting`, stage 4) |
+| Enterprise risk register | precedes | Investment case management (`mgmt:capability/investment-case-management`) | Stage 2 ("Collection of risk signals") before stage 3 ("Update of investment cases"). Not `requires`: no row carries risk signals to Product portfolio management |
+
+An edge from team failure determination (stage 5) to this capability, for the risk signals it rests on, is that contract's to report.
+
+## Links
+
+- Capability entry: [`../capabilities/enterprise-risk-register.md`](../capabilities/enterprise-risk-register.md)
+- Specification: [`../specifications/enterprise-risk-register.feature`](../specifications/enterprise-risk-register.feature)
+- Rules: none in the catalog; see Rules enforced.
+- Decisions: Management domain map, Decisions from review, "Which Management subdomain receives the report after customer data is lost or corrupted without a security breach?"; "Who watches the risk from AI agents and from the AI model providers they depend on?"
+- Cross-domain contracts it relies on: [`capital-planning-to-enterprise-risk-financial-exposure`](capital-planning-to-enterprise-risk-financial-exposure.md) and [`product-portfolio-management-to-enterprise-risk-product-and-delivery-risk`](product-portfolio-management-to-enterprise-risk-product-and-delivery-risk.md) (both draft; this capability is proposed as their Enterprise risk end). The rows from Product Teams, Business Support and the Technical Team into Enterprise risk have no contract; each is the reporting side's to write, as the owner of what is exposed.
+
+## Open questions
+
+1. The enterprise risk taxonomy (entry, open question 1); until then precondition 2 cannot hold.
+2. Risk signals out to Product portfolio management have no context-map row (entry, open question 2). Its answer decides whether investment case management and team failure determination `require` this capability.
+3. What a report must contain and how often it is made (entry, open question 3).
+4. The review afterwards (entry, open question 4).
+5. The links that are graph or journey links only (entry, open question 5).
+6. Whether a risk entry may name a customer or a supplier, and who may read the register (entry, open question 7).

@@ -1,0 +1,197 @@
+# Tool design for the capability "Component intake". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/component-intake, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the mode is AI-led and human-approved, so every command needs the Component
+# maintainer's approval before it has effect. No operation releases a component, runs it in a
+# product or requires a team to adopt it. No vendor or component is named in this file.
+
+id: "tech:tools/operations/component-intake"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/component-intake"
+contract: "tech:catalog/contract/component-intake"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/component-intake/propose-component-intake"
+    purpose: "Prepare an intake check of a candidate component handed over for the maintained reusable set."
+    kind: command
+    when_to_use: >-
+      Use it when Component sourcing hands over a sourced or built component, or Packaging &
+      dissemination hands over a packaged reusable component. An AI agent may prepare the check. The
+      check is not an intake until the Component maintainer accepts the candidate.
+    when_not_to_use: >-
+      It takes nothing into the set, releases nothing and runs nothing in any product. It does not
+      judge a candidate against criteria nobody has recorded.
+    inputs:
+      - fact: "A sourced or built component"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: conditional
+        note: "When the candidate is sourced or built, with the build-or-buy outcome it follows."
+      - fact: "A packaged reusable component"
+        from: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+        required: conditional
+        note: "When the candidate is a packaged innovation."
+    outputs:
+      - fact: "The intake check, awaiting a decision"
+        to: "tech:role/component-maintainer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 4]
+    errors:
+      - "tech.not-ready.intake-candidate-not-handed-over"
+      - "tech.undecided.intake-criteria-not-defined"
+      - "tech.undecided.intake-licence-basis-not-defined"
+      - "tech.undecided.intake-request-from-outside-the-team"
+    permission: "tech:permission/component-intake/propose-component-intake"
+    callers:
+      roles:
+        - "tech:role/component-maintainer"
+        - "tech:role/sourcing-analyst"
+        - "tech:role/innovation-disseminator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/component-maintainer"
+      moment: before_effect
+      what_is_approved: "The intake check, before the candidate is taken into the set or anything is released on it."
+    open: true
+    open_note: "The intake criteria, and whether a licence record must exist first, are open (contract open questions 1 and 2)."
+
+  - id: "tech:operation/component-intake/approve-component-intake"
+    purpose: "Accept a candidate component into the maintained reusable set, taking on the lasting duty to maintain it."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Component maintainer role has read the intake check and accepts
+      the duty to maintain the candidate component.
+    when_not_to_use: >-
+      Never called by an AI agent. It releases nothing, recommends nothing in the register and requires
+      no team to adopt the component.
+    inputs:
+      - fact: "The intake check"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: always
+      - fact: "The acceptance or the decline"
+        from: "tech:role/component-maintainer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The component in the maintained reusable set"
+        to: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 4]
+    errors:
+      - "tech.not-found.intake-check-not-found"
+      - "tech.declined.components-are-provided-not-run"
+      - "tech.declined.intake-obliges-no-team"
+      - "tech.undecided.intake-criteria-not-defined"
+    permission: "tech:permission/component-intake/approve-component-intake"
+    callers:
+      roles:
+        - "tech:role/component-maintainer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/component-maintainer"
+      moment: before_effect
+      what_is_approved: "That the candidate component is taken into the maintained reusable set and maintained there."
+    open: true
+    open_note: "Whether a component taken in is thereby recommended is open (contract open question 5)."
+
+  - id: "tech:operation/component-intake/decline-component-intake"
+    purpose: "Decline a candidate component, so that it is not taken into the maintained reusable set."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Component maintainer role does not accept the duty to maintain
+      the candidate component.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no build-or-buy outcome and no packaged innovation; it
+      only leaves the candidate outside the set.
+    inputs:
+      - fact: "The intake check"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: always
+      - fact: "The acceptance or the decline"
+        from: "tech:role/component-maintainer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That the candidate is not taken in"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [3]
+    errors:
+      - "tech.not-found.intake-check-not-found"
+      - "tech.declined.component-intake-not-accepted"
+    permission: "tech:permission/component-intake/decline-component-intake"
+    callers:
+      roles:
+        - "tech:role/component-maintainer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/component-maintainer"
+      moment: before_effect
+      what_is_approved: "That the candidate component is not taken into the maintained reusable set."
+    open: true
+    open_note: "Where a declined candidate goes next is open (contract open question 3); the output has no destination."
+
+  - id: "tech:operation/component-intake/check-component-intake"
+    purpose: "Check whether a component is in the maintained reusable set."
+    kind: query
+    when_to_use: >-
+      Use it before a release is drafted, or before a component is relied on as part of the reusable
+      set.
+    when_not_to_use: >-
+      It never returns a candidate that has only an intake check as being in the set. It does not say
+      whether any team has adopted the component; the register answers that.
+    inputs:
+      - fact: "A sourced or built component"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: always
+        note: "Which component is asked about."
+    outputs:
+      - fact: "The component in the maintained reusable set"
+        to: "tech:role/component-maintainer"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "tech.not-found.component-not-in-reusable-set"
+      - "tech.not-ready.component-intake-not-accepted"
+    permission: "tech:permission/component-intake/check-component-intake"
+    callers:
+      roles:
+        - "tech:role/component-maintainer"
+        - "tech:role/sourcing-analyst"
+        - "tech:role/innovation-disseminator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: both rows that carry candidates in are inside the Technical Team, and no cross-domain contract exists for the row from Packaging & dissemination."
+  - "No operation serves Business Support: bss:journey/open-source-licence-clearance uses this capability in stage 1 and no context-map row carries anything (contract open question 4)."
+  - "The intake check cannot be judged against criteria until they are recorded (contract open question 1)."

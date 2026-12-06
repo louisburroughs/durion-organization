@@ -1,0 +1,108 @@
+---
+id: mgmt:catalog/contract/accounting-policy-maintenance
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/accounting-policy-maintenance
+graph_nodes: [mgmt:capability/accounting-policy-maintenance]
+sources:
+  - mgmt:catalog/capability/accounting-policy-maintenance
+  - mgmt:catalog/specification/accounting-policy-maintenance
+  - mgmt:catalog/policy/books-kept-per-team-and-consolidated
+  - mgmt:catalog/policy/obligations-published-once-for-every-domain
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/management/knowledge-graph/graph.yaml
+---
+
+# Accounting policy maintenance: capability contract
+
+Promises those who keep, close and read the books that each published accounting policy was set by the accountable role holder, is documented, is the one the per-team and consolidated books follow, and comes with a statement of what the finance system must do to apply it; and that publishing a policy changes nothing in the finance system. Written for `mgmt:journey/period-close`, stage 3; which standards the policies follow is not decided, so the contract promises a form and no content.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The matter that needs a policy, or the policy that needs to change | Which matter the books must treat (for example provisions, accruals, asset entries, revenue), and why the present treatment does not serve | Accounting & financial reporting (same subdomain); for the cost allocation method, Product economics & profit participation (Business Support Team). Open: no context-map row carries that request (entry, open question 5) | no | always |
+| The financial reporting obligations the policy must meet | Obligations as Compliance publishes them (graph edge: "source of the financial reporting obligations the policies must meet") | Compliance (Risk & Compliance). Open: no context-map row carries them to Accounting & financial reporting (entry, open question 6) | no | when an obligation bears on the matter |
+| The accounting standards the books follow | Open: not chosen (entry, open question 1) | Open | no | Open |
+| The draft of the policy | The proposed wording, with what was researched | Financial controller, assisted by AI (candidate mode) | no | always, before a policy is set |
+| The wish to read a published policy | Which matter; an input fact, not a request that is approved | Subdomains of Finance & Investor Relations. Open: who else (entry, open question 7) | no | when a policy is read |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The published accounting policy | The treatment the books follow for the matter, and from when. Open: from when a changed policy applies (entry, open question 4) | Accounting & financial reporting (held there). Open: to whom else it is published (entry, open question 7) | no |
+| What the finance system must do to apply the policy | The change needed, as finance system configuration takes it (`mgmt:journey/finance-system-change`, stage 1, "Statement of the change") | Accounting & financial reporting (finance system configuration; same subdomain) | no |
+
+No input or output is a fact about a person.
+
+## Preconditions
+
+1. A matter the books must treat is named (entry, Starts when; specification, "A published accounting policy is what the books follow", Given).
+2. The Financial controller, as accountable role holder, has set the policy before it is published (specification, "A drafted policy is not followed until the accountable role holder has set it"; rests on the capability's candidate mode).
+3. For reading: a policy is published for the matter asked about.
+
+## Guarantees
+
+1. Once a policy is published, the per-team books and the consolidated books follow it for the matter, and it is documented where those who keep and read the books can find it ("A published accounting policy is what the books follow").
+2. A draft is never treated as the policy the books follow ("A drafted policy is not followed until the accountable role holder has set it").
+3. A published policy that the finance system does not yet apply comes with a statement of what the system must do to apply it, available to finance system configuration ("A policy states what the finance system must do to apply it").
+4. Publishing a policy changes nothing in the finance system's configuration, data or platform ("Maintaining a policy does not change the finance system"; domain map, Decisions from review, "Who runs the corporation's HR/payroll and finance systems?").
+5. No policy states an accounting standard as the one the books follow until that choice is decided: the request stops (entry, open question 1; no scenario).
+
+## Error behaviour
+
+All codes are *new*, proposed in this run's notes. No scenario covers the `undecided` ones; they stop and raise the open question.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A policy is asked for on a matter and none is published | `mgmt.not-found.accounting-policy-not-published` | Nothing is given as the policy; no treatment is assumed | Names the matter as one that needs a policy |
+| A policy is to be published or relied on and the accountable role holder has not set it | `mgmt.not-ready.accounting-policy-not-set` | The draft is not followed (guarantee 2); the policy published before, if any, stands | Takes the draft to the Financial controller |
+| A policy must name the accounting standards the books follow | `mgmt.undecided.accounting-standards-not-chosen` | No standard is stated by guess (guarantee 5) | Stops and raises the open question (entry, open question 1) |
+| The revenue recognition policy is asked for or is to be set | `mgmt.undecided.revenue-recognition-policy-not-defined` | Nothing is stated about when revenue counts as earned | Stops and raises the open question (entry, open question 2) |
+| It is asked who besides the accountable role holder must agree a policy | `mgmt.undecided.accounting-policy-agreement-beyond-controller` | Open | Stops and raises the open question (entry, open question 3) |
+| A policy changes and a closed period was kept under the earlier one | `mgmt.undecided.accounting-policy-change-and-closed-periods` | The closed period's actuals are unchanged | Stops and raises the open question (entry, open question 4) |
+| The cost allocation method is to be set as an accounting policy | `mgmt.undecided.cost-allocation-method-owner` | Nothing is published as the method here | Stops and raises the open question (entry, open question 5) |
+| A policy must meet a financial reporting obligation and none is published for the matter | `mgmt.not-ready.financial-reporting-obligations-not-published` | No obligation is assumed | Asks Compliance for the published obligation. Open: over which link (entry, open question 6) |
+| A change to the finance system is asked for here | `mgmt.not-permitted.finance-system-change-by-policy-statement` | Nothing is changed in the finance system (guarantee 4) | Takes the statement to finance system configuration |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/books-kept-per-team-and-consolidated`: guarantee 1 (the books the policies govern are the per-team and consolidated books kept in Accounting & financial reporting).
+- `mgmt:catalog/policy/obligations-published-once-for-every-domain`: the obligations input comes from Compliance's published register and is not restated here.
+- Management domain map, Decisions from review, "Who runs the corporation's HR/payroll and finance systems?" (no catalog entry): guarantee 4.
+- The capability's candidate mode (graph: "Choosing accounting policies is professional judgement with accountability"): precondition 2 and guarantee 2. A candidate, not a rule.
+
+## Related capabilities
+
+Edges to other capabilities of the journey *Closing the books for a period* (`mgmt:journey/period-close`).
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Accounting policy maintenance | parallel_with | Provision and liability accounting (`mgmt:capability/provision-and-liability-accounting`) | Both are used in stage 3. Whether a provision can be recorded only under a published policy is open (entry, open question 8), so no `requires` is claimed |
+| Accounting policy maintenance | parallel_with | Fixed-asset accounting (`mgmt:capability/fixed-asset-accounting`) | Both are used in stage 3, for the same reason |
+| Accounting policy maintenance | precedes | Period close (`mgmt:capability/period-close`) | Order only: stage 3 comes before stage 5 in the journey map |
+
+## Links
+
+- Capability entry: [`../capabilities/accounting-policy-maintenance.md`](../capabilities/accounting-policy-maintenance.md)
+- Specification: [`../specifications/accounting-policy-maintenance.feature`](../specifications/accounting-policy-maintenance.feature)
+- Rules: [`../policies/books-kept-per-team-and-consolidated.md`](../policies/books-kept-per-team-and-consolidated.md), [`../policies/obligations-published-once-for-every-domain.md`](../policies/obligations-published-once-for-every-domain.md)
+- Decisions: Management domain map, Decisions from review, "Who runs the corporation's HR/payroll and finance systems?"; Responsibilities confirmed in review, "The books: per-team and consolidated accounts, the period close and financial statements"
+- Cross-domain contracts it relies on: none. No context-map row carries the accounting policies out of Accounting & financial reporting, or the financial reporting obligations into it, so none was written (run notes, hand-overs without a row).
+
+## Open questions
+
+1. Which accounting standards the books follow (entry, open question 1): the contract promises the form of a policy and none of its content.
+2. The revenue recognition policy (entry, open question 2); central revenue collection waits on it for what "revenue by team" contains.
+3. Who agrees a policy besides the accountable role holder (entry, open question 3): precondition 2 rests on the candidate mode only.
+4. From when a changed policy applies and what it does to closed periods (entry, open question 4).
+5. Whether the cost allocation method is set here (entry, open question 5).
+6. To whom the policies are published and over which link (entry, open questions 6 and 7).
+7. The statement of what the finance system must do passes inside Accounting & financial reporting; the finance system configuration contract covers only funding envelopes so far (its open question 6) and does not yet take a policy change as its input.

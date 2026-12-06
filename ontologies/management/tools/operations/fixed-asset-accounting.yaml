@@ -1,0 +1,274 @@
+# Tool design for the capability "Fixed-asset accounting" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/fixed-asset-accounting, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a capitalisation or disposal judgement is in the books only once a role
+# holder has approved it; nothing is recorded on an assumed accounting policy; the
+# workplace asset register is never changed from here.
+
+id: "mgmt:tools/operations/fixed-asset-accounting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/fixed-asset-accounting"
+contract: "mgmt:catalog/contract/fixed-asset-accounting"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+
+operations:
+  - id: "mgmt:operation/fixed-asset-accounting/record-asset-acquisition"
+    purpose: "Enter an asset the corporation has acquired in the financial register and record its acquisition in the books."
+    kind: command
+    when_to_use: >-
+      Use it when an acquisition of an asset has been reported and the rule in force says
+      how it is recorded.
+    when_not_to_use: >-
+      It buys nothing and plans no spending. Do not use it to register a device in the
+      workplace asset register. Where it must be judged whether a cost is capitalised, use
+      the proposal operation.
+    inputs:
+      - fact: "The report of an acquisition"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Open: no context-map row carries it from Procurement or Payables."
+      - fact: "The rule in force for the asset"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+        note: "Open: no accounting policy is recorded."
+    outputs:
+      - fact: "The asset in the financial register"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+      - fact: "The entry in the books"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+    preconditions: [1, 4]
+    guarantees: [1, 5, 6, 7]
+    errors:
+      - "mgmt.not-ready.asset-acquisition-not-reported"
+      - "mgmt.undecided.capitalisation-and-depreciation-policy-not-defined"
+      - "mgmt.undecided.asset-report-handover-not-agreed"
+      - "mgmt.undecided.entry-for-closed-period"
+      - "mgmt.not-permitted.not-part-of-fixed-asset-accounting"
+    permission: "mgmt:permission/fixed-asset-accounting/record-asset-acquisition"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "The accounting policy and the hand-over of the report are open (contract open questions 1 and 3)."
+
+  - id: "mgmt:operation/fixed-asset-accounting/record-depreciation"
+    purpose: "Record a period's depreciation in the books for the assets in the financial register, by the rule in force."
+    kind: command
+    when_to_use: >-
+      Use it when a period's depreciation falls due, before the period is closed.
+    when_not_to_use: >-
+      It never depreciates on an assumed life or method, and never records into a closed
+      period.
+    inputs:
+      - fact: "The rule in force for the asset"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+        note: "Open: no accounting policy is recorded."
+    outputs:
+      - fact: "The entry in the books"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+      - fact: "Asset and depreciation records"
+        to: "mgmt:subdomain/tax-statutory-filings"
+        personal_data: false
+    preconditions: [2, 4]
+    guarantees: [2, 7]
+    errors:
+      - "mgmt.not-found.asset-not-in-financial-register"
+      - "mgmt.undecided.capitalisation-and-depreciation-policy-not-defined"
+      - "mgmt.undecided.entry-for-closed-period"
+    permission: "mgmt:permission/fixed-asset-accounting/record-depreciation"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "No depreciation rule is recorded (contract open question 1)."
+
+  - id: "mgmt:operation/fixed-asset-accounting/propose-asset-judgement"
+    purpose: "Prepare a capitalisation or a disposal of an asset for a role holder to approve."
+    kind: command
+    when_to_use: >-
+      Use it when a cost may have to be capitalised, or an asset is to be disposed of in
+      the books: on a reported disposal of a device, or in a product's wind-down.
+    when_not_to_use: >-
+      It puts nothing in the books. It disposes of no device and changes nothing in the
+      workplace asset register. Where it is not recorded what assets a product has, it stops.
+    inputs:
+      - fact: "The report of a device issued, recovered or disposed of"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: false
+        required: conditional
+        note: "For a device. Open: no context-map row carries it."
+      - fact: "The decision to retire, sell or spin off a product"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: conditional
+        note: "In a wind-down. Open: what assets a product has."
+      - fact: "The rule in force for the asset"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The proposed judgement, awaiting approval"
+        to: "mgmt:role/financial-controller"
+        personal_data: false
+    preconditions: [2, 4]
+    guarantees: [3, 5, 7]
+    errors:
+      - "mgmt.not-found.asset-not-in-financial-register"
+      - "mgmt.undecided.capitalisation-and-depreciation-policy-not-defined"
+      - "mgmt.undecided.product-assets-at-wind-down"
+      - "mgmt.undecided.asset-report-handover-not-agreed"
+      - "mgmt.not-permitted.not-part-of-fixed-asset-accounting"
+    permission: "mgmt:permission/fixed-asset-accounting/propose-asset-judgement"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "That the proposed capitalisation or disposal is recorded in the books."
+    open: true
+    open_note: "A product's assets at a wind-down, and which entries count as judgements, are open (contract open questions 2 and 5)."
+
+  - id: "mgmt:operation/fixed-asset-accounting/approve-asset-judgement"
+    purpose: "Approve a proposed capitalisation or disposal, so that it is recorded in the books and shown in the financial register."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role accepts a proposed judgement.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not approve a purchase, a spending plan or the
+      physical disposal of a device.
+    inputs:
+      - fact: "The proposed judgement, awaiting approval"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline of a proposed judgement"
+        from: "mgmt:role/financial-controller"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The entry in the books"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+      - fact: "The asset in the financial register"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [4, 5]
+    errors:
+      - "mgmt.not-found.asset-judgement-not-found"
+      - "mgmt.undecided.entry-for-closed-period"
+    permission: "mgmt:permission/fixed-asset-accounting/approve-asset-judgement"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "That the capitalisation or disposal stands in the books."
+    open: true
+    open_note: "Who may approve is open (contract open question 5)."
+
+  - id: "mgmt:operation/fixed-asset-accounting/decline-asset-judgement"
+    purpose: "Decline a proposed capitalisation or disposal, so that it does not stand and the books are unchanged."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role does not accept a proposed judgement.
+    when_not_to_use: >-
+      Never called by an AI agent.
+    inputs:
+      - fact: "The proposed judgement, awaiting approval"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The asset in the financial register"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [3]
+    errors:
+      - "mgmt.not-found.asset-judgement-not-found"
+      - "mgmt.declined.asset-judgement-not-accepted"
+    permission: "mgmt:permission/fixed-asset-accounting/decline-asset-judgement"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "That the proposed judgement does not stand."
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/fixed-asset-accounting/read-financial-asset-register"
+    purpose: "Read the financial register: an asset as it stands, or a proposed judgement and what became of it."
+    kind: query
+    when_to_use: >-
+      Use it to see what assets the books hold, their depreciation so far, and whether a
+      capitalisation or disposal is proposed, approved or declined.
+    when_not_to_use: >-
+      It changes nothing. It does not say who holds a device: that is the workplace asset
+      register. A proposed judgement is never returned as an entry in the books.
+    inputs:
+      - fact: "The asset in the financial register"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The asset in the financial register"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+      - fact: "Asset and depreciation records"
+        to: "mgmt:subdomain/tax-statutory-filings"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [3]
+    errors:
+      - "mgmt.not-found.asset-not-in-financial-register"
+      - "mgmt.not-ready.asset-judgement-not-approved"
+    permission: "mgmt:permission/fixed-asset-accounting/read-financial-asset-register"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+        - "mgmt:role/management-budget-steward"
+        - "mgmt:role/payables-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No event is defined: no cross-domain contract carries anything to or from this capability."
+  - "The reports from Workplace technology & support and Procurement have no context-map row, so the design names them as input facts with their source open."
+  - "No accounting policy is recorded: every recording operation stops on it until one is."

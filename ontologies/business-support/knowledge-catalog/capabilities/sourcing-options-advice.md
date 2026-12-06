@@ -1,0 +1,133 @@
+---
+id: bss:catalog/capability/sourcing-options-advice
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/sourcing-options-advice]
+sources:
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/business-support/knowledge-graph/graph.yaml
+  - bss:catalog/policy/procurement-advice-is-advisory
+  - bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
+  - bss:catalog/contract/pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets
+  - bss:catalog/contract/recruiting-partner-search
+---
+
+# Sourcing options advice
+
+Helps a Product Team work out what to buy and which sourcing routes are open to it, including a vendor already held in the Management Team's Procurement for every product. The options are advice handed to the team; the team decides what to buy and by which route, and places its own order.
+
+This entry is a draft of a **candidate** capability (`props.status: candidate`, `basis: map` in the graph). It is written for the journey *Finding and engaging a recruiting partner for a team* (`bss:journey/recruiting-partner-engagement`, stage 2). What the capability does in the other journeys that use it is covered only as far as the graph's description reaches. Nothing here is agreed until the steward approves it.
+
+## Where it sits
+
+Subdomain **Sourcing & purchasing advice**, in the **Procurement Advisory** domain of the Business Support Team (`bss:subdomain/sourcing-purchasing`). The domain map gives the subdomain "Helping a team work out what to buy and how: sourcing options, comparing quotes and buying within its budget and limits". (A subdomain says where the responsibility sits; it does not act.)
+
+The graph relates the capability to three other places:
+
+- **Purchasing & outside services** (Product Team, Finance), "destination of the advice; the decision and the placing of the order". Both teams' context maps carry the row "sourcing and vendor advice", out to the team; its cross-domain contract exists and marks sourcing options Open.
+- **Recruiting partner sourcing** (Business Support, People Enablement), "source of partner requirements; sourced with the same advice". The Business Support context map carries the row "Recruiting partner sourcing | Sourcing & purchasing advice | partner requirements | Recruiting partners are sourced with the same advice as any other service"; at domain level, "People Enablement → Procurement Advisory | Customer–supplier | Recruiting partners are sourced like any other vendor."
+- **Procurement** (Management Team), "the contracts with vendors every product depends on, which the advice points a team to". No context-map row links Sourcing & purchasing advice and the Management Team's Procurement (Open questions, 2).
+
+Two more rows touch the subdomain: "team budgets" in from Pricing, budgeting & expense advisory ("Sourcing advice works within the team's budget"; cross-domain contract exists) and "vendors chosen" out to Vendor management advice, in the same domain ("Advice follows a vendor from selection into the relationship").
+
+## Roles
+
+All roles are candidates from the graph; none is agreed.
+
+- **Accountable:** Sourcing advisor (`bss:role/sourcing-advisor`).
+- **Contributing:** Vendor relationship advisor (`bss:role/vendor-relationship-advisor`), "Pointers to vendors already in use and to the Management Team's corporate vendors"; Procurement guidance curator (`bss:role/procurement-guidance-curator`), "Self-service guide to the open sourcing routes".
+- **In this journey** (stage 2, "Search for suitable recruiting partners"): the Recruiting partner liaison (`bss:role/recruiting-partner-liaison`) and the Sourcing advisor. The stage names no Product Team role.
+
+## How it is done
+
+Candidate, from the graph: mode **AI-autonomous**, with **AI-assisted** as a secondary mode; provider **in-house**. Reason given there: "Advice only and the team decides; AI can set out routes and held vendors, with a person joining for unusual or large purchases." Under the main mode the advice reaches the team without a prior review by a Business Support role and the accountable role reviews it afterwards. What makes a purchase "unusual or large" is not recorded (Open questions, 5). That is a proposal in the graph, not a decision.
+
+## Starts when
+
+A team that has a need asks what to buy and how it could be sourced.
+
+- In `bss:journey/recruiting-partner-engagement` that is stage 2, "Search for suitable recruiting partners": a team's request for help finding a recruiting partner has been taken in with its hiring need (stage 1), and the partner requirements pass from Recruiting partner sourcing to Sourcing & purchasing advice (contract `bss:catalog/contract/recruiting-partner-search`, guarantee 2: "The partner requirements go to Sourcing & purchasing advice and the team receives the same sourcing advice as for any other outside service").
+- In `bss:journey/purchase-advice` it is stage 4, after the purchase requirements are defined.
+
+## Ends when
+
+The team holds the sourcing routes open to it for its need, with a pointer to a vendor already held in the Management Team's Procurement for every product where one serves the need, and takes its own decision. The capability ends with advice handed to the team: never with a route chosen for the team, a vendor chosen, an order, a payment or an approval. Where the team goes on to choose among vendors, the vendors under consideration are available to Vendor management advice (graph; context-map row "vendors chosen"; Open questions, 6).
+
+## Exceptions
+
+Settled by a recorded source:
+
+- **The need is not stated.** Nothing is set out; the team states the need and asks again.
+- **The need is a recruiting partner.** It is sourced "with the same advice as any other service" (context map): no separate route, rule or approval applies because the service is recruiting.
+- **The team takes another route, or none.** What it buys and how stand as the team decides; "a team may buy a service from outside within limits" (context map, design principle 1; domain map, Scope decisions, "Buying services from outside").
+- **The capability is asked to choose the route or the vendor, or to place the order.** It does not (rule below).
+- **A route depends on an outside-buying limit.** The limits are set by the Management Team and published in the service catalog; the advice never sets, changes or waives one (policy below, "What it does not change"). No limit has a value yet (`CLAUDE.md`, Known gaps).
+
+Not settled; each is an open question:
+
+- Which sourcing routes exist (Open questions, 1).
+- How the vendors held in the Management Team's Procurement for every product are known to this capability (Open questions, 2).
+- A need that is a technical component (Open questions, 3).
+- A request from a team that is not a Product Team (Open questions, 4).
+- When a person joins, and what follows when the review afterwards finds advice wrong (Open questions, 5).
+
+## Rules it depends on
+
+- [Procurement advice is advisory: the team buys](../policies/procurement-advice-is-advisory.md) (`bss:catalog/policy/procurement-advice-is-advisory`, draft): advice and guidance only; the team places its own orders and manages its own vendors within its limits; the limits are the Management Team's.
+- [The Management Team sets the delegated limits; Business Support publishes them in the service catalog](../policies/delegated-limits-set-by-the-management-team-published-in-the-service-catalog.md) (draft): where a route depends on the outside-buying limit.
+
+Not rule entries, but recorded: teams are not charged for the advice (domain map, Scope decisions, "Funding"); "Recruiting partners are sourced with the same advice as any other service" (context map, section 1) is a context-map reason, not a domain-map statement, a decision or the operating model, so no policy is written from it (Open questions, 9).
+
+No new rule is written with this entry.
+
+## Used by
+
+- `bss:journey/recruiting-partner-engagement`, stage 2, "Search for suitable recruiting partners"
+- `bss:journey/recruiting-partner-sourcing-advice`, stage 1
+- `bss:journey/purchase-advice`, stage 4
+- `bss:journey/vendor-selection-advice`, stage 1
+- `bss:journey/vendor-renewal-or-exit-advice`, stage 2
+- `bss:journey/vendor-dependency-preparation`, stage 3
+- `bss:journey/vendor-failure-advice`, stage 4
+- `bss:journey/over-limit-purchase-advice`, stage 2
+- `bss:journey/outside-buying-clarification`, stage 3
+- `bss:journey/plan-does-not-fit`, stage 3
+- `bss:journey/external-coach-engagement`, stage 2
+- `bss:journey/external-programme-adoption`, stage 1
+- `bss:journey/external-training-programme-adoption`, stage 2
+- `mgmt:journey/spend-overview-cycle`, stage 4
+- `pt:journey/product-purchase-to-payment`, stage 3
+- `tech:journey/build-or-buy-decision`, stage 2
+- A Product Team journey on a vendor's exit (stage 2, "Activation of the exit plan and choice of replacement"; Product Team journey map)
+
+Only the first was examined for this draft; `bss:journey/purchase-advice` was read for where the capability starts.
+
+## Specification
+
+[`../specifications/sourcing-options-advice.feature`](../specifications/sourcing-options-advice.feature)
+
+## Contract
+
+[`../contracts/sourcing-options-advice.md`](../contracts/sourcing-options-advice.md) (draft). The advice crosses to the team under [`../contracts/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md`](../contracts/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md) (draft; it does not yet list sourcing options). The team's budget arrives under [`../contracts/pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets.md`](../contracts/pricing-budgeting-expense-advisory-to-sourcing-purchasing-team-budgets.md) (draft). No cross-domain contract exists for the row "partner requirements"; it is owned on the Recruiting partner sourcing side (Open questions, 8).
+
+## Evidence
+
+Nothing in the Business Support or Management RAG covers sourcing or buying an outside service, or engaging a recruiting or staffing agency, in any jurisdiction. This entry states no law. The points are listed as evidence needed in the run's notes (United States: federal and the states involved, which are not listed; then Canada, federal and provincial).
+
+## Open questions
+
+1. **Which sourcing routes exist.** The sources name three things: a vendor already held in the Management Team's Procurement for every product (graph description), buying from outside within limits (domain map), and, for a technical component, the Technical Team's build-or-buy decision. No list of routes is recorded, and the "self-service guide to the open sourcing routes" is not written.
+2. **How the vendors held in the Management Team's Procurement are known here.** The graph has the advice point a team to "the contracts with vendors every product depends on"; no context-map row carries a list of them, or a request, between Sourcing & purchasing advice and the Management Team's Procurement. Whether a team must consider or use such a vendor is not recorded. Needs agreement from `mgmt-shared-operations`.
+3. **A need that is a technical component.** `bss:journey/purchase-advice` stage 3 records the gap: "the domain map does not say how a buying request is routed to the Technical Team's build-or-buy decision". Needs agreement from `tech-architecture-standards`.
+4. **Which teams may ask.** The domain map scopes the advice to Product Teams. Business Support's own buying (`bss:journey/external-coach-engagement`, `bss:journey/external-programme-adoption`), the Technical Team (`tech:journey/build-or-buy-decision`) and the Management Team (`mgmt:journey/spend-overview-cycle`) appear as users. Needs agreement from `mgmt-shared-operations` and `tech-architecture-standards`.
+5. **When a person joins, and the review afterwards.** "Unusual or large purchases" has no definition; no outside-buying limit has a value. What a role reviews after advice has reached the team, and what follows when it finds advice wrong, is not recorded.
+6. **What passes to Vendor management advice, and when.** The row says "vendors chosen"; the graph and `bss:journey/vendor-selection-advice` stage 1 hand over the vendors under consideration, before any choice.
+7. **Who receives the advice in this journey.** The row "sourcing and vendor advice" lands in Purchasing & outside services; the team's request in `bss:journey/recruiting-partner-engagement` comes with a hiring need (Membership coordinator, stage 1), and no context-map row links Recruiting partner sourcing to a Product Team (contract `bss:catalog/contract/recruiting-partner-search`, open question 1). Whether the sourcing advice reaches the team directly, or through Recruiting partner sourcing with the fitting partners, is not recorded. Needs agreement from `bss-people-enablement` and `pt-finance`.
+8. **What "partner requirements" are.** The Recruiting partner search contract names them "What the team needs from a partner"; the cross-domain contract for the row is not written (it would be owned in Recruiting partner sourcing). Needs agreement from `bss-people-enablement`.
+9. **Whether "recruiting partners are sourced with the same advice as any other service" becomes a catalog policy**, in which team and of what kind. It is a context-map reason today.
+10. **Whether a need or a sourcing option can name an individual** (an outside provider who is one person). If so, inputs and outputs here are personal data. Not recorded.
+11. **Whether the advice is recorded, where and for how long** (Records management & retention); the service level (service catalog); and the candidate role names.

@@ -1,0 +1,109 @@
+---
+id: tech:catalog/contract/build-or-buy-evaluation
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/build-or-buy-evaluation
+graph_nodes: [tech:capability/build-or-buy-evaluation]
+sources:
+  - tech:catalog/capability/build-or-buy-evaluation
+  - tech:catalog/specification/build-or-buy-evaluation
+  - tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+  - tech:catalog/policy/one-standard-billing-service-for-every-product
+  - mgmt:catalog/policy/corporate-buying-sits-in-procurement
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/management/domain-models/journey-map.md
+---
+
+# Build-or-buy evaluation: capability contract
+
+Promises whoever acts on it (Shared vendor selection, Reusable frameworks & components, and the teams whose products could embed the component) that a recorded build-or-buy outcome was decided by the Sourcing analyst on a comparison of the options; and promises that evaluating buys nothing, contracts nothing, builds nothing and obliges no Product Team. Written for `mgmt:journey/shared-vendor-contracting`, stage 1. The grouping of inputs and outputs, and the term "build-or-buy outcome", are *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The component need | Which technical component is needed and what it must do | Component sourcing (build or buy). Open: how a need from a Product Team or Business Support arrives (entry, open question 4) | no | always |
+| Estimate of the build and upkeep effort | What building and keeping up the component would take | Component maintainer (`tech:role/component-maintainer`; graph, contributing role) | no | always |
+| Fit with the reference architectures | How each option fits the reference architectures | Reference architect (`tech:role/reference-architect`; graph, contributing role) | no | always |
+| Assessments of vendors, open-source components and licences | The technical fit of each option to source | Vendor and licence assessment, same subdomain (`tech:journey/build-or-buy-decision`, stage 2) | no | when an option to source exists |
+| A comparison of the options | How the options to source and to build compare, prepared with AI. Open: against what (entry, open question 6) | Component sourcing (build or buy), same subdomain | no | always |
+| The Sourcing analyst's decision | Whether the component is to be sourced or built | Sourcing analyst (`tech:role/sourcing-analyst`) | no | always |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The build-or-buy outcome | Whether the component is to be sourced or built, with the options compared | Component sourcing (build or buy) | no |
+| The outcome, for the destination of the component | That a sourced or built component is to come | Reusable frameworks & components, same domain (context-map row "sourced or built components"); Component maintainer | no |
+| That no outcome stands | That nothing is decided, or that the request was not one this capability takes | Whoever asked | no |
+
+## Preconditions
+
+1. A need for a technical component is stated (specification, first scenario, Given).
+2. The options to source and to build have been compared, with the Component maintainer's estimate and the Reference architect's view of fit (specification, first scenario, Given; graph, contributing roles).
+3. The Sourcing analyst has decided (graph mode reason; specification, "A comparison of options is not an outcome until the Sourcing analyst has decided").
+
+## Guarantees
+
+1. A build-or-buy outcome stands only by the Sourcing analyst's decision; a comparison, however complete, is not an outcome and nothing is sourced or built on it ("A comparison of options is not an outcome until the Sourcing analyst has decided").
+2. A decided outcome is recorded in Component sourcing with the options that were compared ("The Sourcing analyst decides whether a technical component is sourced or built").
+3. Evaluating buys nothing and drafts, signs and holds no contract ("Evaluating buys nothing and holds no contract").
+4. An outcome obliges no Product Team to adopt the component: a Product Team's own choice stands unless a standard approved by the Management Team's Standards subdomain requires otherwise ("A build-or-buy outcome obliges no Product Team to adopt the component"; Technical domain map, "Demonstrate, don't police"). Billing is standardized by its own rule, not by this outcome.
+5. The outcome is known in Reusable frameworks & components, where the sourced or built component is to go (first scenario; context-map row "sourced or built components").
+
+## Error behaviour
+
+All codes but `tech.undecided.billing-third-party-not-decided` are new and are proposed in this run's notes. No scenario covers the `undecided` and `withdrawn` rows.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| An evaluation is asked for and no component need is stated | `tech.not-ready.component-need-not-stated` | Nothing is compared or decided | States the need |
+| An outcome is to be recorded, read as standing or acted on, and the Sourcing analyst has not decided | `tech.not-ready.build-or-buy-not-decided` | No outcome stands (guarantee 1) | Puts the comparison to the Sourcing analyst |
+| An outcome is asked about and none is recorded for the component | `tech.not-found.no-build-or-buy-outcome` | Nothing is returned as an outcome; a comparison is not returned in its place | Asks for an evaluation |
+| The capability is asked to buy, to draft, sign or hold a contract, to select a vendor, or to build the component | `tech.declined.evaluation-buys-and-builds-nothing` | None of it is done here (guarantee 3) | Shared vendor selection for a vendor every product depends on; Procurement, or the team within its limits, for buying; Reusable frameworks & components for a built component |
+| An outcome is to be acted on and it is needed whether it is a decision or needs agreement elsewhere when money is spent | `tech.undecided.build-or-buy-outcome-standing` | The outcome stays as recorded; nothing is bought on it by assumption | Stops and raises the open question (entry, open question 1) |
+| An outcome says "source" for a component for shared use and it is needed who buys it | `tech.undecided.shared-component-buyer-not-defined` | Nothing is bought on an assumption | Stops and raises the open question (entry, open question 2) |
+| A comparison needs criteria, weights or thresholds and none is recorded | `tech.undecided.build-or-buy-criteria-not-defined` | No option is ranked by an invented criterion | Stops and raises the open question (entry, open question 6) |
+| The component is the billing service and it is needed whether building it is still an option | `tech.undecided.billing-third-party-not-decided` | No option is ruled in or out by assumption | Stops and raises the open question (entry, open question 3) |
+| A Product Team or Business Support asks for an evaluation of a team's own purchase | `tech.undecided.evaluation-for-a-team-own-purchase` | Nothing is promised on this contract; the team's own choice stands (guarantee 4) | Stops and raises the open question (entry, open question 4); Business Support's sourcing advice serves the team meanwhile |
+| An outcome is withdrawn, for example when the need falls away or a recommended component is reviewed | `tech.withdrawn.build-or-buy-outcome-withdrawn` | The outcome no longer stands. Open: who is told | Asks for a new evaluation if the need remains |
+
+## Rules enforced
+
+- [mgmt:catalog/policy/corporate-buying-sits-in-procurement](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md) (points 1 and 2): guarantee 3.
+- [tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement](../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md): guarantee 3, for a vendor every product depends on.
+- Technical domain map, purpose, "Demonstrate, don't police" (no catalog entry): guarantee 4.
+- The capability's candidate mode (graph: "needs an accountable role"): precondition 3, guarantee 1. A candidate, not a rule.
+
+## Related capabilities
+
+Edges to other capabilities of `mgmt:journey/shared-vendor-contracting`. Report only; proposed.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Vendor and licence assessment (`tech:capability/vendor-and-licence-assessment`) | precedes | Build-or-buy evaluation | Order only, from `tech:journey/build-or-buy-decision` (stage 2 before stage 3); in this journey both are in stage 1. Not `requires`: an evaluation with no option to source needs no assessment |
+
+No edge to Shared vendor selection or Billing service sourcing (same stage) is reported: no source says a shared vendor is selected only after an outcome of "source" (entry, open question 7), and for billing the route is set by its own rule. No edge to later stages is reported: nothing this capability produces is an input of a contract there.
+
+## Links
+
+- Capability entry: [`../capabilities/build-or-buy-evaluation.md`](../capabilities/build-or-buy-evaluation.md)
+- Specification: [`../specifications/build-or-buy-evaluation.feature`](../specifications/build-or-buy-evaluation.feature)
+- Rules: [`corporate-buying-sits-in-procurement`](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md) (Management Team); [`../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md`](../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md); [`../policies/one-standard-billing-service-for-every-product.md`](../policies/one-standard-billing-service-for-every-product.md)
+- Decisions: Technical domain map, purpose ("Demonstrate, don't police"); scope decision "Billing".
+- Cross-domain contracts it relies on: none. The row "sourced or built components" is inside the Architecture & Standards domain.
+
+## Open questions
+
+1. Whether the outcome is a decision or a recommendation that needs agreement elsewhere when money is spent (entry, open question 1): guarantee 1 and the first scenario rest on the graph description.
+2. Who buys a component sourced for shared use (entry, open question 2).
+3. Whether building the billing service is still weighed (entry, open question 3).
+4. What a Product Team or Business Support asks of this capability, and on which link (entry, open question 4): four of their journeys use it and nothing is promised to them here.
+5. The graph relates the capability to Business Support's Sourcing & purchasing; no context-map row runs there (entry, open question 5).
+6. What the options are weighed against (entry, open question 6).
+7. The order of the four Technical Team capabilities in stage 1 (entry, open question 7).

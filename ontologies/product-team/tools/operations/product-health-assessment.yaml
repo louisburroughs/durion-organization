@@ -1,0 +1,191 @@
+# Tool design for the capability "Product health assessment". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/product-health-assessment, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: computed indicators are never a health judgement. The
+# judgement about the team is made by a person. No operation here declares a
+# team failing or decides a succession, transfer or retirement, and none
+# passes the judgement to the Management Team: no agreed message carries it.
+
+id: "pt:tools/operations/product-health-assessment"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/product-health-assessment"
+contract: "pt:catalog/contract/product-health-assessment"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a portfolio and workforce planning workspace Durion builds."
+
+operations:
+  - id: "pt:operation/product-health-assessment/check-result-indicators"
+    purpose: "Compute the result indicators from the product's results, by rule."
+    kind: query
+    when_to_use: >-
+      Use it to see the indicators on their own, before or between assessments.
+      It is the part of the capability that runs by rule.
+    when_not_to_use: >-
+      It changes nothing and judges nothing: what it returns is never a health judgement.
+      Do not present its result as measured against criteria for a sustainable or failing product; none is defined.
+    inputs:
+      - fact: "Product health: the roadmap and the product results"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Usage and results analysis"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: open
+        note: "Arrives through Product roadmap & improvement; whether it is an input is open (contract open question 3)."
+    outputs:
+      - fact: "The result indicators"
+        to: "pt:role/continuity-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "pt.not-ready.product-health-evidence-not-available"
+      - "pt.undecided.product-health-criteria"
+      - "pt.undecided.product-results-content-undefined"
+    permission: "pt:permission/product-health-assessment/check-result-indicators"
+    callers:
+      roles:
+        - "pt:role/continuity-steward"
+        - "pt:role/roadmap-steward"
+        - "pt:role/business-analyst"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 3: which indicators are computed, from which results and for which period, is not defined."
+
+  - id: "pt:operation/product-health-assessment/propose-health-assessment"
+    purpose: "Set out the indicators and the evidence of the product's health for the Continuity steward to judge."
+    kind: command
+    when_to_use: >-
+      Use it when a portfolio review is due, a results period or roadmap round ends, or a succession need is to be recognized.
+      The draft is evidence set out for a person; it holds no judgement.
+    when_not_to_use: >-
+      It does not say whether the product or the team is sustainable.
+      It records nothing about a named member.
+      It sends nothing to the Management Team.
+    inputs:
+      - fact: "Product health: the roadmap and the product results"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Usage and results analysis"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: open
+        note: ""
+      - fact: "Other health signals"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Account health, reliability and the product P&L; no context-map row carries them here (contract open question 3)."
+    outputs:
+      - fact: "The drafted assessment"
+        to: "pt:role/continuity-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 5]
+    errors:
+      - "pt.not-ready.product-health-evidence-not-available"
+      - "pt.undecided.product-health-criteria"
+      - "pt.undecided.product-health-judgement-about-members"
+    permission: "pt:permission/product-health-assessment/propose-health-assessment"
+    callers:
+      roles:
+        - "pt:role/continuity-steward"
+        - "pt:role/roadmap-steward"
+        - "pt:role/business-analyst"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 and 3: no criteria for sustainable or failing; which signals are inputs."
+
+  - id: "pt:operation/product-health-assessment/record-health-judgement"
+    purpose: "Record the Continuity steward's judgement of whether the product and its team remain sustainable."
+    kind: command
+    when_to_use: >-
+      Use it when the Continuity steward has read the drafted assessment and made the judgement.
+      The judgement then stands with the indicators it rests on.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It declares no team failing and decides no split, successors, transfer or retirement: those are the Management Team's.
+      It changes no roadmap, budget or commitment.
+    inputs:
+      - fact: "The Continuity steward's judgement"
+        from: "pt:role/continuity-steward"
+        personal_data: true
+        required: always
+        note: "Flagged as a precaution: it is a judgement about people; what it may record about named members is open (contract open question 5)."
+    outputs:
+      - fact: "The health judgement"
+        to: "pt:subdomain/product-succession-continuity"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "pt.not-ready.product-health-evidence-not-available"
+      - "pt.not-permitted.matter-reserved-outside-team"
+      - "pt.undecided.product-health-judgement-contested"
+      - "pt.undecided.product-health-judgement-about-members"
+      - "pt.undecided.product-health-report-not-agreed"
+    permission: "pt:permission/product-health-assessment/record-health-judgement"
+    callers:
+      roles:
+        - "pt:role/continuity-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 4 and 5: how the judgement reaches the Management Team; whether the team must agree it; what it may say about named members."
+
+  - id: "pt:operation/product-health-assessment/read-health-judgement"
+    purpose: "Read the product's current health judgement and the indicators it rests on."
+    kind: query
+    when_to_use: >-
+      Use it inside the team to rely on the judgement: for key dependency tracking, continuity planning or a succession case.
+    when_not_to_use: >-
+      It changes nothing.
+      When no judgement has been made it returns none, never the indicators in its place.
+      It is not how the Management Team receives the judgement; that route is open.
+    inputs:
+      - fact: "The product asked about"
+        from: "pt:subdomain/product-succession-continuity"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The health judgement"
+        to: "pt:subdomain/product-succession-continuity"
+        personal_data: true
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "pt.not-found.product-health-judgement-not-found"
+      - "pt.not-ready.product-health-not-judged"
+    permission: "pt:permission/product-health-assessment/read-health-judgement"
+    callers:
+      roles:
+        - "pt:role/continuity-steward"
+        - "pt:role/roadmap-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 5: who may see the judgement, inside and outside the team, is not recorded."
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row leaves Product succession & continuity for the Management Team, and whether the health judgement is part of the product results the existing cross-domain contract carries is open (contract open question 1). The Portfolio steward is therefore not a caller of any operation."
+  - "No command carries an approval block: the mode is AI-assisted. The person's judgement is its own operation (record-health-judgement), which no AI agent may call."
+  - "The judgement is flagged as personal data as a precaution, because it is a judgement about people; the flags have not been reviewed by Data Management & Security."
+  - "check-result-indicators is the deterministic part (the graph's secondary mode); which indicators and rules it applies are not defined."

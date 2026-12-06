@@ -1,0 +1,99 @@
+---
+id: pt:catalog/contract/opportunity-management
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/opportunity-management
+graph_nodes: [pt:capability/opportunity-management]
+sources:
+  - pt:catalog/capability/opportunity-management
+  - pt:catalog/specification/opportunity-management
+  - bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
+  - bss:catalog/contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Opportunity management: capability contract
+
+Promises the Product Team that every lead handed to sales is either qualified or not by a person's decision, that every opportunity ends with a recorded outcome, and that an opportunity which reaches the contract stage becomes a contract request with its deal facts. Promises everyone else that an opportunity agrees no terms and binds nobody. It states no law. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The lead | That a prospect has shown interest, and in what | Marketing (context map: "leads"); held in Sales & customer contracts. Open: other origins (entry, open question 3) | yes: a lead can name a contact person at the prospect | always |
+| The qualification decision | Whether the lead is worth pursuing as an opportunity | Account executive | no | always |
+| The outcome | Won or lost | Account executive | no | to close the opportunity |
+| The deal facts | What the contract is for, with whom, and the commercial terms the team wants (Business Support glossary, "Deal facts") | Account executive; held in Sales & customer contracts | Open: yes where the customer or a named signatory is a person | when a contract is asked for |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The qualified opportunity | That a lead is being worked as a sales opportunity | Sales & customer contracts (held there) | yes, as the lead |
+| The recorded outcome | Won or lost. Open: what "won" means (entry, open question 1) | Sales & customer contracts (held there) | no |
+| The contract request and the deal facts | As the cross-domain contract's "Required" row states them | Contract support (Business Support Team; context-map row "contract drafts for deals") | Open, as the deal facts |
+
+## Preconditions
+
+1. A lead has been handed to Sales & customer contracts (context map, section 1, Marketing to Sales & customer contracts, "leads"; scenario "A lead from Marketing is qualified as a sales opportunity").
+2. For an outcome or a contract request: the lead has been qualified as an opportunity (scenarios "Every opportunity ends with a recorded outcome" and "An opportunity that reaches the contract stage becomes a contract request").
+
+## Guarantees
+
+1. A lead is recorded as a qualified opportunity only on the Account executive's decision ("A lead from Marketing is qualified as a sales opportunity"; rests on the candidate mode).
+2. Every qualified opportunity that is closed has a recorded outcome, won or lost ("Every opportunity ends with a recorded outcome").
+3. When the Account executive asks for a contract for the deal, the contract request and the deal facts are handed to Contract support, and the deal and its commercial terms remain the team's ("An opportunity that reaches the contract stage becomes a contract request").
+4. It agrees no commercial terms and signs nothing: an opportunity, whatever its outcome, binds nobody ("An opportunity binds nobody"; Business Support policy, points 1 to 3).
+
+## Error behaviour
+
+All codes below with the prefix `pt` are new with this contract.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| Qualification is asked for and no lead has been handed over | `pt.not-ready.lead-not-handed-over` | Nothing is recorded as an opportunity | Has the lead handed over (Lead generation, Marketing) |
+| An outcome or a contract request is asked for and the lead has not been qualified | `pt.not-ready.opportunity-not-qualified` | No outcome is recorded and nothing is handed to Contract support | Has the Account executive decide the qualification |
+| An opportunity is looked for and none is recorded | `pt.not-found.opportunity-not-found` | Nothing is returned | Checks whether the lead was handed over and qualified |
+| Opportunity management is asked to agree terms with the customer, or to treat a won opportunity as a signed contract | `pt.not-permitted.opportunity-agrees-and-signs-nothing` | Nobody is bound (guarantee 4) | Takes the terms to Customer terms negotiation and the final contract to Contract signature routing |
+| A lead is to be qualified, or a self-service opportunity closed, by an AI agent alone, and no rule says within what limits | `pt.undecided.opportunity-qualification-rules` | Nothing is qualified or closed without the Account executive | Stops and raises the open question (entry, open question 2) |
+| An opportunity is to be recorded as won and no rule says what makes it won | `pt.undecided.opportunity-won-not-defined` | The outcome recorded is the Account executive's statement only | Stops and raises the open question (entry, open question 1) |
+| It must be known what may be kept about a prospect or its contact person, or how a prospect may be contacted | `pt.undecided.prospect-data-safeguards` | Nothing is assumed | Stops and raises the open question (entry, open question 4) |
+| The prospect withdraws | `pt.withdrawn.prospect-withdrew` | Open: whether the opportunity is then lost | Open |
+| The deal facts are not given clearly enough for a draft | `bss.not-ready.contract-deal-facts-not-given` (Business Support Team; existing) | Nothing is drafted | Gives the deal facts, then asks again |
+
+## Rules enforced
+
+- `bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team`: guarantee 4 and the not-permitted error.
+- Guarantee 1 rests on the graph's mode (candidate), not on a catalog rule.
+
+## Related capabilities
+
+Edges to capabilities of `bss:journey/contract-request-to-signature`.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Opportunity management | triggers | Service request intake (`bss:capability/service-request-intake`) | The journey starts when a Product Team asks for a contract for a deal; for a customer contract that request comes from an opportunity reaching the contract stage (journey trigger and "Comes from") |
+| Opportunity management | precedes | Contract drafting (`bss:capability/contract-drafting`) | Stage 1 before stage 4. Not `requires`: drafting is also asked for by Procurement and for purchases |
+| Opportunity management | precedes | Customer terms negotiation (`pt:capability/customer-terms-negotiation`) | Stage 1 before stage 5. Not `requires`: a renewal or expansion is negotiated with no new opportunity |
+
+## Links
+
+- Capability entry: [`../capabilities/opportunity-management.md`](../capabilities/opportunity-management.md)
+- Specification: [`../specifications/opportunity-management.feature`](../specifications/opportunity-management.feature)
+- Rules: [`../../../business-support/knowledge-catalog/policies/contract-signature-by-delegated-authority-or-the-management-team.md`](../../../business-support/knowledge-catalog/policies/contract-signature-by-delegated-authority-or-the-management-team.md)
+- Decisions: none of its own.
+- Cross-domain contracts it relies on: [`contract-support-to-sales-customer-contracts-contract-drafts-for-deals`](../../../business-support/knowledge-catalog/contracts/contract-support-to-sales-customer-contracts-contract-drafts-for-deals.md) (Business Support Team owns it).
+
+## Open questions
+
+1. What "won" means (entry, open question 1). Guarantee 2 records the word only.
+2. The rules for AI qualification and self-service opportunities (entry, open question 2). The secondary mode (AI-autonomous) has no scenario.
+3. The contract request reaches Business Support twice in the journey's stage 1: through Service request intake and as the "Required" row of the drafting link. Whether a contract request goes through Service request intake or straight to Contract support is not stated.
+4. No row carries the won opportunity to the contract register or the lost one anywhere; both sit in Sales & customer contracts, which needs none.
+5. Personal data of prospects (entry, open question 4).

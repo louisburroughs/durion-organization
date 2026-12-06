@@ -1,0 +1,242 @@
+# Tool design for the capability "Company card administration" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/company-card-administration, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no card is issued without a person's approval; a leaver's card is withdrawn;
+# card spend is recorded to the team it belongs to and no team's spending is approved here.
+
+id: "mgmt:tools/operations/company-card-administration"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/company-card-administration"
+contract: "mgmt:catalog/contract/company-card-administration"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+
+operations:
+  - id: "mgmt:operation/company-card-administration/propose-card-issue"
+    purpose: "Prepare the issue of a company card to an employee and put it to the accountable role holder."
+    kind: command
+    when_to_use: >-
+      Use it when a card has been asked for an employee. The wish for a card is taken in as a
+      fact; making it is not a call anyone here approves.
+    when_not_to_use: >-
+      It issues nothing. It sets no limit by guess: where who may hold a card or its limit is
+      not recorded, it stops.
+    inputs:
+      - fact: "The wish for a card"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Open: who asks, and whether the team confirms (contract open question 1)."
+      - fact: "Card limits and who may hold a card"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Not recorded anywhere."
+      - fact: "The bank controls the card programme runs under"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "A proposed issue or withdrawal, for approval"
+        to: "mgmt:role/payables-specialist"
+        personal_data: true
+    preconditions: [1, 5]
+    guarantees: [2]
+    errors:
+      - "mgmt.undecided.card-eligibility-and-limits-not-defined"
+    permission: "mgmt:permission/company-card-administration/propose-card-issue"
+    callers:
+      roles:
+        - "mgmt:role/payables-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/payables-specialist"
+      moment: before_effect
+      what_is_approved: "That the proposed issue goes forward for approval; no card is issued on this step."
+    open: true
+    open_note: "Who may hold a card, with what limit, and who asks are open (contract open question 1), so no team role is a caller."
+
+  - id: "mgmt:operation/company-card-administration/approve-card-issue"
+    purpose: "Approve the issue of a company card, which issues it."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the accountable role has decided that the card is to be issued.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves no spending and changes no team's budget.
+    inputs:
+      - fact: "A proposed issue or withdrawal, for approval"
+        from: "mgmt:subdomain/payables"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The card issued"
+        to: "external party: card issuer"
+        personal_data: true
+      - fact: "The card issued"
+        to: "mgmt:subdomain/payables"
+        personal_data: true
+    preconditions: [1, 2, 5]
+    guarantees: [1, 2, 5]
+    errors:
+      - "mgmt.undecided.card-eligibility-and-limits-not-defined"
+      - "mgmt.provider-unavailable.card-issuer-not-confirmed"
+      - "mgmt.not-ready.card-issue-not-approved"
+    permission: "mgmt:permission/company-card-administration/approve-card-issue"
+    callers:
+      roles:
+        - "mgmt:role/payables-specialist"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/payables-specialist"
+      moment: before_effect
+      what_is_approved: "That this employee is issued a company card."
+    open: true
+    open_note: "Card limits and who may hold a card are open (contract open question 1)."
+
+  - id: "mgmt:operation/company-card-administration/decline-card-issue"
+    purpose: "Decline the issue of a company card."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the accountable role has decided that the card is not to be issued.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no card that is already held.
+    inputs:
+      - fact: "A proposed issue or withdrawal, for approval"
+        from: "mgmt:subdomain/payables"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "That no card is issued"
+        to: "mgmt:subdomain/payables"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "mgmt.declined.card-issue-not-approved"
+    permission: "mgmt:permission/company-card-administration/decline-card-issue"
+    callers:
+      roles:
+        - "mgmt:role/payables-specialist"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/payables-specialist"
+      moment: before_effect
+      what_is_approved: "That no card is issued on this request."
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/company-card-administration/withdraw-company-card"
+    purpose: "Withdraw a company card so that it can no longer be used."
+    kind: command
+    when_to_use: >-
+      Use it when Employment & separation has given the leaver signal for a card holder, or
+      a role holder has decided on another ground that a card is to be withdrawn.
+    when_not_to_use: >-
+      It does not settle the spend already made on the card, and it is not the leaver's
+      offboarding. Do not use it on a signal that has not been given.
+    inputs:
+      - fact: "The leaver signal"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: conditional
+        note: "For a leaver's withdrawal. Open: no context-map row carries it."
+      - fact: "The approval or the decline of an issue or a withdrawal"
+        from: "mgmt:role/payables-specialist"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The card withdrawn"
+        to: "external party: card issuer"
+        personal_data: true
+      - fact: "The card withdrawn"
+        to: "mgmt:subdomain/payables"
+        personal_data: true
+    preconditions: [2, 3]
+    guarantees: [3]
+    errors:
+      - "mgmt.not-found.company-card-not-found"
+      - "mgmt.not-ready.no-leaver-signal"
+      - "mgmt.undecided.leaver-signal-not-defined"
+      - "mgmt.undecided.card-withdrawal-approval-for-a-leaver"
+      - "mgmt.provider-unavailable.card-issuer-not-confirmed"
+    permission: "mgmt:permission/company-card-administration/withdraw-company-card"
+    callers:
+      roles:
+        - "mgmt:role/payables-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/payables-specialist"
+      moment: before_effect
+      what_is_approved: "That this card is withdrawn."
+    open: true
+    open_note: "Whether a leaver's withdrawal waits for approval, and how the leaver signal reaches Payables, are open (contract open questions 2 and 3)."
+
+  - id: "mgmt:operation/company-card-administration/record-card-spend-settlement"
+    purpose: "Record the settlement and reconciliation of spend on a card and pass it on for recording in its team's books."
+    kind: command
+    when_to_use: >-
+      Use it when the card issuer states the spend on a card and it has been matched to the
+      team it belongs to.
+    when_not_to_use: >-
+      It never records spend to a guessed team and never approves or refuses the spending.
+      It is not the team's spend report.
+    inputs:
+      - fact: "Spend made on a card"
+        from: "external party: card issuer"
+        personal_data: true
+        required: always
+      - fact: "The team's accounts in the books"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Card spend, for recording by team"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: true
+      - fact: "Spend held unreconciled"
+        to: "mgmt:role/payables-specialist"
+        personal_data: true
+    preconditions: [4, 5]
+    guarantees: [4, 5]
+    errors:
+      - "mgmt.not-found.company-card-not-found"
+      - "mgmt.undecided.card-spend-not-reconciled"
+      - "mgmt.not-ready.team-accounts-not-opened"
+      - "mgmt.undecided.card-issuer-settlement-route"
+    permission: "mgmt:permission/company-card-administration/record-card-spend-settlement"
+    callers:
+      roles:
+        - "mgmt:role/payables-specialist"
+        - "mgmt:role/treasurer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/payables-specialist"
+      moment: before_effect
+      what_is_approved: "That the settled spend is matched to the right team before it is passed on for recording."
+    open: true
+    open_note: "What spend is matched against, what follows when it cannot be, and how the card issuer is paid are open (contract open questions 4 and 5)."
+
+open_questions:
+  - "Settlement and reconciliation run by rule in the graph (secondary mode deterministic), but the validator's rule for the primary mode puts an approval before effect on record-card-spend-settlement; whether that is wanted is for the Technical Team's method and the steward."
+  - "No event is defined: card spend passes inside Finance & Investor Relations, the card issuer is an external party, and no cross-domain contract carries a card request in or the leaver signal across."
+  - "No operation takes a card request from a team: who asks, and whether the team confirms, is open, and no context-map row carries it."
+  - "Every fact here is about a named card holder and is flagged as personal data; Data Management & Security has not reviewed the flags."

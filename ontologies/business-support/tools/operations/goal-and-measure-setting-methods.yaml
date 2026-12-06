@@ -1,0 +1,162 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/goal-and-measure-setting-methods.
+
+id: "bss:tools/operations/goal-and-measure-setting-methods"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/goal-and-measure-setting-methods"
+contract: "bss:catalog/contract/goal-and-measure-setting-methods"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+
+operations:
+  - id: "bss:operation/goal-and-measure-setting-methods/propose-method"
+    purpose: "Prepare a new or revised goal and measure-setting method for approval."
+    kind: command
+    when_to_use: >-
+      Use it when the method is drafted, or revised on a team's need or on the Marketing
+      methods steward's view of its fit with marketing goals. Nothing is provided to teams
+      until a person approves it.
+    when_not_to_use: >-
+      It never proposes a goal, a measure, a baseline or a target for any team, the
+      Management Team included. It does not retire the method: no rule covers that, so
+      stop and raise the open question.
+    inputs:
+      - fact: "Method need"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "From a Product Team or the Management Team; the using Management subdomain is open (contract open question 1)."
+      - fact: "Fit with marketing goals and measures"
+        from: "bss:role/marketing-methods-steward"
+        personal_data: false
+        required: conditional
+        note: "When the method is drafted or revised."
+    outputs:
+      - fact: "Proposed method awaiting approval"
+        to: "bss:role/analytics-methods-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 4]
+    errors:
+      - "bss.declined.goals-and-targets-stay-with-team"
+      - "bss.undecided.method-revision-or-retirement"
+    permission: "bss:permission/goal-and-measure-setting-methods/propose-method"
+    callers:
+      roles:
+        - "bss:role/analytics-methods-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/analytics-methods-steward"
+      moment: before_effect
+      what_is_approved: "The new or revised goal and measure-setting method, before any team can pick it up."
+    open: true
+    open_note: "Revision and retirement are not covered by any capability (contract open question 3)."
+
+  - id: "bss:operation/goal-and-measure-setting-methods/approve-method"
+    purpose: "Approve a proposed goal and measure-setting method so that it is the method teams pick up."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has read the proposed method and
+      judges it sound. Declining leaves the method as last approved.
+    when_not_to_use: >-
+      An AI agent never calls it. It approves the method only, never a goal, a measure or
+      a target a team has chosen, and it is not an approval a team needs before setting
+      its goals.
+    inputs:
+      - fact: "Proposed method awaiting approval"
+        from: "bss:subdomain/business-analytics-methods-training"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The goal and measure-setting method"
+        to: "pt:subdomain/business-analytics"
+        personal_data: false
+      - fact: "The goal and measure-setting method"
+        to: "mgmt:subdomain/strategy"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 4]
+    errors:
+      - "bss.declined.goal-and-measure-method-draft-not-accepted"
+    permission: "bss:permission/goal-and-measure-setting-methods/approve-method"
+    callers:
+      roles:
+        - "bss:role/analytics-methods-steward"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/analytics-methods-steward"
+      moment: before_effect
+      what_is_approved: "The new or revised goal and measure-setting method, before any team can pick it up."
+    open: true
+    open_note: "Whether the approved method is then published through the Analytics method library is open (contract open question 2), as is the using Management subdomain (open question 1)."
+
+  - id: "bss:operation/goal-and-measure-setting-methods/read-method"
+    purpose: "Pick up the approved goal and measure-setting method."
+    kind: query
+    when_to_use: >-
+      Use it when a team is about to choose its own goals, measures, baselines and targets,
+      or to review its performance, for example when the Management Team sets its
+      corporate performance measures. It needs no request and no approval.
+    when_not_to_use: >-
+      It returns the method, never a goal, a measure or a target. It shows no draft that
+      has not been approved. A team's goal-setting does not wait on it.
+    inputs:
+      - fact: "Method need"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "What the team wants the method for; the method needs no request."
+    outputs:
+      - fact: "The goal and measure-setting method"
+        to: "pt:subdomain/business-analytics"
+        personal_data: false
+      - fact: "The goal and measure-setting method"
+        to: "mgmt:subdomain/strategy"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 3, 4]
+    errors:
+      - "bss.not-found.no-goal-and-measure-method-published"
+      - "bss.not-ready.goal-and-measure-method-not-approved"
+      - "bss.undecided.management-subdomain-using-analytics-methods"
+    permission: "bss:permission/goal-and-measure-setting-methods/read-method"
+    callers:
+      roles:
+        - "pt:role/business-analyst"
+        - "pt:role/product-marketer"
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/portfolio-steward"
+        - "bss:role/analytics-methods-steward"
+        - "bss:role/marketing-methods-steward"
+        - "bss:role/marketing-analytics-trainer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Which Management subdomain and which Product Team subdomains the method reaches are open (contract open questions 1 and 6)."
+
+events:
+  - id: "bss:event/goal-and-measure-setting-methods/goal-and-measure-method-approved"
+    direction: emits
+    fact: "The goal and measure-setting method"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/business-analytics-methods-training-to-strategy-analytics-methods-training"
+    counterpart: "mgmt:subdomain/strategy"
+    operation: "bss:operation/goal-and-measure-setting-methods/approve-method"
+
+open_questions:
+  - "Whether this capability or the Analytics method library publishes the approved method is open (contract open question 2); the event above may belong to the library."
+  - "No operation revises or retires the method (contract open question 3)."
+  - "No operation answers a team's question on applying the method: where that help stops is not defined (contract open question 4)."
+  - "The Product Team row has no cross-domain contract, so no event to a Product Team subdomain is written."

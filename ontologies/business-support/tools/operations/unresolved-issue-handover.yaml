@@ -1,0 +1,119 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/unresolved-issue-handover, for
+# mgmt:journey/escalated-deadlock-resolution, stage 4. The capability is a proposal.
+# Kept visible: the capability is human-only, so no AI agent may call any operation. The
+# hand-over is a fixed message with nothing that was said; it is not a request for
+# consensus facilitation and not an escalation, both of which stay the team's own.
+
+id: "bss:tools/operations/unresolved-issue-handover"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/unresolved-issue-handover"
+contract: "bss:catalog/contract/unresolved-issue-handover"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: manual
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+
+operations:
+  - id: "bss:operation/unresolved-issue-handover/hand-over-unresolved-issue"
+    purpose: "Pass on to consensus facilitation that a collective issue exists which conflict coaching could not settle."
+    kind: command
+    when_to_use: >-
+      Use it when the Conflict coach judges that a matter brought to conflict coaching is a
+      collective issue and that the coaching has not settled it. It tells the Consensus
+      facilitator that the issue exists, in a fixed form.
+    when_not_to_use: >-
+      Do not use it for a disagreement between people that is not a collective issue, or
+      for a conduct or wage complaint. It carries nothing that was said, no positions and
+      no reasons. It does not ask for consensus facilitation and does not escalate: the
+      team does both itself. Not to be used until it is decided whether the people coached
+      must agree.
+    inputs:
+      - fact: "That conflict coaching took place"
+        from: "bss:subdomain/mediation-conflict-resolution"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "The Conflict coach's judgement"
+        from: "bss:role/mediator"
+        personal_data: true
+        required: always
+        note: "That the matter is collective and not settled; never why."
+      - fact: "The agreement of the people coached"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "Whether it is needed is open (contract open question 1)."
+    outputs:
+      - fact: "That an unresolved collective issue exists"
+        to: "bss:role/consensus-facilitator"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "bss.not-ready.no-conflict-coaching-on-matter"
+      - "bss.declined.not-a-collective-issue"
+      - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
+      - "bss.declined.escalation-decision-stays-with-team"
+      - "bss.undecided.unresolved-issue-handover-agreement-and-content"
+      - "bss.undecided.conflict-coaching-engagement-end"
+      - "bss.undecided.consensus-facilitation-of-own-team"
+    permission: "bss:permission/unresolved-issue-handover/hand-over-unresolved-issue"
+    callers:
+      roles:
+        - "bss:role/mediator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the people coached must agree and what the message may name are open (contract open questions 1 and 2); where the hand-over belongs in the journey is open (contract open question 3)."
+
+  - id: "bss:operation/unresolved-issue-handover/read-unresolved-issue"
+    purpose: "See that an unresolved collective issue has been passed on to consensus facilitation."
+    kind: query
+    when_to_use: >-
+      Use it when the Consensus facilitator, or the Conflict coach who passed the issue on,
+      needs to see that the hand-over was made, for example when the team later asks for
+      consensus facilitation.
+    when_not_to_use: >-
+      It returns nothing that was said in conflict coaching. It is not a request for
+      facilitation and shows nothing about one. The Management Team does not use it: on
+      escalation it asks for the steps already taken.
+    inputs:
+      - fact: "That conflict coaching took place"
+        from: "bss:subdomain/mediation-conflict-resolution"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "That an unresolved collective issue exists"
+        to: "bss:role/consensus-facilitator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
+      - "bss.not-ready.consensus-facilitation-not-requested"
+      - "bss.undecided.unresolved-issue-handover-receipt"
+    permission: "bss:permission/unresolved-issue-handover/read-unresolved-issue"
+    callers:
+      roles:
+        - "bss:role/consensus-facilitator"
+        - "bss:role/mediator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "What the Consensus facilitator does on receipt is open (contract open question 4)."
+
+events: []
+
+open_questions:
+  - "Whether the people coached must agree before the issue is passed on is not decided; until it is, the hand-over passes nothing (contract open question 1)."
+  - "What the fixed message names of the issue and of the team is not defined (contract open question 2)."
+  - "The secondary mode (deterministic, for the fixed message) cannot be expressed in this file; the whole capability is designed as human-only."
+  - "No event is defined: the hand-over stays inside the Coaching & Advice domain, and no cross-domain contract carries it."
+  - "The journey places the hand-over at the Management Team's consultation; the context map places it before consensus facilitation and escalation (contract open question 3)."

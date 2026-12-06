@@ -1,0 +1,200 @@
+# Tool design for the capability "Feedback loop closure". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/feedback-loop-closure, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: replies rest only on the agreed roadmap, and none is given to
+# a customer until the Customer insight steward approves it.
+
+id: "pt:tools/operations/feedback-loop-closure"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/feedback-loop-closure"
+contract: "pt:catalog/contract/feedback-loop-closure"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/feedback-loop-closure/propose-feedback-reply"
+    purpose: "Draft, from the agreed roadmap, what each customer who gave feedback the round considered is to be told became of it."
+    kind: command
+    when_to_use: >-
+      Use it once the team has agreed its roadmap by consensus, for the feedback the round considered.
+    when_not_to_use: >-
+      Never draft from a prioritization proposal or an order the team has not agreed.
+      What it drafts is not given to anyone.
+      Do not say anything about timing or about feedback the round did not consider while the rule on that is open.
+    inputs:
+      - fact: "The agreed roadmap"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: "No context-map row carries it to Customer feedback & discovery (contract open question 2)."
+      - fact: "The feedback and stated needs the round considered"
+        from: "pt:subdomain/customer-feedback-discovery"
+        personal_data: true
+        required: always
+      - fact: "Who gave the feedback"
+        from: "pt:subdomain/customer-feedback-discovery"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The drafted reply"
+        to: "pt:role/customer-insight-steward"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 3]
+    errors:
+      - "pt.not-ready.roadmap-order-not-agreed"
+      - "pt.not-found.roadmap-not-found"
+      - "pt.not-found.consolidated-feedback-not-found"
+      - "pt.undecided.roadmap-outcome-handover-not-agreed"
+      - "pt.undecided.feedback-reply-content"
+    permission: "pt:permission/feedback-loop-closure/propose-feedback-reply"
+    callers:
+      roles:
+        - "pt:role/customer-insight-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/customer-insight-steward"
+      moment: before_effect
+      what_is_approved: "That the drafted reply tells the customer rightly, from the agreed roadmap, what was and was not taken up."
+    open: true
+    open_note: "The roadmap outcome has no context-map row back, and what may be said about timing or unconsidered feedback is open (contract open questions 2 and 4)."
+
+  - id: "pt:operation/feedback-loop-closure/approve-feedback-reply"
+    purpose: "Approve a drafted reply, so that it is given to the customer, through the Customer success partner for an account customer."
+    kind: command
+    when_to_use: >-
+      Use it when the Customer insight steward has checked the drafted reply against the agreed roadmap and it is right.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      Approving a reply changes nothing on the roadmap.
+      Do not approve a reply for a customer who is not an account customer while no channel is agreed.
+    inputs:
+      - fact: "The drafted reply"
+        from: "pt:subdomain/customer-feedback-discovery"
+        personal_data: true
+        required: always
+      - fact: "The approval of a reply"
+        from: "pt:role/customer-insight-steward"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The feedback reply"
+        to: "pt:role/customer-success-partner"
+        personal_data: true
+      - fact: "The feedback reply"
+        to: "external party: customers"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 4]
+    errors:
+      - "pt.not-ready.feedback-reply-not-approved"
+      - "pt.not-found.feedback-reply-not-found"
+      - "pt.undecided.customer-reply-channel-not-agreed"
+      - "pt.undecided.feedback-reply-content"
+    permission: "pt:permission/feedback-loop-closure/approve-feedback-reply"
+    callers:
+      roles:
+        - "pt:role/customer-insight-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/customer-insight-steward"
+      moment: before_effect
+      what_is_approved: "That this reply is given to the customer."
+    open: true
+    open_note: "How customers other than account customers are reached is open (contract open question 3)."
+
+  - id: "pt:operation/feedback-loop-closure/decline-feedback-reply"
+    purpose: "Decline a drafted reply that is wrong or should not be given."
+    kind: command
+    when_to_use: >-
+      Use it when the Customer insight steward finds the drafted reply wrong or not borne out by the agreed roadmap.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It changes nothing for the customer or on the roadmap.
+    inputs:
+      - fact: "The drafted reply"
+        from: "pt:subdomain/customer-feedback-discovery"
+        personal_data: true
+        required: always
+      - fact: "The approval of a reply"
+        from: "pt:role/customer-insight-steward"
+        personal_data: false
+        required: always
+        note: "Here: declined."
+    outputs:
+      - fact: "The drafted reply"
+        to: "pt:subdomain/customer-feedback-discovery"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2, 5]
+    errors:
+      - "pt.declined.feedback-reply-not-accepted"
+      - "pt.not-found.feedback-reply-not-found"
+    permission: "pt:permission/feedback-loop-closure/decline-feedback-reply"
+    callers:
+      roles:
+        - "pt:role/customer-insight-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/customer-insight-steward"
+      moment: before_effect
+      what_is_approved: "That the drafted reply is not given."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/feedback-loop-closure/list-feedback-replies"
+    purpose: "List the replies of a roadmap round: drafted, approved and given, or declined."
+    kind: query
+    when_to_use: >-
+      Use it to see which customers have been told what became of their feedback, or which replies await approval or delivery.
+    when_not_to_use: >-
+      It changes nothing.
+      A drafted reply it returns has not been given to anyone.
+    inputs:
+      - fact: "The feedback reply"
+        from: "pt:subdomain/customer-feedback-discovery"
+        personal_data: true
+        required: always
+        note: "Which round or customer is asked about."
+    outputs:
+      - fact: "The feedback reply"
+        to: "pt:role/customer-insight-steward"
+        personal_data: true
+      - fact: "The feedback reply"
+        to: "pt:role/customer-success-partner"
+        personal_data: true
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "pt.not-found.feedback-reply-not-found"
+    permission: "pt:permission/feedback-loop-closure/list-feedback-replies"
+    callers:
+      roles:
+        - "pt:role/customer-insight-steward"
+        - "pt:role/customer-success-partner"
+        - "pt:role/roadmap-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: the roadmap outcome has no context-map row into Customer feedback & discovery, and the reply goes to customers, an external party, or to the Customer success partner in the same domain."
+  - "The personal-data flags have not been reviewed by Data Management & Security."

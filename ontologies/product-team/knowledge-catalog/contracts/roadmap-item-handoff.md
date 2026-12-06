@@ -1,0 +1,113 @@
+---
+id: pt:catalog/contract/roadmap-item-handoff
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/roadmap-item-handoff
+graph_nodes: [pt:capability/roadmap-item-handoff]
+sources:
+  - pt:catalog/capability/roadmap-item-handoff
+  - pt:catalog/specification/roadmap-item-handoff
+  - pt:catalog/invariant/consensus-not-voting
+  - pt:catalog/contract/roadmap-prioritization
+  - pt:catalog/contract/team-decision-record
+  - pt:catalog/contract/work-planning
+  - pt:catalog/contract/product-roadmap-improvement-to-project-management-roadmap-items
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Roadmap item handoff: capability contract
+
+Promises a Product Team, and Project management in particular, that only items of the roadmap the team agreed by consensus are handed on to be planned, each confirmed by the Roadmap steward as saying what the team meant, and that handing off changes no roadmap and plans no work. Written for `pt:journey/roadmap-cycle`, stage 8 ("Handoff of roadmap items to planning"). It sits in **Product roadmap & improvement** (Product Team, Product Evolution). All roles are candidates; the name "drafted roadmap item" and the grouping of inputs and outputs are *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The agreed roadmap | The order of improvements the team agreed by consensus | Product roadmap & improvement (`pt:catalog/contract/roadmap-prioritization`, output "The agreed roadmap"; the decision is held in the team decision record) | no | always |
+| The confirmation or the decline | That the Roadmap steward confirms a drafted item says what the team meant, or declines it | Roadmap steward | no | always, before an item is handed on |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| A drafted roadmap item | An agreed improvement written up as an item to plan, not yet confirmed | Roadmap steward, to confirm or decline | no |
+| Roadmap items | Agreed improvements, defined and confirmed, to be planned into work | Project management; Work coordinator (row "roadmap items"; [cross-domain contract](product-roadmap-improvement-to-project-management-roadmap-items.md)) | no (*Proposed*: an item names an improvement, not a customer or a member) |
+
+What a defined item holds is Open (open question 1).
+
+## Preconditions
+
+1. The team has agreed its roadmap by consensus, and the item to be defined is in it (scenarios "Confirmed roadmap items are handed to Project management" and "Only items of the agreed roadmap are handed on"; made true by `pt:capability/roadmap-prioritization`, guarantee 1 of its contract; `pt:catalog/invariant/consensus-not-voting`).
+2. To confirm or decline: a drafted roadmap item exists (scenarios "A drafted roadmap item is not handed on until it is confirmed" and "A declined drafted item is not handed on").
+3. To hand on: the Roadmap steward has confirmed the item (scenario "A drafted roadmap item is not handed on until it is confirmed"; graph mode reason).
+
+## Guarantees
+
+1. Once confirmed, roadmap items are handed to Project management to be planned into work ("Confirmed roadmap items are handed to Project management"; context map, "Roadmap items are planned into work").
+2. A drafted item that is not confirmed, or that the Roadmap steward declined, is never handed on ("A drafted roadmap item is not handed on until it is confirmed"; "A declined drafted item is not handed on").
+3. Nothing that is not in the agreed roadmap is handed on as a roadmap item ("Only items of the agreed roadmap are handed on").
+4. Handing off adds, drops, reorders or changes the meaning of nothing in the agreed roadmap ("Handing off changes no roadmap and plans no work"; invariant; context map, "The roadmap is a collective decision").
+5. Handing off plans no work and matches no work to a member; that is Project management's ("Handing off changes no roadmap and plans no work"; domain map, Project management; `pt:catalog/contract/work-planning`).
+
+It promises nothing about what an item holds, whether it states an intended result, or what becomes of items already handed on when a new order is agreed (open questions 1 and 2).
+
+## Error behaviour
+
+Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are new and proposed in the run's notes.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| Items are to be defined or handed on and the team has not reached consensus on the roadmap (precondition 1) | `pt.not-ready.roadmap-order-not-agreed` (exists) | Nothing is handed on (guarantee 3) | Take the prioritization proposal to the team's consensus decision |
+| Items are to be defined and the product has no agreed roadmap | `pt.not-found.roadmap-not-found` (exists) | Nothing is drafted or handed on | Have a roadmap prioritized and agreed |
+| An improvement not in the agreed roadmap is put forward to be handed on (precondition 1) | `pt.declined.item-not-in-agreed-roadmap` | It is not handed on (guarantee 3) | Take it to Roadmap prioritization |
+| A drafted item is to be confirmed or declined and none exists (precondition 2) | `pt.not-found.roadmap-item-draft-not-found` | Nothing is confirmed or declined | Have the item drafted |
+| A drafted item is to be handed on before it is confirmed (precondition 3) | `pt.not-ready.roadmap-item-not-confirmed` | It is not handed on (guarantee 2) | Put the draft to the Roadmap steward |
+| The Roadmap steward declined the drafted item | `pt.declined.roadmap-item-draft-not-accepted` | The draft does not stand and is not handed on (guarantee 2). What else follows is Open (open question 3) | Change the draft and propose it again |
+| Defining an item is used to add, drop, reorder or change the meaning of anything in the agreed roadmap | `pt.not-permitted.handoff-changes-no-roadmap` | The agreed roadmap is unchanged (guarantee 4) | Take the change to Roadmap prioritization and the team's consensus decision |
+| Handed-on roadmap items are looked for and none exist | `pt.not-found.roadmap-item-not-found` | Nothing is returned | Have the items defined and handed on |
+| It must be said what a defined item holds, including whether it states the intended result | `pt.undecided.roadmap-item-content-not-defined` | Open; no content is required on an assumption | Stop and raise the open question (open question 1) |
+| The team agrees a new order after items were handed on, and it must be said what becomes of them | `pt.undecided.handed-off-item-after-new-order` | Open; no handed-on item or planned work is dropped on an assumption | Stop and raise the open question (open question 2) |
+
+## Rules enforced
+
+- `pt:catalog/invariant/consensus-not-voting`: precondition 1, guarantees 3 and 4, and the `not-permitted` row.
+- Guarantee 5 rests on the domain map's wording of Project management, not on a catalog rule. Guarantee 2 and precondition 3 rest on the graph's candidate mode.
+
+## Related capabilities
+
+Edges within `pt:journey/roadmap-cycle` only. Proposed, not in a graph.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/roadmap-item-handoff` | requires | `pt:capability/roadmap-prioritization` | Precondition 1: the agreed roadmap is that capability's output (its contract, guarantee 1) |
+| `pt:capability/team-decision-record` | precedes | `pt:capability/roadmap-item-handoff` | Stage 7 before stage 8. Mere order: the agreed roadmap reaches this capability through Roadmap prioritization |
+| `pt:capability/work-planning` | requires | `pt:capability/roadmap-item-handoff` | Work planning's precondition 1 and input "The roadmap items to plan" are this capability's output |
+| `pt:capability/roadmap-item-handoff` | precedes | `pt:capability/feedback-loop-closure` | Stage 8 before stage 9. Mere order: no source shows closing the loop uses the handed-on items |
+
+## Links
+
+- Capability entry: [`../capabilities/roadmap-item-handoff.md`](../capabilities/roadmap-item-handoff.md)
+- Specification: [`../specifications/roadmap-item-handoff.feature`](../specifications/roadmap-item-handoff.feature)
+- Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
+- Decisions: none recorded for this capability.
+- Capability contracts it meets: [`roadmap-prioritization.md`](roadmap-prioritization.md); [`work-planning.md`](work-planning.md).
+- Cross-domain contracts: [`product-roadmap-improvement-to-project-management-roadmap-items.md`](product-roadmap-improvement-to-project-management-roadmap-items.md) (written with this contract; Product roadmap & improvement owns it).
+
+## Open questions
+
+For the steward:
+
+1. **What a defined roadmap item holds, and whether it states the intended result** that Improvement outcome review compares against (glossary, "Roadmap item"; gap on stage 1 of `pt:journey/improvement-outcome-review`).
+
+Parked:
+
+2. What becomes of items already handed on, and of work planned from them, when the team agrees a new order.
+3. What follows when a drafted item cannot be made to say what the team meant: whether it goes back to the team's consensus.
+4. Whether a scope question found while defining an item is taken to Scope change initiation, and whether the item is held meanwhile.
+5. What the stages that "update the roadmap" with this capability mean (`pt:journey/product-scope-change`, 6; `pt:journey/compliant-path-redesign`, 5).

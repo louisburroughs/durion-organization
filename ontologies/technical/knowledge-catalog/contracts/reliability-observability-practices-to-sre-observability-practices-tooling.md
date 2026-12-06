@@ -1,0 +1,88 @@
+---
+id: tech:catalog/contract/reliability-observability-practices-to-sre-observability-practices-tooling
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: tech:subdomain/reliability-observability-practices
+  to: pt:subdomain/sre
+  carries: "observability practices & tooling"
+  maps: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
+graph_nodes: [tech:subdomain/reliability-observability-practices, pt:subdomain/sre]
+sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/product-team/domain-models/domain-map.md, tech:catalog/capability/observability-pattern-adoption, tech:catalog/specification/observability-pattern-adoption, tech:catalog/contract/observability-pattern-adoption, tech:catalog/policy/tools-development-sandboxes-are-non-production, pt:catalog/contract/reliability-monitoring]
+---
+
+# Reliability & observability practices to SRE, observability practices and tooling: cross-domain contract
+
+Promises every Product Team's SRE that an observability practice it takes from the Technical Team was approved by the Observability tooling engineer before it was offered, binds the team to nothing, and leaves setting up and running monitoring in the product to the team. The row also carries tooling: that half is named here and left open, because the capability behind it (Monitoring tooling provision) has no catalog entry yet and the line between the two capabilities is not recorded.
+
+## Context-map link realized
+
+- Technical Team context map, section 4, Product Teams: "Reliability & observability practices | observability practices & tooling | Out to the team" (`ontologies/technical/domain-models/context-map.md`).
+- Product Team context map, Technical Team: "SRE | observability practices & tooling | Into the Product Team" (`ontologies/product-team/domain-models/context-map.md`).
+
+The two maps word what crosses identically.
+
+## Owner
+
+Reliability & observability practices (Technical Team, Delivery Practices & Tooling) owns the meaning of the observability practices and tooling it offers. SRE (Product Team, Product Development) is its customer. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+
+Source capability: `tech:capability/observability-pattern-adoption` (practices). The tooling half sits with `tech:capability/monitoring-tooling-provision` (no entry). On the Product Team side the capability that uses what is offered is `pt:capability/reliability-monitoring` (SRE), whose contract lists "Observability practices and tooling" among its inputs.
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| An offered observability practice | A practice Product Teams can use to observe their running products, drafted from a reference architecture's observability pattern | no | Once the Observability tooling engineer has approved it (capability contract, guarantees 1 and 3) |
+| That no practice is offered yet | That nothing has been offered | no | On asking |
+| Monitoring and observability tooling | Open: tooling teams install and operate themselves; no capability contract states it yet (open question 1) | no | Open |
+
+## Required
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+| Nothing is recorded as flowing back on this row | The row is one-way, out to the Product Team | no | Open: whether a team reports a monitoring need, which practices it has taken up, or a fault (open question 3). The Technical Team's one register of what it has recommended and who adopted it sits in Reusable frameworks & components (Technical domain map, Decisions from review), which is another capability's |
+
+## Permitted interactions
+
+Kind of interface: a **service** the Technical Team publishes once for every Product Team (Technical context map, domain coupling, "Delivery Practices & Tooling → Product Teams | Open host service | Tooling the teams run themselves"). It is never an approval gate: a Product Team uses a practice by its own choice, and the Technical Team approves nothing in a product. Only a standard approved in Standards binds a team (Technical domain map, purpose and Decisions from review, "Who approves technical standards?").
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| Reliability & observability practices | Offer a practice once it is approved; say which practices are offered | Install, operate or monitor anything in a product; set a product's reliability targets; handle an incident (capability contract, guarantee 4); require a team to use a practice (guarantee 5) |
+| SRE, Product Teams | Take an offered practice and use it in its own product by its own choice; ask which practices are offered | Open: whether it may change a practice it takes, and whether anything it reports comes back on this row (open question 3) |
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| Observability practice | Technical Team | Proposed term; in this run's notes |
+| Observability pattern | Technical Team | Proposed term; in this run's notes |
+| Operational signals | Product Team | In the Product Team glossary (candidate term). A practice says how a team observes its product; the signals themselves stay in the product |
+| Reliability measurement | Product Team | In the Product Team glossary (proposed name); made in Reliability monitoring, never here |
+
+## Error behaviour
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| Offered practices are asked for and none has been offered | `tech.not-found.no-observability-practice-offered` | Waits for, or asks for, a practice; its own monitoring is unaffected |
+| The Technical Team is asked through this link to install, operate or monitor in a product, set targets or handle an incident | `tech.declined.observability-is-provided-not-run` | The Product Team's SRE does it |
+| The Technical Team is asked to require a team to use a practice | `tech.declined.observability-practice-is-not-a-requirement` | A requirement comes only from a standard approved in Standards |
+| It is needed whether tooling is provided with a practice, or in Monitoring tooling provision | `tech.undecided.observability-tooling-split` | Either side stops and raises the open question |
+| It is needed which personal data a practice may tell a team to capture | `tech.undecided.telemetry-personal-data-handling` | Either side stops and raises the open question |
+
+## Links
+
+- Capability contracts on each side: [`observability-pattern-adoption.md`](observability-pattern-adoption.md); Product Team: [`reliability-monitoring`](../../../product-team/knowledge-catalog/contracts/reliability-monitoring.md).
+- Specifications: [`../specifications/observability-pattern-adoption.feature`](../specifications/observability-pattern-adoption.feature)
+- Rules: [`../policies/tools-development-sandboxes-are-non-production.md`](../policies/tools-development-sandboxes-are-non-production.md)
+- Decisions: Technical domain map, scope decisions "DevOps, CI/CD & reliability" and "Production operations"; Product Team context map, section 4 ("The Technical Team runs nothing for the team").
+
+## Open questions
+
+1. The tooling half of the row: nothing is promised for it here until Monitoring tooling provision has an entry and a contract, and the line between it and Observability pattern adoption is drawn.
+2. The row ends in SRE; the Product Team's contract of Reliability monitoring names the Product engineer as contributing "instrumentation of the product code" in Product engineering, where no row brings observability practices.
+3. Whether anything comes back: a team's monitoring need (which triggers `tech:journey/monitoring-tooling-lifecycle`), which practices a team has taken up, or a fault it has found.
+4. Needs agreement from `pt-product-development`: the Product Team side is stated only as its context map and its contract of Reliability monitoring state it.

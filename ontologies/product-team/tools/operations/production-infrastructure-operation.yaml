@@ -1,0 +1,251 @@
+# Tool design for the capability "Production infrastructure operation". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/production-infrastructure-operation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here grants, reviews or revokes access, holds
+# break-glass access, decides a transfer or buys anything from a provider.
+
+id: "pt:tools/operations/production-infrastructure-operation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/production-infrastructure-operation"
+contract: "pt:catalog/contract/production-infrastructure-operation"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product's production operations tooling."
+
+operations:
+  - id: "pt:operation/production-infrastructure-operation/propose-production-change"
+    purpose: "Draft a change to the product's production hosting, services or providers."
+    kind: command
+    when_to_use: >-
+      Use it when production must change: to establish it, to adjust it to an
+      approved capacity plan, to provide a customer's environment or to
+      prepare a transfer of operation. The draft changes nothing until it is
+      approved.
+    when_not_to_use: >-
+      Do not use it to ask for a person's access; use the access request
+      operation. It buys nothing from a provider and signs no contract.
+    inputs:
+      - fact: "A drafted change to production"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Reliability requirements for the infrastructure"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: open
+        note: "Whether they are a condition of a change is not recorded."
+    outputs:
+      - fact: "The drafted change, awaiting approval"
+        to: "pt:role/delivery-engineer"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 6]
+    errors:
+      - "pt.undecided.production-change-approval-scope"
+    permission: "pt:permission/production-infrastructure-operation/propose-production-change"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+        - "pt:role/site-reliability-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted change to production, before it takes effect."
+    open: true
+    open_note: "Contract open question 2: which changes need approval when infrastructure runs itself."
+
+  - id: "pt:operation/production-infrastructure-operation/approve-production-change"
+    purpose: "Approve a drafted change to production, or a drafted access request, so that it takes effect or is passed on."
+    kind: command
+    when_to_use: >-
+      Use it when the accountable role has read the draft and accepts it.
+    when_not_to_use: >-
+      Never called by an AI agent. Approving an access request grants no
+      access: it lets the request be passed to Identity & access management.
+    inputs:
+      - fact: "The drafted change or access request, awaiting approval"
+        from: "pt:subdomain/devops"
+        personal_data: true
+        required: always
+        note: "Personal data when it is an access request: which member, and which access."
+      - fact: "That the accountable role approves the draft"
+        from: "pt:role/delivery-engineer"
+        personal_data: false
+        required: always
+        note: "Open in a transfer: which team's Delivery engineer (contract open question 1)."
+    outputs:
+      - fact: "Production running, as last approved"
+        to: "pt:subdomain/devops"
+        personal_data: false
+      - fact: "Operational signals"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "pt.not-found.production-change-not-found"
+      - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
+      - "pt.undecided.production-access-and-accounts-on-product-transfer"
+    permission: "pt:permission/production-infrastructure-operation/approve-production-change"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted change to production or the drafted access request."
+    open: true
+    open_note: "Contract open questions 1 and 4: which team's Delivery engineer approves in a transfer, and what happens while a provider is unavailable."
+
+  - id: "pt:operation/production-infrastructure-operation/decline-production-change"
+    purpose: "Decline a drafted change to production, or a drafted access request, so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when the accountable role does not accept the draft.
+    when_not_to_use: >-
+      Never called by an AI agent. It undoes nothing already approved and
+      removes nobody's access.
+    inputs:
+      - fact: "The drafted change or access request, awaiting approval"
+        from: "pt:subdomain/devops"
+        personal_data: true
+        required: always
+        note: "Personal data when it is an access request."
+      - fact: "That the accountable role declines the draft"
+        from: "pt:role/delivery-engineer"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the draft does not stand"
+        to: "pt:subdomain/devops"
+        personal_data: true
+    preconditions: []
+    guarantees: [1, 3]
+    errors:
+      - "pt.declined.production-change-not-accepted"
+      - "pt.not-found.production-change-not-found"
+    permission: "pt:permission/production-infrastructure-operation/decline-production-change"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "That the draft is declined and does not stand."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/production-infrastructure-operation/request-production-access"
+    purpose: "Pass a member's need for access to production, or for its removal, to Identity & access management as an access request."
+    kind: command
+    when_to_use: >-
+      Use it when a member needs access to the product's production systems or
+      providers, or no longer needs it, including the members of a receiving
+      team once a transfer is decided. Nothing is passed on until the
+      accountable role has approved the request.
+    when_not_to_use: >-
+      It grants, reviews and revokes nothing; that is done in Identity &
+      access management. Never use it for break-glass access, which the
+      Management Team holds. A transfer decision alone is not a request.
+    inputs:
+      - fact: "A member's need for access to production"
+        from: "pt:subdomain/devops"
+        personal_data: true
+        required: always
+        note: "Which member, and which access."
+      - fact: "The Management Team's decision on a transfer"
+        from: "pt:subdomain/product-succession-continuity"
+        personal_data: false
+        required: conditional
+        note: "When access is asked for because of a transfer. No context-map row carries it to DevOps."
+    outputs:
+      - fact: "An access request"
+        to: "bss:subdomain/identity-access-management"
+        personal_data: true
+    preconditions: [2, 3]
+    guarantees: [3, 4, 5]
+    errors:
+      - "pt.not-ready.production-change-not-approved"
+      - "pt.not-permitted.production-access-granted-in-identity-access-management"
+      - "pt.not-permitted.break-glass-access-held-by-management-team"
+      - "pt.not-ready.product-handover-not-decided"
+      - "bss.undecided.access-policy-not-defined"
+      - "pt.undecided.production-access-and-accounts-on-product-transfer"
+    permission: "pt:permission/production-infrastructure-operation/request-production-access"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "That the access request for the member is passed to Identity & access management."
+    open: true
+    open_note: "Contract open questions 1, 5 and 6: access during a transfer, the unwritten access policy, and no cross-domain contract for the 'access requests' row. Precondition 3 applies only to a transfer."
+
+  - id: "pt:operation/production-infrastructure-operation/read-production-state"
+    purpose: "Read what the product's production consists of, whether it runs as last approved, and the drafts awaiting approval."
+    kind: query
+    when_to_use: >-
+      Use it to see the hosting, services and providers the product runs on,
+      for instance before a change, an access review or a transfer of
+      operation.
+    when_not_to_use: >-
+      It changes nothing. It is not the record of who holds access, which is
+      kept in Identity & access management, and it returns no secret.
+    inputs:
+      - fact: "The product asked about"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Production running, as last approved, and the drafts awaiting approval"
+        to: "pt:subdomain/devops"
+        personal_data: true
+      - fact: "Operational signals"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.production-change-not-found"
+    permission: "pt:permission/production-infrastructure-operation/read-production-state"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+        - "pt:role/site-reliability-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: the row 'DevOps | access requests | Two-way' has no cross-domain contract, and it is Business Support's to write (contract Links)."
+  - "Access during a transfer is open (contract open question 1): when the handing-over members' access is removed, and which team's Delivery engineer approves. No operation removes access on a transfer decision."
+  - "Which changes need approval when infrastructure runs itself is open (contract open question 2); the secondary mode is deterministic, and automatic adjustments have no operation here."
+  - "Whether provider accounts and arrangements pass with a transferred product, and through which capability, is open (contract open question 3)."
+  - "Drafted access requests name a member; the read operation may show them. The personal-data flags have not been reviewed by Data Management & Security."

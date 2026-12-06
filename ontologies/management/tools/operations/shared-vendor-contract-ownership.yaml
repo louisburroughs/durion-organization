@@ -1,0 +1,153 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/shared-vendor-contract-ownership.
+# Scope: holding the signed contract with a vendor every product depends on, and making it known
+# (journey bss:journey/contract-request-to-signature, stage 8).
+id: "mgmt:tools/operations/shared-vendor-contract-ownership"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/shared-vendor-contract-ownership"
+contract: "mgmt:catalog/contract/shared-vendor-contract-ownership"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a corporate purchasing application."
+
+operations:
+  - id: "mgmt:operation/shared-vendor-contract-ownership/record-shared-vendor-contract"
+    purpose: "Record that the signed contract with a vendor every product depends on is held in Procurement and the relationship owned there."
+    kind: command
+    when_to_use: >-
+      Use it when a contract with a vendor the Technical Team selected for every product has been
+      signed by whoever holds the authority to sign it, and the signed copy is to be filed.
+    when_not_to_use: >-
+      Do not use it for a draft or unsigned contract, or for a Product Team's own vendor. It selects
+      no vendor, drafts and signs nothing, and configures no service.
+    inputs:
+      - fact: "The selection of the vendor"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: always
+      - fact: "The signed contract"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Open: no context-map row carries the signed copy to Procurement (contract open question 1). Personal data only where a named signatory is a person; open."
+      - fact: "The technical judgement on the vendor's fit"
+        from: "mgmt:role/chief-technology-officer"
+        personal_data: false
+        required: open
+        note: "Open: when it is asked for is not recorded."
+    outputs:
+      - fact: "That the contract is held"
+        to: "mgmt:role/corporate-buyer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "mgmt.not-ready.shared-vendor-not-selected"
+      - "mgmt.not-ready.shared-vendor-contract-not-signed"
+      - "mgmt.not-permitted.team-own-vendor-contract"
+      - "mgmt.not-permitted.contract-ownership-does-not-select-draft-or-run"
+      - "mgmt.undecided.shared-vendor-not-defined"
+      - "mgmt.undecided.shared-vendor-contract-register"
+      - "mgmt.undecided.purchase-contract-and-signature"
+    permission: "mgmt:permission/shared-vendor-contract-ownership/record-shared-vendor-contract"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which register holds the signed copy, what makes a vendor shared, and how the signed copy reaches Procurement are open (contract open questions 1 and 4; entry open question 2)."
+
+  - id: "mgmt:operation/shared-vendor-contract-ownership/publish-shared-vendor-contract"
+    purpose: "Make the contract held with a vendor every product depends on known to the Product Teams."
+    kind: command
+    when_to_use: >-
+      Use it when a signed contract with a shared vendor is held in Procurement and the Product
+      Teams that depend on the vendor are to rely on it.
+    when_not_to_use: >-
+      Do not use it for a contract that is not held as signed. It is not an approval of any team's
+      use of the vendor, and it changes nothing in how the vendor's service runs inside a product.
+    inputs:
+      - fact: "That the contract is held"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The contract with a vendor every product depends on"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 6]
+    errors:
+      - "mgmt.not-found.shared-vendor-contract-not-held"
+      - "mgmt.undecided.shared-vendor-contract-content-for-teams"
+    permission: "mgmt:permission/shared-vendor-contract-ownership/publish-shared-vendor-contract"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What of the contract the Product Teams receive, and in which subdomain, is open (contract open question 3)."
+
+  - id: "mgmt:operation/shared-vendor-contract-ownership/read-shared-vendor-contract"
+    purpose: "Tell whether a signed contract with a named shared vendor is held in Procurement, and where the work around it sits."
+    kind: query
+    when_to_use: >-
+      Use it to find out whether a vendor every product depends on has a contract held in
+      Procurement, or which subdomain a matter about that vendor belongs to.
+    when_not_to_use: >-
+      It changes nothing. It does not tell how the vendor performs, and it is not the way to reach
+      a team's own vendor contracts or the corporation's other vendor contracts.
+    inputs:
+      - fact: "The selection of the vendor"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Which vendor is asked about."
+    outputs:
+      - fact: "That the contract is held"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 4]
+    errors:
+      - "mgmt.not-found.shared-vendor-contract-not-held"
+      - "mgmt.undecided.shared-vendor-not-defined"
+      - "mgmt.undecided.vendor-issue-to-claim-handover"
+      - "mgmt.undecided.shared-vendor-exit-decision"
+    permission: "mgmt:permission/shared-vendor-contract-ownership/read-shared-vendor-contract"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/workplace-technology-administrator"
+        - "mgmt:role/billing-operations-specialist"
+        - "mgmt:role/disputes-and-claims-coordinator"
+        - "pt:role/team-purchasing-coordinator"
+        - "bss:role/contract-counsel"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "mgmt:event/shared-vendor-contract-ownership/shared-vendor-contract-held"
+    direction: emits
+    fact: "The contract with a vendor every product depends on"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/procurement-to-purchasing-outside-services-contracts-with-shared-vendors"
+    counterpart: "pt:subdomain/purchasing-outside-services"
+    operation: "mgmt:operation/shared-vendor-contract-ownership/publish-shared-vendor-contract"
+
+open_questions:
+  - "The signed contract is an input fact, not a command from another team: no context-map row carries it from signature to Procurement, so no event is defined for it."
+  - "No operation hands contract facts to Disputes & claims, escalates with the vendor or ends the contract: no context-map row and no rule exists to write them from (contract open questions 2 and 6)."
+  - "The draft comes from Business Support on bss:catalog/contract/contract-support-to-procurement-contract-drafting-for-shared-vendors; it is consumed as an input fact upstream of this capability and is not an operation here."
+  - "Whether the signed contract carries personal data (a named signatory) is open; the record operation is flagged as touching personal data until it is settled."

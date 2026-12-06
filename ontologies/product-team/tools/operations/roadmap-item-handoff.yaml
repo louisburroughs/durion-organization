@@ -1,0 +1,232 @@
+# Tool design for the capability "Roadmap item handoff". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/roadmap-item-handoff, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: handing off changes no roadmap and plans no work. Only items of
+# the roadmap the team agreed by consensus are handed on.
+
+id: "pt:tools/operations/roadmap-item-handoff"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/roadmap-item-handoff"
+contract: "pt:catalog/contract/roadmap-item-handoff"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/roadmap-item-handoff/propose-roadmap-item"
+    purpose: "Draft a roadmap item from an improvement in the agreed roadmap, ready to be planned into work."
+    kind: command
+    when_to_use: >-
+      Use it once the team has agreed its roadmap by consensus, to write up each
+      agreed improvement as an item Project management can plan. An AI agent may
+      draft it. The draft is not handed on until the Roadmap steward confirms it.
+    when_not_to_use: >-
+      Never use it for an improvement that is not in the agreed roadmap. It
+      adds, drops or reorders nothing in the roadmap and plans no work.
+    inputs:
+      - fact: "The agreed roadmap"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "A drafted roadmap item"
+        to: "pt:role/roadmap-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3, 4]
+    errors:
+      - "pt.not-ready.roadmap-order-not-agreed"
+      - "pt.not-found.roadmap-not-found"
+      - "pt.declined.item-not-in-agreed-roadmap"
+      - "pt.not-permitted.handoff-changes-no-roadmap"
+      - "pt.undecided.roadmap-item-content-not-defined"
+    permission: "pt:permission/roadmap-item-handoff/propose-roadmap-item"
+    callers:
+      roles:
+        - "pt:role/roadmap-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/roadmap-steward"
+      moment: before_effect
+      what_is_approved: "That the drafted item says what the team meant, before it is handed on."
+    open: true
+    open_note: "Contract open question 1: what a defined item holds, including whether it states the intended result."
+
+  - id: "pt:operation/roadmap-item-handoff/approve-roadmap-item"
+    purpose: "Confirm that a drafted roadmap item says what the team meant."
+    kind: command
+    when_to_use: >-
+      Use it when the Roadmap steward has read the draft against the agreed
+      roadmap and confirms it.
+    when_not_to_use: >-
+      Never called by an AI agent. Confirming an item does not change the
+      roadmap and does not hand the item on by itself.
+    inputs:
+      - fact: "A drafted roadmap item"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The confirmation"
+        from: "pt:role/roadmap-steward"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "A confirmed roadmap item, ready to hand on"
+        to: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2, 4]
+    errors:
+      - "pt.not-found.roadmap-item-draft-not-found"
+    permission: "pt:permission/roadmap-item-handoff/approve-roadmap-item"
+    callers:
+      roles:
+        - "pt:role/roadmap-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/roadmap-steward"
+      moment: before_effect
+      what_is_approved: "That the drafted item says what the team meant."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/roadmap-item-handoff/decline-roadmap-item"
+    purpose: "Decline a drafted roadmap item so that it does not stand and is not handed on."
+    kind: command
+    when_to_use: >-
+      Use it when the drafted item does not say what the team meant.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not withdraw an item already handed
+      on, and it does not take the improvement out of the agreed roadmap.
+    inputs:
+      - fact: "A drafted roadmap item"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The decline"
+        from: "pt:role/roadmap-steward"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the draft does not stand"
+        to: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2]
+    errors:
+      - "pt.not-found.roadmap-item-draft-not-found"
+      - "pt.declined.roadmap-item-draft-not-accepted"
+    permission: "pt:permission/roadmap-item-handoff/decline-roadmap-item"
+    callers:
+      roles:
+        - "pt:role/roadmap-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/roadmap-steward"
+      moment: before_effect
+      what_is_approved: "That the drafted item is declined and is not handed on."
+    open: true
+    open_note: "Contract open question 3: what follows when a draft cannot be made to say what the team meant."
+
+  - id: "pt:operation/roadmap-item-handoff/hand-over-roadmap-items"
+    purpose: "Hand confirmed roadmap items to Project management to be planned into work."
+    kind: command
+    when_to_use: >-
+      Use it once the Roadmap steward has confirmed the items, so the Work
+      coordinator can plan them.
+    when_not_to_use: >-
+      Never hand on a draft or anything not in the agreed roadmap. It plans no
+      work and matches no work to a member.
+    inputs:
+      - fact: "Confirmed roadmap items"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Roadmap items"
+        to: "pt:subdomain/project-management"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "pt.not-ready.roadmap-item-not-confirmed"
+      - "pt.declined.item-not-in-agreed-roadmap"
+      - "pt.undecided.handed-off-item-after-new-order"
+    permission: "pt:permission/roadmap-item-handoff/hand-over-roadmap-items"
+    callers:
+      roles:
+        - "pt:role/roadmap-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/roadmap-steward"
+      moment: before_effect
+      what_is_approved: "That the confirmed items go to Project management."
+    open: true
+    open_note: "Contract open question 2: what becomes of items already handed on when the team agrees a new order."
+
+  - id: "pt:operation/roadmap-item-handoff/list-roadmap-items"
+    purpose: "List the roadmap items handed on, and drafts awaiting confirmation."
+    kind: query
+    when_to_use: >-
+      Use it when planning starts, or to see which agreed improvements have been
+      handed on.
+    when_not_to_use: >-
+      It changes nothing. A draft is never returned as a handed-on item.
+    inputs:
+      - fact: "The agreed roadmap asked about"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Roadmap items handed on, and drafts awaiting confirmation"
+        to: "pt:subdomain/project-management"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "pt.not-found.roadmap-item-not-found"
+    permission: "pt:permission/roadmap-item-handoff/list-roadmap-items"
+    callers:
+      roles:
+        - "pt:role/roadmap-steward"
+        - "pt:role/work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "pt:event/roadmap-item-handoff/roadmap-items-handed-off"
+    direction: emits
+    fact: "Roadmap items: agreed improvements, defined and confirmed, to be planned into work"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/product-roadmap-improvement-to-project-management-roadmap-items"
+    counterpart: "pt:subdomain/project-management"
+    operation: "pt:operation/roadmap-item-handoff/hand-over-roadmap-items"
+
+open_questions:
+  - "What a defined item holds is not recorded (contract open question 1); a builder cannot fix an item's shape, or whether it carries the intended result, until it is."
+  - "Whether items are pushed when confirmed or read when planning starts is open in the cross-domain contract (question 4); both an event and a list operation are designed."

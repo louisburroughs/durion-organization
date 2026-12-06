@@ -1,0 +1,114 @@
+# Tool design for the capability "Service level performance reporting". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/service-level-performance-reporting, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a report states performance against a published service level only. No operation
+# here sets a service level, names a shortfall, decides a remedy or carries coaching content.
+
+id: "bss:tools/operations/service-level-performance-reporting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/service-level-performance-reporting"
+contract: "bss:catalog/contract/service-level-performance-reporting"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+
+operations:
+  - id: "bss:operation/service-level-performance-reporting/issue-performance-report"
+    purpose: "Issue a service's service level performance report from its recorded requests and responses."
+    kind: command
+    when_to_use: >-
+      Use it to measure how a Business Support service performed against the service level
+      published for it, so that the result is to hand when a capacity shortfall is looked for.
+    when_not_to_use: >-
+      Do not use it for a service with no published service level; no level is assumed.
+      It does not set or change a service level; that is Service level definition.
+      It does not say that there is a shortfall or how to close one.
+      It never includes the content of any coaching.
+    inputs:
+      - fact: "The published service level"
+        from: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+        required: always
+        note: "Open: no service level has a value (contract open question 2)."
+      - fact: "Request and response records"
+        from: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+        required: always
+        note: "Open: where a response is recorded, and whether a record names a person (contract open questions 3 and 6)."
+      - fact: "The period measured"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Not defined (contract open question 2)."
+    outputs:
+      - fact: "The service level performance report"
+        to: "bss:role/service-demand-analyst"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 5, 6]
+    errors:
+      - "bss.not-ready.service-level-not-published"
+      - "bss.not-ready.service-usage-not-recorded"
+      - "bss.undecided.request-closure-not-defined"
+      - "bss.undecided.service-level-performance-measure"
+      - "bss.undecided.capacity-shortfall-measure"
+      - "bss.undecided.confidential-service-in-performance-report"
+    permission: "bss:permission/service-level-performance-reporting/issue-performance-report"
+    callers:
+      roles:
+        - "bss:role/service-demand-analyst"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 to 5: what a service level promises, how and over what period performance is measured, where a response is recorded, when a level counts as slipping and the AI summary of misses are not decided."
+
+  - id: "bss:operation/service-level-performance-reporting/read-performance-report"
+    purpose: "Read a service's issued service level performance report."
+    kind: query
+    when_to_use: >-
+      Use it when the Service demand analyst needs the report to hand beside the demand view,
+      or when the published service levels are reviewed against how the services performed.
+    when_not_to_use: >-
+      It is not the demand view; for where capacity is needed, read the approved demand view.
+      It is not a usage report; for what a team used, read that team's usage report.
+      It decides nothing about how a shortfall is closed.
+    inputs:
+      - fact: "The period measured"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Not defined."
+    outputs:
+      - fact: "The service level performance report"
+        to: "bss:role/service-demand-analyst"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [3, 4, 5]
+    errors:
+      - "bss.not-found.service-level-performance-report-not-issued"
+      - "bss.not-ready.service-level-not-published"
+      - "bss.undecided.service-level-performance-report-readers"
+    permission: "bss:permission/service-level-performance-reporting/read-performance-report"
+    callers:
+      roles:
+        - "bss:role/service-demand-analyst"
+        - "bss:role/service-catalog-owner"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: who outside the Service Management domain may read a report is not decided, so no role of Team Management, the Management Team or a requesting team is listed as a caller."
+
+open_questions:
+  - "No event is written: no context-map row or cross-domain contract carries a service level performance report out of the Service Management domain."
+  - "No operation tells affected teams of a slipping service level: no capability covers it (gap in bss:journey/capacity-shortfall-response, stage 2)."
+  - "The AI summary of misses the graph allows has no operation of its own; who reviews it is not recorded (contract open question 5)."
+  - "Whether request and response records hold personal data is not defined; every fact is flagged as none until it is (contract open question 6)."
+  - "The capability is a proposal (basis: proposal) and no service level has a value; nothing can be measured until a level is published."

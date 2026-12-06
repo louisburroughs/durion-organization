@@ -1,0 +1,164 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/reserved-authority-definition"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/reserved-authority-definition"
+contract: "mgmt:catalog/contract/reserved-authority-definition"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+
+operations:
+  - id: "mgmt:operation/reserved-authority-definition/propose-definition-change"
+    purpose: "Draft the reserved and delegated decision rights, or a change to them, for people to agree."
+    kind: command
+    when_to_use: >-
+      Use it when the definition is to be set or a change need has been taken in. The result is
+      a draft that answers no team's question.
+    when_not_to_use: >-
+      Do not use it to change a numeric limit or the executive decision list; those are kept
+      beside the definition. It never brings a definition into force.
+    inputs:
+      - fact: "A change need"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: conditional
+        note: "When the draft answers a change need; a team's request arrives as this fact."
+      - fact: "A proposed definition, or a change to it"
+        from: "mgmt:role/governance-rules-steward"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The drafted definition, awaiting agreement"
+        to: "mgmt:role/governance-rules-steward"
+        personal_data: false
+    preconditions: []
+    guarantees: [3, 5]
+    errors:
+      - "mgmt.undecided.reserved-authority-decision-authority"
+      - "mgmt.undecided.business-model-change-authority"
+    permission: "mgmt:permission/reserved-authority-definition/propose-definition-change"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who agrees the definition and which recorded list is the definition are open (contract open question 1)."
+
+  - id: "mgmt:operation/reserved-authority-definition/publish-definition"
+    purpose: "Bring an agreed definition of reserved and delegated decision rights into force."
+    kind: command
+    when_to_use: >-
+      Use it when people have agreed the definition or a change to it.
+    when_not_to_use: >-
+      Never called by an AI agent, and never for a draft nobody has agreed. It does not write
+      the catalog text; that is Operating procedure documentation.
+    inputs:
+      - fact: "The drafted definition, awaiting agreement"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+      - fact: "The agreement of the definition or the change"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Open: by whom (contract Inputs)."
+    outputs:
+      - fact: "The definition in force"
+        to: "mgmt:subdomain/strategy"
+        personal_data: false
+      - fact: "The agreed definition, for documentation"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3, 5]
+    errors:
+      - "mgmt.not-ready.reserved-authority-change-not-agreed"
+      - "mgmt.undecided.reserved-authority-decision-authority"
+    permission: "mgmt:permission/reserved-authority-definition/publish-definition"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who agrees the definition is open, and no row carries it to a team (contract open questions 1 and 2)."
+
+  - id: "mgmt:operation/reserved-authority-definition/read-definition"
+    purpose: "Read the definition of reserved and delegated decision rights in force."
+    kind: query
+    when_to_use: >-
+      Use it to learn which decisions are reserved to the Management Team and which are delegated.
+    when_not_to_use: >-
+      Do not read a draft as the definition. For a numeric limit read the delegated limits; for
+      a decision of the CEO or the CTO read the executive decision list.
+    inputs: []
+    outputs:
+      - fact: "The definition in force"
+        to: "open"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [3, 4]
+    errors:
+      - "mgmt.not-found.reserved-authority-definition-not-in-force"
+    permission: "mgmt:permission/reserved-authority-definition/read-definition"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/corporate-secretary"
+        - "mgmt:role/management-consensus-facilitator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Which roles in the other teams read the definition is for their domain agents."
+
+  - id: "mgmt:operation/reserved-authority-definition/check-matter"
+    purpose: "Say whether a kind of decision is reserved to the Management Team or delegated to the team."
+    kind: query
+    when_to_use: >-
+      Use it when a team is about to decide a matter and needs to know whether the matter is
+      its own to decide.
+    when_not_to_use: >-
+      It decides nothing about the matter and approves nothing. Do not use it as a step a
+      team's decision must pass; a decision not named as reserved is the team's.
+    inputs:
+      - fact: "A matter a team asks about"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "The kind of decision only; from the asking team's Consensus decisions & escalation. Open: no context-map row."
+    outputs:
+      - fact: "Whether a matter is reserved or delegated"
+        to: "open"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "mgmt.not-permitted.matter-reserved-outside-team"
+      - "mgmt.not-found.reserved-authority-definition-not-in-force"
+      - "mgmt.undecided.unnamed-matter-outside-product-team"
+      - "mgmt.undecided.business-model-change-authority"
+    permission: "mgmt:permission/reserved-authority-definition/check-matter"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+        - "mgmt:role/management-consensus-facilitator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "The residual rule is written for a Product Team only, and no row carries a team's question (contract open questions 2 and 3)."
+
+events: []
+
+open_questions:
+  - "No event is defined: the row to Strategy is inside one domain, and no context-map row carries the definition to a team's Consensus decisions & escalation."
+  - "No operation records the agreement of the definition: who agrees it is open (contract open question 1)."
+  - "No single consolidated list of reserved decisions is recorded, so read-definition and check-matter have nothing to return yet."

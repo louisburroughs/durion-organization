@@ -1,0 +1,112 @@
+---
+id: pt:catalog/contract/backup-and-restore-operation
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/backup-and-restore-operation
+graph_nodes: [pt:capability/backup-and-restore-operation]
+sources:
+  - pt:catalog/capability/backup-and-restore-operation
+  - pt:catalog/specification/backup-and-restore-operation
+  - pt:catalog/contract/production-infrastructure-operation
+  - pt:catalog/contract/customer-environment-closure
+  - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - bss:catalog/policy/emergency-access-not-held-in-identity-access-management
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Backup and restore operation: capability contract
+
+Promises the Product Team, its customers' data and the teams that rely on its recovery that production data and configuration are backed up on schedule to the approved requirements, that production data is overwritten by a restore only on the accountable role's approval, and that backups are kept and disposed of to the retention schedule and never while a legal hold covers them. Written for `pt:journey/production-environment-establishment`, stage 4; the capability's other journeys were read for inputs and triggers. The capability sits in **DevOps** (`pt:subdomain/devops`). It is a draft of a candidate capability; all roles named are candidates, and the grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| Production running | The product's production data and configuration to back up | DevOps (`pt:catalog/contract/production-infrastructure-operation`, guarantee 1) | yes: customer data may include personal data. Held in DevOps, in the product | always |
+| The approved backup and recovery requirements | What a backup must meet | Standards, Management Team, proposed by Technical standards (graph). No context-map row ends in DevOps | no | always. Open: not written (open question 1) |
+| A need to restore | That data or configuration is to be restored, and from which backup | DevOps; SRE when it leads recovery in an incident or a customer data loss (graph) | yes, when the data restored is customer data | when a restore is needed |
+| The approval | That the Delivery engineer approves or declines the drafted restore | Delivery engineer | no | always, before a restore takes effect |
+| The retention schedule and legal holds | How long backups are kept, and which data a hold covers | Records management & retention, Business Support Team (graph; no context-map row to DevOps) | no | always, before a backup is disposed of |
+| Business Support's help in a non-breach data loss | Help to restore customer data | Data governance & stewardship; Privacy & data protection when personal data is involved (context-map rows end in SRE) | no | when customer data is lost without a breach |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| A recorded backup | That a backup of production data and configuration exists, when it was taken and whether it ran | DevOps; SRE for recovery exercising (same domain) | the backup itself: yes, customer data; the record of it: no |
+| A restore that took effect | That data or configuration was restored from a backup, on approval | DevOps; SRE | no. The restored data stays in the product |
+| A backup disposed of | That a backup past its retention and under no hold was disposed of | DevOps. Open: whether Records management & retention is told (`bss` policy, open question 3) | no |
+
+## Preconditions
+
+1. Before backups are taken: the product's production is running (scenario "Backups of production run on schedule to the approved requirements"; made true by `pt:capability/production-infrastructure-operation`, guarantee 1).
+2. Before a backup is recorded as meeting the requirements: the backup and recovery requirements have been approved in Standards (same scenario; Decisions from review). None is written (open question 1).
+3. Before a restore takes effect: the Delivery engineer has approved it (scenario "A restore takes effect only once the Delivery engineer has approved it"; graph mode reason).
+4. Before a backup is disposed of: its retention has passed and no legal hold covers it (scenario "A backup under a legal hold is kept"; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`).
+
+## Guarantees
+
+1. Backups of production data and configuration run on schedule and each is recorded (scenario "Backups of production run on schedule to the approved requirements").
+2. Production data is never overwritten by a restore before the Delivery engineer has approved it; a declined restore does not take effect (scenario "A restore takes effect only once the Delivery engineer has approved it").
+3. In a customer data loss without a breach, data is restored from backup as far as the backups allow, with Data governance & stewardship's help, and Privacy & data protection's when personal data is involved (scenario "Customer data lost without a breach is restored with Business Support's help"; Decisions from review).
+4. A backup covered by a legal hold is kept; backups are disposed of only to the retention schedule (scenario "A backup under a legal hold is kept").
+5. It sets no backup and recovery requirement, holds no break-glass access and reports nothing to Enterprise risk itself; the report after a non-breach data loss is SRE's (capability entry, Exceptions; no scenario).
+
+It promises nothing about what the requirements say, how often backups run, how long they are kept, how fast a restore completes, how deletion of a customer's data reaches backups, or what happens while the provider holding them is unavailable.
+
+## Error behaviour
+
+Codes are proposed in the notes for the team's `contracts/errors.md`, except those marked existing. No scenario covers the `undecided` or `provider-unavailable` rows.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| Backups are to be set up and production is not running (precondition 1) | `pt.not-ready.production-not-established` | No backup is recorded | Have production provided in Production infrastructure operation |
+| A backup is to be checked against the requirements and none has been approved (precondition 2) | `pt.not-ready.backup-and-recovery-requirements-not-approved` | Backups may run; none is recorded as meeting the requirements | Ask Standards for the approved requirements |
+| A restore is to take effect and the Delivery engineer has not approved it (precondition 3) | `pt.not-ready.restore-not-approved` | Production data is not overwritten (guarantee 2) | Take the drafted restore to the Delivery engineer |
+| The Delivery engineer declines a drafted restore | `pt.declined.restore-not-accepted` | Production data is unchanged | Change the draft and propose it again |
+| A restore is asked for from a backup that does not exist | `pt.not-found.backup-not-found` | Nothing is restored | Choose another backup; if none exists, treat it as a product incident |
+| A backup is to be disposed of and a legal hold covers it (precondition 4) | `pt.declined.backup-under-legal-hold` | The backup is kept (guarantee 4) | Wait for Records management & retention to lift the hold |
+| A backup is to be disposed of and the retention schedule sets no period for it | `pt.undecided.backup-retention-period` | The backup is kept | Stop and raise the open question with Records management & retention |
+| It must be said how deletion of a departing customer's data reaches backups | `pt.undecided.deletion-from-backups` (existing) | Open | Stop and raise the open question |
+| The cloud or technology provider holding the backups is unavailable | `pt.provider-unavailable.cloud-or-technology-provider-unavailable` (existing) | No backup or restore is recorded as done | Try again; a failing product is handled as a product incident |
+| It must be said who approves a restore when SRE leads recovery in an incident | `pt.undecided.restore-approver-in-incident` | Open; no restore takes effect without an approval | Stop and raise the open question (open question 4) |
+
+## Rules enforced
+
+- `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: precondition 4 and guarantee 4 (the team, as holder, keeps and disposes of its backups to the schedule and suspends disposal under a hold).
+- `bss:catalog/policy/emergency-access-not-held-in-identity-access-management`: guarantee 5 (no break-glass access here).
+- Preconditions 2 and 3 and guarantee 2 rest on the Decisions from review row on meeting the approved requirements and on the candidate mode in the graph.
+
+## Related capabilities
+
+Edges within `pt:journey/production-environment-establishment` only. The edge to Recovery exercising is reported in [its contract](recovery-exercising.md).
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/backup-and-restore-operation` | requires | `pt:capability/production-infrastructure-operation` | Precondition 1 holds only because Production infrastructure operation has production running (its guarantee 1) |
+| `pt:capability/reliability-monitoring` | precedes | `pt:capability/backup-and-restore-operation` | Stage 3 before stage 4. Mere order |
+
+## Links
+
+- Capability entry: [`../capabilities/backup-and-restore-operation.md`](../capabilities/backup-and-restore-operation.md)
+- Specification: [`../specifications/backup-and-restore-operation.feature`](../specifications/backup-and-restore-operation.feature)
+- Rules: [`retention-schedule-and-legal-holds-reach-everything`](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md), [`emergency-access-not-held-in-identity-access-management`](../../../business-support/knowledge-catalog/policies/emergency-access-not-held-in-identity-access-management.md)
+- Decisions: Product Team domain map, Decisions from review: "Who owns the product's AI agent in production?" (approved backup and recovery requirements); "How far do legal holds and the retention schedule reach?"; the three rows on customer data lost or corrupted without a security breach.
+- Cross-domain contracts it relies on: none written. No context-map row carries the approved requirements or the retention schedule to DevOps; the rows for Business Support's help in a non-breach data loss end in SRE.
+
+## Open questions
+
+Question 1 is for the steward; the rest are parked.
+
+1. **The approved backup and recovery requirements are not written**, and whether a product may go live before they are approved is not recorded. Would change the outcome of stage 4 and precondition 2.
+2. **Deletion from backups** when a customer's data is to be deleted.
+3. **No retention period for backups.**
+4. **Who approves a restore** when SRE leads recovery in an incident or a customer data loss.
+5. **No context-map rows** to DevOps for the requirements and the retention schedule.
+6. **Guarantee 5 has no scenario.**

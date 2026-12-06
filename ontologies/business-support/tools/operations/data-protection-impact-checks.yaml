@@ -1,0 +1,175 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/data-protection-impact-checks.
+
+id: "bss:tools/operations/data-protection-impact-checks"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/data-protection-impact-checks"
+contract: "bss:catalog/contract/data-protection-impact-checks"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+
+operations:
+  - id: "bss:operation/data-protection-impact-checks/propose-privacy-check-result"
+    purpose: "Check a described plan or vendor against the published privacy requirements and prepare the result, with a compliant path where it falls short, for approval."
+    kind: command
+    when_to_use: >-
+      Use it when a team has asked for a check and described the plan and the kinds of personal
+      data involved. In the recruiting-partner journey, use it for how a partner would handle
+      candidates' personal data. The team's request is an input fact here, never something
+      this operation approves.
+    when_not_to_use: >-
+      Do not use it to set or change a privacy requirement, to check against a draft
+      requirement, or to say whether the team may engage a partner. Do not use it with
+      personal data itself: the description names kinds of data only.
+    inputs:
+      - fact: "A request for a check"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From the team that asks; no context-map row carries it (contract open question 1)."
+      - fact: "The description of the plan"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Kinds of personal data only; whether it can hold personal data is open (contract open question 6). Who describes a recruiting partner's handling is open (open question 5)."
+      - fact: "The published privacy requirements"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: always
+        note: "None is published yet (contract open question 4)."
+      - fact: "Data inventory facts"
+        from: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+        required: conditional
+        note: "When the plan touches data already held."
+      - fact: "The security risk view"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: conditional
+        note: "When it bears on the check."
+    outputs:
+      - fact: "The proposed result of the check and compliant path, awaiting approval"
+        to: "bss:role/privacy-officer"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [2, 4, 5]
+    errors:
+      - "bss.not-ready.plan-for-privacy-check-not-described"
+      - "bss.not-found.no-privacy-requirement-published"
+      - "bss.undecided.privacy-jurisdictions-in-scope"
+    permission: "bss:permission/data-protection-impact-checks/propose-privacy-check-result"
+    callers:
+      roles:
+        - "bss:role/privacy-officer"
+        - "bss:role/data-steward"
+        - "bss:role/security-risk-architect"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/privacy-officer"
+      moment: before_effect
+      what_is_approved: "The result of the check and the compliant path, before they are passed to the team that asked."
+    open: true
+    open_note: "No privacy requirement is published (contract open question 4), and how a request and a description arrive is open (open questions 1 and 5)."
+
+  - id: "bss:operation/data-protection-impact-checks/approve-privacy-check-result"
+    purpose: "Approve a proposed result of a check so that it, and any compliant path, is passed to the team that asked."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has reviewed the proposed result against
+      the description and the published privacy requirements.
+    when_not_to_use: >-
+      An AI agent never calls it. It chooses no vendor or recruiting partner and approves or
+      refuses no purchase; the team decides what to do with the result.
+    inputs:
+      - fact: "The proposed result of the check and compliant path, awaiting approval"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved result of the check"
+        to: "open"
+        personal_data: false
+      - fact: "A compliant path"
+        to: "open"
+        personal_data: false
+      - fact: "The record of the approval"
+        to: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "bss.declined.privacy-check-result-not-accepted"
+      - "bss.undecided.no-compliant-path-found"
+      - "bss.undecided.privacy-check-handover-message"
+    permission: "bss:permission/data-protection-impact-checks/approve-privacy-check-result"
+    callers:
+      roles:
+        - "bss:role/privacy-officer"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/privacy-officer"
+      moment: before_effect
+      what_is_approved: "The result of the check and the compliant path, before they are passed to the team that asked."
+    open: true
+    open_note: "No context-map row carries a result to the team that asked (contract open question 1); what follows when no compliant path is found is open (open question 3)."
+
+  - id: "bss:operation/data-protection-impact-checks/read-privacy-check-result"
+    purpose: "Read the approved result of a check and its compliant path."
+    kind: query
+    when_to_use: >-
+      Use it when the team that asked, or a role advising it on the same vendor or recruiting
+      partner, needs the approved result.
+    when_not_to_use: >-
+      It never returns an unapproved result. It is not a statement that the plan may go ahead
+      or that a partner may be engaged; whether a check is required at all is not decided.
+    inputs:
+      - fact: "A request for a check"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Which check the result is asked for."
+    outputs:
+      - fact: "The approved result of the check"
+        to: "open"
+        personal_data: false
+      - fact: "A compliant path"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "bss.not-ready.privacy-check-result-not-approved"
+      - "bss.not-found.no-privacy-check-recorded"
+      - "bss.undecided.privacy-check-required"
+      - "bss.undecided.privacy-check-handover-message"
+    permission: "bss:permission/data-protection-impact-checks/read-privacy-check-result"
+    callers:
+      roles:
+        - "bss:role/privacy-officer"
+        - "bss:role/data-steward"
+        - "bss:role/security-risk-architect"
+        - "bss:role/vendor-security-liaison"
+        - "bss:role/recruiting-partner-liaison"
+        - "pt:role/team-purchasing-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The Vendor security liaison, the Recruiting partner liaison and the Team purchasing coordinator are listed for the recruiting-partner journey although no context-map row carries a result to them (contract open question 1)."
+
+open_questions:
+  - "No context-map row and no cross-domain contract carries a request, a description or a result between Privacy & data protection and a Product Team, Recruiting partner sourcing or Vendor management advice (contract open question 1), so no event is defined and the asking team is 'open'."
+  - "When a check is required rather than optional is open (contract open question 2); no check operation that a purchase or a signature could depend on is designed."
+  - "What follows when no compliant path is found is open (contract open question 3); no exception, decline or withdraw operation is designed."
+  - "The description of a plan is marked as holding no personal data on an assumption that is to be reviewed (contract open question 6)."
+  - "The design was written for the recruiting-partner journey; the capability is used by other journeys whose asking roles are not listed here."

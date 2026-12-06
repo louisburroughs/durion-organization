@@ -1,0 +1,112 @@
+---
+id: mgmt:catalog/contract/mandatory-cross-team-change-coordination
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/mandatory-cross-team-change-coordination
+graph_nodes: [mgmt:capability/mandatory-cross-team-change-coordination]
+sources:
+  - mgmt:catalog/capability/mandatory-cross-team-change-coordination
+  - mgmt:catalog/specification/mandatory-cross-team-change-coordination
+  - mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management
+  - mgmt:catalog/contract/shared-services-management-to-project-management-mandatory-cross-team-changes-and-their-dates
+  - mgmt:catalog/contract/supplier-risk-and-exit-planning
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/knowledge-graph/graph.yaml
+---
+
+# Mandatory cross-team change coordination: capability contract
+
+Promises every Product Team, and the Management Team, that a change binds the Product Teams as mandatory only once a person has declared it, that every Product Team receives it with its fixed date, and that each team's progress is tracked to that date without its plan being approved. It does no work in a product and makes no method or tooling. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The forcing change | That a standard, a regulation, a shared vendor's change or a vendor's exit forces every Product Team to change by a fixed date (journey trigger) | Procurement for a shared vendor's change or exit (graph edge; Corporate buyer, contributing role); for a standard or a regulation, Standards (same domain). Open for the other sources (journey *Running a mandatory cross-team change*, stage 1) | no | always |
+| The accepted exit plan | How Durion would leave or replace the vendor | Procurement (supplier risk and exit planning contract, output "The accepted exit plan"; same domain) | no | when the change follows a vendor's exit. Open: whether the exit must have been decided first, and by whom |
+| The technical judgement on scope and feasibility | Whether and how the change can be made by every team | Chief technology officer (graph, contributing role) | no | Open: whether it is needed for every change, and whether it binds |
+| The fixed date | The date by which every Product Team must have made the change | Open: how it is chosen is not recorded (entry, open question 7) | no | always, before the change is published |
+| The method for the change | How the change is made | Technology portability & migration methods, Technical Team (context map, "The method for a mandatory change every team must make by a fixed date") | no | after declaration (journey stage 3) |
+| The tooling for the change | The pipeline tooling with which each team makes the change and shows it is done | CI/CD practices & pipeline tooling, Technical Team (context map, "The tooling for a mandatory change ...") | no | after declaration (journey stage 3) |
+| A team's progress | How far a Product Team has come toward making and showing the change by the fixed date | Project management, each Product Team (context map, "progress back"; cross-domain contract) | no | after the change is published |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The declared mandatory change and its fixed date | That a change is mandatory for every Product Team, what it is and by when | Project management, each Product Team (cross-domain contract) | no |
+| The progress of every team to the fixed date | Each team's progress, and whether it has shown the change done | Shared services agreement owner | no |
+| The late teams | Which teams have not shown the change done by the fixed date | Open: no context-map row carries them to Standards or Enterprise risk (entry, open question 2) | no |
+
+## Preconditions
+
+1. A forcing change is recognised: a standard, a regulation, a shared vendor's change or a vendor's exit forces every Product Team to change by a fixed date ("A change every Product Team must make is declared mandatory with its fixed date", first Given). For a vendor's exit, who decides the exit is not set (`mgmt.undecided.shared-vendor-exit-decision`).
+2. For the change to be published: a fixed date is stated (Management domain map, Decisions from review, "by a fixed date"; context map, "Mandatory cross-team changes and their dates out").
+3. For the change to be published: a person has declared it mandatory ("A prepared change binds no team until a person has declared it"). Rests on the capability's candidate mode; who that person is, is open.
+4. For progress to be recorded or read: the change has been declared and published ("Each team's progress is tracked to the fixed date without approving its plan", first Given).
+
+## Guarantees
+
+1. A change binds the Product Teams as mandatory only once a person has declared it; a change prepared with AI help binds no team ("A prepared change binds no team until a person has declared it"). Rests on the capability's candidate mode.
+2. Every Product Team receives a declared change with its fixed date ("A change every Product Team must make is declared mandatory with its fixed date").
+3. No work of the change in a product is done here; each Product Team does it in its own product (same scenario; `mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management`, point 3).
+4. A team's progress is recorded against the fixed date, and the team's plan is neither approved nor declined here ("Each team's progress is tracked to the fixed date without approving its plan"; context-map design rule: no routine approval gate for Product Teams).
+5. The teams that have shown the change done, and the teams that have not, are known from what the teams have reported ("The teams that have not shown the change done are known at the fixed date").
+6. No method or tooling for the change is made here; they come from the Technical Team ("The method and the tooling come from the Technical Team"; policy, point 2).
+
+## Error behaviour
+
+Codes marked (existing) are in the Management `contracts/errors.md`; the others are new in this run and reported in its notes.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A change is to be published and no fixed date is stated | `mgmt.not-ready.mandatory-change-fixed-date-not-set` | Nothing is published; no team is bound (guarantee 1) | States the fixed date, then asks again |
+| A change is to be published, or progress recorded or read, and no person has declared it mandatory | `mgmt.not-ready.mandatory-change-not-declared` | No team is bound (guarantee 1) | Takes the prepared change to the person who declares |
+| Progress is reported or asked for a change that is not recorded | `mgmt.not-found.mandatory-change-not-found` | Nothing is recorded or returned | Checks which change is meant |
+| The work of the change in a product is asked of Shared services management | `mgmt.not-permitted.product-work-outside-product-team` | Nothing is done in the product here (guarantee 3) | The Product Team does the work in its own product |
+| A team's plan for the change is put to Shared services management for approval | `mgmt.not-permitted.team-plan-approval-for-mandatory-change` | The plan is neither approved nor declined; the team's progress is recorded if reported (guarantee 4) | The team plans in its own Project management and reports progress |
+| A method or tooling for the change is to be made here | `mgmt.not-permitted.mandatory-change-method-or-tooling-outside-technical-team` | Nothing is made here (guarantee 6) | Takes the need to the Technical Team |
+| It is needed who declares a change mandatory | `mgmt.undecided.mandatory-change-declaration-authority` | No change is declared on an assumed authority (guarantee 1) | Stops and raises the open question (entry, open question 1) |
+| A team will miss, or has missed, the fixed date and it is needed what follows | `mgmt.undecided.missed-fixed-date-handling` | The late team is known (guarantee 5); nothing else is assumed | Stops and raises the open question (entry, open question 2) |
+| It is needed whether Business Support or the Technical Team is bound by the change | `mgmt.undecided.mandatory-change-team-scope` | Only the Product Teams receive the change | Stops and raises the open question (entry, open question 3) |
+| The method or the tooling is to be passed on to the Product Teams, or the change to the Technical Team, and no agreed link carries it | `mgmt.undecided.mandatory-change-method-and-tooling-route` | Nothing is passed on an assumed link | Stops and raises the open question (entry, open questions 4 and 5) |
+| A fixed date is to be chosen, or moved once published | `mgmt.undecided.fixed-date-choice-and-change` | A published date stands as published | Stops and raises the open question (entry, open question 7) |
+| The change follows a vendor's exit and the exit has not been decided, because who decides is not set | `mgmt.undecided.shared-vendor-exit-decision` (existing) | Nothing is declared on an exit plan alone | Stops and raises the open question (entry, open question 6) |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management`: point 1 in where the capability sits and preconditions 2 and 3; point 2 in guarantee 6; point 3 in guarantee 3; point 4 in guarantee 2 and the cross-domain contract.
+- Context-map design rule (`CLAUDE.md`; no catalog entry): interfaces to Product Teams are services or published constraints, never routine approval gates; guarantee 4 and the second not-permitted error.
+
+## Related capabilities
+
+Edges to other capabilities of `mgmt:journey/supplier-exit` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Supplier risk and exit planning (`mgmt:capability/supplier-risk-and-exit-planning`) | precedes | Mandatory cross-team change coordination | Order of the journey (stage 4, then stage 5); the accepted exit plan is an input. Not `requires`: an exit plan is not the decision to exit, whose owner is not set |
+| Consensus decision-making (`mgmt:capability/consensus-decision-making`) | precedes | Mandatory cross-team change coordination | Order of the journey only (stage 4, then stage 5). Whether the exit is decided by consensus is a recorded gap, so no `requires` |
+| Mandatory cross-team change coordination | precedes | Contract ending and transfer support (`bss:capability/contract-ending-and-transfer-support`) | Order of the journey only (stage 5, then stage 6). No source says the contract may end only once every team has migrated |
+| Mandatory cross-team change coordination | precedes | Shared vendor contract ownership (`mgmt:capability/shared-vendor-contract-ownership`) | Order of the journey only (stage 5, then stage 6) |
+
+## Links
+
+- Capability entry: [`../capabilities/mandatory-cross-team-change-coordination.md`](../capabilities/mandatory-cross-team-change-coordination.md)
+- Specification: [`../specifications/mandatory-cross-team-change-coordination.feature`](../specifications/mandatory-cross-team-change-coordination.feature)
+- Rules: [`../policies/mandatory-cross-team-change-declared-in-shared-services-management.md`](../policies/mandatory-cross-team-change-declared-in-shared-services-management.md)
+- Decisions: Management domain map, Decisions from review: "Who runs a change that every Product Team must make by a fixed date?"; "Which Technical Team subdomain supplies the method and tooling for a mandatory change that every team must make by a fixed date?"
+- Cross-domain contracts it relies on: [`shared-services-management-to-project-management-mandatory-cross-team-changes-and-their-dates`](shared-services-management-to-project-management-mandatory-cross-team-changes-and-their-dates.md) (draft, written in this run). The method and the tooling come over the Technical Team's rows into Shared services management, which the Technical Team owns; no cross-domain contract exists for them yet.
+
+## Open questions
+
+1. Who declares a change mandatory (entry, open question 1). Guarantee 1 rests on the candidate mode only.
+2. What follows when a team will miss the fixed date, and by which link the late teams reach Standards or Enterprise risk (entry, open question 2).
+3. Whether the change binds every Product Team or every team (entry, open question 3).
+4. How the method and the tooling reach the Product Teams, and the change reaches the Technical Team (entry, open questions 4 and 5).
+5. What a team's progress consists of and what shows the change done (entry, open question 8).
+6. In a vendor's exit, whether the exit must be decided before the change is declared (entry, open question 6).

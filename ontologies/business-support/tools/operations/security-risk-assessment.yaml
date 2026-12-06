@@ -1,0 +1,173 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/security-risk-assessment.
+
+id: "bss:tools/operations/security-risk-assessment"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/security-risk-assessment"
+contract: "bss:catalog/contract/security-risk-assessment"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+
+operations:
+  - id: "bss:operation/security-risk-assessment/propose-security-risk-assessment"
+    purpose: "Identify and rate the security risks of a matter and prepare the recommended treatment for approval."
+    kind: command
+    when_to_use: >-
+      Use it when a scheduled assessment falls due, or a change, an incident, a new threat or a
+      team's request calls for one. For an outside service provider, the team's description of
+      the service is an input fact here, never something this operation approves.
+    when_not_to_use: >-
+      Do not use it to say whether a team may buy or sign, to check a vendor's evidence against
+      the vendor security requirements, or to set a policy. Do not rate where no rating scale
+      is defined.
+    inputs:
+      - fact: "The matter to assess"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From Security policy & risk for a scheduled assessment, otherwise from whoever asks; no context-map row carries a request from a Product Team (contract open question 1)."
+      - fact: "The description of an outside service"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "When a provider is assessed. Whether it holds personal data is open (contract open question 6)."
+      - fact: "Incident and threat evidence"
+        from: "bss:role/security-incident-responder"
+        personal_data: false
+        required: conditional
+        note: "When it exists."
+      - fact: "The published security policies and vendor security requirements"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: conditional
+        note: "When they bear on the matter. None is in the repository."
+    outputs:
+      - fact: "The proposed assessment, awaiting approval"
+        to: "bss:role/security-risk-architect"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [2, 4, 5]
+    errors:
+      - "bss.not-ready.matter-to-assess-not-described"
+      - "bss.undecided.security-risk-rating-scale"
+    permission: "bss:permission/security-risk-assessment/propose-security-risk-assessment"
+    callers:
+      roles:
+        - "bss:role/security-risk-architect"
+        - "bss:role/security-incident-responder"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/security-risk-architect"
+      moment: before_effect
+      what_is_approved: "The ratings and the recommended treatment, before they are passed on."
+    open: true
+    open_note: "No rating scale is defined (contract open question 4), and how a team's request and description arrive is open (open question 1)."
+
+  - id: "bss:operation/security-risk-assessment/approve-security-risk-assessment"
+    purpose: "Approve a proposed assessment so that it is passed to the owner of the matter and the rated risk to Enterprise risk."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has reviewed the proposed ratings and
+      the recommended treatment.
+    when_not_to_use: >-
+      An AI agent never calls it. It chooses no provider, approves or refuses no purchase or
+      contract, and accepts no risk.
+    inputs:
+      - fact: "The proposed assessment, awaiting approval"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved assessment"
+        to: "open"
+        personal_data: false
+      - fact: "The rated security risk"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+      - fact: "The record of the approval"
+        to: "bss:subdomain/security-policy-risk"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "bss.declined.security-risk-assessment-not-accepted"
+      - "bss.undecided.security-risk-treatment-and-acceptance"
+      - "bss.undecided.security-risk-assessment-handover-message"
+    permission: "bss:permission/security-risk-assessment/approve-security-risk-assessment"
+    callers:
+      roles:
+        - "bss:role/security-risk-architect"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/security-risk-architect"
+      moment: before_effect
+      what_is_approved: "The ratings and the recommended treatment, before they are passed on."
+    open: true
+    open_note: "No context-map row carries the result to a Product Team (contract open question 1); whether every rated risk goes to Enterprise risk is open (guarantee 3)."
+
+  - id: "bss:operation/security-risk-assessment/read-security-risk-assessment"
+    purpose: "Read an approved assessment: the risks identified, their ratings and the recommended treatment."
+    kind: query
+    when_to_use: >-
+      Use it when the owner of a matter, or a team about to contract an outside service
+      provider, needs the approved assessment.
+    when_not_to_use: >-
+      It never returns an unapproved rating. It is not a statement that a team may buy or
+      sign, and it does not say what a team must do with a recommended treatment, which is
+      not decided.
+    inputs:
+      - fact: "The matter to assess"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Which matter the assessment is asked for."
+    outputs:
+      - fact: "The approved assessment"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "bss.not-ready.security-risk-assessment-not-approved"
+      - "bss.not-found.no-security-risk-assessment-recorded"
+      - "bss.undecided.security-risk-assessment-required-before-contract"
+      - "bss.undecided.security-risk-assessment-handover-message"
+    permission: "bss:permission/security-risk-assessment/read-security-risk-assessment"
+    callers:
+      roles:
+        - "bss:role/security-risk-architect"
+        - "bss:role/security-incident-responder"
+        - "bss:role/vendor-security-liaison"
+        - "pt:role/team-purchasing-coordinator"
+        - "mgmt:role/enterprise-risk-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The Team purchasing coordinator is listed for the outside-service journey although no context-map row carries an assessment to a Product Team (contract open question 1)."
+
+events:
+  - id: "bss:event/security-risk-assessment/security-risk-rated"
+    direction: emits
+    fact: "That a security risk has been rated and its assessment approved"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/security-policy-risk-to-enterprise-risk-security-risk"
+    counterpart: "mgmt:subdomain/enterprise-risk"
+    operation: "bss:operation/security-risk-assessment/approve-security-risk-assessment"
+
+open_questions:
+  - "No context-map row and no cross-domain contract carries a request, a description or an approved assessment between Security policy & risk and a Product Team, the Technical Team or Procurement Advisory (contract open question 1), so no event is defined for them and the asking team is 'open'."
+  - "The rating scale is not defined (contract open question 4), so nothing can be rated today."
+  - "What follows a rating and who accepts a risk left untreated are open (contract open question 3); no accept, decline or exception operation is designed."
+  - "Whether an assessment is required before a provider contract is signed is open (contract open question 2); no check operation that a signature could depend on is designed."
+  - "The design was written for the outside-service journey; the capability is used by other journeys whose asking roles are not listed here."

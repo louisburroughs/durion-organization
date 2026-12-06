@@ -1,0 +1,104 @@
+---
+id: bss:catalog/capability/reporting-standards-definition
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/reporting-standards-definition]
+sources:
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/management/domain-models/domain-map.md
+  - bss:catalog/policy/marketing-and-analytics-methods-and-training-only
+  - bss:catalog/capability/product-p-l-reporting
+  - bss:catalog/capability/cost-allocation
+  - bss:catalog/capability/analytics-method-library
+---
+
+# Reporting standards definition
+
+Defines the reporting standards and common metric definitions so that teams report the same way and results compare like with like. Business Support defines the standards; each team produces its own reports and figures with them.
+
+## Where it sits
+
+Business analytics methods & training subdomain, Marketing & Analytics Enablement domain, Business Support Team. The domain map gives the subdomain "Shared analytics methods, reporting standards and training that teams use to produce their own analysis". (A subdomain says where the responsibility lives; it does not act.)
+
+The graph relates the capability to Product economics & profit participation (Business Support, Financial Advisory: "reliance on the standards to compare products") and to Business analytics (Product Team: "reporting to the standards"). The Business Support context map carries one row for it: "Business analytics methods & training → Product economics & profit participation: reporting standards. Teams report the same way, so product economics compares like with like."
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Analytics methods steward (`bss:role/analytics-methods-steward`).
+- Contributing: Marketing and analytics trainer (`bss:role/marketing-analytics-trainer`): teaching of the reporting standards and common metric definitions.
+- Named with it in the journey map (candidates): Product economics analyst (`bss:role/product-economics-analyst`) in building the product-level P&L and in consultation on a standard; Business analyst and Team finance steward (Product Team, `pt:role/business-analyst`, `pt:role/team-finance-steward`) in consultation and in reporting to the standard.
+
+## How it is done
+
+Candidate. Mode: AI-assisted (secondary: deterministic). Provider: in-house. Reason given in the graph: common metric definitions need judgement and agreement among teams, so a person leads; agreed definitions can then be applied as rules.
+
+## Starts when
+
+One of these, each from a journey map (candidates):
+
+- A need for a common metric, or a change to an existing reporting standard, is raised by a team or by Product economics & profit participation (`bss:journey/reporting-standard-lifecycle`, trigger and stage 2).
+- Product economics, the Management Team or a team finds that two teams report the same measure differently (`bss:journey/reporting-inconsistency-resolution`, trigger and stages 2 and 3).
+- A cost allocation method is drafted or revised in line with the reporting standards (`bss:journey/cost-allocation-method-upkeep`, stage 2).
+- A team's product-level P&L is built for a closed period and the published standards are used (`bss:journey/product-pl-explanation`, stage 3).
+- A new team member is introduced to the standards, or the library's scheduled review point is reached (`bss:journey/new-member-method-introduction`, stage 2; `bss:journey/method-library-review`, stage 2).
+
+## Ends when
+
+The reporting standard is defined or changed, published and used by teams in their own reporting (`bss:journey/reporting-standard-lifecycle`, outcome). For an inconsistency: the standard is clarified or corrected and the teams concerned are helped to report to it, without the domain judging or correcting their numbers (`bss:journey/reporting-inconsistency-resolution`, outcome).
+
+## Exceptions
+
+Settled by recorded text:
+
+- Business Support is asked to produce a team's report, analysis or figures: it declines; the team produces its own with the standards ([Marketing and analytics: methods and training only](../policies/marketing-and-analytics-methods-and-training-only.md)).
+- Two teams report the same measure differently: the standard is clarified or corrected; Business Support does not judge or correct the teams' numbers (`bss:journey/reporting-inconsistency-resolution`, outcome; a candidate journey).
+
+Resting on the graph's mode (candidate):
+
+- A draft standard or metric definition the Analytics methods steward has not settled is not presented as a published one.
+
+Not settled; each is an open question:
+
+- How teams agree a standard, and whether a reporting standard is a Management-approved standard (gap in `bss:journey/reporting-standard-lifecycle`, stages 3 and 4).
+- Whether a team must report to a published standard, or may differ.
+- Whether an inconsistency comes from an unclear standard or from a team's data (gap in `bss:journey/reporting-inconsistency-resolution`, stage 2).
+
+## Rules it depends on
+
+- [Marketing and analytics: methods and training only](../policies/marketing-and-analytics-methods-and-training-only.md) (Business Support Team, draft): the standards produce no team's report and set no team's figure, goal or target.
+- Business Support context map, design principles 1 and 2 ("Product Teams are customers", "Enable, don't gate"): no team needs an approval to use a published standard. No catalog entry states the principles yet.
+- `CLAUDE.md`, context-map design rules: the constraints a team must accept as they are include Management-approved standards. Whether a reporting standard is one is open (open question 1); until then nothing here binds a team.
+
+## Used by
+
+- `bss:journey/product-pl-explanation`, stage 3, "Building of the product-level P&L".
+- `bss:journey/cost-allocation-method-upkeep`, stage 2.
+- `bss:journey/reporting-standard-lifecycle`, stages 2, 3 and 5.
+- `bss:journey/reporting-inconsistency-resolution`, stages 2 and 3.
+- `bss:journey/new-member-method-introduction`, stage 2.
+- `bss:journey/method-library-review`, stage 2.
+- `bss:journey/team-usage-reporting`, stage 3.
+
+## Specification
+
+[`../specifications/reporting-standards-definition.feature`](../specifications/reporting-standards-definition.feature)
+
+## Contract
+
+[`../contracts/reporting-standards-definition.md`](../contracts/reporting-standards-definition.md) (draft). Cross-domain: [`../contracts/business-analytics-methods-training-to-product-economics-profit-participation-reporting-standards.md`](../contracts/business-analytics-methods-training-to-product-economics-profit-participation-reporting-standards.md) (draft).
+
+## Open questions
+
+1. **How a standard is agreed, and whether it binds.** The journey map leaves open whether teams agree a standard by consensus among teams or whether reporting standards are Management-approved standards (Management domain map: Standards approves "the technical standards the Technical Team proposes" and turns regulatory requirements into working standards; "Only approved standards bind teams"). Until decided, no scenario says a standard binds a team or how one is agreed.
+2. **No reporting standard has content.** The glossary entry "Reporting standards" says "No content yet"; the Product P&L reporting and Cost allocation entries both wait on it (their open questions 3 and 8).
+3. **The cause of an inconsistency.** Telling an unclear standard from a team's data problem may need Data governance & stewardship; no agreed hand-off exists and no context-map row links the two subdomains.
+4. **Order in the P&L cycle.** In `bss:journey/product-pl-explanation` this capability is at stage 3, after Cost allocation at stage 2, while the Cost allocation contract names the reporting standards as one of its inputs. In a closed-period cycle the stage uses a standard already published; defining one belongs to `bss:journey/reporting-standard-lifecycle`.
+5. **Publication route.** Whether a standard is published by this capability or through the Analytics method library (Analytics method library entry, open question 8).
+6. **Other readers.** The Management graph names this subdomain as "source of analytics methods and common metric definitions" for corporate performance measurement, but no context-map row carries the reporting standards to the Management Team or to a Product Team; the Product Team row is "analytics methods, training". Whether usage reports (`bss:journey/team-usage-reporting`, stage 3) follow the standards is not stated either.
+7. How a standard need reaches this subdomain from Service request intake: no context-map row carries it (`bss:journey/reporting-standard-lifecycle`, stage 1).
+8. Whether a standard must agree with the accounting policies the Management Team keeps the books by is not recorded.

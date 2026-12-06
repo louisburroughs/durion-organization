@@ -1,0 +1,214 @@
+# Tool design for the capability "Reliability monitoring". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/reliability-monitoring, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here handles an incident, changes production,
+# changes a promised service level or decides a service credit.
+
+id: "pt:tools/operations/reliability-monitoring"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/reliability-monitoring"
+contract: "pt:catalog/contract/reliability-monitoring"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product's production operations tooling."
+
+operations:
+  - id: "pt:operation/reliability-monitoring/record-reliability-measurement"
+    purpose: "Observe the running product and record its reliability against the team's own targets and the promised service levels."
+    kind: command
+    when_to_use: >-
+      Use it continuously while the product is in service. It records each
+      measurement with no approval beforehand; the accountable role reviews
+      afterwards.
+    when_not_to_use: >-
+      Never measure against a service level from a register entry that is not
+      confirmed, or against an assumed target. It changes nothing in
+      production and no register entry.
+    inputs:
+      - fact: "Operational signals"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: "Open: whether a signal can identify a customer or a person (contract open question 5)."
+      - fact: "Instrumentation of the product code"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: open
+        note: "Whether it is a condition of measuring is not recorded."
+      - fact: "The team's own reliability targets"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "To measure against them. Where they are set is open (contract open question 2)."
+      - fact: "The service levels promised to each customer"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: false
+        required: conditional
+        note: "To measure against them; from confirmed register entries only."
+    outputs:
+      - fact: "Reliability measurements"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 3, 5]
+    errors:
+      - "pt.not-ready.operational-signals-not-available"
+      - "pt.not-ready.reliability-targets-not-set"
+      - "pt.not-found.customer-contract-not-in-register"
+      - "pt.not-ready.register-entry-not-confirmed"
+      - "pt.undecided.register-entry-content"
+      - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
+      - "pt.not-permitted.reliability-monitoring-observes-only"
+    permission: "pt:permission/reliability-monitoring/record-reliability-measurement"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/site-reliability-engineer"
+      moment: after_effect
+      what_is_approved: "The recorded measurements, reviewed afterwards against the targets."
+    open: true
+    open_note: "Contract open questions 2, 4 and 5: the team's own targets, what a promised service level holds, and what signals contain."
+
+  - id: "pt:operation/reliability-monitoring/record-detected-degradation"
+    purpose: "Record that the running product is failing or degraded, so the detection is available in SRE for incident handling."
+    kind: command
+    when_to_use: >-
+      Use it when observation shows the product failing or degraded, whatever
+      the cause, including a failing service of a team vendor.
+    when_not_to_use: >-
+      It handles no incident and reaches nobody on call; those are Incident
+      response and On-call and operating procedures. It passes no notice of a
+      vendor's failure outside SRE while that link is open.
+    inputs:
+      - fact: "Operational signals"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "A detection"
+        to: "pt:subdomain/sre"
+        personal_data: false
+      - fact: "Notice of a vendor's failure"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [4, 5]
+    errors:
+      - "pt.not-ready.operational-signals-not-available"
+      - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
+      - "pt.undecided.vendor-failure-notice-not-agreed"
+      - "pt.not-permitted.reliability-monitoring-observes-only"
+    permission: "pt:permission/reliability-monitoring/record-detected-degradation"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/site-reliability-engineer"
+      moment: after_effect
+      what_is_approved: "The recorded detection, looked at afterwards."
+    open: true
+    open_note: "Contract open questions 1 and 7: how a vendor's failure is recognised and passed on, and where detection ends and incident handling starts."
+
+  - id: "pt:operation/reliability-monitoring/record-reliability-review"
+    purpose: "Record that the accountable role has reviewed the recorded reliability measurements against the targets."
+    kind: command
+    when_to_use: >-
+      Use it when the Site reliability engineer has looked at recorded
+      measurements. The review comes after the measurements, never before.
+    when_not_to_use: >-
+      It holds back no measurement and sets no target. It reports nothing
+      outside SRE while that link is open.
+    inputs:
+      - fact: "Reliability measurements"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The review"
+        from: "pt:role/site-reliability-engineer"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The recorded review"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "pt.not-found.reliability-record-not-found"
+      - "pt.undecided.reliability-report-against-promised-levels"
+    permission: "pt:permission/reliability-monitoring/record-reliability-review"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/site-reliability-engineer"
+      moment: after_effect
+      what_is_approved: "The review as recorded."
+    open: true
+    open_note: "Contract open questions 2 and 3: how often the review happens, and whether its result is reported outside SRE."
+
+  - id: "pt:operation/reliability-monitoring/read-reliability-record"
+    purpose: "Read recorded reliability measurements, detections and reviews for the product."
+    kind: query
+    when_to_use: >-
+      Use it to see how reliable the product has been against the team's own
+      targets and the promised service levels, for instance for capacity
+      planning, a reliability review or after a vendor's service has failed.
+    when_not_to_use: >-
+      It changes nothing. It is not the record of what was promised to a
+      customer; that is the contract register.
+    inputs:
+      - fact: "The product asked about"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Reliability measurements"
+        to: "pt:subdomain/sre"
+        personal_data: false
+      - fact: "A detection"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 4]
+    errors:
+      - "pt.not-found.reliability-record-not-found"
+    permission: "pt:permission/reliability-monitoring/read-reliability-record"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/delivery-engineer"
+        - "pt:role/product-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: this capability is the receiving side of the one cross-domain contract it relies on (promised service levels), and no context-map row carries notice of a vendor's failure out of SRE (contract open question 1)."
+  - "The team's own reliability targets have no recorded source (contract open question 2)."
+  - "Measurements against a customer's promised level are by customer; whether that is personal data where a customer is a person has not been reviewed by Data Management & Security."

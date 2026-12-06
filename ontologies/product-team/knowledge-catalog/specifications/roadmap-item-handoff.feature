@@ -1,0 +1,45 @@
+# id: pt:catalog/specification/roadmap-item-handoff
+# status: draft
+# steward: TBD
+# capability: pt:capability/roadmap-item-handoff
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; pt:catalog/contract/roadmap-prioritization; pt:catalog/contract/work-planning
+# Roles are candidates from the Product Team graph. No periods, counts or thresholds are stated because none is recorded.
+# "Drafted roadmap item" is a proposed name (shape only).
+# Not specified because undecided: what a defined item holds (including the intended result); what happens to items already
+#          handed on when a new order is agreed; what follows when a draft cannot be made to say what the team meant.
+Feature: Roadmap item handoff
+  Turning agreed roadmap items into defined items the team can plan into work.
+
+  # Journey: pt:journey/roadmap-cycle stage 8. Context map: "roadmap items". Graph mode reason.
+  Scenario: Confirmed roadmap items are handed to Project management
+    Given the Product Team has agreed its roadmap by consensus
+    And a drafted roadmap item has been prepared for each agreed improvement to be planned
+    When the Roadmap steward confirms that each drafted item says what the team meant
+    Then the roadmap items are handed to Project management to be planned into work
+
+  # Graph mode and mode reason (candidates).
+  Scenario: A drafted roadmap item is not handed on until it is confirmed
+    Given a drafted roadmap item
+    And the Roadmap steward has not confirmed it
+    When the items are handed to Project management
+    Then the drafted item is not among them
+
+  # Graph mode (candidate).
+  Scenario: A declined drafted item is not handed on
+    Given a drafted roadmap item
+    When the Roadmap steward declines it
+    Then the draft does not stand
+    And it is not handed to Project management
+
+  # Rules: pt invariants/consensus-not-voting. pt:catalog/contract/roadmap-prioritization guarantee 2.
+  Scenario: Only items of the agreed roadmap are handed on
+    Given an improvement that is not in the roadmap the team has agreed
+    When it is put forward to be handed to Project management
+    Then it is not handed on as a roadmap item
+
+  # Rules: pt invariants/consensus-not-voting. Domain map: Project management.
+  Scenario: Handing off changes no roadmap and plans no work
+    Given the Product Team has an agreed roadmap
+    When roadmap items from it are handed to Project management
+    Then the agreed roadmap is unchanged in its order and in what the team agreed
+    And no work has been planned or matched to a member by the handoff

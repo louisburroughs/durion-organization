@@ -1,0 +1,175 @@
+# Tool design for the capability "Trade-off reporting". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/trade-off-reporting, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the report informs the team's consensus decision and decides
+# nothing. No operation here chooses an option, or changes planned work, the
+# roadmap, the budget, a TMLU or an allocation. The mode is
+# ai-led-human-approved: a draft stands as the report only once the Work
+# coordinator has checked it is fair and complete and approved it.
+
+id: "pt:tools/operations/trade-off-reporting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/trade-off-reporting"
+contract: "pt:catalog/contract/trade-off-reporting"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team work planning application."
+
+operations:
+  - id: "pt:operation/trade-off-reporting/propose-trade-off-report"
+    purpose: "Draft a report that sets out the options in a trade-off and their consequences in scope, time and capacity."
+    kind: command
+    when_to_use: >-
+      Use it when a trade-off is before the team: in a budget revision, when a need the agreed budget does
+      not cover has been stated and the team must decide what to reprioritize. The draft is not the report
+      until it is approved.
+    when_not_to_use: >-
+      Never to choose an option or to change planned work, the roadmap or the budget. Do not state a
+      budget effect the Team finance steward has not supplied, and do not copy anything from a member's
+      TMLU into the draft.
+    inputs:
+      - fact: "What competes in scope, time or capacity"
+        from: "pt:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: "In a budget revision: the unplanned need and what it would displace."
+      - fact: "How far planned work has come"
+        from: "pt:subdomain/project-management"
+        personal_data: false
+        required: conditional
+        note: "When the trade-off touches work under way."
+      - fact: "Which planned work is matched to which member's commitment, and which is not"
+        from: "pt:subdomain/project-management"
+        personal_data: true
+        required: conditional
+        note: "When the trade-off touches capacity. The team's own record."
+      - fact: "What each option would mean for the team's operating budget"
+        from: "pt:role/team-finance-steward"
+        personal_data: false
+        required: conditional
+        note: "When the trade-off has a budget effect. No context-map row carries it (contract open question 3)."
+      - fact: "A member's capacity"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "Not defined (contract open question 2)."
+    outputs:
+      - fact: "The options and their consequences, not yet approved"
+        to: "pt:role/work-coordinator"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3, 5, 6]
+    errors:
+      - "pt.not-ready.trade-off-not-stated"
+      - "pt.undecided.trade-off-budget-effect-handover"
+      - "pt.undecided.member-capacity-not-defined"
+      - "pt.undecided.trade-off-report-content"
+    permission: "pt:permission/trade-off-reporting/propose-trade-off-report"
+    callers:
+      roles:
+        - "pt:role/work-coordinator"
+        - "pt:role/team-finance-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/work-coordinator"
+      moment: before_effect
+      what_is_approved: "That the report is fair and complete, before it is put to the team."
+    open: true
+    open_note: "Contract open questions 1 (what a report contains), 2 (capacity) and 3 (how the budget effect reaches the report)."
+
+  - id: "pt:operation/trade-off-reporting/approve-trade-off-report"
+    purpose: "Approve a drafted trade-off report as fair and complete, so that it is put to the team for its consensus decision."
+    kind: command
+    when_to_use: >-
+      Use it when the Work coordinator has checked the drafted report and finds it fair and complete.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves the report only: it chooses no option and does not make,
+      change or stand in for the team's decision.
+    inputs:
+      - fact: "The options and their consequences, not yet approved"
+        from: "pt:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the report is fair and complete, or is not"
+        from: "pt:role/work-coordinator"
+        personal_data: false
+        required: always
+        note: "Open: what it is checked against, and whether any member may check (contract open questions 1 and 4)."
+    outputs:
+      - fact: "The approved report: progress and trade-offs in scope, time and capacity, with the budget effect where supplied"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "pt.not-found.trade-off-report-not-found"
+      - "pt.declined.trade-off-report-not-accepted"
+      - "pt.undecided.trade-off-report-content"
+    permission: "pt:permission/trade-off-reporting/approve-trade-off-report"
+    callers:
+      roles:
+        - "pt:role/work-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/work-coordinator"
+      moment: before_effect
+      what_is_approved: "That the report is fair and complete, before it is put to the team."
+    open: true
+    open_note: "Contract open question 4: who approves; the approver here is the capability's candidate owner."
+
+  - id: "pt:operation/trade-off-reporting/read-trade-off-report"
+    purpose: "Read the approved trade-off report for a trade-off before the team."
+    kind: query
+    when_to_use: >-
+      Use it to put the trade-off on the team's decision agenda, or to read what the team is asked to
+      decide.
+    when_not_to_use: >-
+      A draft that is not approved is not returned as the report. It does not say what the team decided:
+      that is the team decision record.
+    inputs:
+      - fact: "Which trade-off is asked about"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The approved report: progress and trade-offs in scope, time and capacity, with the budget effect where supplied"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.trade-off-report-not-found"
+      - "pt.not-ready.trade-off-report-not-approved"
+      - "pt.not-permitted.trade-off-decided-by-team-only"
+    permission: "pt:permission/trade-off-reporting/read-trade-off-report"
+    callers:
+      roles:
+        - "pt:role/work-coordinator"
+        - "pt:role/consensus-facilitator"
+        - "pt:role/team-finance-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: the row 'progress & trade-offs' runs inside the Management domain (Project management to Consensus decisions & escalation), so no cross-domain contract carries it; the approved report is an output fact."
+  - "No context-map row links Project management with Team budget & P&L, so the budget effect is named as an input fact from the Team finance steward (contract open question 3)."
+  - "The graph has no role id for a team member as such, so 'the members read the report' cannot be expressed in callers.roles."
+  - "Whether a report holds personal data depends on whether it names a member's capacity; the outputs are flagged false until capacity is defined (contract open question 2). No review by Data Management & Security has been done."

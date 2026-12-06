@@ -1,0 +1,56 @@
+---
+id: pt:catalog/policy/team-allocates-its-own-profit-participation
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+graph_nodes: [pt:capability/profit-share-allocation, pt:subdomain/profit-participation-allocation]
+rule_kind: application-policy
+sources:
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/management/domain-models/domain-map.md
+---
+
+# The team allocates its own profit participation, to marketing, bonuses and R&D
+
+Draft. Not agreed until the steward approves it. *Proposed:* the title and the grouping of these statements into one entry; each numbered point is a domain-map statement.
+
+Allocating a Product Team's share of its product's net subscription profits is delegated to that team. The team decides the split; it does not calculate the share and it does not pay anybody.
+
+## Statement
+
+1. A Product Team allocates its profit participation to marketing, bonuses and R&D.[^1]
+2. The allocation is the team's own decision: it is delegated to the Product Team and is not among the decisions reserved outside it.[^2]
+3. The allocation is a collective decision of the team, so it is made by consensus ([`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)).[^3]
+4. The portions the team agrees go where the context map sends them: the marketing fund to Marketing, the R&D fund to Product roadmap & improvement, and the bonus portion to the team's bonus structure.[^4]
+
+## Standing of this entry
+
+A policy, not an invariant: a choice of the operating model that a recorded decision could change. The domain maps it cites are themselves `status: draft`.
+
+- Point 3 is not stated in one sentence by any source. It follows from the domain map's "decides collectively by consensus" applied to a decision the map delegates to the team, from the graph edge of `pt:capability/profit-share-allocation` to Consensus decisions & escalation ("the team's agreement of the allocation by consensus"), and from the candidate journey "Allocating the team's profit share", stage 4. The steward should confirm it.
+- Whether the three uses in point 1 are the only uses is not stated in so many words (open question 1).
+
+## Depends on rules held elsewhere
+
+- Consensus, never voting: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md).
+- The team sets its own bonus structure, within corporate rules: [`bonus-structure-within-corporate-rules.md`](bonus-structure-within-corporate-rules.md). Point 5 there: the team does not pay bonuses.
+- Profit participation rules are set by the Management Team and applied by Business Support: [`profit-participation-rules-set-by-management-applied-by-business-support`](../../../management/knowledge-catalog/policies/profit-participation-rules-set-by-management-applied-by-business-support.md). The team allocates what was calculated; it does not calculate it.
+- Which profits a member shares in follows the team the member belongs to: [`profit-sharing-follows-team-membership`](../../../management/knowledge-catalog/policies/profit-sharing-follows-team-membership.md), point 2.
+
+## Governs
+
+- [`../capabilities/profit-share-allocation.md`](../capabilities/profit-share-allocation.md)
+
+## Open questions
+
+1. Whether marketing, bonuses and R&D are the only uses, and whether the whole share must be allocated in the period it is calculated for (whether unallocated or unspent funds carry over is not decided).
+2. What the team allocates when the calculated profit participation is nil or a loss. Distributable profit, losses and reserves are open (domain map, open question 4).
+3. Whether this entry and `bonus-structure-within-corporate-rules` should be one entry: both rest on the same delegated-column sentence of the domain map.
+
+[^1]: `ontologies/product-team/domain-models/domain-map.md`, Finance, Profit participation allocation row: "Allocating the team's share of net subscription profits to marketing, bonuses or R&D"; "What the team decides, and what is reserved", delegated column: "Allocate its profit participation to marketing, bonuses and R&D".
+[^2]: Same table, delegated and reserved columns. The Management Team's contracts already refuse to allocate a team's share as a pay decision (`mgmt.not-permitted.profit-share-not-a-pay-decision`).
+[^3]: `ontologies/product-team/domain-models/domain-map.md`, Purpose; `ontologies/product-team/domain-models/journey-map.md`, "Allocating the team's profit share", stage 4.
+[^4]: `ontologies/product-team/domain-models/context-map.md`, section 1: "Profit participation allocation | Marketing | marketing fund", "Profit participation allocation | Product roadmap & improvement | R&D fund", "Profit participation allocation | Responsibilities & TMLUs | bonus structure".

@@ -1,0 +1,149 @@
+# Tool design for the capability "Team purchase payment" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/team-purchase-payment, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the purchase is the team's decision and arrives as a fact, not as a request
+# to approve; no supplier is paid outside an approved payment run.
+
+id: "mgmt:tools/operations/team-purchase-payment"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/team-purchase-payment"
+contract: "mgmt:catalog/contract/team-purchase-payment"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+
+operations:
+  - id: "mgmt:operation/team-purchase-payment/record-team-purchase-for-payment"
+    purpose: "Record a purchase a team has made within its limits and passed on, as a payment due."
+    kind: command
+    when_to_use: >-
+      Use it when a Product Team passes on a purchase it has made, so that the supplier can be
+      paid in a payment run.
+    when_not_to_use: >-
+      It is not an approval of the purchase and never weighs the team's choice. Do not use it
+      for a purchase placed for the corporation through Procurement. For a purchase by a team
+      other than a Product Team it stops, because that is not decided.
+    inputs:
+      - fact: "The purchase for payment"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: true
+        required: always
+        note: "Flagged because a supplier may be an individual. An input fact, not a request that is approved."
+      - fact: "The team's limit"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+        note: "Open: the limit has no value yet."
+      - fact: "The supplier's invoice"
+        from: "external party: suppliers"
+        personal_data: true
+        required: open
+        note: "Open: whether a purchase is paid without an invoice, and how the two are matched."
+    outputs:
+      - fact: "The payment due"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: true
+    preconditions: [1, 3]
+    guarantees: [2, 5]
+    errors:
+      - "mgmt.undecided.team-purchase-from-a-team-other-than-a-product-team"
+      - "mgmt.undecided.outside-buying-limit-not-defined"
+      - "mgmt.undecided.team-purchase-above-limit"
+      - "mgmt.undecided.invoice-differs-from-team-purchase"
+      - "mgmt.not-ready.team-accounts-not-opened"
+    permission: "mgmt:permission/team-purchase-payment/record-team-purchase-for-payment"
+    callers:
+      roles:
+        - "mgmt:role/payables-specialist"
+        - "pt:role/team-purchasing-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a team other than a Product Team may pass a purchase on, what follows above the limit and what the purchase carries are open (contract open questions 1 to 3). The Business Support budget steward is not a caller until open question 1 is answered."
+
+  - id: "mgmt:operation/team-purchase-payment/check-team-purchase-payment"
+    purpose: "Check what has become of a purchase a team passed on: waiting, paid, or stopped on an open question."
+    kind: query
+    when_to_use: >-
+      Use it when the team or Payables wants to know whether a supplier has been paid.
+    when_not_to_use: >-
+      It changes nothing and shows no other team's purchases. It is not the team's spend report.
+    inputs:
+      - fact: "The purchase for payment"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "What became of the purchase"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "mgmt.not-found.team-purchase-not-passed-for-payment"
+    permission: "mgmt:permission/team-purchase-payment/check-team-purchase-payment"
+    callers:
+      roles:
+        - "mgmt:role/payables-specialist"
+        - "pt:role/team-purchasing-coordinator"
+        - "pt:role/team-finance-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries the outcome back to the team; the output is Proposed shape (contract open question 4)."
+
+  - id: "mgmt:operation/team-purchase-payment/issue-supplier-payment"
+    purpose: "Pay the supplier for a team's purchase in an approved payment run, and pass the payment on for recording."
+    kind: command
+    when_to_use: >-
+      Use it when an approved payment run includes the purchase.
+    when_not_to_use: >-
+      Do not use it outside an approved payment run, or to pay more or other than the team
+      passed on. It does not release cash on an assumed authority: who releases a run under
+      the bank mandate is not recorded.
+    inputs:
+      - fact: "The approved payment run"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: true
+        required: always
+      - fact: "The team's accounts in the books"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The payment"
+        to: "external party: suppliers"
+        personal_data: true
+      - fact: "The payment, for recording"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 3, 4]
+    errors:
+      - "mgmt.not-ready.payment-run-not-approved"
+      - "mgmt.undecided.cash-movement-authority-not-defined"
+      - "mgmt.undecided.receipt-confirmation-before-payment"
+      - "mgmt.not-ready.team-accounts-not-opened"
+      - "mgmt.provider-unavailable.bank-payment-not-confirmed"
+    permission: "mgmt:permission/team-purchase-payment/issue-supplier-payment"
+    callers:
+      roles:
+        - "mgmt:role/payables-specialist"
+        - "mgmt:role/treasurer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who may release the payment under the bank mandate, and whether receipt is confirmed first, are open (contract open question 5; entry open question 4). The design keeps a person in the session although the mode is deterministic."
+
+open_questions:
+  - "No event is defined: on the row from Product Teams to Payables the Product Team is the emitting side, and its cross-domain contract is not written; the payment for recording stays inside Finance & Investor Relations."
+  - "No operation takes a purchase from the Business Support Team, the Technical Team or the Management Team's own budget: no context-map row carries one to Payables."
+  - "The personal-data flags are set where a supplier may be an individual; Data Management & Security has not reviewed them."

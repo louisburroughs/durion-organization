@@ -1,0 +1,115 @@
+---
+id: mgmt:catalog/contract/strategic-partnership-planning
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/strategic-partnership-planning
+graph_nodes: [mgmt:capability/strategic-partnership-planning]
+sources:
+  - mgmt:catalog/capability/strategic-partnership-planning
+  - mgmt:catalog/specification/strategic-partnership-planning
+  - mgmt:catalog/policy/strategic-partnerships-planned-up-to-agreement
+  - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
+  - mgmt:catalog/policy/trade-compliance-programme-and-screening-sit-in-compliance
+  - mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team
+  - mgmt:catalog/contract/strategic-theme-setting
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/technical/domain-models/journey-map.md
+---
+
+# Strategic partnership planning: capability contract
+
+Promises the Management Team, and those who screen, negotiate and sign a partnership after it, that a potential strategic partner is assessed against the corporate goals and taken forward or declined, that nothing short of a partnership signed for the corporation is passed on as an agreed partnership, and that nothing about Durion reaches a potential partner without passing the disclosure gate.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| Corporate themes and goals | The themes and goals the partnership is to serve | Strategy (`mgmt:capability/strategic-theme-setting`) | no | always |
+| Potential strategic partner | Which organization is a potential partner, and why | Strategy; or brought by a team or an investor. Open: no context-map row carries a partner from a team or from Existing investor relations | Open: the profile may name the partner's contact persons, owners or representatives (entry, open question 7) | always |
+| Alliances and joint plans | What the partner proposes or plans with Durion | External party: strategic partners, through an anti-corruption layer | Open, as above | when there is any |
+| Technology assessment | How a technology partner or alliance fits Durion's technology | Chief technology officer | no | for a technology partner |
+| Portfolio fit | How the partnership fits the product portfolio | Portfolio steward (Product portfolio management) | no | always |
+| Decision to pursue or decline | That the partnership is to be pursued, or declined | Open: the Management Team's consensus (Consensus decisions & escalation) or the Chief executive officer (entry, open question 1) | no | always, before the plan is taken forward |
+| Clearance at the disclosure gate | That what is to be given to the partner about Durion has passed the gate | Governance and Compliance | no | before anything about Durion is given to the partner |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| Partnership plan taken forward | The partner and the planned partnership, for screening and negotiation of terms | Open: Compliance (screening), Enterprise risk, and Business Support's Contract support (drafting and negotiation support) per the journey; no context-map row carries any of them | Open, as above |
+| Declined opportunity | That the opportunity was declined, with the reasons | Strategy (kept in the subdomain) | no |
+| Alliances and joint plans | What is planned with the partner, as evidence for the strategy | Strategy (Strategic theme setting) | no |
+
+## Preconditions
+
+1. The corporate themes and goals are set (`mgmt:capability/strategic-theme-setting`; specification, "A partner that fits the corporate goals is taken forward to screening and negotiation").
+2. A potential strategic partner has been identified (journey trigger; same scenario).
+3. Before the plan is taken forward: the decision to pursue the partnership has been taken (same scenario). Open: where the decision sits (entry, open question 1).
+4. Before anything about Durion is given to a potential partner: it has passed the disclosure gate in Governance and Compliance (`mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company`, point 2; specification, "What is given to a potential partner passes the disclosure gate").
+
+## Guarantees
+
+1. A plan taken forward goes on to screening and then to negotiation of terms, and the partnership is not yet agreed ("A partner that fits the corporate goals is taken forward to screening and negotiation"). Open: the route to each (no context-map row).
+2. A profile, an assessment or a draft plan is never given or passed on as an agreed partnership; a partnership counts as agreed only once it is signed for the corporation ("An assessment or a draft plan is not an agreed partnership").
+3. No decision on a possible sanctions or export match is recorded here; it is left to the Trade compliance officer ("A possible screening match on the partner is decided in Compliance").
+4. Nothing about Durion leaves for a partner without passing the disclosure gate, and internal plans and the portfolio model are never given to a partner directly ("What is given to a potential partner passes the disclosure gate").
+5. Running a partnership once it is agreed, and licensing Durion's intellectual property to the partner, are not taken on ("Running a partnership once agreed is not taken on").
+6. A declined opportunity is recorded as declined, with the reasons, and is not taken forward (journey outcome; entry, "Ends when").
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A partner's fit is to be assessed and no corporate themes and goals are set | `mgmt.not-found.themes-and-goals-not-set` | No fit is assessed against assumed goals | Wait, or ask that themes and goals be set |
+| The plan is to be taken forward and no decision to pursue has been taken | `mgmt.not-ready.partnership-not-decided` | Nothing goes on to screening or negotiation (guarantee 1) | Take the plan to the decision |
+| The opportunity has been declined and something asks for it to go on | `mgmt.declined.partnership-opportunity-declined` | Nothing goes on; the declined record stands (guarantee 6) | None; a new identification may start again |
+| Something about Durion is to be given to a potential partner and has not passed the disclosure gate | `mgmt.not-ready.partner-exchange-not-cleared-at-disclosure-gate` | It does not leave the company (guarantee 4) | Take it through the disclosure gate |
+| A decision on a possible screening match is put forward in partnership planning | `mgmt.not-permitted.screening-decided-outside-compliance` | Nothing is recorded as a decision on the match (guarantee 3) | Take the match to the Trade compliance officer |
+| Running an agreed partnership is put to partnership planning | `mgmt.not-permitted.partner-relationship-running-out-of-scope` | Nothing is taken on (guarantee 5) | None here; out of scope until decided otherwise |
+| Licensing Durion's intellectual property to the partner is put forward | `mgmt.not-permitted.ip-licensing-out-of-scope` | Nothing is taken on or approved (guarantee 5) | None here; out of scope until decided otherwise |
+| It must be known who decides to pursue or decline a partnership | `mgmt.undecided.partnership-decision-authority` | Nothing is taken forward on an assumed decision | Stop and raise the open question (entry, open question 1) |
+| A research partnership is brought for alignment and it must be known whether it counts as a strategic partnership | `mgmt.undecided.research-partnership-as-strategic-partnership` | Open | Stop and raise the open question (entry, open question 2) |
+| A partner arrives from, or is to go to, another domain or team by a route no context map carries | `mgmt.undecided.partner-handover-not-agreed` | Open | Stop and raise the open question (entry, open question 3) |
+| The partner is blocked in screening | `mgmt.undecided.partnership-after-screening-block` | Open: what follows for the plan | Stop and raise the open question (entry, open question 4) |
+| The partner withdraws, or negotiation fails, before signature | `mgmt.withdrawn.partner-withdrew-before-agreement` | Nothing is agreed. Open: what is kept | Open; raise the open question |
+| A partnership plan is asked for and none exists | `mgmt.not-found.partnership-plan-not-found` | Nothing is returned in its place | Check the partner, or start identification |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/strategic-partnerships-planned-up-to-agreement`: guarantees 2 and 5; the errors on running a partnership and licensing.
+- `mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company`: precondition 4, guarantee 4.
+- `mgmt:catalog/policy/trade-compliance-programme-and-screening-sit-in-compliance`: guarantee 3.
+- `mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team` (point 5, licensing out of scope): guarantee 5.
+
+## Related capabilities
+
+Edges inside `mgmt:journey/strategic-partnership-planning` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Strategic partnership planning | requires | Strategic theme setting (`mgmt:capability/strategic-theme-setting`) | Precondition 1: a partner's fit is assessed against the corporate goals that theme setting produces (graph description, "in support of the corporate goals"; journey stage 1) |
+| Strategic partnership planning | precedes | Sanctions and export screening (`mgmt:capability/sanctions-and-export-screening`) | Stage 1 before stage 2 of the journey; no context-map row carries the partner to Compliance, so not `requires` |
+| Strategic partnership planning | precedes | Enterprise risk register (`mgmt:capability/enterprise-risk-register`) | Stage 1 before stage 2 of the journey; no context-map row carries a partnership's risk from Strategy |
+
+Not reported: an edge to contract drafting, contract negotiation support or above-limit contract signature (stages 3 and 4); the journey orders them after screening, and nothing in the sources shows what they take from this capability directly.
+
+## Links
+
+- Capability entry: [`../capabilities/strategic-partnership-planning.md`](../capabilities/strategic-partnership-planning.md)
+- Specification: [`../specifications/strategic-partnership-planning.feature`](../specifications/strategic-partnership-planning.feature)
+- Rules: [`../policies/strategic-partnerships-planned-up-to-agreement.md`](../policies/strategic-partnerships-planned-up-to-agreement.md), [`../policies/disclosure-gate-for-what-leaves-the-company.md`](../policies/disclosure-gate-for-what-leaves-the-company.md), [`../policies/trade-compliance-programme-and-screening-sit-in-compliance.md`](../policies/trade-compliance-programme-and-screening-sit-in-compliance.md)
+- Decisions: Management domain map, Decisions from review: "Who owns licensing Durion's intellectual property to others, and running a strategic partner once a partnership is agreed?"; "Who owns trade compliance ...?"; "How do the executives fit a Management Team that decides by consensus?"
+- Cross-domain contracts it relies on: none exists. The hand-overs to Compliance, Enterprise risk and Business Support's Contract support have no context-map row; the external-party row for strategic partners has no cross-domain contract.
+
+## Open questions
+
+1. Where the decision to pursue or decline sits (entry, open question 1). Changes precondition 3 and the first scenario.
+2. Whether a research partnership counts as a strategic partnership (entry, open question 2). Changes stage 2 of `tech:journey/research-partnership`.
+3. The routes from Strategy to Compliance, Enterprise risk and Contract support, and from teams and investors into Strategy, have no context-map row (entry, open question 3). Guarantee 1 is open until they do.
+4. What follows a block in screening, and a partner's withdrawal before signature.
+5. Whether the partner's profile holds personal data, and where it is kept.

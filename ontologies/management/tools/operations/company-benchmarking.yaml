@@ -1,0 +1,198 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/company-benchmarking.
+id: "mgmt:tools/operations/company-benchmarking"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/company-benchmarking"
+contract: "mgmt:catalog/contract/company-benchmarking"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a portfolio and workforce planning workspace Durion builds."
+
+operations:
+  - id: "mgmt:operation/company-benchmarking/read-benchmark-comparison"
+    purpose: "Read the approved comparison of the corporation's performance and practices with other companies."
+    kind: query
+    when_to_use: >-
+      Use it when strategy work or the portfolio review needs to know how the corporation
+      compares with other companies.
+    when_not_to_use: >-
+      Do not use it to read a compiled draft: none is returned as approved. It changes nothing,
+      and it is not the pay benchmark, which is kept in Talent acquisition.
+    inputs: []
+    outputs:
+      - fact: "The approved comparison"
+        to: "mgmt:subdomain/strategy"
+        personal_data: false
+      - fact: "The approved comparison"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "mgmt.not-found.benchmark-comparison-not-made"
+      - "mgmt.not-ready.benchmark-comparison-not-approved"
+    permission: "mgmt:permission/company-benchmarking/read-benchmark-comparison"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/portfolio-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who outside these roles may read a comparison is not recorded (entry open question 7), so no unattended read is designed."
+
+  - id: "mgmt:operation/company-benchmarking/propose-benchmark-comparison"
+    purpose: "Gather comparators, compile the comparison and put it forward for approval."
+    kind: command
+    when_to_use: >-
+      Use it when a portfolio review is due, the strategy has changed, or the strategy is due
+      for renewal or called into question.
+    when_not_to_use: >-
+      Do not use it to set themes or goals or to update an investment case: it proposes a
+      comparison only. Never put a person's name or a fact about an individual into it.
+    inputs:
+      - fact: "The ground for a comparison"
+        from: "mgmt:subdomain/strategy"
+        personal_data: false
+        required: always
+      - fact: "The corporation's own figures"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: open
+        note: "Open: no context-map row carries them to Strategy."
+      - fact: "Outside information about other companies"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Open: the source is not recorded (contract Inputs)."
+      - fact: "Analytics methods and common metric definitions"
+        from: "bss:subdomain/business-analytics-methods-training"
+        personal_data: false
+        required: open
+        note: "Open: which Management subdomain uses them (Management domain map, open question 3)."
+      - fact: "The comparison of technology practices"
+        from: "mgmt:role/chief-technology-officer"
+        personal_data: false
+        required: open
+    outputs:
+      - fact: "The compiled comparison"
+        to: "mgmt:role/chief-executive-officer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 4, 5]
+    errors:
+      - "mgmt.undecided.benchmark-comparators-and-measures-not-defined"
+      - "mgmt.undecided.benchmark-source-not-agreed"
+    permission: "mgmt:permission/company-benchmarking/propose-benchmark-comparison"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/portfolio-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/chief-executive-officer"
+      moment: before_effect
+      what_is_approved: "That the compiled comparison is valid and may feed strategy."
+    open: true
+    open_note: "What is compared, with whom and from which sources is open (contract open question 1)."
+
+  - id: "mgmt:operation/company-benchmarking/approve-benchmark-comparison"
+    purpose: "Approve a compiled comparison so that strategy and the portfolio review may rely on it."
+    kind: command
+    when_to_use: >-
+      Use it when the person holding the approving role has checked the validity of the
+      compiled comparison and accepts it.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves a comparison only: it sets no theme or goal and
+      changes no investment case or funding envelope.
+    inputs:
+      - fact: "The compiled comparison"
+        from: "mgmt:subdomain/strategy"
+        personal_data: false
+        required: always
+      - fact: "The approval, or the return"
+        from: "mgmt:role/chief-executive-officer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved comparison"
+        to: "mgmt:subdomain/strategy"
+        personal_data: false
+      - fact: "The approved comparison"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 3, 4]
+    errors:
+      - "mgmt.not-found.benchmark-comparison-not-made"
+      - "mgmt.undecided.strategy-decision-rights-not-defined"
+    permission: "mgmt:permission/company-benchmarking/approve-benchmark-comparison"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/chief-executive-officer"
+      moment: before_effect
+      what_is_approved: "The comparison of the corporation with other companies, as an input to strategy and the portfolio review."
+    open: true
+    open_note: "Whether the approval is the CEO's or the Management Team's consensus decision is open (contract open question 2)."
+
+  - id: "mgmt:operation/company-benchmarking/decline-benchmark-comparison"
+    purpose: "Return a compiled comparison unapproved, with the reasons."
+    kind: command
+    when_to_use: >-
+      Use it when the person holding the approving role does not accept the compiled comparison.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not withdraw a comparison already approved: what
+      happens when its outside information is later found wrong is not decided.
+    inputs:
+      - fact: "The compiled comparison"
+        from: "mgmt:subdomain/strategy"
+        personal_data: false
+        required: always
+      - fact: "The approval, or the return"
+        from: "mgmt:role/chief-executive-officer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The return of a comparison"
+        to: "mgmt:subdomain/strategy"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2]
+    errors:
+      - "mgmt.not-found.benchmark-comparison-not-made"
+      - "mgmt.declined.benchmark-comparison-returned"
+    permission: "mgmt:permission/company-benchmarking/decline-benchmark-comparison"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/chief-executive-officer"
+      moment: before_effect
+      what_is_approved: "That the compiled comparison is returned and nothing relies on it."
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is defined: the approved comparison stays inside Strategy & Governance, and no cross-domain contract carries the corporation's figures or the analytics methods to Strategy."
+  - "The sources are input facts supplied by other subdomains or from outside, not operations of this capability; how outside information is obtained is open."
+  - "Whether a comparison may leave the Management Team is open; if it leaves the company it passes the disclosure gate, which is not designed here."

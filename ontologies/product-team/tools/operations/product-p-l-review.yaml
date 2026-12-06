@@ -1,0 +1,158 @@
+# Tool design for the capability "Product P&L review". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/product-p-l-review, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal),
+# for pt:journey/product-results-and-portfolio-exchange, stage 1.
+#
+# Kept visible: the reading changes no figure and decides nothing for the
+# team. The books stay with the Management Team.
+
+id: "pt:tools/operations/product-p-l-review"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/product-p-l-review"
+contract: "pt:catalog/contract/product-p-l-review"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/product-p-l-review/read-explained-p-l"
+    purpose: "Read the team's product P&L for a closed period as Business Support reported and explained it."
+    kind: query
+    when_to_use: >-
+      Use it once the Management Team has closed the period and Business
+      Support has explained the team's product P&L, before a reading is made.
+    when_not_to_use: >-
+      It changes nothing. It does not read the team books from the Management
+      Team's accounting: no row carries them to the team.
+    inputs:
+      - fact: "Team P&L explained: what drove the period's results and how the team's profit participation was derived"
+        from: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+        required: always
+        note: "The row ends in Profit participation allocation; used here inside the Finance domain's shared kernel (contract open question 1)."
+      - fact: "The product-level P&L view"
+        from: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+        required: open
+        note: "Who may read the view outside Financial Advisory is undecided on Business Support's side."
+      - fact: "That the period is closed"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+        note: "Reaches the team through Business Support's reporting; no row carries it directly."
+    outputs:
+      - fact: "The explained product P&L for the period"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3, 4]
+    errors:
+      - "pt.not-ready.product-p-l-not-available"
+      - "mgmt.undecided.team-books-readers"
+    permission: "pt:permission/product-p-l-review/read-explained-p-l"
+    callers:
+      roles:
+        - "pt:role/team-finance-steward"
+        - "pt:role/pricing-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 and 2: where the explained P&L arrives in the team, and whether the team reads its own books."
+
+  - id: "pt:operation/product-p-l-review/record-p-l-reading"
+    purpose: "Record the team's reading of its product P&L for the closed period: its results and what drove them."
+    kind: command
+    when_to_use: >-
+      Use it each period once the explained product P&L is available; an AI
+      agent may make the reading unprompted, and the Team finance steward
+      reviews it afterwards.
+    when_not_to_use: >-
+      Do not use it to change a figure, to correct the books or to decide an
+      action for the team: actions are agreed only by the team's consensus.
+      It does not pass the reading to Product results reporting.
+    inputs:
+      - fact: "The explained product P&L for the period"
+        from: "pt:subdomain/team-budget-pl"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Interpretation of subscription revenue lines"
+        from: "pt:role/pricing-steward"
+        personal_data: false
+        required: open
+        note: "No context-map row carries it into Team budget & P&L (contract open question 8)."
+    outputs:
+      - fact: "The reading of the product P&L"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "pt.not-ready.product-p-l-not-available"
+      - "bss.undecided.disputed-figure-route"
+      - "bss.undecided.cost-allocation-method-not-defined"
+      - "pt.undecided.p-l-reading-found-wrong-at-review"
+    permission: "pt:permission/product-p-l-review/record-p-l-reading"
+    callers:
+      roles:
+        - "pt:role/team-finance-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/team-finance-steward"
+      moment: after_effect
+      what_is_approved: "That the recorded reading fairly states the period's results and what drove them, as Business Support explained them."
+    open: true
+    open_note: "Contract open questions 4 and 5: what a reading must contain, and what follows a reading found wrong at review."
+
+  - id: "pt:operation/product-p-l-review/read-p-l-reading"
+    purpose: "Read the team's reading of its product P&L for a period, for the team's decisions on what to do about its results."
+    kind: query
+    when_to_use: >-
+      Use it when the team considers follow-up actions, reads its commercial
+      results alongside the P&L, identifies financial risks or reviews
+      product health.
+    when_not_to_use: >-
+      It changes nothing and decides nothing. Do not use it to pass the
+      reading to Product roadmap & improvement for the product results: no
+      row carries it there.
+    inputs:
+      - fact: "The team and the period asked about"
+        from: "pt:subdomain/team-budget-pl"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The reading of the product P&L"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 4, 5]
+    errors:
+      - "pt.not-found.p-l-reading-not-found"
+      - "pt.undecided.p-l-reading-handover-not-agreed"
+    permission: "pt:permission/product-p-l-review/read-p-l-reading"
+    callers:
+      roles:
+        - "pt:role/team-finance-steward"
+        - "pt:role/pricing-steward"
+        - "pt:role/consensus-facilitator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 3: how the reading reaches Product results reporting."
+
+events: []
+
+open_questions:
+  - "No event is written: no cross-domain contract carries the reading out of Team budget & P&L. The hand-over to Product results reporting has no context-map row (contract open question 3)."
+  - "The explained P&L is consumed as an input fact; Business Support's cross-domain contract still marks 'Team P&L explained' Open."
+  - "Whether the P&L can show one person's pay is not reviewed by Data Management & Security (contract open question 6); every fact is marked not personal on that open condition."

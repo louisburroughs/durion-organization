@@ -1,0 +1,50 @@
+# id: pt:catalog/specification/facilitation-and-mediation-requests
+# status: draft
+# steward: TBD
+# capability: pt:capability/facilitation-and-mediation-requests
+# rules: pt:catalog/invariant/consensus-not-voting, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
+# sources: ontologies/product-team/knowledge-graph/graph.yaml (pt:capability/facilitation-and-mediation-requests);
+#          ontologies/product-team/domain-models/context-map.md (Business Support Team row "conflict coaching");
+#          ontologies/business-support/domain-models/journey-map.md ("Facilitating a team's consensus decision", stage 1);
+#          ontologies/business-support/domain-models/domain-map.md (Decisions from review, "Does Business Support act
+#          as a neutral go-between (a mediator) inside a team?");
+#          ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026);
+#          pt:catalog/contract/consensus-decision-making (guarantee 8); bss:catalog/contract/consensus-facilitation
+# Not specified because undecided: whether a request needs the team's agreement or one member may ask alone; by which
+#          route the request reaches Business Support; what the request says about the matter and the members; what
+#          happens when a request is withdrawn or changed; whether a matter that is not a hiring decision must go to
+#          facilitation before escalation. See Open questions in capabilities/facilitation-and-mediation-requests.md.
+Feature: Facilitation, coaching and advice requests
+  Asking Business Support for consensus facilitation, coaching or advice when the team cannot reach consensus or
+  settle a disagreement on its own. The team and its members stay the ones who settle it.
+
+  Scenario: A team that cannot reach consensus asks Business Support for consensus facilitation
+    Given the team has not reached consensus on a matter it must decide collectively
+    When the team asks Business Support for consensus facilitation
+    Then Business Support is asked to facilitate the team's discussion
+    And the matter stays undecided until the team itself reaches consensus
+    And nothing is decided for the team by the asking
+
+  Scenario: Members in a disagreement ask for conflict coaching and advice
+    Given members of the team have not settled a disagreement on their own
+    When conflict coaching and advice are asked of Business Support
+    Then Business Support is asked to coach the people in the disagreement and to advise them
+    And the members stay the ones who settle the disagreement
+
+  Scenario: Business Support is not asked to settle the matter or to act as a go-between
+    Given the team has not reached consensus on a matter
+    When a request would have Business Support decide the matter or act as a neutral go-between within the team
+    Then no such request is made of Business Support
+    And the team can still ask for consensus facilitation, coaching or advice
+
+  Scenario: A hiring decision without consensus is taken to consensus facilitation before it is escalated
+    Given the team has not reached consensus on opening a vacancy or on selecting a candidate
+    When the team takes the matter further
+    Then consensus facilitation is asked of Business Support first
+    And the matter is escalated to the Management Team only if it stays unresolved after facilitation
+
+  Scenario: The team decides without asking for help
+    Given the team is working on a matter that is not a hiring decision without consensus
+    When the team does not ask Business Support for help
+    Then the team's own decision-making goes on
+    And no approval from Business Support is needed for the team to decide

@@ -1,0 +1,88 @@
+---
+id: pt:catalog/capability/usage-analysis
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/usage-analysis]
+sources:
+  - ontologies/product-team/domain-models/domain-map.md (Go-to-Market, Business analytics)
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - pt:catalog/contract/roadmap-prioritization
+  - pt:catalog/invariant/consensus-not-voting
+  - bss:catalog/policy/privacy-requirements-published-once-for-every-team
+---
+
+# Usage analysis
+
+Analyzes how customers use the product and reports usage insights for the roadmap. (Graph description; candidate capability, `props.basis: map`.)
+
+## Where it sits
+
+Business analytics subdomain, Go-to-Market domain, Product Team: "The team's own analysis of usage, customers and results" (domain map). (A subdomain says where the responsibility lives; it does not act.) The usage insights go to Product roadmap & improvement, in the Product Evolution domain (context map, section 1: "Business analytics | Product roadmap & improvement | usage insights | Usage shapes the roadmap"). The team does its own analysis with Business Support's analytics methods and training (context map: "Business analytics | analytics methods, training | Into the Product Team").
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Business analyst (`pt:role/business-analyst`).
+- Contributing: Roadmap steward (`pt:role/roadmap-steward`): "Intake of usage insights for the roadmap"; Customer insight steward (`pt:role/customer-insight-steward`): "Use of usage findings to support feedback findings".
+- In *Introducing or changing prices and plans*, stage 1, the Pricing steward (`pt:role/pricing-steward`) uses the insights.
+
+## How it is done
+
+Candidate. Mode: AI-autonomous. Provider: in-house. Reason given in the graph: AI can analyse usage data continuously and report insights; the team judges them when it uses them for the roadmap.
+
+## Starts when
+
+Usage data is there to analyse: continuously (graph), or when evidence on usage is wanted for prices and plans (*Introducing or changing prices and plans*, stage 1), for the roadmap, for capacity planning or for an account review.
+
+## Ends when
+
+Usage insights are recorded and reported: to Product roadmap & improvement for the roadmap, and readable by the other roles that use them.
+
+## Exceptions
+
+Settled by a recorded entry or rule:
+
+- Usage insights are not a roadmap decision. The roadmap is the team's collective decision ([Roadmap prioritization](roadmap-prioritization.md); [consensus, never voting](../invariants/consensus-not-voting.md)); the team judges the insights when it uses them.
+
+Resting on the graph (candidate):
+
+- Insights are produced only from prepared data (`pt:capability/analytics-data-preparation`, no entry yet).
+
+Not settled; each is an open question:
+
+- What usage data about a customer, or about a person using the product, may be analysed.
+- Insights found wrong after the team has used them.
+- How insights reach subdomains other than Product roadmap & improvement.
+
+## Rules it depends on
+
+- [Consensus, never voting](../invariants/consensus-not-voting.md) (Product Team, draft): the roadmap the insights inform is decided by the team.
+- [Privacy requirements are published once for every team](../../../business-support/knowledge-catalog/policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft). None is recorded as published to Business analytics (open question 1).
+- Context map, section 1: "usage insights". A recorded link, realized in the [cross-domain contract](../contracts/business-analytics-to-product-roadmap-improvement-usage-insights.md).
+
+## Used by
+
+- `pt:journey/price-and-plan-change` (*Introducing or changing prices and plans*), stage 1, "Gathering of market, usage and cost evidence".
+- Product Team journey map: capacity planning (stage 1, "Gathering of load and usage trends"); the analysis request journey (stages 3 and 4); revenue expectations (stage 1); the account review journey (stage 1, "Preparation from account health and usage"); practitioner research (stage 2, "Gathering of cases and evidence"); and the budget, product review and roadmap journeys that gather usage evidence.
+- Business Support journey map: the analytics method journey, stage 5, "Use of the method by teams for their own analysis".
+
+## Specification
+
+[`../specifications/usage-analysis.feature`](../specifications/usage-analysis.feature)
+
+## Contract
+
+[`../contracts/usage-analysis.md`](../contracts/usage-analysis.md) (draft)
+
+## Open questions
+
+1. What usage data may be analysed, and whether an insight may name a customer or a person using the product. What US federal and state law, and Canadian law, require is not in the RAG (the states are not listed), and no privacy requirement is published to Business analytics. Evidence needed; no rule is stated.
+2. The glossary defines usage insights as analysis "of how the product is used and of its results"; the graph description of this capability covers usage only, and results are reported by another capability (Commercial results reporting). Which capability produces the "results" part of the term is open.
+3. No context-map row carries usage insights to SRE (capacity planning), Customer success & accounts, Customer feedback & discovery or Knowledge acquisition & practitioner research; the journeys and the graph relate them. Inside Go-to-Market (Pricing & subscriptions, Marketing) a shared model is allowed.
+4. No capability covers delivering findings or keeping a shared record of analyses (journey gap, analysis request journey, stage 4).
+5. Whether the Business analyst reviews insights afterwards, as for Customer analysis. The graph's mode reason names the team's judgement at the point of use, not a role's review.

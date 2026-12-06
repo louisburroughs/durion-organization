@@ -1,0 +1,216 @@
+# Tool design for the capability "Team risk reporting". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/team-risk-reporting, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here assesses, ranks, treats or accepts a risk, or changes a work
+# plan, a TMLU or the operating budget; and no report names a member.
+
+id: "tech:tools/operations/team-risk-reporting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/team-risk-reporting"
+contract: "tech:catalog/contract/team-risk-reporting"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an enterprise risk register application."
+
+operations:
+  - id: "tech:operation/team-risk-reporting/list-team-risks"
+    purpose: "List the risks to the Technical Team's own work, commitments and budget that have not yet been reported."
+    kind: query
+    when_to_use: >-
+      Use it before drafting a report, to see what the progress of the work, the work plan and
+      commitments, and spend against the budget show there is to report.
+    when_not_to_use: >-
+      It changes nothing and reports nothing to the Management Team. It is not an assessment or a
+      ranking of risk. It does not list technical risk found in architecture decisions.
+    inputs:
+      - fact: "Progress of the team's work"
+        from: "tech:subdomain/project-management"
+        personal_data: false
+        required: always
+      - fact: "The work plan and members' commitments"
+        from: "tech:subdomain/project-management"
+        personal_data: true
+        required: always
+        note: "A commitment is one member's; it is held in the team's own TMLU records and is not carried into a report."
+      - fact: "Spend against the operating budget"
+        from: "tech:subdomain/team-budget-profit-share-allocation"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The team risks there are to report"
+        to: "tech:role/work-coordinator"
+        personal_data: false
+    preconditions: []
+    guarantees: [5, 6]
+    errors:
+      - "tech.not-found.no-team-risk-to-report"
+      - "tech.undecided.team-risk-not-defined"
+    permission: "tech:permission/team-risk-reporting/list-team-risks"
+    callers:
+      roles:
+        - "tech:role/work-coordinator"
+        - "tech:role/team-budget-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "What a team risk is, and how it is described, is open (contract open question 2)."
+
+  - id: "tech:operation/team-risk-reporting/propose-team-risk-report"
+    purpose: "Draft a report of the risks to the Technical Team's own work, commitments and budget, for the Work coordinator to approve."
+    kind: command
+    when_to_use: >-
+      Use it when a reporting period for enterprise risk has opened, or a new risk to the team's
+      work or budget has appeared. The drafted report reports nothing: nothing reaches the
+      Management Team until it is approved.
+    when_not_to_use: >-
+      Do not use it to report technical risk found in architecture decisions, or to name a member.
+      It agrees no treatment and changes no work plan, TMLU or budget.
+    inputs:
+      - fact: "Progress of the team's work"
+        from: "tech:subdomain/project-management"
+        personal_data: false
+        required: always
+      - fact: "The work plan and members' commitments"
+        from: "tech:subdomain/project-management"
+        personal_data: true
+        required: always
+        note: "A commitment is one member's; the drafted report names the work or the commitment at risk, never the member."
+      - fact: "Spend against the operating budget"
+        from: "tech:role/team-budget-steward"
+        personal_data: false
+        required: always
+      - fact: "What a team risk is, and how it is described"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: nothing is defined (contract open question 2)."
+      - fact: "A reporting point"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: open
+        note: "An input fact, not a request to approve. Open: when reporting happens (contract open question 3)."
+    outputs:
+      - fact: "A drafted team risk report, awaiting approval"
+        to: "tech:role/work-coordinator"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 3, 5, 6]
+    errors:
+      - "tech.not-found.no-team-risk-to-report"
+      - "tech.declined.technical-risk-not-reported-as-team-risk"
+      - "tech.not-permitted.member-named-in-team-risk-report"
+      - "tech.undecided.team-risk-not-defined"
+      - "tech.undecided.team-risk-reporting-point-not-defined"
+      - "tech.undecided.team-risk-scope-not-defined"
+    permission: "tech:permission/team-risk-reporting/propose-team-risk-report"
+    callers:
+      roles:
+        - "tech:role/work-coordinator"
+        - "tech:role/team-budget-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/work-coordinator"
+      moment: before_effect
+      what_is_approved: "The drafted report, before anything in it reaches the Management Team."
+    open: true
+    open_note: "What a team risk is, when reporting happens and which risks from other journeys are reported here are open (contract open questions 2, 3 and 5)."
+
+  - id: "tech:operation/team-risk-reporting/approve-team-risk-report"
+    purpose: "Approve a drafted report, so that the team's risks in it are reported to the Management Team, in Enterprise risk."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Work coordinator role has read the drafted report and agrees
+      it goes to the Management Team. Declining leaves the report without effect.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves no treatment of a risk and no change to a work plan,
+      a TMLU or the budget. Do not use it to escalate a matter to the Management Team.
+    inputs:
+      - fact: "A drafted team risk report, awaiting approval"
+        from: "tech:subdomain/project-management"
+        personal_data: false
+        required: always
+      - fact: "The Work coordinator's approval"
+        from: "tech:role/work-coordinator"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The team's risks, reported"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5, 6]
+    errors:
+      - "tech.not-ready.team-risk-report-not-drafted"
+      - "tech.declined.team-risk-report-not-accepted"
+      - "tech.declined.outside-team-risk-reporting"
+      - "tech.not-permitted.member-named-in-team-risk-report"
+      - "tech.undecided.team-risk-report-link-not-agreed"
+      - "tech.undecided.team-risk-report-agreement-not-defined"
+    permission: "tech:permission/team-risk-reporting/approve-team-risk-report"
+    callers:
+      roles:
+        - "tech:role/work-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/work-coordinator"
+      moment: before_effect
+      what_is_approved: "That the drafted report is reported to the Management Team as it stands."
+    open: true
+    open_note: "No context-map row carries the report to Enterprise risk, and whether the team agrees the report by consensus first is open (contract open questions 1 and 4)."
+
+  - id: "tech:operation/team-risk-reporting/read-team-risk-report"
+    purpose: "Read an approved report of the risks to the Technical Team's own work, commitments and budget."
+    kind: query
+    when_to_use: >-
+      Use it when the Management Team takes the team's reported risks into the enterprise risk
+      register, or when the Technical Team looks back at what it reported.
+    when_not_to_use: >-
+      It never returns a drafted report that has not been approved. It gives no assessment, ranking
+      or treatment of a risk.
+    inputs:
+      - fact: "Which report is asked for"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to approve. Also asked from within the Technical Team."
+    outputs:
+      - fact: "The team's risks, reported"
+        to: "mgmt:role/enterprise-risk-officer"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 6]
+    errors:
+      - "tech.not-ready.team-risk-report-not-approved"
+      - "tech.not-found.no-team-risk-report"
+      - "tech.undecided.team-risk-report-link-not-agreed"
+    permission: "tech:permission/team-risk-reporting/read-team-risk-report"
+    callers:
+      roles:
+        - "tech:role/work-coordinator"
+        - "tech:role/team-budget-steward"
+        - "mgmt:role/enterprise-risk-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The Enterprise risk officer is a caller on the graph edge and the Management domain map only; no context-map row carries the report (contract open question 1)."
+
+events: []
+
+open_questions:
+  - "No event is emitted: no cross-domain contract exists, because no context-map row carries the team's delivery and financial risk from Project management to Enterprise risk (contract open question 1)."
+  - "No operation takes in risk insight (mgmt:journey/enterprise-risk-reporting-cycle, stage 6) or an agreed treatment from the Management Team; no context-map row carries either to Project management (contract open question 7)."
+  - "tech:journey/sandbox-isolation-breach (stage 3), tech:journey/mandatory-change-work-planning (stage 4) and tech:journey/budget-tracking-and-adjustment (stage 4) use this capability and were not examined; the propose operation stops on tech.undecided.team-risk-scope-not-defined where their risk is put forward (contract open question 5)."
+  - "Whether the Team budget steward approves the financial part of a report is open (contract open question 8); the role is a caller, not an approver."
+  - "No review of the personal-data flags by Data Management & Security has been done."

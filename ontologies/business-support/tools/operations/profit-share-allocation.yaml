@@ -1,0 +1,155 @@
+# Tool design for the capability "Profit-share allocation" (Business Support Team's own). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/profit-share-allocation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: mgmt:journey/profit-share-bonus-payout, stage 2, for the Business Support Team's own share.
+# Kept visible:
+# - The allocation is the team's own consensus decision. No operation here decides it,
+#   takes a vote or a tie-breaker, or has an approval block: nobody approves it.
+# - No AI agent may call any operation here (mode human-only).
+# - Who is allocated what is personal data, held in the team's own records. No amount
+#   for a person appears in this file.
+# - No operation passes the allocation to payroll: no context-map row carries it.
+
+id: "bss:tools/operations/profit-share-allocation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/profit-share-allocation"
+contract: "bss:catalog/contract/profit-share-allocation"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: manual
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+
+operations:
+  - id: "bss:operation/profit-share-allocation/propose-allocation"
+    purpose: "Put a proposed division of the team's profit share among its members to the team for its consensus decision."
+    kind: command
+    when_to_use: >-
+      Use it once the team's profit participation for the period has been calculated, when the Business Support budget steward has prepared a proposal for the team to decide on.
+    when_not_to_use: >-
+      A proposal allocates nothing and nothing is passed on for payout on it.
+      It never proposes a vote or a tie-breaker as the way to settle the allocation.
+      Do not use it for a use of the share other than payments to members; whether there is one is not decided.
+    inputs:
+      - fact: "The Business Support Team's share of total company profits for a period, as calculated under the Management Team's rules"
+        from: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+        required: always
+        note: "No context-map row carries it to this subdomain (contract open question 2)."
+      - fact: "Who is a member of the team and so shares in the allocation"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: "A person who joined or left during the period is Open (contract open question 4)."
+      - fact: "A proposed division of the share among the members"
+        from: "bss:role/bss-budget-steward"
+        personal_data: true
+        required: always
+        note: "Held in Team budget & profit-share allocation."
+    outputs:
+      - fact: "A proposed division of the share, for the team's consensus decision"
+        to: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 3, 4, 6]
+    errors:
+      - "bss.not-ready.own-profit-participation-not-calculated"
+      - "bss.not-permitted.own-profit-share-allocation-by-ai-agent"
+      - "bss.declined.own-vote-or-tie-breaker"
+      - "bss.undecided.own-personal-stake-in-decision"
+      - "bss.undecided.own-profit-share-on-membership-change"
+      - "bss.undecided.own-profit-share-uses"
+      - "bss.undecided.own-profit-share-allocation-not-equal-to-share"
+    permission: "bss:permission/profit-share-allocation/propose-allocation"
+    callers:
+      roles:
+        - "bss:role/bss-budget-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 to 5 and 8: how the calculated share arrives, other uses of the share, a membership change in the period, a member's personal stake, and whether the allocation must add up to the share are not decided."
+
+  - id: "bss:operation/profit-share-allocation/record-agreed-allocation"
+    purpose: "Record the allocation of the team's profit share that the team has agreed by consensus."
+    kind: command
+    when_to_use: >-
+      Use it after the members themselves have reached consensus on the allocation, to keep the agreed allocation in the team's own records.
+    when_not_to_use: >-
+      Never use it in place of the team's consensus, after a majority vote or a tie-breaker, or on the budget steward's own judgement.
+      It changes no base pay and pays nothing: the payout sits in the Management Team's Payroll & benefits.
+      It does not pass the allocation to payroll; no agreed message carries it.
+    inputs:
+      - fact: "That the team has reached consensus on the allocation, or has not"
+        from: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "From Consensus decision-making."
+      - fact: "A proposed division of the share among the members"
+        from: "bss:subdomain/team-budget-profit-share-allocation"
+        personal_data: true
+        required: always
+        note: "The proposal the team agreed."
+    outputs:
+      - fact: "Which member is allocated which part of the team's share for the period"
+        to: "bss:subdomain/team-budget-profit-share-allocation"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5, 6, 7]
+    errors:
+      - "bss.not-ready.own-profit-share-allocation-not-agreed"
+      - "bss.declined.own-consensus-not-reached"
+      - "bss.declined.own-vote-or-tie-breaker"
+      - "bss.not-permitted.own-profit-share-allocation-by-ai-agent"
+      - "bss.undecided.own-profit-share-allocation-handover-to-payroll"
+    permission: "bss:permission/profit-share-allocation/record-agreed-allocation"
+    callers:
+      roles:
+        - "bss:role/bss-budget-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: how the agreed allocation reaches Payroll & benefits is not recorded. Open question 6: what follows a failed consensus. Open question 9: what the Team decision log holds of the allocation."
+
+  - id: "bss:operation/profit-share-allocation/read-agreed-allocation"
+    purpose: "Read the allocation of the team's profit share that the team agreed for a period."
+    kind: query
+    when_to_use: >-
+      Use it when the team needs its agreed allocation for a period to hand.
+    when_not_to_use: >-
+      It changes nothing. It does not show a proposal the team has not agreed as an allocation.
+    inputs:
+      - fact: "The period the allocation is for"
+        from: "bss:subdomain/team-budget-profit-share-allocation"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Which member is allocated which part of the team's share for the period"
+        to: "bss:subdomain/team-budget-profit-share-allocation"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [1, 2]
+    errors:
+      - "bss.not-found.own-profit-share-allocation-not-found"
+    permission: "bss:permission/profit-share-allocation/read-agreed-allocation"
+    callers:
+      roles:
+        - "bss:role/bss-budget-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who in the team besides the budget steward may read the whole allocation is not recorded; the graph has no role id for a team member as such."
+
+events: []
+
+open_questions:
+  - "No event and no hand-over operation is written for the payout: no context-map row and no cross-domain contract carries the Business Support Team's agreed allocation to Payroll & benefits (contract open question 1). The code bss.undecided.own-profit-share-allocation-handover-to-payroll marks it."
+  - "The calculated participation is named as an input fact; no context-map row carries it from Product economics & profit participation to this subdomain (contract open question 2)."
+  - "The graph gives deterministic as a secondary mode for the arithmetic after the decision. Mode human-only closes every operation here to AI agents; no separate operation is written for the arithmetic, which is not described anywhere."
+  - "A member's own position on the allocation is given in Consensus decision-making, not here."

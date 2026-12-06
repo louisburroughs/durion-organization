@@ -1,0 +1,106 @@
+---
+id: bss:catalog/contract/data-catalog-maintenance
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: bss:capability/data-catalog-maintenance
+graph_nodes: [bss:capability/data-catalog-maintenance]
+sources:
+  - bss:catalog/capability/data-catalog-maintenance
+  - bss:catalog/specification/data-catalog-maintenance
+  - bss:catalog/policy/data-catalog-leaves-product-ontologies-with-their-teams
+  - bss:catalog/policy/access-follows-access-policy
+  - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - bss:catalog/contract/records-production
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+---
+
+# Data catalog maintenance: capability contract
+
+Promises every Durion team and the subdomains of Data Management & Security a company-wide catalog of business data assets, their meaning and where they live, kept without a person's prior approval and sampled by the Data steward afterwards, that takes over no product ontology. Written for one journey: *Producing records for an inquiry, audit or dispute* (`bss:journey/records-production`, stage 4), where the Records manager uses it to know where the records called for live.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The description of a data asset | What a business data asset is, what it means and where it lives | Open: the holder of the asset; no context-map row carries descriptions into Data governance & stewardship (open question 1) | no | always, to record an entry |
+| The catalog format | The set format entries are written in (graph mode reason) | Data governance & stewardship (same subdomain). Open: not recorded (open question 2) | no | always |
+| The marking of personal data | That an entry describes an asset holding personal data | Privacy officer (graph contribution) | no (the marking names a kind of data, not a person) | when the asset holds personal data |
+| The question where records live | Which records a production request calls for, as far as the catalog is asked | Records manager, Records production (same domain) | no | in this journey, at stage 4 |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The catalog entry | A business data asset's meaning and where it lives | Data governance & stewardship (held there); readable by every team. Open: who may read which entry (open question 6) | no |
+| The data inventory | The entries marked as holding personal data | Privacy & data protection (context-map row "data inventory", same domain) | no (kinds of data, not values) |
+| Where the records called for live | The places the catalog's entries record for those records, and which records it has no entry for | Records manager | no |
+| The sample for review | Entries chosen for the Data steward's review after they were recorded | Data steward | no |
+
+No data asset, record or personal data is written into this ontology repository. This file names kinds of fact only.
+
+## Preconditions
+
+1. To record an entry: a description of the asset exists, and the catalog format is known (entry, Starts when; scenario "A data asset is described in the catalog and the Data steward samples entries afterwards", Given). The format is not recorded (open question 2).
+2. To include an entry in the data inventory: the entry has been marked as holding personal data (scenario "An entry that holds personal data is marked for the personal data inventory").
+3. To say where records live: a production request is being worked in Records production (`bss:catalog/contract/records-production`, precondition 1; scenario "The catalog says where records live and hands nothing over", Given).
+4. To sample: entries have been recorded (scenario "A data asset is described in the catalog and the Data steward samples entries afterwards").
+
+## Guarantees
+
+1. An entry is in the catalog without waiting for a person's approval, and the Data steward samples entries afterwards ("A data asset is described in the catalog and the Data steward samples entries afterwards"; graph mode, candidate).
+2. The catalog records what a business data asset means and where it lives, and takes over no product ontology; the product ontology stays with its Product Team ("The catalog does not take over a product ontology"; `bss:catalog/policy/data-catalog-leaves-product-ontologies-with-their-teams`).
+3. An entry marked as holding personal data is part of the data inventory Privacy & data protection starts from ("An entry that holds personal data is marked for the personal data inventory").
+4. Asked where the records a production request calls for live, the catalog gives the places its entries record, and says which records it has no entry for ("The catalog says where records live and hands nothing over"; the second half is *Proposed* shape).
+5. The catalog collects no record, hands no record over and grants no access; a restricted repository is reached only with access granted in Identity & access management ("The catalog says where records live and hands nothing over"; `bss:catalog/policy/access-follows-access-policy`).
+6. The catalog places, lifts and disposes of nothing; the retention schedule and legal holds go on reaching the data it describes, carried out by whoever holds it (entry, Exceptions; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`). *Proposed* shape; no scenario covers it.
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| An entry is to be recorded and no catalog format is recorded | `bss.undecided.data-catalog-format` | The description is not checked against a format; nothing is reported as conforming | Stops and raises the open question (open question 2) |
+| The catalog is asked to hold or take over a product's ontology | `bss.declined.product-ontology-stays-with-team` | Nothing of the ontology is taken over (guarantee 2) | Leaves the ontology with its Product Team; records only the asset's meaning and where it lives |
+| The catalog has no entry for a record or asset asked about | `bss.not-found.data-asset-not-in-catalog` | Nothing is guessed (guarantee 4) | The Records manager looks for the record by another route; where it is held by another team, see the next row |
+| A record asked about is held by another team or subdomain and it is not decided whether the catalog describes it | `bss.undecided.data-catalog-coverage-of-other-holders` | Nothing is reported as described or as absent | Stops and raises the open question (open question 3) |
+| The catalog is asked to collect or hand over a record, or to grant access to one | `bss.declined.data-catalog-collects-and-grants-nothing` | Nothing is collected, handed over or granted (guarantee 5) | Takes the collection and the hand-over to Records production, and the access to Identity & access management |
+| A record called for is to be collected from another holder | `bss.undecided.records-collection-from-other-holders` (existing) | The record is not collected by assumption | Stops and raises the open question (Records production, open question 3) |
+
+## Rules enforced
+
+- `bss:catalog/policy/data-catalog-leaves-product-ontologies-with-their-teams`: guarantee 2 and its error.
+- `bss:catalog/policy/access-follows-access-policy`: guarantee 5.
+- `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: guarantee 6.
+- The graph's mode (AI-autonomous, candidate) and mode reason: guarantee 1.
+
+## Related capabilities
+
+Edges to capabilities of this journey only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Data catalog maintenance | parallel_with | Records production (`bss:capability/records-production`) | Both are used at stage 4, "Finding and collection of the records"; the catalog says where records live while Records production finds and collects them. No precondition of Records production rests on the catalog (its contract names none), so no `requires` is reported |
+
+Not reported, because the sources do not show it: any edge with Access provisioning or Restricted repository management (stage 3); the catalog grants nothing and reaches no repository.
+
+## Links
+
+- Capability entry: [`../capabilities/data-catalog-maintenance.md`](../capabilities/data-catalog-maintenance.md)
+- Specification: [`../specifications/data-catalog-maintenance.feature`](../specifications/data-catalog-maintenance.feature)
+- Rules: [`../policies/data-catalog-leaves-product-ontologies-with-their-teams.md`](../policies/data-catalog-leaves-product-ontologies-with-their-teams.md), [`../policies/access-follows-access-policy.md`](../policies/access-follows-access-policy.md), [`../policies/retention-schedule-and-legal-holds-reach-everything.md`](../policies/retention-schedule-and-legal-holds-reach-everything.md)
+- Decisions: Business Support domain map, Data governance & stewardship row ("product ontologies stay with their teams"); Decisions from review, "How far do legal holds and the retention schedule reach?"
+- Cross-domain contracts it relies on: none. The row to Privacy & data protection ("data inventory") links two subdomains of one domain. The two-way row with the Technical Team's Shared semantic model registry ("data catalog, stewardship") has no contract yet and is not used in this journey (open question 5).
+
+## Open questions
+
+1. How descriptions of assets reach Data governance & stewardship from their holders: no context-map row carries them (entry, open question 3).
+2. The catalog format (entry, open question 2).
+3. Whether the catalog describes data held by other teams (product data, mail and chat, team-kept records): the gap of `bss:journey/records-production`, stage 4 (entry, open question 1).
+4. How many entries are sampled, how often, and what follows an entry found wrong after it was relied on, for example in a records production (entry, open question 4).
+5. What crosses the two-way row with the Shared semantic model registry, and which side owns which part (entry, open question 6). Needs agreement from the Technical Team's domain agent for that registry.
+6. Who may read which entry, and whether an entry may name a person (entry, open question 8).
+7. What "business data asset" covers, and how it relates to "company record" and "retained records" (entry, open question 5).

@@ -1,0 +1,92 @@
+---
+id: mgmt:catalog/contract/renewal-and-licence-tracking
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/renewal-and-licence-tracking
+graph_nodes: [mgmt:capability/renewal-and-licence-tracking]
+sources:
+  - mgmt:catalog/capability/renewal-and-licence-tracking
+  - mgmt:catalog/specification/renewal-and-licence-tracking
+  - mgmt:catalog/policy/corporate-buying-sits-in-procurement
+  - mgmt:catalog/contract/company-software-administration
+  - mgmt:catalog/contract/corporate-purchasing
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+---
+
+# Renewal and licence tracking: capability contract
+
+Promises whoever sets up company software for a new employee that the tracking tells whether a licence is available, counts a licence taken into use, and shows a need for a licence the corporation does not hold so that it is bought through Procurement. It tracks only: it places no order and decides no renewal. It covers the licence side for a new employee (`mgmt:journey/workplace-joiner-equipping`, stage 4); renewal notices and renewal decisions are not in this draft.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The licences the corporation holds | Which subscriptions and licences the corporation holds for its company software, and how many | Procurement (Corporate purchasing; same subdomain). Open: how a purchase reaches the tracking (`mgmt:journey/corporate-purchase`, stage 5, not written here) | no | always |
+| The question whether a licence is available | For which company software a licence is wanted | Workplace technology & support (Company software administration; Workplace technology administrator) | no | when software that needs a licence is set up |
+| The use of a licence | That a licence has been taken into use. Open: whether it names the person or only counts, and whether it is reported directly or read from the asset register (entry, open questions 1 and 2) | Workplace technology & support (graph: "use of the licences"; Workplace technology administrator, "licence use from the asset register") | Open; the record of who holds company software stays in Workplace technology & support | when a licence is taken into use |
+| The need for a licence | That company software a new employee is to have needs a licence the corporation does not hold | Workplace technology & support (graph: "reporting of the need") | no | when no licence is available |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| Whether a licence is available | That the corporation holds, or does not hold, a licence that is not in use | Workplace technology & support (Company software administration) | no |
+| The tracking brought up to date | That a licence is shown as in use | Procurement; Workplace technology & support | no |
+| The licence need shown for purchase | Which licence the corporation does not hold and needs | Corporate buyer (Procurement; Corporate purchasing). Open: who states the need to purchasing (entry, open question 4) | no |
+
+## Preconditions
+
+1. The software or subscription asked about is one the tracking holds ("The tracking tells whether a licence is available for a new employee's company software"). Open: how what is bought reaches the tracking.
+2. The use of a licence has been reported from Workplace technology & support ("A licence taken into use is counted as in use"). Needed for guarantee 2 only.
+3. The need for a licence has been reported from Workplace technology & support ("A need for a licence the corporation does not hold is shown for purchase"). Needed for guarantee 3 only.
+
+## Guarantees
+
+1. The tracking tells whether the corporation holds a licence that is not in use for the company software asked about ("The tracking tells whether a licence is available for a new employee's company software").
+2. A licence whose use is reported is shown as in use ("A licence taken into use is counted as in use").
+3. A reported need for a licence the corporation does not hold is shown to the Corporate buyer, so that the licence is bought through Procurement ("A need for a licence the corporation does not hold is shown for purchase").
+4. The tracking places no order ("The tracking places no order and decides no renewal").
+5. The tracking renews, renegotiates and ends nothing: the decision is made elsewhere (same scenario; *Renewing or ending a subscription or licence*, stage 3).
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A licence is asked about, or a use or a need is reported, for software or a subscription the tracking does not hold | `mgmt.not-found.licence-not-tracked` | Nothing is changed | Checks what was asked; if the software is new to the corporation, states the need for a purchase in Procurement |
+| No licence that is not in use is held for the software | `mgmt.not-ready.no-licence-available` | No licence is shown as in use; once the need is reported it is shown for purchase (guarantee 3) | Reports the need; waits for Procurement. Open: whether the set-up waits |
+| A use of a licence is to be shown and no use has been reported | `mgmt.not-ready.licence-use-not-reported` | The licence stays shown as not in use | Has the use reported from Workplace technology & support |
+| The use reported and the asset register disagree, or it is needed whether the use is reported directly or read from the register, and no rule states it | `mgmt.undecided.licence-use-source-not-defined` | Open | Stops and raises the open question (entry, open question 1) |
+| The tracking is asked to place an order or to renew, renegotiate or end a subscription, licence or contract | `mgmt.not-permitted.tracking-places-no-order` | Nothing is ordered, renewed or ended (guarantees 4 and 5) | Takes the need to Corporate purchasing, or the renewal to the decision where it sits |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/corporate-buying-sits-in-procurement`: guarantees 3 and 4 (what is bought for the corporation is bought in Procurement, by Corporate purchasing, and paid through Payables).
+
+## Related capabilities
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Company software administration (`mgmt:capability/company-software-administration`) | parallel_with | Renewal and licence tracking (`mgmt:capability/renewal-and-licence-tracking`) | Same stage, "Set-up of company software and licences"; the graph relates the tracking to Workplace technology & support for "use of the licences and reporting of the need". Reported from the software contract too; one edge |
+| Renewal and licence tracking | precedes | Workplace asset register (`mgmt:capability/workplace-asset-register`) | Order of the journey only (stage 4, then stage 5). The graph has the Corporate buyer contribute to the register the "record of what was bought, with licences and renewals", and the Workplace technology administrator contribute to the tracking "licence use from the asset register": which feeds which is open (entry, open question 1), so no `requires` is reported |
+
+Corporate purchasing (`mgmt:capability/corporate-purchasing`) is at stage 2 of this journey for the device; no source in this journey has the tracking start a software order, so no edge is reported (entry, open question 4).
+
+## Links
+
+- Capability entry: [`../capabilities/renewal-and-licence-tracking.md`](../capabilities/renewal-and-licence-tracking.md)
+- Specification: [`../specifications/renewal-and-licence-tracking.feature`](../specifications/renewal-and-licence-tracking.feature)
+- Rules: [`../policies/corporate-buying-sits-in-procurement.md`](../policies/corporate-buying-sits-in-procurement.md)
+- Decisions: Management domain map, Decisions from review, "Who runs workplace technology and buys for the corporation?".
+- Cross-domain contracts it relies on: none. Everything in this draft passes between Procurement and Workplace technology & support, inside Shared Operations, where subdomains may share a model (context-map row "Devices and software"). Suppliers connect to Procurement for "quotes, orders, renewals" as an external party; no contract for that link exists and this draft does not use it.
+
+## Open questions
+
+1. Whether a use of a licence is reported directly or read from the asset register, and whether the tracking names the person or only counts (entry, open questions 1 and 2).
+2. Whether the set-up of software waits for a licence (entry, open question 3).
+3. How a licence need becomes an order, and who states it to Corporate purchasing (entry, open question 4).
+4. Renewal notices, the renewal decision, the release of a leaver's licences and contracts that are not software are not in this draft (entry, open questions 5 and 6).

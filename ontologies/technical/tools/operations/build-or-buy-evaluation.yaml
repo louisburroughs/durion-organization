@@ -1,0 +1,190 @@
+# Tool design for the capability "Build-or-buy evaluation". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/build-or-buy-evaluation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here buys, contracts, selects a vendor or builds a component,
+# and none obliges a Product Team. No vendor or product is named anywhere in this file.
+
+id: "tech:tools/operations/build-or-buy-evaluation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/build-or-buy-evaluation"
+contract: "tech:catalog/contract/build-or-buy-evaluation"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a component sourcing record Durion builds."
+
+operations:
+  - id: "tech:operation/build-or-buy-evaluation/check-build-or-buy-options"
+    purpose: "Set the options to source and to build a technical component against each other, for the Sourcing analyst to decide."
+    kind: query
+    when_to_use: >-
+      Use it to prepare the comparison an outcome rests on, once a component need is stated. An AI
+      agent may gather and compare options in a session a person is driving.
+    when_not_to_use: >-
+      It changes nothing and decides nothing: what it returns is not an outcome. It ranks no option by
+      a criterion nobody has recorded.
+    inputs:
+      - fact: "The component need"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: always
+        note: "Open: how a need from a Product Team or Business Support arrives (contract open question 4)."
+      - fact: "Estimate of the build and upkeep effort"
+        from: "tech:role/component-maintainer"
+        personal_data: false
+        required: always
+      - fact: "Fit with the reference architectures"
+        from: "tech:role/reference-architect"
+        personal_data: false
+        required: always
+      - fact: "Assessments of vendors, open-source components and licences"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: conditional
+        note: "When an option to source exists."
+    outputs:
+      - fact: "A comparison of the options"
+        to: "tech:role/sourcing-analyst"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "tech.not-ready.component-need-not-stated"
+      - "tech.undecided.build-or-buy-criteria-not-defined"
+      - "tech.undecided.billing-third-party-not-decided"
+      - "tech.undecided.evaluation-for-a-team-own-purchase"
+    permission: "tech:permission/build-or-buy-evaluation/check-build-or-buy-options"
+    callers:
+      roles:
+        - "tech:role/sourcing-analyst"
+        - "tech:role/component-maintainer"
+        - "tech:role/reference-architect"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the options are weighed against, and what another team may ask of this capability, are open (contract open questions 4 and 6)."
+
+  - id: "tech:operation/build-or-buy-evaluation/record-build-or-buy-outcome"
+    purpose: "Record the Sourcing analyst's decision on whether a technical component is to be sourced or built, with the options compared."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Sourcing analyst role has decided on a comparison of the options.
+    when_not_to_use: >-
+      Never called by an AI agent: the decision is a person's. It buys nothing, contracts nothing and
+      selects no vendor. It obliges no Product Team to adopt the component.
+    inputs:
+      - fact: "The Sourcing analyst's decision"
+        from: "tech:role/sourcing-analyst"
+        personal_data: false
+        required: always
+      - fact: "A comparison of the options"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The build-or-buy outcome"
+        to: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+      - fact: "The outcome, for the destination of the component"
+        to: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "tech.not-ready.component-need-not-stated"
+      - "tech.declined.evaluation-buys-and-builds-nothing"
+      - "tech.undecided.build-or-buy-outcome-standing"
+      - "tech.undecided.billing-third-party-not-decided"
+    permission: "tech:permission/build-or-buy-evaluation/record-build-or-buy-outcome"
+    callers:
+      roles:
+        - "tech:role/sourcing-analyst"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the outcome is a decision or a recommendation that needs agreement elsewhere when money is spent is open (contract open question 1)."
+
+  - id: "tech:operation/build-or-buy-evaluation/read-build-or-buy-outcome"
+    purpose: "Read whether a technical component is to be sourced or built, and the options that were compared."
+    kind: query
+    when_to_use: >-
+      Use it before a vendor is assessed or selected, before a component is built, or when a
+      recommendation is reviewed.
+    when_not_to_use: >-
+      It never returns a comparison as an outcome. It says nothing about whether anything was bought
+      or who buys it.
+    inputs:
+      - fact: "The component need"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The build-or-buy outcome"
+        to: "tech:role/component-maintainer"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1]
+    errors:
+      - "tech.not-found.no-build-or-buy-outcome"
+      - "tech.not-ready.build-or-buy-not-decided"
+      - "tech.withdrawn.build-or-buy-outcome-withdrawn"
+      - "tech.undecided.shared-component-buyer-not-defined"
+    permission: "tech:permission/build-or-buy-evaluation/read-build-or-buy-outcome"
+    callers:
+      roles:
+        - "tech:role/sourcing-analyst"
+        - "tech:role/component-maintainer"
+        - "tech:role/reference-architect"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a Product Team or Business Support role may read outcomes is open (contract open question 4); none is a caller."
+
+  - id: "tech:operation/build-or-buy-evaluation/withdraw-build-or-buy-outcome"
+    purpose: "Record that a build-or-buy outcome no longer stands."
+    kind: command
+    when_to_use: >-
+      Use it when the need falls away, or when a recommended component is reviewed and the earlier
+      outcome is no longer to be acted on.
+    when_not_to_use: >-
+      Never called by an AI agent. It ends no contract and withdraws no component from the reusable
+      set. It records no new outcome; record one for that.
+    inputs:
+      - fact: "The build-or-buy outcome"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: always
+      - fact: "The Sourcing analyst's decision"
+        from: "tech:role/sourcing-analyst"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That no outcome stands"
+        to: "open"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [3]
+    errors:
+      - "tech.not-found.no-build-or-buy-outcome"
+      - "tech.declined.evaluation-buys-and-builds-nothing"
+    permission: "tech:permission/build-or-buy-evaluation/withdraw-build-or-buy-outcome"
+    callers:
+      roles:
+        - "tech:role/sourcing-analyst"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who is told when an outcome is withdrawn is open (contract, error behaviour, last row)."
+
+open_questions:
+  - "No operation serves a Product Team or Business Support: four of their journeys use the capability and no context-map row carries a request or an answer (contract open question 4)."
+  - "No operation buys or hands a purchase to anyone: who buys a component sourced for shared use is not decided (contract open question 2)."
+  - "No events: the only hand-over is inside the Architecture & Standards domain."
+  - "No review of the personal-data flags by Data Management & Security has been done."

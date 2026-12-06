@@ -1,0 +1,56 @@
+# id: bss:catalog/specification/escalation-to-management-team
+# status: draft
+# steward: TBD
+# capability: bss:capability/escalation-to-management-team
+# rules: pt:catalog/invariant/consensus-not-voting; mgmt:catalog/contract/common-consensus-decision-making (guarantee 8);
+#        bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
+# sources: ontologies/business-support/domain-models/domain-map.md (Team Management, Consensus decisions & escalation;
+#          Decisions from review: "What is shared on escalation?", "Does Business Support lead emergencies that cross
+#          teams?", and the row of 5 December 2026 on the team's own hiring decisions),
+#          ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026),
+#          ontologies/business-support/knowledge-graph/graph.yaml (description, mode and mode reason of the capability),
+#          ontologies/business-support/domain-models/journey-map.md (unresolved-issue-escalation)
+# Not specified because undecided: when a failed consensus counts as a persistent deadlock; which steps must come
+# first for a matter that is not a hiring decision; what the Management Team's resolution is for the team when the
+# matter is not a hiring decision; what happens if the team still cannot reach consensus after a hiring decision is
+# returned; whether Business Support can facilitate its own disagreement; by which link an emergency referral leaves
+# this subdomain and what makes an issue one that cannot wait; whether an unresolved service complaint is escalated
+# here. See Open questions in capabilities/escalation-to-management-team.md.
+Feature: Escalation to Management Team
+  Taking an issue the Business Support Team cannot resolve by consensus to the Management Team for resolution,
+  and referring to it an issue that crosses teams or cannot wait for consensus.
+
+  Scenario: An issue the team cannot resolve by consensus is taken to the Management Team
+    Given the Business Support Team has sought consensus on an issue and has not reached it
+    And the team's members judge that consensus has failed
+    When the Business Support consensus steward takes the issue to the Management Team
+    Then the issue is with Governance for resolution
+    And the issue stays undecided in the team
+    And no vote or tie-breaker settles it
+
+  Scenario: A hiring decision is escalated only after consensus facilitation
+    Given the Business Support Team has not reached consensus on one of its own hiring decisions
+    And consensus facilitation has not been tried on it
+    When the hiring decision is to be taken to the Management Team
+    Then it is not escalated
+    And it goes to consensus facilitation first
+
+  Scenario: The outcome of an escalated hiring decision returns the matter to the team
+    Given a hiring decision of the Business Support Team has been escalated to the Management Team
+    When the Management Team gives its outcome
+    Then the outcome is direction to the team
+    And the hiring decision is the team's only when the team itself has reached consensus on it
+    And no vacancy is opened and nobody is handed over for employment on the outcome alone
+
+  Scenario: A drafted escalation record is not an escalation and holds no coaching content
+    Given an AI agent has drafted the escalation record from the steps already taken
+    And the team's members have not judged that consensus has failed
+    When the draft is ready
+    Then nothing is taken to the Management Team
+    And the draft names the steps already taken and nothing that was said in coaching
+
+  Scenario: An emergency that crosses teams is referred, not led, by the team
+    Given the Business Support Team has an issue that crosses teams or cannot wait for consensus
+    When the issue is referred to the Management Team
+    Then the Management Team declares and coordinates the emergency and makes the binding decisions
+    And the Business Support Team declares no emergency that crosses teams itself

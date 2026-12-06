@@ -1,0 +1,227 @@
+# Tool design for the capability "Renewal and exit advice". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/renewal-and-exit-advice, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: bss:journey/contract-renewal-renegotiation-termination, stage 2, and the capability
+# contract only.
+# Kept visible: the approval below is of the ADVICE, before the team receives it. It is never
+# an approval of the team's request or of its decision to renew, renegotiate or end a vendor
+# relationship. The team's request is an input fact.
+
+id: "bss:tools/operations/renewal-and-exit-advice"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/renewal-and-exit-advice"
+contract: "bss:catalog/contract/renewal-and-exit-advice"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+
+operations:
+  - id: "bss:operation/renewal-and-exit-advice/propose-renewal-and-exit-advice"
+    purpose: "Prepare advice on whether and how to renew, renegotiate or end a vendor relationship, for approval."
+    kind: command
+    when_to_use: >-
+      Use it when a team has asked for advice on a vendor relationship that has come up for
+      decision and has stated which relationship it is and what brings it up. Nothing reaches
+      the team until a person approves the advice.
+    when_not_to_use: >-
+      Do not use it when the team has not asked, or for a customer contract, which is not
+      decided. It never decides for the team, gives notice, or drafts, negotiates or signs
+      terms. It gives no reading of what the signed contract obliges: that is contract
+      obligation advice, in Contract support. Where the asker is not a Product Team, stop and
+      raise the question.
+    inputs:
+      - fact: "Request for advice: that a team asks for advice on a vendor relationship that has come up for decision"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+        required: always
+        note: "Asking is the team's choice. An input fact, never something this operation approves."
+      - fact: "The vendor relationship and what brings it up"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+        required: always
+        note: "Whether a vendor can be one person is not recorded (contract open question 9); if it can, this flag changes."
+      - fact: "Performance, spend and contract terms of the relationship"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "The team states them itself; no context-map row carries them to Vendor management advice (contract open question 2)."
+      - fact: "Alternative sources"
+        from: "bss:subdomain/sourcing-purchasing"
+        personal_data: false
+        required: open
+        note: "When alternatives were reviewed."
+      - fact: "The vendor's standing against current security requirements"
+        from: "bss:subdomain/vendor-management"
+        personal_data: false
+        required: open
+        note: "Whether a re-check must come first is open (contract open question 5)."
+      - fact: "Contract obligation advice"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Through the team that received it; whether this advice waits for it is open (contract open questions 4 and 6). Its personal-data flag follows that capability's contract."
+    outputs:
+      - fact: "The proposed advice, awaiting approval"
+        to: "bss:role/vendor-relationship-advisor"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 4, 6]
+    errors:
+      - "bss.not-ready.vendor-relationship-up-for-decision-not-stated"
+      - "bss.declined.renewal-decision-stays-with-team"
+      - "bss.declined.renewal-advice-gives-no-contract-reading"
+      - "bss.not-permitted.renewal-terms-and-notice-handled-elsewhere"
+      - "bss.undecided.renewal-advice-for-customer-contract"
+      - "bss.undecided.renewal-advice-facts-handover"
+      - "bss.undecided.vendor-check-required"
+      - "bss.undecided.advice-for-other-teams"
+    permission: "bss:permission/renewal-and-exit-advice/propose-renewal-and-exit-advice"
+    callers:
+      roles:
+        - "bss:role/vendor-relationship-advisor"
+        - "bss:role/sourcing-advisor"
+        - "bss:role/vendor-security-liaison"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/vendor-relationship-advisor"
+      moment: before_effect
+      what_is_approved: "The advice, before it is given to the team that asked; never the team's decision."
+    open: true
+    open_note: "Contract open questions 1, 2, 5 and 6: customer contracts, what the advice is prepared from, whether a security re-check comes first, and whether it waits for contract obligation advice."
+
+  - id: "bss:operation/renewal-and-exit-advice/approve-renewal-and-exit-advice"
+    purpose: "Approve prepared advice so that it is given to the team that asked."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has reviewed the prepared advice
+      against what the team stated about the vendor relationship.
+    when_not_to_use: >-
+      An AI agent never calls it. It approves the advice only: it renews, renegotiates or
+      ends nothing, and approves or refuses no decision of the team. The team may decide
+      otherwise than the advice suggests.
+    inputs:
+      - fact: "The proposed advice, awaiting approval"
+        from: "bss:subdomain/vendor-management"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved advice: whether and how to renew, renegotiate or end the vendor relationship"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+      - fact: "The record of the approval"
+        to: "bss:subdomain/vendor-management"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "bss.undecided.renewal-advice-facts-handover"
+    permission: "bss:permission/renewal-and-exit-advice/approve-renewal-and-exit-advice"
+    callers:
+      roles:
+        - "bss:role/vendor-relationship-advisor"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/vendor-relationship-advisor"
+      moment: before_effect
+      what_is_approved: "The advice, before it is given to the team that asked; never the team's decision."
+    open: true
+    open_note: "What the approval covers is not recorded (contract open question 7); the advice crosses on a row that names another subdomain (3)."
+
+  - id: "bss:operation/renewal-and-exit-advice/decline-renewal-and-exit-advice"
+    purpose: "Decline prepared advice so that it is not given to the team."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has reviewed the prepared advice and
+      does not accept it. Nothing reaches the team, and the advice is prepared again.
+    when_not_to_use: >-
+      An AI agent never calls it. It is not a refusal of the team's request, of the vendor or
+      of a renewal; and it is not advice to end the relationship, which is approved advice.
+    inputs:
+      - fact: "The proposed advice, awaiting approval"
+        from: "bss:subdomain/vendor-management"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The record of the approval"
+        to: "bss:subdomain/vendor-management"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2]
+    errors:
+      - "bss.declined.renewal-and-exit-advice-not-accepted"
+    permission: "bss:permission/renewal-and-exit-advice/decline-renewal-and-exit-advice"
+    callers:
+      roles:
+        - "bss:role/vendor-relationship-advisor"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/vendor-relationship-advisor"
+      moment: before_effect
+      what_is_approved: "That the prepared advice is not accepted and is not given."
+    open: true
+    open_note: "What happens beyond preparing the advice again is not recorded (contract open question 7)."
+
+  - id: "bss:operation/renewal-and-exit-advice/read-renewal-and-exit-advice"
+    purpose: "Read the approved advice on a vendor relationship that came up for decision."
+    kind: query
+    when_to_use: >-
+      Use it when a Business Support role needs the approved advice, for example when the
+      same relationship comes up for decision again.
+    when_not_to_use: >-
+      It never returns advice that has not been approved. It is not a record of what the team
+      decided, and not a statement that the team may or must renew or end the relationship.
+    inputs:
+      - fact: "The vendor relationship and what brings it up"
+        from: "bss:subdomain/vendor-management"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved advice: whether and how to renew, renegotiate or end the vendor relationship"
+        to: "bss:role/vendor-relationship-advisor"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2, 3]
+    errors:
+      - "bss.not-ready.renewal-and-exit-advice-not-approved"
+      - "bss.not-found.no-renewal-and-exit-advice-given"
+    permission: "bss:permission/renewal-and-exit-advice/read-renewal-and-exit-advice"
+    callers:
+      roles:
+        - "bss:role/vendor-relationship-advisor"
+        - "bss:role/sourcing-advisor"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether, where and for how long the advice is recorded is open (contract open question 10)."
+
+events:
+  - id: "bss:event/renewal-and-exit-advice/renewal-and-exit-advice"
+    direction: emits
+    fact: "Approved advice on whether and how to renew, renegotiate or end a vendor relationship"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice"
+    counterpart: "pt:subdomain/purchasing-outside-services"
+    operation: "bss:operation/renewal-and-exit-advice/approve-renewal-and-exit-advice"
+
+open_questions:
+  - "No operation for the team to make the request: the request and the facts about the vendor relationship arrive as input facts. Both context maps show the row 'sourcing and vendor advice' as one-way, out to the team."
+  - "The event refers to the cross-domain contract for 'sourcing and vendor advice', whose row names Sourcing & purchasing advice, not Vendor management advice, and whose 'Vendor advice' line is open (contract open question 3)."
+  - "No operation passes the advice or the team's decision to Contract support: no context-map row joins Vendor management advice and Contract support (contract open question 4)."
+  - "No operation covers a customer contract: no Business Support capability advises on customer renewals (contract open question 1)."
+  - "No operation records the team's decision: it is the team's, held in its own vendor record."
+  - "No operation asks for or depends on a security re-check: whether one must come first is open (contract open question 5)."
+  - "Other journeys use this capability; those uses are outside this design."

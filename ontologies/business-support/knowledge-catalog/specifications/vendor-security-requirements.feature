@@ -1,0 +1,46 @@
+# id: bss:catalog/specification/vendor-security-requirements
+# status: draft
+# steward: TBD
+# capability: bss:capability/vendor-security-requirements
+# sources: ontologies/business-support/domain-models/domain-map.md (Data Management & Security; Procurement Advisory;
+#          Decisions from review, "Who buys, and who advises?"),
+#          ontologies/business-support/domain-models/context-map.md (section 1, "vendor security requirements"),
+#          ontologies/business-support/domain-models/journey-map.md (Contract from request to signature, stage 3),
+#          ontologies/business-support/knowledge-graph/graph.yaml
+# rules: bss:catalog/policy/procurement-advice-is-advisory
+# Roles named here are candidate roles from the graph; none is agreed.
+# Not covered, because undecided: what follows when a vendor does not meet a requirement; which evidence from a
+# vendor is acceptable; whether an assessment is required before a vendor contract is signed; whether the
+# requirements bear on a customer or partner contract; how the requirements reach Contract support. See Open
+# questions in capabilities/vendor-security-requirements.md.
+Feature: Vendor security requirements
+  The security requirements vendors must meet are defined, and vendors are assessed against them with help for
+  the team that asks.
+
+  Scenario: Vendor security requirements are published once the Security risk architect has approved them
+    Given vendor security requirements have been drafted
+    When the Security risk architect has reviewed and approved the draft
+    Then the vendor security requirements are published
+    And Vendor management advice has the published requirements to use in its guidance
+
+  Scenario: A draft that is not approved is not a vendor security requirement
+    Given vendor security requirements have been drafted
+    And the Security risk architect has not approved the draft
+    When a team looks for the security requirements its vendor must meet
+    Then the team finds only the requirements already approved and published
+    And nothing in the draft is applied to a vendor or to a contract
+
+  Scenario: An assessment result reaches the team only once it is approved
+    Given vendor security requirements have been published
+    And a team has asked for a vendor to be assessed and has provided the vendor's evidence
+    And the evidence has been assessed against the published requirements
+    When the Security risk architect has approved the assessment result
+    Then the team is told which published requirements the vendor's evidence meets and what is missing
+    And no vendor has been chosen and no purchase approved or refused by the assessment
+
+  Scenario: The published requirements that bear on a vendor contract are identified before it is drafted
+    Given vendor security requirements have been published
+    And a request for a vendor contract has been taken in and a starting template chosen
+    When the Vendor security liaison identifies the published requirements that bear on the contract
+    Then only approved and published requirements are named for the contract
+    And the contract is drafted in Contract support, not in Security policy & risk

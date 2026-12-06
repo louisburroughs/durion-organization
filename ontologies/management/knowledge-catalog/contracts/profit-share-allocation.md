@@ -1,0 +1,120 @@
+---
+id: mgmt:catalog/contract/profit-share-allocation
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/profit-share-allocation
+graph_nodes: [mgmt:capability/profit-share-allocation]
+sources:
+  - mgmt:catalog/capability/profit-share-allocation
+  - mgmt:catalog/specification/profit-share-allocation
+  - mgmt:catalog/policy/profit-sharing-follows-team-membership
+  - mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support
+  - mgmt:catalog/policy/published-roles-and-base-pay
+  - mgmt:catalog/contract/common-consensus-decision-making
+  - mgmt:catalog/contract/board-reporting
+  - mgmt:catalog/contract/bonus-payout
+  - mgmt:catalog/contract/profit-participation-rule-setting
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/knowledge-graph/graph.yaml
+---
+
+# Profit-share allocation: capability contract
+
+Promises the Management Team's members that how their share of corporate profits is used is their own decision, and promises the board and everyone else that no allocation stands, and nothing is paid out or applied, without the board's approval. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The Management Team's share of corporate profits for the period | An amount for the team, calculated under the profit participation rules | Product economics & profit participation, Business Support (`bss:capability/profit-participation-calculation`; graph). The calculated allocations come back to Accounting & financial reporting (context map); no row carries the share to this subdomain (open question 1) | no | always |
+| Options for the allocation | Modelled options, binding nobody | Management Team budget steward, with the help of AI | no | optional |
+| The team's consensus on the allocation | That the team has, or has not, reached consensus on how the share is used | Consensus decisions & escalation (`mgmt:capability/consensus-decision-making`), same domain | no | always |
+| The board's decision on the allocation | Approved, not approved, or not yet decided | The board of directors, as a group (`mgmt:role/board-member`). Open: how it is put to the board and comes back; the board's approvals cross at Governance (`mgmt:capability/board-reporting`) (open question 2) | no | always |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The allocation put forward for approval | How the team decided its share is used | The board of directors. Open: by which route (open question 2) | yes, where it names members; held in Team budget & profit-share allocation |
+| The bonuses allocated to members | Which member is allocated which bonus, from the Management Team's share | Payroll & benefits (`mgmt:capability/bonus-payout`; graph, "payout of what the team allocates"). No context-map row (open question 3) | yes; held in Payroll & benefits once received |
+| The part allocated to other uses | A use and an amount | Open: no named path beyond team spending (open question 5) | no |
+| That the allocation is not decided, awaiting the board, approved or not approved | A fact about the allocation | Management Team budget steward; the team's members | no |
+
+## Preconditions
+
+1. The Management Team's share of corporate profits for the period has been calculated (specification, Background; `mgmt:journey/profit-share-bonus-payout`, stage 1).
+2. The team has reached consensus on how the share is allocated, before the allocation is put to the board ("The team allocates its share and the board approves", Given).
+
+## Guarantees
+
+1. With the board's approval, the share is allocated as the team decided ("The team allocates its share and the board approves"; domain map, Team budget & profit-share allocation row).
+2. An allocation the board has not approved does not stand, and nothing is paid out or applied from it ("An allocation the board has not approved does not stand").
+3. The share may be allocated to uses other than payments to members; the capability refuses no use on that ground ("The share may be allocated to uses other than payments to members"; `mgmt:catalog/policy/profit-sharing-follows-team-membership`, point 3).
+4. Bonuses allocated to members under an approved allocation are passed to Payroll & benefits to be paid; the capability pays nothing itself, and a bonus changes no base pay ("Bonuses the team allocates to its members are paid through payroll"; domain map, Payroll & benefits row; `mgmt:catalog/policy/published-roles-and-base-pay`).
+5. No AI agent decides, proposes as decided, or records the allocation or the board's decision; modelled options bind nobody ("No AI agent decides the allocation"; graph mode and mode reason, candidates).
+6. Only the Management Team's own share is allocated here; another team's share is that team's to allocate (`mgmt:catalog/policy/profit-sharing-follows-team-membership`; the other teams' own capabilities in the same journey stage).
+
+## Error behaviour
+
+Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are new with this contract.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| The share for the period has not been calculated | `mgmt.not-ready.management-profit-share-not-calculated` | Nothing is allocated | Waits for the calculation |
+| How the Management Team's share is set is needed and is tabled | `mgmt.undecided.management-profit-share-not-set` (exists; raised by profit participation rule-setting, passed on) | Open | Stops and raises the open question |
+| The team does not reach consensus on the allocation | `mgmt.declined.consensus-not-reached` (exists) | Nothing is put to the board | Keeps working on it; for a deadlock, Business Support's coaching, then the CEO or the CTO. Open: whether a deadlock on the members' own profit share can go to the CEO or the CTO, who are members |
+| A member's personal stake in the allocation is raised | `mgmt.undecided.personal-stake-in-decision` (exists) | Open | Stops and raises the open question with Governance (open question 4) |
+| The allocation is to be put to the board and no route is modelled | `mgmt.undecided.profit-share-allocation-route-to-board` | Open; the allocation does not stand meanwhile (guarantee 2) | Stops and raises the open question (open question 2) |
+| The board has not yet decided | `mgmt.not-ready.board-decision-not-given` (exists; raised by board reporting, passed on) | Guarantee 2 | Waits for the board's decision |
+| The board does not approve | `mgmt.declined.board-approval-not-given` (exists; passed on) | Guarantee 2. Open: what the team may then do | Open (open question 6) |
+| A payout or an application is asked for and the board has not approved the allocation | `mgmt.not-ready.profit-share-allocation-not-approved-by-board` | Nothing is passed to Payroll & benefits or applied | Takes the allocation to the board |
+| Approved bonuses are to be passed to Payroll & benefits and no agreed message carries them | `mgmt.undecided.profit-share-allocation-route-to-payroll` | Open | Stops and raises the open question (open question 3) |
+| An approved part is allocated to a use other than payments to members and no path carries it out | `mgmt.undecided.profit-share-use-other-than-payments` | Guarantee 3 holds: the use is not refused. How it is carried out is open | Stops and raises the open question (open question 5) |
+| An AI agent is to decide or record the allocation or the board's decision | `mgmt.not-permitted.profit-share-allocation-by-ai-agent` | Nothing is decided or recorded | The members act themselves |
+| Another team's share is put forward to be allocated here | `mgmt.not-permitted.another-teams-profit-share` | Nothing is allocated | The share's own team allocates it |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/profit-sharing-follows-team-membership` (point 3): guarantees 3 and 6.
+- "With the board's approval" (Management domain map, Team budget & profit-share allocation row; no catalog rule for the allocation itself): guarantees 1 and 2 and the board errors.
+- `mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support`: precondition 1 (the share is calculated by Business Support under rules set in Accounting & financial reporting).
+- `pt:catalog/invariant/consensus-not-voting`, through `mgmt:catalog/contract/common-consensus-decision-making`: precondition 2.
+- `mgmt:catalog/policy/published-roles-and-base-pay` (point 6): the second half of guarantee 4.
+- `mgmt:catalog/policy/tax-withholding-on-a-bonus` and `mgmt:catalog/policy/bonus-and-the-regular-rate-of-pay` (external constraints; US federal, and Canada federal for withholding): bind the payout in Payroll & benefits, not this decision; no guarantee here states them.
+
+Guarantee 5 rests on the graph's mode and mode reason, which are candidates.
+
+## Related capabilities
+
+Edges to capabilities of `mgmt:journey/profit-share-bonus-payout` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Profit-share allocation | requires | Profit participation calculation (`bss:capability/profit-participation-calculation`) | Precondition 1 holds only because the calculation produced the team's share (stage 1; graph, "calculation of the team's profit participation under Management's rules") |
+| Profit-share allocation | precedes | Bonus payout (`mgmt:capability/bonus-payout`) | Stage 2 before stage 3. Order only: how the approved allocation reaches payroll is not modelled, and the payout's contract covers a Product Team's allocations only |
+
+Not reported: an edge to profit participation rule-setting (`mgmt:capability/profit-participation-rule-setting`, stage 1): the rules reach this capability only through the calculation. Edges to the other teams' profit-share allocations in the same stage: each team allocates its own share and no source orders or joins them. Board reporting is not a capability of this journey; the journey's stage names the board member's role without it.
+
+## Links
+
+- Capability entry: [`../capabilities/profit-share-allocation.md`](../capabilities/profit-share-allocation.md)
+- Specification: [`../specifications/profit-share-allocation.feature`](../specifications/profit-share-allocation.feature)
+- Rules: [`../policies/profit-sharing-follows-team-membership.md`](../policies/profit-sharing-follows-team-membership.md), [`../policies/profit-participation-rules-set-by-management-applied-by-business-support.md`](../policies/profit-participation-rules-set-by-management-applied-by-business-support.md), [`../policies/published-roles-and-base-pay.md`](../policies/published-roles-and-base-pay.md)
+- Decisions: Management domain map, Decisions from review: "Is the Management Team included in corporate profit sharing?"; "What may the Management Team's profit share be used for?"; "The Management Team sets the profit rules it is paid under. Is there a check?"; "How can team members earn more than base pay?"
+- Cross-domain contracts it relies on: none exists, and none was written. No context-map row links Team budget & profit-share allocation with Payroll & benefits, with Accounting & financial reporting or with Business Support's Product economics & profit participation; the row with the board names capital spending only.
+
+## Open questions
+
+1. How the calculated share reaches this subdomain: the context map returns calculated allocations to Accounting & financial reporting, and no row carries the Management Team's share on to Team budget & profit-share allocation.
+2. How the allocation is put to the board and how its decision comes back (entry, open question 2). Until decided, input 4 and output 1 have no route.
+3. How approved bonuses reach Payroll & benefits, and whether bonus payout covers the Management Team's allocations (entry, open question 3).
+4. How the conflict-of-interest rule applies when every member has a stake (entry, open question 4).
+5. The path for uses other than payments to members (entry, open question 5).
+6. What the team may do after the board declines (entry, open question 6).
+7. How the share is set and who agrees it (Management domain map, open question 5): precondition 1 assumes a share exists to be calculated.
+8. Whether the decision "The board approves" (recorded as the check on the profit rules) and the domain-map wording "with the board's approval" (of the allocation) are one approval or two.

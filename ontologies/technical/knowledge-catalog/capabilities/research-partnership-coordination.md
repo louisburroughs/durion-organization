@@ -1,0 +1,113 @@
+---
+id: tech:catalog/capability/research-partnership-coordination
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/research-partnership-coordination]
+sources:
+  - ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation; Technology research & experiments; the rule "Practices and tooling, not execution"; scope decision "Production operations")
+  - ontologies/technical/domain-models/context-map.md (External parties, "Universities & research community"; design principles; subdomain link "promising results")
+  - ontologies/technical/domain-models/journey-map.md (Running a research partnership; Bringing graduate hires into the Technical Team)
+  - ontologies/technical/domain-models/role-map.md
+  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, role and journeys; none agreed)
+  - ontologies/business-support/domain-models/domain-map.md (Contract support; scope decision "Contract signature")
+  - ontologies/management/domain-models/domain-map.md (Strategy; Decisions from review, running a strategic partner is out of scope for now)
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - tech:catalog/capability/graduate-intake
+---
+
+# Research partnership coordination
+
+Working with universities and the research community on shared research questions and experiments. It keeps the working relationship; it makes no agreement with a partner and runs nothing in production.
+
+## Where it sits
+
+Subdomain **Technology research & experiments**, in the Technical Team's **Experimentation & Innovation** domain. The subdomain says where the responsibility sits; it does not act.
+
+One context-map row carries it: Technical context map, External parties, "Universities & research community | Technology research & experiments | research partnerships | Two-way". External parties always connect through an anti-corruption layer (context-map design rules; Technical context map, section 3): what a partner brings is translated into Durion's own terms at the edge.
+
+A second external-party row, "Universities & research community | Onboarding & capability assessment | graduate hires | Into the Technical Team", belongs to [Graduate intake](graduate-intake.md), not to this capability. It runs into the Technical Team only.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Technology researcher (`tech:role/technology-researcher`).
+- **Contributing:** none recorded in the graph.
+- **In `tech:journey/research-partnership`,** stages 1 and 5: the Technology researcher.
+- **In `tech:journey/graduate-intake`,** stage 4, "Feedback to the university or research partner": the Technology researcher. No Talent Development role is named in that stage (Open questions 1).
+
+## How it is done
+
+Candidate, from the graph: mode **human-only**, secondary mode AI-assisted; provider **in-house**. Reason given there: "Relationships with universities and researchers rest on trust between people; AI only helps prepare material and follow-ups."
+
+## Starts when
+
+- A research question would benefit from an outside research partner, or a partner approaches Durion (`tech:journey/research-partnership`, trigger; a candidate journey).
+- In `tech:journey/graduate-intake`, stage 4, after graduate hires have entered onboarding, the journey uses this capability for "Feedback to the university or research partner". Whether anything starts there is undecided (Open questions 1).
+
+## Ends when
+
+The joint research is completed, its results recorded and the partnership closed or renewed (`tech:journey/research-partnership`, outcome; a candidate journey). Promising results pass to Generalization & validation (Technical context map, subdomain link "promising results"; the journey "leads to" generalizing and validating an innovation).
+
+What closes or renews a partnership is not recorded (Open questions 6).
+
+## Exceptions
+
+Settled by a domain map or a catalog rule:
+
+- **Coordination makes no agreement.** Drafting and negotiating partner contracts sits in Contract support (Business Support domain map); contracts within delegated limits are signed under that authority and those above go to the Management Team for signature (Business Support domain map, scope decision "Contract signature"). Coordination drafts, negotiates and signs nothing.
+- **Nothing is run in production.** The Technical Team runs nothing in production; it runs only its own tools-development sandboxes (Technical domain map, purpose and scope decision "Production operations"; [Tools-development sandboxes are non-production](../policies/tools-development-sandboxes-are-non-production.md), draft).
+- **What a partner brings is translated at the edge.** A partner's own vocabulary and model do not enter Durion's reusable assets as they are (Technical context map, section 3 and design principle 3).
+
+Not settled; each is an open question:
+
+- A university or research partner is to be told how graduates it was the source of have fared, or asks (Open questions 1).
+- Something is to be shared with a partner, or a joint experiment is to start, and no research agreement exists; ownership of results and intellectual property, data sharing and signature authority are not defined (Open questions 3).
+- The partnership may count as a strategic partnership needing the Management Team's agreement (Open questions 2).
+- Shared results are to be published (Open questions 5).
+- A partner withdraws before the joint research is completed (Open questions 6).
+- The other party is not a university or a member of the research community: a vendor or an open-source community connects through other rows of the context map ("tools to evaluate", "components, licences"). What makes a party part of "the research community" is not defined (Open questions 7).
+
+## Rules it depends on
+
+- [Tools-development sandboxes are non-production](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft). Its point 1 restates the team-wide rule that the Technical Team runs nothing in production; no team-wide catalog entry exists for that rule. Whether joint experiments with a research partner run in the Technical Team's sandboxes on the same terms as the team's own work is listed there as not settled.
+- [The retention schedule and legal holds reach everything Durion holds](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support Team, draft): the records of a partnership are records the team keeps itself.
+- "External parties always connect through an anti-corruption layer" (context-map design rules; Technical context map, section 3). Recorded; no catalog entry.
+- "Contract signature: delegated authority within limits; above the limits, Management Team signature" (Business Support domain map, scope decisions). Recorded; no catalog entry. The delegated signature limits are not yet defined (known gap).
+- "Demonstrate, don't police" and "Practices and tooling, not execution" (Technical domain map, purpose). Recorded; no catalog entry.
+
+No rule was written for this capability: no domain map, decision or operating-model line states one. The operating model does not mention universities, research partners or graduates.
+
+## Used by
+
+- `tech:journey/research-partnership`, "Running a research partnership", stage 1, Identification of the partner and question, and stage 5, Recording of shared results (not taken through phase 5 yet).
+- `tech:journey/graduate-intake`, "Bringing graduate hires into the Technical Team", stage 4, Feedback to the university or research partner. The stage carries a gap: "No capability covers telling graduate sources how their graduates fared; whether to do so, and what may be shared without personal data, is undecided." The specification and contract are written for the capability as the graph describes it; they promise nothing for this stage.
+
+## Specification
+
+[`../specifications/research-partnership-coordination.feature`](../specifications/research-partnership-coordination.feature)
+
+## Contract
+
+[`../contracts/research-partnership-coordination.md`](../contracts/research-partnership-coordination.md) (draft). No cross-domain contract was written for the external-party row "research partnerships": everything the row carries is open (Open questions 3 and 8).
+
+## Personal data
+
+A partnership is with an organisation, but the working relationship is between people: who at a partner Durion works with is a fact about an identifiable person. It is held where the work sits, in Technology research & experiments, and never in this repository. How a named graduate has fared is a fact about an identifiable employee held in Talent Development; nothing recorded lets it cross to this capability or to a partner (Open questions 1).
+
+No law is stated here. Which rules bear on what an employer may tell a university or research body about a named graduate, on the ownership of results of joint research with a university, and on sharing technical material or data with a research partner (US federal law first, then the states involved, which are not listed; Canada differs federally and by province; a partner outside the US and Canada would change the answer again) has no source in the RAG.
+
+## Open questions
+
+1. **Feedback to a university or research partner about graduates.** `tech:journey/graduate-intake`, stage 4, uses this capability and at the same time records that no capability covers it. The capability's description is about shared research questions and experiments, not about people. Undecided: whether feedback is given at all; whether it belongs here (the relationship with the partner) or in Talent Development (the facts about the graduates); and what may be shared without personal data. No context-map row carries anything about graduates from Onboarding & capability assessment to this subdomain, and the "graduate hires" row runs into the Technical Team only. Needs agreement from `tech-talent-development`.
+2. **Strategic partnership.** Whether a research partnership counts as a strategic partnership needing Management Team agreement is not decided (gap, `tech:journey/research-partnership`, stage 2). The Management domain map puts strategic partners in Strategy and records that running a strategic partner once a partnership is agreed is out of scope for now. Needs agreement from `mgmt-strategy-governance`.
+3. **The research agreement.** Ownership of results and intellectual property, data sharing and signature authority are not defined (gap, `tech:journey/research-partnership`, stage 3). Whether an agreement must exist before anything is shared or a joint experiment starts, and whether every partnership needs one, is not recorded. No context-map row links the Technical Team to Contract support.
+4. **Joint experiments in the sandboxes.** Whether a partner's people may work in the Technical Team's sandboxes, and on what terms, is not settled (sandbox policy, "Not settled by this rule"); access for a person and the data rules for a sandbox are open in Sandbox provisioning too.
+5. **Publication of shared results** and their review are not covered (gap, `tech:journey/research-partnership`, stage 5).
+6. **Closing, renewing and a partner's withdrawal.** The journey's outcome says "closed or renewed"; nothing says who decides, or what happens to work in hand when a partner withdraws.
+7. **What "the research community" includes,** and where a body that is both a vendor and a research body connects.
+8. **What a partnership record holds,** where it is kept and for how long (the retention schedule reaches it; its periods are not stated here).
+9. **Money.** Whether a partnership may involve payment either way (sponsored research, grants), and through which budget, is not recorded anywhere. Needs agreement from `tech-team-management` and `mgmt-finance-investor-relations` if it arises.
+10. **How the capability relates to Research agenda setting** in stage 1 of the partnership journey: which comes first, the question or the partner, is not recorded. Both sit in one subdomain and have the same accountable role.
+11. **Role question, parked:** who holds the Technology researcher role is a role question for the Management domain map's open questions.

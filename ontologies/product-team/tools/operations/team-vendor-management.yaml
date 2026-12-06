@@ -1,0 +1,233 @@
+# Tool design for the capability "Team vendor management". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/team-vendor-management, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here signs a contract, pays a vendor or decides
+# a renewal. "Team vendor record" is a proposed name.
+
+id: "pt:tools/operations/team-vendor-management"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/team-vendor-management"
+contract: "pt:catalog/contract/team-vendor-management"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team vendor and contract record."
+
+operations:
+  - id: "pt:operation/team-vendor-management/propose-vendor-record-entry"
+    purpose: "Draft the entry for a provider and its signed contract in the team vendor record."
+    kind: command
+    when_to_use: >-
+      Use it when a contract with an outside service provider has been signed
+      and is to be filed. The draft is not the record until it is approved.
+    when_not_to_use: >-
+      Do not use it for a contract that is not signed, for a customer contract
+      or for a vendor every product depends on (Procurement holds those).
+    inputs:
+      - fact: "That a contract with an outside service provider has been signed, and the contract"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "No context-map row carries the signed contract to this subdomain (contract open question 2). Personal data only where the provider, its signatory or its contact is a person."
+      - fact: "The provider, its contract and the dates that matter for it, as drafted for the record"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "The drafted entry, awaiting approval"
+        to: "pt:role/team-purchasing-coordinator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2, 3, 6]
+    errors:
+      - "pt.not-ready.vendor-contract-not-signed"
+      - "pt.not-permitted.shared-vendor-stays-with-procurement"
+      - "pt.undecided.signed-vendor-contract-handover-not-agreed"
+    permission: "pt:permission/team-vendor-management/propose-vendor-record-entry"
+    callers:
+      roles:
+        - "pt:role/team-purchasing-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/team-purchasing-coordinator"
+      moment: before_effect
+      what_is_approved: "The drafted entry for the provider and its signed contract, before it is in the team vendor record."
+    open: true
+    open_note: "Contract open questions 2 and 6: how the signed contract reaches this subdomain, and where the signed copy is kept."
+
+  - id: "pt:operation/team-vendor-management/approve-vendor-record-entry"
+    purpose: "Approve the drafted entry so that the signed contract is recorded and the provider is a team vendor."
+    kind: command
+    when_to_use: >-
+      Use it when the accountable role has checked the drafted entry against
+      the signed contract.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves the entry only: it signs
+      nothing, renews nothing and commits no spend.
+    inputs:
+      - fact: "The drafted entry"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "That the accountable role approves the drafted entry"
+        from: "pt:role/team-purchasing-coordinator"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The team vendor record entry: that the provider is a team vendor, with its signed contract"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 4]
+    errors:
+      - "pt.not-found.team-vendor-not-found"
+      - "pt.not-ready.vendor-contract-not-signed"
+    permission: "pt:permission/team-vendor-management/approve-vendor-record-entry"
+    callers:
+      roles:
+        - "pt:role/team-purchasing-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/team-purchasing-coordinator"
+      moment: before_effect
+      what_is_approved: "The drafted entry for the provider and its signed contract, before it is in the team vendor record."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/team-vendor-management/decline-vendor-record-entry"
+    purpose: "Decline the drafted entry so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when the drafted entry does not match the signed contract or the
+      provider is not the team's own vendor.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not end a vendor relationship or a
+      contract.
+    inputs:
+      - fact: "The drafted entry"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "That the accountable role declines the drafted entry"
+        from: "pt:role/team-purchasing-coordinator"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the draft does not stand; the record is unchanged"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "pt.declined.vendor-record-entry-not-accepted"
+      - "pt.not-found.team-vendor-not-found"
+    permission: "pt:permission/team-vendor-management/decline-vendor-record-entry"
+    callers:
+      roles:
+        - "pt:role/team-purchasing-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/team-purchasing-coordinator"
+      moment: before_effect
+      what_is_approved: "That the drafted entry is declined and does not stand."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/team-vendor-management/list-team-vendors"
+    purpose: "List the team's vendors and the signed contracts with them."
+    kind: query
+    when_to_use: >-
+      Use it to find a signed vendor contract, to prepare a review or a
+      renewal, or to inventory the team's vendor contracts.
+    when_not_to_use: >-
+      It changes nothing. A drafted entry that is not approved is not returned
+      as the record. It does not list vendors every product depends on.
+    inputs:
+      - fact: "The team asked about, and optionally the vendor"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Which vendors the team has and the contracts with them"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: true
+    preconditions: []
+    guarantees: [1, 2, 3]
+    errors:
+      - "pt.not-found.team-vendor-not-found"
+      - "pt.not-ready.vendor-record-entry-not-approved"
+      - "pt.undecided.signed-vendor-contract-handover-not-agreed"
+      - "pt.undecided.vendor-renewal-decision-route"
+    permission: "pt:permission/team-vendor-management/list-team-vendors"
+    callers:
+      roles:
+        - "pt:role/team-purchasing-coordinator"
+        - "pt:role/team-finance-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 3: who outside the team may read the record is not agreed, so only Product Team roles are callers."
+
+  - id: "pt:operation/team-vendor-management/dispose-vendor-records"
+    purpose: "Dispose of vendor and purchase records whose retention period has passed and that no legal hold covers."
+    kind: command
+    when_to_use: >-
+      Use it when the retention schedule says the records of an ended vendor
+      relationship need no longer be kept.
+    when_not_to_use: >-
+      Never while a legal hold covers the records, and never on an assumed
+      period: the schedule sets none for vendor records yet.
+    inputs:
+      - fact: "The retention and legal-hold rules for vendor and purchase records"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+        note: "No context-map row carries them; the period is not recorded (contract open question 5)."
+    outputs:
+      - fact: "That the records were disposed of, or kept"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [5]
+    errors:
+      - "pt.declined.vendor-records-under-legal-hold"
+      - "pt.undecided.vendor-record-retention-period"
+    permission: "pt:permission/team-vendor-management/dispose-vendor-records"
+    callers:
+      roles:
+        - "pt:role/team-purchasing-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/team-purchasing-coordinator"
+      moment: before_effect
+      what_is_approved: "That the named vendor and purchase records are disposed of."
+    open: true
+    open_note: "Contract open question 5: no retention period is recorded for vendor and purchase records."
+
+events: []
+
+open_questions:
+  - "No event is written: this capability exposes nothing over a context-map row, and no cross-domain contract carries the signed vendor contract in (contract open question 2)."
+  - "Performance review and renewal have no operations: who decides a renewal, a renegotiation or an exit is for the steward (contract open question 1)."
+  - "The personal-data flags are set true wherever a vendor, its contact or its signatory may be a person; Data Management & Security has not reviewed them."

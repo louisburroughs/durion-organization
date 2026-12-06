@@ -1,0 +1,103 @@
+---
+id: bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: bss:subdomain/sourcing-purchasing
+  to: pt:subdomain/purchasing-outside-services
+  carries: "sourcing and vendor advice"
+  maps:
+    - ontologies/business-support/domain-models/context-map.md
+    - ontologies/product-team/domain-models/context-map.md
+graph_nodes:
+  - bss:subdomain/sourcing-purchasing
+  - pt:subdomain/purchasing-outside-services
+sources:
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/knowledge-graph/graph.yaml
+  - bss:catalog/capability/budget-and-limit-guidance
+  - bss:catalog/specification/budget-and-limit-guidance
+  - bss:catalog/contract/budget-and-limit-guidance
+  - bss:catalog/policy/procurement-advice-is-advisory
+---
+
+# Sourcing & purchasing advice to Purchasing & outside services, sourcing and vendor advice: cross-domain contract
+
+Promises a Product Team that asks for it advice on what to buy and how, handed over for the team to decide; the team places its own orders. Written for the journey *Setting the team's operating budget*, so it covers budget and limit guidance only; the rest of what crosses the link (sourcing options, quote comparison, vendor advice) is outside this slice and marked Open.
+
+## Context-map link realized
+
+- Business Support context map, section 4, Product Teams: "Sourcing & purchasing advice | sourcing and vendor advice | Out to the team" (`ontologies/business-support/domain-models/context-map.md`).
+- Product Team context map, Business Support Team: "Purchasing & outside services | sourcing and vendor advice | Into the Product Team" (`ontologies/product-team/domain-models/context-map.md`).
+
+The two maps agree. Both show one direction, out to the team; neither shows the team's request or what it hands over to get the advice (Open question 1).
+
+## Owner
+
+Sourcing & purchasing advice (Business Support Team, Procurement Advisory) owns the advice. Purchasing & outside services (Product Team, Finance) is its customer. (A subdomain says where the responsibility lives; the accountable role is a separate question.) The purchase, the order and the vendor relationship are the team's (domain map, Procurement Advisory).
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| Budget and limit guidance | How the team's planned buying fits within its budget and within the published outside-buying limits; when it does not fit the budget, a pointer to Financial Advisory's alternatives | no | When the team has asked and stated its planned buying (capability contract, preconditions 1 and 2) |
+| Sourcing options, quote comparison and other sourcing advice | Open: their capabilities have no catalog entry yet | Open | Open |
+| Vendor advice | Open: the row names it, and it sits in Vendor management advice, a different subdomain from the one on this row (Open question 2) | Open | Open |
+
+## Required
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+| A request for the advice | That the team wants it | no | Only when the team wants the advice; nothing requires a team to ask |
+| The team's planned buying | What the team plans to buy from outside and what it expects it to cost | no. Whether a planned purchase can name an outside provider who is one person is not recorded (Open question 4) | For budget and limit guidance |
+| The team's budget | Open: it is recorded as arriving from Pricing, budgeting & expense advisory over the row "team budgets"; meanwhile the team states it itself | no (subject to that contract's open question 4) | Open |
+
+## Permitted interactions
+
+This is a **service** the team requests. It is never a routine approval gate: "Advice and guidance only. Product Teams place their own orders and manage their own vendors within their limits." (Business Support domain map, Scope decisions, "Procurement").
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| Purchasing & outside services (Product Team) | Ask for the advice, or not; decide what to buy; place its own orders and manage its own vendors within its limits, whatever the advice says | Go beyond the limits the Management Team sets on the strength of the advice |
+| Sourcing & purchasing advice | Give advice and guidance; state the outside-buying limits as the service catalog publishes them; point to Financial Advisory's alternatives when the buying does not fit the budget | Place an order, pay, or choose a vendor for the team; approve or refuse a purchase; set, change or waive a limit; charge the team for the advice |
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| Advice (as opposed to approval) | bss | Governs both sides |
+| Delegated limits | mgmt | "set by the Management Team and published by Business Support in the service catalog. Their values are not yet defined." The outside-buying limits are one of the three kinds |
+| Service catalog | bss | Where the limits are published |
+| Operating budget | pt | The row "team budgets" does not say whether the team's budget here is the operating budget |
+| Plan that does not fit | bss | It names a purchase |
+| Budget and limit guidance | bss | Proposed entry; not yet in the glossary (this run's notes) |
+| Planned buying | bss | Proposed name and entry; not yet in the glossary (this run's notes) |
+
+## Error behaviour
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| The team asks without stating what it plans to buy | `bss.not-ready.planned-buying-not-stated` | States the planned buying, then asks again |
+| The guidance depends on an outside-buying limit and the limits have no values | `bss.undecided.delegated-limit-values` | Raises the open question |
+| The planned buying is above a published outside-buying limit | `bss.undecided.purchase-above-outside-buying-limit` | Raises the open question; no route is recorded |
+
+## Links
+
+- Capability contracts on each side: [`budget-and-limit-guidance.md`](budget-and-limit-guidance.md). Product Team side: none yet for Purchasing & outside services.
+- Specifications: [`../specifications/budget-and-limit-guidance.feature`](../specifications/budget-and-limit-guidance.feature)
+- Rules: [`../policies/procurement-advice-is-advisory.md`](../policies/procurement-advice-is-advisory.md)
+- Decisions: Business Support domain map, Scope decisions, "Procurement", "Funding" and "Buying services from outside"; Decisions from review, "Who sets the limits for outside buying, delegated signature and team pricing?" and "Who buys, and who advises?"
+
+## Open questions
+
+1. Both maps show the link as one-way, out to the team. The team's request and its planned buying travel the other way; whether the row should be two-way, as the financial advice row is, is not recorded.
+2. The row carries "vendor advice" but names only Sourcing & purchasing advice on the Business Support side; Vendor management advice has no row of its own to a Product Team. Which subdomain owns that part of this contract is not recorded.
+3. In *Setting the team's operating budget* the guidance serves the budget, which is drafted in Team budget & P&L; this row lands in Purchasing & outside services. Whether the guidance reaches the budget only through the team's own link "spend within budget", or needs a row of its own, is not recorded. Needs agreement from `pt-finance`.
+4. Whether a planned purchase can name an individual; if so, what is required is personal data.
+5. Sourcing options, quote comparison and vendor advice cross the same link; their part of the contract waits for their capability entries.
+6. Whether the Technical Team's or Business Support's own buying is advised over a link like this one is not recorded; neither map has such a row.

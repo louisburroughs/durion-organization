@@ -1,0 +1,175 @@
+# Tool design for the capability "Central revenue collection" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/central-revenue-collection, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: attribution follows the product and subscription identifiers and nothing
+# else; a receipt that cannot be attributed is in no team's revenue.
+
+id: "mgmt:tools/operations/central-revenue-collection"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/central-revenue-collection"
+contract: "mgmt:catalog/contract/central-revenue-collection"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: the standard billing service."
+
+operations:
+  - id: "mgmt:operation/central-revenue-collection/record-collected-revenue"
+    purpose: "Record a payment collected through the standard billing service and attribute it to the team that earned it."
+    kind: command
+    when_to_use: >-
+      Use it when the billing service provider reports a customer's payment collected for a
+      product and the billing data names the product and the subscription.
+    when_not_to_use: >-
+      It does not charge a customer, stop a service or issue a refund. It never attributes a
+      receipt by assumption: with no matching identifier it stops. It changes nothing in a
+      team's prices, plans or budget.
+    inputs:
+      - fact: "The collected payment"
+        from: "external party: billing service provider"
+        personal_data: true
+        required: always
+        note: "Flagged because a customer may be an individual."
+      - fact: "The billing data"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The collected revenue of a product"
+        to: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 4, 5]
+    errors:
+      - "mgmt.not-ready.billing-data-not-supplied"
+      - "mgmt.undecided.receipt-not-attributable-to-a-team"
+      - "mgmt.undecided.revenue-by-team-content-not-defined"
+      - "mgmt.provider-unavailable.collected-payments-not-reported"
+    permission: "mgmt:permission/central-revenue-collection/record-collected-revenue"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What follows for a receipt that cannot be attributed, and whether refunds, credits, chargebacks and sales tax are taken out before attribution, are open (contract open questions 1 and 2)."
+
+  - id: "mgmt:operation/central-revenue-collection/hand-over-revenue-by-team"
+    purpose: "Pass revenue by team on to Accounting & financial reporting, to be recorded in each team's books."
+    kind: command
+    when_to_use: >-
+      Use it when collected revenue has been attributed to its team and the team has its
+      accounts in the books.
+    when_not_to_use: >-
+      It does not post to the books or close a period: recording is bookkeeping's. Do not use
+      it for a receipt that is attributed to no team.
+    inputs:
+      - fact: "The collected revenue of a product"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: false
+        required: always
+      - fact: "The team's accounts in the books"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Revenue by team"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 6]
+    errors:
+      - "mgmt.not-ready.team-accounts-not-opened"
+      - "mgmt.undecided.billing-to-finance-system-interface-not-defined"
+      - "mgmt.undecided.revenue-by-team-content-not-defined"
+    permission: "mgmt:permission/central-revenue-collection/hand-over-revenue-by-team"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How revenue passes from the billing service to the separate finance system is not covered by any capability (contract open question 3)."
+
+  - id: "mgmt:operation/central-revenue-collection/hand-over-cash-receipts"
+    purpose: "Supply the cash collected centrally to Capital planning as cash receipts."
+    kind: command
+    when_to_use: >-
+      Use it when a cash forecast is to be built or updated and the cash collected is needed.
+    when_not_to_use: >-
+      It builds no forecast and moves no cash. It is not the bank's statement of what has
+      settled.
+    inputs:
+      - fact: "The collected payment"
+        from: "external party: billing service provider"
+        personal_data: true
+        required: always
+      - fact: "The bank's receipts"
+        from: "external party: banks and lenders"
+        personal_data: false
+        required: open
+        note: "Open: whether cash receipts are supplied as collected or as settled."
+    outputs:
+      - fact: "Cash receipts"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3, 6]
+    errors:
+      - "mgmt.undecided.cash-receipts-content-not-defined"
+      - "mgmt.provider-unavailable.collected-payments-not-reported"
+    permission: "mgmt:permission/central-revenue-collection/hand-over-cash-receipts"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+        - "mgmt:role/treasurer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What cash receipts contain and how often they are supplied are open (contract open question 2)."
+
+  - id: "mgmt:operation/central-revenue-collection/read-collected-revenue"
+    purpose: "Read what has been collected and attributed for a product."
+    kind: query
+    when_to_use: >-
+      Use it when someone working in Finance & Investor Relations needs the revenue collected
+      for a product, or needs to see receipts held because they could not be attributed.
+    when_not_to_use: >-
+      It changes nothing. It is not the books and not the team's product P&L, and it returns
+      no customer's payment details.
+    inputs:
+      - fact: "The collected revenue of a product"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The collected revenue of a product"
+        to: "mgmt:role/billing-operations-specialist"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [5]
+    errors:
+      - "mgmt.not-found.collected-revenue-not-found"
+    permission: "mgmt:permission/central-revenue-collection/read-collected-revenue"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+        - "mgmt:role/financial-controller"
+        - "mgmt:role/treasurer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a Product Team role may read the revenue collected for its own product has no context-map row behind it (contract open question 4); no Product Team role is a caller."
+
+open_questions:
+  - "No event is defined: both hand-overs stay inside Finance & Investor Relations, and on the row that brings billing data in the Product Team is the emitting side."
+  - "The design keeps a person in the session although the mode is deterministic; whether the rule runs unattended is for the Technical Team's method and the steward."
+  - "The personal-data flags are set where a customer may be an individual; Data Management & Security has not reviewed them."

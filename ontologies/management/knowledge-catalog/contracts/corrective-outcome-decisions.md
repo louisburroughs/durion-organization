@@ -1,0 +1,107 @@
+---
+id: mgmt:catalog/contract/corrective-outcome-decisions
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/corrective-outcome-decisions
+graph_nodes: [mgmt:capability/corrective-outcome-decisions]
+sources:
+  - mgmt:catalog/capability/corrective-outcome-decisions
+  - mgmt:catalog/specification/corrective-outcome-decisions
+  - mgmt:catalog/invariant/only-management-ends-employment
+  - mgmt:catalog/contract/termination-decision
+  - mgmt:catalog/contract/payroll-processing
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/knowledge-graph/graph.yaml
+---
+
+# Corrective outcome decisions: capability contract
+
+Promises a person whose complaint was investigated, and the person it concerns, that the outcome is decided by a person, recorded, and never ends anyone's employment; and promises payroll that a correction of pay from an upheld wage complaint is passed on to be collected for a pay run. It does not say who decides the outcome of a complaint that is not about a Management Team member, nor which outcomes exist: neither is decided.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The investigation findings | What the investigation of the complaint found, and whether the complaint is upheld | Complaint investigation (Employment & separation); held there | yes | always |
+| Whom the complaint is about | Whether the person is a Management Team member, and whether a C-level executive | Complaint investigation (Employment & separation) | yes | always |
+| The outcome decided by the C-level executives or the board | The decision on a complaint about a Management Team member. Open: no context-map row carries it (entry, open question 6) | Chief executive officer, Chief technology officer or Board member; the list of their decisions is kept in Governance | yes | when the complaint is about a Management Team member |
+| The outcome decided by a person | The decision on any other complaint. Open: who decides (entry, open question 1) | Open; the graph's candidate is the Employee relations investigator | yes | when the complaint is not about a Management Team member |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The corrective outcome | The outcome decided on the complaint, short of termination. Open: which outcomes exist (entry, open question 2) | Employment & separation; held there | yes |
+| The correction of pay | That an employee's pay is to be corrected after an upheld wage complaint. Open: what it holds and by when it is paid (entry, open question 3) | Payroll and benefits administrator (Payroll & benefits) | yes |
+| That an outcome has been reached | A fact about the complaint, so that protection and support continue. Open: which facts pass | Well-being and safety coordinator (Organizational well-being) | yes |
+| The case referred for a termination decision | That the findings may warrant ending employment | Termination decision (Employment & separation) | yes |
+| What the people concerned and the team are told | Open (entry, open question 5) | Open | Open |
+
+## Preconditions
+
+1. The complaint has been investigated and its findings are recorded (`mgmt:capability/complaint-investigation`; "The outcome of an investigated complaint is decided by a person and recorded").
+2. Where the complaint is about a Management Team member: the outcome has been decided by the C-level executives for a member below C-level, or by the board for a C-level executive (Management domain map, Decisions from review; the two scenarios on Management Team members).
+3. Where a correction of pay is passed on: the wage complaint is upheld and an outcome is recorded ("An upheld wage complaint leads to a correction of pay in a pay run").
+
+## Guarantees
+
+1. The outcome is decided by a person and never by an AI agent, and it is recorded in Employment & separation ("The outcome of an investigated complaint is decided by a person and recorded"; graph mode, human-only).
+2. No outcome here ends employment. Where the findings may warrant it, the case is referred for a termination decision and nothing else changes the person's employment ("An outcome short of termination never ends employment"; invariant).
+3. Where a wage complaint is upheld, the correction of pay is passed to Payroll & benefits to be collected for a pay run. This capability calculates no pay and pays nothing ("An upheld wage complaint leads to a correction of pay in a pay run").
+4. For a complaint about a Management Team member, the outcome recorded and applied is the one the C-level executives decided for a member below C-level, or the board decided for a C-level executive. The Employee relations investigator does not decide it (the two scenarios on Management Team members; Decisions from review).
+5. Organizational well-being is told that an outcome has been reached, so that protection and support for the person who raised the complaint continue ("The outcome of an investigated complaint is decided by a person and recorded"; graph edge "continued protection and support after the outcome").
+6. The findings and the outcome are not passed to a team or to another domain on this contract (entry, Rules it depends on: "Personal data stays inside this domain"; no scenario; the route to the executives and the board is open).
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| No investigation findings are recorded for the complaint | `mgmt.not-ready.complaint-not-investigated` | No outcome is recorded | Has the complaint investigated (complaint investigation) |
+| The outcome asked for would end the person's employment | `mgmt.not-permitted.outcome-would-end-employment` | The person remains an employee; no outcome is recorded (guarantee 2) | Refers the case for a termination decision |
+| An outcome is recorded for a complaint about a Management Team member as decided by anyone other than the C-level executives or the board | `mgmt.not-permitted.management-member-outcome-decided-elsewhere` | No outcome is recorded (guarantee 4) | Puts the findings to the C-level executives, or to the board for a C-level executive |
+| The complaint is about a Management Team member and the executives' or the board's decision is not yet made | `mgmt.not-ready.executive-or-board-outcome-not-decided` | No outcome is recorded or applied | Waits for the decision. Open: how the findings reach them (entry, open question 6) |
+| Who decides the outcome of a complaint that is not about a Management Team member is asked | `mgmt.undecided.corrective-outcome-decider` | The outcome is recorded as decided by the person named; nobody is confirmed as the decider by this contract | Stops and raises the open question (entry, open question 1) |
+| Which outcomes may be decided, or on what grounds, is asked | `mgmt.undecided.corrective-outcomes-not-defined` | No list of outcomes is assumed | Stops and raises the open question (entry, open question 2) |
+| What a correction of pay holds, how it is calculated or by when it is paid is asked | `mgmt.undecided.pay-correction-content-and-timing` | The correction is passed on as decided; no amount, method or date is assumed | Stops and raises the open question (entry, open question 3) |
+| A correction of pay is asked to be passed on and the wage complaint is not upheld, or no outcome is recorded | `mgmt.not-found.corrective-outcome-not-recorded` | Nothing is passed to Payroll & benefits | Has the outcome decided and recorded first |
+| What the person who complained, the person complained about or the team is told is asked | `mgmt.undecided.outcome-notice-to-people-concerned` | Nothing is passed to a team (guarantee 6) | Stops and raises the open question (entry, open question 5) |
+| The person who would decide the outcome is named in the complaint, or decided the pay complained about | `mgmt.undecided.outcome-decider-named-in-complaint` | No outcome is recorded by that person on this contract | Stops and raises the open question (entry, open question 8) |
+
+## Rules enforced
+
+- `mgmt:catalog/invariant/only-management-ends-employment`: guarantee 2 and the second error row.
+- The decision on employee relations (Management domain map, Decisions from review; no catalog rule): the outcome is decided and recorded in Employment & separation (guarantee 1) and protection continues in Organizational well-being (guarantee 5).
+- The decisions on the outcome of a complaint about a Management Team member (Decisions from review; no catalog rule): precondition 2 and guarantee 4.
+- "Personal data stays inside this domain" (Management domain map; no catalog entry): guarantee 6.
+
+## Related capabilities
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Corrective outcome decisions | precedes | Payroll processing (`mgmt:capability/payroll-processing`) | Guarantee 3: the correction of pay is collected before pay is calculated (`mgmt:journey/payroll-run`, stages 2 and 3; `mgmt:journey/wage-complaint`, stage 5). Order only: payroll processing's contract has no input for a correction yet |
+| Corrective outcome decisions | parallel_with | Pay and reward decisions (`mgmt:capability/pay-and-reward-decisions`) | Both are in stage 2 of `mgmt:journey/payroll-run`; no source orders them |
+| Corrective outcome decisions | parallel_with | Bonus payout (`mgmt:capability/bonus-payout`) | Same stage; no source orders them |
+| Corrective outcome decisions | requires | Complaint investigation (`mgmt:capability/complaint-investigation`) | Precondition 1. Not a capability of this journey |
+| Corrective outcome decisions | triggers | Termination decision (`mgmt:capability/termination-decision`) | Guarantee 2: a case that may warrant ending employment is referred (`mgmt:journey/termination`, stage 1). Not a capability of this journey |
+
+## Links
+
+- Capability entry: [`../capabilities/corrective-outcome-decisions.md`](../capabilities/corrective-outcome-decisions.md)
+- Specification: [`../specifications/corrective-outcome-decisions.feature`](../specifications/corrective-outcome-decisions.feature)
+- Rules: [`../invariants/only-management-ends-employment.md`](../invariants/only-management-ends-employment.md)
+- Decisions: Management domain map, Decisions from review: "Who owns employee relations ...?", "Who decides the outcome of a complaint about a Management Team member?", "How do the executives fit a Management Team that decides by consensus?", "Can a Management Team member's complaint be investigated from inside?"
+- Cross-domain contracts it relies on: none exists. The context-map rows "Code of conduct" and "Complaints about Management Team members, for investigation" (Governance to Employment & separation) have no cross-domain contract, and Governance owns what they expose. No context-map row carries investigation findings to the executives or the board, or their decision back.
+
+## Open questions
+
+1. Who decides (entry, open question 1). Guarantee 1 says a person decides and does not say which role.
+2. The input "The outcome decided by the C-level executives or the board" crosses from Strategy & Governance with no context-map row; so does the hand-over of findings to them. Reported, not invented.
+3. Whether this capability applies an outcome the board decided about a C-level executive, whose complaint an external investigator investigated (entry, open question 6). Guarantee 4 records it; nothing says who applies it.
+4. Payroll processing's contract covers only the set-up of a new employee, so it has no input for a correction of pay; the `precedes` edge is reported from this side only.
+5. Guarantee 5 passes "that an outcome has been reached" to Organizational well-being; which facts that holds is open, and complainant protection and support has no contract yet.
+6. The termination decision contract takes "Investigation findings" from the Employee relations investigator for a conduct-based case; whether the referral here is that input is not stated.

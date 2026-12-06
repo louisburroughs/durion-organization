@@ -1,0 +1,140 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/regulator-relationship-management.
+id: "mgmt:tools/operations/regulator-relationship-management"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/regulator-relationship-management"
+contract: "mgmt:catalog/contract/regulator-relationship-management"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a compliance obligations and filings application."
+
+operations:
+  - id: "mgmt:operation/regulator-relationship-management/record-dealing"
+    purpose: "Take the record of a filing, an inspection or an inquiry into the history of dealings with that regulator or agency."
+    kind: command
+    when_to_use: >-
+      Use it when a capability that had a dealing with a regulator or government agency passes
+      its record on: a filing submitted, an inspection closed, an inquiry answered or closed.
+      A regulator not yet recorded is added with its first dealing.
+    when_not_to_use: >-
+      Do not use it to file, host, answer or send anything to a regulator. It records nothing
+      that no capability passed on, and it keeps no contact person's details until that is
+      decided.
+    inputs:
+      - fact: "The record of a filing, a notice or an inspection"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: conditional
+        note: "When such a dealing took place."
+      - fact: "The record of an inquiry"
+        from: "mgmt:subdomain/compliance"
+        personal_data: true
+        required: conditional
+        note: "When such a dealing took place. Flagged: no more about a person than that record holds."
+      - fact: "Dealings had outside Compliance"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: no context-map row carries them (contract open question 2)."
+    outputs:
+      - fact: "The history of dealings with a regulator"
+        to: "mgmt:subdomain/compliance"
+        personal_data: true
+      - fact: "Entries awaiting review"
+        to: "mgmt:role/compliance-officer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "mgmt.not-ready.regulator-dealing-source-not-stated"
+      - "mgmt.declined.regulator-dealing-not-conducted-here"
+      - "mgmt.undecided.regulator-dealings-link-not-agreed"
+      - "mgmt.undecided.delivery-to-regulator-from-history"
+      - "mgmt.undecided.regulator-contact-details-kept"
+    permission: "mgmt:permission/regulator-relationship-management/record-dealing"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+        - "mgmt:role/trade-compliance-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/compliance-officer"
+      moment: after_effect
+      what_is_approved: "Afterwards, that what was recorded stands as the dealing that took place with that regulator."
+    open: true
+    open_note: "What the review tests and the limits the AI works within are open, and so is how dealings had outside Compliance arrive (contract open questions 2 and 3)."
+
+  - id: "mgmt:operation/regulator-relationship-management/read-regulator-history"
+    purpose: "Read which regulators and agencies the corporation deals with and the history of dealings with one of them."
+    kind: query
+    when_to_use: >-
+      Use it in Compliance to see earlier dealings with a regulator, for example when an
+      obligation is identified or a new notice arrives.
+    when_not_to_use: >-
+      An absent regulator is not a statement that the corporation has no dealings with it:
+      dealings had outside Compliance may not be recorded. It returns no filing or response.
+    inputs:
+      - fact: "Which regulator or agency is asked about"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The regulators and agencies the corporation deals with"
+        to: "mgmt:subdomain/compliance"
+        personal_data: false
+      - fact: "The history of dealings with a regulator"
+        to: "mgmt:subdomain/compliance"
+        personal_data: true
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "mgmt.not-found.regulator-not-recorded"
+    permission: "mgmt:permission/regulator-relationship-management/read-regulator-history"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+        - "mgmt:role/trade-compliance-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Who else may read the history is not recorded (contract open question 5)."
+
+  - id: "mgmt:operation/regulator-relationship-management/list-entries-awaiting-review"
+    purpose: "List what was recorded in the history and has not yet been reviewed by the Compliance officer."
+    kind: query
+    when_to_use: >-
+      Use it when the Compliance officer reviews the history afterwards.
+    when_not_to_use: >-
+      It changes nothing.
+    inputs: []
+    outputs:
+      - fact: "Entries awaiting review"
+        to: "mgmt:role/compliance-officer"
+        personal_data: false
+    preconditions: []
+    guarantees: [3]
+    errors:
+      - "mgmt.undecided.regulator-history-review-not-defined"
+    permission: "mgmt:permission/regulator-relationship-management/list-entries-awaiting-review"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No operation delivers anything to a regulator; whether the capability does so in emergency communications or breach notification is open (contract open question 1)."
+  - "No operation records a contact person's details: what may be kept is open (contract open question 4)."
+  - "The review afterwards is the approval block of record-dealing (after effect); no separate operation records it, and what the review tests is open (contract open question 3)."
+  - "No event is defined: in this journey every dealing recorded comes from a capability in the same subdomain."
+  - "A record passed on by another capability is an input fact, not a command with an approval."

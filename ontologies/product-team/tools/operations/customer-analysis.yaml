@@ -1,0 +1,116 @@
+# Tool design for the capability "Customer analysis". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/customer-analysis, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: findings come only from prepared data, are about the customer
+# base and decide nothing.
+
+id: "pt:tools/operations/customer-analysis"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/customer-analysis"
+contract: "pt:catalog/contract/customer-analysis"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product research repository."
+
+operations:
+  - id: "pt:operation/customer-analysis/record-customer-findings"
+    purpose: "Analyse the customer base from prepared data and record the findings on segments, acquisition and retention."
+    kind: command
+    when_to_use: >-
+      Use it when evidence about the customer base is wanted, or on the recurring schedule, and the data has been prepared.
+    when_not_to_use: >-
+      Never use it on data that has not been prepared for analysis.
+      It decides nothing, and records nothing that names a person while the rule on that is open.
+    inputs:
+      - fact: "Prepared data about the customer base"
+        from: "pt:subdomain/business-analytics"
+        personal_data: true
+        required: always
+        note: "Open: what customer data may be used (contract open question 2)."
+      - fact: "What is to be analysed"
+        from: "pt:role/business-analyst"
+        personal_data: false
+        required: always
+      - fact: "The analytics method"
+        from: "bss:subdomain/business-analytics-methods-training"
+        personal_data: false
+        required: conditional
+        note: "When the team has adopted one."
+    outputs:
+      - fact: "Customer findings"
+        to: "pt:subdomain/business-analytics"
+        personal_data: false
+      - fact: "Customer findings"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "pt.not-ready.analytics-data-not-prepared"
+      - "pt.undecided.customer-data-use-in-analysis"
+      - "pt.undecided.analysis-findings-handover-not-agreed"
+    permission: "pt:permission/customer-analysis/record-customer-findings"
+    callers:
+      roles:
+        - "pt:role/business-analyst"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/business-analyst"
+      moment: after_effect
+      what_is_approved: "The findings recorded, reviewed afterwards."
+    open: true
+    open_note: "What customer data may be used, and whether a finding may name a person, are open (contract open question 2)."
+
+  - id: "pt:operation/customer-analysis/read-customer-findings"
+    purpose: "Read recorded findings on the customer base."
+    kind: query
+    when_to_use: >-
+      Use it as evidence for prices and plans, marketing, revenue expectations or account work.
+    when_not_to_use: >-
+      It changes nothing and gives no decision.
+      For how customers use the product, read usage insights.
+    inputs:
+      - fact: "What is to be analysed"
+        from: "pt:subdomain/business-analytics"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Customer findings"
+        to: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+      - fact: "Customer findings"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 4]
+    errors:
+      - "pt.not-found.customer-findings-not-found"
+      - "pt.declined.analysis-findings-are-not-a-decision"
+      - "pt.undecided.analysis-findings-handover-not-agreed"
+    permission: "pt:permission/customer-analysis/read-customer-findings"
+    callers:
+      roles:
+        - "pt:role/business-analyst"
+        - "pt:role/pricing-steward"
+        - "pt:role/product-marketer"
+        - "pt:role/customer-insight-steward"
+        - "pt:role/customer-success-partner"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Reading by roles of Customer Experience rests on the graph alone; no context-map row carries the findings there (contract open question 3)."
+
+open_questions:
+  - "No event is defined: no cross-domain contract carries customer findings out of Go-to-Market."
+  - "No operation delivers findings or keeps a shared record of analyses: no capability covers it (journey gap)."
+  - "The personal-data flags assume findings are about the customer base, not a named person; not reviewed by Data Management & Security."

@@ -1,0 +1,165 @@
+# Tool design for the capability "Sales tax oversight" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/sales-tax-oversight, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the check changes neither the books nor the billing service, takes nothing
+# up with the provider and files nothing; no rule of the check is recorded yet.
+
+id: "mgmt:tools/operations/sales-tax-oversight"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/sales-tax-oversight"
+contract: "mgmt:catalog/contract/sales-tax-oversight"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+
+operations:
+  - id: "mgmt:operation/sales-tax-oversight/record-sales-tax-check"
+    purpose: "Compare the billing provider's sales tax figures with the books and record whether they agree."
+    kind: command
+    when_to_use: >-
+      Use it when the provider's sales tax figures and the financial records have both been
+      supplied and the sales tax the provider handles is to be checked, as in the filing
+      cycle. It runs with no person present; the accountable role holder reviews results
+      afterwards.
+    when_not_to_use: >-
+      It changes nothing in the books or in the billing service, takes nothing up with the
+      provider and files nothing. Where no rule says what is compared or what counts as a
+      difference, it stops and records nothing by guess.
+    inputs:
+      - fact: "The provider's sales tax figures"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: false
+        required: always
+        note: "Open: whether the provider's reports show individual customers (contract open question 7)."
+      - fact: "The financial records"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+      - fact: "Tax rules"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: open
+        note: "Open: their content is recorded nowhere."
+      - fact: "That a plan or a place has been set up"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: false
+        required: open
+        note: "Open: what the check does at set-up (contract open question 2)."
+    outputs:
+      - fact: "The result of the check"
+        to: "mgmt:subdomain/tax-statutory-filings"
+        personal_data: false
+      - fact: "That something is not done here"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 3, 4, 5, 6, 7]
+    errors:
+      - "mgmt.not-ready.provider-sales-tax-figures-not-supplied"
+      - "mgmt.not-ready.financial-records-for-sales-tax-not-supplied"
+      - "mgmt.not-permitted.not-part-of-sales-tax-oversight"
+      - "mgmt.undecided.sales-tax-check-rule-not-defined"
+      - "mgmt.undecided.sales-tax-oversight-at-set-up"
+      - "mgmt.undecided.jurisdictions-not-listed"
+    permission: "mgmt:permission/sales-tax-oversight/record-sales-tax-check"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: after_effect
+      what_is_approved: "Afterwards, that the recorded results of the checks stand."
+    open: true
+    open_note: "The rule of the check, and what the check does at the set-up of a plan or a new place, are open (contract open questions 1 and 2)."
+
+  - id: "mgmt:operation/sales-tax-oversight/issue-sales-tax-difference"
+    purpose: "Flag a difference between the provider's sales tax figures and the books for review."
+    kind: command
+    when_to_use: >-
+      Use it when a check finds that the provider's figures and the books do not agree. The
+      flag is kept for the accountable role holder's review.
+    when_not_to_use: >-
+      A flag corrects nothing: it changes no entry in the books and no configuration, and
+      raises no matter with the provider. What follows a flag is not recorded.
+    inputs:
+      - fact: "The result of the check"
+        from: "mgmt:subdomain/tax-statutory-filings"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A sales tax difference"
+        to: "mgmt:role/financial-controller"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [2, 3, 4, 7]
+    errors:
+      - "mgmt.not-found.sales-tax-check-not-found"
+      - "mgmt.undecided.sales-tax-difference-follow-up"
+      - "mgmt.undecided.sales-tax-work-division-with-oversight"
+    permission: "mgmt:permission/sales-tax-oversight/issue-sales-tax-difference"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: after_effect
+      what_is_approved: "Afterwards, the flagged difference and what is to become of it."
+    open: true
+    open_note: "What follows a flagged difference, and who else is told, are open (contract open question 3)."
+
+  - id: "mgmt:operation/sales-tax-oversight/list-sales-tax-checks"
+    purpose: "List the checks recorded for a period, with their results and the differences flagged."
+    kind: query
+    when_to_use: >-
+      Use it when the accountable role holder reviews the checks, or when a return or
+      filing is prepared and it is needed whether the provider's sales tax agreed with the
+      books.
+    when_not_to_use: >-
+      It changes nothing. It returns neither the provider's reports nor the books
+      themselves; those stay where they are held.
+    inputs:
+      - fact: "The period asked about"
+        from: "mgmt:role/financial-controller"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The result of the check"
+        to: "mgmt:role/financial-controller"
+        personal_data: false
+      - fact: "A sales tax difference"
+        to: "mgmt:role/financial-controller"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-found.sales-tax-check-not-found"
+    permission: "mgmt:permission/sales-tax-oversight/list-sales-tax-checks"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No event is defined: nothing this capability takes or gives crosses a domain boundary over a row it owns."
+  - "No operation corrects a difference: where a difference is put right is open (mgmt.undecided.sales-tax-difference-follow-up)."
+  - "The input 'The period asked about' is a Proposed shape; the contract's precondition 4 only needs that a check has been recorded."
+  - "The limits the AI works within and the period of the review are not recorded (entry open question 8)."

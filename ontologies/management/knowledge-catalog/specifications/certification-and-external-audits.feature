@@ -1,0 +1,42 @@
+# id: mgmt:catalog/specification/certification-and-external-audits
+# status: draft
+# steward: TBD
+# capability: mgmt:capability/certification-and-external-audits
+# sources: ontologies/management/domain-models/domain-map.md (Shared Operations, Standards: "Only approved
+#          standards bind teams"), ontologies/management/domain-models/context-map.md (Standards &
+#          certification bodies and Standards, "Certifications, audits"), ontologies/management/domain-models/
+#          journey-map.md (Gaining and keeping a certification, stages 2 and 4; Testing controls and closing
+#          shortfalls, stage 3)
+# The review of evidence by the Standards steward rests on the capability's candidate mode and provider
+# (AI-assisted, third-party; the graph: "a Durion role holder works closely with them, with AI gathering the
+# evidence"). It is not a recorded decision.
+# Not covered, because undecided: who decides which certifications Durion pursues; whether Compliance is the
+# single point of contact with a certification body; whether the body is bought through Procurement; how
+# findings reach Compliance; what follows a certification that is not granted or is lost; a body that does
+# not take the audit or does not give an outcome.
+# See Open questions in capabilities/certification-and-external-audits.md.
+Feature: Certification and external audits
+
+  Scenario: An audit that falls due is handed to the certification body
+    Given Durion holds a certification
+    And a surveillance or renewal audit of it falls due
+    When the Standards steward hands the audit to the certification body
+    Then the audit is recorded in Standards as handed over to that body
+    And the audit itself is the certification body's work
+
+  Scenario: Evidence gathered with AI help is handed over only after the Standards steward has reviewed it
+    Given evidence for a certification audit has been gathered with AI help
+    And the Standards steward has not reviewed it
+    When the evidence is to be handed to the certification body
+    Then nothing is handed to the certification body
+
+  Scenario: A certification stands as gained or kept only on the certification body's outcome
+    Given an audit has been handed to a certification body
+    When the body gives its outcome of the audit
+    Then the outcome and its findings are recorded in Standards as coming from the certification body
+    And the certification stands as gained or kept only if the body's outcome says so
+
+  Scenario: A certification's requirements bind no team until approved as a standard
+    Given Durion seeks or holds a certification
+    When a requirement of the certification is to bind a team
+    Then it binds no team unless it has been approved as a standard in Standards

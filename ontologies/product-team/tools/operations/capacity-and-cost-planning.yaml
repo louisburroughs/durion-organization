@@ -1,0 +1,210 @@
+# Tool design for the capability "Capacity and cost planning". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/capacity-and-cost-planning, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a capacity plan is a plan. No operation here agrees or changes
+# the operating budget, buys capacity from a provider or changes production.
+
+id: "pt:tools/operations/capacity-and-cost-planning"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/capacity-and-cost-planning"
+contract: "pt:catalog/contract/capacity-and-cost-planning"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: not grouped."
+
+operations:
+  - id: "pt:operation/capacity-and-cost-planning/propose-capacity-plan"
+    purpose: "Draft a forecast of production load, the infrastructure capacity to meet it and the forecast of what that capacity costs."
+    kind: command
+    when_to_use: >-
+      Use it when the team prepares its budget or its forecast of revenue and
+      costs, or when usage trends have changed. The draft is not the capacity
+      plan, and its cost is not the cost forecast, until it is approved.
+    when_not_to_use: >-
+      Do not use it to draft or change the operating budget, to buy capacity
+      from a provider or to change production capacity; those sit in other
+      capabilities. Never use it without load and reliability measurements to
+      forecast from.
+    inputs:
+      - fact: "Load and reliability measurements"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+        note: "Whether a measurement can identify a customer or a person is not recorded."
+      - fact: "Usage trends"
+        from: "pt:subdomain/business-analytics"
+        personal_data: false
+        required: open
+        note: "No context-map row carries it, and whether it is a condition of a plan is not recorded (contract open question 5)."
+    outputs:
+      - fact: "The drafted capacity plan with its load forecast and cost forecast, awaiting approval"
+        to: "pt:role/delivery-engineer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "pt.not-ready.load-measurements-not-available"
+      - "pt.undecided.capacity-plan-periods-undefined"
+    permission: "pt:permission/capacity-and-cost-planning/propose-capacity-plan"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+        - "pt:role/site-reliability-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted capacity plan and its cost forecast, before they are the plan and the cost forecast."
+    open: true
+    open_note: "Contract open questions 2 and 5: the periods a plan covers, what it must contain, and usage trends, which no context-map row carries."
+
+  - id: "pt:operation/capacity-and-cost-planning/approve-capacity-plan"
+    purpose: "Approve the drafted capacity plan and its cost forecast so that they are the product's capacity plan and its production and infrastructure cost forecast."
+    kind: command
+    when_to_use: >-
+      Use it when the accountable role has read the draft and accepts the load
+      forecast, the planned capacity and what it is forecast to cost.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves the plan only: it agrees no
+      budget for the team, places no order with a provider and changes no
+      production capacity.
+    inputs:
+      - fact: "The drafted capacity plan with its load forecast and cost forecast"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the accountable role approves the drafted plan and its cost forecast"
+        from: "pt:role/delivery-engineer"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The capacity plan, with the load forecast it rests on"
+        to: "pt:subdomain/devops"
+        personal_data: false
+      - fact: "The production and infrastructure cost forecast"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "pt.not-found.capacity-plan-not-found"
+      - "pt.undecided.capacity-plan-budget-commitment"
+    permission: "pt:permission/capacity-and-cost-planning/approve-capacity-plan"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted capacity plan and its cost forecast, before they are the plan and the cost forecast."
+    open: true
+    open_note: "Contract open question 1: what the role's approval commits, and whether a plan that commits spend needs the team's consensus. Contract open question 5: no context-map row carries the cost forecast to Team budget & P&L. Contract open question 4: what happens to the earlier approved plan."
+
+  - id: "pt:operation/capacity-and-cost-planning/decline-capacity-plan"
+    purpose: "Decline the drafted capacity plan so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when the accountable role does not accept the draft, its load
+      forecast or its cost forecast.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not withdraw an approved plan: an
+      earlier approved capacity plan stays as it is.
+    inputs:
+      - fact: "The drafted capacity plan with its load forecast and cost forecast"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the accountable role declines the drafted plan"
+        from: "pt:role/delivery-engineer"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the draft does not stand as the capacity plan"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "pt.declined.capacity-plan-not-accepted"
+      - "pt.not-found.capacity-plan-not-found"
+    permission: "pt:permission/capacity-and-cost-planning/decline-capacity-plan"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "That the drafted capacity plan is declined and does not stand."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/capacity-and-cost-planning/read-capacity-plan"
+    purpose: "Read the product's capacity plan, its load forecast and its production and infrastructure cost forecast, and whether they are approved."
+    kind: query
+    when_to_use: >-
+      Use it when the planned spend is gathered for the operating budget or for
+      the forecast of revenue and costs, or to revisit the plan when usage
+      trends change.
+    when_not_to_use: >-
+      It changes nothing. A draft that is not approved is not returned as the
+      plan or as the cost forecast. It is not a source of the agreed budget, of
+      actual spend or of anything in the books.
+    inputs:
+      - fact: "The product asked about"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The capacity plan with its load forecast and cost forecast, and whether it is approved"
+        to: "pt:subdomain/devops"
+        personal_data: false
+      - fact: "The production and infrastructure cost forecast"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.capacity-plan-not-found"
+      - "pt.not-ready.capacity-plan-not-approved"
+      - "pt.undecided.capacity-plan-periods-undefined"
+      - "pt.undecided.capacity-cost-tracking-source-undefined"
+    permission: "pt:permission/capacity-and-cost-planning/read-capacity-plan"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/team-finance-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 3 and 5: where the tracked cost of capacity comes from is not recorded, so it is not returned; no context-map row carries the cost forecast to Team budget & P&L."
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row, and so no cross-domain contract, carries usage trends in from Business analytics or the cost forecast out to Team budget & P&L (contract open question 5)."
+  - "The approver is the capability's owning role. What that approval commits, and whether a plan that commits spend needs the team's consensus, is for the steward (contract open question 1); a builder cannot fix when a plan stands until it is answered."
+  - "No operation records the tracked cost of capacity: where the figures come from is not recorded (contract open question 3)."
+  - "No operation adjusts capacity: whether automatic adjustment belongs here or to Production infrastructure operation is not recorded (contract open question 6)."
+  - "The periods a plan covers and what it must contain are not recorded (contract open question 2); a builder cannot fix the plan's shape until they are."

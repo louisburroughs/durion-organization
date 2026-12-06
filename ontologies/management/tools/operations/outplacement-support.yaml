@@ -11,7 +11,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "The help is given by an outside outplacement provider; the operations describe the hand-over and what comes back, not the provider's work."
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a hiring and employment application."
 
 operations:
   - id: "mgmt:operation/outplacement-support/propose-outplacement-arrangement"

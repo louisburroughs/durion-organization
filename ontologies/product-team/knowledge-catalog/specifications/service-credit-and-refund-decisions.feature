@@ -1,0 +1,54 @@
+# id: pt:catalog/specification/service-credit-and-refund-decisions
+# status: draft
+# steward: TBD
+# capability: pt:capability/service-credit-and-refund-decisions
+# sources: ontologies/product-team/domain-models/domain-map.md (Customer success & accounts; Decisions from review:
+#          what the team owes a customer after signature, which subdomain decides a credit or refund, no separate
+#          limit, where Business Support's advice sits),
+#          ontologies/product-team/domain-models/context-map.md (decided credits and refunds out to the Management
+#          Team; the two advice rows in),
+#          ontologies/product-team/domain-models/journey-map.md (Deciding a service credit or refund; Tracking spend
+#          against the budget and acting on variances),
+#          mgmt:catalog/contract/refund-and-credit-issuance (guarantees 3 and 4)
+# rules: pt:catalog/policy/team-decides-service-credits-and-refunds,
+#        pt:catalog/policy/prices-and-plans-within-the-team-pricing-limit,
+#        bss:catalog/policy/financial-advice-is-advisory
+# Not covered, because undecided: a credit or refund above the team pricing limit, and how one is counted against a
+# limit with no value; whether the decision is one role's or the team's by consensus; a credit or refund due at a
+# subscription's ending or a product's wind-down; a refund that is not issued, fails or is returned; how the cost
+# reaches the team's budget. See Open questions in capabilities/service-credit-and-refund-decisions.md.
+Feature: Service credit and refund decisions
+
+  Scenario: A credit or refund decided within the team pricing limit is passed to central billing to issue
+    Given a customer has asked for a credit or refund, or a missed service level or complaint suggests one is owed
+    And a credit or refund within the team pricing limit has been recommended for the case
+    And the Customer success partner has approved it
+    When the decision is made
+    Then the decided credit or refund is passed to Revenue collection & billing operations to be issued through central billing
+    And the team issues nothing itself
+
+  Scenario: Nothing is passed on until a person has approved the decision
+    Given a credit or refund has been recommended for a case
+    And the Customer success partner has not approved it
+    When the credit or refund is to be passed to central billing
+    Then nothing is passed on
+    And nothing changes for the customer
+
+  Scenario: A decision to give no credit or refund passes nothing to central billing
+    Given a case for a credit or refund
+    When the Customer success partner approves the decision that none is given
+    Then the decision is recorded for the case
+    And nothing is passed to Revenue collection & billing operations
+
+  Scenario: Business Support's advice does not decide
+    Given a case for a credit or refund
+    And advice on what the contract obliges or on the financial effect has been asked for from Business Support
+    When the advice arrives, or does not arrive
+    Then the decision stays with the team in Customer success & accounts
+    And the advice is not treated as an approval or a refusal
+
+  Scenario: Credits and refunds fall under the team pricing limit and no other
+    Given a case for a credit or refund
+    When a separate limit for credits and refunds is asked for
+    Then none is applied
+    And the team pricing limit that Governance sets and Business Support publishes is the one the decision falls under

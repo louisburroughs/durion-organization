@@ -1,0 +1,212 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/risk-assessment-and-treatment.
+id: "mgmt:tools/operations/risk-assessment-and-treatment"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/risk-assessment-and-treatment"
+contract: "mgmt:catalog/contract/risk-assessment-and-treatment"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an enterprise risk register application."
+
+operations:
+  - id: "mgmt:operation/risk-assessment-and-treatment/record-risk-assessment"
+    purpose: "Record the assessment and rank of a risk in the register, set against the risk appetite."
+    kind: command
+    when_to_use: >-
+      Use it when the Enterprise risk officer has assessed a risk that is in the register.
+      An agent may score the risk in a session the officer is driving; the rank is the
+      officer's.
+    when_not_to_use: >-
+      Do not use it for a risk that is not in the register, or to measure against an appetite
+      nobody has set. It records no treatment and names no person.
+    inputs:
+      - fact: "The risk"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+      - fact: "The risk appetite"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: conditional
+        note: "To measure against the appetite. Open: its form and how it arrives."
+      - fact: "Control status"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: open
+        note: "Open: whether always needed."
+    outputs:
+      - fact: "The assessment and rank"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 6]
+    errors:
+      - "mgmt.not-found.risk-not-in-register"
+      - "mgmt.undecided.risk-appetite-not-set"
+      - "mgmt.undecided.risk-ranking-method-not-defined"
+      - "mgmt.not-permitted.individual-data-in-risk-reporting"
+    permission: "mgmt:permission/risk-assessment-and-treatment/record-risk-assessment"
+    callers:
+      roles:
+        - "mgmt:role/enterprise-risk-officer"
+        - "mgmt:role/compliance-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No risk appetite and no scoring or ranking method is recorded (contract open question 4)."
+
+  - id: "mgmt:operation/risk-assessment-and-treatment/propose-risk-treatment"
+    purpose: "Put a proposed treatment of a risk to the domain or team that owns it."
+    kind: command
+    when_to_use: >-
+      Use it when an assessed risk calls for a treatment and the owning domain or team is
+      known. The proposal is something the owner may agree to; it is not an instruction.
+    when_not_to_use: >-
+      Never use it to change what the owner owns, and never to put a treatment to an assumed
+      owner. For a Product Team it is not an approval gate on the team's work.
+    inputs:
+      - fact: "The assessment and rank"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The proposed treatment"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "mgmt.not-found.risk-not-in-register"
+      - "mgmt.undecided.risk-owner-not-identified"
+    permission: "mgmt:permission/risk-assessment-and-treatment/propose-risk-treatment"
+    callers:
+      roles:
+        - "mgmt:role/enterprise-risk-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries a proposed treatment to an owning domain or team (contract open question 5)."
+
+  - id: "mgmt:operation/risk-assessment-and-treatment/record-agreed-treatment"
+    purpose: "Record the treatment the owning domain or team has agreed, and any obligation it creates."
+    kind: command
+    when_to_use: >-
+      Use it when the owning domain or team has agreed how the risk is to be treated. The
+      owner's agreement is an input fact.
+    when_not_to_use: >-
+      Never record an agreement nobody gave. Where the owner and Enterprise risk do not agree,
+      the call stops: what follows is not decided. It publishes no obligation; that sits in
+      Compliance.
+    inputs:
+      - fact: "The owner's agreement to a treatment"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From the owning domain or team. Open: how it arrives."
+    outputs:
+      - fact: "The agreed treatment"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+      - fact: "An obligation a treatment creates"
+        to: "mgmt:subdomain/compliance"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [2, 3, 5, 6]
+    errors:
+      - "mgmt.not-ready.risk-treatment-not-agreed"
+      - "mgmt.undecided.risk-treatment-disagreement"
+      - "mgmt.undecided.risk-position-above-appetite"
+    permission: "mgmt:permission/risk-assessment-and-treatment/record-agreed-treatment"
+    callers:
+      roles:
+        - "mgmt:role/enterprise-risk-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What follows a disagreement, and who accepts a residual risk above the appetite, are open (contract open questions 2 and 3)."
+
+  - id: "mgmt:operation/risk-assessment-and-treatment/record-treatment-progress"
+    purpose: "Record the progress of an agreed treatment until it is done, so the register shows the risk's current state."
+    kind: command
+    when_to_use: >-
+      Use it when the owning domain or team reports that an agreed treatment is under way or
+      done. An agent may chase the follow-up in a session a person is driving.
+    when_not_to_use: >-
+      Do not use it for a risk with no agreed treatment. It does not close a risk that stays
+      above the appetite.
+    inputs:
+      - fact: "Progress of the treatment"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From the owning domain or team. Open: how it arrives."
+    outputs:
+      - fact: "The risk's current state"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [4]
+    errors:
+      - "mgmt.not-ready.risk-treatment-not-agreed"
+      - "mgmt.undecided.risk-position-above-appetite"
+    permission: "mgmt:permission/risk-assessment-and-treatment/record-treatment-progress"
+    callers:
+      roles:
+        - "mgmt:role/enterprise-risk-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How progress comes back from the owner is not carried by any context-map row (contract open question 5)."
+
+  - id: "mgmt:operation/risk-assessment-and-treatment/read-risk-assessment"
+    purpose: "Read a risk's assessment, rank, agreed treatment and current state."
+    kind: query
+    when_to_use: >-
+      Use it in Enterprise risk, and by the role whose domain owns the risk, to see how the
+      risk stands and what was agreed.
+    when_not_to_use: >-
+      It is not the risk appetite reporting and not risk input to delegated limits, which is
+      not defined. It changes nothing.
+    inputs:
+      - fact: "The risk"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The assessment and rank"
+        to: "open"
+        personal_data: false
+      - fact: "The agreed treatment"
+        to: "open"
+        personal_data: false
+      - fact: "The risk's current state"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 4]
+    errors:
+      - "mgmt.not-found.risk-not-in-register"
+      - "mgmt.undecided.risk-input-to-delegated-limits"
+    permission: "mgmt:permission/risk-assessment-and-treatment/read-risk-assessment"
+    callers:
+      roles:
+        - "mgmt:role/enterprise-risk-officer"
+        - "mgmt:role/compliance-officer"
+        - "mgmt:role/portfolio-steward"
+        - "mgmt:role/treasurer"
+        - "bss:role/security-risk-architect"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which owners may read which risks is not recorded; the owner-side callers rest on mgmt:journey/risk-treatment stage 3 (candidate). Risk input to delegated limits has no operation (contract open question 1)."
+
+open_questions:
+  - "No event is defined: no cross-domain contract carries a proposed treatment to an owner, progress back, or risk input to Governance (contract open questions 1 and 5)."
+  - "The hand-over of an obligation to Compliance stays inside Risk & Compliance (shared kernel); no cross-domain contract is needed."
+  - "The secondary mode (AI-autonomous, for scoring and chasing follow-up) is not used: every command here is with a person."

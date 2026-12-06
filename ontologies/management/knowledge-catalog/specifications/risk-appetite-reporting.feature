@@ -1,0 +1,42 @@
+# id: mgmt:catalog/specification/risk-appetite-reporting
+# status: draft
+# steward: TBD
+# capability: mgmt:capability/risk-appetite-reporting
+# sources: ontologies/management/domain-models/domain-map.md (Enterprise risk; Organizational well-being),
+#          ontologies/management/domain-models/context-map.md (Enterprise risk to Governance, Risk appetite
+#          reporting; All domains to Risk & Compliance), ontologies/management/knowledge-graph/graph.yaml
+# rules: none in the catalog; the context-map rows above
+# Not covered, because undecided: a position above the risk appetite; reporting when no appetite is set;
+# a report outside the reporting period after a forecast shortfall; reporting when a domain's report is
+# missing; what the approval tests.
+# See Open questions in capabilities/risk-appetite-reporting.md.
+Feature: Risk appetite reporting
+
+  Scenario: Governance receives the risk position measured against the risk appetite
+    Given Governance has set a risk appetite
+    And the enterprise risk register holds the risks the domains and teams have reported
+    When the Enterprise risk officer approves the report of the aggregate risk position
+    Then Governance has the risk position measured against the risk appetite
+
+  Scenario: A report that is not approved does not reach Governance
+    Given a report of the aggregate risk position has been drafted
+    And the Enterprise risk officer has not approved it
+    When Governance asks for the risk appetite reporting
+    Then the drafted report is not given as the risk appetite reporting
+
+  Scenario: The reported position draws on every kind of risk reported
+    Given delivery, financial, technical, security and people risk have been reported to Enterprise risk
+    When the aggregate risk position is reported
+    Then the position takes each of those kinds of risk into account
+    And the financial exposure a cash forecast shows is part of the position
+
+  Scenario: People risk appears in aggregate only
+    Given people risk has been reported to Enterprise risk in aggregate
+    When the aggregate risk position is reported
+    Then nothing in the report is a fact about one person
+
+  Scenario: Reporting does not set the risk appetite
+    Given the aggregate risk position has been reported against the risk appetite
+    When the report reaches Governance
+    Then the risk appetite is unchanged
+    And setting and checking the risk appetite remain in Governance

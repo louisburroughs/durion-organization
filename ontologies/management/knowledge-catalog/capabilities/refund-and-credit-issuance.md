@@ -1,0 +1,99 @@
+---
+id: mgmt:catalog/capability/refund-and-credit-issuance
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/refund-and-credit-issuance]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Revenue collection & billing operations; Decisions from review, "Who owns what Durion owes a customer after a contract is signed", "Which Product Team subdomain decides a service credit or refund for a customer?", "Is there a separate delegated limit for service credits and refunds?", "Where does Business Support's advice on service credits and refunds sit?")
+  - ontologies/management/domain-models/context-map.md (section 1, Revenue collection & billing operations to Accounting & financial reporting; section 3, Product Teams and Revenue collection & billing operations, Customers, Billing service provider)
+  - ontologies/management/domain-models/journey-map.md (Financial wind-down of a retired, sold or transferred product, stage 2; issue through central billing)
+  - ontologies/product-team/domain-models/context-map.md (Customer success & accounts, service credits and refunds the team has decided)
+  - ontologies/management/knowledge-catalog/glossary.md (Team pricing limit, Standard billing service, Finance system)
+  - mgmt:catalog/policy/books-kept-per-team-and-consolidated
+  - mgmt:catalog/contract/central-revenue-collection
+  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+---
+
+# Refund and credit issuance
+
+Issues the service credits and refunds decided in a Product Team's Customer success & accounts within the team pricing limit to the customer through central billing, and passes them to the books.
+
+## Where it sits
+
+Revenue collection & billing operations subdomain, Finance & Investor Relations domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The decision that a customer receives a credit or refund sits in the Product Team, in Customer success & accounts, by decision; this capability only issues what was decided. Business Support advises the Product Team: Contract support on what the contract obliges, Pricing, budgeting & expense advisory on the financial effect. The team pricing limit that credits and refunds fall under is set in Governance. The credit or refund is recorded against the team's revenue in Accounting & financial reporting ([Team and consolidated bookkeeping](team-and-consolidated-bookkeeping.md)). The customer and the billing service provider are external parties, reached through an anti-corruption layer.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Billing operations specialist (`mgmt:role/billing-operations-specialist`).
+- Contributing: Financial controller (recording of credits and refunds against the team's revenue).
+- The Product Team's Customer success partner decides the credit or refund (Product Team graph); that role does not act in this capability.
+
+## How it is done
+
+Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: the decision is made in the Product Team; issuing it and posting it to the books is execution by rule.
+
+## Starts when
+
+A Product Team passes on a service credit or refund it has decided, to be issued through central billing (context map, Product Teams and Revenue collection & billing operations). In `mgmt:journey/product-financial-wind-down`, stage 2 ("Ending of billing and final credits or refunds"): the final credits or refunds for a product that is retired, sold or spun off are to be issued.
+
+## Ends when
+
+The credit or refund has been issued to the customer through central billing and passed on to be recorded against the team's revenue.
+
+## Exceptions
+
+Settled by a decision or a map:
+
+- Nothing is issued that a Product Team has not decided: the decision sits in Customer success & accounts (Decisions from review).
+- Issuing never weighs, approves or refuses the team's decision: an interface to a Product Team is never a routine approval gate (context-map design rule).
+- There is no separate limit for credits and refunds: they fall under the team pricing limit (Decisions from review). The value of the limit is not defined.
+- A chargeback is not a refund decided by a team; it is handled in payment dispute handling.
+
+Not settled; each is an open question:
+
+- A credit or refund decided above the team pricing limit, or while the limit has no value.
+- Who decides the final credits or refunds when a product is retired, sold or spun off, and what is owed for unused prepayments.
+- The billing provider does not confirm a refund, or a refund fails or is returned.
+- How the credit or refund reaches the finance system, which is separate from the billing service.
+
+## Rules it depends on
+
+- Management domain map, Decisions from review, "Who owns what Durion owes a customer after a contract is signed", "Which Product Team subdomain decides a service credit or refund for a customer?" and "Is there a separate delegated limit for service credits and refunds?" Recorded; no catalog entry of their own.
+- [The Management Team keeps the books, per team and consolidated](../policies/books-kept-per-team-and-consolidated.md) (Management Team, draft): revenue that belongs to a team is recorded in that team's books; a credit or refund is recorded against it.
+- Context-map design rule: Product Teams are customers; interfaces to them are never routine approval gates.
+- Financial fraud controls (`mgmt:capability/financial-fraud-controls`): the graph names their application to billing, refunds and credits. What they require of a refund is not recorded.
+
+## Used by
+
+- `mgmt:journey/product-financial-wind-down`, stage 2, "Ending of billing and final credits or refunds".
+- Also, per the journey maps: the Management journey for issuing a credit or refund (stage 3, "Issue through central billing"), the resolution of a customer dispute (stage 5) and the Product Team journey `pt:journey/service-credit-or-refund`; not examined for this entry.
+
+## Specification
+
+[`../specifications/refund-and-credit-issuance.feature`](../specifications/refund-and-credit-issuance.feature)
+
+## Contract
+
+[`../contracts/refund-and-credit-issuance.md`](../contracts/refund-and-credit-issuance.md) (draft). No cross-domain contract was written: on the row "Service credits and refunds the team has decided, to be issued through central billing" the Product Team owns what is exposed, so the contract is the Product Team's to write; none exists yet.
+
+## Personal data
+
+A customer's identity and payment details are personal data where the customer is an individual. They are held in Revenue collection & billing operations (in the standard billing service) and are named here by kind only.
+
+## Evidence
+
+No outside evidence is in the RAG for this capability. Nothing in this entry states a rule of consumer, payment or tax law. See the run notes, evidence needed.
+
+## Open questions
+
+1. What happens to a credit or refund decided above the team pricing limit, and whether issuance checks the limit at all; the limit has no value.
+2. In a wind-down, who decides the final credits or refunds: the journey's stage 2 uses this capability and not the Product Team's *Service credit and refund decisions*, and the team may not exist after a sale or retirement. What is owed for unused prepayments is not recorded.
+3. What a decided credit or refund carries when it is passed on (the customer, the amount, credit against future fees or refund of money paid), and whether a team's consensus or one role's decision stands behind it.
+4. A refund the billing provider does not confirm, or that fails or is returned.
+5. How a credit or refund reaches the finance system (the same gap as revenue by team: *subscription billing to cash*, stage 5), and how it enters the profit participation amount (profit participation calculation contract, open question 8).
+6. Whether a settlement credit to a customer in a dispute falls under the team pricing limit or is a Management Team decision (gap in the customer dispute journey, stage 5).
+7. What the customer is told, and where that sits.
+8. Outside rules on refunds and on sales tax already collected on a refunded fee (US states involved, not listed; then Canada) have no source in the RAG.

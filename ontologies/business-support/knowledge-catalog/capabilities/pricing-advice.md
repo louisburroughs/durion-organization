@@ -1,0 +1,101 @@
+---
+id: bss:catalog/capability/pricing-advice
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/pricing-advice]
+sources:
+  - mgmt:rag/organizational-operating-model
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/business-support/knowledge-graph/graph.yaml
+---
+
+# Pricing advice
+
+Advises a team on pricing options within the published pricing limits, leaving the pricing decision to the team.
+
+This entry is a draft of a **candidate** capability (`props.status: candidate`, `basis: map` in the graph). Nothing here is agreed until the steward approves it.
+
+## Where it sits
+
+Subdomain **Pricing, budgeting & expense advisory**, in the **Financial Advisory** domain of the Business Support Team (`bss:subdomain/pricing-budgeting-expense-advisory`). The domain map gives the subdomain "Advice on pricing within limits, expenses, budgets and funding, phasing or cost alternatives when a plan doesn't fit."
+
+The graph relates the capability to two other places:
+
+- **Pricing & subscriptions** (Product Team, Go-to-Market), where prices are decided, using the advice. The Product Team domain map gives that subdomain "Setting prices and plans within the Management Team's pricing limits."
+- **Service catalog & service levels** (Business Support, Service Management), where the pricing limits are published.
+
+The advice goes to the team over the context-map row "pricing, expense, budget and funding advice" (Business Support and Product Team context maps); on the Product Team side that row ends in Team budget & P&L, not in Pricing & subscriptions (Open questions, 5). The product results the advice rests on come from Product economics & profit participation, inside the same domain (row "product results": "Advice is grounded in real product results").
+
+## Roles
+
+All roles are candidates from the graph; none is agreed.
+
+- **Accountable:** Pricing and budget advisor (`bss:role/pricing-and-budget-advisor`).
+- **Contributing:** Product economics analyst (`bss:role/product-economics-analyst`), for the product margin and cost figures behind the pricing options.
+- **On the asking side** (in `bss:journey/new-product-economics`, stage 1): Venture proposer (`pt:role/venture-proposer`). In `bss:journey/pricing-advice` the journey map names the Pricing steward (`pt:role/pricing-steward`) instead.
+
+## How it is done
+
+Candidate, from the graph: mode **AI-led and human-approved**, secondary mode **AI-assisted**, provider **in-house**. Reason given there: "AI can model options within the published limits; pricing advice carries commercial judgement, so a role reviews it before the team relies on it." When the secondary mode applies is not recorded.
+
+## Starts when
+
+Those who will decide a price ask for advice on pricing options. In `bss:journey/new-product-economics` (stage 1, "Costing of the proposed business model") that is while a new product or venture is being proposed and its business model is costed, alongside Budget planning advice (Business Support) and the New venture proposal and Product business model outline (Product Team).
+
+## Ends when
+
+The askers hold pricing options and their effect, as advice within the published pricing limits, and take their own decision. The capability ends with advice handed back: never with a price set, an approval, a refusal, or a decision on whether the product is authorized.
+
+## Exceptions
+
+- **The pricing limits have no values.** The Management Team sets the limits and Business Support publishes them in the service catalog (domain map, Decisions from review); their values are not yet defined (Management glossary, "Delegated limits"). What "within the limits" means until then is not settled (Open questions, 1).
+- **There are no product results yet.** For a proposed product there is no product-level P&L view to ground the advice in. Not settled; the Budget planning advice entry raises the same point (its open question 5).
+- **The product is only proposed.** The team pricing limit belongs to an existing product and team; whether it applies to a proposed product's pricing assumptions is not recorded (Product business model outline entry, open question 6).
+- **The preferred price falls outside the limit.** Where that goes is not described in the domain maps (gap on stage 5 of `bss:journey/pricing-advice`). Not settled.
+- **Those who asked decide against the advice.** The decision stands; see the rules below.
+- **A service credit or refund.** Credits and refunds fall under the team pricing limit (domain map, Decisions from review), but advice on their financial effect travels on its own context-map row to Customer success & accounts and is not covered by this entry.
+
+## Rules it depends on
+
+- [Financial advice is advisory](../policies/financial-advice-is-advisory.md) (`bss:catalog/policy/financial-advice-is-advisory`, draft): the team decides; advice never becomes approval. The same policy keeps the Management Team's limits in force: advice is given within them.
+- [Authorizing a new venture is reserved to the Management Team](../../../management/knowledge-catalog/policies/venture-authorization-reserved-to-the-management-team.md) (Management Team, draft): in this journey the advice costs a proposal; whether the proposal becomes a venture is decided in Product portfolio management, not by the advice.
+- [Consensus, never voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md) (Product Team, draft): a team's decision on its prices is taken by consensus.
+
+Not rule entries, but recorded in the domain map: the limits for team pricing are set by the Management Team and published by Business Support in the service catalog (Decisions from review); teams are not charged for this advice (scope decision "Funding"); and billing and revenue collection are not Business Support's (Decisions from review, "Who handles finance transactions?" and "Who provides the billing automation?"), so this capability never sets up a price, a plan or a subscription anywhere.
+
+## Used by
+
+- `bss:journey/new-product-economics`, "Setting up the economics of a new product", **stage 1**, "Costing of the proposed business model", with Budget planning advice, New venture proposal and Product business model outline.
+- Other Business Support journeys: `bss:journey/pricing-advice` (stage 4), `bss:journey/product-pl-explanation` (6), `bss:journey/profit-rule-or-limit-change-impact` (2), `bss:journey/delegated-limits-publication` (4).
+- Product Team journeys: `pt:journey/price-and-plan-change` (3), `pt:journey/revenue-expectation` (2).
+- Management Team journeys: `mgmt:journey/product-billing-setup` (1), `mgmt:journey/delegated-limit-setting` (1).
+
+Only the first was examined for this draft.
+
+## Specification
+
+[`../specifications/pricing-advice.feature`](../specifications/pricing-advice.feature)
+
+## Contract
+
+[`../contracts/pricing-advice.md`](../contracts/pricing-advice.md) (draft)
+
+## Open questions
+
+1. **The team pricing limit has no value** (Product Team domain map, open question 1; `bss:journey/pricing-advice`, stage 2 gap). Until it has, no option can be shown to be within it. Needs agreement from `mgmt-strategy-governance` (sets it) and `bss-service-management` (publishes it).
+2. **Does the pricing limit apply to a proposed product?** The limit is a team's; a proposal has no product and may have no team of its own. Not recorded.
+3. **What the advice is grounded in when there are no product results.** The graph has the Product economics analyst supply "product margin and cost figures"; for a proposed product none exist. Funding for products that are not yet profitable is still to define (Product Team domain map, open question 4).
+4. **What happens when the preferred price falls outside the limit** (gap on stage 5 of `bss:journey/pricing-advice`).
+5. **Where the advice arrives.** The context-map row ends in Team budget & P&L; the graph has the price decided in Pricing & subscriptions; in this journey the asker is the Venture proposer, whose work sits in New product & ontology proposals. No row reaches either of the last two (the Product business model outline entry reports the same, its open question 3). Needs agreement from `pt-go-to-market`, `pt-finance` and `pt-product-evolution`.
+6. **Whether the business model outline is what states the pricing question in this journey.** The stage name ("Costing of the proposed business model") suggests it; no source says it is handed over.
+7. **Is asking required before a proposal goes to the investment decision, or optional?** The journey lists the capability at stage 1; no recorded source says a proposer must use it. The domain map's stance ("enables rather than gates") points to optional; that is not a recorded decision.
+8. **Which teams may use it.** The domain map scopes financial advice to Product Teams. The Management journeys `mgmt:journey/delegated-limit-setting` and `mgmt:journey/product-billing-setup` also use it; what pricing advice means there is not recorded.
+9. **What a "pricing option" contains** (a price, a plan, a subscription, a discount), and what its "effect" is measured in. "Pricing option" is in the Financial Advisory shared model (context map, domain coupling) and in no glossary.
+10. **Is the advice recorded, and where?** Not stated; retention would sit with Records management & retention (`bss-data-management-security`).
+11. **Service level** (service catalog; `bss-service-management`); **the mode**, including when the secondary mode applies; and **the role names**: all candidates.
+12. **Legal constraints on pricing** (for example competition or consumer-protection law in the US, federal and state, and in Canada) are not in the RAG. Nothing is stated here; listed as evidence needed. Explaining them would sit with Regulatory & compliance advisory (`bss-legal`).

@@ -1,0 +1,186 @@
+# Tool design for the capability "Contract signature routing". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/contract-signature-routing, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the route follows the published limit as a rule; routing signs
+# nothing. The signature is a person's act and has no operation here.
+
+id: "pt:tools/operations/contract-signature-routing"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/contract-signature-routing"
+contract: "pt:catalog/contract/contract-signature-routing"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a corporate records and signing application."
+
+operations:
+  - id: "pt:operation/contract-signature-routing/check-contract-against-signature-limit"
+    purpose: "Tell whether a customer contract is within or above the published delegated signature limit."
+    kind: query
+    when_to_use: >-
+      Use it when the customer and the team have agreed the terms and the contract is ready for signature.
+    when_not_to_use: >-
+      It changes nothing and signs nothing.
+      It gives no answer while the limit has no value: it stops with the open question.
+    inputs:
+      - fact: "The contract for signature"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+        note: "Personal data where the customer or a named signatory is a person (contract Inputs, open)."
+      - fact: "The delegated signature limit"
+        from: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+        required: always
+        note: "Open: no value is defined."
+      - fact: "The measure of the contract against the limit"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: what about the contract is compared with the limit."
+    outputs:
+      - fact: "The route"
+        to: "pt:role/account-executive"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1]
+    errors:
+      - "bss.undecided.delegated-limit-values"
+      - "pt.undecided.contract-measure-against-signature-limit"
+      - "pt.not-ready.terms-not-agreed-with-customer"
+    permission: "pt:permission/contract-signature-routing/check-contract-against-signature-limit"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+        - "pt:role/team-governance-liaison"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "The limit has no value and its measure is not recorded (contract open question 4); whether this check or Business Support's Signature routing is the one that counts is open (open question 1)."
+
+  - id: "pt:operation/contract-signature-routing/request-delegated-signature"
+    purpose: "Pass a customer contract that is within the limit on for signature under the delegated authority."
+    kind: command
+    when_to_use: >-
+      Use it when the check says the contract is within the published delegated signature limit.
+    when_not_to_use: >-
+      Never use it for a contract above the limit.
+      It signs nothing: the contract is signed only when a person with the delegated authority signs it.
+    inputs:
+      - fact: "The contract for signature"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+      - fact: "The route"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The contract passed on for signature under the delegated authority"
+        to: "open"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 4]
+    errors:
+      - "bss.undecided.delegated-limit-values"
+      - "pt.not-ready.terms-not-agreed-with-customer"
+      - "pt.not-permitted.team-signature-above-delegated-limit"
+      - "pt.undecided.delegated-signatory-not-named"
+      - "pt.not-permitted.routing-signs-nothing"
+    permission: "pt:permission/contract-signature-routing/request-delegated-signature"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who holds the delegated authority within the limit is not named (contract open question 3)."
+
+  - id: "pt:operation/contract-signature-routing/request-above-limit-signature"
+    purpose: "Pass a customer contract that is above the limit to the Management Team for signature."
+    kind: command
+    when_to_use: >-
+      Use it when the check says the contract exceeds the team's delegated signature limit.
+      The request goes to Governance through the team's channel in Consensus decisions & escalation.
+    when_not_to_use: >-
+      Never use it for a contract within the limit: it is signed under the delegation.
+      It signs nothing and decides nothing for the Management Team.
+    inputs:
+      - fact: "The contract for signature"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+      - fact: "The route"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The above-limit signature request"
+        to: "mgmt:subdomain/governance"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 3, 4]
+    errors:
+      - "bss.undecided.delegated-limit-values"
+      - "pt.not-ready.terms-not-agreed-with-customer"
+      - "mgmt.declined.contract-within-delegated-limit"
+      - "pt.undecided.above-limit-request-route"
+    permission: "pt:permission/contract-signature-routing/request-above-limit-signature"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+        - "pt:role/team-governance-liaison"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No cross-domain contract carries the request (contract open question 2), and whether it needs the team's consensus is not recorded."
+
+  - id: "pt:operation/contract-signature-routing/record-signature-result"
+    purpose: "Record that a routed contract was signed, or was returned with reasons, so the team knows the result."
+    kind: command
+    when_to_use: >-
+      Use it when a person with the authority has signed the contract, or the Management Team has returned it with reasons.
+    when_not_to_use: >-
+      Never use it to make a contract signed: it records a person's act and performs none.
+      A returned contract is never recorded as signed. It does not enter the contract in the register.
+    inputs:
+      - fact: "The result of the signature"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From Governance for an above-limit contract; from the holder of the delegated authority otherwise (not named). Who signed is personal data."
+    outputs:
+      - fact: "The result made known to the team"
+        to: "pt:role/account-executive"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [4, 5]
+    errors:
+      - "pt.not-found.signature-route-not-found"
+      - "pt.not-permitted.routing-signs-nothing"
+      - "mgmt.declined.contract-returned-with-reasons"
+      - "pt.withdrawn.customer-withdrew-before-signature"
+    permission: "pt:permission/contract-signature-routing/record-signature-result"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+        - "pt:role/team-governance-liaison"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the team may do with a returned contract, and what follows a customer's withdrawal, are open (contract Error behaviour)."
+
+events: []
+
+open_questions:
+  - "No event is written: no cross-domain contract exists for the Governance row (contract open question 2). The above-limit request and its result should become events once one is written."
+  - "The signature itself (the secondary mode, human-only) has no operation: who signs within the limit is not named, and above it the act belongs to the Management Team's Above-limit contract signature."
+  - "Every routing stops with bss.undecided.delegated-limit-values until the limit has a value."
+  - "The personal-data flags have not been reviewed by Data Management & Security."

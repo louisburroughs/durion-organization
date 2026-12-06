@@ -1,0 +1,49 @@
+# id: mgmt:catalog/specification/corrective-outcome-decisions
+# status: draft
+# steward: TBD
+# capability: mgmt:capability/corrective-outcome-decisions
+# sources: ontologies/management/knowledge-graph/graph.yaml (description, mode and edges of the capability),
+#          ontologies/management/domain-models/domain-map.md (Employment & separation; Governance; Decisions
+#          from review: employee relations; the outcome of a complaint about a Management Team member),
+#          ontologies/management/domain-models/journey-map.md (mgmt:journey/payroll-run stage 2;
+#          mgmt:journey/wage-complaint stages 4 and 5; mgmt:journey/conduct-complaint stage 5;
+#          mgmt:journey/termination stage 1)
+# rules: mgmt:catalog/invariant/only-management-ends-employment
+# Not covered, because undecided: who decides the outcome of a complaint that is not about a Management
+# Team member; which outcomes exist and on what grounds; what a correction of pay holds and by when it is
+# paid; what the people concerned and the team are told; a decider who is named in the complaint; a
+# challenge to an outcome; how a board decision about a C-level executive is applied.
+# See Open questions in capabilities/corrective-outcome-decisions.md.
+Feature: Corrective outcome decisions
+
+  Scenario: The outcome of an investigated complaint is decided by a person and recorded
+    Given a complaint has been investigated and its findings are recorded
+    When the outcome is decided
+    Then the outcome is decided by a person and not by an AI agent
+    And the outcome is recorded in Employment & separation
+    And protection and support for the person who raised the complaint continue in Organizational well-being
+
+  Scenario: An upheld wage complaint leads to a correction of pay in a pay run
+    Given an employee's wage complaint has been investigated against time and pay records
+    And the complaint is upheld
+    When the outcome is applied
+    Then the correction of pay is passed to Payroll & benefits
+    And the correction is collected for a pay run
+    And the outcome decision itself calculates no pay and pays nothing
+
+  Scenario: An outcome short of termination never ends employment
+    Given a complaint has been investigated and its findings are recorded
+    When the findings may warrant ending the person's employment
+    Then the case is referred for a termination decision
+    And no employment is ended by a corrective outcome
+
+  Scenario: The outcome of a complaint about a Management Team member below C-level is decided by the C-level executives
+    Given a complaint about a Management Team member below C-level has been investigated
+    When the outcome is decided
+    Then the C-level executives decide the outcome
+    And the Employee relations investigator does not decide it
+
+  Scenario: The outcome of a complaint about a C-level executive is decided by the board
+    Given a complaint about a C-level executive has been investigated by an external investigator managed by the board
+    When the outcome is decided
+    Then the board decides the outcome

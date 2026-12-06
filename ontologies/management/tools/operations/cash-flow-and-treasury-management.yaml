@@ -1,0 +1,245 @@
+# Tool design for the capability "Cash flow and treasury management" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/cash-flow-and-treasury-management, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a prepared forecast never stands until a role holder approves it,
+# and no operation here moves cash.
+
+id: "mgmt:tools/operations/cash-flow-and-treasury-management"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/cash-flow-and-treasury-management"
+contract: "mgmt:catalog/contract/cash-flow-and-treasury-management"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+
+operations:
+  - id: "mgmt:operation/cash-flow-and-treasury-management/read-cash-forecast"
+    purpose: "Read the approved cash forecast and how the cash plan stands against cash receipts and actuals."
+    kind: query
+    when_to_use: >-
+      Use it to learn the forecast of available cash and funding sources when drawing up a
+      capital allocation, or to see how the cash plan stands against what was received and spent.
+    when_not_to_use: >-
+      It never shows a forecast that is not approved. It does not show a funding envelope or
+      spend against one; those are read from capital allocation and from the books.
+    inputs:
+      - fact: "The cash receipts"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: false
+        required: conditional
+        note: "When the tracking of the plan is read."
+      - fact: "The actuals"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: conditional
+        note: "When the tracking of the plan is read."
+    outputs:
+      - fact: "The approved cash forecast"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: false
+      - fact: "The cash plan against cash receipts and actuals"
+        to: "mgmt:role/treasurer"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2, 4]
+    errors:
+      - "mgmt.not-ready.cash-forecast-not-approved"
+      - "mgmt.not-found.cash-forecast-not-prepared"
+    permission: "mgmt:permission/cash-flow-and-treasury-management/read-cash-forecast"
+    callers:
+      roles:
+        - "mgmt:role/treasurer"
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the forecast contains is open (contract Outputs; entry open question 2). Roles outside Finance & Investor Relations are not callers: the forecast is an internal plan."
+
+  - id: "mgmt:operation/cash-flow-and-treasury-management/propose-cash-forecast"
+    purpose: "Build a cash forecast from the cash receipts and the actuals and put it forward for approval."
+    kind: command
+    when_to_use: >-
+      Use it when a capital planning round opens or the cash position changes and a forecast of
+      available cash and funding sources is needed. Nothing stands until the forecast is approved.
+    when_not_to_use: >-
+      Do not use it without both the cash receipts and the actuals. It moves no cash, sets no
+      funding envelope and changes neither the receipts nor the actuals.
+    inputs:
+      - fact: "The cash receipts"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: false
+        required: always
+      - fact: "The actuals"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+      - fact: "The borrowing capacity of the credit facilities in place"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: false
+        required: open
+        note: "Open: how it enters the forecast (contract Inputs)."
+    outputs:
+      - fact: "The prepared forecast, awaiting approval"
+        to: "mgmt:role/treasurer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 3, 4, 6]
+    errors:
+      - "mgmt.not-ready.cash-receipts-or-actuals-missing"
+      - "mgmt.undecided.cash-forecast-content-not-defined"
+      - "mgmt.undecided.open-period-figures-in-forecast"
+    permission: "mgmt:permission/cash-flow-and-treasury-management/propose-cash-forecast"
+    callers:
+      roles:
+        - "mgmt:role/treasurer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/treasurer"
+      moment: before_effect
+      what_is_approved: "That the prepared forecast stands as the corporation's cash forecast."
+    open: true
+    open_note: "The forecast's content, how a credit facility's capacity enters it and whether open-period figures may be used are open (contract open question 2; entry open question 5)."
+
+  - id: "mgmt:operation/cash-flow-and-treasury-management/approve-cash-forecast"
+    purpose: "Approve a prepared forecast so that it stands as the cash forecast and is available to capital allocation."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has read the prepared forecast against the
+      cash receipts and the actuals and accepts it.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves no movement of cash and decides no capital
+      allocation.
+    inputs:
+      - fact: "The prepared forecast"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: false
+        required: always
+      - fact: "The approval of a prepared forecast"
+        from: "mgmt:role/treasurer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved cash forecast"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 6]
+    errors:
+      - "mgmt.not-found.cash-forecast-not-prepared"
+      - "mgmt.not-ready.cash-receipts-or-actuals-missing"
+    permission: "mgmt:permission/cash-flow-and-treasury-management/approve-cash-forecast"
+    callers:
+      roles:
+        - "mgmt:role/treasurer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/treasurer"
+      moment: before_effect
+      what_is_approved: "That the forecast of available cash and funding sources is this forecast."
+    open: true
+    open_note: "Who may approve, and whether the approver may be the role holder the forecast was prepared for, is open (contract open question 4)."
+
+  - id: "mgmt:operation/cash-flow-and-treasury-management/decline-cash-forecast"
+    purpose: "Decline a prepared forecast, so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role does not accept the prepared forecast.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not withdraw a forecast already approved.
+    inputs:
+      - fact: "The prepared forecast"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: false
+        required: always
+      - fact: "The decline of a prepared forecast"
+        from: "mgmt:role/treasurer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That the prepared forecast does not stand"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "mgmt.declined.cash-forecast-not-approved"
+      - "mgmt.not-found.cash-forecast-not-prepared"
+    permission: "mgmt:permission/cash-flow-and-treasury-management/decline-cash-forecast"
+    callers:
+      roles:
+        - "mgmt:role/treasurer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/treasurer"
+      moment: before_effect
+      what_is_approved: "That the prepared forecast does not stand and nothing relies on it."
+    open: true
+    open_note: "What a planning round does after a decline is not recorded (contract open question 4)."
+
+  - id: "mgmt:operation/cash-flow-and-treasury-management/hand-over-financial-exposure"
+    purpose: "Pass a funding gap or a commitment the approved cash forecast shows to Enterprise risk as financial exposure."
+    kind: command
+    when_to_use: >-
+      Use it when an approved cash forecast shows a funding gap or a commitment, so that
+      Enterprise risk can treat it as risk. The report is in Finance's own terms.
+    when_not_to_use: >-
+      Do not use it from a forecast that is not approved, or to arrange borrowing or raise
+      capital; those are other capabilities. It does not rate or treat the risk.
+    inputs:
+      - fact: "The approved cash forecast"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Financial exposure"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [5, 6]
+    errors:
+      - "mgmt.not-ready.cash-forecast-not-approved"
+      - "mgmt.undecided.financial-exposure-content-not-defined"
+      - "mgmt.undecided.forecast-shortfall-escalation"
+      - "mgmt.undecided.cash-movement-authority-not-defined"
+    permission: "mgmt:permission/cash-flow-and-treasury-management/hand-over-financial-exposure"
+    callers:
+      roles:
+        - "mgmt:role/treasurer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/treasurer"
+      moment: before_effect
+      what_is_approved: "That the funding gap or commitment is reported to Enterprise risk as stated."
+    open: true
+    open_note: "What counts as financial exposure, when it is reported and what else follows a shortfall are open (contract error behaviour; entry open questions 4 and 6)."
+
+events:
+  - id: "mgmt:event/cash-flow-and-treasury-management/financial-exposure-reported"
+    direction: emits
+    fact: "Financial exposure"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/capital-planning-to-enterprise-risk-financial-exposure"
+    counterpart: "mgmt:subdomain/enterprise-risk"
+    operation: "mgmt:operation/cash-flow-and-treasury-management/hand-over-financial-exposure"
+
+open_questions:
+  - "No operation moves cash: who may approve and release a movement of cash, and whether two authorizations are needed, is not recorded (mgmt.undecided.cash-movement-authority-not-defined)."
+  - "The cash receipts and the actuals are consumed as input facts from inside Finance & Investor Relations (one domain, which may share a model); no event is defined for them."
+  - "Only the forecast for a capital planning round is designed. The capability's uses for payment runs, payroll, profit share funding and wind-down have no contract yet."
+  - "The same candidate role proposes, approves and declines; whether the approver may be the role holder the forecast was prepared for is a role question and is not recorded."

@@ -1,0 +1,274 @@
+# Tool design for the capability "Customer environment closure". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/customer-environment-closure, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here closes, returns or deletes anything before
+# the accountable role approves; none deletes data a legal hold or the
+# retention schedule keeps, ends a subscription, stops billing or switches
+# off the product.
+
+id: "pt:tools/operations/customer-environment-closure"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/customer-environment-closure"
+contract: "pt:catalog/contract/customer-environment-closure"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product's production operations tooling."
+
+operations:
+  - id: "pt:operation/customer-environment-closure/propose-environment-closure"
+    purpose: "Prepare the closure of a departing customer's environment: what will be returned, kept and deleted, and what will be closed."
+    kind: command
+    when_to_use: >-
+      Use it when Customer success has called for a departing customer's
+      environment to be closed, including each customer of a product being
+      retired. The prepared closure changes nothing until it is approved.
+    when_not_to_use: >-
+      Do not use it without a closure call, or to end a subscription or stop
+      billing. It plans no deletion of data a legal hold or the retention
+      schedule keeps.
+    inputs:
+      - fact: "The closure call"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: always
+        note: "Personal data where the customer is a person or a contact person is named. In a retirement, where the call comes from is open (contract open question 2)."
+      - fact: "The data rules"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+        note: "No context-map row carries them to DevOps (contract open question 1)."
+      - fact: "What the customer agreed on data return"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: conditional
+        note: "When data is to be returned."
+      - fact: "The Management Team's decision on a retirement"
+        from: "pt:subdomain/product-succession-continuity"
+        personal_data: false
+        required: conditional
+        note: "When the closure is part of a retirement."
+    outputs:
+      - fact: "The prepared closure"
+        to: "pt:role/delivery-engineer"
+        personal_data: true
+    preconditions: [1, 2, 4]
+    guarantees: [2, 3, 4, 5]
+    errors:
+      - "pt.not-ready.no-closure-call"
+      - "pt.not-ready.off-boarding-data-rules-not-available"
+      - "pt.not-ready.product-retirement-not-decided"
+      - "pt.not-permitted.closure-step-done-where-it-sits"
+      - "pt.withdrawn.closure-call-withdrawn"
+      - "pt.undecided.off-boarding-handover-not-agreed"
+      - "pt.undecided.customer-data-return-terms"
+      - "pt.undecided.retirement-step-ownership"
+    permission: "pt:permission/customer-environment-closure/propose-environment-closure"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+        - "pt:role/retirement-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "The prepared closure, before anything is closed, returned or deleted."
+    open: true
+    open_note: "Contract open questions 1, 2 and 4: no agreed message reaches DevOps, who calls for closure in a retirement, and what is returned, in what form and by when."
+
+  - id: "pt:operation/customer-environment-closure/approve-environment-closure"
+    purpose: "Approve a prepared closure, so that the customer's data is returned, kept or deleted as the data rules say and its environment and access are closed."
+    kind: command
+    when_to_use: >-
+      Use it when the accountable role has read the prepared closure and
+      accepts it. Deletion cannot be undone.
+    when_not_to_use: >-
+      Never called by an AI agent. It deletes no data a legal hold or the
+      retention schedule keeps, and it does not switch off the product.
+    inputs:
+      - fact: "The prepared closure"
+        from: "pt:subdomain/devops"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "The approval"
+        from: "pt:role/delivery-engineer"
+        personal_data: false
+        required: always
+        note: "Open: one approval or one for each irreversible step (contract open question 6)."
+      - fact: "The tools that automate off-boarding"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: open
+        note: "Whether they are a condition is not recorded (contract open question 8)."
+    outputs:
+      - fact: "The returned data"
+        to: "external party: customers"
+        personal_data: true
+      - fact: "The closed environment"
+        to: "pt:subdomain/devops"
+        personal_data: false
+      - fact: "A request to remove access"
+        to: "bss:subdomain/identity-access-management"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3]
+    errors:
+      - "pt.not-found.environment-closure-not-found"
+      - "pt.not-ready.environment-closure-not-approved"
+      - "pt.declined.customer-data-under-legal-hold"
+      - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
+      - "pt.withdrawn.closure-call-withdrawn"
+      - "pt.undecided.deletion-from-backups"
+      - "pt.undecided.customer-access-closure-scope"
+    permission: "pt:permission/customer-environment-closure/approve-environment-closure"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "The prepared closure, including what is deleted."
+    open: true
+    open_note: "Contract open questions 3, 5 and 6: deletion from backups, customer user accounts, and one approval or several."
+
+  - id: "pt:operation/customer-environment-closure/decline-environment-closure"
+    purpose: "Decline a prepared closure, so that it does not stand and nothing changes for the customer."
+    kind: command
+    when_to_use: >-
+      Use it when the accountable role does not accept the prepared closure.
+    when_not_to_use: >-
+      Never called by an AI agent. It undoes nothing already closed, returned
+      or deleted, and it does not withdraw the off-boarding.
+    inputs:
+      - fact: "The prepared closure"
+        from: "pt:subdomain/devops"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "The approval"
+        from: "pt:role/delivery-engineer"
+        personal_data: false
+        required: always
+        note: "Here: that the role declines."
+    outputs:
+      - fact: "That the closure does not stand"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "pt.declined.environment-closure-not-accepted"
+      - "pt.not-found.environment-closure-not-found"
+    permission: "pt:permission/customer-environment-closure/decline-environment-closure"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "That the prepared closure is declined and does not stand."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/customer-environment-closure/record-closure-confirmation"
+    purpose: "Record that an approved closure has been carried out and confirm it to Customer success: what was closed, and which data was returned, kept or deleted."
+    kind: command
+    when_to_use: >-
+      Use it once the approved closure has been carried out, so that the
+      off-boarding, or the retirement, can record the step as done.
+    when_not_to_use: >-
+      Never confirm data as deleted that a legal hold or the retention
+      schedule keeps, or that remains in backups while that question is open.
+      It confirms nothing to the customer; that is done in Customer success &
+      accounts.
+    inputs:
+      - fact: "The closed environment"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Confirmation of the closure"
+        to: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [1, 3, 5]
+    errors:
+      - "pt.not-found.environment-closure-not-found"
+      - "pt.not-ready.environment-closure-not-approved"
+      - "pt.undecided.deletion-from-backups"
+      - "pt.undecided.off-boarding-handover-not-agreed"
+    permission: "pt:permission/customer-environment-closure/record-closure-confirmation"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "That the closure is confirmed as carried out, and which data was returned, kept or deleted."
+    open: true
+    open_note: "Contract open questions 1 and 3: no agreed message carries the confirmation, and deletion from backups is not settled."
+
+  - id: "pt:operation/customer-environment-closure/read-environment-closure"
+    purpose: "Read how far the closure of a customer's environment has come: called for, prepared, approved, carried out, confirmed."
+    kind: query
+    when_to_use: >-
+      Use it to follow one customer's closure, or every customer's in a
+      retirement, before the off-boarding or the retirement is recorded as
+      complete.
+    when_not_to_use: >-
+      It changes nothing and returns none of the customer's data.
+    inputs:
+      - fact: "The customer asked about"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: always
+        note: "Personal data where the customer is a person."
+    outputs:
+      - fact: "The prepared closure"
+        to: "pt:subdomain/devops"
+        personal_data: true
+      - fact: "Confirmation of the closure"
+        to: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.environment-closure-not-found"
+    permission: "pt:permission/customer-environment-closure/read-environment-closure"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+        - "pt:role/retirement-coordinator"
+        - "pt:role/customer-success-partner"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row ends in DevOps for off-boarding, so no cross-domain contract carries the closure call, the data rules or the confirmation (contract open question 1)."
+  - "Who calls for closure in a retirement, and whether closures are approved one by one, is open (contract open question 2)."
+  - "How deletion reaches backups is open (contract open question 3); no operation alters a backup."
+  - "A closure names a customer and returns its data, which may hold personal data; the personal-data flags have not been reviewed by Data Management & Security."

@@ -1,0 +1,171 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/tmlu-commitment-mediation (label: TMLU commitment conflict
+# coaching), for bss:journey/tmlu-commitment-dispute, stages 3 and 5.
+# Kept visible: conflict coaching is a service people ask for and never a gate; it approves no
+# escalation and decides nothing about a commitment. The capability is human-only: no AI agent
+# may call any operation. No operation stores anything that was said, an outcome, or any TMLU
+# content: Business Support holds no TMLU record.
+
+id: "bss:tools/operations/tmlu-commitment-mediation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/tmlu-commitment-mediation"
+contract: "bss:catalog/contract/tmlu-commitment-mediation"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: manual
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+
+operations:
+  - id: "bss:operation/tmlu-commitment-mediation/request-commitment-conflict-coaching"
+    purpose: "Ask Business Support for conflict coaching for the people concerned with an unfulfilled TMLU commitment."
+    kind: command
+    when_to_use: >-
+      Use it when a member's TMLU commitment is not being fulfilled, direct discussion and
+      renegotiation have not settled it, and the people concerned want to be coached and
+      advised on ways through it. The TMLU facilitator uses it to hand the unfulfilled
+      commitment over where the renegotiation was facilitated.
+    when_not_to_use: >-
+      Nothing waits for it and it approves nothing: the team decides itself whether to
+      escalate. Do not use it to ask for a go-between, a ruling on the commitment or an
+      outside mediator, and never attach the TMLU or anything said in a negotiation. Do not
+      use it for a conduct or wage complaint, which belongs to Human Resources.
+    inputs:
+      - fact: "Request for conflict coaching"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: "An input fact, not something approved. It shows that a named member's commitment is in dispute; what intake may record is open (contract open question 9), and so is who must ask (contract open question 2)."
+      - fact: "Hand-over of the unfulfilled commitment"
+        from: "bss:role/tmlu-facilitator"
+        personal_data: true
+        required: conditional
+        note: "When TMLU facilitation supported the renegotiation. Never the TMLU record; what else it may carry is open (contract open question 4)."
+      - fact: "That direct discussion and renegotiation took place"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "Whether it is a condition, and how it is known, is open (contract open question 1)."
+    outputs:
+      - fact: "That the request for conflict coaching was received"
+        to: "bss:role/mediator"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [4, 6, 7]
+    errors:
+      - "bss.declined.conflict-coach-not-a-go-between"
+      - "bss.declined.outside-mediator-not-arranged"
+      - "bss.declined.escalation-decision-stays-with-team"
+      - "bss.not-permitted.tmlu-record-not-held-in-business-support"
+      - "bss.undecided.earlier-steps-before-tmlu-commitment-coaching"
+      - "bss.undecided.conflict-coaching-without-every-person"
+      - "bss.undecided.unfulfilled-commitment-hand-over-content"
+      - "bss.undecided.tmlu-commitment-coaching-for-team-without-link"
+      - "bss.undecided.confidential-request-record"
+      - "bss.undecided.service-request-withdrawn-or-changed"
+    permission: "bss:permission/tmlu-commitment-mediation/request-commitment-conflict-coaching"
+    callers:
+      roles:
+        - "pt:role/consensus-facilitator"
+        - "pt:role/tmlu-steward"
+        - "bss:role/tmlu-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the earlier steps are a condition, who must ask, what the hand-over carries and what may be recorded of the request are open (contract open questions 1, 2, 4 and 9). A person concerned who asks for themselves has no role in a graph."
+
+  - id: "bss:operation/tmlu-commitment-mediation/record-commitment-conflict-coaching-given"
+    purpose: "Record that conflict coaching over an unfulfilled TMLU commitment took place, as a fact about the engagement and nothing of its content."
+    kind: command
+    when_to_use: >-
+      Use it when the Conflict coach has coached the people who asked, after the suitability
+      check found a disagreement and not a complaint. The fact is what an escalation later
+      shows as a step already taken.
+    when_not_to_use: >-
+      Do not use it to record anything that was said, whether the commitment was fulfilled,
+      whether the matter was settled, or any wording of a commitment: the team records its
+      own outcome in its own TMLU records. Do not use it to say that an engagement has ended.
+    inputs:
+      - fact: "Request for conflict coaching"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "That the matter is a disagreement and not a complaint"
+        from: "bss:role/mediator"
+        personal_data: true
+        required: always
+        note: "The result of the suitability check; it stays in the engagement."
+    outputs:
+      - fact: "That conflict coaching took place"
+        to: "bss:subdomain/mediation-conflict-resolution"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5, 7]
+    errors:
+      - "bss.not-ready.conflict-coaching-not-requested"
+      - "bss.declined.conflict-coach-not-a-go-between"
+      - "bss.declined.resolution-stays-with-the-people"
+      - "bss.declined.tmlu-commitments-stay-with-member-and-team"
+      - "bss.declined.complaint-not-taken-in-conflict-coaching"
+      - "bss.not-permitted.tmlu-record-not-held-in-business-support"
+      - "bss.undecided.conflict-coaching-engagement-end"
+      - "bss.undecided.tmlu-commitment-coaching-outcome-told"
+    permission: "bss:permission/tmlu-commitment-mediation/record-commitment-conflict-coaching-given"
+    callers:
+      roles:
+        - "bss:role/mediator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "When an engagement ends, what may be kept of it and whether an outcome may be told are open (contract open question 5)."
+
+  - id: "bss:operation/tmlu-commitment-mediation/read-commitment-conflict-coaching-status"
+    purpose: "See whether conflict coaching over an unfulfilled TMLU commitment that was asked for has been received or has taken place."
+    kind: query
+    when_to_use: >-
+      Use it when the Conflict coach needs to know where a requested engagement stands, or
+      to confirm, for the steps already taken on an escalation, that conflict coaching took
+      place.
+    when_not_to_use: >-
+      It returns nothing that was said, no outcome and nothing of a TMLU, to anyone. The
+      rest of the team and the TMLU facilitator do not use it to learn about the coaching,
+      and it is not evidence for or against a member.
+    inputs:
+      - fact: "Request for conflict coaching"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "That conflict coaching took place"
+        to: "bss:role/mediator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [5]
+    errors:
+      - "bss.not-ready.conflict-coaching-not-requested"
+      - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
+    permission: "bss:permission/tmlu-commitment-mediation/read-commitment-conflict-coaching-status"
+    callers:
+      roles:
+        - "bss:role/mediator"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "Whether direct discussion and renegotiation are a condition of conflict coaching over a commitment, and how that is known, is not decided (contract open question 1)."
+  - "Who the people concerned are, and whether one side may be coached without the other, is not decided (contract open question 2)."
+  - "What the hand-over from TMLU facilitation may carry is not decided; no operation accepts TMLU content or anything said in a negotiation (contract open question 4)."
+  - "When an engagement ends, what may be kept of it and whether an outcome may be told is not decided; no operation stores an outcome (contract open question 5)."
+  - "Callers in the Technical, Management and Business Support Teams are not defined; no context-map row carries conflict coaching to them (contract open question 6)."
+  - "No event is defined: the existing cross-domain contract announces nothing about an engagement across the boundary."
+  - "Whether these operations are separate from those of conflict coaching (bss:capability/disagreement-mediation) depends on whether the two capabilities stay apart (contract open question 11)."

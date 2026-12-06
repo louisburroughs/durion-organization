@@ -1,0 +1,106 @@
+---
+id: tech:catalog/capability/team-work-planning
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/team-work-planning]
+sources:
+  - mgmt:rag/organizational-operating-model
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/context-map.md
+  - tech:catalog/capability/responsibility-allocation
+  - tech:catalog/capability/staffing-needs-planning
+  - tech:catalog/capability/commitment-matching
+---
+
+# Team work planning
+
+Planning the Technical Team's own work across its experiments, methods and tooling, including the method and tooling it supplies for a mandatory cross-team change in time for its fixed date. In *Adjusting membership after a member is selected by another team* it is where the team's work is replanned once the member's responsibilities have been reallocated.
+
+## Where it sits
+
+Subdomain **Project management**, in the Technical Team's **Team Management** domain ("Planning and coordinating the team's own work, matching it to members' commitments and tracking progress", Technical domain map). The subdomain says where the responsibility sits; it does not act.
+
+The graph relates the capability to:
+
+- Technology research & experiments (Experimentation & Innovation): "source of technical priorities and experiment work";
+- Shared services management (Management Team): "declaration that the change is mandatory; the date the team plans its method and tooling work to";
+- Technology portability & migration methods: "source of the method for a mandatory cross-team change, whose work is planned here";
+- CI/CD practices & pipeline tooling: "source of the tooling for a mandatory cross-team change, whose work is planned here".
+
+The Technical Team context map says the five Team Management subdomains have no recorded links inside the team yet, and it has no row that carries any of the four relations above into Project management (open question 5).
+
+## Roles
+
+All candidates from the graph; none is agreed.
+
+- **Accountable:** Work coordinator (`tech:role/work-coordinator`).
+- **Contributing:** none is recorded on the capability.
+- **In `tech:journey/membership-adjustment-after-transfer`, stage 5:** the stage's roles are the Work coordinator, the Membership coordinator (`tech:role/membership-coordinator`) and the Talent pathway steward (`tech:role/talent-pathway-steward`); the stage also uses Staffing needs planning, to which the Work coordinator contributes the "Workload view from the team's planned work" (graph).
+
+## How it is done
+
+Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Choosing and ordering experiments and tooling work is the team's judgement; AI can draft plans and check fixed dates."
+
+## Starts when
+
+A planning period starts or priorities change (`tech:journey/team-work-planning-cycle`, trigger); Shared services management declares a mandatory cross-team change with a fixed date (`tech:journey/mandatory-change-work-planning`, trigger); or something the plan counts on changes. In `tech:journey/membership-adjustment-after-transfer` (stage 5, "Replanning of work, mentor capacity and staffing") it starts when a member selected by another team is leaving the team's membership and the member's responsibilities have been reallocated (stages 2 and 3).
+
+## Ends when
+
+The team's work plan covers the team's own work as the team has chosen and ordered it, and the planned work is available for matching to members' commitments (Technical domain map; `tech:journey/team-work-planning-cycle`, outcome "An agreed team work plan matched to TMLU commitments"). In the membership-adjustment journey it ends when the plan no longer counts on the member who has left and the workload view from the planned work is available for Staffing needs planning.
+
+## Exceptions
+
+Settled by a source:
+
+- **A mandatory cross-team change.** The Technical Team does not run or track the change: "The Management Team tracks the change (Shared services management) ... The Technical Team supplies the method and tooling" (Technical domain map, Decisions from review). What is planned here is the team's own method and tooling work, in time for the fixed date. The method is supplied from Technology portability & migration methods and the tooling from CI/CD practices & pipeline tooling (Decisions from review).
+- **What an AI agent drafts is not the plan.** "Choosing and ordering experiments and tooling work is the team's judgement; AI can draft plans and check fixed dates" (graph mode reason).
+- **Only the team's own work.** The Technical Team "runs nothing in production" and Product Teams "build, deploy and run their own products" (Technical domain map, Purpose and scope decisions); no Product Team's work is planned here.
+- **Matching to commitments, allocation and TMLUs are elsewhere.** Planned work is matched to members' commitments in [Commitment matching](commitment-matching.md); responsibilities are allocated in [Responsibility allocation](responsibility-allocation.md); this capability changes no TMLU and no allocation.
+
+Not settled; each is an open question:
+
+- How a plan, or a change to it, becomes the team's plan (open question 1).
+- What follows when the method or tooling work cannot be ready in time for the fixed date (open question 3).
+- Where mentor capacity is replanned in the membership-adjustment journey (open question 4).
+
+## Rules it depends on
+
+No rule in the Technical Team's catalog governs this capability, and none was written.
+
+- The team plans its own work: Technical domain map, Team Management, Project management. It has no catalog rule entry (open question 7).
+- The Technical Team does not run a mandatory cross-team change and supplies its method and tooling: Technical domain map, Decisions from review ("Does the Technical Team run a mandatory cross-team change ...?"; "Which Technical Team subdomain supplies the method and tooling ...?"). No catalog rule entry (open question 7).
+- Consensus, where the plan needs a collective decision: the slot's files govern, [Consensus decision-making (common)](../../../management/knowledge-catalog/capabilities/common-consensus-decision-making.md).
+
+## Used by
+
+- `tech:journey/membership-adjustment-after-transfer`, "Adjusting membership after a member is selected by another team", stage 5, Replanning of work, mentor capacity and staffing.
+- Other journeys in the graph, not taken through phase 5 for this capability: `tech:journey/team-work-planning-cycle` (stages 1, 2 and 6), `tech:journey/mandatory-change-work-planning` (1, 3), `tech:journey/first-tmlu-agreement` (5), `tech:journey/long-absence-cover` (5), `tech:journey/member-resignation` (6), `tech:journey/staffing-plan-review` (2), `tech:journey/research-agenda-cycle` (5), `tech:journey/innovation-intake-and-experiment` (3), `tech:journey/sandbox-lifecycle` (1), `tech:journey/ontology-practice-assessment` (4), `tech:journey/team-consensus-decision` (5), `tech:journey/unresolved-issue-escalation` (4), `tech:journey/team-risk-reporting` (4), `tech:journey/operating-budget-cycle` (1), `tech:journey/budget-tracking-and-adjustment` (3), `tech:journey/team-process-improvement` (3). The full list is in [`../../domain-models/journey-map.md`](../../domain-models/journey-map.md).
+
+## Specification
+
+[`../specifications/team-work-planning.feature`](../specifications/team-work-planning.feature)
+
+## Contract
+
+[`../contracts/team-work-planning.md`](../contracts/team-work-planning.md) (draft)
+
+## Personal data
+
+The work plan may name which member carries which planned work, and the notice that a member is leaving the membership is a fact about a member. They are the team's own records, held in Project management and Membership & hiring; none is stored in this repository. The priorities and the declared change and its date are not personal data.
+
+## Open questions
+
+1. **How does a plan become the team's plan?** `tech:journey/team-work-planning-cycle` has a stage "Team agreement of the plan" (Consensus facilitator) and an outcome "An agreed team work plan"; the graph's mode reason calls choosing and ordering "the team's judgement". `tech:journey/membership-adjustment-after-transfer` replans at stage 5 with no agreement stage. No source says whether every plan, or every change to it, needs the team's consensus, or only the plan of a planning period.
+2. **What a planning period is**, and how often the plan is made, is not recorded.
+3. **What follows when the method or tooling work cannot be ready in time for the fixed date** of a mandatory change: who is told, and whether the date or the team's other work gives way. `tech:journey/mandatory-change-work-planning` has a stage "Tracking to the fixed date and risk reporting"; no rule is recorded.
+4. **Where mentor capacity is replanned.** Stage 5 of the membership-adjustment journey is named "Replanning of work, mentor capacity and staffing" and uses this capability and Staffing needs planning only; Mentor capacity monitoring is not used in the stage.
+5. **No context-map row** carries the technical priorities, the declaration of a mandatory change and its date, or the method and tooling work into Project management. The Management Team's row "technical priorities" arrives in Technology research & experiments; the Product Team's context map has a row for mandatory changes into its Project management, the Technical Team's has none.
+6. **What the plan holds about members.** Whether the plan names members, and what an AI agent may read to draft it, are not recorded.
+7. **Whether "the team plans its own work" and "the Technical Team runs no mandatory cross-team change" become catalog rules**, and in which team's catalog.
+8. **Where the plan is recorded, and for how long.**
+9. **Role question, parked:** who holds the Work coordinator role is a role question for the Management domain map's open questions.

@@ -1,0 +1,150 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/privileged-access-register, for one journey only:
+# a person who gains privileged access and later leaves
+# (bss:journey/person-access-lifecycle, stages 4 and 6).
+
+id: "bss:tools/operations/privileged-access-register"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/privileged-access-register"
+contract: "bss:catalog/contract/privileged-access-register"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: workplace access and devices."
+
+operations:
+  - id: "bss:operation/privileged-access-register/record-privileged-access"
+    purpose: "Bring the register up to date with who holds administrative access to critical systems, accounts and shared secrets, and flag what a single person or team holds."
+    kind: command
+    when_to_use: >-
+      Use it at the journey's stage "Recording of privileged access", when a person has been
+      granted or has lost administrative access, and again when a holder has left and their
+      access has been removed. It follows the rule and waits for no approval.
+    when_not_to_use: >-
+      It grants and removes no access: use access provisioning or access revocation. It
+      arranges no emergency (break-glass) access, which is held in Workplace technology &
+      support. It never assumes what counts as privileged where that is not defined.
+    inputs:
+      - fact: "The administrative access held"
+        from: "bss:subdomain/identity-access-management"
+        personal_data: true
+        required: always
+      - fact: "The declaration of accounts a team holds"
+        from: "pt:subdomain/devops"
+        personal_data: true
+        required: open
+        note: "An input fact, not a request to be approved. Graph relation only; no context-map row carries it, and nothing is recorded for the other teams (contract open question 2)."
+      - fact: "The access policy for privileged accounts"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: open
+        note: "Not written (contract precondition 2)."
+      - fact: "That a holder has left and their access is removed"
+        from: "bss:subdomain/identity-access-management"
+        personal_data: true
+        required: conditional
+        note: "At the journey's stage 6."
+    outputs:
+      - fact: "The register"
+        to: "bss:subdomain/identity-access-management"
+        personal_data: true
+      - fact: "The single-holder flags"
+        to: "bss:subdomain/identity-access-management"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 6]
+    errors:
+      - "bss.undecided.privileged-access-not-defined"
+      - "bss.not-ready.privileged-accounts-not-declared"
+      - "bss.undecided.privileged-access-left-without-holder"
+      - "bss.undecided.single-holder-flag-handover-message"
+    permission: "bss:permission/privileged-access-register/record-privileged-access"
+    callers:
+      roles:
+        - "bss:role/access-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "What the register covers is not defined, and how access it cannot see is declared is not recorded (contract open questions 1 and 2). Precondition 3 applies at stage 6 only. Proposed, not decided: an AI agent may bring the register up to date with no person present, because the graph's mode is deterministic."
+
+  - id: "bss:operation/privileged-access-register/read-privileged-access"
+    purpose: "Read who holds administrative access to a critical system, account or shared secret, or what a person or team holds."
+    kind: query
+    when_to_use: >-
+      Use it to see who can reach a critical system, or to confirm that a person who has left
+      is no longer shown as a holder.
+    when_not_to_use: >-
+      It changes nothing and returns no secret. It is not an access review: whether a holder
+      still needs the access is decided there.
+    inputs:
+      - fact: "The administrative access held"
+        from: "bss:subdomain/identity-access-management"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The register"
+        to: "bss:role/access-administrator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 3, 4]
+    errors:
+      - "bss.not-found.no-privileged-access-recorded"
+      - "bss.undecided.shared-secret-handover-on-departure"
+    permission: "bss:permission/privileged-access-register/read-privileged-access"
+    callers:
+      roles:
+        - "bss:role/access-administrator"
+        - "bss:role/security-risk-architect"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who may read the register beyond the accountable and the contributing role is not decided (contract open question 6)."
+
+  - id: "bss:operation/privileged-access-register/list-single-holder-access"
+    purpose: "List the critical systems, accounts and shared secrets the register flags as held by a single person or a single team."
+    kind: query
+    when_to_use: >-
+      Use it to see where Durion depends on one holder, for example after a person has left
+      and the register has been brought up to date.
+    when_not_to_use: >-
+      It changes nothing, rates no risk and arranges no emergency (break-glass) access: that
+      is asked for in Workplace technology & support. It passes no flag to another team.
+    inputs:
+      - fact: "The administrative access held"
+        from: "bss:subdomain/identity-access-management"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The single-holder flags"
+        to: "bss:role/security-risk-architect"
+        personal_data: true
+      - fact: "The pointer to Workplace technology & support"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 5]
+    errors:
+      - "bss.not-found.no-privileged-access-recorded"
+      - "bss.undecided.single-holder-flag-handover-message"
+      - "bss.declined.emergency-access-not-held-here"
+    permission: "bss:permission/privileged-access-register/list-single-holder-access"
+    callers:
+      roles:
+        - "bss:role/access-administrator"
+        - "bss:role/security-risk-architect"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The graph names Enterprise risk and Workplace technology & support (Management Team) as users of the flags; no context-map row carries them, and whether a company-wide list fits the decision on key-person dependency is not decided (contract open questions 3 and 4), so no Management Team role is listed as a caller."
+
+open_questions:
+  - "No event is defined: no context-map row carries a declaration of accounts into Identity & access management or a flag out of it, so no cross-domain contract exists (contract open questions 2 and 3)."
+  - "No operation hands over or changes a shared secret a leaver knew: the register only records holders, and what happens to the secret is not recorded (contract open question 5)."
+  - "The capability is rule-driven and generated from access systems, but the template names only roles and AI agents as callers: whether the register is brought up to date with nobody calling it is not expressible here."
+  - "Every fact is marked as personal data because the register names who can reach critical systems; who may read it is to be decided (contract open question 6)."
+  - "Services and AI agents, the access review and the security risk assessment need their own reading of these operations when their journeys are written."

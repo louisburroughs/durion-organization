@@ -1,0 +1,50 @@
+# id: pt:catalog/specification/succession-case-preparation
+# status: draft
+# steward: TBD
+# capability: pt:capability/succession-case-preparation
+# rules: mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team,
+#        mgmt:catalog/policy/team-failure-determination-reserved-to-the-management-team,
+#        mgmt:catalog/policy/first-members-and-rebuilding-in-portfolio
+# sources: ontologies/product-team/knowledge-graph/graph.yaml (candidate capability, basis proposal, its description and
+#          its mode reason);
+#          ontologies/product-team/domain-models/domain-map.md (Product succession & continuity; Decisions from review:
+#          arranging cover when the team cannot run its product is reserved to the Management Team; rebuilding sits in
+#          Product portfolio management);
+#          ontologies/management/domain-models/journey-map.md ("Deciding the succession, transfer or retirement of a
+#          product", stage 1)
+# The steps "the members have written it themselves" and "the Continuity steward records" rest on the graph's candidate
+#          mode, its reason and its owner.
+# Not specified because undecided: how the case reaches the Management Team; what a case must hold and whether it may
+#          put a retirement; whether the team must agree the case by consensus; what it may say about named members;
+#          whether a recorded case can be changed or withdrawn.
+Feature: Succession case preparation
+  Setting out the team's situation and options for the Management Team's decision on splitting the team, recruiting
+  successors or transferring the product, including telling it when the team can no longer run its product and needs
+  cover or a rebuild.
+
+  Scenario: A succession case sets out the team's situation and its options
+    Given the members have set out the team's situation and the options for its product themselves
+    When the Continuity steward records the succession case
+    Then the succession case stands with the situation and the options it sets out
+    And it is ready to be a ground for the Management Team's succession decision
+
+  Scenario: A drafted text alone is not the team's succession case
+    Given an AI agent has drafted a succession case
+    And the Continuity steward has not recorded it as the members' own
+    When the succession case is relied on
+    Then no succession case stands
+    And the draft is given as a draft only
+
+  Scenario: A succession case decides nothing
+    Given a succession case stands and favours one of its options
+    When the team relies on the case
+    Then no split of the team, recruiting of successors or transfer of the product has been decided
+    And the decision remains for the Management Team to make
+    And no team has been declared failing
+
+  Scenario: A team that can no longer run its product says so in its case
+    Given the team can no longer run its product
+    When the Continuity steward records the succession case
+    Then the case says that the team can no longer run its product and needs cover or a rebuild
+    And the team has arranged no cover and begun no rebuild
+    And arranging cover and rebuilding the team remain with the Management Team

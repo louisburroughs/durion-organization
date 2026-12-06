@@ -1,0 +1,167 @@
+# Tool design for the capability "Commitment matching" (Technical Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/commitment-matching, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here changes a TMLU, allocates a responsibility, plans
+# work or decides what follows for unmatched work. A match stands only once the member
+# whose commitment it is has confirmed it.
+
+id: "tech:tools/operations/commitment-matching"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/commitment-matching"
+contract: "tech:catalog/contract/commitment-matching"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+
+operations:
+  - id: "tech:operation/commitment-matching/read-commitment-matches"
+    purpose: "Read which planned work is matched to which member's commitment, and which planned work is unmatched."
+    kind: query
+    when_to_use: >-
+      Use it when the team's work is planned or tracked and it is needed which planned work a member's
+      commitment covers and which none covers.
+    when_not_to_use: >-
+      It never reads a member's TMLU and shows no proposed match as a match. Do not use it to see who holds
+      a responsibility: that is the allocation, in Responsibility allocation.
+    inputs:
+      - fact: "The work the team has planned, to be set against commitments"
+        from: "tech:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Which planned work is matched to which member's commitment"
+        to: "tech:role/work-coordinator"
+        personal_data: true
+      - fact: "Which planned work no member's commitment covers"
+        to: "tech:role/work-coordinator"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3, 4]
+    errors:
+      - "tech.not-ready.no-planned-work-to-match"
+    permission: "tech:permission/commitment-matching/read-commitment-matches"
+    callers:
+      roles:
+        - "tech:role/work-coordinator"
+        - "tech:role/tmlu-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 6: where a match is recorded, and for how long, is not stated."
+
+  - id: "tech:operation/commitment-matching/propose-commitment-match"
+    purpose: "Compare the planned work with the members' recorded commitments and propose matches, showing the work no commitment covers."
+    kind: command
+    when_to_use: >-
+      Use it when a work plan has been drafted or changed, or a member's TMLU has been recorded or revised,
+      to prepare matches for the members concerned and the Work coordinator.
+    when_not_to_use: >-
+      It matches nothing: each proposed match waits for the member's confirmation and the Work coordinator's
+      approval. It changes no TMLU and no allocation, and it decides nothing about unmatched work.
+      Not for a person who is not a member of the Technical Team.
+    inputs:
+      - fact: "The work the team has planned, to be set against commitments"
+        from: "tech:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "What each member has committed to in the member's TMLU"
+        from: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "Held in the team's own TMLU records. What an AI agent may read of it is not decided (contract open question 4)."
+      - fact: "Which first responsibilities a placed person has taken"
+        from: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: open
+        note: "Whether they are matched at all before the first TMLU is not decided (contract open question 1)."
+    outputs:
+      - fact: "That a piece of planned work fits a member's commitment, not yet confirmed"
+        to: "tech:role/work-coordinator"
+        personal_data: true
+      - fact: "Which planned work no member's commitment covers"
+        to: "tech:role/work-coordinator"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [3, 4, 5, 6]
+    errors:
+      - "tech.not-ready.no-planned-work-to-match"
+      - "tech.not-ready.person-not-a-team-member"
+      - "tech.undecided.placement-or-own-selection"
+      - "tech.not-ready.commitments-not-recorded"
+      - "tech.undecided.commitment-match-before-first-tmlu"
+      - "tech.declined.tmlu-not-changed-by-matching"
+      - "tech.undecided.unmatched-work-not-defined"
+    permission: "tech:permission/commitment-matching/propose-commitment-match"
+    callers:
+      roles:
+        - "tech:role/work-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/work-coordinator"
+      moment: before_effect
+      what_is_approved: "Each proposed match, once the member whose commitment it is has confirmed it."
+    open: true
+    open_note: "Contract open questions 1, 2 and 4: what is matched before a first TMLU, what follows for unmatched work, and what an AI agent may read of a TMLU."
+
+  - id: "tech:operation/commitment-matching/approve-commitment-match"
+    purpose: "Approve a proposed match that the member whose commitment it is has confirmed, so that the planned work is matched."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Work coordinator role confirms a proposed match that the member
+      concerned has confirmed.
+    when_not_to_use: >-
+      Never called by an AI agent, and never without the member's own confirmation. It does not change a
+      TMLU, allocate a responsibility or change the work plan.
+    inputs:
+      - fact: "That a piece of planned work fits a member's commitment, not yet confirmed"
+        from: "tech:subdomain/project-management"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "Confirmation given or not given"
+        from: "tech:subdomain/project-management"
+        personal_data: true
+        required: always
+        note: "Given by the member concerned, in person; the graph has no role for a team member as such."
+    outputs:
+      - fact: "Which planned work is matched to which member's commitment"
+        to: "tech:subdomain/project-management"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "tech.not-ready.commitment-match-not-proposed"
+      - "tech.not-ready.commitment-match-not-confirmed-by-member"
+      - "tech.not-ready.commitment-match-not-approved"
+      - "tech.declined.tmlu-not-changed-by-matching"
+    permission: "tech:permission/commitment-matching/approve-commitment-match"
+    callers:
+      roles:
+        - "tech:role/work-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/work-coordinator"
+      moment: before_effect
+      what_is_approved: "That the planned work is matched to the member's commitment as the member confirmed it."
+    open: true
+    open_note: "Contract open question 5: whether the member's confirmation is itself the approval, or the Work coordinator also approves, is not recorded."
+
+open_questions:
+  - "No event is written: the commitments come from Responsibilities & TMLUs and the matches stay in Project management, both inside the Team Management domain; no context-map row or cross-domain contract is involved."
+  - "A member's confirmation must come from the member concerned, but the graph has no role id for a team member as such; callers and the approver are the candidate roles only."
+  - "No operation takes unmatched work anywhere (a TMLU review, replanning, a consensus decision, a staffing need): what follows is open (contract open question 2)."
+  - "No operation ends or redoes a match when a TMLU is revised or a member leaves: not in the contract (open question 8)."

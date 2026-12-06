@@ -1,0 +1,164 @@
+# Tool design for the capability "Team work planning" (Business Support Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/team-work-planning, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here allocates a responsibility, changes a TMLU commitment,
+# reads the content of a TMLU or takes in the reason for an absence.
+
+id: "bss:tools/operations/team-work-planning"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/team-work-planning"
+contract: "bss:catalog/contract/team-work-planning"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team work planning application."
+
+operations:
+  - id: "bss:operation/team-work-planning/read-work-plan"
+    purpose: "Read the Business Support Team's current work plan."
+    kind: query
+    when_to_use: >-
+      Use it to see which work the team plans and which member is planned to do it, for matching work to
+      commitments, tracking progress or preparing a revision.
+    when_not_to_use: >-
+      It changes nothing. It shows no TMLU commitment and no reason for an absence, and it is not a view of
+      another team's work.
+    inputs:
+      - fact: "Which work the team plans, and which member is planned to do it"
+        from: "bss:subdomain/project-management"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "The team's current work plan"
+        to: "bss:role/bss-work-coordinator"
+        personal_data: true
+    preconditions: []
+    guarantees: [5]
+    errors:
+      - "bss.not-found.own-work-plan-not-found"
+    permission: "bss:permission/team-work-planning/read-work-plan"
+    callers:
+      roles:
+        - "bss:role/bss-work-coordinator"
+        - "bss:role/bss-tmlu-record-keeper"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "bss:operation/team-work-planning/propose-work-plan"
+    purpose: "Draft the team's work plan, or a revision of it, and put it forward for approval."
+    kind: command
+    when_to_use: >-
+      Use it when a planning period starts, when new work arrives, or when a member joins, leaves, is absent
+      or takes on different responsibilities, to prepare the plan for approval.
+    when_not_to_use: >-
+      It puts nothing into effect: the current plan stands until the draft is approved. Never use it to
+      allocate a responsibility or change a commitment, or to take in the reason for an absence.
+    inputs:
+      - fact: "What work the team has to do and what demand it expects for its services"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "No context-map row brings it to Project management (contract open question 1)."
+      - fact: "Which member carries which responsibility"
+        from: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "That a member's TMLU is recorded or revised; never its content"
+        from: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: conditional
+        note: "When a member is included or a TMLU changes."
+      - fact: "Which planned work is matched to a member who confirmed it, and which is unmatched"
+        from: "bss:subdomain/project-management"
+        personal_data: true
+        required: open
+        note: "Whether matching comes before or after the plan is approved is open (contract open question 4)."
+      - fact: "That a member will not be doing work for a time or any longer; never the reason"
+        from: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: conditional
+        note: "When a departure or absence changes the plan."
+    outputs:
+      - fact: "The proposed plan of the team's work"
+        to: "bss:role/bss-work-coordinator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2, 4, 5]
+    errors:
+      - "bss.not-ready.own-work-items-not-set-out"
+      - "bss.not-ready.team-capacity-not-set-out"
+      - "bss.declined.own-work-plan-changes-no-commitment"
+      - "bss.undecided.own-planning-and-matching-order"
+      - "bss.undecided.departure-or-absence-notice-to-team"
+    permission: "bss:permission/team-work-planning/propose-work-plan"
+    callers:
+      roles:
+        - "bss:role/bss-work-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/bss-work-coordinator"
+      moment: before_effect
+      what_is_approved: "The drafted or revised work plan, before it replaces the team's current plan."
+    open: true
+    open_note: "The source of work items and demand, and the order of planning and matching, are open (contract open questions 1 and 4)."
+
+  - id: "bss:operation/team-work-planning/approve-work-plan"
+    purpose: "Approve a drafted or revised work plan for the team, so that it becomes the team's current plan."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Business Support work coordinator role confirms a draft or revision
+      for the team.
+    when_not_to_use: >-
+      Never called by an AI agent. It allocates no responsibility and changes no TMLU commitment. Where
+      work and commitments diverge, the divergence goes to the review of the member's TMLU.
+    inputs:
+      - fact: "The proposed plan of the team's work"
+        from: "bss:subdomain/project-management"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "Which work the team plans, and which member is planned to do it"
+        to: "bss:subdomain/project-management"
+        personal_data: true
+      - fact: "That planned work and a member's commitments diverge; never the commitments' content"
+        to: "bss:role/bss-tmlu-record-keeper"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "bss.not-ready.own-work-plan-not-approved"
+      - "bss.undecided.own-work-plan-approval-by-team"
+    permission: "bss:permission/team-work-planning/approve-work-plan"
+    callers:
+      roles:
+        - "bss:role/bss-work-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/bss-work-coordinator"
+      moment: before_effect
+      what_is_approved: "That the draft becomes the team's current work plan."
+    open: true
+    open_note: "The graph says the team approves; whether that is a consensus decision or the accountable role's is open (contract open question 2)."
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row or cross-domain contract links Project management with any other domain; work items and demand from Service Management are named as an input fact only (contract open question 1)."
+  - "No operation records that a draft was not approved: the grounds and what follows are not recorded."
+  - "Whether an AI agent drafting the plan may read members' commitments is open (contract open question 5); the design gives it the fact about a TMLU record only."

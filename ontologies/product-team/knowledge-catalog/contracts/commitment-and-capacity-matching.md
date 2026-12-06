@@ -1,0 +1,116 @@
+---
+id: pt:catalog/contract/commitment-and-capacity-matching
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/commitment-and-capacity-matching
+graph_nodes: [pt:capability/commitment-and-capacity-matching]
+sources:
+  - pt:catalog/capability/commitment-and-capacity-matching
+  - pt:catalog/specification/commitment-and-capacity-matching
+  - pt:catalog/policy/team-keeps-its-own-tmlu-records
+  - pt:catalog/invariant/consensus-not-voting
+  - pt:catalog/contract/responsibility-allocation
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Commitment and capacity matching: capability contract
+
+Promises a Product Team's members that planned work is matched to a member's commitment only when that member has accepted the match, that planned work no commitment covers is shown as unmatched, and that matching changes no TMLU and no allocation. It sits in **Project management** (Product Team, Management domain). Written for `pt:journey/operating-budget-setting`, stage 2; what that stage takes from the capability is not recorded, so the contract promises nothing about cost (open question 1). The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The planned work | The work the team has planned, to be set against commitments | Project management (Work coordinator; the candidate capability Work planning) | no | always |
+| Who does what | Which member holds which responsibility | Responsibilities & TMLUs (context map, "who does what"; [`responsibility-allocation`](responsibility-allocation.md), output "Who does what") | yes; the team's own record, in Responsibilities & TMLUs | always |
+| The members' recorded commitments | What each member has committed to | Responsibilities & TMLUs (TMLU steward; graph, "source of who does what") | yes; held in the team's own TMLU records | always. What an AI agent may read of it is Open (open question 5) |
+| The member's acceptance of a match | Acceptance given or not given | The member concerned (no role in the graph stands for a member) | yes; the team's own record, in Project management | to approve a match |
+| A member's capacity | Open: no source says what it is or where it is read from (open question 2) | Open | Open | Open |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| A proposed match | That a piece of planned work fits a member's commitment, not yet accepted | The member concerned and the Work coordinator | yes |
+| The matches | Which planned work is matched to which member's commitment | Project management (Work coordinator), for planning and tracking the team's work | yes; the team's own record |
+| The unmatched work | Which planned work no member's commitment covers | Project management (Work coordinator). Where it goes next is Open (open question 3) | no (*Proposed:* it names the work, not a member) |
+| What the operating budget takes from the matching | Open: not recorded (open question 1) | Open; no context-map row links Project management with Team budget & P&L | Open |
+
+## Preconditions
+
+1. The team has planned work to match (specification, Background; `pt:journey/work-planning-cycle`, "Planning of the work" before "Matching of work to members' commitments").
+2. The member whose commitment is matched has commitments recorded in the team's own TMLU records (scenario "Planned work is matched to a commitment the member accepts", first Given; [`team-keeps-its-own-tmlu-records`](../policies/team-keeps-its-own-tmlu-records.md), point 1).
+3. To approve a match: a match has been proposed and the member whose commitment it is has accepted it (same scenario; graph mode reason, a candidate).
+
+## Guarantees
+
+1. Planned work is matched to a member's commitment only once the member has accepted the match and the Work coordinator has approved it ("Planned work is matched to a commitment the member accepts"). Whether both are needed is Open (open question 4).
+2. The matches are available for planning and tracking the team's work (same scenario).
+3. A proposed match the member has not accepted does not stand, and the matches already accepted and approved stand ("A proposed match does not stand until the member has accepted it").
+4. Planned work that no member's recorded commitment covers is shown to the Work coordinator as unmatched, and no commitment is matched to it ("Planned work that no commitment covers is shown as unmatched").
+5. It never changes a member's TMLU or the allocation of responsibilities ("Matching changes no TMLU and no allocation").
+6. It keeps no TMLU record and copies no content of a TMLU: the commitments are read from the team's own TMLU records ([`team-keeps-its-own-tmlu-records`](../policies/team-keeps-its-own-tmlu-records.md), points 1 and 4; no scenario, see open question 9).
+7. It states no cost and sets no budget: what the operating budget takes from it is not recorded (open question 1; no scenario).
+
+## Error behaviour
+
+Codes with the prefix `pt` belong in the Product Team's [`errors.md`](errors.md). All ten are new with this contract and are proposed in the run's notes.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| There is no planned work to match | `pt.not-ready.no-planned-work-to-match` | Nothing is proposed or matched | Plan the work (Work planning), then start again |
+| The member has no commitments recorded in the team's TMLU records | `pt.not-ready.commitments-not-recorded` | Nothing is matched to the member | Have the member's TMLU negotiated and recorded (TMLU negotiation) |
+| A match is to be approved and none has been proposed | `pt.not-ready.commitment-match-not-proposed` | Nothing is matched | Propose the match first |
+| A match is to stand or be approved and the member whose commitment it is has not accepted it | `pt.not-ready.commitment-match-not-accepted-by-member` | That work is not matched to the member; the others stand (guarantee 3) | Put the proposed match to the member |
+| A match is to stand and the Work coordinator has not approved it | `pt.not-ready.commitment-match-not-approved` | That work is not matched | Put the accepted match to the Work coordinator |
+| Matches are looked for and none is recorded for the planned work | `pt.not-found.commitment-match-not-found` | Nothing is returned | Have the matches proposed |
+| The matching is used to change a member's TMLU or the allocation of responsibilities | `pt.declined.tmlu-not-changed-by-matching` | The TMLU and the allocation are unchanged (guarantee 5) | TMLU negotiation or TMLU review for commitments; Responsibility allocation for responsibilities |
+| Planned work is unmatched and something is to follow from that; no rule says what | `pt.undecided.unmatched-work-not-defined` | The work stays shown as unmatched | Stop and raise the open question (open question 3) |
+| A member's capacity is needed to match or to refuse a match; no source says what capacity is | `pt.undecided.member-capacity-not-defined` | Nothing is matched on capacity; matches on recorded commitments stand | Stop and raise the open question (open question 2) |
+| The matching is asked for people costs, or for anything else, for the operating budget | `pt.undecided.budget-input-from-matching` | No cost is stated and nothing passes to Team budget & P&L (guarantee 7) | Stop and raise the open question (open question 1) |
+
+## Rules enforced
+
+- `pt:catalog/policy/team-keeps-its-own-tmlu-records`: guarantees 5 and 6, and the Personal data column.
+- `pt:catalog/invariant/consensus-not-voting`: the matching decides no collective matter; shows as guarantee 4 (unmatched work is shown, not settled).
+- "The team manages its own projects; there is no project manager role above it" (domain map, Project management); no catalog rule entry. Shows as the capability as a whole.
+
+Guarantees 1 and 3 rest on the graph's mode and mode reason, which are candidates.
+
+## Related capabilities
+
+Edges to capabilities of `pt:journey/operating-budget-setting` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/roadmap-prioritization` | precedes | `pt:capability/commitment-and-capacity-matching` | Stage 1 before stage 2; the context map carries "roadmap items" from Product roadmap & improvement to Project management. Order only: the planned work is made in Work planning, which this journey does not use |
+| `pt:capability/commitment-and-capacity-matching` | parallel_with | `bss:capability/team-usage-reporting` | Both are in stage 2; no source orders them or relates them |
+| `pt:capability/commitment-and-capacity-matching` | precedes | `pt:capability/operating-budget-planning` | Stage 2 before stage 4. Order only: no source shows the draft budget uses an output of the matching (open question 1) |
+
+Not reported: an edge to `pt:capability/revenue-and-cost-forecasting`, `pt:capability/revenue-expectation-forecasting` or `pt:capability/capacity-and-cost-planning` (stage 1; the last is production capacity, in DevOps): no source relates them to the matching. No edge to the Business Support advice of stage 3.
+
+## Links
+
+- Capability entry: [`../capabilities/commitment-and-capacity-matching.md`](../capabilities/commitment-and-capacity-matching.md)
+- Specification: [`../specifications/commitment-and-capacity-matching.feature`](../specifications/commitment-and-capacity-matching.feature)
+- Rules: [`../policies/team-keeps-its-own-tmlu-records.md`](../policies/team-keeps-its-own-tmlu-records.md); [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
+- Decisions: Product Team domain map, Management domain, "Project management" ("The team manages its own projects; there is no project manager role above it"). No "Decisions from review" row concerns the matching.
+- Cross-domain contracts it relies on: none exists, and none was written. "Who does what" arrives from Responsibilities & TMLUs inside the Management domain. No context-map row carries anything from Project management to Team budget & P&L (Finance), so no cross-domain contract could be written for the budget journey.
+
+## Open questions
+
+1. What stage 2 of `pt:journey/operating-budget-setting` takes from this capability (the people the planned work needs, their cost, or a check of capacity), from which role, and over which link. Guarantee 7 and the last output and error rows wait on it. How people are costed is already open in [`operating-budget-planning`](operating-budget-planning.md) (open question 3) and needs agreement from `pt-finance`, `mgmt-human-resources` and `mgmt-finance-investor-relations`.
+2. What a member's capacity is, how it is measured and where it is read from.
+3. What follows for planned work that no member's commitment covers.
+4. Whether the member's acceptance is the approval the mode asks for, or the Work coordinator also approves, and on what grounds an approval could be withheld from a match the member accepted. Guarantee 1 takes both, as a proposal.
+5. What an AI agent may read of a TMLU to compare.
+6. How notice of a leave or a long absence reaches the team for planning (`mgmt:journey/leave-request`, stage 3); no context-map row carries it.
+7. Where a match is recorded, and for how long.
+8. What happens to a match when the member's TMLU is revised, or the member leaves the team.
+9. Guarantees 6 and 7 have no scenario in the specification.

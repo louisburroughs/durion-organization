@@ -6,6 +6,166 @@ status: draft
 generated_from:
 - operations/*.yaml
 permissions:
+- id: tech:permission/adoption-documentation/propose-adoption-documentation
+  capability: tech:capability/adoption-documentation
+  kind: command
+  operations:
+  - tech:operation/adoption-documentation/propose-adoption-documentation
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Draft documentation of a packaged innovation or of approved tools and put it forward for the Innovation disseminator's approval.
+  described: true
+- id: tech:permission/adoption-documentation/approve-adoption-documentation
+  capability: tech:capability/adoption-documentation
+  kind: command
+  operations:
+  - tech:operation/adoption-documentation/approve-adoption-documentation
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Approve drafted adoption documentation as accurate and sufficient, making it available to the teams.
+  described: true
+- id: tech:permission/adoption-documentation/decline-adoption-documentation
+  capability: tech:capability/adoption-documentation
+  kind: command
+  operations:
+  - tech:operation/adoption-documentation/decline-adoption-documentation
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Decline drafted adoption documentation so that it reaches no team.
+  described: true
+- id: tech:permission/adoption-documentation/read-adoption-documentation
+  capability: tech:capability/adoption-documentation
+  kind: query
+  operations:
+  - tech:operation/adoption-documentation/read-adoption-documentation
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Read the approved documentation of a packaged innovation or of approved off-boarding tools.
+  described: true
+- id: tech:permission/advancement-and-transfer-reporting/list-outcomes-to-report
+  capability: tech:capability/advancement-and-transfer-reporting
+  kind: query
+  operations:
+  - tech:operation/advancement-and-transfer-reporting/list-outcomes-to-report
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder see which advancement and transfer outcomes have not yet been reported and which ready members are still available and unselected; it shows facts about named members.
+  described: true
+- id: tech:permission/advancement-and-transfer-reporting/propose-outcome-report
+  capability: tech:capability/advancement-and-transfer-reporting
+  kind: command
+  operations:
+  - tech:operation/advancement-and-transfer-reporting/propose-outcome-report
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder, or an AI agent acting for the holder, compile a report of advancement and transfer outcomes for approval; nothing reaches the Management Team by it.
+  described: true
+- id: tech:permission/advancement-and-transfer-reporting/approve-outcome-report
+  capability: tech:capability/advancement-and-transfer-reporting
+  kind: command
+  operations:
+  - tech:operation/advancement-and-transfer-reporting/approve-outcome-report
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Lets a person approve a compiled report so that it is reported to the Management Team; it approves no advancement, transfer or pay.
+  described: true
+- id: tech:permission/advancement-and-transfer-reporting/read-outcome-report
+  capability: tech:capability/advancement-and-transfer-reporting
+  kind: query
+  operations:
+  - tech:operation/advancement-and-transfer-reporting/read-outcome-report
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder read an approved report of advancement and transfer outcomes, which may concern named members.
+  described: true
+- id: tech:permission/billing-service-sourcing/check-billing-service-candidates
+  capability: tech:capability/billing-service-sourcing
+  kind: query
+  operations:
+  - tech:operation/billing-service-sourcing/check-billing-service-candidates
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Compare candidate billing services against the Management Team's billing requirements; decides nothing.
+  described: true
+- id: tech:permission/billing-service-sourcing/record-billing-sourcing-result
+  capability: tech:capability/billing-service-sourcing
+  kind: command
+  operations:
+  - tech:operation/billing-service-sourcing/record-billing-sourcing-result
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: Record the Sourcing analyst's decision on which billing services meet the requirements; held by a person, never an AI agent.
+  described: true
+- id: tech:permission/billing-service-sourcing/hand-over-standard-billing-service
+  capability: tech:capability/billing-service-sourcing
+  kind: command
+  operations:
+  - tech:operation/billing-service-sourcing/hand-over-standard-billing-service
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Tell Revenue collection & billing operations which service is the one standard billing service, once it is sourced.
+  described: true
+- id: tech:permission/billing-service-sourcing/read-billing-sourcing-result
+  capability: tech:capability/billing-service-sourcing
+  kind: query
+  operations:
+  - tech:operation/billing-service-sourcing/read-billing-sourcing-result
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: See the billing sourcing result, or which service is the standard billing service.
+  described: true
+- id: tech:permission/build-or-buy-evaluation/check-build-or-buy-options
+  capability: tech:capability/build-or-buy-evaluation
+  kind: query
+  operations:
+  - tech:operation/build-or-buy-evaluation/check-build-or-buy-options
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Compare the options to source and to build a technical component; decides nothing.
+  described: true
+- id: tech:permission/build-or-buy-evaluation/record-build-or-buy-outcome
+  capability: tech:capability/build-or-buy-evaluation
+  kind: command
+  operations:
+  - tech:operation/build-or-buy-evaluation/record-build-or-buy-outcome
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: Record the Sourcing analyst's decision on whether a component is sourced or built; held by a person, never an AI agent.
+  described: true
+- id: tech:permission/build-or-buy-evaluation/read-build-or-buy-outcome
+  capability: tech:capability/build-or-buy-evaluation
+  kind: query
+  operations:
+  - tech:operation/build-or-buy-evaluation/read-build-or-buy-outcome
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: See whether a component is to be sourced or built and which options were compared.
+  described: true
+- id: tech:permission/build-or-buy-evaluation/withdraw-build-or-buy-outcome
+  capability: tech:capability/build-or-buy-evaluation
+  kind: command
+  operations:
+  - tech:operation/build-or-buy-evaluation/withdraw-build-or-buy-outcome
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: Record that a build-or-buy outcome no longer stands; held by a person, never an AI agent.
+  described: true
 - id: tech:permission/capability-assessment/check-assessment-readiness
   capability: tech:capability/capability-assessment
   kind: query
@@ -45,6 +205,126 @@ permissions:
   approval: false
   ai_agent: with_person
   description: Read a person's recorded capability assessment.
+  described: true
+- id: tech:permission/commitment-matching/read-commitment-matches
+  capability: tech:capability/commitment-matching
+  kind: query
+  operations:
+  - tech:operation/commitment-matching/read-commitment-matches
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: See which of the Technical Team's planned work is matched to which member's TMLU commitment, and which planned work no commitment covers; it shows no TMLU.
+  described: true
+- id: tech:permission/commitment-matching/propose-commitment-match
+  capability: tech:capability/commitment-matching
+  kind: command
+  operations:
+  - tech:operation/commitment-matching/propose-commitment-match
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Compare the team's planned work with members' recorded TMLU commitments and propose matches for the members and the Work coordinator; nothing is matched by it.
+  described: true
+- id: tech:permission/commitment-matching/approve-commitment-match
+  capability: tech:capability/commitment-matching
+  kind: command
+  operations:
+  - tech:operation/commitment-matching/approve-commitment-match
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: Approve, as the Work coordinator, a proposed match that the member concerned has confirmed, so that the planned work is matched to that member's commitment.
+  described: true
+- id: tech:permission/component-intake/propose-component-intake
+  capability: tech:capability/component-intake
+  kind: command
+  operations:
+  - tech:operation/component-intake/propose-component-intake
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Prepare an intake check of a component handed over for the maintained reusable set, for the Component maintainer to decide on.
+  described: true
+- id: tech:permission/component-intake/approve-component-intake
+  capability: tech:capability/component-intake
+  kind: command
+  operations:
+  - tech:operation/component-intake/approve-component-intake
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Take a component into the maintained reusable set, accepting the duty to maintain it.
+  described: true
+- id: tech:permission/component-intake/decline-component-intake
+  capability: tech:capability/component-intake
+  kind: command
+  operations:
+  - tech:operation/component-intake/decline-component-intake
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Decline to take a candidate component into the maintained reusable set.
+  described: true
+- id: tech:permission/component-intake/check-component-intake
+  capability: tech:capability/component-intake
+  kind: query
+  operations:
+  - tech:operation/component-intake/check-component-intake
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: See whether a component is in the maintained reusable set.
+  described: true
+- id: tech:permission/component-maintenance-and-release/propose-component-release
+  capability: tech:capability/component-maintenance-and-release
+  kind: command
+  operations:
+  - tech:operation/component-maintenance-and-release/propose-component-release
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder, or an AI agent acting for the holder, draft a release of a shared framework or component for the Component maintainer to decide on; nothing becomes available to any team.
+  described: true
+- id: tech:permission/component-maintenance-and-release/approve-component-release
+  capability: tech:capability/component-maintenance-and-release
+  kind: command
+  operations:
+  - tech:operation/component-maintenance-and-release/approve-component-release
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets a person holding the Component maintainer role approve a drafted release so that it may be made available to Product Teams. Never an AI agent.
+  described: true
+- id: tech:permission/component-maintenance-and-release/decline-component-release
+  capability: tech:capability/component-maintenance-and-release
+  kind: command
+  operations:
+  - tech:operation/component-maintenance-and-release/decline-component-release
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets a person holding the Component maintainer role decline a drafted release so that it is available to no team. Never an AI agent.
+  described: true
+- id: tech:permission/component-maintenance-and-release/publish-component-release
+  capability: tech:capability/component-maintenance-and-release
+  kind: command
+  operations:
+  - tech:operation/component-maintenance-and-release/publish-component-release
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Lets the holder make an approved release of a shared component available to every Product Team; it changes no product and requires no team to take it.
+  described: true
+- id: tech:permission/component-maintenance-and-release/read-component-release
+  capability: tech:capability/component-maintenance-and-release
+  kind: query
+  operations:
+  - tech:operation/component-maintenance-and-release/read-component-release
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder see which releases of a shared component are available and which is the latest; no draft and nothing about any product is shown.
   described: true
 - id: tech:permission/conduct-and-conflict-of-interest-application/read-conduct-code-and-rule
   capability: tech:capability/conduct-and-conflict-of-interest-application
@@ -86,6 +366,46 @@ permissions:
   ai_agent: none
   description: See, for one matter the team is deciding, which members have declared an interest and which have stood aside. Personal data. Closed to AI agents.
   described: true
+- id: tech:permission/customer-off-boarding-automation-tooling/propose-off-boarding-tools
+  capability: tech:capability/customer-off-boarding-automation-tooling
+  kind: command
+  operations:
+  - tech:operation/customer-off-boarding-automation-tooling/propose-off-boarding-tools
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder, or an AI agent working for them, put forward off-boarding tools built to Business Support's process for approval; the tools reach no team and touch no customer data by this.
+  described: true
+- id: tech:permission/customer-off-boarding-automation-tooling/approve-off-boarding-tools
+  capability: tech:capability/customer-off-boarding-automation-tooling
+  kind: command
+  operations:
+  - tech:operation/customer-off-boarding-automation-tooling/approve-off-boarding-tools
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets a person approve built off-boarding tools so that Product Teams can obtain and run them on their own products; no AI agent may hold it.
+  described: true
+- id: tech:permission/customer-off-boarding-automation-tooling/decline-off-boarding-tools
+  capability: tech:capability/customer-off-boarding-automation-tooling
+  kind: command
+  operations:
+  - tech:operation/customer-off-boarding-automation-tooling/decline-off-boarding-tools
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Lets a person decline built off-boarding tools so that the build reaches no team; no AI agent may hold it.
+  described: true
+- id: tech:permission/customer-off-boarding-automation-tooling/read-approved-off-boarding-tools
+  capability: tech:capability/customer-off-boarding-automation-tooling
+  kind: query
+  operations:
+  - tech:operation/customer-off-boarding-automation-tooling/read-approved-off-boarding-tools
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder find the approved off-boarding tools and the process they were built to; it runs nothing and shows no customer's data.
+  described: true
 - id: tech:permission/development-planning/propose-development-plan
   capability: tech:capability/development-planning
   kind: command
@@ -115,6 +435,86 @@ permissions:
   approval: false
   ai_agent: with_person
   description: Read a person's agreed development plan.
+  described: true
+- id: tech:permission/escalation-to-management/propose-escalation
+  capability: tech:capability/escalation-to-management
+  kind: command
+  operations:
+  - tech:operation/escalation-to-management/propose-escalation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder draft, with or without an AI agent's help, the referral of an issue the Technical Team has not resolved by consensus, including the steps already taken; the draft stays in the team.
+  described: true
+- id: tech:permission/escalation-to-management/hand-over-escalation
+  capability: tech:capability/escalation-to-management
+  kind: command
+  operations:
+  - tech:operation/escalation-to-management/hand-over-escalation
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets the holder take an unresolved issue to the Management Team for resolution once the team's members have judged that consensus has failed; no AI agent may do this.
+  described: true
+- id: tech:permission/escalation-to-management/record-escalation-outcome
+  capability: tech:capability/escalation-to-management
+  kind: command
+  operations:
+  - tech:operation/escalation-to-management/record-escalation-outcome
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder record what the Management Team returned on an escalated issue, as direction for the team to take up; it never records a team decision.
+  described: true
+- id: tech:permission/escalation-to-management/read-escalation
+  capability: tech:capability/escalation-to-management
+  kind: query
+  operations:
+  - tech:operation/escalation-to-management/read-escalation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder see whether an unresolved issue has been drafted, escalated or returned with an outcome, without seeing what Business Support told the Management Team.
+  described: true
+- id: tech:permission/graduate-intake/record-graduate-received
+  capability: tech:capability/graduate-intake
+  kind: command
+  operations:
+  - tech:operation/graduate-intake/record-graduate-received
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder record that a graduate hire the Management Team placed in the Technical Team has been received for onboarding; it involves the person's identity and placement.
+  described: true
+- id: tech:permission/graduate-intake/record-intake-arrangements
+  capability: tech:capability/graduate-intake
+  kind: command
+  operations:
+  - tech:operation/graduate-intake/record-intake-arrangements
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder record which Onboarding guide is assigned to a received graduate hire and that an initial assessment is scheduled; it gives no access to an assessment.
+  described: true
+- id: tech:permission/graduate-intake/hand-over-to-onboarding
+  capability: tech:capability/graduate-intake
+  kind: command
+  operations:
+  - tech:operation/graduate-intake/hand-over-to-onboarding
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder pass a received graduate hire on to onboarding once a guide is assigned and an initial assessment is scheduled.
+  described: true
+- id: tech:permission/graduate-intake/list-graduates-in-intake
+  capability: tech:capability/graduate-intake
+  kind: query
+  operations:
+  - tech:operation/graduate-intake/list-graduates-in-intake
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder see which graduate hires have been received and what is still to be arranged for each, without any employment record or assessment.
   described: true
 - id: tech:permission/hiring-within-corporate-procedures/check-hire-readiness
   capability: tech:capability/hiring-within-corporate-procedures
@@ -155,6 +555,46 @@ permissions:
   approval: true
   ai_agent: with_person
   description: Pass the selected person's identity and published role to the Management Team's new-hire intake for employment. Sends personal data to Human Resources.
+  described: true
+- id: tech:permission/licence-clearance-record-keeping/record-licence-clearance
+  capability: tech:capability/licence-clearance-record-keeping
+  kind: command
+  operations:
+  - tech:operation/licence-clearance-record-keeping/record-licence-clearance
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Keep an approved vendor and licence assessment against its component in the licence record, citing the licence advice given on it.
+  described: true
+- id: tech:permission/licence-clearance-record-keeping/read-licence-record
+  capability: tech:capability/licence-clearance-record-keeping
+  kind: query
+  operations:
+  - tech:operation/licence-clearance-record-keeping/read-licence-record
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: See the approved assessment and cited licence advice behind a component the Technical Team recommends.
+  described: true
+- id: tech:permission/licence-clearance-record-keeping/check-licence-record
+  capability: tech:capability/licence-clearance-record-keeping
+  kind: query
+  operations:
+  - tech:operation/licence-clearance-record-keeping/check-licence-record
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: See whether a licence record is kept for a component.
+  described: true
+- id: tech:permission/licence-clearance-record-keeping/dispose-licence-record
+  capability: tech:capability/licence-clearance-record-keeping
+  kind: command
+  operations:
+  - tech:operation/licence-clearance-record-keeping/dispose-licence-record
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: Dispose of a licence record once the retention schedule allows it and no legal hold covers it.
   described: true
 - id: tech:permission/member-transfer-handover/propose-hand-over-summary
   capability: tech:capability/member-transfer-handover
@@ -296,6 +736,46 @@ permissions:
   ai_agent: unattended
   description: Read whether a person in development has a mentor, and which Mentor.
   described: true
+- id: tech:permission/model-provider-watch/record-provider-announcement
+  capability: tech:capability/model-provider-watch
+  kind: command
+  operations:
+  - tech:operation/model-provider-watch/record-provider-announcement
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder, or an AI agent working unattended for the Model provider watcher, record that an AI model provider has announced a change to a model or the end of its support.
+  described: true
+- id: tech:permission/model-provider-watch/list-teams-known-to-depend-on-model
+  capability: tech:capability/model-provider-watch
+  kind: query
+  operations:
+  - tech:operation/model-provider-watch/list-teams-known-to-depend-on-model
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Lets the holder see which teams are known to depend on a model an announcement affects; it shows no product's internals and no personal data.
+  described: true
+- id: tech:permission/model-provider-watch/issue-model-change-notice
+  capability: tech:capability/model-provider-watch
+  kind: command
+  operations:
+  - tech:operation/model-provider-watch/issue-model-change-notice
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Lets the holder, or an AI agent working unattended, tell a team known to depend on a model what the provider announced; it changes nothing in any product.
+  described: true
+- id: tech:permission/model-provider-watch/list-model-change-notices
+  capability: tech:capability/model-provider-watch
+  kind: query
+  operations:
+  - tech:operation/model-provider-watch/list-model-change-notices
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder see which provider announcements were detected and which notices were given, for the review afterwards or to check what a team was told.
+  described: true
 - id: tech:permission/new-hire-onboarding/record-handover-received
   capability: tech:capability/new-hire-onboarding
   kind: command
@@ -335,6 +815,326 @@ permissions:
   approval: false
   ai_agent: with_person
   description: Lets the holder pass an onboarded person on to capability assessment and tell the Talent pathway steward that onboarding has ended.
+  described: true
+- id: tech:permission/non-production-isolation/record-sandbox-isolated
+  capability: tech:capability/non-production-isolation
+  kind: command
+  operations:
+  - tech:operation/non-production-isolation/record-sandbox-isolated
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Apply the isolation rules to a provisioned tools-development sandbox and record that it reaches no production system and no Product Team's sandbox.
+  described: true
+- id: tech:permission/non-production-isolation/record-isolation-breach
+  capability: tech:capability/non-production-isolation
+  kind: command
+  operations:
+  - tech:operation/non-production-isolation/record-isolation-breach
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: Record that a tools-development sandbox was found reaching a production system or a Product Team's sandbox.
+  described: true
+- id: tech:permission/non-production-isolation/check-sandbox-isolation
+  capability: tech:capability/non-production-isolation
+  kind: query
+  operations:
+  - tech:operation/non-production-isolation/check-sandbox-isolation
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: See whether a tools-development sandbox is recorded as isolated or has a breach recorded against it.
+  described: true
+- id: tech:permission/observability-pattern-adoption/propose-observability-practice
+  capability: tech:capability/observability-pattern-adoption
+  kind: command
+  operations:
+  - tech:operation/observability-pattern-adoption/propose-observability-practice
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Draft an observability practice from a reference architecture's observability pattern; the draft is offered to no team until the Observability tooling engineer approves it.
+  described: true
+- id: tech:permission/observability-pattern-adoption/approve-observability-practice
+  capability: tech:capability/observability-pattern-adoption
+  kind: command
+  operations:
+  - tech:operation/observability-pattern-adoption/approve-observability-practice
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Approve a drafted observability practice so that it is offered to every Product Team; a person only, never an AI agent.
+  described: true
+- id: tech:permission/observability-pattern-adoption/decline-observability-practice
+  capability: tech:capability/observability-pattern-adoption
+  kind: command
+  operations:
+  - tech:operation/observability-pattern-adoption/decline-observability-practice
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Decline a drafted observability practice so that no team is offered it; a person only, never an AI agent.
+  described: true
+- id: tech:permission/observability-pattern-adoption/list-observability-practices
+  capability: tech:capability/observability-pattern-adoption
+  kind: query
+  operations:
+  - tech:operation/observability-pattern-adoption/list-observability-practices
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: See which observability practices are offered to Product Teams; drafts are not shown.
+  described: true
+- id: tech:permission/product-team-innovation-intake/record-innovation-received
+  capability: tech:capability/product-team-innovation-intake
+  kind: command
+  operations:
+  - tech:operation/product-team-innovation-intake/record-innovation-received
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder record that an innovation a Product Team shared has been received, with the team it came from and in that team's own words.
+  described: true
+- id: tech:permission/product-team-innovation-intake/record-early-generalization-view
+  capability: tech:capability/product-team-innovation-intake
+  kind: command
+  operations:
+  - tech:operation/product-team-innovation-intake/record-early-generalization-view
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder record a first judgement of how far a received innovation could be made general; it generalizes nothing and offers nothing to other teams.
+  described: true
+- id: tech:permission/product-team-innovation-intake/read-received-innovation
+  capability: tech:capability/product-team-innovation-intake
+  kind: query
+  operations:
+  - tech:operation/product-team-innovation-intake/read-received-innovation
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder read one innovation a Product Team shared, as received, with any first judgement of how general it could become.
+  described: true
+- id: tech:permission/product-team-innovation-intake/list-received-innovations
+  capability: tech:capability/product-team-innovation-intake
+  kind: query
+  operations:
+  - tech:operation/product-team-innovation-intake/list-received-innovations
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder see the list of innovations Product Teams have shared and which team each came from.
+  described: true
+- id: tech:permission/profit-share-allocation/read-allocation-status
+  capability: tech:capability/profit-share-allocation
+  kind: query
+  operations:
+  - tech:operation/profit-share-allocation/read-allocation-status
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: See where the Technical Team's profit-share allocation for a period stands (share received, proposal prepared, allocation agreed), without seeing any member's share.
+  described: true
+- id: tech:permission/profit-share-allocation/record-allocation-proposal
+  capability: tech:capability/profit-share-allocation
+  kind: command
+  operations:
+  - tech:operation/profit-share-allocation/record-allocation-proposal
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Record the proposal for how the Technical Team's profit share would be allocated among its members, which includes each member's proposed share.
+  described: true
+- id: tech:permission/profit-share-allocation/record-agreed-allocation
+  capability: tech:capability/profit-share-allocation
+  kind: command
+  operations:
+  - tech:operation/profit-share-allocation/record-agreed-allocation
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Record that the Technical Team's members have agreed by consensus how their profit share is allocated, which makes it the team's allocation.
+  described: true
+- id: tech:permission/profit-share-allocation/hand-over-agreed-allocation
+  capability: tech:capability/profit-share-allocation
+  kind: command
+  operations:
+  - tech:operation/profit-share-allocation/hand-over-agreed-allocation
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Pass the Technical Team's agreed allocation, with each member's amount, on to Payroll & benefits to be paid.
+  described: true
+- id: tech:permission/progress-tracking/record-work-status
+  capability: tech:capability/progress-tracking
+  kind: command
+  operations:
+  - tech:operation/progress-tracking/record-work-status
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Record, without a person acting on each item, how each piece of the Technical Team's planned work stands, from status gathered from work systems; the Work coordinator reviews accuracy afterwards.
+  described: true
+- id: tech:permission/progress-tracking/publish-team-progress
+  capability: tech:capability/progress-tracking
+  kind: command
+  operations:
+  - tech:operation/progress-tracking/publish-team-progress
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Make the progress of the Technical Team's work visible to its members, without naming who did which work while that is undecided.
+  described: true
+- id: tech:permission/progress-tracking/list-team-progress
+  capability: tech:capability/progress-tracking
+  kind: query
+  operations:
+  - tech:operation/progress-tracking/list-team-progress
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Read how the Technical Team's planned work stands, including work whose status is not known.
+  described: true
+- id: tech:permission/progress-tracking/check-delivered-work-against-commitments
+  capability: tech:capability/progress-tracking
+  kind: query
+  operations:
+  - tech:operation/progress-tracking/check-delivered-work-against-commitments
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Read the evidence of one member's delivered work against the work matched to the member's confirmed commitments, for a TMLU review; this is personal data and never includes the TMLU's content.
+  described: true
+- id: tech:permission/readiness-review/record-mentoring-evidence
+  capability: tech:capability/readiness-review
+  kind: command
+  operations:
+  - tech:operation/readiness-review/record-mentoring-evidence
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets a Mentor record the evidence of a member's growth that a readiness review will rest on; it concerns a named member.
+  described: true
+- id: tech:permission/readiness-review/check-evidence-against-criteria
+  capability: tech:capability/readiness-review
+  kind: query
+  operations:
+  - tech:operation/readiness-review/check-evidence-against-criteria
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder see a member's mentoring evidence set against the published advancement and transfer criteria; it gives no judgement.
+  described: true
+- id: tech:permission/readiness-review/record-readiness-finding
+  capability: tech:capability/readiness-review
+  kind: command
+  operations:
+  - tech:operation/readiness-review/record-readiness-finding
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets a person record the judgement that a member is ready, or not ready, to advance or to transfer; no AI agent may use it.
+  described: true
+- id: tech:permission/readiness-review/read-readiness-finding
+  capability: tech:capability/readiness-review
+  kind: query
+  operations:
+  - tech:operation/readiness-review/read-readiness-finding
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder read whether a member has been found ready or not ready; it shows a judgement about a named member.
+  described: true
+- id: tech:permission/recommendation-and-adoption-register/record-recommendation
+  capability: tech:capability/recommendation-and-adoption-register
+  kind: command
+  operations:
+  - tech:operation/recommendation-and-adoption-register/record-recommendation
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder enter in the one register that the Technical Team recommends an item, or that a recommendation is confirmed, changed or withdrawn. No personal data.
+  described: true
+- id: tech:permission/recommendation-and-adoption-register/record-adoption
+  capability: tech:capability/recommendation-and-adoption-register
+  kind: command
+  operations:
+  - tech:operation/recommendation-and-adoption-register/record-adoption
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder record that a team has adopted a recommended item. It names the team, never a person, and asks nothing of the team.
+  described: true
+- id: tech:permission/recommendation-and-adoption-register/list-adopting-teams
+  capability: tech:capability/recommendation-and-adoption-register
+  kind: query
+  operations:
+  - tech:operation/recommendation-and-adoption-register/list-adopting-teams
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder see which teams the register shows as having adopted a recommended item, in order to reach them.
+  described: true
+- id: tech:permission/recommendation-and-adoption-register/read-register-entry
+  capability: tech:capability/recommendation-and-adoption-register
+  kind: query
+  operations:
+  - tech:operation/recommendation-and-adoption-register/read-register-entry
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder see whether the Technical Team recommends an item, the standing of that recommendation and the teams recorded as having adopted it.
+  described: true
+- id: tech:permission/recommendation-and-adoption-register/dispose-register-entry
+  capability: tech:capability/recommendation-and-adoption-register
+  kind: command
+  operations:
+  - tech:operation/recommendation-and-adoption-register/dispose-register-entry
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: Lets the holder dispose of a register entry when the retention schedule allows it and no legal hold covers it. Never an AI agent.
+  described: true
+- id: tech:permission/research-partnership-coordination/record-research-partnership
+  capability: tech:capability/research-partnership-coordination
+  kind: command
+  operations:
+  - tech:operation/research-partnership-coordination/record-research-partnership
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets a person record that the Technical Team works with a university or research body on a shared research question, including who at the partner the work is done with (personal data). No AI agent may use it.
+  described: true
+- id: tech:permission/research-partnership-coordination/record-partner-exchange
+  capability: tech:capability/research-partnership-coordination
+  kind: command
+  operations:
+  - tech:operation/research-partnership-coordination/record-partner-exchange
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets a person record what they have sent to or received from a research partner in the joint work. It sends nothing and holds nothing about a graduate or other employee. No AI agent may use it.
+  described: true
+- id: tech:permission/research-partnership-coordination/record-shared-results
+  capability: tech:capability/research-partnership-coordination
+  kind: command
+  operations:
+  - tech:operation/research-partnership-coordination/record-shared-results
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets a person record the results of completed joint research with a partner so that promising results can go on to generalization and validation. It publishes nothing. No AI agent may use it.
+  described: true
+- id: tech:permission/research-partnership-coordination/list-research-partnerships
+  capability: tech:capability/research-partnership-coordination
+  kind: query
+  operations:
+  - tech:operation/research-partnership-coordination/list-research-partnerships
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets a person see the team's research partnerships, their shared research questions and whether results are recorded, including the counterpart at each partner (personal data). No AI agent may use it.
   described: true
 - id: tech:permission/responsibility-allocation/read-allocation
   capability: tech:capability/responsibility-allocation
@@ -436,6 +1236,226 @@ permissions:
   ai_agent: unattended
   description: See whether the sandbox for a stated need, or the lab environment for a person being onboarded, is ready or what it is waiting for; changes nothing.
   described: true
+- id: tech:permission/shared-vendor-selection/check-vendor-candidates
+  capability: tech:capability/shared-vendor-selection
+  kind: query
+  operations:
+  - tech:operation/shared-vendor-selection/check-vendor-candidates
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: See how candidate vendors for a component every product depends on compare against the stated requirements. Changes nothing and selects nothing.
+  described: true
+- id: tech:permission/shared-vendor-selection/record-vendor-selection
+  capability: tech:capability/shared-vendor-selection
+  kind: command
+  operations:
+  - tech:operation/shared-vendor-selection/record-vendor-selection
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: Record the decision on which vendor every product is to depend on, or on the replacement for a vendor that must be replaced. A person's decision; no AI agent may record it.
+  described: true
+- id: tech:permission/shared-vendor-selection/hand-over-vendor-selection
+  capability: tech:capability/shared-vendor-selection
+  kind: command
+  operations:
+  - tech:operation/shared-vendor-selection/hand-over-vendor-selection
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Hand a decided selection over to Procurement so the contract can be drafted, signed and held outside the Technical Team.
+  described: true
+- id: tech:permission/shared-vendor-selection/read-vendor-selection
+  capability: tech:capability/shared-vendor-selection
+  kind: query
+  operations:
+  - tech:operation/shared-vendor-selection/read-vendor-selection
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: See which vendor has been selected for a component every product depends on. Shows no contract and no contract terms.
+  described: true
+- id: tech:permission/shared-vendor-selection/withdraw-vendor-selection
+  capability: tech:capability/shared-vendor-selection
+  kind: command
+  operations:
+  - tech:operation/shared-vendor-selection/withdraw-vendor-selection
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: Record that a selection no longer stands before a contract is signed. Ends no contract and decides no exit from a contracted vendor.
+  described: true
+- id: tech:permission/standard-billing-integration/propose-integration-change
+  capability: tech:capability/standard-billing-integration
+  kind: command
+  operations:
+  - tech:operation/standard-billing-integration/propose-integration-change
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Draft a change to the standard billing integration, for the Component maintainer to approve.
+  described: true
+- id: tech:permission/standard-billing-integration/approve-integration-change
+  capability: tech:capability/standard-billing-integration
+  kind: command
+  operations:
+  - tech:operation/standard-billing-integration/approve-integration-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Approve a drafted change so that it may be in a release every product can embed; held by a person, never an AI agent.
+  described: true
+- id: tech:permission/standard-billing-integration/decline-integration-change
+  capability: tech:capability/standard-billing-integration
+  kind: command
+  operations:
+  - tech:operation/standard-billing-integration/decline-integration-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Decline a drafted change so that no release contains it; held by a person, never an AI agent.
+  described: true
+- id: tech:permission/standard-billing-integration/publish-integration-release
+  capability: tech:capability/standard-billing-integration
+  kind: command
+  operations:
+  - tech:operation/standard-billing-integration/publish-integration-release
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Make a release of the standard billing integration, with approved changes only, available to every Product Team; changes no product.
+  described: true
+- id: tech:permission/standard-billing-integration/read-integration-release
+  capability: tech:capability/standard-billing-integration
+  kind: query
+  operations:
+  - tech:operation/standard-billing-integration/read-integration-release
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: See which release of the standard billing integration is current and what it contains.
+  described: true
+- id: tech:permission/team-risk-reporting/list-team-risks
+  capability: tech:capability/team-risk-reporting
+  kind: query
+  operations:
+  - tech:operation/team-risk-reporting/list-team-risks
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: See which risks to the Technical Team's own work, commitments and budget have been found and not yet reported; changes nothing.
+  described: true
+- id: tech:permission/team-risk-reporting/propose-team-risk-report
+  capability: tech:capability/team-risk-reporting
+  kind: command
+  operations:
+  - tech:operation/team-risk-reporting/propose-team-risk-report
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: Draft the Technical Team's report of its own delivery and financial risks for the Work coordinator to approve; the draft reports nothing.
+  described: true
+- id: tech:permission/team-risk-reporting/approve-team-risk-report
+  capability: tech:capability/team-risk-reporting
+  kind: command
+  operations:
+  - tech:operation/team-risk-reporting/approve-team-risk-report
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Approve a drafted team risk report so that it is reported to the Management Team's Enterprise risk; only a person holding the Work coordinator role.
+  described: true
+- id: tech:permission/team-risk-reporting/read-team-risk-report
+  capability: tech:capability/team-risk-reporting
+  kind: query
+  operations:
+  - tech:operation/team-risk-reporting/read-team-risk-report
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Read an approved report of the Technical Team's own risks; never a draft.
+  described: true
+- id: tech:permission/team-work-planning/read-work-plan
+  capability: tech:capability/team-work-planning
+  kind: query
+  operations:
+  - tech:operation/team-work-planning/read-work-plan
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: See the Technical Team's work plan, the planned work that is to be matched to members' commitments and the workload it asks of the team.
+  described: true
+- id: tech:permission/team-work-planning/check-fixed-dates
+  capability: tech:capability/team-work-planning
+  kind: query
+  operations:
+  - tech:operation/team-work-planning/check-fixed-dates
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Check whether the team's method and tooling work for a declared mandatory cross-team change is planned to be ready by the change's fixed date; it changes nothing.
+  described: true
+- id: tech:permission/team-work-planning/propose-work-plan-draft
+  capability: tech:capability/team-work-planning
+  kind: command
+  operations:
+  - tech:operation/team-work-planning/propose-work-plan-draft
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Draft the team's work plan, or a change to it, for the Work coordinator; a draft is not the plan and changes nothing in it.
+  described: true
+- id: tech:permission/team-work-planning/record-work-plan
+  capability: tech:capability/team-work-planning
+  kind: command
+  operations:
+  - tech:operation/team-work-planning/record-work-plan
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Record the Technical Team's work plan, or a change to it, as a person holding the Work coordinator role has taken it up.
+  described: true
+- id: tech:permission/technical-risk-reporting/list-risks-found-in-decisions
+  capability: tech:capability/technical-risk-reporting
+  kind: query
+  operations:
+  - tech:operation/technical-risk-reporting/list-risks-found-in-decisions
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: See which technical risks recorded architecture decisions show and that have not been reported. Changes nothing and reports nothing.
+  described: true
+- id: tech:permission/technical-risk-reporting/propose-technical-risk-report
+  capability: tech:capability/technical-risk-reporting
+  kind: command
+  operations:
+  - tech:operation/technical-risk-reporting/propose-technical-risk-report
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Draft a report of technical risk found in architecture decisions for the Reference architect to approve. Nothing reaches the Management Team from a draft.
+  described: true
+- id: tech:permission/technical-risk-reporting/approve-technical-risk-report
+  capability: tech:capability/technical-risk-reporting
+  kind: command
+  operations:
+  - tech:operation/technical-risk-reporting/approve-technical-risk-report
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Approve a drafted report so the technical risk in it is reported to the Management Team's Enterprise risk. A person's approval; no AI agent may give it.
+  described: true
+- id: tech:permission/technical-risk-reporting/read-technical-risk-report
+  capability: tech:capability/technical-risk-reporting
+  kind: query
+  operations:
+  - tech:operation/technical-risk-reporting/read-technical-risk-report
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: See an approved report of technical risk found in architecture decisions. Never shows an unapproved draft.
+  described: true
 - id: tech:permission/technical-skills-framework/read-skills-framework
   capability: tech:capability/technical-skills-framework
   kind: query
@@ -496,6 +1516,96 @@ permissions:
   ai_agent: none
   description: Record that a member and the team have themselves reached negotiated commitments, so that the team can be asked to agree the TMLU. People only; does not agree or record the TMLU.
   described: true
+- id: tech:permission/tmlu-record-keeping/record-agreed-tmlu
+  capability: tech:capability/tmlu-record-keeping
+  kind: command
+  operations:
+  - tech:operation/tmlu-record-keeping/record-agreed-tmlu
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets the holder record a TMLU the Technical Team has agreed as a member's current TMLU in the team's own confidential records; no AI agent may do this.
+  described: true
+- id: tech:permission/tmlu-record-keeping/read-tmlu-record
+  capability: tech:capability/tmlu-record-keeping
+  kind: query
+  operations:
+  - tech:operation/tmlu-record-keeping/read-tmlu-record
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets the holder read the content of a member's TMLU inside the Technical Team; this is confidential personal data and no AI agent may read it.
+  described: true
+- id: tech:permission/tmlu-record-keeping/check-tmlu-record
+  capability: tech:capability/tmlu-record-keeping
+  kind: query
+  operations:
+  - tech:operation/tmlu-record-keeping/check-tmlu-record
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder learn whether a member has a current TMLU and when it was last agreed, without seeing anything the TMLU says.
+  described: true
+- id: tech:permission/tmlu-record-keeping/record-tmlu-record-closed
+  capability: tech:capability/tmlu-record-keeping
+  kind: command
+  operations:
+  - tech:operation/tmlu-record-keeping/record-tmlu-record-closed
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets the holder mark the TMLU record of a person who has left the Technical Team's membership as closed; it deletes nothing and passes nothing on.
+  described: true
+- id: tech:permission/tmlu-record-keeping/record-legal-hold
+  capability: tech:capability/tmlu-record-keeping
+  kind: command
+  operations:
+  - tech:operation/tmlu-record-keeping/record-legal-hold
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets the holder record that a legal hold from Records management & retention applies to, or is lifted from, the team's TMLU records, which suspends or restores their disposal.
+  described: true
+- id: tech:permission/tmlu-record-keeping/dispose-tmlu-record
+  capability: tech:capability/tmlu-record-keeping
+  kind: command
+  operations:
+  - tech:operation/tmlu-record-keeping/dispose-tmlu-record
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets the holder dispose of a TMLU record once the retention schedule allows it and no legal hold covers it; disposal cannot be undone.
+  described: true
+- id: tech:permission/tmlu-review/check-commitment-evidence
+  capability: tech:capability/tmlu-review
+  kind: query
+  operations:
+  - tech:operation/tmlu-review/check-commitment-evidence
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder gather, inside the Technical Team, what a member and the team agreed in the member's TMLU and what the member has delivered against it, to prepare a review; it shows confidential personal data and changes nothing.
+  described: true
+- id: tech:permission/tmlu-review/record-review-result
+  capability: tech:capability/tmlu-review
+  kind: command
+  operations:
+  - tech:operation/tmlu-review/record-review-result
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Lets the holder record in the team's own TMLU records that people have reviewed a member's TMLU and whether it was confirmed or needs revising; it revises no TMLU and cannot be used by an AI agent.
+  described: true
+- id: tech:permission/tmlu-review/read-review-status
+  capability: tech:capability/tmlu-review
+  kind: query
+  operations:
+  - tech:operation/tmlu-review/read-review-status
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: Lets the holder see that a member's TMLU has been reviewed and which result the review had, without seeing the TMLU or what was said.
+  described: true
 - id: tech:permission/transfer-candidate-availability/propose-availability-profile
   capability: tech:capability/transfer-candidate-availability
   kind: command
@@ -535,4 +1645,44 @@ permissions:
   approval: true
   ai_agent: with_person
   description: End a member's listing so that the member is no longer shown as available for selection.
+  described: true
+- id: tech:permission/vendor-and-licence-assessment/propose-vendor-assessment
+  capability: tech:capability/vendor-and-licence-assessment
+  kind: command
+  operations:
+  - tech:operation/vendor-and-licence-assessment/propose-vendor-assessment
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: Draft an assessment of the technical fit of a vendor or open-source component and its licence, for the Sourcing analyst to approve.
+  described: true
+- id: tech:permission/vendor-and-licence-assessment/approve-vendor-assessment
+  capability: tech:capability/vendor-and-licence-assessment
+  kind: command
+  operations:
+  - tech:operation/vendor-and-licence-assessment/approve-vendor-assessment
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Approve a drafted assessment so that it stands as the statement of technical fit; held by a person, never an AI agent.
+  described: true
+- id: tech:permission/vendor-and-licence-assessment/decline-vendor-assessment
+  capability: tech:capability/vendor-and-licence-assessment
+  kind: command
+  operations:
+  - tech:operation/vendor-and-licence-assessment/decline-vendor-assessment
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: Decline a drafted assessment so that it does not stand; held by a person, never an AI agent.
+  described: true
+- id: tech:permission/vendor-and-licence-assessment/read-vendor-assessment
+  capability: tech:capability/vendor-and-licence-assessment
+  kind: query
+  operations:
+  - tech:operation/vendor-and-licence-assessment/read-vendor-assessment
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: See the approved assessment of technical fit for a vendor or component; never a draft.
   described: true

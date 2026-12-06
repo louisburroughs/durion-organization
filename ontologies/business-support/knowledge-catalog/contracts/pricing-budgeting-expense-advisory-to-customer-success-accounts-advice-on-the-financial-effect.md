@@ -1,0 +1,105 @@
+---
+id: bss:catalog/contract/pricing-budgeting-expense-advisory-to-customer-success-accounts-advice-on-the-financial-effect
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: bss:subdomain/pricing-budgeting-expense-advisory
+  to: pt:subdomain/customer-success-accounts
+  carries: Advice on the financial effect of a service credit or refund
+  maps:
+    - ontologies/business-support/domain-models/context-map.md
+    - ontologies/product-team/domain-models/context-map.md
+graph_nodes:
+  - bss:subdomain/pricing-budgeting-expense-advisory
+  - pt:subdomain/customer-success-accounts
+sources:
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/business-support/domain-models/domain-map.md
+  - bss:catalog/capability/credit-and-refund-advice
+  - bss:catalog/specification/credit-and-refund-advice
+  - bss:catalog/policy/financial-advice-is-advisory
+  - bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
+---
+
+# Pricing, budgeting & expense advisory to Customer success & accounts, advice on the financial effect: cross-domain contract
+
+Promises a Product Team that considers or has promised a service credit or refund, and asks, advice on its financial effect, with the decision staying the team's own.
+
+## Context-map link realized
+
+- Business Support context map, section 4, Product Teams: "Pricing, budgeting & expense advisory | Advice on the financial effect of a service credit or refund | Out to the team" (`ontologies/business-support/domain-models/context-map.md`).
+- Product Team context map, Business Support Team: "Customer success & accounts | Advice on the financial effect of a service credit or refund | Into the Product Team" (`ontologies/product-team/domain-models/context-map.md`).
+
+The two maps word it the same. Both give one direction only (out of Business Support); neither says how the team's request reaches Pricing, budgeting & expense advisory (open question 1).
+
+Not this link: the row "pricing, expense, budget and funding advice" runs to Team budget & P&L and has its own contract ([`pricing-budgeting-expense-advisory-to-team-budget-pl-advice.md`](pricing-budgeting-expense-advisory-to-team-budget-pl-advice.md)).
+
+## Owner
+
+Pricing, budgeting & expense advisory (Business Support Team, Financial Advisory) owns the meaning of the advice that is exposed. Customer success & accounts (Product Team) is its customer and owns the decision on the credit or refund. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| Advice on the financial effect | What the service credit or refund does to the team's revenue and product P&L | Open: yes where the request names a customer who is a person; flagged yes until decided | When the team asks (specification, scenario "A team is told the financial effect of a service credit or refund"). Service level: Open |
+| Advice on the effect on profit participation | Open: no rule says how a credit or refund enters the amount | no | Open |
+
+## Required
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+| Request for advice | That the team asks | Open, as above | To start; asking is the team's choice |
+| The service credit or refund | What the team is considering or has promised | Open, as above | With the request |
+
+The product results the advice rests on do not cross this link: they come from Product economics & profit participation inside Business Support.
+
+## Permitted interactions
+
+Kind of interface: a **service the team requests**. It is never a routine approval gate (context-map design rules; policy `financial-advice-is-advisory`).
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| Customer success & accounts (Product Team) | Ask for advice, or not; decide the service credit or refund within the team pricing limit, with or against the advice | Treat the advice as a decision, an approval or a refusal; go beyond the team pricing limit on the strength of the advice |
+| Pricing, budgeting & expense advisory (Business Support) | Say what the credit or refund does financially | Decide, approve or refuse a credit or refund; issue one or record one in the books; advise on what the contract obliges (that sits in Contract support); charge the team for the advice; make its advice a condition of the team's decision |
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| Team pricing limit | Business Support | Credits and refunds fall under it. The Management and Product Team glossaries hold the same term |
+| Product results | Business Support | |
+| Advice (as opposed to approval) | Business Support | Governs the whole link |
+| Service credit; Refund | none | Used in the domain maps and both context maps; in no glossary. Proposed in this run's notes |
+| Financial effect (of a service credit or refund) | none | Proposed in this run's notes; what it is measured in is Open |
+
+## Error behaviour
+
+Codes are raised by the capability contract; the new ones are in this run's notes.
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| The credit or refund is not stated | `bss.not-ready.credit-or-refund-not-stated` | States it, then asks again |
+| There are no actual product results | `bss.undecided.no-product-results-baseline` | Open; the team's decision stays its own meanwhile |
+| The team asks for the credit or refund to be decided | `bss.declined.financial-effect-advice-decides-nothing` | Decides itself |
+| The team asks here what the contract obliges | `bss.declined.contract-obligation-advised-in-contract-support` | Asks Contract support |
+| The credit or refund would fall outside the team pricing limit | `bss.undecided.credit-or-refund-outside-pricing-limit` | Open |
+
+## Links
+
+- Capability contracts on each side: [`credit-and-refund-advice.md`](credit-and-refund-advice.md); Product Team side: the capability the graph names for the decision is `pt:capability/service-credit-and-refund-decisions` (being written in the same run; not checked here).
+- Specifications: [`../specifications/credit-and-refund-advice.feature`](../specifications/credit-and-refund-advice.feature)
+- Rules: [`../policies/financial-advice-is-advisory.md`](../policies/financial-advice-is-advisory.md); [`../policies/delegated-limits-set-by-the-management-team-published-in-the-service-catalog.md`](../policies/delegated-limits-set-by-the-management-team-published-in-the-service-catalog.md)
+- Decisions: Business Support domain map, Decisions from review, "Where does Business Support's advice on service credits and refunds sit?"; "Which Product Team subdomain decides a service credit or refund for a customer?"; "Is there a separate delegated limit for service credits and refunds?"
+
+## Open questions
+
+1. The row is one-way. How the request reaches Pricing, budgeting & expense advisory (the service catalog's request intake is stage 1 of `bss:journey/credit-refund-financial-effect`) is not carried by a row.
+2. The row ends in Customer success & accounts. The graph also has the effect "carried in the team's budget and product P&L" (Team budget & P&L), and `pt:journey/budget-tracking-and-variance` uses the capability where the cost of credits and refunds is included in the team's tracking; no row carries anything there. Needs agreement from `pt-finance` and `pt-customer-experience`.
+3. Whether this advice and Contract support's advice (its own row) reach the team as one joint answer or as two.
+4. Whether the team's decision, or the credit or refund as issued, is reported back so that the effect shows in product results: not recorded.
+5. Privacy requirements for a request that names a customer who is a person are not written (Privacy & data protection).

@@ -1,0 +1,175 @@
+# Tool design for the capability "Licence clearance record keeping". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/licence-clearance-record-keeping, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the mode is deterministic, so no approval block is written. No operation gives a
+# legal opinion on a licence, keeps a draft, or holds a product's record of what it ships. No
+# vendor, component or licence is named in this file.
+
+id: "tech:tools/operations/licence-clearance-record-keeping"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/licence-clearance-record-keeping"
+contract: "tech:catalog/contract/licence-clearance-record-keeping"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/licence-clearance-record-keeping/record-licence-clearance"
+    purpose: "Keep an approved vendor and licence assessment against its component, citing the licence advice given on it."
+    kind: command
+    when_to_use: >-
+      Use it when the Sourcing analyst has approved a vendor and licence assessment for a component, so
+      that the basis for recommending the component can be shown later. Cite the licence advice where
+      Business Support gave it.
+    when_not_to_use: >-
+      Never for a draft the Sourcing analyst has not approved. It gives no legal opinion and keeps no
+      record of what a product ships. It does not decide whether an earlier record is replaced.
+    inputs:
+      - fact: "The approved assessment"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: always
+        note: "A sole trader as vendor, or a named maintainer, would make this personal data, held in Component sourcing."
+      - fact: "The licence advice"
+        from: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+        required: conditional
+        note: "When advice was given. No context-map row carries it (contract open question 4)."
+    outputs:
+      - fact: "The licence record"
+        to: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 4]
+    errors:
+      - "tech.not-ready.vendor-assessment-not-approved"
+      - "tech.not-found.vendor-assessment-not-found"
+      - "tech.declined.licence-record-is-not-the-shipped-component-record"
+      - "tech.undecided.licence-record-scope-not-defined"
+      - "tech.undecided.licence-record-on-reassessment"
+      - "tech.undecided.licence-advice-hand-over-not-defined"
+      - "tech.undecided.licence-record-authority-not-decided"
+    permission: "tech:permission/licence-clearance-record-keeping/record-licence-clearance"
+    callers:
+      roles:
+        - "tech:role/sourcing-analyst"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which components a record is kept for, what happens to an earlier record, and how advice reaches the record are open (contract open questions 2 to 4)."
+
+  - id: "tech:operation/licence-clearance-record-keeping/read-licence-record"
+    purpose: "Show the basis for a recommended component: the approved assessment kept against it and the licence advice it cites."
+    kind: query
+    when_to_use: >-
+      Use it when the basis for recommending a component must be shown, or when the Component
+      maintainer links a register entry to its licence record.
+    when_not_to_use: >-
+      It does not say whether a licence permits a use: that is Business Support's licence advice. It
+      does not say what any product ships.
+    inputs:
+      - fact: "A request to show the basis"
+        from: "tech:role/sourcing-analyst"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The basis for a recommendation"
+        to: "tech:role/sourcing-analyst"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [3, 4]
+    errors:
+      - "tech.not-found.licence-record-not-found"
+      - "tech.declined.licence-record-gives-no-legal-opinion"
+      - "tech.undecided.licence-record-authority-not-decided"
+    permission: "tech:permission/licence-clearance-record-keeping/read-licence-record"
+    callers:
+      roles:
+        - "tech:role/sourcing-analyst"
+        - "tech:role/component-maintainer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether this record or Business Support's is authoritative is open (contract open question 1); no Business Support role is a caller."
+
+  - id: "tech:operation/licence-clearance-record-keeping/check-licence-record"
+    purpose: "Check whether a licence record is kept for a component."
+    kind: query
+    when_to_use: >-
+      Use it before a component is entered in the register or taken into the reusable set, to see
+      whether its licence basis is on record.
+    when_not_to_use: >-
+      A record that exists clears nothing legally, and a missing record blocks nothing by itself: no
+      source makes a licence record a condition of intake or of a register entry.
+    inputs:
+      - fact: "A request to show the basis"
+        from: "tech:role/component-maintainer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The basis for a recommendation"
+        to: "tech:role/component-maintainer"
+        personal_data: false
+    preconditions: []
+    guarantees: [3]
+    errors:
+      - "tech.not-found.licence-record-not-found"
+    permission: "tech:permission/licence-clearance-record-keeping/check-licence-record"
+    callers:
+      roles:
+        - "tech:role/component-maintainer"
+        - "tech:role/sourcing-analyst"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a recommendation may be registered, or a component taken in, before its licence record exists is not recorded (entry, open question 6)."
+
+  - id: "tech:operation/licence-clearance-record-keeping/dispose-licence-record"
+    purpose: "Dispose of a licence record when the retention schedule allows it and no legal hold covers it."
+    kind: command
+    when_to_use: >-
+      Use it when the period the retention schedule sets for licence records has passed and no legal
+      hold covers the record.
+    when_not_to_use: >-
+      Never while a legal hold applies, and never while the schedule sets no period: the record is kept.
+      A redone assessment disposes of nothing.
+    inputs:
+      - fact: "The retention and legal-hold rules"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+        note: "No period is recorded, and no context-map row carries the rules or a hold to the Technical Team (contract open questions 4 and 5)."
+    outputs:
+      - fact: "That a record has been disposed of"
+        to: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [5]
+    errors:
+      - "tech.not-found.licence-record-not-found"
+      - "tech.declined.licence-record-under-legal-hold"
+      - "tech.undecided.licence-record-retention-period"
+    permission: "tech:permission/licence-clearance-record-keeping/dispose-licence-record"
+    callers:
+      roles:
+        - "tech:role/sourcing-analyst"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "The retention schedule sets no period for licence records, so every call stops on tech.undecided.licence-record-retention-period until one is set (contract open question 5)."
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row or cross-domain contract carries licence advice into the record, the record out to Business Support, or the retention rules and legal holds to it (contract open question 4)."
+  - "The mode is deterministic ('a system can do when the assessment is approved'); the record operation is still called by a role until the approval of an assessment is agreed to drive it by rule."
+  - "Whether this record and Business Support's licence clearance record are one record is open (contract open question 1); a merged design would replace this file."
+  - "No review of the personal-data flags by Data Management & Security has been done; a sole trader or a named maintainer would make the first input's flag true."

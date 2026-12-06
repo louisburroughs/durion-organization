@@ -1,0 +1,48 @@
+# id: pt:catalog/specification/r-d-fund-allocation
+# status: draft
+# steward: TBD
+# capability: pt:capability/r-d-fund-allocation
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/policy/team-allocates-its-own-profit-participation; pt:catalog/invariant/consensus-not-voting; pt:catalog/contract/profit-share-allocation; pt:catalog/contract/roadmap-prioritization; pt:catalog/contract/operating-budget-planning
+# Roles are candidates from the graph. No amounts or percentages are stated because none is recorded.
+# Not specified because undecided: carry-over of unspent R&D funds; a commitment larger than the R&D portion;
+#          funding an innovation trial from the R&D share or the operating budget; changing a commitment once made.
+Feature: R&D fund allocation
+  Committing part of the team's profit share to research and development
+  for the product.
+
+  # Journeys: pt:journey/profit-funded-marketing-and-r-d, stage 2; pt:journey/roadmap-cycle, stage 5
+  # Rule: pt policies/team-allocates-its-own-profit-participation, points 3 and 4 (point 3 awaits the steward)
+  Scenario: The team commits its R&D portion to named R&D work
+    Given the Product Team has agreed by consensus the split of its profit share, with an R&D portion
+    And the Profit participation steward has put to the team a proposed commitment of the R&D portion to named R&D work
+    When the Product Team agrees the commitment by consensus
+    Then the R&D fund is recorded as committed to that work
+    And the R&D fund is available to Product roadmap & improvement
+
+  # Rule: pt contracts/profit-share-allocation, precondition 2
+  Scenario: There is no R&D fund before the team has agreed the R&D portion
+    Given the Product Team has not agreed a split of its profit share for the period
+    When an R&D fund is to be committed for the period
+    Then nothing is committed as the R&D fund
+
+  # Rules: pt invariants/consensus-not-voting; pt policies/team-allocates-its-own-profit-participation, points 1 and 2
+  Scenario: A proposed commitment is not the R&D fund until the team has agreed it
+    Given a commitment of the R&D portion has been proposed
+    And the Product Team has not agreed it by consensus
+    When the R&D fund is asked for
+    Then the proposed commitment is not given as the R&D fund
+    And a majority vote, a tie-breaker or an option modelled by an AI agent does not make it the R&D fund
+    And neither the Business Support Team nor the Management Team commits it for the team
+
+  # Journey: pt:journey/roadmap-cycle, stages 5 and 6; pt contracts/roadmap-prioritization, guarantee 2
+  Scenario: The R&D fund informs the roadmap and does not order it
+    Given the Product Team has committed an R&D fund
+    When the Roadmap steward prepares the prioritization proposal
+    Then the committed R&D fund is one of the inputs to the proposal
+    And the order of the roadmap is set only by the team's own consensus on the roadmap
+
+  # Glossary: Profit participation ("on top of its operating budget"); pt contracts/operating-budget-planning, guarantee 4
+  Scenario: Committing the R&D fund does not change the operating budget
+    Given the Product Team has committed an R&D fund
+    Then the team's operating budget is unchanged
+    And the operating budget changes only by the team's consensus on the budget

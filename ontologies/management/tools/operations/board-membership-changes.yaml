@@ -1,0 +1,185 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/board-membership-changes"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/board-membership-changes"
+contract: "mgmt:catalog/contract/board-membership-changes"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a corporate records and signing application."
+
+operations:
+  - id: "mgmt:operation/board-membership-changes/read-board-change"
+    purpose: "Read a proposed or recorded change to the board's membership and where it stands."
+    kind: query
+    when_to_use: >-
+      Use it to see whether a nomination or proposal was received, whether it is decided and
+      whether its papers are approved.
+    when_not_to_use: >-
+      Do not use it to read the register of directors itself; that is Corporate records keeping.
+      It changes nothing.
+    inputs: []
+    outputs:
+      - fact: "The proposed change"
+        to: "mgmt:role/corporate-secretary"
+        personal_data: true
+    preconditions: []
+    guarantees: [2, 5]
+    errors:
+      - "mgmt.not-found.board-change-not-found"
+    permission: "mgmt:permission/board-membership-changes/read-board-change"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+        - "mgmt:role/board-member"
+        - "mgmt:role/governance-rules-steward"
+        - "mgmt:role/investor-relations-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/board-membership-changes/propose-board-change"
+    purpose: "Take up a nomination or proposal and prepare the resolution and the register update for it."
+    kind: command
+    when_to_use: >-
+      Use it when Existing investor relations has passed on the investors' board nomination, or
+      a change to the board's membership has been proposed. The result is a set of drafts.
+    when_not_to_use: >-
+      Do not use it to choose between nominees or to decide the change. It records nothing in
+      the register of directors.
+    inputs:
+      - fact: "The investors' board nomination"
+        from: "mgmt:subdomain/existing-investor-relations"
+        personal_data: true
+        required: conditional
+        note: "When investors nominate."
+      - fact: "A proposal to add or remove a board member"
+        from: "open"
+        personal_data: true
+        required: conditional
+        note: "Open: who may propose a change is not recorded."
+      - fact: "The decision on the change"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "Open: how a change is approved (contract open question 1)."
+    outputs:
+      - fact: "The prepared resolution and register update"
+        to: "mgmt:role/corporate-secretary"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 2, 4]
+    errors:
+      - "mgmt.undecided.board-change-approval-not-defined"
+      - "mgmt.undecided.board-composition-rules-not-recorded"
+      - "mgmt.undecided.nominee-conflict-of-interest-check"
+    permission: "mgmt:permission/board-membership-changes/propose-board-change"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+        - "mgmt:role/investor-relations-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-secretary"
+      moment: before_effect
+      what_is_approved: "That the nomination or proposal is taken up and papers are prepared for it; never the choice of who sits."
+    open: true
+    open_note: "How a change is approved, the board's composition rules and the check of a nominee against the conflict-of-interest rule are open (contract open questions 1 and 2)."
+
+  - id: "mgmt:operation/board-membership-changes/approve-board-change"
+    purpose: "Approve the prepared resolution and register update of a decided change, and pass the change on for the register of directors."
+    kind: command
+    when_to_use: >-
+      Use it when a decision on the change is recorded and a person holding the accountable role
+      confirms the prepared papers state it correctly.
+    when_not_to_use: >-
+      Never called by an AI agent. It is not the decision on who sits, and it is never used for
+      a change nobody has decided.
+    inputs:
+      - fact: "The prepared resolution and register update"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: always
+      - fact: "The decision on the change"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Open: who decides (contract Inputs)."
+    outputs:
+      - fact: "The approved change, for the register of directors"
+        to: "mgmt:subdomain/governance"
+        personal_data: true
+      - fact: "That the board's membership has changed"
+        to: "mgmt:subdomain/existing-investor-relations"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [2, 3, 4]
+    errors:
+      - "mgmt.not-ready.register-change-not-decided"
+      - "mgmt.not-ready.board-change-papers-not-approved"
+      - "mgmt.undecided.board-change-approval-not-defined"
+    permission: "mgmt:permission/board-membership-changes/approve-board-change"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-secretary"
+      moment: before_effect
+      what_is_approved: "That the prepared resolution and register update state the decided change, and nothing else."
+    open: true
+    open_note: "No context-map row carries the fact of the change to Existing investor relations for notice (contract open question 3)."
+
+  - id: "mgmt:operation/board-membership-changes/decline-board-change"
+    purpose: "Decline prepared papers that do not state the decided change."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the accountable role finds the prepared resolution or register
+      update wrong or not backed by a decision.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not reject a nominee; whether a person sits is not
+      decided here.
+    inputs:
+      - fact: "The prepared resolution and register update"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "That the prepared papers do not stand"
+        to: "mgmt:role/corporate-secretary"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 4]
+    errors:
+      - "mgmt.declined.board-change-papers-not-approved"
+    permission: "mgmt:permission/board-membership-changes/decline-board-change"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-secretary"
+      moment: before_effect
+      what_is_approved: "That the prepared papers do not stand and the register of directors is unchanged."
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "The investors' board nomination arrives on a context-map row owned on the Existing investor relations side; no cross-domain contract exists for it, so it is an input fact and no event is defined."
+  - "Passing the approved change to Corporate records keeping stays inside Governance; no cross-domain contract is needed."
+  - "No operation records the decision itself: how a change to the board is approved is not recorded (contract open question 1)."
+  - "Corporate records keeping already drafts and approves register changes; whether the two approvals are one is contract open question 5."

@@ -1,0 +1,83 @@
+---
+id: bss:catalog/contract/security-policy-risk-to-vendor-management-vendor-security-requirements
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: bss:subdomain/security-policy-risk
+  to: bss:subdomain/vendor-management
+  carries: vendor security requirements
+  maps: [ontologies/business-support/domain-models/context-map.md]
+graph_nodes: [bss:subdomain/security-policy-risk, bss:subdomain/vendor-management]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/vendor-security-requirements, bss:catalog/specification/vendor-security-requirements, bss:catalog/policy/procurement-advice-is-advisory]
+---
+
+# Security policy & risk to Vendor management advice, vendor security requirements: cross-domain contract
+
+Promises Vendor management advice the published security requirements vendors must meet, so that its guidance to teams rests on them. It does not carry the requirements to Contract support, which `bss:journey/contract-request-to-signature` would need and no context-map row provides; it was written because it is the one row that carries the requirements out of Security policy & risk.
+
+## Context-map link realized
+
+- Business Support context map, section 1: "Security policy & risk | Vendor management advice | vendor security requirements | Vendors must meet security requirements" (`ontologies/business-support/domain-models/context-map.md`).
+
+Both subdomains are in the Business Support Team, in different domains (Data Management & Security; Procurement Advisory), so only this agreed message crosses. Section 2 of the same map gives the pattern: "Data Management & Security → other domains: Open host service, published language. Security and data policies are published once and used by every domain."
+
+## Owner
+
+Security policy & risk (Business Support Team, Data Management & Security) owns the vendor security requirements. Vendor management advice (Procurement Advisory) is its customer. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| The published vendor security requirements | The security requirements vendors must meet | no | Once the Security risk architect (candidate role) has approved them; published, so no request is needed |
+
+Whether an approved assessment result for a vendor also crosses by this row is Open: the row names the requirements only (open question 1).
+
+## Required
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+
+Nothing: the row runs one way, from Security policy & risk.
+
+## Permitted interactions
+
+This is a **published language**: the requirements are published once and Vendor management advice uses them as they are in its guidance (context map, section 2). It is not an approval of anything Vendor management advice or a team does.
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| Vendor management advice | Read the published requirements; explain them to a team in its guidance | Treat a draft as a requirement; set, change or waive a requirement |
+| Security policy & risk | Publish approved requirements | Publish a requirement the Security risk architect has not approved; choose a vendor or approve or refuse a purchase through this link |
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| Vendor security requirements | Business Support | The link's own wording. Not in a glossary yet; proposed in this run |
+| Vendor | Open | Named as shared-kernel vocabulary of Procurement Advisory (context map, section 2); in no glossary |
+
+## Error behaviour
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| Vendor management advice relies on a requirement that is not approved | `bss.not-ready.vendor-security-requirements-not-approved` | Uses what is published; waits for the approval |
+| Its guidance needs a requirement and none is published for the matter | `bss.not-found.no-vendor-security-requirement-published` | Raises the need with the Security risk architect |
+| A team asks it what to do about a vendor that does not meet a requirement | `bss.undecided.vendor-non-conformance-handling` | Raises the open question |
+| An assessment request or result is to cross by this link | `bss.undecided.vendor-security-requirements-handover-message` | Raises the open question (open question 1) |
+
+## Links
+
+- Capability contracts on each side: [`vendor-security-requirements.md`](vendor-security-requirements.md). Vendor management advice side: none written yet for Vendor security requirements guidance (`bss:capability/vendor-security-requirements-guidance`).
+- Specifications: [`../specifications/vendor-security-requirements.feature`](../specifications/vendor-security-requirements.feature)
+- Rules: [`../policies/procurement-advice-is-advisory.md`](../policies/procurement-advice-is-advisory.md)
+- Decisions: none recorded on this link.
+
+## Open questions
+
+1. Whether a request to assess a vendor, the vendor's evidence and the approved result cross by this row or need rows of their own. Both this side's capability and Vendor security requirements guidance are described as assessing vendors (capability entry, open question 6).
+2. No row carries the requirements to Contract support, the Management Team's Procurement, the Technical Team or a Product Team (capability entry, open question 2).
+3. How Vendor management advice is told that a requirement changed (capability entry, open question 8).
+4. "Vendor" is in no glossary.

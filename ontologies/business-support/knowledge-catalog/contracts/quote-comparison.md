@@ -1,0 +1,113 @@
+---
+id: bss:catalog/contract/quote-comparison
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: bss:capability/quote-comparison
+graph_nodes: [bss:capability/quote-comparison]
+sources:
+  - bss:catalog/capability/quote-comparison
+  - bss:catalog/specification/quote-comparison
+  - bss:catalog/policy/procurement-advice-is-advisory
+  - bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
+  - bss:catalog/contract/purchase-requirements-definition
+  - bss:catalog/contract/vendor-selection-guidance
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+---
+
+# Quote comparison: capability contract
+
+Promises a team that asks for it a comparison, on a like-for-like basis, of the vendor quotes the team provided, handed back as help with the team's own choice. It never promises, and never returns, a choice of vendor, an accepted or refused quote, a request to a vendor, an order, a payment or an approval. Written for `bss:journey/purchase-advice`, stage 6; the capability's other journeys were not examined (capability entry, "Used by").
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| Request for a comparison | That a team asks for help comparing vendor quotes (entry, "Starts when") | Purchasing & outside services (Product Team), over the row "sourcing and vendor advice", which both maps show one-way, out to the team (Open question 3) | no | always |
+| The vendors' quotes | The quotes the team obtained from vendors for the purchase (graph: "source of the quotes") | Purchasing & outside services (Product Team); the Team purchasing coordinator | Open: whether a quote may name a vendor's contact, or a vendor who is one person, is not recorded (Open question 6) | always |
+| The purchase requirements | What the purchase must provide, as the team settled them | Purchasing & outside services (Product Team); drafted with Purchase requirements definition (`bss:capability/purchase-requirements-definition`, same subdomain) where the team asked for that help | no | Open: whether they are the basis of the comparison is not recorded (Open question 1) |
+| The quote-comparison template | The standing template the comparison is laid out to (graph, Procurement guidance curator's contribution) | Sourcing & purchasing advice. Not written (Open question 1) | no | Open |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| Quote comparison | The quotes the team provided, set side by side on a like-for-like basis; help the team may use or set aside | Purchasing & outside services (Product Team) | Open (Open question 6) |
+| Compared quotes | The same comparison, for guidance on the team's choice of vendor | Vendor management advice (same domain), row "vendors chosen"; what passes and when is Open (Open question 7) | Open (Open question 6) |
+| Record of the comparison | Open (entry, open question 7) | Open | Open |
+
+## Preconditions
+
+1. The team has asked for the comparison. Nothing requires a team to ask (policy `procurement-advice-is-advisory`; context map, "Enable, don't gate").
+2. The team has provided the quotes it obtained (specification, Background).
+
+## Guarantees
+
+1. The team receives a comparison of the quotes it provided, on a like-for-like basis. Scenario: "A team receives a like-for-like comparison of the quotes it provided". What the basis is made of is Open (Open question 1).
+2. Which quote the team takes and which vendor it chooses stay with the team, which places its own order; no approval from Business Support is needed. Scenario: "The team chooses and buys; the comparison chooses nothing and approves nothing".
+3. It chooses no vendor, accepts and refuses no quote, places no order, pays nothing and charges the team nothing for the comparison. Same scenario; domain map, scope decisions "Procurement" and "Funding".
+4. Where the team chooses on a ground the comparison does not show, the vendor is the one the team chose. Scenario: "The team sets the comparison aside and its own choice stands".
+5. Only the quotes the team provided are compared; no request for a quote is sent to a vendor. Scenario: "Only the quotes the team obtained are compared".
+
+## Error behaviour
+
+Codes are defined in [`errors.md`](errors.md) where marked existing; the others are new and in this run's notes. No scenario covers any of these but the second and third; the `undecided` ones stop and raise the open question.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| The team has provided no quotes (precondition 2) | `bss.not-ready.quotes-not-provided` | Nothing is compared; nothing is decided for the team | Provides its quotes, then asks again |
+| The capability is asked to choose the vendor or the quote, or to approve or refuse the team's choice | `bss.declined.vendor-choice-stays-with-team` (existing) | No vendor is chosen, approved or refused (guarantees 2 and 3) | The team chooses its own vendor, within its limits |
+| The capability is asked to obtain a quote from a vendor, or to place the order | `bss.declined.vendor-request-stays-with-team` (existing) | No request is sent and no order placed (guarantees 3 and 5) | The team sends its own request and buys within its limits |
+| No quote-comparison template is published to lay the comparison out to | `bss.not-found.no-quote-comparison-template-published` | No basis of comparison is presented as Durion's standing template | Raises the need with the Sourcing advisor (Open question 1) |
+| A quote cannot be put on the same basis as the others, or leaves out what the others state | `bss.undecided.quote-not-comparable` | The quote is not altered and no figure is assumed for it | Open: Open question 2; the team may ask the vendor itself |
+| It must be known whether the comparison shows the quotes against the team's budget or the outside-buying limits | `bss.undecided.quote-comparison-against-budget-and-limits` | No budget or limit is assumed, set or waived | Open: Open question 4; the team may ask for budget and limit guidance |
+| The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: Open question 5 |
+| It must be known whether a quote may be shared beyond the team, or holds personal data | `bss.undecided.quote-content-handling` | Nothing in a quote is passed beyond the comparison for the team that provided it | Open: Open question 6 |
+| The compared quotes are to pass to Vendor management advice | `bss.undecided.vendors-under-consideration-handover` (existing) | Nothing is passed on by an unrecorded rule | The team provides the comparison when it asks for selection guidance; the open question stays raised (Open question 7) |
+| The sampling afterwards finds a comparison already handed over to be wrong | `bss.undecided.quote-comparison-found-wrong-at-review` | Open; the team's choice stays its own | Open: Open question 8 |
+| A comparison is looked for and none has been given | `bss.not-found.no-quote-comparison-given` | Nothing is returned as a comparison | Asks for the comparison |
+
+## Rules enforced
+
+- `bss:catalog/policy/procurement-advice-is-advisory`: precondition 1, guarantees 2, 3 and 4, and the declined errors.
+- Purchase requirements definition contract (the request to vendors is sent only by the team): guarantee 5. Not a catalog rule.
+
+## Related capabilities
+
+Edges within `bss:journey/purchase-advice` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `bss:capability/purchase-requirements-definition` | precedes | `bss:capability/quote-comparison` | Stage 2 before stage 6. Not `requires`: whether the requirements are the basis of the comparison is Open, and the team may obtain quotes without that help |
+| `bss:capability/sourcing-options-advice` | precedes | `bss:capability/quote-comparison` | Stage 4 before stage 6 |
+| `bss:capability/budget-and-limit-guidance` | precedes | `bss:capability/quote-comparison` | Stage 5 before stage 6. No output of it is a precondition here (Open question 4) |
+| `bss:capability/quote-comparison` | precedes | `pt:capability/product-purchasing` | Stage 6 before stage 7. Not `requires`: the team may choose and order without the comparison |
+| `bss:capability/quote-comparison` | precedes | `pt:capability/consensus-decision-making` | Stage 6 before stage 7; as above |
+
+No edge is reported to the Technical Team's capabilities of stage 3: whether quotes are compared before or after a build-or-buy decision is not recorded (entry, open question 9).
+
+## Links
+
+- Capability entry: [`../capabilities/quote-comparison.md`](../capabilities/quote-comparison.md)
+- Specification: [`../specifications/quote-comparison.feature`](../specifications/quote-comparison.feature)
+- Rules: [`../policies/procurement-advice-is-advisory.md`](../policies/procurement-advice-is-advisory.md)
+- Decisions: Business Support domain map, scope decisions "Procurement" and "Funding"; Decisions from review, "Who buys, and who advises?" and "Who sets the limits for outside buying, delegated signature and team pricing?"
+- Cross-domain contracts it relies on: [`sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md`](sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice.md), over the row "sourcing and vendor advice" (exists; its "Exposed" table marks quote comparison Open). The row "vendors chosen" joins two subdomains of one domain, which may share a model, so no cross-domain contract is written for it.
+
+## Open questions
+
+Questions 1, 2 and 4 are for the steward (the answer would change a specification outcome or a stage); the rest are parked.
+
+1. What "like-for-like" rests on: no template is written and no source lists the elements compared, or says whether the purchase requirements are the basis (entry, open question 1). Until then guarantee 1 has no agreed basis.
+2. What is done with a quote that cannot be put on the same basis as the others (entry, open question 2). Would add a scenario.
+3. The team's request and quotes travel against a one-way row (cross-domain contract for "sourcing and vendor advice", open question 1).
+4. Whether the comparison shows the quotes against the team's budget and the outside-buying limits, or leaves that to stage 5 (entry, open question 4). Would add a precondition on Budget and limit guidance and a scenario.
+5. Which teams may ask (entry, open question 6).
+6. What a quote may hold and who may see it: personal data, confidentiality, and where quotes and comparisons are kept (entry, open question 7).
+7. What passes to Vendor management advice over "vendors chosen", and when (entry, open question 8).
+8. The sampling afterwards and what follows when it finds a comparison wrong (entry, open question 5).
+9. Whether quotes are compared before or after the Technical Team's build-or-buy decision for a technical component (entry, open question 9); the service level and where the template is published (entry, open question 10).

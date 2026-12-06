@@ -1,0 +1,235 @@
+# Tool design for the capability "Billing integration operation". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/billing-integration-operation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here collects revenue, stops or resumes a
+# customer's service, or issues a credit or refund.
+
+id: "pt:tools/operations/billing-integration-operation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/billing-integration-operation"
+contract: "pt:catalog/contract/billing-integration-operation"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: the standard billing service."
+
+operations:
+  - id: "pt:operation/billing-integration-operation/record-subscription-in-billing-service"
+    purpose: "Put an activated subscription in place in the standard billing service through the embedded integration."
+    kind: command
+    when_to_use: >-
+      Use it when a subscription order has come from Subscription order
+      handling and the subscription is activated. It runs as code, with no
+      person deciding case by case.
+    when_not_to_use: >-
+      Do not use it to set a plan or a price, to collect a fee, to stop or
+      resume a customer's service or to issue a credit or refund; those sit in
+      Pricing & subscriptions and in Revenue collection & billing operations.
+    inputs:
+      - fact: "The subscription order"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: true
+        required: always
+        note: "Personal data where the customer or the person paying is an individual; which facts pass is open (contract open question 4). No context-map row carries it to DevOps."
+    outputs:
+      - fact: "The subscription in place in the standard billing service"
+        to: "pt:subdomain/pricing-subscriptions"
+        personal_data: true
+      - fact: "Billing data from the product's embedded billing"
+        to: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "pt.not-ready.billing-integration-not-running"
+      - "pt.not-ready.subscription-order-not-received"
+      - "pt.provider-unavailable.standard-billing-service-not-reachable"
+      - "pt.not-permitted.collection-and-service-stop-sit-in-central-billing"
+    permission: "pt:permission/billing-integration-operation/record-subscription-in-billing-service"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+        - "pt:role/pricing-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 3, 4 and 5: what follows when the billing service cannot be reached; no context-map row ends in DevOps; which facts pass; and whether this step belongs here or to Subscription order handling."
+
+  - id: "pt:operation/billing-integration-operation/check-integration-status"
+    purpose: "Check whether the standard billing service is embedded in the product and the integration is running."
+    kind: query
+    when_to_use: >-
+      Use it before a subscription is activated, when production is made ready
+      for a product's first customers, or when billing behaviour is in doubt.
+    when_not_to_use: >-
+      It changes nothing. It is not a source of what a customer has been
+      billed or has paid, or of whether a customer's service is stopped.
+    inputs:
+      - fact: "The product asked about"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Whether the integration is embedded and running"
+        to: "pt:role/delivery-engineer"
+        personal_data: false
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "pt.not-ready.billing-integration-not-running"
+    permission: "pt:permission/billing-integration-operation/check-integration-status"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+        - "pt:role/product-engineer"
+        - "pt:role/pricing-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/billing-integration-operation/propose-integration-change"
+    purpose: "Draft a change to how the product is connected to the standard billing service."
+    kind: command
+    when_to_use: >-
+      Use it when plans or prices change, when the standard billing
+      integration has a new release, or when the integration must be embedded
+      for the first time. The draft changes nothing until it is approved.
+    when_not_to_use: >-
+      Do not use it to change a plan, a price or a customer's subscription.
+      Do not use it to change configuration that sits with central billing.
+    inputs:
+      - fact: "A drafted change to the integration"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The standard billing integration"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: conditional
+        note: "When the change takes in a release of the standard billing integration."
+    outputs:
+      - fact: "The drafted change, awaiting approval"
+        to: "pt:role/delivery-engineer"
+        personal_data: false
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "pt.undecided.billing-service-configuration-split"
+    permission: "pt:permission/billing-integration-operation/propose-integration-change"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+        - "pt:role/product-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted change to the integration, before the integration carries it."
+    open: true
+    open_note: "Contract open questions 2 and 6: the split between the team's and central billing's configuration, and which changes need approval."
+
+  - id: "pt:operation/billing-integration-operation/approve-integration-change"
+    purpose: "Approve a drafted change so that the integration carries it."
+    kind: command
+    when_to_use: >-
+      Use it when the accountable role has read the draft and accepts what it
+      changes in how customers are billed.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves the change to the integration
+      only: it sets no price and changes no customer's subscription.
+    inputs:
+      - fact: "The drafted change, awaiting approval"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the accountable role approves the drafted change"
+        from: "pt:role/delivery-engineer"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the integration carries the approved change"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [4]
+    errors:
+      - "pt.not-found.billing-integration-change-not-found"
+      - "pt.not-ready.billing-integration-change-not-approved"
+    permission: "pt:permission/billing-integration-operation/approve-integration-change"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted change to the integration, before the integration carries it."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/billing-integration-operation/decline-integration-change"
+    purpose: "Decline a drafted change so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when the accountable role does not accept the drafted change.
+    when_not_to_use: >-
+      Never called by an AI agent. It undoes no change already approved: the
+      integration bills as it did before the draft.
+    inputs:
+      - fact: "The drafted change, awaiting approval"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the accountable role declines the drafted change"
+        from: "pt:role/delivery-engineer"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the drafted change does not stand"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "pt.declined.billing-integration-change-not-accepted"
+      - "pt.not-found.billing-integration-change-not-found"
+    permission: "pt:permission/billing-integration-operation/decline-integration-change"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "That the drafted change is declined and does not stand."
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "The mode is deterministic, which needs no approval block. The three change operations carry one because the graph's secondary mode and its reason have a role approve each change; whether that holds is for the steward (contract open question 6)."
+  - "No event is written: the context-map row 'billing data' starts in Pricing & subscriptions, not DevOps, and has no cross-domain contract (contract open question 3)."
+  - "What follows when the standard billing service cannot be reached is open (contract open question 1); a builder cannot fix retry or reporting behaviour until it is answered."
+  - "Whether putting the subscription in the billing service belongs here or to Subscription order handling is open (contract open question 5)."
+  - "Which facts about a customer's means of payment pass through the integration, and the policy they fall under, are not recorded (contract open question 4); the personal-data flags are provisional."
