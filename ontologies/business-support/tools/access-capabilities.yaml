@@ -2398,6 +2398,18 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/tmlu-steward
+- id: bss:access/tmlu-review
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/tmlu-review/read-review-status
+  - bss:permission/tmlu-review/record-review-opened
+  - bss:permission/tmlu-review/propose-commitment-flag
+  - bss:permission/tmlu-review/record-review-result
+  basis: owned_by
+  roles:
+  - bss:role/bss-tmlu-record-keeper
 - id: bss:access/trade-compliance-advice-reading
   label: Reading trade-compliance advice one asked for
   description: Read the approved advice on a trade question one's own team or Compliance asked.

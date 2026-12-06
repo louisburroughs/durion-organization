@@ -1347,6 +1347,18 @@ access_capabilities:
   roles:
   - mgmt:role/management-budget-steward
   - mgmt:role/payables-specialist
+- id: mgmt:access/financial-fraud-investigation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/financial-fraud-investigation/record-investigation
+  - mgmt:permission/financial-fraud-investigation/record-findings
+  - mgmt:permission/financial-fraud-investigation/hand-over-findings
+  - mgmt:permission/financial-fraud-investigation/read-findings
+  basis: owned_by
+  roles:
+  - mgmt:role/financial-controller
 - id: mgmt:access/financial-information-for-a-filing
   label: Supply financial information for a filing
   description: Give the financial information an offering filing needs when the outside legal service is instructed.
@@ -3128,6 +3140,18 @@ access_capabilities:
   roles:
   - mgmt:role/well-being-and-safety-coordinator
   - mgmt:role/trade-compliance-officer
+- id: mgmt:access/supplier-claim-pursuit
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/supplier-claim-pursuit/record-pursuit-decision
+  - mgmt:permission/supplier-claim-pursuit/hand-over-pursuit-direction
+  - mgmt:permission/supplier-claim-pursuit/record-counsel-report
+  - mgmt:permission/supplier-claim-pursuit/read-pursuit
+  basis: owned_by
+  roles:
+  - mgmt:role/disputes-and-claims-coordinator
 - id: mgmt:access/supplier-invoice-hand-off-and-follow-up
   label: Handing off and following the corporation's supplier invoices
   description: Hand an invoice for a corporate order to Payables, and see whether invoices for the corporation's orders are matched or need attention.

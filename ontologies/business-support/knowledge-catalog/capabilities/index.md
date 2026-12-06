@@ -25,6 +25,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Cost allocation](cost-allocation.md) | Applies one consistent method for assigning shared and direct costs to products so that product results compare like with like. | draft |
 | [Cost driver analysis](cost-driver-analysis.md) | Identifies and measures what drives a product's costs, so the team can see which activities and resources move its results. | draft |
 | [Credit and refund advice](credit-and-refund-advice.md) | Advises a team on the financial effect of the service credits and refunds it is considering or has promised within the team pricing limit, leaving the decision to the team. | draft |
+| [Data catalog maintenance](data-catalog-maintenance.md) | Keeps the company-wide catalog of business data assets, their meaning and where they live, without taking over product ontologies (graph description, candidate). | draft |
 | [Data protection impact checks](data-protection-impact-checks.md) | Checks a planned product feature, process or vendor for privacy impact and helps the team design a compliant path. | draft |
 | [Delegated limits publication](delegated-limits-publication.md) | Publishing in the service catalog the limits the Management Team sets for outside buying, delegated contract signature and team pricing, the last of which also covers service credits and refunds. | draft |
 | [Demand and capacity planning](demand-and-capacity-planning.md) | Turning usage into a view of demand so Business Support can plan where its capacity is needed. | draft |

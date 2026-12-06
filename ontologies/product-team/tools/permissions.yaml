@@ -1036,6 +1036,46 @@ permissions:
   ai_agent: with_person
   description: Pass the team's approved financial risk report outside the team, to Enterprise risk, once a link is agreed.
   described: true
+- id: pt:permission/improvement-outcome-review/propose-outcome-conclusion
+  capability: pt:capability/improvement-outcome-review
+  kind: command
+  operations:
+  - pt:operation/improvement-outcome-review/propose-outcome-conclusion
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/improvement-outcome-review/approve-outcome-conclusion
+  capability: pt:capability/improvement-outcome-review
+  kind: command
+  operations:
+  - pt:operation/improvement-outcome-review/approve-outcome-conclusion
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/improvement-outcome-review/decline-outcome-conclusion
+  capability: pt:capability/improvement-outcome-review
+  kind: command
+  operations:
+  - pt:operation/improvement-outcome-review/decline-outcome-conclusion
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/improvement-outcome-review/read-outcome-judgements
+  capability: pt:capability/improvement-outcome-review
+  kind: query
+  operations:
+  - pt:operation/improvement-outcome-review/read-outcome-judgements
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/innovation-sharing/propose-innovation-write-up
   capability: pt:capability/innovation-sharing
   kind: command

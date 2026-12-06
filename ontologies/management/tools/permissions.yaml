@@ -2176,6 +2176,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see the fraud alerts raised and what became of each, which may point at people.
   described: true
+- id: mgmt:permission/financial-fraud-investigation/record-investigation
+  capability: mgmt:capability/financial-fraud-investigation
+  kind: command
+  operations:
+  - mgmt:operation/financial-fraud-investigation/record-investigation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/financial-fraud-investigation/record-findings
+  capability: mgmt:capability/financial-fraud-investigation
+  kind: command
+  operations:
+  - mgmt:operation/financial-fraud-investigation/record-findings
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/financial-fraud-investigation/hand-over-findings
+  capability: mgmt:capability/financial-fraud-investigation
+  kind: command
+  operations:
+  - mgmt:operation/financial-fraud-investigation/hand-over-findings
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/financial-fraud-investigation/read-findings
+  capability: mgmt:capability/financial-fraud-investigation
+  kind: query
+  operations:
+  - mgmt:operation/financial-fraud-investigation/read-findings
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/financial-statement-preparation/propose-financial-statements
   capability: mgmt:capability/financial-statement-preparation
   kind: command
@@ -5066,6 +5106,46 @@ permissions:
   ai_agent: with_person
   description: May pass the corporate themes and goals that are set to Product portfolio management, Capital planning and the Product Teams.
   described: true
+- id: mgmt:permission/supplier-claim-pursuit/record-pursuit-decision
+  capability: mgmt:capability/supplier-claim-pursuit
+  kind: command
+  operations:
+  - mgmt:operation/supplier-claim-pursuit/record-pursuit-decision
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/supplier-claim-pursuit/hand-over-pursuit-direction
+  capability: mgmt:capability/supplier-claim-pursuit
+  kind: command
+  operations:
+  - mgmt:operation/supplier-claim-pursuit/hand-over-pursuit-direction
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/supplier-claim-pursuit/record-counsel-report
+  capability: mgmt:capability/supplier-claim-pursuit
+  kind: command
+  operations:
+  - mgmt:operation/supplier-claim-pursuit/record-counsel-report
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/supplier-claim-pursuit/read-pursuit
+  capability: mgmt:capability/supplier-claim-pursuit
+  kind: query
+  operations:
+  - mgmt:operation/supplier-claim-pursuit/read-pursuit
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/supplier-invoice-processing/record-supplier-invoice
   capability: mgmt:capability/supplier-invoice-processing
   kind: command

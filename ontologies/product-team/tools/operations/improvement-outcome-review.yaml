@@ -1,0 +1,208 @@
+# Tool design for the capability "Improvement outcome review". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/improvement-outcome-review, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: an outcome judgement informs the roadmap and never changes it.
+# No operation here reorders the roadmap; that is the team's consensus.
+
+id: "pt:tools/operations/improvement-outcome-review"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/improvement-outcome-review"
+contract: "pt:catalog/contract/improvement-outcome-review"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/improvement-outcome-review/propose-outcome-conclusion"
+    purpose: "Draft a conclusion comparing what a released improvement achieved with what the roadmap intended."
+    kind: command
+    when_to_use: >-
+      Use it once an improvement has reached customers and its intended result
+      is stated, to compare the usage, results and feedback since release with
+      what was intended. An AI agent may draft it. The draft is not a judgement
+      until the Roadmap steward accepts it.
+    when_not_to_use: >-
+      Do not use it for an improvement not yet released. It feeds nothing into
+      the roadmap and changes no order of improvements.
+    inputs:
+      - fact: "The released improvement"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: "No context-map row carries the release from DevOps (contract open question 3)."
+      - fact: "The intended result"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: "How an intended result is expressed is not decided (contract open question 1)."
+      - fact: "Usage insights after release"
+        from: "pt:subdomain/business-analytics"
+        personal_data: false
+        required: open
+        note: "Whether required, and whether they can identify a customer or a person, are open (contract open questions 2 and 7)."
+      - fact: "Customer feedback on the change"
+        from: "pt:subdomain/customer-feedback-discovery"
+        personal_data: false
+        required: open
+        note: "Whether the row 'feedback & needs' carries it, and whether it is required, are open (contract open questions 2 and 4)."
+    outputs:
+      - fact: "A drafted outcome conclusion"
+        to: "pt:role/roadmap-steward"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 5]
+    errors:
+      - "pt.not-ready.improvement-not-released"
+      - "pt.not-ready.intended-result-not-stated"
+      - "pt.undecided.intended-result-form-not-defined"
+      - "pt.undecided.outcome-evidence-required-not-defined"
+      - "pt.not-found.usage-insights-not-found"
+      - "pt.not-ready.analytics-data-not-prepared"
+      - "pt.undecided.release-notice-handover-not-agreed"
+    permission: "pt:permission/improvement-outcome-review/propose-outcome-conclusion"
+    callers:
+      roles:
+        - "pt:role/roadmap-steward"
+        - "pt:role/business-analyst"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/roadmap-steward"
+      moment: before_effect
+      what_is_approved: "The drafted outcome conclusion, before it is a judgement and before anything is fed back into the roadmap."
+    open: true
+    open_note: "Contract open questions 1 to 4: the form of the intended result, the evidence required, the release link and the feedback link."
+
+  - id: "pt:operation/improvement-outcome-review/approve-outcome-conclusion"
+    purpose: "Accept a drafted outcome conclusion so that it is recorded as the outcome judgement."
+    kind: command
+    when_to_use: >-
+      Use it when the Roadmap steward has read the draft and answers for what it
+      concludes.
+    when_not_to_use: >-
+      Never called by an AI agent. Accepting records the judgement only: it does
+      not reorder the roadmap or decide anything for the team.
+    inputs:
+      - fact: "A drafted outcome conclusion"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The acceptance"
+        from: "pt:role/roadmap-steward"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The outcome judgement"
+        to: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 2, 4]
+    errors:
+      - "pt.not-found.outcome-conclusion-draft-not-found"
+    permission: "pt:permission/improvement-outcome-review/approve-outcome-conclusion"
+    callers:
+      roles:
+        - "pt:role/roadmap-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/roadmap-steward"
+      moment: before_effect
+      what_is_approved: "That the drafted conclusion is the outcome judgement."
+    open: true
+    open_note: "Contract open question 6: whether the team must also agree a judgement by consensus."
+
+  - id: "pt:operation/improvement-outcome-review/decline-outcome-conclusion"
+    purpose: "Decline a drafted outcome conclusion so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when the Roadmap steward does not accept the draft.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not withdraw a judgement already
+      recorded.
+    inputs:
+      - fact: "A drafted outcome conclusion"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The decline"
+        from: "pt:role/roadmap-steward"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the draft does not stand as an outcome judgement"
+        to: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [3]
+    errors:
+      - "pt.not-found.outcome-conclusion-draft-not-found"
+      - "pt.declined.outcome-conclusion-not-accepted"
+    permission: "pt:permission/improvement-outcome-review/decline-outcome-conclusion"
+    callers:
+      roles:
+        - "pt:role/roadmap-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/roadmap-steward"
+      moment: before_effect
+      what_is_approved: "That the drafted conclusion is declined and does not stand."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/improvement-outcome-review/read-outcome-judgements"
+    purpose: "Read the outcome judgements recorded for released improvements, and drafts awaiting acceptance."
+    kind: query
+    when_to_use: >-
+      Use it when a roadmap round reviews what earlier improvements achieved, or
+      when the prioritization proposal is prepared.
+    when_not_to_use: >-
+      It changes nothing. A draft is never returned as a judgement, and a
+      judgement is evidence for the prioritization, not a decision of the team.
+    inputs:
+      - fact: "The improvements asked about"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The outcome judgements, and whether a draft awaits acceptance"
+        to: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2, 4]
+    errors:
+      - "pt.not-found.outcome-judgement-not-found"
+      - "pt.not-ready.outcome-conclusion-not-accepted"
+      - "pt.not-permitted.outcome-judgement-is-not-a-roadmap-decision"
+    permission: "pt:permission/improvement-outcome-review/read-outcome-judgements"
+    callers:
+      roles:
+        - "pt:role/roadmap-steward"
+        - "pt:role/business-analyst"
+        - "pt:role/customer-insight-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "How an intended result is expressed is not decided (contract open question 1); a builder cannot fix what the comparison is made against until it is."
+  - "No context-map row carries the release from DevOps; the input is named, but no event or agreed message can be designed for it."
+  - "The personal-data flags assume insights and feedback name no customer or person (contract open question 7); not reviewed by Data Management & Security."

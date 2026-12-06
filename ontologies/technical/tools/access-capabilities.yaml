@@ -303,6 +303,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/tmlu-steward
+- id: tech:access/licence-clearance-record-keeping
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/licence-clearance-record-keeping/record-licence-clearance
+  - tech:permission/licence-clearance-record-keeping/read-licence-record
+  - tech:permission/licence-clearance-record-keeping/check-licence-record
+  - tech:permission/licence-clearance-record-keeping/dispose-licence-record
+  basis: owned_by
+  roles:
+  - tech:role/sourcing-analyst
 - id: tech:access/look-up-shared-component-releases
   label: Look up shared component releases
   description: Seeing which releases of a shared component are available, in order to embed one in a product or to design around it.
@@ -452,6 +464,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/onboarding-guide
+- id: tech:access/non-production-isolation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/non-production-isolation/record-sandbox-isolated
+  - tech:permission/non-production-isolation/record-isolation-breach
+  - tech:permission/non-production-isolation/check-sandbox-isolation
+  basis: owned_by
+  roles:
+  - tech:role/sandbox-steward
 - id: tech:access/off-boarding-tools-approval
   label: Building and approving the off-boarding tools
   description: Putting forward off-boarding tools built to Business Support's process, approving or declining them before any Product Team can use them, and seeing what is currently approved.
@@ -516,6 +539,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/team-budget-steward
+- id: tech:access/progress-tracking
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/progress-tracking/record-work-status
+  - tech:permission/progress-tracking/publish-team-progress
+  - tech:permission/progress-tracking/list-team-progress
+  - tech:permission/progress-tracking/check-delivered-work-against-commitments
+  basis: owned_by
+  roles:
+  - tech:role/work-coordinator
 - id: tech:access/readiness-evidence-giving
   label: Giving evidence of a member's growth
   description: A Mentor's work of giving the evidence of growth a readiness review rests on, seeing it against the criteria and reading the finding.

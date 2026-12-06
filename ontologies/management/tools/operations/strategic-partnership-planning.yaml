@@ -1,0 +1,204 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/strategic-partnership-planning"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/strategic-partnership-planning"
+contract: "mgmt:catalog/contract/strategic-partnership-planning"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/strategic-partnership-planning/record-potential-partner"
+    purpose: "Record a potential strategic partner, identified in Strategy or brought by a team or an investor."
+    kind: command
+    when_to_use: >-
+      Use it when a potential strategic partner is first identified, so that its fit can be assessed.
+    when_not_to_use: >-
+      Do not use it for a sales partner, a vendor or a customer. It agrees nothing with the partner
+      and gives the partner nothing about Durion.
+    inputs:
+      - fact: "Potential strategic partner"
+        from: "mgmt:subdomain/strategy"
+        personal_data: true
+        required: always
+        note: "Flagged as personal data until it is decided whether the profile may name the partner's contact persons, owners or representatives. Open: a partner brought by a team or an investor has no context-map row."
+    outputs:
+      - fact: "Potential strategic partner, as recorded"
+        to: "mgmt:subdomain/strategy"
+        personal_data: true
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "mgmt.undecided.partner-handover-not-agreed"
+      - "mgmt.undecided.research-partnership-as-strategic-partnership"
+    permission: "mgmt:permission/strategic-partnership-planning/record-potential-partner"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/portfolio-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Routes from the teams and from Existing investor relations into Strategy, and whether a research partnership counts, are open (contract open questions 2 and 3)."
+
+  - id: "mgmt:operation/strategic-partnership-planning/propose-partnership-plan"
+    purpose: "Put an assessment of the partner's fit with the corporate goals and a draft partnership plan before the decision."
+    kind: command
+    when_to_use: >-
+      Use it once a potential partner is recorded and the corporate themes and goals are set,
+      to bring the profile, the fit assessment and a draft plan to the decision.
+    when_not_to_use: >-
+      Do not use it to agree a partnership: a draft is never an agreed partnership. It decides no
+      screening match and gives the partner nothing that has not passed the disclosure gate.
+    inputs:
+      - fact: "Corporate themes and goals"
+        from: "mgmt:subdomain/strategy"
+        personal_data: false
+        required: always
+      - fact: "Alliances and joint plans"
+        from: "external party: strategic partners"
+        personal_data: false
+        required: conditional
+        note: "When there is any; through an anti-corruption layer."
+      - fact: "Technology assessment"
+        from: "mgmt:role/chief-technology-officer"
+        personal_data: false
+        required: conditional
+        note: "For a technology partner."
+      - fact: "Portfolio fit"
+        from: "mgmt:role/portfolio-steward"
+        personal_data: false
+        required: always
+      - fact: "Clearance at the disclosure gate"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: conditional
+        note: "Before anything about Durion is given to the partner while the plan is shaped; Governance and Compliance hold the gate together."
+    outputs:
+      - fact: "A draft partnership plan, with the fit assessment"
+        to: "open"
+        personal_data: true
+    preconditions: [1, 2, 4]
+    guarantees: [2, 3, 4, 5]
+    errors:
+      - "mgmt.not-found.themes-and-goals-not-set"
+      - "mgmt.not-ready.partner-exchange-not-cleared-at-disclosure-gate"
+      - "mgmt.not-permitted.screening-decided-outside-compliance"
+      - "mgmt.not-permitted.ip-licensing-out-of-scope"
+    permission: "mgmt:permission/strategic-partnership-planning/propose-partnership-plan"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/portfolio-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Where the draft goes for decision (the Management Team's consensus or the CEO) is open (contract open question 1)."
+
+  - id: "mgmt:operation/strategic-partnership-planning/record-partnership-decision"
+    purpose: "Record the decision to pursue the partnership or decline the opportunity, with the reasons."
+    kind: command
+    when_to_use: >-
+      Use it once the decision to pursue or decline has been taken, or when the partner withdraws before agreement.
+    when_not_to_use: >-
+      Do not use it to record a partnership as agreed: it is agreed only once signed for the corporation.
+      It is not the record of the team's consensus itself.
+    inputs:
+      - fact: "Decision to pursue or decline"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Open: the Management Team's consensus (Consensus decisions & escalation) or the Chief executive officer."
+    outputs:
+      - fact: "Declined opportunity"
+        to: "mgmt:subdomain/strategy"
+        personal_data: false
+      - fact: "Partnership to be pursued"
+        to: "mgmt:subdomain/strategy"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2, 6]
+    errors:
+      - "mgmt.undecided.partnership-decision-authority"
+      - "mgmt.withdrawn.partner-withdrew-before-agreement"
+    permission: "mgmt:permission/strategic-partnership-planning/record-partnership-decision"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Where the decision sits, and what is kept when a partner withdraws, are open (contract open questions 1 and 4)."
+
+  - id: "mgmt:operation/strategic-partnership-planning/hand-over-partnership-plan"
+    purpose: "Take a partnership the decision says to pursue forward to screening and to negotiation of terms."
+    kind: command
+    when_to_use: >-
+      Use it once the decision to pursue has been recorded, to start screening and negotiation of terms.
+    when_not_to_use: >-
+      Do not use it for a declined opportunity or for running a partnership once agreed. It signs nothing
+      and decides no screening match.
+    inputs:
+      - fact: "Partnership to be pursued"
+        from: "mgmt:subdomain/strategy"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Partnership plan taken forward"
+        to: "open"
+        personal_data: true
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "mgmt.not-ready.partnership-not-decided"
+      - "mgmt.declined.partnership-opportunity-declined"
+      - "mgmt.undecided.partner-handover-not-agreed"
+      - "mgmt.undecided.partnership-after-screening-block"
+      - "mgmt.not-permitted.partner-relationship-running-out-of-scope"
+    permission: "mgmt:permission/strategic-partnership-planning/hand-over-partnership-plan"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries the partner to Compliance, Enterprise risk or Business Support's Contract support (contract open question 3); what follows a block in screening is open (open question 4)."
+
+  - id: "mgmt:operation/strategic-partnership-planning/read-partnership-plan"
+    purpose: "Read where a potential partnership stands: recorded, proposed, to be pursued, taken forward or declined."
+    kind: query
+    when_to_use: >-
+      Use it to see where a potential partnership stands before screening, negotiation or signature.
+    when_not_to_use: >-
+      Do not read a draft as an agreed partnership. It changes nothing.
+    inputs: []
+    outputs:
+      - fact: "Partnership plan and its state"
+        to: "mgmt:subdomain/strategy"
+        personal_data: true
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "mgmt.not-found.partnership-plan-not-found"
+    permission: "mgmt:permission/strategic-partnership-planning/read-partnership-plan"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/portfolio-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+
+open_questions:
+  - "No event is defined: no cross-domain contract carries the partner to Compliance, Enterprise risk or Contract support, and the external-party row for strategic partners has none."
+  - "The capability is AI-assisted, so no approval block is set; the human decision is the decision to pursue or decline, whose place is open."
+  - "Whether the Trade compliance officer, the Enterprise risk officer or Contract counsel read the plan is not listed as a caller until the hand-overs have context-map rows."

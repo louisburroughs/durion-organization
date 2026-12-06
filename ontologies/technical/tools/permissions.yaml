@@ -476,6 +476,46 @@ permissions:
   ai_agent: with_person
   description: Pass the selected person's identity and published role to the Management Team's new-hire intake for employment. Sends personal data to Human Resources.
   described: true
+- id: tech:permission/licence-clearance-record-keeping/record-licence-clearance
+  capability: tech:capability/licence-clearance-record-keeping
+  kind: command
+  operations:
+  - tech:operation/licence-clearance-record-keeping/record-licence-clearance
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/licence-clearance-record-keeping/read-licence-record
+  capability: tech:capability/licence-clearance-record-keeping
+  kind: query
+  operations:
+  - tech:operation/licence-clearance-record-keeping/read-licence-record
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/licence-clearance-record-keeping/check-licence-record
+  capability: tech:capability/licence-clearance-record-keeping
+  kind: query
+  operations:
+  - tech:operation/licence-clearance-record-keeping/check-licence-record
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/licence-clearance-record-keeping/dispose-licence-record
+  capability: tech:capability/licence-clearance-record-keeping
+  kind: command
+  operations:
+  - tech:operation/licence-clearance-record-keeping/dispose-licence-record
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: tech:permission/member-transfer-handover/propose-hand-over-summary
   capability: tech:capability/member-transfer-handover
   kind: command
@@ -696,6 +736,36 @@ permissions:
   ai_agent: with_person
   description: Lets the holder pass an onboarded person on to capability assessment and tell the Talent pathway steward that onboarding has ended.
   described: true
+- id: tech:permission/non-production-isolation/record-sandbox-isolated
+  capability: tech:capability/non-production-isolation
+  kind: command
+  operations:
+  - tech:operation/non-production-isolation/record-sandbox-isolated
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/non-production-isolation/record-isolation-breach
+  capability: tech:capability/non-production-isolation
+  kind: command
+  operations:
+  - tech:operation/non-production-isolation/record-isolation-breach
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/non-production-isolation/check-sandbox-isolation
+  capability: tech:capability/non-production-isolation
+  kind: query
+  operations:
+  - tech:operation/non-production-isolation/check-sandbox-isolation
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: tech:permission/product-team-innovation-intake/record-innovation-received
   capability: tech:capability/product-team-innovation-intake
   kind: command
@@ -776,6 +846,46 @@ permissions:
   ai_agent: none
   description: Pass the Technical Team's agreed allocation, with each member's amount, on to Payroll & benefits to be paid.
   described: true
+- id: tech:permission/progress-tracking/record-work-status
+  capability: tech:capability/progress-tracking
+  kind: command
+  operations:
+  - tech:operation/progress-tracking/record-work-status
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/progress-tracking/publish-team-progress
+  capability: tech:capability/progress-tracking
+  kind: command
+  operations:
+  - tech:operation/progress-tracking/publish-team-progress
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/progress-tracking/list-team-progress
+  capability: tech:capability/progress-tracking
+  kind: query
+  operations:
+  - tech:operation/progress-tracking/list-team-progress
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/progress-tracking/check-delivered-work-against-commitments
+  capability: tech:capability/progress-tracking
+  kind: query
+  operations:
+  - tech:operation/progress-tracking/check-delivered-work-against-commitments
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/readiness-review/record-mentoring-evidence
   capability: tech:capability/readiness-review
   kind: command

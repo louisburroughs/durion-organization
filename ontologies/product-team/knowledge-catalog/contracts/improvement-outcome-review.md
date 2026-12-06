@@ -1,0 +1,122 @@
+---
+id: pt:catalog/contract/improvement-outcome-review
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/improvement-outcome-review
+graph_nodes: [pt:capability/improvement-outcome-review]
+sources:
+  - pt:catalog/capability/improvement-outcome-review
+  - pt:catalog/specification/improvement-outcome-review
+  - pt:catalog/invariant/consensus-not-voting
+  - pt:catalog/contract/roadmap-prioritization
+  - pt:catalog/contract/business-analytics-to-product-roadmap-improvement-usage-insights
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Improvement outcome review: capability contract
+
+Promises a Product Team that what its earlier improvements achieved reaches the roadmap only as a conclusion the Roadmap steward has accepted, and that such a judgement informs the roadmap without changing it: the roadmap changes only by the team's consensus. Written for `pt:journey/roadmap-cycle`, stage 4 ("Review of earlier improvement outcomes"). It sits in **Product roadmap & improvement** (Product Team, Product Evolution). All roles are candidates; the names "drafted outcome conclusion" and "outcome judgement", and the grouping of inputs and outputs, are *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The released improvement | Which roadmap improvement has reached customers, and when | DevOps (graph: "notice of when the release was deployed"). Open: no context-map row carries it (open question 3) | no | always |
+| The intended result | What the roadmap intended the improvement to achieve | Product roadmap & improvement (stage 1 of `pt:journey/improvement-outcome-review`, Roadmap item handoff). Open: how it is expressed is not decided (open question 1) | no | always |
+| Usage insights after release | Analysis of how the product is used and of its results since the release | Business analytics; Business analyst (row "usage insights"; [cross-domain contract](business-analytics-to-product-roadmap-improvement-usage-insights.md)) | Open (that contract, open question 3) | Open (open question 2) |
+| Customer feedback on the change | What customers said about the released change | Customer feedback & discovery; Customer insight steward (row "feedback & needs"; open question 4) | Open | Open (open question 2) |
+| The acceptance or the decline | That the Roadmap steward accepts or declines the drafted conclusion | Roadmap steward | no | always, before a conclusion takes effect |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| A drafted outcome conclusion | A comparison of what the improvement achieved with what was intended, not yet accepted | Roadmap steward, to accept or decline | no (*Proposed*: stated across customers) |
+| The outcome judgement | The accepted conclusion on the improvement's effect | Product roadmap & improvement, where Roadmap prioritization reads it (same subdomain; no domain boundary is crossed) | no (*Proposed*, as above) |
+
+## Preconditions
+
+1. The improvement has been released to customers (scenario "An improvement not yet released is not reviewed"; trigger of `pt:journey/improvement-outcome-review`). How the release is known here is Open (open question 3).
+2. What the roadmap intended for the improvement has been stated (scenario "An accepted conclusion is recorded and fed back into the roadmap", second Given; stage 1 of `pt:journey/improvement-outcome-review`). How it is expressed is Open (open question 1).
+3. To accept or decline: a drafted outcome conclusion exists (scenarios "A drafted conclusion is not the judgement until it is accepted" and "A declined conclusion does not stand").
+
+Which evidence must be present before a conclusion is drafted is Open (open question 2).
+
+## Guarantees
+
+1. Once the Roadmap steward accepts a conclusion, the outcome judgement is recorded in Product roadmap & improvement and is available to Roadmap prioritization ("An accepted conclusion is recorded and fed back into the roadmap").
+2. A drafted conclusion that has not been accepted is never given as an outcome judgement, and nothing from it is fed back into the roadmap ("A drafted conclusion is not the judgement until it is accepted"; graph mode reason).
+3. A declined conclusion does not stand ("A declined conclusion does not stand").
+4. An outcome judgement changes no agreed roadmap by itself; the roadmap changes only when the team reaches consensus on a new order through Roadmap prioritization ("An outcome judgement does not change the roadmap by itself"; `pt:catalog/invariant/consensus-not-voting`; `pt:catalog/contract/roadmap-prioritization`, guarantees 1 to 3).
+5. No conclusion is drafted for an improvement that has not been released to customers ("An improvement not yet released is not reviewed").
+
+It promises nothing about how long after a release the review is made, which evidence it rests on, or whether the team agrees the judgement by consensus (open questions 1, 2 and 6).
+
+## Error behaviour
+
+Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are new and proposed in the run's notes.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| An outcome review is asked for and the improvement has not been released to customers (precondition 1) | `pt.not-ready.improvement-not-released` | No conclusion is drafted (guarantee 5) | Wait for the release |
+| No intended result has been stated for the improvement (precondition 2) | `pt.not-ready.intended-result-not-stated` | No conclusion is drafted | Have the intended result stated in Product roadmap & improvement |
+| The comparison depends on how an intended result is expressed | `pt.undecided.intended-result-form-not-defined` | Open; nothing is concluded on an assumed form | Stop and raise the open question (open question 1) |
+| It must be said which evidence must be present, or how long after release, before a conclusion is drafted | `pt.undecided.outcome-evidence-required-not-defined` | Open; no evidence is treated as required or as enough on an assumption | Stop and raise the open question (open question 2) |
+| Usage insights are looked for and none are recorded | `pt.not-found.usage-insights-not-found` (exists) | Nothing is concluded from absent insights | Ask the Business analyst, or raise open question 2 |
+| The usage data has not been prepared | `pt.not-ready.analytics-data-not-prepared` (exists) | No insights are used | Wait for the data to be prepared |
+| The release is to reach the review from DevOps | `pt.undecided.release-notice-handover-not-agreed` | Open; nothing passes on an unrecorded link | Stop and raise the open question (open question 3) |
+| A conclusion is to be accepted or declined and no draft exists (precondition 3) | `pt.not-found.outcome-conclusion-draft-not-found` | Nothing is accepted or declined | Have a conclusion drafted |
+| A drafted conclusion is to be used as a judgement before it is accepted | `pt.not-ready.outcome-conclusion-not-accepted` | It is not used; nothing is fed back (guarantee 2) | Put the draft to the Roadmap steward |
+| The Roadmap steward declined the drafted conclusion | `pt.declined.outcome-conclusion-not-accepted` | The draft does not stand (guarantee 3) | Change the draft and propose it again |
+| An outcome judgement is used to reorder or change the agreed roadmap | `pt.not-permitted.outcome-judgement-is-not-a-roadmap-decision` | The agreed roadmap is unchanged (guarantee 4) | Take the judgement to Roadmap prioritization and the team's consensus decision |
+| An outcome judgement is looked for and none is recorded | `pt.not-found.outcome-judgement-not-found` | Nothing is returned as a judgement | Have the review made, or carry on without it (whether it is a condition of prioritization is open in that contract) |
+
+## Rules enforced
+
+- `pt:catalog/invariant/consensus-not-voting`: guarantee 4 and the `not-permitted` row.
+- Guarantees 2 and 3 rest on the graph's candidate mode and mode reason, not on a catalog rule. Precondition 1 and guarantee 5 rest on the journey's trigger.
+
+## Related capabilities
+
+Edges within `pt:journey/roadmap-cycle` only. Proposed, not in a graph.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/usage-analysis` | precedes | `pt:capability/improvement-outcome-review` | Stage 3 before stage 4. Mere order: usage insights are an input, but whether they are required is open (open question 2) |
+| `pt:capability/customer-analysis` | precedes | `pt:capability/improvement-outcome-review` | Stage 3 before stage 4. Mere order |
+| `pt:capability/commercial-results-reporting` | precedes | `pt:capability/improvement-outcome-review` | Stage 3 before stage 4. Mere order |
+| `pt:capability/improvement-outcome-review` | precedes | `pt:capability/commitment-and-capacity-matching` | Stage 4 before stage 5. Mere order |
+| `pt:capability/improvement-outcome-review` | precedes | `pt:capability/operating-budget-planning` | Stage 4 before stage 5. Mere order |
+| `pt:capability/improvement-outcome-review` | precedes | `pt:capability/r-d-fund-allocation` | Stage 4 before stage 5. Mere order |
+
+Not reported: `requires` from Roadmap prioritization (no source makes a judgement a condition of an order; that contract, open question 4) and from Roadmap item handoff for the intended result (stage 1 of a different journey; open question 1).
+
+## Links
+
+- Capability entry: [`../capabilities/improvement-outcome-review.md`](../capabilities/improvement-outcome-review.md)
+- Specification: [`../specifications/improvement-outcome-review.feature`](../specifications/improvement-outcome-review.feature)
+- Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
+- Decisions: none recorded for this capability.
+- Capability contracts it meets: [`roadmap-prioritization.md`](roadmap-prioritization.md).
+- Cross-domain contracts it relies on: [`business-analytics-to-product-roadmap-improvement-usage-insights.md`](business-analytics-to-product-roadmap-improvement-usage-insights.md) (Business analytics owns it). The row "feedback & needs" is owned by Customer feedback & discovery. None is written here: the judgement stays in Product roadmap & improvement and crosses no domain boundary.
+
+## Open questions
+
+For the steward:
+
+1. **How the intended result of a roadmap item is expressed, and where it is stated** (gap on stage 1 of `pt:journey/improvement-outcome-review`). The answer decides what a conclusion is compared against and what Roadmap item handoff must carry.
+
+Parked:
+
+2. Which evidence must be present before a conclusion is drafted, and how long after release.
+3. No context-map row from DevOps to Product roadmap & improvement carries the release.
+4. Whether the row "feedback & needs" carries feedback on a released change. Needs agreement from `pt-customer-experience`.
+5. Whether a judgement informs product health (row "product health").
+6. Whether the team agrees a judgement by consensus, or only the roadmap change it leads to.
+7. Whether usage insights or feedback on a change can identify a customer or a person; if so, the personal-data columns change.

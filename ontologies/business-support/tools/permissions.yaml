@@ -3446,6 +3446,46 @@ permissions:
   ai_agent: none
   description: Dispose of a TMLU record once the retention schedule allows it and no legal hold covers it.
   described: true
+- id: bss:permission/tmlu-review/read-review-status
+  capability: bss:capability/tmlu-review
+  kind: query
+  operations:
+  - bss:operation/tmlu-review/read-review-status
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/tmlu-review/record-review-opened
+  capability: bss:capability/tmlu-review
+  kind: command
+  operations:
+  - bss:operation/tmlu-review/record-review-opened
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/tmlu-review/propose-commitment-flag
+  capability: bss:capability/tmlu-review
+  kind: command
+  operations:
+  - bss:operation/tmlu-review/propose-commitment-flag
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/tmlu-review/record-review-result
+  capability: bss:capability/tmlu-review
+  kind: command
+  operations:
+  - bss:operation/tmlu-review/record-review-result
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/trade-compliance-advice/hand-over-trade-question
   capability: bss:capability/trade-compliance-advice
   kind: command

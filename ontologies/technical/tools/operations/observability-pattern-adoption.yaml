@@ -1,0 +1,205 @@
+# Tool design for the capability "Observability pattern adoption". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/observability-pattern-adoption, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here installs, operates or monitors anything in a product,
+# sets a product's reliability targets or requires a team to use a practice.
+# No provider or product is named anywhere in this file.
+
+id: "tech:tools/operations/observability-pattern-adoption"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/observability-pattern-adoption"
+contract: "tech:catalog/contract/observability-pattern-adoption"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/observability-pattern-adoption/propose-observability-practice"
+    purpose: "Draft an observability practice from a reference architecture's observability pattern, for the Observability tooling engineer to approve."
+    kind: command
+    when_to_use: >-
+      Use it when a reference architecture gains an observability pattern, or when a practice
+      already offered must change. An AI agent may draft the practice. The draft is offered to
+      no team until it is approved.
+    when_not_to_use: >-
+      Do not use it to set up or change monitoring in a product: that is the Product Team's
+      Reliability monitoring. Do not use it to describe the pattern itself, which is Reference
+      architectures & patterns' work.
+    inputs:
+      - fact: "An observability pattern"
+        from: "tech:subdomain/reference-architectures-patterns"
+        personal_data: false
+        required: always
+      - fact: "The fit with reliability practices"
+        from: "tech:role/reliability-practice-engineer"
+        personal_data: false
+        required: open
+        note: "Open: whether it is needed before approval (contract open question 3)."
+    outputs:
+      - fact: "The drafted practice, awaiting approval"
+        to: "tech:role/observability-tooling-engineer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "tech.not-found.no-observability-pattern-described"
+      - "tech.undecided.observability-tooling-split"
+      - "tech.undecided.telemetry-personal-data-handling"
+    permission: "tech:permission/observability-pattern-adoption/propose-observability-practice"
+    callers:
+      roles:
+        - "tech:role/observability-tooling-engineer"
+        - "tech:role/reliability-practice-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/observability-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted practice, before any team is offered it."
+    open: true
+    open_note: "Whether tooling is drafted with a practice, and what personal data a practice may tell a team to capture, are open (contract open questions 2 and 5)."
+
+  - id: "tech:operation/observability-pattern-adoption/approve-observability-practice"
+    purpose: "Approve a drafted observability practice, so that it is offered to every Product Team's SRE."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Observability tooling engineer role has checked the drafted
+      practice and finds it faithful to the pattern and practical for a team that runs it.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves nothing in any product, changes no product's
+      monitoring and requires no team to use the practice.
+    inputs:
+      - fact: "A drafted observability practice"
+        from: "tech:subdomain/reliability-observability-practices"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline of the practice"
+        from: "tech:role/observability-tooling-engineer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "An offered observability practice"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 3, 4, 5]
+    errors:
+      - "tech.not-found.observability-practice-draft-not-found"
+      - "tech.not-ready.observability-practice-not-approved"
+      - "tech.undecided.observability-practice-checks-before-approval"
+      - "tech.declined.observability-practice-is-not-a-requirement"
+    permission: "tech:permission/observability-pattern-adoption/approve-observability-practice"
+    callers:
+      roles:
+        - "tech:role/observability-tooling-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/observability-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "That the drafted practice is offered to every Product Team."
+    open: true
+    open_note: "What 'faithful and practical' is checked against, and the Reliability practice engineer's part, are open (contract open question 3)."
+
+  - id: "tech:operation/observability-pattern-adoption/decline-observability-practice"
+    purpose: "Decline a drafted observability practice, so that no team is offered it."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Observability tooling engineer role does not accept the
+      drafted practice.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no practice already offered and changes no product.
+    inputs:
+      - fact: "A drafted observability practice"
+        from: "tech:subdomain/reliability-observability-practices"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline of the practice"
+        from: "tech:role/observability-tooling-engineer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That a practice is offered to no team"
+        to: "tech:subdomain/reliability-observability-practices"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2]
+    errors:
+      - "tech.not-found.observability-practice-draft-not-found"
+      - "tech.declined.observability-practice-not-accepted"
+    permission: "tech:permission/observability-pattern-adoption/decline-observability-practice"
+    callers:
+      roles:
+        - "tech:role/observability-tooling-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/observability-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "That the drafted practice does not stand."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/observability-pattern-adoption/list-observability-practices"
+    purpose: "List the observability practices offered to Product Teams."
+    kind: query
+    when_to_use: >-
+      Use it when a Product Team sets up monitoring for a product about to go live, measures its
+      product against targets and promises, or looks for how to observe a reference architecture it
+      has adopted.
+    when_not_to_use: >-
+      It never returns a draft as an offered practice. It says nothing about how a product is
+      monitored, what a product's targets are or whether a team uses a practice.
+    inputs:
+      - fact: "That the offered practices are asked for"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to approve. Also asked from within the Technical Team."
+    outputs:
+      - fact: "An offered observability practice"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 2, 5]
+    errors:
+      - "tech.not-found.no-observability-practice-offered"
+      - "tech.declined.observability-is-provided-not-run"
+      - "tech.undecided.observability-help-to-one-product"
+    permission: "tech:permission/observability-pattern-adoption/list-observability-practices"
+    callers:
+      roles:
+        - "tech:role/observability-tooling-engineer"
+        - "tech:role/reliability-practice-engineer"
+        - "tech:role/reference-architect"
+        - "pt:role/site-reliability-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the capability does more than offer its practices when one product sets up monitoring is open (contract open question 1)."
+
+events:
+  - id: "tech:event/observability-pattern-adoption/observability-practice-offered"
+    direction: emits
+    fact: "An offered observability practice"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/reliability-observability-practices-to-sre-observability-practices-tooling"
+    counterpart: "pt:subdomain/sre"
+    operation: "tech:operation/observability-pattern-adoption/approve-observability-practice"
+
+open_questions:
+  - "No operation offers tooling: whether it is provided here or in Monitoring tooling provision is open (contract open question 2)."
+  - "No operation withdraws a superseded practice: no capability covers retiring monitoring tooling (contract open question 6)."
+  - "No operation takes in a team's monitoring need: no context-map row brings one to Reliability & observability practices (contract open question 4)."
+  - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the Technical Team runs nothing in a product."

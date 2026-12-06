@@ -665,6 +665,18 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/membership-coordinator
+- id: pt:access/improvement-outcome-review
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/improvement-outcome-review/propose-outcome-conclusion
+  - pt:permission/improvement-outcome-review/approve-outcome-conclusion
+  - pt:permission/improvement-outcome-review/decline-outcome-conclusion
+  - pt:permission/improvement-outcome-review/read-outcome-judgements
+  basis: owned_by
+  roles:
+  - pt:role/roadmap-steward
 - id: pt:access/innovation-sharing-with-the-technical-team
   label: Sharing the team's innovations with the Technical Team
   description: Drafting the write-up of an innovation the team discovered, deciding whether it is handed to the Technical Team, and seeing what has been shared.
