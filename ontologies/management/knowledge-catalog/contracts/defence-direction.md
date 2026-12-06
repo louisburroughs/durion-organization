@@ -14,6 +14,7 @@ sources:
   - mgmt:catalog/contract/lawsuit-and-claim-intake
   - mgmt:catalog/contract/outside-counsel-instruction
   - mgmt:catalog/contract/insurance-programme-management
+  - bss:catalog/contract/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
@@ -104,7 +105,7 @@ Edges inside `mgmt:journey/lawsuit-defence`, and only what the sources show.
 - Specification: [`../specifications/defence-direction.feature`](../specifications/defence-direction.feature)
 - Rules: [`../policies/disputes-and-claims-handled-in-disputes-claims.md`](../policies/disputes-and-claims-handled-in-disputes-claims.md)
 - Decisions: Management domain map, Decisions from review, "Who owns disputes and litigation ...?", "Which Management subdomain holds disputes and litigation?" and "Does the Management Team get its legal advice in-house or from an outside expert service?"
-- Cross-domain contracts it relies on: none written. The row "Business Support Team, Disputes & claims, Legal advice and case support on disputes and litigation" flows into the Management Team and is owned on Business Support's side (`bss-legal`); none existed when this was written. External legal counsel is an external party, not a domain.
+- Cross-domain contracts it relies on: [`regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support`](../../../business-support/knowledge-catalog/contracts/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support.md) (Business Support Team, draft), for the row "Business Support Team, Disputes & claims, Legal advice and case support on disputes and litigation"; Business Support owns what is exposed. External legal counsel is an external party, not a domain.
 
 ## Open questions
 

@@ -179,5 +179,5 @@ operations:
 open_questions:
   - "No operation agrees anything with the other party; who decides to settle is open (contract open question 1)."
   - "External legal counsel is an external party; no contract covers the link, so no event is defined."
-  - "No cross-domain contract exists for the row that carries Business Support's case support, and no context-map row carries a request for records."
+  - "Business Support's case support arrives under bss:catalog/contract/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support, which Business Support emits; no context-map row carries a request for records."
   - "What Business Support and Records management & retention supply are input facts, not commands of this capability."
