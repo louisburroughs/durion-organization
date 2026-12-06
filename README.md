@@ -18,6 +18,12 @@ The team ontologies live in [`ontologies/`](ontologies/). Each has domain models
 
 Check the knowledge graphs with `python3 scripts/validate_graphs.py` and the generated agents with `python3 scripts/generate_agents.py --check`. Both run on every pull request ([`.github/workflows/checks.yml`](.github/workflows/checks.yml)).
 
+## Core principles
+
+![Durion core principles: three threads (customers, investors and team members) run through fifteen principles in five groups: keep moving; build what lasts; know what is true; decide and work together; stand behind our work and share its reward.](poster/principles-v1/durion-core-principles-v1.png)
+
+The principles are in [`principles/principles.md`](principles/principles.md) (draft). They are for the whole enterprise and face inward. The graphic is printed at 27 × 30 in: [PDF](poster/principles-v1/durion-core-principles-v1-27x30.pdf). Its source is `poster/principles-v1/source/principles.html` (2592 × 2880 px, the poster's fonts and logo); which threads a group serves is a proposal.
+
 ## Organization & Product Ontology poster
 
 ![Durion Organization & Product Ontology poster: the product ontology's four capabilities (RAG, Knowledge Graph, Knowledge Catalog, Tools/MCP), the Management, Product, Business Support and Technical teams, and the team principles](poster/v2-vector/durion-organization-ontology-v2.png)
