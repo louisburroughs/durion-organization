@@ -1,0 +1,113 @@
+---
+id: tech:catalog/contract/ai-agent-standards-proposal
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/ai-agent-standards-proposal
+graph_nodes: [tech:capability/ai-agent-standards-proposal]
+sources:
+  - tech:catalog/capability/ai-agent-standards-proposal
+  - tech:catalog/specification/ai-agent-standards-proposal
+  - tech:catalog/contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements
+  - pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent
+  - bss:catalog/policy/security-policies-published-once-for-every-team
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/technical/domain-models/journey-map.md
+---
+
+# AI agent standards proposal: capability contract
+
+Promises the Management Team's Standards subdomain that every set of proposed AI agent requirements it receives from the Technical Team has been approved by the Standards proposer, and promises every Product Team that a proposal binds nobody and takes over no team's oversight of its own agent. Written for `mgmt:journey/technical-standard-approval`, stage 1; the grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| Agent framework and tooling knowledge | What the evaluated frameworks and tooling show about agent behaviour and checks | Automation & agent tooling (graph edge). Open: no context-map row (entry, open question 2) | no | Open |
+| Agent methods | The methods the requirements build on | Domain agent methods (graph edge). Open: no context-map row (entry, open question 2) | no | Open |
+| A draft from Agent requirements drafting | Drafted requirements for agent behaviour, autonomy and checks | Open: hand-off not stated (entry, open question 1) | no | Open |
+| Security and privacy policies built into the draft | The policies the requirements must meet | Technical standards (`tech:capability/security-policy-incorporation`) | no | when a policy applies |
+| The approved AI standards in force | The requirements and version in force | Standards (`mgmt:capability/standards-publication-and-versioning`) | no | for a revision |
+| The Standards proposer's decision | Approval of the draft as the Technical Team's proposal, or a decline | Standards proposer (`tech:role/standards-proposer`) | no | always, before anything is submitted |
+| Standards' decision on the proposal | Approved, or returned with reasons | Standards (`mgmt:role/standards-steward`) | no | after submission |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| Drafted AI agent requirements | Requirements drafted with AI help, awaiting the Standards proposer | Standards proposer | no |
+| Proposed AI agent requirements | The Technical Team's proposal, as the Standards proposer approved it | Standards (`tech:catalog/contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements`) | no |
+| The proposal with Standards' decision | A submitted proposal and the decision returned on it | Technical standards (Standards proposer; Agent tooling engineer) | no |
+
+## Preconditions
+
+1. For drafted requirements to be approved, declined or read: they exist, awaiting the Standards proposer (scenarios "Requirements the Standards proposer has not approved are not submitted", "Declined requirements are not submitted").
+2. For a submission: the Standards proposer has approved the draft (scenario "Approved AI agent requirements are submitted to Standards"; graph mode reason).
+3. For a revision: the AI standards concerned are approved and published (`mgmt:catalog/contract/standards-publication-and-versioning`, preconditions 2 and 3).
+4. For a draft that starts from Agent requirements drafting or from AI & Agent Engineering's knowledge: Open (entry, open questions 1 and 2).
+5. For a submitted proposal to be read: it has been submitted (guarantee 1).
+
+## Guarantees
+
+1. Requirements the Standards proposer has approved are submitted to Standards as proposed AI agent requirements, and the Standards steward has them for a decision ("Approved AI agent requirements are submitted to Standards").
+2. Nothing is submitted before the Standards proposer approves it ("Requirements the Standards proposer has not approved are not submitted").
+3. Declined requirements are not submitted, and the approved AI standards in force are unchanged ("Declined requirements are not submitted").
+4. Proposed requirements bind no team and stay advice until Standards approves them ("Proposed requirements bind no team and oversee no agent"; Technical domain map, Decisions from review "Who approves technical standards?").
+5. This capability oversees, approves, halts or changes no product's agent; each Product Team owns and oversees its own ("Proposed requirements bind no team and oversee no agent"; `pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent`, points 1 and 2).
+
+Not promised, because nothing recorded supports it: what the requirements hold (entry, open question 3); that the teams are consulted first (open question 4); that returned requirements are redrafted (open question 6).
+
+## Error behaviour
+
+New codes are reported in the run notes; the others exist in `contracts/errors.md`.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| Drafted requirements are approved, declined or read and none exist | `tech.not-found.standard-proposal-draft-not-found` | Nothing changes | Has the draft prepared first |
+| Requirements are to be submitted and the Standards proposer has not approved them | `tech.not-ready.standard-proposal-not-approved` | Nothing is submitted (guarantee 2) | Puts the draft to the Standards proposer |
+| The Standards proposer declines the draft | `tech.declined.standard-proposal-draft-not-accepted` | Nothing is submitted; the AI standards in force are unchanged (guarantee 3) | Redrafts, or leaves it |
+| A revision names AI standards that are not approved and published | `mgmt.not-found.standard-not-published` | Nothing is submitted | Checks which standard is meant |
+| Proposed requirements are treated as binding or published before Standards approves them | `tech.declined.standard-proposal-binds-no-team` | Nothing binds (guarantee 4) | Waits for Standards' decision |
+| The proposal is asked to oversee, approve, halt or change a product's agent | `tech.declined.agent-oversight-stays-with-product-team` | Nothing changes in any product (guarantee 5) | Takes it to the Product Team that owns the agent |
+| A submitted proposal is asked for and none exists | `tech.not-found.standard-proposal-not-found` | Nothing is returned | Checks which proposal is meant |
+| A draft is to come from Agent requirements drafting or AI & Agent Engineering and the hand-off is not decided | `tech.undecided.agent-requirements-drafting-handoff` | Nothing is drafted or submitted on an assumed route | Stops and raises the open question (entry, open questions 1 and 2) |
+| It is needed what the requirements must hold | `tech.undecided.standard-proposal-content-not-defined` | Nothing is submitted on an assumed content | Stops and raises the open question (entry, open question 3) |
+| Requirements are to be submitted and it is needed whether the teams must be consulted first | `tech.undecided.standards-consultation-before-submission` | Nothing is submitted on an assumed rule | Stops and raises the open question (entry, open question 4) |
+| Returned requirements are to be submitted again | `tech.undecided.standard-proposal-resubmission-after-decline` | The returned proposal stays as returned | Stops and raises the open question (entry, open question 6) |
+
+## Rules enforced
+
+- `pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent` (points 1 and 2): guarantee 5, `tech.declined.agent-oversight-stays-with-product-team`.
+- `bss:catalog/policy/security-policies-published-once-for-every-team`: the input "Security and privacy policies built into the draft"; taken as given.
+- "Only approved standards are binding" (Technical domain map; no catalog entry): guarantee 4.
+
+## Related capabilities
+
+Edges to other capabilities of `mgmt:journey/technical-standard-approval`. Report only; proposed.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| AI agent standards approval (`mgmt:capability/ai-agent-standards-approval`) | requires | AI agent standards proposal | Standards decides only on requirements the Technical Team proposed (domain maps, Decisions from review, AI governance; row "AI agent and backup-and-recovery requirements proposed for approval") |
+| Security policy incorporation (`tech:capability/security-policy-incorporation`) | precedes | AI agent standards proposal | The policies are built into the draft before the Standards proposer approves it (input "Security and privacy policies built into the draft"). Not `requires`: only when a policy applies |
+
+## Links
+
+- Capability entry: [`../capabilities/ai-agent-standards-proposal.md`](../capabilities/ai-agent-standards-proposal.md)
+- Specification: [`../specifications/ai-agent-standards-proposal.feature`](../specifications/ai-agent-standards-proposal.feature)
+- Rules: [`team-owns-and-oversees-its-own-ai-agent`](../../../product-team/knowledge-catalog/policies/team-owns-and-oversees-its-own-ai-agent.md); [`security-policies-published-once-for-every-team`](../../../business-support/knowledge-catalog/policies/security-policies-published-once-for-every-team.md)
+- Decisions: Technical and Management domain maps, Decisions from review, AI governance for product AI agents; "Who approves technical standards?"
+- Cross-domain contracts it relies on: [`technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements`](technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements.md)
+
+## Open questions
+
+1. Hand-off with Agent requirements drafting (entry, open question 1): precondition 4.
+2. No row from Automation & agent tooling or Domain agent methods (entry, open question 2): precondition 4.
+3. What the requirements hold (entry, open question 3).
+4. Consultation before submission (entry, open question 4).
+5. Which Management capability decides (entry, open question 5).
+6. After a return (entry, open question 6).
+7. Guarantees 1 to 3 rest on the graph's candidate mode; guarantees 4 and 5 on draft domain maps and a draft Product Team policy.

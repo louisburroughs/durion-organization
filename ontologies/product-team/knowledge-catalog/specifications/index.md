@@ -92,6 +92,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [New venture proposal](new-venture-proposal.feature) | 4 scenarios. | draft |
 | [On-call and operating procedures](on-call-and-operating-procedures.feature) | 5 scenarios. | draft |
 | [Ontology bundle setup](ontology-bundle-setup.feature) | 4 scenarios. | draft |
+| [Ontology-grounded answering](ontology-grounded-answering.feature) | 5 scenarios. | draft |
 | [Operating budget planning](operating-budget-planning.feature) | 7 scenarios. | draft |
 | [Opportunity assessment](opportunity-assessment.feature) | 4 scenarios. | draft |
 | [Opportunity management](opportunity-management.feature) | 4 scenarios. | draft |
@@ -135,6 +136,8 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Rule classification and state modeling](rule-classification-and-state-modeling.feature) | 5 scenarios. | draft |
 | [Sales target setting](sales-target-setting.feature) | 5 scenarios. | draft |
 | [Sandbox environment provisioning](sandbox-environment-provisioning.feature) | 5 scenarios. | draft |
+| [Scope change initiation](scope-change-initiation.feature) | 4 scenarios. | draft |
+| [Scope change modeling](scope-change-modeling.feature) | 5 scenarios. | draft |
 | [Secure coding](secure-coding.feature) | 5 scenarios. | draft |
 | [Service credit and refund decisions](service-credit-and-refund-decisions.feature) | 5 scenarios. | draft |
 | [Shared asset dependency tracking](shared-asset-dependency-tracking.feature) | 5 scenarios. | draft |

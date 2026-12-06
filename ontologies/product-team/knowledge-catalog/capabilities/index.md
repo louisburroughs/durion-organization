@@ -93,6 +93,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [New venture proposal](new-venture-proposal.md) | Prepares and submits a proposal for a new ontology or application for the Management Team to decide whether to authorize. | draft |
 | [On-call and operating procedures](on-call-and-operating-procedures.md) | Arranging who answers for the product outside working hours and keeping the runbooks they work from. | draft |
 | [Ontology bundle setup](ontology-bundle-setup.md) | The team can set up its product's ontology as one bundle: its name and permanent prefix, its root index with a routing description, its licence, the record of each domain's steward and of the team's decision rights, and the status of... | draft |
+| [Ontology-grounded answering](ontology-grounded-answering.md) | Interpreting customer questions and composing answers from the product's approved catalog so that support says what the product actually does. | draft |
 | [Operating budget planning](operating-budget-planning.md) | Drafting and agreeing the team's operating budget for the product, by consensus, with Business Support's budget advice. | draft |
 | [Opportunity assessment](opportunity-assessment.md) | Assembles the case for a new product idea, including who it serves and why it falls outside the existing product's scope. | draft |
 | [Opportunity management](opportunity-management.md) | Qualifies leads and works each sales opportunity through to a won or lost outcome. | draft |
@@ -134,8 +135,11 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Roadmap item handoff](roadmap-item-handoff.md) | Turning agreed roadmap items into defined items the team can plan into work (graph description). | draft |
 | [Roadmap prioritization](roadmap-prioritization.md) | Deciding and ordering the improvements to the product within its existing scope, as a collective team decision informed by strategy, feedback and analysis. | draft |
 | [Rule classification and state modeling](rule-classification-and-state-modeling.md) | Classifying each rule found by its kind, separating business meaning from technical choice, and drafting the product's policies, invariants and state models for approval. | draft |
+| [Rule correctness review](rule-correctness-review.md) | The team can review an approved rule against practitioner evidence and real cases, using the Technical Team's method, to confirm it is right in practice and not only consistent with the rest of the catalog (graph description, meaning... | draft |
 | [Sales target setting](sales-target-setting.md) | Sets the product's sales goals and the measures used to track them, for the team to agree. | draft |
 | [Sandbox environment provisioning](sandbox-environment-provisioning.md) | Providing the team's non-production sandboxes for development and testing (graph description). | draft |
+| [Scope change initiation](scope-change-initiation.md) | Recognising when an improvement changes the product's scope and starting that change with the domain model (graph description). | draft |
+| [Scope change modeling](scope-change-modeling.md) | Reworking the product's domain model first, when the roadmap changes the product's scope or a new ontology is proposed. | draft |
 | [Secure coding](secure-coding.md) | Building the product so that it meets the security policies and approved standards it must accept. | draft |
 | [Service credit and refund decisions](service-credit-and-refund-decisions.md) | Deciding whether a customer receives a service credit or refund, within the team pricing limit, and passing the decision to central billing to issue. | draft |
 | [Shared asset dependency tracking](shared-asset-dependency-tracking.md) | Recording which shared semantic models, generators and validation tooling versions the product ontology depends on, and acting when one of them is changed, withdrawn or found faulty. | draft |

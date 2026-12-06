@@ -1,0 +1,182 @@
+# Tool design for the capability "ADR method and templates". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/adr-method-and-templates, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/specification-method-release, stage 3, and the capability contract only.
+# Kept visible: an AI agent only helps draft, in a session the Reference architect drives; nothing is
+# offered until that person adopts it. No operation records, approves or rejects a team's architecture
+# decision. No personal data.
+
+id: "tech:tools/operations/adr-method-and-templates"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/adr-method-and-templates"
+contract: "tech:catalog/contract/adr-method-and-templates"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/adr-method-and-templates/propose-adr-method"
+    purpose: "Draft a new or revised ADR method, with its templates and guidance, for the Reference architect to adopt or set aside."
+    kind: command
+    when_to_use: >-
+      Use it when a need to add or change an ADR template or its guidance has been found. An AI agent
+      may help draft in a session the Reference architect drives; the Specification practice coach may
+      contribute the alignment with the DDR practice.
+    when_not_to_use: >-
+      Never use it to record a team's architecture decision. Do not draft a revision that touches the
+      DDR practice while where ADR practice sits is not settled: stop and raise the question.
+    inputs:
+      - fact: "The template need"
+        from: "tech:role/specification-practice-coach"
+        personal_data: false
+        required: conditional
+        note: "For a revision; from stage 1 of the journey."
+      - fact: "The product-ontology guidelines on decision records"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Published in the organization ontology; no context-map row names the route."
+      - fact: "The decision record practice"
+        from: "tech:subdomain/specification-contract-methods"
+        personal_data: false
+        required: conditional
+        note: "When aligning with the DDR practice; no context-map row links the two subdomains (contract open question 1)."
+    outputs:
+      - fact: "A drafted revision"
+        to: "tech:role/reference-architect"
+        personal_data: false
+    preconditions: [5]
+    guarantees: [2, 3, 5]
+    errors:
+      - "tech.undecided.adr-practice-overlap-not-settled"
+      - "tech.declined.outside-adr-method-and-templates"
+    permission: "tech:permission/adr-method-and-templates/propose-adr-method"
+    callers:
+      roles:
+        - "tech:role/reference-architect"
+        - "tech:role/specification-practice-coach"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: where ADR practice sits is not settled, so a revision touching the DDR practice cannot be drafted."
+
+  - id: "tech:operation/adr-method-and-templates/approve-adr-method"
+    purpose: "Adopt a drafted ADR method so that it becomes the method teams read."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Reference architect role finds the draft asks that each
+      architecture decision be kept as an ADR linked to the business decision it implements.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves no team's decision, passes nothing to a Product Team
+      on an assumed route and sends no notice of the change.
+    inputs:
+      - fact: "A drafted revision"
+        from: "tech:subdomain/architecture-decision-practice-adrs"
+        personal_data: false
+        required: always
+      - fact: "The Reference architect's decision"
+        from: "tech:role/reference-architect"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The ADR method and templates"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "tech.not-found.adr-method-draft-not-found"
+      - "tech.undecided.adr-method-route-to-teams-not-agreed"
+      - "tech.undecided.adr-method-change-notice-not-defined"
+    permission: "tech:permission/adr-method-and-templates/approve-adr-method"
+    callers:
+      roles:
+        - "tech:role/reference-architect"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 and 3: no route to Product Teams and no notice of a changed method are defined."
+
+  - id: "tech:operation/adr-method-and-templates/decline-adr-method"
+    purpose: "Set a drafted ADR method aside, so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Reference architect role finds the draft wrong, or finds it
+      would bind a team on the method's own authority.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no method adopted earlier.
+    inputs:
+      - fact: "A drafted revision"
+        from: "tech:subdomain/architecture-decision-practice-adrs"
+        personal_data: false
+        required: always
+      - fact: "The Reference architect's decision"
+        from: "tech:role/reference-architect"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A drafted revision"
+        to: "tech:role/reference-architect"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2, 3]
+    errors:
+      - "tech.not-found.adr-method-draft-not-found"
+      - "tech.declined.adr-method-draft-not-accepted"
+    permission: "tech:permission/adr-method-and-templates/decline-adr-method"
+    callers:
+      roles:
+        - "tech:role/reference-architect"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/adr-method-and-templates/read-adr-method"
+    purpose: "Read the adopted ADR method, with its templates and guidance."
+    kind: query
+    when_to_use: >-
+      Use it when a team is about to record an architecture decision, or when the Specification
+      practice coach aligns the DDR practice with the ADR method.
+    when_not_to_use: >-
+      It changes nothing. A draft is never shown as the method, and nothing in it binds a team unless
+      an approved standard says so.
+    inputs:
+      - fact: "The ADR method and templates"
+        from: "tech:subdomain/architecture-decision-practice-adrs"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The ADR method and templates"
+        to: "open"
+        personal_data: false
+    preconditions: [3, 4]
+    guarantees: [1, 4, 5]
+    errors:
+      - "tech.not-found.adr-method-not-found"
+      - "tech.not-ready.adr-method-not-adopted"
+      - "tech.undecided.adr-method-route-to-teams-not-agreed"
+    permission: "tech:permission/adr-method-and-templates/read-adr-method"
+    callers:
+      roles:
+        - "tech:role/reference-architect"
+        - "tech:role/specification-practice-coach"
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2: no context-map row carries the method to a Product Team, so the Product engineer's access is open."
+
+open_questions:
+  - "Where ADR practice sits is not settled (overlap with Specification & contract methods); a revision touching the DDR practice cannot be drafted until it is (contract open question 1)."
+  - "No context-map row carries the ADR method to Product Teams (contract open question 2)."
+  - "No operation tells teams that the method changed (contract open question 3)."
+  - "Other journeys use this capability (tech:journey/architecture-decision-recording, stage 1); those uses are outside this design."

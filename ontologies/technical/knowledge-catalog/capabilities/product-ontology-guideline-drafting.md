@@ -1,0 +1,104 @@
+---
+id: tech:catalog/capability/product-ontology-guideline-drafting
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/product-ontology-guideline-drafting]
+sources:
+  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, its description, mode, mode reason, accountable and contributing roles, and its relation to mgmt:subdomain/standards, "approval of the guidelines as standards"; none agreed)
+  - ontologies/technical/domain-models/domain-map.md (Knowledge Engineering; Ontology engineering methods; purpose, "Demonstrate, don't police"; Decisions from review "Who approves technical standards?" and "Who proposes retiring an approved standard, and who decides an exception to one?")
+  - ontologies/technical/domain-models/context-map.md (section 4, Management Team rows for Technical standards only; no row for Ontology engineering methods)
+  - ontologies/management/domain-models/context-map.md (Technical Team rows into Standards, all from Technical standards)
+  - ontologies/technical/domain-models/journey-map.md (Revising the product-ontology guidelines, trigger, outcome, stages 1, 2 and 4 and the gap at stage 4)
+  - ontologies/management/domain-models/journey-map.md (Approving a product-ontology guideline, trigger, outcome, stage 1 and the gap at stage 2)
+  - ontologies/product-team/domain-models/journey-map.md (Bringing the ontology into line with a new or changed guideline, trigger and stage 1)
+  - guidelines/product-ontology/README.md (owner Management Team (Standards), proposed by Technical Team (Ontology engineering methods); "Only approved rules are binding"; Established and Proposed tags; rules 5 and 6)
+  - CLAUDE.md (Product ontology guidelines: wording from the operating model, sections 03 to 08, or a recorded decision, with its source cited; never upgrade a Proposed rule to Established without a recorded decision)
+  - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
+  - tech:catalog/capability/ontology-practice-assessment
+  - mgmt:catalog/capability/standards-publication-and-versioning
+---
+
+# Product-ontology guideline drafting
+
+Drafts and revises the product-ontology guidelines that are put forward for approval as standards (graph description).
+
+## Where it sits
+
+Subdomain **Ontology engineering methods**, in the Technical Team's **Knowledge Engineering** domain: "The domain-first lifecycle: strategic domain modeling, decomposition and context mapping, the knowledge graph and the authoritative catalog" (Technical domain map). The guidelines themselves name it: "proposed_by: Technical Team (Ontology engineering methods)", "owner: Management Team (Standards)" (`guidelines/product-ontology/README.md`, front matter). The subdomain says where the responsibility sits; it does not act.
+
+The graph relates the capability to the Management Team's **Standards** subdomain for "approval of the guidelines as standards". No context-map row carries a guideline from Ontology engineering methods to Standards: every Technical Team row into Standards starts in Technical standards (Technical context map, section 4; Management context map, Technical Team rows). How a draft reaches Standards is the gap at stage 4 of *Revising the product-ontology guidelines* (Open questions 1).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Ontology methodologist (`tech:role/ontology-methodologist`).
+- **Contributing:** Specification practice coach (`tech:role/specification-practice-coach`), "the guideline sections on specifications, contracts and decision records"; Practitioner research methodologist (`tech:role/practitioner-research-methodologist`), "the guideline sections on practitioner research and its safeguards"; Agent methods engineer (`tech:role/agent-methods-engineer`, AI & Agent Engineering), "the guideline sections on domain agents".
+- Named with it in the journeys: the Standards steward (`mgmt:role/standards-steward`) at stage 1 of *Bringing the ontology into line with a new or changed guideline* and stage 4 of *Revising the product-ontology guidelines*; the Semantic registry curator (`tech:role/semantic-registry-curator`) at stage 1 of *Approving a product-ontology guideline*.
+
+## How it is done
+
+Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can draft and revise guideline text from recorded decisions; a role holder must approve it before it goes forward as a standard." So an AI agent drafts a **guideline change** (*Proposed* name: a new, changed or retired product-ontology rule, with the source of its wording and its tag), and it goes forward for approval as a standard only once a person holding the Ontology methodologist role has approved it.
+
+## Starts when
+
+- In `tech:journey/product-ontology-guideline-revision` (stage 2, "Drafting of the guideline change"): "A method change, a recorded decision, practice assessment findings or a team's request calls for a new or changed product-ontology rule" (journey trigger), and the case for change has been collected (stage 1).
+- In `mgmt:journey/product-ontology-guideline-approval` (stage 1, "Drafting of the guideline"), before the Technical Team proposes the guideline (journey trigger).
+- In `pt:journey/guideline-change-adoption` (stage 1, "Notice of the guideline change"): Standards has approved, changed or retired a guideline (journey trigger). *Proposed:* here the capability supplies what the approved change was drafted from, its case for change and the source of each rule, alongside the publication of the approved guideline (`mgmt:capability/standards-publication-and-versioning`); it gives no notice itself and approves nothing.
+
+## Ends when
+
+*Proposed* boundary, drawn from the graph description and the journeys, not from a decision: an approved guideline change, each rule citing its source and tagged, is put forward for approval as a standard. Approving it is `mgmt:capability/product-ontology-guideline-approval`; publishing it is `mgmt:capability/standards-publication-and-versioning`; incorporating security and privacy policies is stage 3 of the revision journey; helping teams meet it is `tech:capability/ontology-method-coaching`.
+
+## Exceptions
+
+Settled by a domain map, the graph, the guidelines or a catalog rule:
+
+- **A drafted change is not a proposal.** It goes forward only once the Ontology methodologist has approved it (graph mode reason); a declined draft goes nowhere.
+- **Every drafted rule cites its source.** Guideline wording "comes from the operating model (sections 03–08) or from a recorded decision; cite the source when adding a rule" (`CLAUDE.md`, Product ontology guidelines). A rule with no such source is not put forward; it is an open question.
+- **Nothing is Established or binding until Standards approves it.** "Only approved rules are binding" (guidelines README); "never upgrade a proposed rule to established without a recorded decision" (`CLAUDE.md`); "Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose and Decisions from review).
+- **AI drafts; a person decides.** Guidelines rule 5 (Established): "AI-generated work stays subject to human accountability"; rule 6 (Established): "Don't treat a plausible AI-generated rule as an established industry fact."
+- **It changes nothing in a team's ontology.** [Policy](../policies/product-teams-stay-accountable-for-their-ontologies.md), points 1 to 3. Conforming is the Product Team's own work (`pt:journey/guideline-change-adoption`, stages 2 to 5), and an exception is asked of Standards (Technical domain map, Decisions from review on exceptions).
+
+Not settled; each is an open question:
+
+- How a draft reaches Standards (Open questions 1).
+- Whether Product Teams' ontology stewards are heard before a draft is put forward (Open questions 2).
+- What happens to a draft Standards leaves Proposed with reasons (Open questions 3).
+- Whether retiring a guideline is drafted here (Open questions 4).
+
+## Rules it depends on
+
+- [Product Teams stay accountable for their own ontologies; Knowledge Engineering supplies methods and tooling](../policies/product-teams-stay-accountable-for-their-ontologies.md) (Technical Team, draft), points 1 to 3.
+- Technical domain map, Decisions from review, "Who approves technical standards?" (Standards; only approved standards are binding). Recorded; no catalog entry.
+- Guidelines README: Standards approves the guidelines, only approved rules are binding, the Established and Proposed tags, rules 5 and 6. Recorded; no catalog entry.
+- `CLAUDE.md`, Product ontology guidelines: wording from the operating model or a recorded decision, with its source cited; no upgrade to Established without a recorded decision. Recorded; no catalog entry.
+- No law is stated here; none is known to bear on drafting the guidelines. Rule 18 (Proposed) asks every external constraint to record its jurisdiction; a guideline that states a law would need its own source in the RAG.
+
+## Used by
+
+- `pt:journey/guideline-change-adoption`, "Bringing the ontology into line with a new or changed guideline", stage 1, Notice of the guideline change. The specification and contract are written for this journey.
+- Also, in the graphs: `tech:journey/product-ontology-guideline-revision` (stage 2) and `mgmt:journey/product-ontology-guideline-approval` (stage 1).
+
+## Specification
+
+[`../specifications/product-ontology-guideline-drafting.feature`](../specifications/product-ontology-guideline-drafting.feature)
+
+## Contract
+
+[`../contracts/product-ontology-guideline-drafting.md`](../contracts/product-ontology-guideline-drafting.md) (draft). No cross-domain contract: no context-map row carries a guideline from Ontology engineering methods to Standards or to the Product Teams (Open questions 1 and 5).
+
+## Personal data
+
+None. Guidelines are rules for every product ontology; a draft names no person.
+
+## Open questions
+
+1. **Route to Standards.** "How a KE draft reaches Standards (directly or through Technical standards) is not stated in the domain map" (gap, `tech:journey/product-ontology-guideline-revision`, stage 4). The graph relates the capability to Standards directly; every context-map row into Standards starts in Technical standards. Until it is decided, nothing is handed over on an assumed route (new code `tech.undecided.guideline-route-to-standards-not-agreed`). Needs agreement from `tech-architecture-standards` and `mgmt-shared-operations`.
+2. **Hearing Product Teams first.** "How Product Teams' ontology stewards are heard before approval is not set" (gap, `mgmt:journey/product-ontology-guideline-approval`, stage 2); existing code `tech.undecided.standards-consultation-before-submission`. Needs agreement from `pt-product-ontology`.
+3. **A draft left Proposed.** Standards may leave a guideline "Proposed with reasons" (outcome, `mgmt:journey/product-ontology-guideline-approval`); whether and how it is redrafted is not recorded (existing code `tech.undecided.standard-proposal-resubmission-after-decline`).
+4. **Retiring a guideline.** The Technical Team proposes a standard's retirement (Technical domain map, Decisions from review), and the graph description says "drafts and revises"; whether a guideline's retirement is drafted here or in Technical standards is not recorded (new code `tech.undecided.guideline-retirement-drafting-not-defined`).
+5. **What reaches the Product Teams with an approved change.** *Proposed* above: the case for change and each rule's source. The row "ontology methods, coaching" carries methods, not guidelines; approved guidelines reach teams through Standards' publication. Whether anything goes from here directly is not recorded.
+6. **Security and privacy policies.** Stage 3 of the revision journey incorporates them after drafting; whether a draft is put forward before or after that stage is not recorded.
+7. **Role question, parked:** who holds the Ontology methodologist role belongs in the Management domain map's open questions.

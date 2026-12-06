@@ -126,6 +126,46 @@ permissions:
   ai_agent: with_person
   description: Read the approved practice for recording architecture and domain decisions, to record a product's decisions.
   described: true
+- id: tech:permission/adr-method-and-templates/propose-adr-method
+  capability: tech:capability/adr-method-and-templates
+  kind: command
+  operations:
+  - tech:operation/adr-method-and-templates/propose-adr-method
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/adr-method-and-templates/approve-adr-method
+  capability: tech:capability/adr-method-and-templates
+  kind: command
+  operations:
+  - tech:operation/adr-method-and-templates/approve-adr-method
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/adr-method-and-templates/decline-adr-method
+  capability: tech:capability/adr-method-and-templates
+  kind: command
+  operations:
+  - tech:operation/adr-method-and-templates/decline-adr-method
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/adr-method-and-templates/read-adr-method
+  capability: tech:capability/adr-method-and-templates
+  kind: query
+  operations:
+  - tech:operation/adr-method-and-templates/read-adr-method
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/advancement-and-transfer-reporting/list-outcomes-to-report
   capability: tech:capability/advancement-and-transfer-reporting
   kind: query
@@ -2396,6 +2436,46 @@ permissions:
   ai_agent: with_person
   description: Make a version of the compatibility method available to Product Teams once its criteria are written.
   described: true
+- id: tech:permission/monitoring-tooling-provision/propose-monitoring-tooling-version
+  capability: tech:capability/monitoring-tooling-provision
+  kind: command
+  operations:
+  - tech:operation/monitoring-tooling-provision/propose-monitoring-tooling-version
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/monitoring-tooling-provision/approve-monitoring-tooling-version
+  capability: tech:capability/monitoring-tooling-provision
+  kind: command
+  operations:
+  - tech:operation/monitoring-tooling-provision/approve-monitoring-tooling-version
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/monitoring-tooling-provision/decline-monitoring-tooling-version
+  capability: tech:capability/monitoring-tooling-provision
+  kind: command
+  operations:
+  - tech:operation/monitoring-tooling-provision/decline-monitoring-tooling-version
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/monitoring-tooling-provision/list-monitoring-tooling
+  capability: tech:capability/monitoring-tooling-provision
+  kind: query
+  operations:
+  - tech:operation/monitoring-tooling-provision/list-monitoring-tooling
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/new-hire-onboarding/record-handover-received
   capability: tech:capability/new-hire-onboarding
   kind: command

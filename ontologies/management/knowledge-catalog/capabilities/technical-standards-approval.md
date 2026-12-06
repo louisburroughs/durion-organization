@@ -1,0 +1,119 @@
+---
+id: mgmt:catalog/capability/technical-standards-approval
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/technical-standards-approval]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Shared Operations, Standards row; Decisions from review, "Does Standards belong with governance or shared services?", "Who owns AI governance?", "Who owns business continuity?", "Who proposes retiring an approved standard, and who decides an exception to one?"; Responsibilities confirmed in review, "Approving technical standards proposed by the Technical Team"; open question 6)
+  - ontologies/management/domain-models/context-map.md (section 1, Governance to Standards, "Approval of standards"; Other Durion teams, Technical Team rows to Standards)
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and mode; none agreed)
+  - tech:catalog/contract/technical-standards-to-standards-proposed-and-approved-standards
+  - tech:catalog/contract/technical-standards-to-standards-retirement-proposals-and-exception-advice
+  - tech:catalog/contract/standards-proposal-drafting
+  - tech:catalog/contract/security-policy-incorporation
+  - mgmt:catalog/contract/standards-publication-and-versioning
+  - bss:catalog/policy/security-policies-published-once-for-every-team
+---
+
+# Technical standards approval
+
+Reviews and approves the technical standards the Technical Team proposes, and the retirement of a standard it proposes, so that only approved standards bind teams.
+
+It decides; it does not draft and it does not publish. Proposals are drafted and submitted in the Technical Team (`tech:capability/standards-proposal-drafting`); what is approved here is published in Standards publication and versioning (`mgmt:capability/standards-publication-and-versioning`).
+
+## Where it sits
+
+Standards subdomain, Shared Operations domain, Management Team (domain map, Standards row: "Approving the technical standards the Technical Team proposes ... Only approved standards bind teams. It also approves the retirement of a standard"; Responsibilities confirmed in review: "Approving technical standards proposed by the Technical Team | Standards"). A subdomain says where the responsibility lives; it does not act.
+
+The graph relates it to the Technical Team's Technical standards subdomain ("proposal of the standards, and of the retirement of a standard, for approval") and to Governance ("source of the approval authority"; context map, section 1: Governance to Standards, "Approval of standards", "Standards carry governance authority").
+
+Sibling capabilities in Standards approve other kinds of standard and are not this one: AI agent standards approval, Backup and recovery requirements approval, Product-ontology guideline approval, and Regulatory requirements translation (working standards from Compliance's requirements). A team's request for an exception is decided in Standards exception and non-conformance handling (`mgmt:capability/standards-exception-and-non-conformance-handling`), not here.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Standards steward (`mgmt:role/standards-steward`).
+- Contributing: Chief technology officer (`mgmt:role/chief-technology-officer`), "technical judgement on each proposed standard and retirement".
+- On the other side, not in this capability: the Standards proposer (`tech:role/standards-proposer`) approves a draft as the Technical Team's proposal and submits it.
+
+## How it is done
+
+Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can check a proposed standard for conflicts and impact, but approval binds every team, so a role holder decides each one.
+
+So the work has two parts: a review of the proposal prepared with AI help (conflicts and impact), and the decision, which has effect only when the accountable role has made it.
+
+## Starts when
+
+Standards receives a proposal from the Technical Team: a proposed standard or revision, approved by the Standards proposer and submitted on the row "proposed ⇄ approved standards (Standards)" (`tech:catalog/contract/technical-standards-to-standards-proposed-and-approved-standards`), or a proposal to retire a standard, on the row "Proposals to retire a standard, and advice on a team's request for an exception" (`tech:catalog/contract/technical-standards-to-standards-retirement-proposals-and-exception-advice`).
+
+In `bss:journey/security-policy-lifecycle`, stage 4, the proposal is one into which the Technical Team has built a published security policy (`tech:capability/security-policy-incorporation`).
+
+## Ends when
+
+One of two outcomes (Management journey map, *Approving a technical standard*, outcome; *Retiring an approved standard*, outcome):
+
+- the standard, revision or retirement is approved and passes to Standards publication and versioning; or
+- the proposal is returned to the Technical Team with reasons, and the standards in force are unchanged.
+
+## Exceptions
+
+Settled by the sources:
+
+- A draft the Standards proposer has not approved is not a proposal and is not decided here (`tech:catalog/contract/standards-proposal-drafting`, guarantee 2).
+- A review prepared with AI help is not a decision: nothing is approved or returned until the Standards steward decides (graph mode reason, candidate).
+- A revision or retirement names a standard that is not approved and published: nothing is decided (`mgmt:catalog/contract/standards-publication-and-versioning`, preconditions 2 and 3).
+- A proposal that is not approved binds no team (domain map, Standards row).
+- A proposal asks Standards to change, restate or keep its own version of a published security policy: Standards does not; security policies are published once, in Security policy & risk (`bss:catalog/policy/security-policies-published-once-for-every-team`, points 1, 3 and 4).
+
+Not settled; each is an open question:
+
+- Who approves: whether a standard's approval is a Management Team consensus decision or sits with the CEO or the CTO, and whether the CTO must agree.
+- Who is consulted during the review, and whether Product Teams comment before approval.
+- A security standard written in Security policy & risk: whether it binds as Business Support's policy or only once incorporated and approved here.
+- A returned proposal is redrafted and sent again.
+
+## Rules it depends on
+
+- [Security policies are published once, for every team, with help to meet them](../../../business-support/knowledge-catalog/policies/security-policies-published-once-for-every-team.md) (Business Support Team, draft): points 1, 3 and 4. Approval changes no published security policy and Standards keeps no version of one.
+- "Only approved standards bind teams" (Management domain map, Standards row). Recorded in the domain map; no catalog entry yet.
+- "The Technical Team proposes a retirement, and any team may ask it to; Standards approves" (Management domain map, Decisions from review). No catalog entry yet.
+- Governance to Standards, "Approval of standards" (Management context map, section 1): the authority Standards approves with comes from Governance.
+
+Laws: none is stated here. Where a standard must meet a regulatory obligation, the obligation reaches Standards from Compliance (context map, Compliance to Standards, "Regulatory requirements").
+
+## Used by
+
+- `bss:journey/security-policy-lifecycle`, stage 4, "Incorporation into technical standards".
+- `mgmt:journey/technical-standard-approval`, stages 2 ("Receipt and review of the proposal") and 4 ("Approval decision").
+- `mgmt:journey/regulatory-requirement-to-standard`, stage 4, "Approval and publication".
+- `mgmt:journey/standard-retirement`, stages 4 ("Impact review in Standards") and 5 ("Retirement decision in Standards").
+- `tech:journey/technical-standard-proposal`, stage 5, "Submission and decision in Standards".
+- `tech:journey/technical-standard-revision`, stage 3, "Decision on the revision in Standards".
+- `tech:journey/api-documentation-standard-revision`, stage 3, "Approval in Standards".
+
+## Specification
+
+[`../specifications/technical-standards-approval.feature`](../specifications/technical-standards-approval.feature)
+
+## Contract
+
+[`../contracts/technical-standards-approval.md`](../contracts/technical-standards-approval.md) (draft). No cross-domain contract written here: the proposal and the decision travel on the row the Technical Team's contract already covers (`tech:catalog/contract/technical-standards-to-standards-proposed-and-approved-standards`), and the published standard reaches teams through Standards publication and versioning.
+
+## Open questions
+
+1. **Who approves.** Whether approval is a Management Team consensus decision or sits on the CEO/CTO list is open (domain map, open question 6; `mgmt:journey/technical-standard-approval`, stage 4 gap). The graph names the Standards steward as accountable and the CTO as contributing; whether a standard can be approved without the CTO's agreement is not recorded.
+2. **How a proposal is reviewed.** Who is consulted, and whether Product Teams comment before approval, is not set (`mgmt:journey/technical-standard-approval`, stage 2 gap).
+3. **The check against security policy and obligations.** The Management journey has it as a step (stage 3) only by inference; no capability names it, and no context-map row carries Business Support's security policies to Standards (`bss:catalog/policy/security-policies-published-once-for-every-team`, open question 3).
+4. **Security standards.** Whether a security standard written in Security policy & risk binds as a security policy, or only once incorporated into a technical standard approved here (same policy, open question 2; `bss:journey/security-policy-lifecycle`, stage 4).
+5. **After a return.** Whether a returned proposal may be redrafted and sent again (`tech.undecided.standard-proposal-resubmission-after-decline`).
+6. **What a proposal holds,** including whether a retirement names a successor (`tech:catalog/contract/standards-proposal-drafting`, open question 4).
+7. **The retirement decision going back.** The retirement row is one-way, into the Management Team; how a refused retirement reaches the Technical Team, or the team that asked for it, is not carried by any row.
+8. **Working standards.** If the Technical Team proposes a working standard drawn from a regulatory requirement, whether its approval sits here or in Regulatory requirements translation (`mgmt.undecided.working-standard-drafting-route`).
+9. **When an approved standard binds**: on approval or on publication. The journey outcome names both together.
+10. **By when** Standards decides a proposal (cross-domain contract, open question 3).
+11. **Wording of the row.** The Technical and Management context maps word the Technical Team's standards row differently and disagree on its direction (cross-domain contract, open question 1).

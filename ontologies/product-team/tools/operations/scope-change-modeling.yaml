@@ -1,0 +1,163 @@
+# Tool design for the capability "Scope change modeling" (Product Team). Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/scope-change-modeling, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the mode is AI-assisted. AI drafts the reworked model; the
+# Domain modeler weighs it and the team agrees it by consensus. No operation
+# here makes that consensus, decides the product mandate or records anything
+# in the catalog.
+
+id: "pt:tools/operations/scope-change-modeling"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/scope-change-modeling"
+contract: "pt:catalog/contract/scope-change-modeling"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/scope-change-modeling/propose-reworked-model"
+    purpose: "Puts forward a drafted reworked model: the product's domain model and its division into subdomains, revised for one confirmed scope change or one approved proposed ontology."
+    kind: command
+    when_to_use: >-
+      Use it when a scope change has been confirmed in Scope change initiation,
+      or an approved proposed ontology is available, to put the drafted rework
+      before the Domain modeler.
+    when_not_to_use: >-
+      A draft agrees nothing and is not the agreed model. It does not decide
+      whether the change stays within the product mandate and records nothing
+      in the catalog. Redrawing bounded contexts is Bounded context mapping.
+    inputs:
+      - fact: "The confirmed scope change"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: conditional
+        note: "When the roadmap changes scope; no cross-domain contract carries the 'scope changes' row yet."
+      - fact: "The proposed ontology"
+        from: "pt:subdomain/new-product-ontology-proposals"
+        personal_data: false
+        required: open
+        note: "Whether this capability receives it is open (contract open question 2)."
+      - fact: "The model of the product's domain"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: conditional
+        note: "Always for a scope change; open for a new product."
+      - fact: "Impact on catalog entries"
+        from: "pt:role/catalog-steward"
+        personal_data: false
+        required: conditional
+        note: "When catalog entries exist."
+    outputs:
+      - fact: "A drafted reworked model"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 3, 5]
+    errors:
+      - "pt.not-ready.scope-change-not-confirmed"
+      - "pt.not-ready.proposed-ontology-not-approved"
+      - "pt.not-found.domain-model-not-found"
+      - "pt.not-permitted.model-rework-decides-no-mandate"
+      - "pt.not-permitted.catalog-record-outside-change-control"
+      - "pt.undecided.new-product-scope-boundary"
+    permission: "pt:permission/scope-change-modeling/propose-reworked-model"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 2 and 6: the mandate boundary, which capability takes the proposed ontology, and no contract for the 'scope changes' row."
+
+  - id: "pt:operation/scope-change-modeling/record-reworked-model-agreed"
+    purpose: "Records that the team has agreed the reworked model, which makes it the product's agreed model for Catalog stewardship & change control."
+    kind: command
+    when_to_use: >-
+      Use it when the team has reached consensus on a drafted reworked model.
+    when_not_to_use: >-
+      It does not make the consensus, which is reached in Consensus
+      decision-making; never use it on a vote, a tie-breaker or one member's
+      view. It authorizes no reserved change of mandate and records nothing in
+      the catalog.
+    inputs:
+      - fact: "A drafted reworked model"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+      - fact: "The team's agreement"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "No context-map row runs this way (contract open question 5)."
+    outputs:
+      - fact: "The agreed reworked model"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [1, 3, 4, 5]
+    errors:
+      - "pt.not-found.reworked-model-not-found"
+      - "pt.declined.consensus-not-reached"
+      - "pt.declined.vote-or-tie-breaker"
+      - "pt.not-permitted.catalog-record-outside-change-control"
+      - "pt.undecided.declined-scope-change-model"
+    permission: "pt:permission/scope-change-modeling/record-reworked-model-agreed"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 3 to 5: what agreement is needed, a declined reserved change, and no row carries the team's agreement in."
+
+  - id: "pt:operation/scope-change-modeling/read-reworked-model"
+    purpose: "Gives the reworked model for a scope change or a proposed ontology and says whether it is agreed or a draft."
+    kind: query
+    when_to_use: >-
+      Use it to take the agreed rework into change control, to check the
+      change against the product mandate, or to record the reasons for it.
+    when_not_to_use: >-
+      It changes nothing and never presents a draft as agreed. What it returns
+      is not approved meaning; only the catalog is authoritative.
+    inputs:
+      - fact: "The confirmed scope change"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: conditional
+        note: "Which change is meant; or the proposed ontology."
+    outputs:
+      - fact: "The agreed reworked model"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+      - fact: "A drafted reworked model"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "pt.not-found.reworked-model-not-found"
+      - "pt.not-ready.domain-model-not-agreed"
+    permission: "pt:permission/scope-change-modeling/read-reworked-model"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+        - "pt:role/catalog-steward"
+        - "pt:role/roadmap-steward"
+        - "pt:role/venture-proposer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "The team's consensus is not a role's approval, so record-reworked-model-agreed carries no approval block: it records a decision made in Consensus decision-making."
+  - "No event is declared: the confirmed scope change and the proposed ontology are consumed as input facts, and the agreed model stays inside the Product Ontology domain."
+  - "Whether this capability or Strategic domain modeling receives the proposed ontology (contract open question 2); if Strategic domain modeling, the proposed-ontology input is removed."

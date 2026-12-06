@@ -3370,6 +3370,17 @@ access_capabilities:
   - pt:role/product-engineer
   - pt:role/innovation-liaison
   - pt:role/delivery-engineer
+- id: pt:access/scope-change-modeling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/scope-change-modeling/propose-reworked-model
+  - pt:permission/scope-change-modeling/record-reworked-model-agreed
+  - pt:permission/scope-change-modeling/read-reworked-model
+  basis: owned_by
+  roles:
+  - pt:role/domain-modeler
 - id: pt:access/screening-status-before-activation
   label: Check screening status before activating a subscription
   description: See whether a prospect's trade screening result has come back.

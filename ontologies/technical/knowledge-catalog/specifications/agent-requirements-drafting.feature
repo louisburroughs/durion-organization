@@ -1,0 +1,40 @@
+# id: tech:catalog/specification/agent-requirements-drafting
+# status: draft
+# steward: TBD
+# capability: tech:capability/agent-requirements-drafting
+# sources: ontologies/technical/domain-models/domain-map.md (Decisions from review, "Who approves technical standards?" and
+#          "Who owns AI governance for product AI agents?"),
+#          ontologies/technical/domain-models/journey-map.md (Providing agent evaluation tooling),
+#          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason; relations)
+# rules: bss:catalog/policy/security-policies-published-once-for-every-team,
+#        pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent
+# Not covered, because undecided: how the draft reaches Technical standards; how the security and privacy policies
+# reach Automation & agent tooling; whether a draft may serve as evaluation criteria before approval; the line with
+# AI agent standards proposal. See Open questions in capabilities/agent-requirements-drafting.md.
+Feature: Agent requirements drafting
+
+  Scenario: A draft no person has confirmed goes nowhere
+    Given AI has helped draft AI agent requirements
+    And the Agent tooling engineer has not confirmed the draft
+    When the requirements to evaluate against are sought
+    Then the draft is not offered as AI agent requirements
+    And it is not put forward through Technical standards
+
+  Scenario: Drafted AI agent requirements bind no team
+    Given the Agent tooling engineer has confirmed a draft of the AI agent requirements
+    And Standards has not approved them
+    When a Product Team's agent is considered against them
+    Then no team is bound by the draft
+    And the draft stays advice until Standards approves it
+
+  Scenario: The draft applies the published security and privacy policies as they are
+    Given a security or privacy policy is published for every team
+    When AI agent requirements are drafted
+    Then the draft applies the policy as published
+    And the draft keeps no version of the policy of its own and changes nothing in it
+
+  Scenario: The Product Team keeps owning and overseeing its own agent
+    Given the Agent tooling engineer has confirmed a draft of the AI agent requirements
+    When the draft is made available
+    Then it sets no team's autonomy level and judges no team's agent
+    And each Product Team owns and oversees its own agent

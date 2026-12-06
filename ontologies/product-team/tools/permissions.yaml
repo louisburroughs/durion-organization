@@ -5226,6 +5226,36 @@ permissions:
   ai_agent: unattended
   description: See which sandboxes the team has.
   described: true
+- id: pt:permission/scope-change-modeling/propose-reworked-model
+  capability: pt:capability/scope-change-modeling
+  kind: command
+  operations:
+  - pt:operation/scope-change-modeling/propose-reworked-model
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/scope-change-modeling/record-reworked-model-agreed
+  capability: pt:capability/scope-change-modeling
+  kind: command
+  operations:
+  - pt:operation/scope-change-modeling/record-reworked-model-agreed
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/scope-change-modeling/read-reworked-model
+  capability: pt:capability/scope-change-modeling
+  kind: query
+  operations:
+  - pt:operation/scope-change-modeling/read-reworked-model
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/secure-coding/propose-security-change
   capability: pt:capability/secure-coding
   kind: command

@@ -10,6 +10,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Accounting policy maintenance](accounting-policy-maintenance.md) | Sets, documents and publishes the accounting policies the per-team and consolidated books follow, and states what the finance system must do to apply them. | draft |
 | [Advancement outcome intake](advancement-outcome-intake.md) | Takes the Technical Team's advancement and transfer outcomes into pay and reward decisions. | draft |
 | [Aggregate people-risk reporting](aggregate-people-risk-reporting.md) | Reports aggregate people-risk signals, such as burnout or attrition trends, to enterprise risk without any individual data. | draft |
+| [AI agent standards approval](ai-agent-standards-approval.md) | Reviews and approves the requirements the Technical Team proposes for how product AI agents behave, how much autonomy they have and how they are checked, as standards each Product Team's agent works within. | draft |
 | [Benefits administration](benefits-administration.md) | Administers the benefit plans on offer, including enrolment and employees' claims, with the benefits providers. | draft |
 | [Benefits programme design](benefits-programme-design.md) | Chooses and shapes the benefits programmes offered to employees, with benefits providers. | draft |
 | [Billing operations](billing-operations.md) | Runs invoicing and payment collection for every product through the one standard billing service. | draft |
@@ -131,6 +132,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Periodic regulatory disclosure](periodic-regulatory-disclosure.md) | Prepares the periodic disclosures made to securities regulators about the company and its investors. | draft |
 | [Pre-employment background check](pre-employment-background-check.md) | **Proposal.** This capability is proposed by the Human Resources domain agent to close a gap; it is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Product cover arrangement](product-cover-arrangement.md) | Arranges, case by case and from whoever is available, the people who keep a product running when its Product Team cannot. | draft |
+| [Product-ontology guideline approval](product-ontology-guideline-approval.md) | Approves the product-ontology guidelines the Technical Team proposes as standards every product ontology follows. | draft |
 | [Product sale and spin-off](product-sale-and-spin-off.md) | Decides and leads the sale or spin-off of a product from the portfolio. | draft |
 | [Product succession and retirement](product-succession-and-retirement.md) | Decides the succession, transfer and retirement of products in the portfolio. | draft |
 | [Product Team rebuilding](product-team-rebuilding.md) | Rebuilds a Product Team that has lost most of its people, choosing members until the team can select and hire for itself again. | draft |
@@ -180,6 +182,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Team spend reporting](team-spend-reporting.md) | Reports expense, card and supplier spend back to each team against its budget. | draft |
 | [Team spending decisions](team-spending-decisions.md) | Deciding what the Management Team spends its own operating budget on, as distinct from corporate retained funds, which belong to Capital planning. | draft |
 | [Team work planning](team-work-planning.md) | Planning and coordinating the Management Team's own work. | draft |
+| [Technical standards approval](technical-standards-approval.md) | Reviews and approves the technical standards the Technical Team proposes, and the retirement of a standard it proposes, so that only approved standards bind teams. | draft |
 | [Technical Team placement](technical-team-placement.md) | Places new hires and developing employees in the Technical Team, so that it can develop them. | draft |
 | [Term sheet negotiation](term-sheet-negotiation.md) | Negotiates and agrees term sheets with prospective investors. | draft |
 | [Termination decision](termination-decision.md) | Makes the decision to terminate employment, which is reserved to the Management Team. | draft |

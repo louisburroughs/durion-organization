@@ -10,6 +10,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Accounting policy maintenance](accounting-policy-maintenance.feature) | 4 scenarios. | draft |
 | [Advancement outcome intake](advancement-outcome-intake.feature) | 4 scenarios. | draft |
 | [Aggregate people-risk reporting](aggregate-people-risk-reporting.feature) | 5 scenarios. | draft |
+| [AI agent standards approval](ai-agent-standards-approval.feature) | 5 scenarios. | draft |
 | [Benefits administration](benefits-administration.feature) | 3 scenarios. | draft |
 | [Benefits programme design](benefits-programme-design.feature) | 4 scenarios. | draft |
 | [Billing operations](billing-operations.feature) | 5 scenarios. | draft |
@@ -127,6 +128,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Periodic regulatory disclosure](periodic-regulatory-disclosure.feature) | 5 scenarios. | draft |
 | [Pre-employment background check](pre-employment-background-check.feature) | 3 scenarios. | draft |
 | [Product cover arrangement](product-cover-arrangement.feature) | 5 scenarios. | draft |
+| [Product-ontology guideline approval](product-ontology-guideline-approval.feature) | 4 scenarios. | draft |
 | [Product sale and spin-off](product-sale-and-spin-off.feature) | 5 scenarios. | draft |
 | [Product succession and retirement](product-succession-and-retirement.feature) | 5 scenarios. | draft |
 | [Product Team rebuilding](product-team-rebuilding.feature) | 4 scenarios. | draft |
@@ -176,6 +178,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Team spend reporting](team-spend-reporting.feature) | 5 scenarios. | draft |
 | [Team spending decisions](team-spending-decisions.feature) | 5 scenarios. | draft |
 | [Team work planning](team-work-planning.feature) | 4 scenarios. | draft |
+| [Technical standards approval](technical-standards-approval.feature) | 5 scenarios. | draft |
 | [Technical Team placement](technical-team-placement.feature) | 5 scenarios. | draft |
 | [Term sheet negotiation](term-sheet-negotiation.feature) | 4 scenarios. | draft |
 | [Termination decision](termination-decision.feature) | 4 scenarios. | draft |

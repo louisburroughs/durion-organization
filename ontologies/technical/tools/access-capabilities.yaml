@@ -72,6 +72,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/innovation-disseminator
+- id: tech:access/adr-method-and-templates
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/adr-method-and-templates/propose-adr-method
+  - tech:permission/adr-method-and-templates/approve-adr-method
+  - tech:permission/adr-method-and-templates/decline-adr-method
+  - tech:permission/adr-method-and-templates/read-adr-method
+  basis: owned_by
+  roles:
+  - tech:role/reference-architect
 - id: tech:access/advancement-and-transfer-outcome-reading
   label: Reading reported advancement and transfer outcomes
   description: The work of taking an approved report in for pay and reward decisions on the Management side, or feeding it back into the Technical Team's talent practices.
@@ -1670,6 +1682,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/model-provider-watcher
+- id: tech:access/monitoring-tooling-provision
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/monitoring-tooling-provision/propose-monitoring-tooling-version
+  - tech:permission/monitoring-tooling-provision/approve-monitoring-tooling-version
+  - tech:permission/monitoring-tooling-provision/decline-monitoring-tooling-version
+  - tech:permission/monitoring-tooling-provision/list-monitoring-tooling
+  basis: owned_by
+  roles:
+  - tech:role/observability-tooling-engineer
 - id: tech:access/new-hire-onboarding-guide
   label: Onboard a person placed in the Technical Team
   description: Receive a person handed to the team, check that the lab environment is ready, record the welcome and pass the person on to capability assessment.

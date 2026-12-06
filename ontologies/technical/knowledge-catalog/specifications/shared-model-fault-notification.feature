@@ -1,0 +1,52 @@
+# id: tech:catalog/specification/shared-model-fault-notification
+# status: draft
+# steward: TBD
+# capability: tech:capability/shared-model-fault-notification
+# sources: ontologies/technical/domain-models/domain-map.md (Shared semantic model registry; Decisions from review
+#          "Who governs shared semantic models?"),
+#          ontologies/technical/domain-models/context-map.md (Product Teams, "shared model registry; originating team
+#          governs"; section 2, open host service),
+#          ontologies/product-team/domain-models/journey-map.md (Responding to a change in a shared model, generator or
+#          validation tool, stage 1),
+#          ontologies/technical/domain-models/journey-map.md (Handling a faulty or withdrawn shared model, stages 1 to 3),
+#          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate)
+# rules: tech:catalog/policy/shared-semantic-models-are-governed-by-the-team-that-built-them (point 1);
+#        tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies (points 1 and 2)
+# Not covered, because undecided: whether a warned team must act or by when; registry statuses (faulty, superseded,
+# withdrawn); notices of a new version or other change; adopting teams that can no longer be reached; what the
+# warning carries beyond the model, its governing team and faulty or withdrawn. See Open questions in
+# capabilities/shared-model-fault-notification.md.
+Feature: Shared model fault notification
+
+  Scenario: Every recorded adopting team is warned of a faulty or withdrawn model
+    Given the governing team of a registered model has found it faulty or has withdrawn it, and has raised it
+    And the model adoption record shows the teams that have adopted the model
+    When the warning is passed on from the shared semantic model registry
+    Then every team recorded as having adopted the model receives the warning, naming the model, its governing team and whether it is faulty or withdrawn
+    And the warnings sent are recorded with the model in the registry
+
+  Scenario: Only the governing team's raising is passed on
+    Given a team that does not govern a registered model reports that the model is faulty
+    When it asks for the report to be passed to the model's adopting teams
+    Then no warning is sent
+    And the team is pointed to the model's governing team
+
+  Scenario: The warning asks no approval and changes nothing in an adopting team's ontology
+    Given a Product Team has received a warning that a model it adopted is faulty or withdrawn
+    When the warning has been sent
+    Then the team has been asked for no approval and given none
+    And nothing in the team's product ontology has been changed by the warning
+    And what the team does in response is its own decision
+
+  Scenario: The warning changes neither the model nor its governing
+    Given the governing team has raised a fault in a registered model
+    When the warning is passed on to the adopting teams
+    Then the model is not changed by the registry
+    And the governing team still governs the model
+
+  Scenario: A model no team is recorded as having adopted
+    Given the governing team has raised a fault in a registered model
+    And the model adoption record shows no team as having adopted the model
+    When the warning is to be passed on
+    Then no warning is sent
+    And the registry records that no adopting team was recorded, for the governing team to see
