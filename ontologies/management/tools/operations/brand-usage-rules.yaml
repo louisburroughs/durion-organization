@@ -1,0 +1,180 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# The graph's secondary mode (AI-led and human-approved) governs changes to the rules. The validator
+# applies the primary mode (AI-autonomous) to every command, so the person's approval of a change is
+# named as an input fact, not as an operation (as in employee-expense-reimbursement and payment-dispute-handling).
+id: "mgmt:tools/operations/brand-usage-rules"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/brand-usage-rules"
+contract: "mgmt:catalog/contract/brand-usage-rules"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/brand-usage-rules/record-brand-use-finding"
+    purpose: "Check a use of the corporate brand against the current usage rules and record the finding."
+    kind: command
+    when_to_use: >-
+      Use it when a drafted marketing method or template, or other material, uses the corporate brand
+      and is to be aligned with the usage rules. The finding is recorded without case-by-case review
+      and the Brand and communications steward reviews it afterwards.
+    when_not_to_use: >-
+      Do not use it for material under a product brand only, which stays with its Product Team. It
+      decides nothing about whether the material may be published.
+    inputs:
+      - fact: "The current usage rules"
+        from: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+        required: always
+      - fact: "The use to be checked"
+        from: "bss:subdomain/marketing-methods-training"
+        personal_data: false
+        required: always
+        note: "In this journey, a drafted method or template; no context-map row carries it in (contract open question 3)."
+    outputs:
+      - fact: "The brand use finding"
+        to: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 6]
+    errors:
+      - "mgmt.not-found.brand-usage-rules-not-found"
+      - "mgmt.not-permitted.usage-rules-applied-to-product-brand"
+      - "mgmt.undecided.corporate-and-product-brand-boundary"
+      - "mgmt.undecided.brand-use-finding-consequence"
+      - "bss.undecided.corporate-brand-in-marketing-methods"
+    permission: "mgmt:permission/brand-usage-rules/record-brand-use-finding"
+    callers:
+      roles:
+        - "mgmt:role/brand-communications-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/brand-communications-steward"
+      moment: after_effect
+      what_is_approved: "That the recorded finding reads the current usage rules correctly."
+    open: true
+    open_note: "What a finding of non-conformity leads to, how far a method carries the rules, and the missing context-map row are open (contract open questions 1 to 3)."
+
+  - id: "mgmt:operation/brand-usage-rules/propose-usage-rules-change"
+    purpose: "Draft a change to the corporate brand usage rules, for example after a brand change."
+    kind: command
+    when_to_use: >-
+      Use it when the corporate brand changes or a rule no longer fits, to prepare a change to the
+      usage rules for a decision. The draft changes no current rule.
+    when_not_to_use: >-
+      Do not use it to set a rule for a product brand. It never makes a change current.
+    inputs:
+      - fact: "The current usage rules"
+        from: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+        required: always
+      - fact: "The current corporate brand"
+        from: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+        required: conditional
+        note: "When the change follows a brand change (mgmt:journey/corporate-brand-change, stage 3)."
+    outputs:
+      - fact: "The drafted change to the rules"
+        to: "mgmt:role/brand-communications-steward"
+        personal_data: false
+    preconditions: []
+    guarantees: [3, 5, 6]
+    errors:
+      - "mgmt.not-permitted.usage-rules-applied-to-product-brand"
+    permission: "mgmt:permission/brand-usage-rules/propose-usage-rules-change"
+    callers:
+      roles:
+        - "mgmt:role/brand-communications-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/brand-communications-steward"
+      moment: after_effect
+      what_is_approved: "That the draft goes forward for a decision; never that it becomes current."
+    open: true
+    open_note: "Who decides on the draft is open (contract open question 4)."
+
+  - id: "mgmt:operation/brand-usage-rules/publish-usage-rules"
+    purpose: "Make an approved change to the usage rules current."
+    kind: command
+    when_to_use: >-
+      Use it once the change has been approved, so that later checks apply the updated rules.
+    when_not_to_use: >-
+      Never for a draft that has not been approved or that was decided against. It does not announce
+      the rules to the teams.
+    inputs:
+      - fact: "The drafted change to the rules"
+        from: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+        required: always
+      - fact: "The approval of the change, or the decision not to make it"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "A person's decision; a role holder or the Management Team by consensus (contract open question 4)."
+    outputs:
+      - fact: "The current usage rules"
+        to: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [4, 5]
+    errors:
+      - "mgmt.not-ready.brand-usage-rules-change-not-approved"
+      - "mgmt.declined.brand-usage-rules-change-declined"
+      - "mgmt.undecided.brand-usage-rules-change-approver"
+    permission: "mgmt:permission/brand-usage-rules/publish-usage-rules"
+    callers:
+      roles:
+        - "mgmt:role/brand-communications-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/brand-communications-steward"
+      moment: after_effect
+      what_is_approved: "That the rules made current are the approved change."
+    open: true
+    open_note: "Who approves is open, and no context-map row carries the current rules out to the teams (contract open questions 3 and 4)."
+
+  - id: "mgmt:operation/brand-usage-rules/read-brand-usage-rules"
+    purpose: "Read the corporate brand usage rules now current."
+    kind: query
+    when_to_use: >-
+      Use it to see the rules for using the corporate brand, for example when a shared marketing
+      method is aligned or a Product Team shapes its product brand beside the corporate brand.
+    when_not_to_use: >-
+      Do not read a drafted change as current, or read the rules as governing a product brand.
+    inputs: []
+    outputs:
+      - fact: "The current usage rules"
+        to: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+    preconditions: []
+    guarantees: [3, 4]
+    errors:
+      - "mgmt.not-found.brand-usage-rules-not-found"
+    permission: "mgmt:permission/brand-usage-rules/read-brand-usage-rules"
+    callers:
+      roles:
+        - "mgmt:role/brand-communications-steward"
+        - "mgmt:role/chief-executive-officer"
+        - "bss:role/marketing-methods-steward"
+        - "pt:role/product-marketer"
+      ai_agent: unattended
+      on_behalf_of: not_applicable
+    open: true
+    open_note: "Readers outside the Management Team are on no context-map row (contract open question 3)."
+
+open_questions:
+  - "No event is emitted: no cross-domain contract carries the usage rules out, a use in, or a finding back."
+  - "The approval of a change to the rules (secondary mode, AI-led and human-approved) is an input fact to publish-usage-rules, because the validator makes every command of an AI-autonomous capability unattended; how a secondary mode is written is for the Technical Team's method."
+  - "The decision not to make a change is not an operation of its own; it reaches publish-usage-rules as an input and stops it."

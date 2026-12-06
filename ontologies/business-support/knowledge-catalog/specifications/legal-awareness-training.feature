@@ -1,0 +1,52 @@
+# id: bss:catalog/specification/legal-awareness-training
+# status: draft
+# steward: TBD
+# capability: bss:capability/legal-awareness-training
+# sources: ontologies/business-support/knowledge-graph/graph.yaml (the capability, its edges and mode reason,
+#          bss:journey/legal-awareness-training and bss:journey/legal-obligation-tracking),
+#          ontologies/business-support/domain-models/context-map.md (design principles 1 and 2),
+#          ontologies/business-support/domain-models/domain-map.md (Decisions from review: legal advice by a
+#          third-party expert service), bss:catalog/contract/legal-obligation-tracking (guarantee 2)
+# rules: bss:catalog/policy/legal-advice-from-third-party-expert-service,
+#        mgmt:catalog/policy/obligations-published-once-for-every-domain,
+#        mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management
+# Roles named here are candidate roles from the graph; none is agreed.
+# Not covered, because undecided: how a legal change becomes a mandatory change for teams; whether any
+# training may be required of a team; the outside service cannot deliver; what is recorded about
+# participants; how the advertising and consent constraints reach Marketing methods & training; which US
+# states are involved. See Open questions in capabilities/legal-awareness-training.md.
+Feature: Legal awareness training
+  Teams are taught the legal constraints that recur in their work, so they recognise them before asking for
+  advice.
+
+  Scenario: Approved training on a recurring legal constraint is delivered to teams
+    Given recurring questions, a change in the law or a team's request show a training need
+    And the third-party expert service has supplied or checked the legal content of the training
+    When the Regulatory advisor has approved the training release
+    Then the teams have current training on the recurring legal constraint
+    And each constraint taught names the jurisdiction it comes from
+
+  Scenario: Training that is not approved is not delivered
+    Given a training release has been prepared
+    And the Regulatory advisor has not approved it
+    When teams look for legal awareness training
+    Then the release is not delivered
+    And the last approved release stays the one teams take
+
+  Scenario: Training is offered and is not a condition of a team's work
+    Given a team has not taken legal awareness training
+    When the team goes ahead with its own work
+    Then nothing in this capability holds the team's work back or approves it
+    And the legal constraints still reach the team as published constraints with an explanation and help to meet them
+
+  Scenario: A change in the law is taught only once it stands in the obligations view
+    Given the third-party expert service has assessed a change in the law
+    And the Regulatory advisor has not approved the change to the obligations view
+    When legal awareness training is prepared or delivered
+    Then the training does not teach the change as a legal constraint on teams
+
+  Scenario: A notice of a change in the law declares no mandatory change
+    Given a change in the law stands in the obligations view
+    When the affected teams are told of it
+    Then no team has been told by this capability that it must make a change by a fixed date
+    And a mandatory change and its date reach a team only from the Management Team's Shared services management

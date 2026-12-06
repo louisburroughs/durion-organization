@@ -172,6 +172,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Team purchase payment](team-purchase-payment.feature) | 4 scenarios. | draft |
 | [Team spend reporting](team-spend-reporting.feature) | 5 scenarios. | draft |
 | [Team spending decisions](team-spending-decisions.feature) | 5 scenarios. | draft |
+| [Team work planning](team-work-planning.feature) | 4 scenarios. | draft |
 | [Technical Team placement](technical-team-placement.feature) | 5 scenarios. | draft |
 | [Term sheet negotiation](term-sheet-negotiation.feature) | 4 scenarios. | draft |
 | [Termination decision](termination-decision.feature) | 4 scenarios. | draft |

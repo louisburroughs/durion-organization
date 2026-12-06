@@ -176,6 +176,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Team purchase payment](team-purchase-payment.md) | Pays suppliers for the purchases Product Teams have made within their limits. | draft |
 | [Team spend reporting](team-spend-reporting.md) | Reports expense, card and supplier spend back to each team against its budget. | draft |
 | [Team spending decisions](team-spending-decisions.md) | Deciding what the Management Team spends its own operating budget on, as distinct from corporate retained funds, which belong to Capital planning. | draft |
+| [Team work planning](team-work-planning.md) | Planning and coordinating the Management Team's own work. | draft |
 | [Technical Team placement](technical-team-placement.md) | Places new hires and developing employees in the Technical Team, so that it can develop them. | draft |
 | [Term sheet negotiation](term-sheet-negotiation.md) | Negotiates and agrees term sheets with prospective investors. | draft |
 | [Termination decision](termination-decision.md) | Makes the decision to terminate employment, which is reserved to the Management Team. | draft |

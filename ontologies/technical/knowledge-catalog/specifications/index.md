@@ -26,6 +26,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Escalation to Management](escalation-to-management.feature) | 4 scenarios. | draft |
 | [Graduate intake](graduate-intake.feature) | 4 scenarios. | draft |
 | [Hiring within corporate procedures](hiring-within-corporate-procedures.feature) | 5 scenarios. | draft |
+| [Incident practice guidance](incident-practice-guidance.feature) | 5 scenarios. | draft |
 | [Licence clearance record keeping](licence-clearance-record-keeping.feature) | 5 scenarios. | draft |
 | [Mandatory change tooling](mandatory-change-tooling.feature) | 5 scenarios. | draft |
 | [MCP specification tracking](mcp-specification-tracking.feature) | 4 scenarios. | draft |

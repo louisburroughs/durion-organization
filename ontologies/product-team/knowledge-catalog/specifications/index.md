@@ -76,6 +76,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Product handover](product-handover.feature) | 4 scenarios. | draft |
 | [Product health assessment](product-health-assessment.feature) | 3 scenarios. | draft |
 | [Product P&L review](product-p-l-review.feature) | 4 scenarios. | draft |
+| [Product positioning](product-positioning.feature) | 5 scenarios. | draft |
 | [Product purchasing](product-purchasing.feature) | 5 scenarios. | draft |
 | [Product results reporting](product-results-reporting.feature) | 5 scenarios. | draft |
 | [Product retirement execution](product-retirement-execution.feature) | 4 scenarios. | draft |
@@ -96,6 +97,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Roadmap item handoff](roadmap-item-handoff.feature) | 5 scenarios. | draft |
 | [Roadmap prioritization](roadmap-prioritization.feature) | 5 scenarios. | draft |
 | [Sales target setting](sales-target-setting.feature) | 5 scenarios. | draft |
+| [Secure coding](secure-coding.feature) | 5 scenarios. | draft |
 | [Service credit and refund decisions](service-credit-and-refund-decisions.feature) | 5 scenarios. | draft |
 | [Shipped component inventory](shipped-component-inventory.feature) | 3 scenarios. | draft |
 | [Strategic domain modeling](strategic-domain-modeling.feature) | 5 scenarios. | draft |

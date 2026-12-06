@@ -27,6 +27,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Escalation to Management](escalation-to-management.md) | Taking issues the Technical Team cannot resolve by consensus to the Management Team for resolution. | draft |
 | [Graduate intake](graduate-intake.md) | Receives graduate hires coming from universities and the research community into onboarding. | draft |
 | [Hiring within corporate procedures](hiring-within-corporate-procedures.md) | Hiring selected members in line with corporate personnel and budget procedures. | draft |
+| [Incident practice guidance](incident-practice-guidance.md) | Offers incident handling and post-incident review practices for the reliability incidents Product Teams manage themselves (graph description, unchanged in meaning). | draft |
 | [Licence clearance record keeping](licence-clearance-record-keeping.md) | Keeps the record of the licence assessment behind each component the Technical Team recommends, so the basis for the recommendation can be shown later. | draft |
 | [Mandatory change tooling](mandatory-change-tooling.md) | Supplies the pipeline tooling with which each Product Team makes a declared mandatory cross-team change in its own product by its fixed date and shows that it is done. | draft |
 | [MCP specification tracking](mcp-specification-tracking.md) | Follows changes to the MCP specification and translates them into generator updates. | draft |

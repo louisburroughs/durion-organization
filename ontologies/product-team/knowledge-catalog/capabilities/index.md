@@ -77,6 +77,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Product handover](product-handover.md) | Passing the product and its knowledge to successors or a receiving team once the Management Team has decided on a transfer, or to whoever the Management Team arranges as cover when the team cannot run its product. | draft |
 | [Product health assessment](product-health-assessment.md) | Judging from roadmap and product results whether the product and its team remain sustainable. | draft |
 | [Product P&L review](product-p-l-review.md) | Reading and interpreting the product's profit and loss from the books the Management Team keeps, so the team can act on it. | draft |
+| [Product positioning](product-positioning.md) | Defines who the product is for and how it is described, using the approved language of the product ontology. | draft |
 | [Product purchasing](product-purchasing.md) | Selecting and ordering goods and outside services for the product within the team's buying limits and budget. | draft |
 | [Product results reporting](product-results-reporting.md) | Reporting product results to the Management Team and taking in its portfolio decisions, funding and capacity. | draft |
 | [Product retirement execution](product-retirement-execution.md) | Carrying out a retirement the Management Team has decided: giving customers notice, returning or deleting their data, ending contracts and switching the product off. | draft |
@@ -97,6 +98,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Roadmap item handoff](roadmap-item-handoff.md) | Turning agreed roadmap items into defined items the team can plan into work (graph description). | draft |
 | [Roadmap prioritization](roadmap-prioritization.md) | Deciding and ordering the improvements to the product within its existing scope, as a collective team decision informed by strategy, feedback and analysis. | draft |
 | [Sales target setting](sales-target-setting.md) | Sets the product's sales goals and the measures used to track them, for the team to agree. | draft |
+| [Secure coding](secure-coding.md) | Building the product so that it meets the security policies and approved standards it must accept. | draft |
 | [Service credit and refund decisions](service-credit-and-refund-decisions.md) | Deciding whether a customer receives a service credit or refund, within the team pricing limit, and passing the decision to central billing to issue. | draft |
 | [Shipped component inventory](shipped-component-inventory.md) | Recording which third-party and open-source components and versions the product ships, using the Technical Team's tooling. | draft |
 | [Strategic domain modeling](strategic-domain-modeling.md) | Modelling the product's domain and dividing it into subdomains, using the Technical Team's ontology methods and coaching. | draft |
