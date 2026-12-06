@@ -476,6 +476,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see whether a team's bonus allocations have been received and paid, for the team as a whole and without any person's pay.
   described: true
+- id: mgmt:permission/brand-usage-rules/record-brand-use-finding
+  capability: mgmt:capability/brand-usage-rules
+  kind: command
+  operations:
+  - mgmt:operation/brand-usage-rules/record-brand-use-finding
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/brand-usage-rules/propose-usage-rules-change
+  capability: mgmt:capability/brand-usage-rules
+  kind: command
+  operations:
+  - mgmt:operation/brand-usage-rules/propose-usage-rules-change
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/brand-usage-rules/publish-usage-rules
+  capability: mgmt:capability/brand-usage-rules
+  kind: command
+  operations:
+  - mgmt:operation/brand-usage-rules/publish-usage-rules
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/brand-usage-rules/read-brand-usage-rules
+  capability: mgmt:capability/brand-usage-rules
+  kind: query
+  operations:
+  - mgmt:operation/brand-usage-rules/read-brand-usage-rules
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/break-glass-access-custody/record-critical-account-registration
   capability: mgmt:capability/break-glass-access-custody
   kind: command

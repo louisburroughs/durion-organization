@@ -153,6 +153,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Sales tax oversight](sales-tax-oversight.md) | Checks that the sales tax the billing provider handles is reflected correctly in the corporation's tax position. | draft |
 | [Sanctions and export screening](sanctions-and-export-screening.md) | Screens the parties the corporation deals with, and the transactions the trade-compliance programme covers, against sanctions and export restrictions, and decides what follows a match. | draft |
 | [Service agreement management](service-agreement-management.md) | Agrees, maintains and renews the service agreements with the Business Support and Technical Teams for the services they provide. | draft |
+| [Service standards alignment](service-standards-alignment.md) | Keeps the service agreements in step with the approved service standards that shared services must meet. | draft |
 | [Shared vendor contract ownership](shared-vendor-contract-ownership.md) | Holds the contract and owns the relationship with each vendor that every product depends on, such as the billing provider. | draft |
 | [Shareholder vote administration](shareholder-vote-administration.md) | Organizes shareholder and investor votes and records their outcomes. | draft |
 | [Signing authority register](signing-authority-register.md) | Maintains the list of who may sign for or bind the company, including the bank mandate, and keeps it current as people and roles change. | draft |

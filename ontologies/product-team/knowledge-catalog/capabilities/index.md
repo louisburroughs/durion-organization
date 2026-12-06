@@ -19,6 +19,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Budget tracking and variance](budget-tracking-and-variance.md) | Comparing actual spend and revenue with the budget, including the expense and company-card spend reported back from Payables and the cost of service credits and refunds, and flagging variances for the team to decide on. | draft |
 | [Capacity and cost planning](capacity-and-cost-planning.md) | Forecasting production load, planning the infrastructure capacity to meet it and tracking what that capacity costs. | draft |
 | [Catalog version history](catalog-version-history.md) | Keeping the history of approved meaning so that the team can establish which version of a term or rule was in force at a given time and who approved it. | draft |
+| [Change impact tracing](change-impact-tracing.md) | Tracing what a change of meaning affects across contracts, code, help content and positioning. | draft |
 | [Channel performance analysis](channel-performance-analysis.md) | Measures how each sales and marketing channel performs and reports the findings to the team. | draft |
 | [Commercial results reporting](commercial-results-reporting.md) | Reports the product's commercial results to the team for its collective decisions. | draft |
 | [Commitment and capacity matching](commitment-and-capacity-matching.md) | Matching planned work to the responsibilities and commitments members have taken on. | draft |

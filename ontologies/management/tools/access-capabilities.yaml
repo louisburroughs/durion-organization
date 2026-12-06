@@ -286,6 +286,18 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/profit-participation-steward
+- id: mgmt:access/brand-usage-rules
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/brand-usage-rules/record-brand-use-finding
+  - mgmt:permission/brand-usage-rules/propose-usage-rules-change
+  - mgmt:permission/brand-usage-rules/publish-usage-rules
+  - mgmt:permission/brand-usage-rules/read-brand-usage-rules
+  basis: owned_by
+  roles:
+  - mgmt:role/brand-communications-steward
 - id: mgmt:access/business-model-development
   label: Develop and revise the corporate business model
   description: Draft a revision of the business model, record an approved one and read the model in force.

@@ -1,0 +1,117 @@
+---
+id: mgmt:catalog/contract/team-work-planning
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/team-work-planning
+graph_nodes: [mgmt:capability/team-work-planning]
+sources:
+  - mgmt:catalog/capability/team-work-planning
+  - mgmt:catalog/specification/team-work-planning
+  - mgmt:catalog/contract/team-decision-recording
+  - mgmt:catalog/contract/own-deadlock-handling
+  - mgmt:catalog/contract/member-departure-handover
+  - mgmt:catalog/contract/responsibility-deputy-cover
+  - mgmt:catalog/contract/budget-spend-tracking
+  - pt:catalog/invariant/consensus-not-voting
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/knowledge-graph/graph.yaml
+---
+
+# Team work planning: capability contract
+
+Promises the Management Team that it has one current work plan, that a draft or a revision binds no member until it is approved, that the recorded outcome of a deadlock the team resolved is carried out through that plan, that direction on a hiring decision is never planned as the team's decision, and that the plan allocates no responsibility. It sits in **Project management** (Management Team, Team Management). In `mgmt:journey/mgmt-own-deadlock` it is used at stage 6. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The recorded decision, as work to plan | A decision of the team as a source of work for its plan. Open: whether the whole record or only the work it implies (team decision recording, open question 10) | Consensus decisions & escalation (`mgmt:capability/team-decision-recording`, its contract's second output), same domain | depends on the decision | when a decision adds work |
+| The outcome of the deadlock | That the team resolved the matter by consensus after coaching; or what the CEO or the CTO decided; or, for a hiring decision, the direction returned to the team | Consensus decisions & escalation (`mgmt:capability/own-deadlock-handling`, its contract's third output), same domain | depends on the matter | in `mgmt:journey/mgmt-own-deadlock` |
+| A member's open commitments to replan | Which commitments of a leaving or absent member need replanning | Responsibilities & TMLUs (`mgmt:catalog/contract/member-departure-handover`, output "The open commitments to replan"), same domain | yes; held in Project management | when a member leaves or is absent |
+| The deputy activation | That a named deputy holds a responsibility of an unavailable member | Responsibilities & TMLUs (`mgmt:catalog/contract/responsibility-deputy-cover`, guarantee 3), same domain | yes; held in Responsibilities & TMLUs | when a member is suddenly unavailable |
+| The drift | That spending has drifted from the budget, and by how much | Team budget & profit-share allocation (`mgmt:catalog/contract/budget-spend-tracking`, output "The drift"), same domain | no | when spending drifts |
+| The progress of the team's work | How the planned work stands against the plan | Project management (`mgmt:capability/progress-tracking`) | see that contract | for replanning (`mgmt:journey/mgmt-work-planning-cycle`, stage 5) |
+| The approval | That the draft or revised plan is approved | Management Team work coordinator (*Proposed*; entry, open question 2) | no | always, before a plan binds anyone |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The draft or revised plan | The proposed plan of the team's work, with the work that carries an outcome out | Management Team work coordinator, for approval | yes |
+| The team's current work plan | Which work the team plans, when, and which member is planned to do it | Project management (Commitment matching; Progress tracking); the team's members. Also read for costing (`mgmt:journey/mgmt-operating-budget-cycle`, stage 1) and by Responsibility coverage review ("Evidence of member overcommitment"), same domain | yes; held in Project management |
+| A need for a responsibility | That planned work needs a responsibility no member holds; never an allocation | Responsibilities & TMLUs, same domain | no |
+
+## Preconditions
+
+1. The work to plan is set out: a recorded decision of the team, the recorded outcome of a deadlock, or another source of work the journeys name ("The recorded outcome of a deadlock the team resolved is carried out through the team's plan", Given; `mgmt:journey/mgmt-work-planning-cycle`, trigger; `mgmt:journey/mgmt-own-deadlock`, stage 5 before stage 6).
+2. For approval: a draft or revised plan has been proposed ("A draft plan binds no member until it is approved", Given).
+3. For work that carries out a hiring decision decided after a deadlock: the team itself has reached consensus on it ("Direction on a deadlocked hiring decision is not planned as the team's decision"; made true by `mgmt:capability/consensus-decision-making`; Management domain map, Decisions from review, 5 December 2026).
+
+## Guarantees
+
+1. An approved plan is the team's current work plan, and progress can be tracked against it ("The recorded outcome of a deadlock the team resolved is carried out through the team's plan"; `mgmt:journey/mgmt-work-planning-cycle`, outcome).
+2. A draft or a revision binds no member until it is approved; the current plan stands ("A draft plan binds no member until it is approved"; graph mode reason, candidate).
+3. The recorded outcome of a deadlock the team resolved by consensus is carried out through the team's current plan (first scenario; `mgmt:journey/mgmt-own-deadlock`, stage 6 and outcome).
+4. Direction from the CEO or the CTO on a hiring decision is not planned as the team's decision: no work to open the vacancy or to hand over a selected candidate is planned until the team itself reaches consensus ("Direction on a deadlocked hiring decision is not planned as the team's decision"; `mgmt:catalog/contract/own-deadlock-handling`, guarantee 6).
+5. The plan allocates no responsibility; a need for one is passed to Responsibilities & TMLUs ("The plan allocates no responsibility"; domain map, Project management and Responsibilities & TMLUs).
+6. Planning makes, changes or reopens no decision of the team, and the plan holds no member's position on a deadlocked matter (entry, Exceptions and Personal data; no scenario).
+
+It promises nothing about an outcome the CEO or the CTO decided on a matter other than hiring (open question 1).
+
+## Error behaviour
+
+All codes below are new with this contract, except where marked (exists).
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A plan is to be drafted and no work to plan is set out | `mgmt.not-ready.team-work-to-plan-not-set-out` | No plan is drafted | Have the decision recorded, or the work set out, then start again |
+| A decision named as the source of work is not in the team's decision record | `mgmt.not-found.team-decision-not-recorded` (exists) | Nothing is planned from it | Check with Team decision recording whether the team has decided the matter |
+| A plan is to bind members and the draft or revision has not been approved | `mgmt.not-ready.team-work-plan-not-approved` | The current plan stands (guarantee 2) | Put the draft to the Management Team work coordinator |
+| A plan is asked for and the team has no current work plan | `mgmt.not-found.team-work-plan-not-found` | Nothing changes | Have a plan drafted and approved |
+| Work to open a vacancy or hand over a candidate is to be planned on direction from the CEO or the CTO before the team has reached consensus | `mgmt.not-ready.hiring-direction-awaits-team-consensus` | Nothing is planned for it (guarantee 4) | Take the matter back to the team's consensus decision |
+| The team still cannot reach consensus after direction on a hiring decision | `mgmt.undecided.no-consensus-after-direction` (exists) | Nothing is planned for it (guarantee 4) | Stop and raise the open question |
+| The plan is asked to allocate or reallocate a responsibility | `mgmt.declined.team-work-plan-allocates-no-responsibility` | No responsibility is allocated (guarantee 5) | Take the need to Responsibilities & TMLUs |
+| An outcome the CEO or the CTO decided on a matter other than hiring is to be carried out | `mgmt.undecided.executive-outcome-carrying-out` | Open; nothing is planned on the caller's assumption | Stop and raise the open question (open question 1) |
+| The outcome to carry out was decided by the CEO or the CTO and how it is recorded is not settled | `mgmt.undecided.executive-outcome-recording` (exists) | Nothing is planned from an unrecorded outcome | Stop and raise the open question (team decision recording, open question 2) |
+| It matters to the caller how the members approve their plan | `mgmt.undecided.team-work-plan-approval-by-members` | Open; nothing binds on the caller's assumption | Stop and raise the open question (open question 2) |
+| The work that carries an outcome out sits in another domain of the Management Team | `mgmt.undecided.outcome-work-in-another-domain` | Open; nothing is handed to that domain | Stop and raise the open question (open question 3) |
+
+## Rules enforced
+
+- No policy or invariant in a catalog governs this capability. Guarantee 2 rests on the graph's mode reason, a candidate. Guarantee 3 rests on the decision "How are the Management Team's own deadlocks resolved?" and the journey; guarantee 4 on the decision of 5 December 2026 (Management domain map, Decisions from review); guarantee 5 on the domain map's split between Project management and Responsibilities & TMLUs.
+- `pt:catalog/invariant/consensus-not-voting` (worded for a Product Team; extended to the Management Team by its domain map): precondition 3.
+
+## Related capabilities
+
+Edges to capabilities of `mgmt:journey/mgmt-own-deadlock` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Team decision recording (`mgmt:capability/team-decision-recording`) | precedes | Team work planning | Stage 5 before stage 6; the recorded decision passes "as work to plan" (team decision recording contract, second output). Mere order, not `requires`: whether the work rests on the consensus or on the confirmed record is open there (its open question 6) |
+| Progress tracking (`mgmt:capability/progress-tracking`) | requires | Team work planning | Both in stage 6; there is a plan to track against only because planning made it the current plan (guarantee 1). Reported in the progress tracking contract |
+
+No edge to Own-deadlock handling: it comes before recording (stage 4 before stage 5), not before this capability directly.
+
+## Links
+
+- Capability entry: [`../capabilities/team-work-planning.md`](../capabilities/team-work-planning.md)
+- Specification: [`../specifications/team-work-planning.feature`](../specifications/team-work-planning.feature)
+- Rules: [`consensus-not-voting`](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md) (Product Team)
+- Decisions: Management domain map, Decisions from review: "How are the Management Team's own deadlocks resolved?"; "How do the executives fit a Management Team that decides by consensus?"; 5 December 2026, "When a hiring decision has gone through consensus facilitation and escalation, does the outcome count as the team's own decision?"
+- Capability contracts it follows or feeds: [`team-decision-recording.md`](team-decision-recording.md), [`own-deadlock-handling.md`](own-deadlock-handling.md), [`progress-tracking.md`](progress-tracking.md), [`member-departure-handover.md`](member-departure-handover.md), [`responsibility-deputy-cover.md`](responsibility-deputy-cover.md), [`budget-spend-tracking.md`](budget-spend-tracking.md)
+- The same capability in other teams: [Team work planning](../../../business-support/knowledge-catalog/contracts/team-work-planning.md) (Business Support Team).
+- Cross-domain contracts it relies on: none. Everything it takes and hands over stays inside the Team Management domain, which may share a model. No context-map row carries an outcome's work to another domain (open question 3).
+
+## Open questions
+
+1. Whether, outside hiring, an outcome the CEO or the CTO decided is carried out as it stands or returns to the team for consensus (own-deadlock handling, open question 3).
+2. How the members approve their plan: by consensus, or through the accountable role. The approving role is *Proposed*.
+3. Whether the carrying out of an outcome whose work sits in another domain of the Management Team is planned here; no context-map row carries it.
+4. The planning period and its cadence.
+5. Whether the outcome's work is matched to members' commitments before the plan is approved (Commitment matching has no contract yet).
+6. Guarantee 6 has no scenario.

@@ -149,6 +149,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Sales tax oversight](sales-tax-oversight.feature) | 4 scenarios. | draft |
 | [Sanctions and export screening](sanctions-and-export-screening.feature) | 5 scenarios. | draft |
 | [Service agreement management](service-agreement-management.feature) | 4 scenarios. | draft |
+| [Service standards alignment](service-standards-alignment.feature) | 5 scenarios. | draft |
 | [Shared vendor contract ownership](shared-vendor-contract-ownership.feature) | 5 scenarios. | draft |
 | [Shareholder vote administration](shareholder-vote-administration.feature) | 5 scenarios. | draft |
 | [Signing authority register](signing-authority-register.feature) | 4 scenarios. | draft |

@@ -806,6 +806,46 @@ permissions:
   ai_agent: with_person
   description: Pass the selected person's identity and published role to the Management Team's new-hire intake for employment. Sends personal data to Human Resources.
   described: true
+- id: tech:permission/incident-practice-guidance/propose-incident-practice
+  capability: tech:capability/incident-practice-guidance
+  kind: command
+  operations:
+  - tech:operation/incident-practice-guidance/propose-incident-practice
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/incident-practice-guidance/publish-incident-practice
+  capability: tech:capability/incident-practice-guidance
+  kind: command
+  operations:
+  - tech:operation/incident-practice-guidance/publish-incident-practice
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/incident-practice-guidance/decline-incident-practice
+  capability: tech:capability/incident-practice-guidance
+  kind: command
+  operations:
+  - tech:operation/incident-practice-guidance/decline-incident-practice
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/incident-practice-guidance/list-incident-practices
+  capability: tech:capability/incident-practice-guidance
+  kind: query
+  operations:
+  - tech:operation/incident-practice-guidance/list-incident-practices
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/licence-clearance-record-keeping/record-licence-clearance
   capability: tech:capability/licence-clearance-record-keeping
   kind: command
@@ -1906,6 +1946,56 @@ permissions:
   ai_agent: with_person
   description: See which release of the standard billing integration is current and what it contains.
   described: true
+- id: tech:permission/team-decision-record-keeping/record-team-decision
+  capability: tech:capability/team-decision-record-keeping
+  kind: command
+  operations:
+  - tech:operation/team-decision-record-keeping/record-team-decision
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/team-decision-record-keeping/list-team-decisions
+  capability: tech:capability/team-decision-record-keeping
+  kind: query
+  operations:
+  - tech:operation/team-decision-record-keeping/list-team-decisions
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/team-decision-record-keeping/read-team-decision
+  capability: tech:capability/team-decision-record-keeping
+  kind: query
+  operations:
+  - tech:operation/team-decision-record-keeping/read-team-decision
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/team-decision-record-keeping/record-legal-hold
+  capability: tech:capability/team-decision-record-keeping
+  kind: command
+  operations:
+  - tech:operation/team-decision-record-keeping/record-legal-hold
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/team-decision-record-keeping/dispose-decision-record
+  capability: tech:capability/team-decision-record-keeping
+  kind: command
+  operations:
+  - tech:operation/team-decision-record-keeping/dispose-decision-record
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: tech:permission/team-risk-reporting/list-team-risks
   capability: tech:capability/team-risk-reporting
   kind: query

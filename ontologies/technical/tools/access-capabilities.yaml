@@ -506,6 +506,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/membership-coordinator
+- id: tech:access/incident-practice-guidance
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/incident-practice-guidance/propose-incident-practice
+  - tech:permission/incident-practice-guidance/publish-incident-practice
+  - tech:permission/incident-practice-guidance/decline-incident-practice
+  - tech:permission/incident-practice-guidance/list-incident-practices
+  basis: owned_by
+  roles:
+  - tech:role/reliability-practice-engineer
 - id: tech:access/keep-the-recommendation-and-adoption-register
   label: Keep the recommendation and adoption register
   description: 'Keeping the one register true: entering recommendations and adoptions, finding the teams that adopted an item, and disposing of entries under the retention rules.'
@@ -1246,6 +1258,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/tmlu-steward
+- id: tech:access/team-decision-record-keeping
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/team-decision-record-keeping/record-team-decision
+  - tech:permission/team-decision-record-keeping/list-team-decisions
+  - tech:permission/team-decision-record-keeping/read-team-decision
+  - tech:permission/team-decision-record-keeping/record-legal-hold
+  - tech:permission/team-decision-record-keeping/dispose-decision-record
+  basis: owned_by
+  roles:
+  - tech:role/consensus-facilitator
 - id: tech:access/team-progress-tracking
   label: Tracking the team's progress
   description: Keeping the progress of the Technical Team's work recorded and visible to its members, reviewing its accuracy afterwards, and giving evidence of a member's delivered work to a TMLU review.

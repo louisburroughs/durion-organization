@@ -1,0 +1,164 @@
+# Tool design for the capability "Product positioning". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/product-positioning, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a positioning stands only by the team's consensus. No operation
+# here agrees a positioning for the team; recording one only records what the
+# team agreed.
+
+id: "pt:tools/operations/product-positioning"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/product-positioning"
+contract: "pt:catalog/contract/product-positioning"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/product-positioning/propose-positioning"
+    purpose: "Draft a positioning, who the product is for and how it is described, for the team to agree."
+    kind: command
+    when_to_use: >-
+      Use it when the positioning is to be drafted or revised, with options drafted by AI from the published language.
+      The Product marketer chooses what goes into the draft; the draft is not the team's positioning.
+    when_not_to_use: >-
+      Do not use it to record what the team agreed: that is record-positioning.
+      It never describes the product with meaning that is not in the approved catalog, and never runs with no person present.
+    inputs:
+      - fact: "The published language"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The market study"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: open
+        note: "Whether a study is a condition of drafting is open (contract open question 4)."
+      - fact: "Customer and segment findings"
+        from: "pt:role/business-analyst"
+        personal_data: false
+        required: conditional
+        note: "When available."
+      - fact: "Marketing methods"
+        from: "bss:subdomain/marketing-methods-training"
+        personal_data: false
+        required: conditional
+        note: "When the team uses one; not a condition."
+      - fact: "Corporate brand usage rules"
+        from: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+        required: open
+        note: "No context-map row carries them; how far they bind is open (contract open question 1)."
+    outputs:
+      - fact: "The draft positioning"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: []
+    guarantees: [3, 4, 5]
+    errors:
+      - "pt.not-found.published-language-entry-not-found"
+      - "pt.not-ready.entry-not-approved-for-publishing"
+      - "bss.declined.marketing-and-analysis-stay-with-team"
+      - "pt.undecided.corporate-brand-rules-for-product-marketing"
+    permission: "pt:permission/product-positioning/propose-positioning"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+        - "pt:role/business-analyst"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 3 and 4: corporate brand rules, what a positioning must state, whether a market study is a condition."
+
+  - id: "pt:operation/product-positioning/record-positioning"
+    purpose: "Record the positioning the team agreed by consensus, so that it stands as the team's positioning."
+    kind: command
+    when_to_use: >-
+      Use it once the team has reached consensus on a draft positioning.
+      A draft the team did not agree is not recorded as the positioning; the earlier one stays.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It does not settle the positioning by a vote or a tie-breaker, and it does not send anything outside the company.
+    inputs:
+      - fact: "The draft positioning"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The team's consensus decision on the draft"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The team's positioning"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+      - fact: "The team's positioning, for sales"
+        to: "pt:subdomain/sales-customer-contracts"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-ready.positioning-not-drafted"
+      - "pt.not-ready.positioning-not-agreed"
+      - "pt.declined.consensus-not-reached"
+      - "pt.declined.vote-or-tie-breaker"
+      - "pt.undecided.product-marketing-disclosure-gate"
+    permission: "pt:permission/product-positioning/record-positioning"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+        - "pt:role/consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2: whether the positioning passes the disclosure gate when it leaves the company."
+
+  - id: "pt:operation/product-positioning/read-positioning"
+    purpose: "Read the team's positioning, or the current draft, and whether the team has agreed it."
+    kind: query
+    when_to_use: >-
+      Use it when materials are written, campaigns planned or a sale is prepared.
+    when_not_to_use: >-
+      It changes nothing.
+      A draft is never returned as the team's positioning.
+    inputs:
+      - fact: "The product whose positioning is asked about"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The positioning, and whether the team has agreed it"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.positioning-not-found"
+      - "pt.not-ready.positioning-not-agreed"
+    permission: "pt:permission/product-positioning/read-positioning"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+        - "pt:role/business-analyst"
+        - "pt:role/account-executive"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: the team's positioning stays inside Go-to-Market, and no context-map row links Marketing with Brand & corporate communications (contract open question 1)."
+  - "The Consensus facilitator is given the record permission from the journey stage, not from a graph edge to this capability."
