@@ -428,6 +428,18 @@ access_capabilities:
   roles:
   - mgmt:role/compliance-officer
   - mgmt:role/corporate-secretary
+- id: mgmt:access/chargeback-claim-takeover
+  label: Taking over chargebacks as claims
+  description: Prepare, accept or decline the takeover of chargebacks the billing provider hands back, and read the claims taken over.
+  described: true
+  permissions:
+  - mgmt:permission/escalated-chargeback-takeover/propose-takeover
+  - mgmt:permission/escalated-chargeback-takeover/approve-takeover
+  - mgmt:permission/escalated-chargeback-takeover/decline-takeover
+  - mgmt:permission/escalated-chargeback-takeover/read-taken-over-claim
+  basis: owned_by
+  roles:
+  - mgmt:role/disputes-and-claims-coordinator
 - id: mgmt:access/check-billing-configuration-against-the-finance-system
   label: Check billing configuration against the finance system
   description: Read how the billing service is set up, to keep billing data consistent with the separate finance system.
@@ -652,10 +664,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/billing-operations-specialist
-- id: mgmt:access/continuity-plan-exercising
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/continuity-exercise-coordination
+  label: Running continuity exercises
+  description: Prepare exercises of the corporate continuity plan, record what they and declared emergencies showed, and read the findings.
+  described: true
   permissions:
   - mgmt:permission/continuity-plan-exercising/propose-exercise
   - mgmt:permission/continuity-plan-exercising/record-findings
@@ -663,6 +675,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/continuity-and-emergency-coordinator
+- id: mgmt:access/continuity-exercise-findings-for-risk-reporting
+  label: Taking exercise findings into risk reporting
+  description: Read what continuity exercises and declared emergencies showed, to take it into risk reporting.
+  described: true
+  permissions:
+  - mgmt:permission/continuity-plan-exercising/read-findings
+  basis: contributes
+  roles:
+  - mgmt:role/enterprise-risk-officer
 - id: mgmt:access/contribute-to-investor-reports
   label: Contribute to investor reports
   description: Put the financial statements and the use of capital into a drafted investor report and read the reports that were delivered.
@@ -751,10 +772,31 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/brand-communications-steward
-- id: mgmt:access/corporate-brand-stewardship
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/corporate-brand-change-decision
+  label: Deciding on corporate brand changes
+  description: Taking part in the decision on a change to the corporate brand, and seeing the current brand.
+  described: true
+  permissions:
+  - mgmt:permission/corporate-brand-stewardship/approve-brand-change
+  - mgmt:permission/corporate-brand-stewardship/decline-brand-change
+  - mgmt:permission/corporate-brand-stewardship/read-corporate-brand
+  basis: contributes
+  roles:
+  - mgmt:role/chief-executive-officer
+- id: mgmt:access/corporate-brand-reference
+  label: Using the corporate brand as published
+  description: Seeing the current corporate logos, design system and style guide, to shape a product brand beside it or to keep methods consistent with it.
+  described: true
+  permissions:
+  - mgmt:permission/corporate-brand-stewardship/read-corporate-brand
+  basis: cross-team-caller
+  roles:
+  - pt:role/product-marketer
+  - bss:role/marketing-methods-steward
+- id: mgmt:access/corporate-brand-upkeep
+  label: Keeping the corporate brand
+  description: Drafting, deciding on and publishing changes to the Durion Support Services logos, design system and style guide.
+  described: true
   permissions:
   - mgmt:permission/corporate-brand-stewardship/propose-brand-change
   - mgmt:permission/corporate-brand-stewardship/approve-brand-change
@@ -914,6 +956,18 @@ access_capabilities:
   - mgmt:role/board-member
   - mgmt:role/chief-executive-officer
   - mgmt:role/compliance-officer
+- id: mgmt:access/corporate-spokesperson
+  label: Speaking to the press for the corporation
+  description: Being briefed as spokesperson, giving answers to journalists in the corporation's name or on technology topics, and seeing the record of enquiries.
+  described: true
+  permissions:
+  - mgmt:permission/media-relations/propose-answer
+  - mgmt:permission/media-relations/publish-answer
+  - mgmt:permission/media-relations/list-enquiries
+  basis: contributes
+  roles:
+  - mgmt:role/chief-executive-officer
+  - mgmt:role/chief-technology-officer
 - id: mgmt:access/corporate-statement-approval
   label: Approving statements in the corporation's name
   description: Asking for a statement to be drafted, and approving or withholding it.
@@ -1410,18 +1464,6 @@ access_capabilities:
   roles:
   - bss:role/records-manager
   - mgmt:role/financial-controller
-- id: mgmt:access/escalated-chargeback-takeover
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/escalated-chargeback-takeover/propose-takeover
-  - mgmt:permission/escalated-chargeback-takeover/approve-takeover
-  - mgmt:permission/escalated-chargeback-takeover/decline-takeover
-  - mgmt:permission/escalated-chargeback-takeover/read-taken-over-claim
-  basis: owned_by
-  roles:
-  - mgmt:role/disputes-and-claims-coordinator
 - id: mgmt:access/escalated-deadlock-preparation-and-record
   label: Preparing and recording an escalated decision
   description: Read an escalated decision, record the steps Business Support reports as already taken, and return the recorded outcome to the team.
@@ -2377,10 +2419,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/chief-executive-officer
-- id: mgmt:access/media-relations
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/media-enquiry-declining
+  label: Declining media enquiries for the corporation
+  description: Deciding that the corporation does not comment on an enquiry.
+  described: true
+  permissions:
+  - mgmt:permission/media-relations/decline-enquiry
+  basis: contributes
+  roles:
+  - mgmt:role/chief-executive-officer
+- id: mgmt:access/media-relations-handling
+  label: Handling media enquiries
+  description: Receiving and routing journalists' enquiries, preparing answers and spokespeople, giving or declining answers, and keeping the record of what the press was told.
+  described: true
   permissions:
   - mgmt:permission/media-relations/record-enquiry
   - mgmt:permission/media-relations/propose-answer
@@ -2727,10 +2778,19 @@ access_capabilities:
   roles:
   - mgmt:role/people-and-pay-framework-steward
   - mgmt:role/payroll-and-benefits-administrator
-- id: mgmt:access/payment-dispute-handling
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/payment-dispute-reading-for-books
+  label: See chargeback outcomes for the books
+  description: Read chargebacks and their outcomes to record reversed revenue and dispute costs.
+  described: true
+  permissions:
+  - mgmt:permission/payment-dispute-handling/read-payment-dispute
+  basis: contributes
+  roles:
+  - mgmt:role/financial-controller
+- id: mgmt:access/payment-dispute-work
+  label: Handle card chargebacks
+  description: Record chargebacks the billing provider reports, gather the Product Team's evidence, answer through the provider, record outcomes for the books and hand handed-back chargebacks to Disputes & claims.
+  described: true
   permissions:
   - mgmt:permission/payment-dispute-handling/read-payment-dispute
   - mgmt:permission/payment-dispute-handling/record-payment-dispute
@@ -3113,10 +3173,21 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/trade-compliance-officer
-- id: mgmt:access/regulatory-requirements-translation
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/regulatory-requirement-coverage-lookup
+  label: Look up how a regulatory requirement is met by standards
+  description: Check which approved standards meet a regulatory requirement, for technical judgement, control testing or planning a mandatory change.
+  described: true
+  permissions:
+  - mgmt:permission/regulatory-requirements-translation/check-requirement-coverage
+  basis: contributes
+  roles:
+  - mgmt:role/chief-technology-officer
+  - mgmt:role/compliance-officer
+  - mgmt:role/shared-services-agreement-owner
+- id: mgmt:access/regulatory-requirements-translation-steward
+  label: Turn regulatory requirements into working standards
+  description: Draft and approve working standards, or coverage findings, from the regulatory requirements Compliance hands to Standards, and look up which standards meet a requirement.
+  described: true
   permissions:
   - mgmt:permission/regulatory-requirements-translation/propose-working-standard
   - mgmt:permission/regulatory-requirements-translation/approve-working-standard
@@ -3308,10 +3379,10 @@ access_capabilities:
   roles:
   - pt:role/membership-coordinator
   - mgmt:role/management-membership-steward
-- id: mgmt:access/service-agreement-management
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/service-agreement-keeping
+  label: Keep the shared-service agreements
+  description: Draft and record changes to, and withdrawals of, the service agreements for Business Support services once both sides agree, and read the agreements in force.
+  described: true
   permissions:
   - mgmt:permission/service-agreement-management/propose-agreement-change
   - mgmt:permission/service-agreement-management/record-agreed-change
@@ -3319,6 +3390,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/shared-services-agreement-owner
+- id: mgmt:access/service-agreement-reading
+  label: Read the service agreements for Business Support services
+  description: See what is agreed for a Business Support service, to keep the catalog and service levels in step or to route requests.
+  described: true
+  permissions:
+  - mgmt:permission/service-agreement-management/read-agreement-in-force
+  basis: cross-team-caller
+  roles:
+  - bss:role/service-catalog-owner
+  - bss:role/service-request-coordinator
+  - bss:role/service-demand-analyst
 - id: mgmt:access/shared-vendor-contract-holding
   label: Hold shared vendor contracts
   description: File the signed contract with a vendor every product depends on, make it known to the Product Teams and look it up.
@@ -3738,10 +3820,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/financial-controller
-- id: mgmt:access/tax-planning
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/tax-plan-reading-for-cash
+  label: See expected tax payments for the cash plan
+  description: Read the decided tax plan to take its expected payments into the cash plan.
+  described: true
+  permissions:
+  - mgmt:permission/tax-planning/read-tax-plan
+  basis: contributes
+  roles:
+  - mgmt:role/treasurer
+- id: mgmt:access/tax-planning-work
+  label: Plan the corporation's tax position
+  description: Ask the outside adviser, record its advice, decide and record the tax plan, and pass expected tax payments to Capital planning.
+  described: true
   permissions:
   - mgmt:permission/tax-planning/read-tax-plan
   - mgmt:permission/tax-planning/hand-over-planning-request

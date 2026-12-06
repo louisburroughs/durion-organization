@@ -108,18 +108,26 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/analytics-methods-steward
-- id: bss:access/analytics-training-delivery
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/analytics-training-content-contributor
+  label: Analytics training content contributor
+  description: Put forward the method and reporting-standard content of analytics training for the trainer's approval.
+  described: true
   permissions:
   - bss:permission/analytics-training-delivery/propose-training-release
-  - bss:permission/analytics-training-delivery/approve-training-release
   - bss:permission/analytics-training-delivery/read-approved-training
-  - bss:permission/analytics-training-delivery/record-training-delivered
-  basis: owned_by
+  basis: contributes
   roles:
-  - bss:role/marketing-analytics-trainer
+  - bss:role/analytics-methods-steward
+- id: bss:access/analytics-training-taker
+  label: Analytics training taker
+  description: Take approved analytics training for a team's own analysis, market intelligence or performance measures.
+  described: true
+  permissions:
+  - bss:permission/analytics-training-delivery/read-approved-training
+  basis: cross-team-caller
+  roles:
+  - pt:role/business-analyst
+  - mgmt:role/portfolio-steward
 - id: bss:access/applicant-records-for-retention-and-privacy
   label: Find applicant records for retention, holds and privacy requests
   description: Finds which applicant records Candidate screening support holds so that the retention schedule, a legal hold or a candidate's privacy request can be carried out; the records manager can also see a record produced under a hold.
@@ -214,10 +222,10 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/procurement-guidance-curator
-- id: bss:access/business-data-ownership-assignment
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/business-data-ownership-stewardship
+  label: Assign and look up business data ownership
+  description: Suggest, record and look up who owns and stewards each business data asset, including when helping a Product Team establish whose lost customer data is.
+  described: true
   permissions:
   - bss:permission/business-data-ownership-assignment/propose-ownership
   - bss:permission/business-data-ownership-assignment/record-ownership
@@ -1160,6 +1168,20 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/marketing-methods-steward
+- id: bss:access/marketing-analytics-training-author
+  label: Marketing and analytics training author
+  description: Design, revise and approve marketing and analytics training, and record its delivery to the teams that asked.
+  described: true
+  permissions:
+  - bss:permission/marketing-training-delivery/propose-training-release
+  - bss:permission/marketing-training-delivery/approve-training-release
+  - bss:permission/marketing-training-delivery/record-training-delivered
+  - bss:permission/analytics-training-delivery/propose-training-release
+  - bss:permission/analytics-training-delivery/approve-training-release
+  - bss:permission/analytics-training-delivery/record-training-delivered
+  basis: owned_by
+  roles:
+  - bss:role/marketing-analytics-trainer
 - id: bss:access/marketing-method-review-contribution
   label: Contribute to the marketing method review
   description: Read the published marketing methods and propose review marks from training feedback and usage evidence, without approving them.
@@ -1193,18 +1215,26 @@ access_capabilities:
   roles:
   - pt:role/product-marketer
   - mgmt:role/brand-communications-steward
-- id: bss:access/marketing-training-delivery
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/marketing-training-content-contributor
+  label: Marketing training content contributor
+  description: Put forward the method content of marketing training for the trainer's approval.
+  described: true
   permissions:
   - bss:permission/marketing-training-delivery/propose-training-release
-  - bss:permission/marketing-training-delivery/approve-training-release
   - bss:permission/marketing-training-delivery/read-approved-training
-  - bss:permission/marketing-training-delivery/record-training-delivered
-  basis: owned_by
+  basis: contributes
   roles:
-  - bss:role/marketing-analytics-trainer
+  - bss:role/marketing-methods-steward
+- id: bss:access/marketing-training-taker
+  label: Marketing training taker
+  description: Take approved marketing training for a team's own marketing or corporate communications.
+  described: true
+  permissions:
+  - bss:permission/marketing-training-delivery/read-approved-training
+  basis: cross-team-caller
+  roles:
+  - pt:role/product-marketer
+  - mgmt:role/brand-communications-steward
 - id: bss:access/methods-for-a-product-teams-own-analysis
   label: Using the shared methods for a Product Team's own marketing and analysis
   description: Read the published analytics methods, the goal and measure-setting method and the market and competitor research methods, to do the team's own analysis, goal-setting and market study.
@@ -1430,10 +1460,10 @@ access_capabilities:
   roles:
   - pt:role/membership-coordinator
   - bss:role/self-management-coach
-- id: bss:access/out-of-hours-security-response
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/out-of-hours-security-duty
+  label: Answer security alerts out of hours
+  description: Receive and triage security alerts and reports outside working hours, be paged, and start the incident response.
+  described: true
   permissions:
   - bss:permission/out-of-hours-security-response/check-out-of-hours-triage
   - bss:permission/out-of-hours-security-response/notify-out-of-hours-responder
@@ -1965,10 +1995,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/privacy-officer
-- id: bss:access/post-incident-review
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/post-incident-review-conduct
+  label: Run security post-incident reviews
+  description: Have findings drafted, approve them with the affected team and hand the approved lessons on.
+  described: true
   permissions:
   - bss:permission/post-incident-review/propose-post-incident-findings
   - bss:permission/post-incident-review/approve-post-incident-findings
@@ -1977,6 +2007,24 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/security-incident-responder
+- id: bss:access/post-incident-review-joint-product
+  label: Read a joint post-incident review of a product incident
+  description: Read the approved security review of an incident in the team's product, as part of the joint review.
+  described: true
+  permissions:
+  - bss:permission/post-incident-review/read-post-incident-review
+  basis: cross-team-caller
+  roles:
+  - pt:role/incident-coordinator
+- id: bss:access/post-incident-review-lessons-for-policy-and-risk
+  label: Use post-incident lessons for policy and risk
+  description: Read approved post-incident reviews to feed their lessons into security policy and risk assessment.
+  described: true
+  permissions:
+  - bss:permission/post-incident-review/read-post-incident-review
+  basis: contributes
+  roles:
+  - bss:role/security-risk-architect
 - id: bss:access/prepared-ip-assignment-reading
   label: Reading a prepared IP assignment for approval
   description: Read the prepared assignment handed to Product portfolio management for the Management Team's approval.
@@ -2542,10 +2590,28 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/security-incident-responder
-- id: bss:access/security-incident-escalation
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/security-incident-escalation-read-for-coordination
+  label: Read Business Support's emergency referrals
+  description: Read a security incident referral Business Support made, and what was recorded back, while coordinating the emergency.
+  described: true
+  permissions:
+  - bss:permission/security-incident-escalation/read-emergency-referral
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/continuity-and-emergency-coordinator
+- id: bss:access/security-incident-escalation-read-for-notification
+  label: Follow emergency referrals for notification assessment
+  description: Read emergency referrals and their outcome, so the notification assessment can inform the escalation.
+  described: true
+  permissions:
+  - bss:permission/security-incident-escalation/read-emergency-referral
+  basis: contributes
+  roles:
+  - bss:role/privacy-officer
+- id: bss:access/security-incident-escalation-referral
+  label: Refer security incidents as emergencies
+  description: Flag, refer and follow up security incidents that cross teams or cannot wait for consensus, and record what the Management Team decides on them.
+  described: true
   permissions:
   - bss:permission/security-incident-escalation/check-escalation-criteria
   - bss:permission/security-incident-escalation/record-emergency-referral
@@ -2563,10 +2629,10 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/site-reliability-engineer
-- id: bss:access/security-monitoring
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/security-monitoring-operation
+  label: Run and review security monitoring
+  description: Have security events triaged and alerts raised and sent, and review the triage outcomes to tune the limits.
+  described: true
   permissions:
   - bss:permission/security-monitoring/record-security-alert
   - bss:permission/security-monitoring/notify-security-alert
@@ -3195,10 +3261,20 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/procurement-guidance-curator
-- id: bss:access/vulnerability-tracking
-  label: TODO
-  description: TODO
-  described: false
+- id: bss:access/vulnerability-rating-view
+  label: Look up tracked vulnerabilities for rating
+  description: Read tracked vulnerabilities and the products and systems they affect, to rate them for Durion.
+  described: true
+  permissions:
+  - bss:permission/vulnerability-tracking/check-affected
+  - bss:permission/vulnerability-tracking/read-vulnerability
+  basis: contributes
+  roles:
+  - bss:role/security-risk-architect
+- id: bss:access/vulnerability-tracking-operation
+  label: Track vulnerabilities to closure
+  description: Take in advisories, find affected products and systems, tell owning teams what needs fixing, close the tracking or pass an exploited vulnerability to incident response, and review what ran unattended.
+  described: true
   permissions:
   - bss:permission/vulnerability-tracking/record-advisory
   - bss:permission/vulnerability-tracking/check-affected

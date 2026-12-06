@@ -465,6 +465,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/brand-change
+  terms:
+    en:
+    - Brand change
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/break-glass-access
   terms:
     en:
@@ -555,6 +564,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: mgmt:term/card-chargeback
+  terms:
+    en:
+    - Card chargeback
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/revenue-collection-billing-operations-to-disputes-claims-chargebacks-the-billing-provider-hands-back
   related: []
 - key: mgmt:term/card-issuer
   terms:
@@ -665,6 +684,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/chargeback-claim-file
+  terms:
+    en:
+    - Chargeback claim file
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/check-of-signing-authority
   terms:
     en:
@@ -690,7 +718,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/revenue-collection-billing-operations-to-disputes-claims-chargebacks-the-billing-provider-hands-back
   related: []
 - key: mgmt:term/claim-pursuit
   terms:
@@ -926,6 +955,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/continuity-exercise
+  terms:
+    en:
+    - Continuity exercise
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/control-findings
   terms:
     en:
@@ -971,6 +1009,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/corporate-brand
+  terms:
+    en:
+    - Corporate brand
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/marketing-methods-training-to-brand-corporate-communications-marketing-methods-training
+  related: []
 - key: mgmt:term/corporate-business-model
   terms:
     en:
@@ -988,6 +1036,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: mgmt:term/corporate-communications
+  terms:
+    en:
+    - Corporate communications
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/marketing-methods-training-to-brand-corporate-communications-marketing-methods-training
   related: []
 - key: mgmt:term/corporate-continuity-plan
   terms:
@@ -1119,6 +1177,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/coverage-finding-regulatory-requirement
+  terms:
+    en:
+    - Coverage finding (regulatory requirement)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/coverage-in-force
   terms:
     en:
@@ -1192,6 +1259,15 @@ entries:
   operations: []
   documents:
   - pt:contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided
+  related: []
+- key: mgmt:term/decided-service-change
+  terms:
+    en:
+    - Decided service change
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: mgmt:term/decision-on-a-match
   terms:
@@ -1539,6 +1615,15 @@ entries:
   documents:
   - mgmt:contract/organizational-well-being-to-enterprise-risk-aggregate-people-risk
   related: []
+- key: mgmt:term/enquiry-record
+  terms:
+    en:
+    - Enquiry record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/enterprise-risk-picture
   terms:
     en:
@@ -1608,6 +1693,15 @@ entries:
   terms:
     en:
     - Executive decision list
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/exercise-findings
+  terms:
+    en:
+    - Exercise findings
   capabilities: []
   rules: []
   operations: []
@@ -1874,6 +1968,25 @@ entries:
   operations: []
   documents:
   - mgmt:contract/tax-statutory-filings-to-compliance-facts-and-records-for-a-government-inquiry
+  related: []
+- key: mgmt:term/hand-back-by-the-billing-provider
+  terms:
+    en:
+    - Hand-back (by the billing provider)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/revenue-collection-billing-operations-to-disputes-claims-chargebacks-the-billing-provider-hands-back
+  related: []
+- key: mgmt:term/handed-back-chargeback
+  terms:
+    en:
+    - Handed-back chargeback
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: mgmt:term/handover-inventory
   terms:
@@ -2360,6 +2473,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/media-enquiry
+  terms:
+    en:
+    - Media enquiry
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/member-chosen-for-a-team
   terms:
     en:
@@ -2708,6 +2830,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/outside-tax-adviser
+  terms:
+    en:
+    - Outside tax adviser
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/outside-tax-firm
   terms:
     en:
@@ -2776,6 +2907,15 @@ entries:
   terms:
     en:
     - Pay period
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/payment-dispute
+  terms:
+    en:
+    - Payment dispute
   capabilities: []
   rules: []
   operations: []
@@ -3402,6 +3542,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/regulatory-requirements
+  terms:
+    en:
+    - Regulatory requirements
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/reimbursement
   terms:
     en:
@@ -3783,6 +3932,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/service-agreement
+  terms:
+    en:
+    - Service agreement
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/service-agreement-in-force
+  terms:
+    en:
+    - Service agreement in force
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/service-standard
   terms:
     en:
@@ -3790,7 +3957,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/shared-services-management-to-service-catalog-service-levels-service-agreements
   related: []
 - key: mgmt:term/settlement
   terms:
@@ -3931,6 +4099,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/spokesperson
+  terms:
+    en:
+    - Spokesperson
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/staffing-intention
   terms:
     en:
@@ -3957,6 +4134,7 @@ entries:
   rules: []
   operations: []
   documents:
+  - mgmt:contract/revenue-collection-billing-operations-to-disputes-claims-chargebacks-the-billing-provider-hands-back
   - pt:contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided
   - tech:contract/component-sourcing-build-or-buy-to-revenue-collection-billing-operations-standard-billing-service
   related: []
@@ -4145,6 +4323,15 @@ entries:
   operations: []
   documents:
   - mgmt:contract/tax-statutory-filings-to-compliance-facts-and-records-for-a-government-inquiry
+  related: []
+- key: mgmt:term/tax-plan
+  terms:
+    en:
+    - Tax plan
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: mgmt:term/tax-position
   terms:
@@ -4511,6 +4698,15 @@ entries:
   operations: []
   documents:
   - mgmt:contract/product-portfolio-management-to-talent-acquisition-team-capacity-needs
+  related: []
+- key: mgmt:term/working-standard
+  terms:
+    en:
+    - Working standard
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: mgmt:term/workplace-accommodation-request
   terms:

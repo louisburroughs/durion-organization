@@ -314,8 +314,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft an advisory warning the teams that adopted a faulty shared component, for the Component maintainer to approve; nothing is sent by drafting.
+  described: true
 - id: tech:permission/component-advisory-and-withdrawal/approve-component-advisory
   capability: tech:capability/component-advisory-and-withdrawal
   kind: command
@@ -324,8 +324,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted component advisory and decide whether the faulty release is corrected or withdrawn.
+  described: true
 - id: tech:permission/component-advisory-and-withdrawal/decline-component-advisory
   capability: tech:capability/component-advisory-and-withdrawal
   kind: command
@@ -334,8 +334,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted component advisory so that no team is sent it.
+  described: true
 - id: tech:permission/component-advisory-and-withdrawal/issue-component-advisory
   capability: tech:capability/component-advisory-and-withdrawal
   kind: command
@@ -344,8 +344,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send an approved component advisory to the adopting teams the register shows and ask for a corrected release where one was decided.
+  described: true
 - id: tech:permission/component-advisory-and-withdrawal/withdraw-component-release
   capability: tech:capability/component-advisory-and-withdrawal
   kind: command
@@ -354,8 +354,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Make a faulty release of a shared component unavailable for embedding; it changes no product.
+  described: true
 - id: tech:permission/component-advisory-and-withdrawal/read-component-advisory
   capability: tech:capability/component-advisory-and-withdrawal
   kind: query
@@ -364,8 +364,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the advisories issued for a shared component, what each decided and which teams were sent each.
+  described: true
 - id: tech:permission/component-intake/propose-component-intake
   capability: tech:capability/component-intake
   kind: command
@@ -574,8 +574,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Make a release of the dependency watch tooling available for Product Teams to run in their own pipelines; it runs nothing for a team and requires nothing of one.
+  described: true
 - id: tech:permission/dependency-watch-tooling/check-shipped-components
   capability: tech:capability/dependency-watch-tooling
   kind: query
@@ -584,8 +584,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: 'Run the dependency watch in a team''s own pipeline: match the components its product ships against advisory, licence and support data.'
+  described: true
 - id: tech:permission/dependency-watch-tooling/notify-component-finding
   capability: tech:capability/dependency-watch-tooling
   kind: event
@@ -594,8 +594,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Tell a Product Team, within the team, that a component its product ships has a known vulnerability, a licence change or has reached end of support.
+  described: true
 - id: tech:permission/dependency-watch-tooling/propose-upgrade
   capability: tech:capability/dependency-watch-tooling
   kind: command
@@ -604,8 +604,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft an upgrade of an affected component for the Product engineer to consider; the draft changes nothing in the product until approved there.
+  described: true
 - id: tech:permission/development-planning/propose-development-plan
   capability: tech:capability/development-planning
   kind: command
@@ -644,8 +644,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft, with AI help, a referral of a matter that may cross teams or not wait for the team's consensus; the draft refers nothing.
+  described: true
 - id: tech:permission/emergency-referral-and-response/hand-over-emergency-referral
   capability: tech:capability/emergency-referral-and-response
   kind: command
@@ -654,8 +654,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Refer a matter to the Management Team (Enterprise risk) as a possible emergency, on a person's own judgement; never by an AI agent.
+  described: true
 - id: tech:permission/emergency-referral-and-response/record-emergency-outcome
   capability: tech:capability/emergency-referral-and-response
   kind: command
@@ -664,8 +664,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record in the team whether Enterprise risk declared a referred matter an emergency or left it with the team.
+  described: true
 - id: tech:permission/emergency-referral-and-response/record-binding-decision-action
   capability: tech:capability/emergency-referral-and-response
   kind: command
@@ -674,8 +674,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a binding emergency decision that binds the Technical Team and what the team did to carry it out.
+  described: true
 - id: tech:permission/emergency-referral-and-response/read-emergency-referral
   capability: tech:capability/emergency-referral-and-response
   kind: query
@@ -684,8 +684,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See where the team's emergency referrals stand and which binding decisions the team is carrying out.
+  described: true
 - id: tech:permission/escalation-to-management/propose-escalation
   capability: tech:capability/escalation-to-management
   kind: command
@@ -904,8 +904,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Check whether a new or changed version of the MCP specification has been published since the last one recorded; changes nothing.
+  described: true
 - id: tech:permission/mcp-specification-tracking/propose-generator-update
   capability: tech:capability/mcp-specification-tracking
   kind: command
@@ -914,8 +914,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record a published MCP specification change with its effect on the generators and propose the generator update it calls for; nothing takes effect until the MCP generator maintainer approves.
+  described: true
 - id: tech:permission/mcp-specification-tracking/approve-generator-update
   capability: tech:capability/mcp-specification-tracking
   kind: command
@@ -924,8 +924,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Approve a proposed generator update so that it can be taken forward to release; releases nothing by itself.
+  described: true
 - id: tech:permission/mcp-specification-tracking/decline-generator-update
   capability: tech:capability/mcp-specification-tracking
   kind: command
@@ -934,8 +934,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Decline a proposed generator update so that it does not go to release.
+  described: true
 - id: tech:permission/mcp-specification-tracking/list-specification-changes
   capability: tech:capability/mcp-specification-tracking
   kind: query
@@ -944,8 +944,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the recorded MCP specification changes, their effect assessments and whether each update was approved or declined.
+  described: true
 - id: tech:permission/member-transfer-handover/propose-hand-over-summary
   capability: tech:capability/member-transfer-handover
   kind: command
@@ -1094,8 +1094,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft a way to move an application between technologies for a stated portability need, for the Portability method steward to decide.
+  described: true
 - id: tech:permission/migration-method-development/record-migration-method
   capability: tech:capability/migration-method-development
   kind: command
@@ -1104,8 +1104,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a migration method the Portability method steward has decided, with the need it answers, shown as not yet tried.
+  described: true
 - id: tech:permission/migration-method-development/record-method-trial
   capability: tech:capability/migration-method-development
   kind: command
@@ -1114,8 +1114,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that transfer experiments have tried a migration method and what they learned.
+  described: true
 - id: tech:permission/migration-method-development/read-migration-method
   capability: tech:capability/migration-method-development
   kind: query
@@ -1124,8 +1124,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read a recorded migration method, the need it answers and whether it has been tried.
+  described: true
 - id: tech:permission/model-integration/request-provider-sandbox-access
   capability: tech:capability/model-integration
   kind: command
@@ -1624,8 +1624,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the candidate topics (scouting results, received innovations and stated tooling needs) available for the Technical Team's research agenda, unranked.
+  described: true
 - id: tech:permission/research-agenda-setting/propose-agenda-topic
   capability: tech:capability/research-agenda-setting
   kind: command
@@ -1634,8 +1634,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Put a candidate topic the Technology researcher has chosen on the draft research agenda; this does not make it the team's agreed agenda.
+  described: true
 - id: tech:permission/research-agenda-setting/record-agreed-research-agenda
   capability: tech:capability/research-agenda-setting
   kind: command
@@ -1644,8 +1644,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that the Technical Team has reached consensus on the draft research agenda, so that it stands as the agreed agenda.
+  described: true
 - id: tech:permission/research-agenda-setting/hand-over-topic-to-experiment
   capability: tech:capability/research-agenda-setting
   kind: command
@@ -1654,8 +1654,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Pass a topic on the agreed research agenda to Practical experimentation as the item to investigate.
+  described: true
 - id: tech:permission/research-agenda-setting/read-research-agenda
   capability: tech:capability/research-agenda-setting
   kind: query
@@ -1664,8 +1664,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the Technical Team's agreed research agenda, or its draft shown as a draft.
+  described: true
 - id: tech:permission/research-partnership-coordination/record-research-partnership
   capability: tech:capability/research-partnership-coordination
   kind: command

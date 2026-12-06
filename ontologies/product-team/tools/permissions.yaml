@@ -834,8 +834,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that customer data in the product was lost or corrupted without a security breach, and that Business Support's help was asked for.
+  described: true
 - id: pt:permission/customer-data-loss-handling/propose-data-loss-findings
   capability: pt:capability/customer-data-loss-handling
   kind: command
@@ -844,8 +844,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft what a customer data loss affected, what is to be restored, and the report of the actions taken, for the Site reliability engineer to accept.
+  described: true
 - id: pt:permission/customer-data-loss-handling/approve-data-loss-findings
   capability: pt:capability/customer-data-loss-handling
   kind: command
@@ -854,8 +854,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Accept the findings of a customer data loss so that what was affected is established and the restore is asked for; never an AI agent.
+  described: true
 - id: pt:permission/customer-data-loss-handling/decline-data-loss-draft
   capability: pt:capability/customer-data-loss-handling
   kind: command
@@ -864,8 +864,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline drafted findings or a drafted report about a customer data loss; never an AI agent.
+  described: true
 - id: pt:permission/customer-data-loss-handling/issue-data-loss-report
   capability: pt:capability/customer-data-loss-handling
   kind: command
@@ -874,8 +874,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Send the accepted report of the actions taken after a customer data loss to the Management Team's Enterprise risk; never an AI agent.
+  described: true
 - id: pt:permission/customer-data-loss-handling/read-data-losses
   capability: pt:capability/customer-data-loss-handling
   kind: query
@@ -884,8 +884,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See the product's recorded losses of customer data, what they affected and the reports sent, without the lost data itself.
+  described: true
 - id: pt:permission/customer-discovery-research/record-research-question
   capability: pt:capability/customer-discovery-research
   kind: command
@@ -1264,8 +1264,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft an emergency referral from a product incident and the signals that it may cross teams; the draft stays in the team and refers nothing.
+  described: true
 - id: pt:permission/emergency-referral-and-response/hand-over-referral
   capability: pt:capability/emergency-referral-and-response
   kind: command
@@ -1274,8 +1274,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Refer a situation the team has judged to cross teams or not wait for consensus to the Management Team's Enterprise risk; a person only, never an AI agent.
+  described: true
 - id: pt:permission/emergency-referral-and-response/record-management-answer
   capability: pt:capability/emergency-referral-and-response
   kind: command
@@ -1284,8 +1284,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record what the Management Team returned on the team's referral (not declared, declared, or a binding decision received) and pass binding decisions to the team's work planning.
+  described: true
 - id: pt:permission/emergency-referral-and-response/read-referral
   capability: pt:capability/emergency-referral-and-response
   kind: query
@@ -1294,8 +1294,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See where the team's emergency referral stands and which binding decisions the team has received.
+  described: true
 - id: pt:permission/facilitation-and-mediation-requests/read-help-request
   capability: pt:capability/facilitation-and-mediation-requests
   kind: query
@@ -1484,8 +1484,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft, from customer support requests, a reported incident for the Support specialist to confirm; passes nothing to SRE.
+  described: true
 - id: pt:permission/incident-intake-and-reporting/approve-incident-report
   capability: pt:capability/incident-intake-and-reporting
   kind: command
@@ -1494,8 +1494,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Confirm a reported incident so that it passes to the team's SRE; held by a person, never an AI agent.
+  described: true
 - id: pt:permission/incident-intake-and-reporting/propose-customer-incident-notice
   capability: pt:capability/incident-intake-and-reporting
   kind: command
@@ -1504,8 +1504,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a notice to the customers an incident or a data loss affects; reaches no customer until approved.
+  described: true
 - id: pt:permission/incident-intake-and-reporting/approve-customer-incident-notice
   capability: pt:capability/incident-intake-and-reporting
   kind: command
@@ -1514,8 +1514,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a customer incident notice so that it goes to the affected customers; held by a person, never an AI agent.
+  described: true
 - id: pt:permission/incident-intake-and-reporting/issue-emergency-message
   capability: pt:capability/incident-intake-and-reporting
   kind: command
@@ -1524,8 +1524,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Deliver to the team's own customers, unchanged, the outside message Brand & corporate communications approved in a declared emergency.
+  described: true
 - id: pt:permission/incident-intake-and-reporting/list-reported-incidents
   capability: pt:capability/incident-intake-and-reporting
   kind: query
@@ -1534,8 +1534,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which reported incidents were passed to SRE and which customer notices went to which customers.
+  described: true
 - id: pt:permission/incident-response/record-incident
   capability: pt:capability/incident-response
   kind: command
@@ -1544,8 +1544,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Open a product incident from a monitoring detection or a customer's report passed on by Customer support.
+  described: true
 - id: pt:permission/incident-response/record-incident-handling
   capability: pt:capability/incident-response
   kind: command
@@ -1554,8 +1554,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: 'Record how a product incident is being handled: diagnosis, fixes applied from approved runbooks, what came back from a referral, and that service is restored.'
+  described: true
 - id: pt:permission/incident-response/request-security-incident-handling
   capability: pt:capability/incident-response
   kind: command
@@ -1564,8 +1564,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Report a suspected security incident in the product, with the product's incident facts, to Business Support's Security operations & incident response.
+  described: true
 - id: pt:permission/incident-response/hand-over-incident-for-referral
   capability: pt:capability/incident-response
   kind: command
@@ -1574,8 +1574,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Pass a product incident that crosses teams or cannot wait for consensus to Consensus decisions & escalation so that it is referred to the Management Team; never an AI agent.
+  described: true
 - id: pt:permission/incident-response/read-incidents
   capability: pt:capability/incident-response
   kind: query
@@ -1584,8 +1584,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See the product's incidents, how they were handled and whether service is restored.
+  described: true
 - id: pt:permission/innovation-sharing/propose-innovation-write-up
   capability: pt:capability/innovation-sharing
   kind: command
@@ -1794,8 +1794,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a plan that fits a change the Management Team declared mandatory against the team's other work; the draft changes nothing until approved.
+  described: true
 - id: pt:permission/mandatory-change-planning/approve-plan
   capability: pt:capability/mandatory-change-planning
   kind: command
@@ -1804,8 +1804,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve, for the team, the plan for a mandatory change so it becomes the team's planned work; a person only.
+  described: true
 - id: pt:permission/mandatory-change-planning/propose-progress-report
   capability: pt:capability/mandatory-change-planning
   kind: command
@@ -1814,8 +1814,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft the team's report of progress toward a mandatory change's fixed date; nothing is sent until approved.
+  described: true
 - id: pt:permission/mandatory-change-planning/approve-progress-report
   capability: pt:capability/mandatory-change-planning
   kind: command
@@ -1824,8 +1824,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve the team's progress report on a mandatory change and send it back to the Management Team's Shared services management; a person only.
+  described: true
 - id: pt:permission/mandatory-change-planning/read-plan
   capability: pt:capability/mandatory-change-planning
   kind: query
@@ -1834,8 +1834,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See the team's plan for a mandatory change and the progress last reported.
+  described: true
 - id: pt:permission/market-and-competitor-analysis/propose-market-study
   capability: pt:capability/market-and-competitor-analysis
   kind: command
@@ -2454,8 +2454,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Prepare a post-incident review by assembling a handled incident's timeline and drafting findings for the people taking part.
+  described: true
 - id: pt:permission/post-incident-review/record-review-findings
   capability: pt:capability/post-incident-review
   kind: command
@@ -2464,8 +2464,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record the causes and committed fixes the people taking part in a post-incident review have agreed; never an AI agent.
+  described: true
 - id: pt:permission/post-incident-review/hand-over-committed-fixes
   capability: pt:capability/post-incident-review
   kind: command
@@ -2474,8 +2474,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Pass the fixes committed in a post-incident review to Product engineering, and lessons for the runbooks to On-call and operating procedures.
+  described: true
 - id: pt:permission/post-incident-review/read-reviews
   capability: pt:capability/post-incident-review
   kind: query
@@ -2484,8 +2484,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See the product's post-incident reviews, their agreed findings and the fixes committed.
+  described: true
 - id: pt:permission/price-setting/record-price-proposal
   capability: pt:capability/price-setting
   kind: command

@@ -52,10 +52,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/agenda-draft
+  terms:
+    en:
+    - Agenda draft
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/agreed-allocation-of-the-profit-share
   terms:
     en:
     - Agreed allocation (of the profit share)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/agreed-research-agenda
+  terms:
+    en:
+    - Agreed research agenda
   capabilities: []
   rules: []
   operations: []
@@ -173,6 +191,15 @@ entries:
   documents:
   - tech:contract/component-sourcing-build-or-buy-to-revenue-collection-billing-operations-standard-billing-service
   related: []
+- key: tech:term/binding-emergency-decision
+  terms:
+    en:
+    - Binding emergency decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/build-or-buy-outcome
   terms:
     en:
@@ -255,10 +282,28 @@ entries:
   documents:
   - tech:contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-tooling-for-a-mandatory-change
   related: []
+- key: tech:term/component-advisory
+  terms:
+    en:
+    - Component advisory
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/confirmation-of-budget-for-the-hire
   terms:
     en:
     - Confirmation of budget for the hire
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/corrected-release
+  terms:
+    en:
+    - Corrected release
   capabilities: []
   rules: []
   operations: []
@@ -300,6 +345,35 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/declared-emergency
+  terms:
+    en:
+    - Declared emergency
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/dependency-watch-finding
+  terms:
+    en:
+    - Dependency watch finding
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
+  related: []
+- key: tech:term/dependency-watch-tooling
+  terms:
+    en:
+    - Dependency watch tooling
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
+  related: []
 - key: tech:term/development-plan
   terms:
     en:
@@ -318,6 +392,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/drafted-upgrade-of-a-shipped-component
+  terms:
+    en:
+    - Drafted upgrade (of a shipped component)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/drafted-work-plan
   terms:
     en:
@@ -331,6 +414,24 @@ entries:
   terms:
     en:
     - Early view of generalization
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/effect-assessment
+  terms:
+    en:
+    - Effect assessment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/emergency-referral
+  terms:
+    en:
+    - Emergency referral
   capabilities: []
   rules: []
   operations: []
@@ -434,6 +535,15 @@ entries:
   terms:
     en:
     - Framework evaluation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/generator-update
+  terms:
+    en:
+    - Generator update
   capabilities: []
   rules: []
   operations: []
@@ -619,6 +729,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/mcp-specification
+  terms:
+    en:
+    - MCP specification
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/member-available-for-selection
   terms:
     en:
@@ -666,6 +785,15 @@ entries:
   operations: []
   documents:
   - tech:contract/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change
+  related: []
+- key: tech:term/migration-method
+  terms:
+    en:
+    - Migration method
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: tech:term/model-change-notice
   terms:
@@ -854,6 +982,15 @@ entries:
   terms:
     en:
     - Planned work
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/portability-need
+  terms:
+    en:
+    - Portability need
   capabilities: []
   rules: []
   operations: []
@@ -1246,6 +1383,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/specification-change-record
+  terms:
+    en:
+    - Specification change record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/staffing-need
   terms:
     en:
@@ -1269,6 +1415,15 @@ entries:
   terms:
     en:
     - Standing aside
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/stated-tooling-need
+  terms:
+    en:
+    - Stated tooling need
   capabilities: []
   rules: []
   operations: []
@@ -1445,6 +1600,15 @@ entries:
   terms:
     en:
     - Watch list
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/withdrawal-of-a-release
+  terms:
+    en:
+    - Withdrawal (of a release)
   capabilities: []
   rules: []
   operations: []

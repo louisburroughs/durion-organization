@@ -233,10 +233,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/work-coordinator
-- id: tech:access/component-advisory-and-withdrawal
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/component-advisory-handling
+  label: Handling a faulty shared component
+  description: Drafting, approving or declining, and issuing advisories for a faulty shared component, and withdrawing a faulty release.
+  described: true
   permissions:
   - tech:permission/component-advisory-and-withdrawal/propose-component-advisory
   - tech:permission/component-advisory-and-withdrawal/approve-component-advisory
@@ -247,6 +247,25 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/component-maintainer
+- id: tech:access/component-advisory-reading-by-other-teams
+  label: Checking advisories for a component a team embeds
+  description: 'Reading whether a shared component has an advisory, for a team that embeds it or for tracking a vulnerability. Open: no context-map row carries it.'
+  described: true
+  permissions:
+  - tech:permission/component-advisory-and-withdrawal/read-component-advisory
+  basis: cross-team-caller
+  roles:
+  - pt:role/product-engineer
+  - bss:role/security-incident-responder
+- id: tech:access/component-advisory-review
+  label: Reviewing the recommendation behind a faulty component
+  description: Reading the advisories for a component to review the sourcing recommendation behind it.
+  described: true
+  permissions:
+  - tech:permission/component-advisory-and-withdrawal/read-component-advisory
+  basis: contributes
+  roles:
+  - tech:role/sourcing-analyst
 - id: tech:access/component-intake-decision
   label: Decide component intake
   description: Prepare intake checks and accept or decline candidate components for the maintained reusable set.
@@ -342,15 +361,24 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/portability-method-steward
-- id: tech:access/dependency-watch-tooling
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/dependency-watch-in-own-pipeline
+  label: Watching what the product ships
+  description: Run the dependency watch in the team's own pipeline, receive its findings and have upgrades drafted for the team's own decision.
+  described: true
   permissions:
-  - tech:permission/dependency-watch-tooling/publish-watch-tooling
   - tech:permission/dependency-watch-tooling/check-shipped-components
   - tech:permission/dependency-watch-tooling/notify-component-finding
   - tech:permission/dependency-watch-tooling/propose-upgrade
+  basis: cross-team-caller
+  roles:
+  - pt:role/delivery-engineer
+  - pt:role/product-engineer
+- id: tech:access/dependency-watch-tooling-supply
+  label: Supplying dependency watch tooling
+  description: Make releases of the dependency watch tooling available to the Product Teams.
+  described: true
+  permissions:
+  - tech:permission/dependency-watch-tooling/publish-watch-tooling
   basis: owned_by
   roles:
   - tech:role/pipeline-tooling-engineer
@@ -365,15 +393,26 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/capability-assessor
-- id: tech:access/emergency-referral-and-response
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/emergency-binding-decision-response
+  label: Carrying out binding emergency decisions in the Technical Team
+  description: Track and record how the team carries out the Management Team's binding decisions in a declared emergency, with the team's work replanned.
+  described: true
+  permissions:
+  - tech:permission/emergency-referral-and-response/record-binding-decision-action
+  - tech:permission/emergency-referral-and-response/read-emergency-referral
+  - tech:permission/emergency-referral-and-response/propose-emergency-referral
+  basis: contributes
+  roles:
+  - tech:role/work-coordinator
+  - tech:role/consensus-facilitator
+- id: tech:access/emergency-referral
+  label: Referring an emergency for the Technical Team
+  description: Draft and make the team's emergency referrals to the Management Team and record what comes back.
+  described: true
   permissions:
   - tech:permission/emergency-referral-and-response/propose-emergency-referral
   - tech:permission/emergency-referral-and-response/hand-over-emergency-referral
   - tech:permission/emergency-referral-and-response/record-emergency-outcome
-  - tech:permission/emergency-referral-and-response/record-binding-decision-action
   - tech:permission/emergency-referral-and-response/read-emergency-referral
   basis: owned_by
   roles:
@@ -411,6 +450,16 @@ access_capabilities:
   roles:
   - tech:role/membership-coordinator
   - tech:role/talent-pathway-steward
+- id: tech:access/generator-update-approval
+  label: Approving generator updates
+  description: Approve or decline the generator updates proposed from MCP specification changes before they go to release.
+  described: true
+  permissions:
+  - tech:permission/mcp-specification-tracking/approve-generator-update
+  - tech:permission/mcp-specification-tracking/decline-generator-update
+  basis: owned_by
+  roles:
+  - tech:role/mcp-generator-maintainer
 - id: tech:access/give-early-view-of-generalization
   label: Give an early view of how general a received innovation could become
   description: Reading the innovations Product Teams have shared and recording a first judgement of how far each could be generalized, before any generalization work starts.
@@ -554,15 +603,23 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/talent-pathway-steward
-- id: tech:access/mcp-specification-tracking
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/mcp-specification-change-reading
+  label: Reading MCP specification changes for agent tooling
+  description: Check for and read MCP specification changes and their effect assessments, to judge their bearing on agent frameworks and model integration.
+  described: true
+  permissions:
+  - tech:permission/mcp-specification-tracking/check-mcp-specification
+  - tech:permission/mcp-specification-tracking/list-specification-changes
+  basis: contributes
+  roles:
+  - tech:role/agent-tooling-engineer
+- id: tech:access/mcp-specification-watching
+  label: Watching the MCP specification
+  description: Watch the MCP specification for changes, record them with their effect on the generators and propose generator updates, and see what has been recorded.
+  described: true
   permissions:
   - tech:permission/mcp-specification-tracking/check-mcp-specification
   - tech:permission/mcp-specification-tracking/propose-generator-update
-  - tech:permission/mcp-specification-tracking/approve-generator-update
-  - tech:permission/mcp-specification-tracking/decline-generator-update
   - tech:permission/mcp-specification-tracking/list-specification-changes
   basis: owned_by
   roles:
@@ -649,10 +706,31 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/talent-pathway-steward
-- id: tech:access/migration-method-development
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/migration-method-reading
+  label: Reading migration methods
+  description: Reading recorded migration methods to check ontology survival or to apply a method in a product.
+  described: true
+  permissions:
+  - tech:permission/migration-method-development/read-migration-method
+  basis: cross-team-caller
+  roles:
+  - tech:role/ontology-quality-toolsmith
+  - pt:role/product-engineer
+- id: tech:access/migration-method-research-contribution
+  label: Contributing experimental evidence to migration methods
+  description: Helping draft migration methods from experiments and recording what transfer experiments found.
+  described: true
+  permissions:
+  - tech:permission/migration-method-development/propose-migration-method
+  - tech:permission/migration-method-development/record-method-trial
+  - tech:permission/migration-method-development/read-migration-method
+  basis: contributes
+  roles:
+  - tech:role/technology-researcher
+- id: tech:access/migration-method-stewardship
+  label: Stewarding migration methods
+  description: Drafting, deciding and recording ways to move applications between technologies, and recording their trials.
+  described: true
   permissions:
   - tech:permission/migration-method-development/propose-migration-method
   - tech:permission/migration-method-development/record-migration-method
@@ -955,10 +1033,30 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/sourcing-analyst
-- id: tech:access/research-agenda-setting
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/research-agenda-consensus-recording
+  label: Recording the team's agreement on the research agenda
+  description: Recording that the Technical Team has reached consensus on the draft research agenda.
+  described: true
+  permissions:
+  - tech:permission/research-agenda-setting/record-agreed-research-agenda
+  basis: contributes
+  roles:
+  - tech:role/consensus-facilitator
+- id: tech:access/research-agenda-contributing
+  label: Contributing to the research agenda
+  description: Seeing the candidate topics and the agenda to put forward innovations worth generalizing and tooling needs from adopting teams.
+  described: true
+  permissions:
+  - tech:permission/research-agenda-setting/list-candidate-topics
+  - tech:permission/research-agenda-setting/read-research-agenda
+  basis: contributes
+  roles:
+  - tech:role/innovation-generalizer
+  - tech:role/innovation-disseminator
+- id: tech:access/research-agenda-drafting
+  label: Drafting the research agenda
+  description: Gathering candidate topics, choosing topics for the draft agenda, recording the team's agreement and passing agreed topics to experiments.
+  described: true
   permissions:
   - tech:permission/research-agenda-setting/list-candidate-topics
   - tech:permission/research-agenda-setting/propose-agenda-topic
@@ -968,6 +1066,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/technology-researcher
+- id: tech:access/research-agenda-reading-for-planning
+  label: Reading the research agenda for planning
+  description: Reading the agreed research agenda in order to plan the Technical Team's work.
+  described: true
+  permissions:
+  - tech:permission/research-agenda-setting/read-research-agenda
+  basis: contributes
+  roles:
+  - tech:role/work-coordinator
 - id: tech:access/research-partnership-coordination
   label: Coordinate research partnerships
   description: 'Keep the Technical Team''s working relationships with universities and the research community: record a partnership and its shared research question, what has passed between the partner and the team, and the shared results. Work for people only; it makes no contract and tells a partner nothing about a person.'

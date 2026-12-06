@@ -33,6 +33,15 @@ entries:
   documents:
   - pt:contract/sre-to-enterprise-risk-risk-from-own-ai-agents
   related: []
+- key: pt:term/affected-customers
+  terms:
+    en:
+    - Affected customers
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/agent-control-change
   terms:
     en:
@@ -198,6 +207,15 @@ entries:
   terms:
     en:
     - Billing setup
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/binding-emergency-decision
+  terms:
+    en:
+    - Binding emergency decision
   capabilities: []
   rules: []
   operations: []
@@ -397,6 +415,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/committed-fix
+  terms:
+    en:
+    - Committed fix
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/committed-r-d-fund
   terms:
     en:
@@ -529,6 +556,16 @@ entries:
   - pt:contract/sales-customer-contracts-to-customer-success-accounts-new-accounts
   - pt:contract/sales-customer-contracts-to-sre-service-levels-promised-to-each-customer
   related: []
+- key: pt:term/customer-data-loss-without-a-breach
+  terms:
+    en:
+    - Customer data loss without a breach
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/sre-to-enterprise-risk-report-of-actions-after-customer-data-loss
+  related: []
 - key: pt:term/customer-dispute
   terms:
     en:
@@ -551,6 +588,15 @@ entries:
   terms:
     en:
     - Customer findings
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/customer-incident-notice
+  terms:
+    en:
+    - Customer incident notice
   capabilities: []
   rules: []
   operations: []
@@ -584,7 +630,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - pt:contract/customer-support-to-sre-reported-incidents
   related: []
 - key: pt:term/data-rules-for-a-retirement
   terms:
@@ -826,6 +873,15 @@ entries:
   terms:
     en:
     - Embedded billing integration
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/emergency-referral
+  terms:
+    en:
+    - Emergency referral
   capabilities: []
   rules: []
   operations: []
@@ -1124,7 +1180,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
   related: []
 - key: pt:term/load-forecast
   terms:
@@ -1139,6 +1196,24 @@ entries:
   terms:
     en:
     - Long absence
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/mandatory-change-progress
+  terms:
+    en:
+    - Mandatory change progress
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/mandatory-cross-team-change
+  terms:
+    en:
+    - Mandatory cross-team change
   capabilities: []
   rules: []
   operations: []
@@ -1444,6 +1519,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/passing-on-for-referral
+  terms:
+    en:
+    - Passing on for referral
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/personal-stake
   terms:
     en:
@@ -1527,6 +1611,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/post-incident-review
+  terms:
+    en:
+    - Post-incident review
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/prepared-closure
   terms:
     en:
@@ -1604,6 +1697,15 @@ entries:
   terms:
     en:
     - Product health
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/product-incident
+  terms:
+    en:
+    - Product incident
   capabilities: []
   rules: []
   operations: []
@@ -2040,6 +2142,26 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/report-of-actions-taken
+  terms:
+    en:
+    - Report of actions taken
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/sre-to-enterprise-risk-report-of-actions-after-customer-data-loss
+  related: []
+- key: pt:term/reported-incident
+  terms:
+    en:
+    - Reported incident
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/customer-support-to-sre-reported-incidents
+  related: []
 - key: pt:term/research-material
   terms:
     en:
@@ -2319,7 +2441,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
   related: []
 - key: pt:term/shortfall-recovery
   terms:

@@ -7197,6 +7197,132 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["tech:catalog/contract/migration-method-development"]
+  - id: tech:term/emergency-referral
+    type: Concept
+    label: "Emergency referral"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/declared-emergency
+    type: Concept
+    label: "Declared emergency"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/binding-emergency-decision
+    type: Concept
+    label: "Binding emergency decision"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/component-advisory
+    type: Concept
+    label: "Component advisory"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/withdrawal-of-a-release
+    type: Concept
+    label: "Withdrawal (of a release)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/corrected-release
+    type: Concept
+    label: "Corrected release"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/dependency-watch-tooling
+    type: Concept
+    label: "Dependency watch tooling"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/dependency-watch-finding
+    type: Concept
+    label: "Dependency watch finding"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/drafted-upgrade-of-a-shipped-component
+    type: Concept
+    label: "Drafted upgrade (of a shipped component)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/mcp-specification
+    type: Concept
+    label: "MCP specification"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/specification-change-record
+    type: Concept
+    label: "Specification change record"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/effect-assessment
+    type: Concept
+    label: "Effect assessment"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/generator-update
+    type: Concept
+    label: "Generator update"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/agenda-draft
+    type: Concept
+    label: "Agenda draft"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/agreed-research-agenda
+    type: Concept
+    label: "Agreed research agenda"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/stated-tooling-need
+    type: Concept
+    label: "Stated tooling need"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/migration-method
+    type: Concept
+    label: "Migration method"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/portability-need
+    type: Concept
+    label: "Portability need"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -18443,3 +18569,125 @@ edges:
   - from: tech:capability/migration-method-development
     to: tech:contract/migration-method-development
     type: documented_by
+  - from: tech:capability/emergency-referral-and-response
+    to: mgmt:capability/emergency-declaration-and-coordination
+    type: triggers
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/emergency-referral-and-response.md guarantee 1; mgmt:catalog/contract/emergency-declaration-and-coordination precondition 1; context-map row"
+      note: "The Technical Team's referral makes the declaration contract's precondition 1 true (stage 1 to stage 2). Not requires: a declaration may rest on another team's referral."
+  - from: tech:capability/component-advisory-and-withdrawal
+    to: tech:capability/recommendation-and-adoption-register
+    type: requires
+    props:
+      basis: "tech:catalog/contract/recommendation-and-adoption-register, guarantee 3 and Outputs; tech:journey/component-fault-advisory, stage 2"
+      note: "The adopting teams an advisory is sent to come only from the register (precondition 3)."
+  - from: tech:capability/recommended-component-watch
+    to: tech:capability/component-advisory-and-withdrawal
+    type: precedes
+    props:
+      basis: "tech:catalog/contract/recommended-component-watch, Outputs ('for warning adopters'); bss journey-map stages"
+      note: "Order only: stage 1 before stage 3; a fault can also come from Vulnerability tracking, so not requires."
+  - from: tech:capability/component-advisory-and-withdrawal
+    to: bss:capability/vulnerability-tracking
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, Remediating a known vulnerability, stage 3"
+      note: "Same stage (3); no context-map row carries a confirmed fault between them."
+  - from: tech:capability/component-advisory-and-withdrawal
+    to: bss:capability/security-risk-assessment
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, stage 3"
+      note: "Same stage (3); whether the advisory waits for the rating is open."
+  - from: tech:capability/component-advisory-and-withdrawal
+    to: tech:capability/component-maintenance-and-release
+    type: triggers
+    props:
+      basis: "tech:catalog/contract/component-maintenance-and-release, Inputs ('That a corrected release is needed'); tech:catalog/capability/component-maintenance-and-release, Starts when"
+      note: "A decision to correct starts a corrected release there."
+  - from: tech:capability/component-advisory-and-withdrawal
+    to: pt:capability/live-product-maintenance
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, stages 3 and 4"
+      note: "Order only: stage 3 before stage 4; the team fixes its own product."
+  - from: tech:capability/dependency-watch-tooling
+    to: pt:capability/shipped-component-inventory
+    type: requires
+    props:
+      basis: "pt:catalog/policy/team-records-the-components-its-product-ships; tech:journey/component-inventory-and-dependency-watch stages 2 and 3"
+      note: "The watch matches only what the team's inventory lists (contract precondition 2)."
+  - from: tech:capability/dependency-watch-tooling
+    to: bss:capability/vulnerability-tracking
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (Remediating a known vulnerability, stage 1)"
+      note: "Same stage (1, Intake of the advisory); no row carries anything between them."
+  - from: tech:capability/dependency-watch-tooling
+    to: tech:capability/recommended-component-watch
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md stage 1; tech:catalog/capability/recommended-component-watch Exceptions"
+      note: "Same stage (1); one watches what a product ships, the other what the Technical Team recommended; no source orders them."
+  - from: tech:capability/dependency-watch-tooling
+    to: pt:capability/live-product-maintenance
+    type: precedes
+    props:
+      basis: "tech:catalog/contract/dependency-watch-tooling guarantees 3 and 4"
+      note: "Stage 1 before stage 4 here, and stage 3 before 4 in tech:journey/component-inventory-and-dependency-watch; not triggers, acting on a finding is the team's own decision."
+  - from: tech:contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
+    to: pt:term/shipped-component-inventory
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
+    to: pt:term/live-product-change
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
+    to: tech:term/dependency-watch-finding
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
+    to: tech:term/dependency-watch-tooling
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/mcp-specification-tracking
+    to: tech:capability/technology-scouting
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md; tech:catalog/contract/technology-scouting"
+      note: "Both in stage 1 of tech:journey/technology-scouting-to-experiment; no source shows either using the other's output."
+  - from: tech:capability/mcp-specification-tracking
+    to: tech:capability/model-provider-watch
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md"
+      note: "Both in stage 1, watching two different outside sources; no source shows either using the other's output."
+  - from: tech:capability/mcp-specification-tracking
+    to: tech:capability/research-agenda-setting
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md"
+      note: "Order only, stage 1 then stage 2; no context-map row carries a change from MCP tool generation to Technology research & experiments, so not requires or triggers."
+  - from: tech:capability/technology-scouting
+    to: tech:capability/research-agenda-setting
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md; tech:catalog/contract/research-agenda-setting precondition 1"
+      note: "Stage 1 then stage 2 of the journey; not requires, because a candidate topic can also be a received innovation or a stated tooling need."
+  - from: tech:capability/research-agenda-setting
+    to: tech:capability/vendor-and-licence-assessment
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md; tech:catalog/capability/technology-scouting open question 3"
+      note: "Stage 2 then stage 3; not requires, because no context-map row links Technology research & experiments to Component sourcing and whether assessment waits for the agenda's choice is open."
+  - from: tech:capability/research-agenda-setting
+    to: tech:capability/practical-experimentation
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md; tech:catalog/contract/practical-experimentation input 'The item to investigate'"
+      note: "Stage 2 then stages 5 and 6; the chosen topic is one source of the item to investigate, which can also come from a watch-list entry or a received innovation."

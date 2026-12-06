@@ -10295,6 +10295,160 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["bss:catalog/contract/out-of-hours-security-response"]
+  - id: bss:term/post-incident-review
+    type: Concept
+    label: "Post-incident review"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/post-incident-findings
+    type: Concept
+    label: "Post-incident findings"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/lessons-from-a-post-incident-review
+    type: Concept
+    label: "Lessons (from a post-incident review)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/escalation-criteria-security-incident
+    type: Concept
+    label: "Escalation criteria (security incident)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/business-data-owner
+    type: Concept
+    label: "Business data owner"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/data-steward-of-an-asset
+    type: Concept
+    label: "Data steward (of an asset)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/recorded-ownership
+    type: Concept
+    label: "Recorded ownership"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/vulnerability-or-threat-advisory
+    type: Concept
+    label: "Vulnerability or threat advisory"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/tracked-vulnerability
+    type: Concept
+    label: "Tracked vulnerability"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/owning-team
+    type: Concept
+    label: "Owning team"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/notice-of-what-needs-fixing
+    type: Concept
+    label: "Notice of what needs fixing"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/severity-rules
+    type: Concept
+    label: "Severity rules"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/marketing-training
+    type: Concept
+    label: "Marketing training"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/analytics-training
+    type: Concept
+    label: "Analytics training"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/training-request
+    type: Concept
+    label: "Training request"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/training-release-marketing-or-analytics
+    type: Concept
+    label: "Training release (marketing or analytics)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/training-delivered
+    type: Concept
+    label: "Training delivered"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/security-event
+    type: Concept
+    label: "Security event"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/security-alert
+    type: Concept
+    label: "Security alert"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/triage-outcome
+    type: Concept
+    label: "Triage outcome"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/monitoring-limits
+    type: Concept
+    label: "Monitoring limits"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/out-of-hours-security-response
+    type: Concept
+    label: "Out-of-hours security response"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
 
 edges:
   - from: bss:domain/service-management
@@ -26005,3 +26159,214 @@ edges:
   - from: bss:capability/out-of-hours-security-response
     to: bss:contract/out-of-hours-security-response
     type: documented_by
+  - from: bss:capability/security-incident-escalation
+    to: mgmt:capability/emergency-declaration-and-coordination
+    type: triggers
+    props:
+      basis: "Business Support context map, Management Team row 'Emergency referrals to the Management Team; its emergency declaration and coordination back'; mgmt:catalog/contract/emergency-declaration-and-coordination precondition 1"
+      note: "The referral makes the declaration contract's precondition 1 true (an incident has been referred); stage 1 to stage 2. Not requires: referrals also come from the Product Teams and the Technical Team."
+  - from: bss:capability/post-incident-review
+    to: pt:capability/post-incident-review
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md, Handling a security incident in the product, stage 7 'Joint post-incident review'; both at stage 7 of mgmt:journey/cross-team-emergency"
+      note: "A product security incident is reviewed jointly with the Product Team."
+  - from: bss:capability/consensus-decision-making
+    to: mgmt:capability/service-agreement-management
+    type: precedes
+    props:
+      basis: "bss:journey/service-change-or-retirement; mgmt:catalog/contract/service-agreement-management precondition 2"
+      note: "Stage 2 then stage 3; the agreement is changed only on a change Business Support decided by consensus."
+  - from: bss:capability/team-decision-log
+    to: mgmt:capability/service-agreement-management
+    type: precedes
+    props:
+      basis: "bss:journey/service-change-or-retirement; mgmt:catalog/contract/service-agreement-management precondition 2"
+      note: "Stage 2 then stage 3; the decision must be recorded before the agreement is changed."
+  - from: bss:capability/service-level-definition
+    to: mgmt:capability/service-agreement-management
+    type: requires
+    props:
+      basis: "bss:catalog/contract/service-level-definition; mgmt:catalog/contract/service-agreement-management"
+      note: "Service level definition's precondition 3 (an agreement in force for the service) and its guarantee 2 (levels in step with it) hold only because this capability produced the agreement."
+  - from: bss:capability/business-data-ownership-assignment
+    to: bss:capability/data-catalog-maintenance
+    type: requires
+    props:
+      basis: "bss:catalog/contract/business-data-ownership-assignment precondition 1; graph mode reason"
+      note: "An owner and steward are suggested and recorded only for an asset the catalog describes; owners are suggested 'from the catalog'."
+  - from: bss:capability/business-data-ownership-assignment
+    to: bss:capability/data-loss-recovery-support
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md stage 3; bss:catalog/contract/data-loss-recovery-support Inputs"
+      note: "Both at stage 3; Data loss recovery support takes recorded owners as a conditional input, not a precondition."
+  - from: bss:capability/vulnerability-tracking
+    to: tech:capability/recommended-component-watch
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, Remediating a known vulnerability"
+      note: "Both at stage 1, intake of the advisory; no row carries advisories between them."
+  - from: bss:capability/vulnerability-tracking
+    to: tech:capability/dependency-watch-tooling
+    type: parallel_with
+    props:
+      basis: "journey map"
+      note: "Both at stage 1; no row carries advisories or findings between them."
+  - from: bss:capability/vulnerability-tracking
+    to: pt:capability/shipped-component-inventory
+    type: parallel_with
+    props:
+      basis: "journey map; graph edge to pt:subdomain/product-engineering"
+      note: "Both at stage 2; tracking reads the record (graph edge) but no row carries it, so not requires."
+  - from: bss:capability/vulnerability-tracking
+    to: tech:capability/recommendation-and-adoption-register
+    type: parallel_with
+    props:
+      basis: "journey map; graph edge to tech:subdomain/reusable-frameworks-components"
+      note: "Both at stage 2; as above."
+  - from: bss:capability/vulnerability-tracking
+    to: bss:capability/security-risk-assessment
+    type: parallel_with
+    props:
+      basis: "journey map; graph contribution of bss:role/security-risk-architect"
+      note: "Both at stage 3; whether a notice waits for an approved rating is not recorded."
+  - from: bss:capability/vulnerability-tracking
+    to: tech:capability/component-advisory-and-withdrawal
+    type: parallel_with
+    props:
+      basis: "tech:catalog/contract/component-advisory-and-withdrawal, Related capabilities"
+      note: "Both at stage 3; mirrors the Technical Team's contract."
+  - from: bss:capability/vulnerability-tracking
+    to: pt:capability/live-product-maintenance
+    type: precedes
+    props:
+      basis: "journey map"
+      note: "Notice at stage 3 before the fix at stage 4; order only, as no row carries the notice."
+  - from: bss:capability/vulnerability-tracking
+    to: tech:capability/component-maintenance-and-release
+    type: precedes
+    props:
+      basis: "journey map"
+      note: "Notice at stage 3 before the fix of a shared component at stage 4; order only."
+  - from: bss:capability/vulnerability-tracking
+    to: bss:capability/security-incident-response
+    type: triggers
+    props:
+      basis: "journey map, stage 5 gap and 'Leads to'"
+      note: "An exploited vulnerability continues as a security incident."
+  - from: bss:capability/marketing-training-delivery
+    to: bss:capability/marketing-method-library
+    type: requires
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/marketing-training-delivery.md"
+      note: "Only methods the library approved and published are taught as shared methods (precondition 3; library contract guarantee 2)."
+  - from: bss:capability/service-request-intake
+    to: bss:capability/marketing-training-delivery
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (management-team-method-support)"
+      note: "Stage 1 before stage 3; no context-map row carries the request on, so not requires."
+  - from: bss:capability/market-and-competitor-research-methods
+    to: bss:capability/marketing-training-delivery
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (management-team-method-support)"
+      note: "Stage 2 before stage 3; order only."
+  - from: bss:capability/marketing-training-delivery
+    to: bss:capability/analytics-training-delivery
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (management-team-method-support)"
+      note: "Both at stage 3; no source orders them."
+  - from: bss:capability/marketing-training-delivery
+    to: mgmt:capability/corporate-communications
+    type: precedes
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/marketing-training-delivery.md, precondition 1"
+      note: "Stage 3 before stage 4; training is offered, never a condition, so not requires."
+  - from: bss:capability/marketing-training-delivery
+    to: mgmt:capability/corporate-brand-stewardship
+    type: precedes
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/marketing-training-delivery.md, precondition 1"
+      note: "Stage 3 before stage 4; same reason; the brand stays with the Management Team."
+  - from: bss:capability/analytics-training-delivery
+    to: bss:capability/analytics-method-library
+    type: requires
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/analytics-training-delivery.md"
+      note: "Only methods the library approved and published are taught as shared methods (precondition 3; library contract guarantee 2)."
+  - from: bss:capability/service-request-intake
+    to: bss:capability/analytics-training-delivery
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (management-team-method-support)"
+      note: "Stage 1 before stage 3; no context-map row carries the request on, so not requires."
+  - from: bss:capability/goal-and-measure-setting-methods
+    to: bss:capability/analytics-training-delivery
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (management-team-method-support)"
+      note: "Stage 2 before stage 3; order only; the training need not cover goal and measure setting."
+  - from: bss:capability/analytics-training-delivery
+    to: mgmt:capability/market-intelligence-gathering
+    type: precedes
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/analytics-training-delivery.md, precondition 1"
+      note: "Stage 3 before stage 4; training is offered, never a condition, so not requires."
+  - from: bss:capability/analytics-training-delivery
+    to: mgmt:capability/corporate-performance-measurement
+    type: precedes
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/analytics-training-delivery.md, precondition 1"
+      note: "Stage 3 before stage 4; same reason."
+  - from: bss:capability/marketing-method-library
+    to: mgmt:capability/corporate-brand-stewardship
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (Method support for the Management Team's own marketing and analysis); bss:catalog/contract/marketing-methods-training-to-brand-corporate-communications-marketing-methods-training (Permitted interactions)"
+      note: "Methods are selected or adapted at stage 2 and used at stage 4; not requires, because using a published method is never a condition."
+  - from: bss:contract/marketing-methods-training-to-brand-corporate-communications-marketing-methods-training
+    to: bss:term/shared-marketing-method
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/marketing-methods-training-to-brand-corporate-communications-marketing-methods-training
+    to: bss:term/marketing-training
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/marketing-methods-training-to-brand-corporate-communications-marketing-methods-training
+    to: bss:term/training-request
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/marketing-methods-training-to-brand-corporate-communications-marketing-methods-training
+    to: mgmt:term/corporate-brand
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/marketing-methods-training-to-brand-corporate-communications-marketing-methods-training
+    to: mgmt:term/corporate-communications
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:capability/security-monitoring
+    to: bss:capability/security-incident-response
+    type: triggers
+    props:
+      basis: "bss:catalog/capability/security-incident-response, Starts when ('A security alert is raised by monitoring'); bss:journey/security-incident-response trigger"
+      note: "A raised alert starts security incident response; stage 1 to stage 2."
+  - from: bss:capability/security-monitoring
+    to: bss:capability/out-of-hours-security-response
+    type: triggers
+    props:
+      basis: "graph description of bss:capability/out-of-hours-security-response ('receive a security alert'); scenario 'An alert outside working hours is received through Out-of-hours security response'"
+      note: "Outside working hours an alert is received through Out-of-hours security response."
+  - from: bss:capability/out-of-hours-security-response
+    to: bss:capability/security-incident-response
+    type: triggers
+    props:
+      basis: "graph description of bss:capability/out-of-hours-security-response ('start the incident response')"
+      note: "It exists to start the incident response; stage 1 to stage 2."

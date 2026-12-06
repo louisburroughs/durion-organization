@@ -156,6 +156,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/analytics-training
+  terms:
+    en:
+    - Analytics training
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/applicant-record
   terms:
     en:
@@ -274,6 +283,15 @@ entries:
   terms:
     en:
     - Business data asset
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/business-data-owner
+  terms:
+    en:
+    - Business data owner
   capabilities: []
   rules: []
   operations: []
@@ -714,6 +732,15 @@ entries:
   - bss:contract/contract-support-to-customer-success-accounts-customer-off-boarding-process
   - bss:contract/records-management-retention-to-customer-success-accounts-data-rules-for-customer-off-boarding
   related: []
+- key: bss:term/data-steward-of-an-asset
+  terms:
+    en:
+    - Data steward (of an asset)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/data-the-vendor-will-touch
   terms:
     en:
@@ -919,6 +946,15 @@ entries:
   operations: []
   documents:
   - bss:contract/consensus-facilitation-escalation-support-to-governance-escalation-steps-already-taken
+  related: []
+- key: bss:term/escalation-criteria-security-incident
+  terms:
+    en:
+    - Escalation criteria (security incident)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: bss:term/escalation-readiness-guidance
   terms:
@@ -1260,6 +1296,15 @@ entries:
   documents:
   - bss:contract/regulatory-compliance-advisory-to-privacy-data-protection-legal-requirements
   related: []
+- key: bss:term/lessons-from-a-post-incident-review
+  terms:
+    en:
+    - Lessons (from a post-incident review)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/licence-advice
   terms:
     en:
@@ -1324,6 +1369,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/marketing-training
+  terms:
+    en:
+    - Marketing training
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/marketing-methods-training-to-brand-corporate-communications-marketing-methods-training
+  related: []
 - key: bss:term/match-of-work-to-commitments
   terms:
     en:
@@ -1384,6 +1439,15 @@ entries:
   terms:
     en:
     - Modelled effect of a change
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/monitoring-limits
+  terms:
+    en:
+    - Monitoring limits
   capabilities: []
   rules: []
   operations: []
@@ -1457,6 +1521,15 @@ entries:
   - bss:operation/non-hire-record-disposal/dispose-non-hire-records
   documents:
   - bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
+  related: []
+- key: bss:term/notice-of-what-needs-fixing
+  terms:
+    en:
+    - Notice of what needs fixing
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: bss:term/notice-to-suspend-disposal
   terms:
@@ -1539,6 +1612,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/out-of-hours-security-response
+  terms:
+    en:
+    - Out-of-hours security response
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/outside-assessment-of-notice-duties
   terms:
     en:
@@ -1589,6 +1671,15 @@ entries:
   terms:
     en:
     - Outside training programme
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/owning-team
+  terms:
+    en:
+    - Owning team
   capabilities: []
   rules: []
   operations: []
@@ -1728,6 +1819,24 @@ entries:
   terms:
     en:
     - Position (on a contract term)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/post-incident-findings
+  terms:
+    en:
+    - Post-incident findings
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/post-incident-review
+  terms:
+    en:
+    - Post-incident review
   capabilities: []
   rules: []
   operations: []
@@ -1987,6 +2096,15 @@ entries:
   terms:
     en:
     - Record of a hand-over
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/recorded-ownership
+  terms:
+    en:
+    - Recorded ownership
   capabilities: []
   rules: []
   operations: []
@@ -2387,6 +2505,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/security-alert
+  terms:
+    en:
+    - Security alert
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/security-and-access-policies
   terms:
     en:
@@ -2396,6 +2523,15 @@ entries:
   operations: []
   documents:
   - bss:contract/security-policy-risk-to-product-engineering-security-policies
+  related: []
+- key: bss:term/security-event
+  terms:
+    en:
+    - Security event
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: bss:term/security-guidance
   terms:
@@ -2416,6 +2552,7 @@ entries:
   documents:
   - bss:contract/security-operations-incident-response-to-sre-incident-handling
   - mgmt:contract/enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination
+  - pt:contract/customer-support-to-sre-reported-incidents
   related: []
 - key: bss:term/security-risk-assessment
   terms:
@@ -2452,7 +2589,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/shared-services-management-to-service-catalog-service-levels-service-agreements
   related: []
 - key: bss:term/service-catalog
   terms:
@@ -2464,6 +2602,7 @@ entries:
   documents:
   - bss:contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog
   - bss:contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
+  - mgmt:contract/shared-services-management-to-service-catalog-service-levels-service-agreements
   related: []
 - key: bss:term/service-level
   terms:
@@ -2474,6 +2613,7 @@ entries:
   operations: []
   documents:
   - bss:contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog
+  - mgmt:contract/shared-services-management-to-service-catalog-service-levels-service-agreements
   - pt:contract/sales-customer-contracts-to-sre-service-levels-promised-to-each-customer
   related: []
 - key: bss:term/service-level-performance-report
@@ -2513,6 +2653,15 @@ entries:
   documents:
   - bss:contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports
   related: []
+- key: bss:term/severity-rules
+  terms:
+    en:
+    - Severity rules
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/shared-analytics-method
   terms:
     en:
@@ -2548,7 +2697,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/marketing-methods-training-to-brand-corporate-communications-marketing-methods-training
   related: []
 - key: bss:term/shared-secret
   terms:
@@ -2945,6 +3095,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/tracked-vulnerability
+  terms:
+    en:
+    - Tracked vulnerability
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/trade-compliance-advice
   terms:
     en:
@@ -2973,6 +3132,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/training-delivered
+  terms:
+    en:
+    - Training delivered
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/training-gap
   terms:
     en:
@@ -2990,6 +3158,25 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: bss:term/training-release-marketing-or-analytics
+  terms:
+    en:
+    - Training release (marketing or analytics)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/training-request
+  terms:
+    en:
+    - Training request
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/marketing-methods-training-to-brand-corporate-communications-marketing-methods-training
   related: []
 - key: bss:term/transaction-contracts
   terms:
@@ -3013,6 +3200,15 @@ entries:
   terms:
     en:
     - Translated at the edge
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/triage-outcome
+  terms:
+    en:
+    - Triage outcome
   capabilities: []
   rules: []
   operations: []
@@ -3243,6 +3439,15 @@ entries:
   terms:
     en:
     - View of expected demand
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/vulnerability-or-threat-advisory
+  terms:
+    en:
+    - Vulnerability or threat advisory
   capabilities: []
   rules: []
   operations: []

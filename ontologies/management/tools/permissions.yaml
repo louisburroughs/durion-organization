@@ -1044,8 +1044,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Prepare a scenario for an exercise of the corporation's continuity plan, drawn from the plan last approved; holds no exercise and changes no plan.
+  described: true
 - id: mgmt:permission/continuity-plan-exercising/record-findings
   capability: mgmt:capability/continuity-plan-exercising
   kind: command
@@ -1054,8 +1054,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record what an exercise of the corporate continuity plan, or a declared emergency, showed, and pass it to continuity planning and risk reporting; does not revise the plan or touch a team's own review.
+  described: true
 - id: mgmt:permission/continuity-plan-exercising/read-findings
   capability: mgmt:capability/continuity-plan-exercising
   kind: query
@@ -1064,8 +1064,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the recorded findings of continuity exercises and declared emergencies, for revising the plan or for risk reporting.
+  described: true
 - id: mgmt:permission/control-remediation-follow-up/record-control-shortfall
   capability: mgmt:capability/control-remediation-follow-up
   kind: command
@@ -1184,8 +1184,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft, with AI help, a change to the corporate logos, design system or style guide; nothing becomes current.
+  described: true
 - id: mgmt:permission/corporate-brand-stewardship/approve-brand-change
   capability: mgmt:capability/corporate-brand-stewardship
   kind: command
@@ -1194,8 +1194,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted change so that it can become the corporate brand.
+  described: true
 - id: mgmt:permission/corporate-brand-stewardship/decline-brand-change
   capability: mgmt:capability/corporate-brand-stewardship
   kind: command
@@ -1204,8 +1204,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decide that a drafted change to the corporate brand is not made, and record why.
+  described: true
 - id: mgmt:permission/corporate-brand-stewardship/publish-brand
   capability: mgmt:capability/corporate-brand-stewardship
   kind: command
@@ -1214,8 +1214,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Make an approved change the current corporate logos, design system or style guide.
+  described: true
 - id: mgmt:permission/corporate-brand-stewardship/read-corporate-brand
   capability: mgmt:capability/corporate-brand-stewardship
   kind: query
@@ -1224,8 +1224,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See the current corporate logos, design system and style guide.
+  described: true
 - id: mgmt:permission/corporate-capital-spending-planning/read-capital-spending-plan
   capability: mgmt:capability/corporate-capital-spending-planning
   kind: query
@@ -2344,8 +2344,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Assemble a handed-back chargeback's evidence and history, which may identify the cardholder, into a claim file and put the takeover to the Disputes and claims coordinator.
+  described: true
 - id: mgmt:permission/escalated-chargeback-takeover/approve-takeover
   capability: mgmt:capability/escalated-chargeback-takeover
   kind: command
@@ -2354,8 +2354,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Accept a handed-back chargeback as a legal claim of the corporation, so that it is handled from then on in Disputes & claims.
+  described: true
 - id: mgmt:permission/escalated-chargeback-takeover/decline-takeover
   capability: mgmt:capability/escalated-chargeback-takeover
   kind: command
@@ -2364,8 +2364,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a prepared chargeback claim file, with the reason, so that it does not stand.
+  described: true
 - id: mgmt:permission/escalated-chargeback-takeover/read-taken-over-claim
   capability: mgmt:capability/escalated-chargeback-takeover
   kind: query
@@ -2374,8 +2374,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read a chargeback taken over as a claim, with its evidence and history, which may identify the cardholder.
+  described: true
 - id: mgmt:permission/escalated-deadlock-resolution/read-escalated-decision
   capability: mgmt:capability/escalated-deadlock-resolution
   kind: query
@@ -3514,8 +3514,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a journalist's request for comment, including the journalist's contact details, and route it to an answer or to the Product Team for a product brand.
+  described: true
 - id: mgmt:permission/media-relations/propose-answer
   capability: mgmt:capability/media-relations
   kind: command
@@ -3524,8 +3524,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Prepare, with AI help, a draft answer to a journalist and a briefing for the spokesperson; nothing reaches the journalist.
+  described: true
 - id: mgmt:permission/media-relations/publish-answer
   capability: mgmt:capability/media-relations
   kind: command
@@ -3534,8 +3534,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Give a journalist, as a person speaking for the corporation, an answer that has passed the disclosure gate, and record what was said.
+  described: true
 - id: mgmt:permission/media-relations/decline-enquiry
   capability: mgmt:capability/media-relations
   kind: command
@@ -3544,8 +3544,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decide and record that the corporation will not comment on a journalist's enquiry.
+  described: true
 - id: mgmt:permission/media-relations/list-enquiries
   capability: mgmt:capability/media-relations
   kind: query
@@ -3554,8 +3554,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the media enquiries received, their outcomes and what the press was told, including journalists' contact details.
+  described: true
 - id: mgmt:permission/member-departure-handover/propose-handover-inventory
   capability: mgmt:capability/member-departure-handover
   kind: command
@@ -4324,8 +4324,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets a person see a card chargeback or payment dispute, its evidence and its outcome, including the customer's payment details.
+  described: true
 - id: mgmt:permission/payment-dispute-handling/record-payment-dispute
   capability: mgmt:capability/payment-dispute-handling
   kind: command
@@ -4334,8 +4334,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets an AI agent or a person record a chargeback the billing provider reports, including the customer's payment details.
+  described: true
 - id: mgmt:permission/payment-dispute-handling/request-chargeback-evidence
   capability: mgmt:capability/payment-dispute-handling
   kind: command
@@ -4344,8 +4344,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets an AI agent or a person ask a Product Team for the facts of a customer's account and service needed to answer a chargeback.
+  described: true
 - id: mgmt:permission/payment-dispute-handling/issue-chargeback-response
   capability: mgmt:capability/payment-dispute-handling
   kind: command
@@ -4354,8 +4354,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets an AI agent or a person send a chargeback response, with customer evidence, to the billing provider.
+  described: true
 - id: mgmt:permission/payment-dispute-handling/record-chargeback-outcome
   capability: mgmt:capability/payment-dispute-handling
   kind: command
@@ -4364,8 +4364,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets an AI agent or a person record whether a chargeback was won or accepted and pass the reversed revenue and costs to the books.
+  described: true
 - id: mgmt:permission/payment-dispute-handling/hand-over-handed-back-chargeback
   capability: mgmt:capability/payment-dispute-handling
   kind: command
@@ -4374,8 +4374,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets an AI agent or a person hand a chargeback the billing provider has handed back, with its customer evidence, to Disputes & claims.
+  described: true
 - id: mgmt:permission/payment-run-planning/read-payment-run
   capability: mgmt:capability/payment-run-planning
   kind: query
@@ -5074,8 +5074,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a working standard from a regulatory requirement Compliance handed to Standards, or a finding that existing standards already meet it; the draft has no effect until the Standards steward approves it.
+  described: true
 - id: mgmt:permission/regulatory-requirements-translation/approve-working-standard
   capability: mgmt:capability/regulatory-requirements-translation
   kind: command
@@ -5084,8 +5084,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted working standard so it passes to publication, or approve a finding that existing standards already meet a requirement; a person only, never an AI agent.
+  described: true
 - id: mgmt:permission/regulatory-requirements-translation/check-requirement-coverage
   capability: mgmt:capability/regulatory-requirements-translation
   kind: query
@@ -5094,8 +5094,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See which approved standards meet a given regulatory requirement; shows no unapproved draft.
+  described: true
 - id: mgmt:permission/renewal-and-licence-tracking/check-licence-availability
   capability: mgmt:capability/renewal-and-licence-tracking
   kind: query
@@ -5534,8 +5534,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft a changed or withdrawn service agreement for a Business Support service from a change Business Support has decided; a draft is never the agreement in force.
+  described: true
 - id: mgmt:permission/service-agreement-management/record-agreed-change
   capability: mgmt:capability/service-agreement-management
   kind: command
@@ -5544,8 +5544,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a changed or withdrawn service agreement that both sides have agreed, making it the agreement in force and passing it to Business Support's Service catalog & service levels.
+  described: true
 - id: mgmt:permission/service-agreement-management/read-agreement-in-force
   capability: mgmt:capability/service-agreement-management
   kind: query
@@ -5554,8 +5554,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See the service agreement currently in force for a Business Support service, or that it has been withdrawn.
+  described: true
 - id: mgmt:permission/shared-vendor-contract-ownership/record-shared-vendor-contract
   capability: mgmt:capability/shared-vendor-contract-ownership
   kind: command
@@ -6234,8 +6234,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: 'Lets a person see the corporation''s decided tax plan: which tax obligations it plans to meet and the tax payments it expects.'
+  described: true
 - id: mgmt:permission/tax-planning/hand-over-planning-request
   capability: mgmt:capability/tax-planning
   kind: command
@@ -6244,8 +6244,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets a person send a request for tax planning advice, with the published tax rules and the places concerned, to the outside tax adviser.
+  described: true
 - id: mgmt:permission/tax-planning/record-adviser-advice
   capability: mgmt:capability/tax-planning
   kind: command
@@ -6254,8 +6254,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets a person record the advice the outside tax adviser hands back.
+  described: true
 - id: mgmt:permission/tax-planning/record-tax-plan
   capability: mgmt:capability/tax-planning
   kind: command
@@ -6264,8 +6264,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Financial controller record the tax plan they have decided.
+  described: true
 - id: mgmt:permission/tax-planning/hand-over-expected-tax-payments
   capability: mgmt:capability/tax-planning
   kind: command
@@ -6274,8 +6274,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets a person pass the expected tax payments of a decided plan to Capital planning for the cash plan; it pays nothing.
+  described: true
 - id: mgmt:permission/tax-return-preparation/hand-over-return-instruction
   capability: mgmt:capability/tax-return-preparation
   kind: command

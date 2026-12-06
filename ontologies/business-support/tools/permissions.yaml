@@ -194,8 +194,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft or revise analytics training on the shared methods and reporting standards and put it forward for the trainer's approval; nothing reaches a team until approved.
+  described: true
 - id: bss:permission/analytics-training-delivery/approve-training-release
   capability: bss:capability/analytics-training-delivery
   kind: command
@@ -204,8 +204,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve or decline a proposed analytics training release so that teams can take it; held by a person, never an AI agent.
+  described: true
 - id: bss:permission/analytics-training-delivery/read-approved-training
   capability: bss:capability/analytics-training-delivery
   kind: query
@@ -214,8 +214,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Take or look up approved analytics training; open to any team member who produces analysis for a Product Team or the Management Team.
+  described: true
 - id: bss:permission/analytics-training-delivery/record-training-delivered
   capability: bss:capability/analytics-training-delivery
   kind: command
@@ -224,8 +224,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that approved analytics training was delivered to the team that asked for it, and pass method feedback to the methods steward; records nothing about an individual.
+  described: true
 - id: bss:permission/applicant-record-keeping/record-screening-step
   capability: bss:capability/applicant-record-keeping
   kind: command
@@ -424,8 +424,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Data steward, with an AI agent in a session they drive, suggest from the data catalog an owner and a steward for a business data asset; a suggestion names nobody.
+  described: true
 - id: bss:permission/business-data-ownership-assignment/record-ownership
   capability: bss:capability/business-data-ownership-assignment
   kind: command
@@ -434,8 +434,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Data steward record the owner and steward of a business data asset once the people concerned have agreed the owner's accountability.
+  described: true
 - id: bss:permission/business-data-ownership-assignment/read-ownership
   capability: bss:capability/business-data-ownership-assignment
   kind: query
@@ -444,8 +444,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Data steward read the owner and steward recorded for the assets involved in a customer data loss, or learn that none is recorded.
+  described: true
 - id: bss:permission/compliant-path-design/hand-over-path-question
   capability: bss:capability/compliant-path-design
   kind: command
@@ -1954,8 +1954,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft or revise marketing training, or adapt an outside programme, and put it forward for the trainer's approval; nothing reaches a team until approved.
+  described: true
 - id: bss:permission/marketing-training-delivery/approve-training-release
   capability: bss:capability/marketing-training-delivery
   kind: command
@@ -1964,8 +1964,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve or decline a proposed marketing training release so that teams can take it; held by a person, never an AI agent.
+  described: true
 - id: bss:permission/marketing-training-delivery/read-approved-training
   capability: bss:capability/marketing-training-delivery
   kind: query
@@ -1974,8 +1974,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Take or look up approved marketing training; open to any team member who markets for a Product Team or the Management Team.
+  described: true
 - id: bss:permission/marketing-training-delivery/record-training-delivered
   capability: bss:capability/marketing-training-delivery
   kind: command
@@ -1984,8 +1984,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that approved marketing training was delivered to the team that asked for it, and pass method feedback to the methods steward; records nothing about an individual.
+  described: true
 - id: bss:permission/mediation-suitability-screening/record-kind-of-matter
   capability: bss:capability/mediation-suitability-screening
   kind: command
@@ -2304,8 +2304,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Triage a security alert or report received outside working hours and find the reachable responder; starts nothing.
+  described: true
 - id: bss:permission/out-of-hours-security-response/notify-out-of-hours-responder
   capability: bss:capability/out-of-hours-security-response
   kind: event
@@ -2314,8 +2314,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Page the reachable Security incident responder about an alert or report outside working hours.
+  described: true
 - id: bss:permission/out-of-hours-security-response/record-out-of-hours-response-start
   capability: bss:capability/out-of-hours-security-response
   kind: command
@@ -2324,8 +2324,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Start the incident response outside working hours as the reachable Security incident responder, and bring in the Product Team for its product.
+  described: true
 - id: bss:permission/outside-counsel-engagement/hand-over-counsel-brief
   capability: bss:capability/outside-counsel-engagement
   kind: command
@@ -2404,8 +2404,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft the timeline, findings and lessons of a recovered security incident for the Security incident responder to approve.
+  described: true
 - id: bss:permission/post-incident-review/approve-post-incident-findings
   capability: bss:capability/post-incident-review
   kind: command
@@ -2414,8 +2414,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve or decline the findings and lessons of a security post-incident review, with the affected team; a person only.
+  described: true
 - id: bss:permission/post-incident-review/hand-over-post-incident-lessons
   capability: bss:capability/post-incident-review
   kind: command
@@ -2424,8 +2424,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Pass approved lessons to Security policy & risk and, as advice, to the affected team; changes no policy and imposes nothing on a team.
+  described: true
 - id: bss:permission/post-incident-review/read-post-incident-review
   capability: bss:capability/post-incident-review
   kind: query
@@ -2434,8 +2434,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the approved findings and lessons of a security post-incident review; may include facts about people or accounts involved.
+  described: true
 - id: bss:permission/preliminary-candidate-screening/propose-screening-result
   capability: bss:capability/preliminary-candidate-screening
   kind: command
@@ -3414,8 +3414,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See security incidents that may need referring to the Management Team as an emergency, so a person can judge them; refers nothing.
+  described: true
 - id: bss:permission/security-incident-escalation/record-emergency-referral
   capability: bss:capability/security-incident-escalation
   kind: command
@@ -3424,8 +3424,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Refer a security incident that crosses teams or cannot wait for consensus to the Management Team's Enterprise risk, as the Security incident responder.
+  described: true
 - id: bss:permission/security-incident-escalation/record-emergency-coordination
   capability: bss:capability/security-incident-escalation
   kind: command
@@ -3434,8 +3434,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the Management Team's decision on a referral and the binding decisions that bind Business Support during a declared emergency.
+  described: true
 - id: bss:permission/security-incident-escalation/read-emergency-referral
   capability: bss:capability/security-incident-escalation
   kind: query
@@ -3444,8 +3444,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read an emergency referral and what came back on it; may include facts about people affected by the incident.
+  described: true
 - id: bss:permission/security-incident-response/record-security-incident
   capability: bss:capability/security-incident-response
   kind: command
@@ -3494,8 +3494,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Triage security events from Durion's systems and accounts and raise an alert when one needs action; may handle account activity tied to people.
+  described: true
 - id: bss:permission/security-monitoring/notify-security-alert
   capability: bss:capability/security-monitoring
   kind: event
@@ -3504,8 +3504,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Send a raised security alert to the Security incident responder, or out of hours to the out-of-hours route.
+  described: true
 - id: bss:permission/security-monitoring/list-triage-outcomes
   capability: bss:capability/security-monitoring
   kind: query
@@ -3514,8 +3514,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Review which security events were triaged and whether each raised an alert, to check triage and tune limits.
+  described: true
 - id: bss:permission/security-policy-and-standards/propose-security-policy
   capability: bss:capability/security-policy-and-standards
   kind: command
@@ -4774,8 +4774,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets an AI agent, unattended, take in a published vulnerability or threat advisory and start tracking it; the Security incident responder reviews afterwards.
+  described: true
 - id: bss:permission/vulnerability-tracking/check-affected
   capability: bss:capability/vulnerability-tracking
   kind: query
@@ -4784,8 +4784,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the Security incident responder, the Security risk architect or an unattended agent match a tracked vulnerability against the records of what products ship and what the Technical Team recommended.
+  described: true
 - id: bss:permission/vulnerability-tracking/issue-fix-notice
   capability: bss:capability/vulnerability-tracking
   kind: command
@@ -4794,8 +4794,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets an AI agent, unattended within set severity rules, tell an owning team which vulnerability affects its product or component and what needs fixing; the Security incident responder reviews afterwards.
+  described: true
 - id: bss:permission/vulnerability-tracking/record-closure
   capability: bss:capability/vulnerability-tracking
   kind: command
@@ -4804,8 +4804,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets an AI agent, unattended, record an affected product or system as fixed, mitigated or accepted as a risk and close the tracking once all are dealt with; reviewed afterwards.
+  described: true
 - id: bss:permission/vulnerability-tracking/hand-over-exploited
   capability: bss:capability/vulnerability-tracking
   kind: command
@@ -4814,8 +4814,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets an AI agent, unattended, pass a vulnerability found to have been exploited to Security incident response; reviewed afterwards.
+  described: true
 - id: bss:permission/vulnerability-tracking/read-vulnerability
   capability: bss:capability/vulnerability-tracking
   kind: query
@@ -4824,8 +4824,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the Security incident responder, the Security risk architect or an unattended agent read the state of a tracked vulnerability.
+  described: true
 - id: bss:permission/work-to-commitment-matching/list-unmatched-work
   capability: bss:capability/work-to-commitment-matching
   kind: query

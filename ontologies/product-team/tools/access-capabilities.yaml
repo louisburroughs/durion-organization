@@ -570,10 +570,22 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/account-executive
+- id: pt:access/customer-data-loss-coordination
+  label: Coordinating and reporting a loss of customer data
+  description: Record the loss, prepare the drafts and send the accepted report; does not include accepting the findings.
+  described: true
+  permissions:
+  - pt:permission/customer-data-loss-handling/record-data-loss
+  - pt:permission/customer-data-loss-handling/propose-data-loss-findings
+  - pt:permission/customer-data-loss-handling/issue-data-loss-report
+  - pt:permission/customer-data-loss-handling/read-data-losses
+  basis: contributes
+  roles:
+  - pt:role/incident-coordinator
 - id: pt:access/customer-data-loss-handling
-  label: TODO
-  description: TODO
-  described: false
+  label: Handling a loss of customer data
+  description: Record a loss of customer data without a breach, establish what it affected with Business Support's help, accept or decline the findings, and send the report of actions taken to Enterprise risk.
+  described: true
   permissions:
   - pt:permission/customer-data-loss-handling/record-data-loss
   - pt:permission/customer-data-loss-handling/propose-data-loss-findings
@@ -584,6 +596,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/site-reliability-engineer
+- id: pt:access/customer-data-loss-reading
+  label: Following a loss of customer data for restoration
+  description: See what a loss affected so the data can be restored from backup; changes nothing.
+  described: true
+  permissions:
+  - pt:permission/customer-data-loss-handling/read-data-losses
+  basis: contributes
+  roles:
+  - pt:role/delivery-engineer
 - id: pt:access/customer-discovery-research-conduct
   label: Carry out customer discovery research
   description: Frame a research question, record what research with customers found, and read the findings. Involves research material that is personal data.
@@ -864,18 +885,47 @@ access_capabilities:
   - pt:role/catalog-steward
   - pt:role/practitioner-researcher
   - pt:role/venture-proposer
-- id: pt:access/emergency-referral-and-response
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/emergency-answer-recording
+  label: Record the Management Team's answer and binding decisions
+  description: Keep the team's record of whether its referral was declared and of the binding decisions received, as decisions received and not as the team's own.
+  described: true
+  permissions:
+  - pt:permission/emergency-referral-and-response/record-management-answer
+  - pt:permission/emergency-referral-and-response/read-referral
+  basis: contributes
+  roles:
+  - pt:role/consensus-facilitator
+  - pt:role/team-governance-liaison
+- id: pt:access/emergency-binding-decision-planning
+  label: See binding emergency decisions for work planning
+  description: Read the binding decisions the team has received so they can be fitted into the team's planned work.
+  described: true
+  permissions:
+  - pt:permission/emergency-referral-and-response/read-referral
+  basis: contributes
+  roles:
+  - pt:role/work-coordinator
+- id: pt:access/emergency-referral
+  label: Refer an emergency for the team
+  description: Draft and make the team's referral to the Management Team of a situation that crosses teams or cannot wait for consensus, and follow where it stands.
+  described: true
   permissions:
   - pt:permission/emergency-referral-and-response/propose-referral
   - pt:permission/emergency-referral-and-response/hand-over-referral
-  - pt:permission/emergency-referral-and-response/record-management-answer
   - pt:permission/emergency-referral-and-response/read-referral
   basis: owned_by
   roles:
   - pt:role/team-governance-liaison
+- id: pt:access/emergency-referral-drafting
+  label: Flag and draft an emergency referral from an incident
+  description: While coordinating a product incident, draft a referral for the team to judge and see where it stands.
+  described: true
+  permissions:
+  - pt:permission/emergency-referral-and-response/propose-referral
+  - pt:permission/emergency-referral-and-response/read-referral
+  basis: contributes
+  roles:
+  - pt:role/incident-coordinator
 - id: pt:access/facilitating-tmlu-review-decisions
   label: Facilitating the team's review decisions
   description: Sees that a review was held and which result it had, and asks Business Support for facilitation of a review; sees no content of a TMLU.
@@ -964,10 +1014,56 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/roadmap-steward
-- id: pt:access/incident-intake-and-reporting
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/incident-coordination
+  label: Coordinating a product incident
+  description: 'Run a live product incident from opening to resolution: record it, record its handling, bring in security operations, and pass it on for referral when it crosses teams or cannot wait for consensus.'
+  described: true
+  permissions:
+  - pt:permission/incident-response/record-incident
+  - pt:permission/incident-response/record-incident-handling
+  - pt:permission/incident-response/request-security-incident-handling
+  - pt:permission/incident-response/hand-over-incident-for-referral
+  - pt:permission/incident-response/read-incidents
+  basis: owned_by
+  roles:
+  - pt:role/incident-coordinator
+- id: pt:access/incident-customer-notice-contribution
+  label: Contributing to customer notices during an incident
+  description: Draft notices for affected customers and see which reports and notices went out, without confirming incidents or sending notices.
+  described: true
+  permissions:
+  - pt:permission/incident-intake-and-reporting/propose-customer-incident-notice
+  - pt:permission/incident-intake-and-reporting/list-reported-incidents
+  basis: contributes
+  roles:
+  - pt:role/customer-success-partner
+  - pt:role/incident-coordinator
+- id: pt:access/incident-diagnosis-and-resolution
+  label: Diagnosing and resolving a product incident
+  description: Open an incident, diagnose and fix it, record the handling and report a suspected security incident; does not include passing an incident on for referral.
+  described: true
+  permissions:
+  - pt:permission/incident-response/record-incident
+  - pt:permission/incident-response/record-incident-handling
+  - pt:permission/incident-response/request-security-incident-handling
+  - pt:permission/incident-response/read-incidents
+  basis: contributes
+  roles:
+  - pt:role/site-reliability-engineer
+- id: pt:access/incident-fix-contribution
+  label: Contributing fixes during an incident
+  description: Record code fixes made during an incident and see the incident's state.
+  described: true
+  permissions:
+  - pt:permission/incident-response/record-incident-handling
+  - pt:permission/incident-response/read-incidents
+  basis: contributes
+  roles:
+  - pt:role/product-engineer
+- id: pt:access/incident-intake-and-customer-notices
+  label: Taking incident reports and telling affected customers
+  description: Recognize and confirm incidents customers report, pass them to SRE, and draft, approve and send notices to affected customers, including the approved message in a declared emergency.
+  described: true
   permissions:
   - pt:permission/incident-intake-and-reporting/propose-incident-report
   - pt:permission/incident-intake-and-reporting/approve-incident-report
@@ -978,19 +1074,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/support-specialist
-- id: pt:access/incident-response
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/incident-status-reading
+  label: Following a product incident for customers
+  description: See an incident's state so customers can be kept informed; changes nothing.
+  described: true
   permissions:
-  - pt:permission/incident-response/record-incident
-  - pt:permission/incident-response/record-incident-handling
-  - pt:permission/incident-response/request-security-incident-handling
-  - pt:permission/incident-response/hand-over-incident-for-referral
   - pt:permission/incident-response/read-incidents
-  basis: owned_by
+  basis: contributes
   roles:
-  - pt:role/incident-coordinator
+  - pt:role/support-specialist
 - id: pt:access/innovation-sharing-with-the-technical-team
   label: Sharing the team's innovations with the Technical Team
   description: Drafting the write-up of an innovation the team discovered, deciding whether it is handed to the Technical Team, and seeing what has been shared.
@@ -1124,9 +1216,9 @@ access_capabilities:
   roles:
   - pt:role/tmlu-steward
 - id: pt:access/mandatory-change-planning
-  label: TODO
-  description: TODO
-  described: false
+  label: Plan a mandatory change and report its progress
+  description: Fit a change the Management Team declared mandatory into the team's work, approve the plan for the team, and approve the progress reports that go back to the Management Team.
+  described: true
   permissions:
   - pt:permission/mandatory-change-planning/propose-plan
   - pt:permission/mandatory-change-planning/approve-plan
@@ -1136,6 +1228,25 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/work-coordinator
+- id: pt:access/mandatory-change-progress-routing
+  label: Route a mandatory change's progress to the Management Team
+  description: Follow the team's plan for a mandatory change and send the approved progress back to Shared services management.
+  described: true
+  permissions:
+  - pt:permission/mandatory-change-planning/approve-progress-report
+  - pt:permission/mandatory-change-planning/read-plan
+  basis: contributes
+  roles:
+  - pt:role/team-governance-liaison
+- id: pt:access/mandatory-change-trade-off-view
+  label: See a mandatory change's plan for a trade-off decision
+  description: Read the plan for a mandatory change so the team can decide the trade-offs against other planned work.
+  described: true
+  permissions:
+  - pt:permission/mandatory-change-planning/read-plan
+  basis: contributes
+  roles:
+  - pt:role/consensus-facilitator
 - id: pt:access/market-study-preparation-and-check
   label: Prepare and check market studies
   description: Preparing a study of the product's market and competitors, checking it and approving or declining it before it informs positioning and pricing.
@@ -1393,10 +1504,21 @@ access_capabilities:
   roles:
   - pt:role/account-executive
   - pt:role/team-finance-steward
-- id: pt:access/post-incident-review
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/post-incident-review-contribution
+  label: Taking part in a post-incident review
+  description: Prepare the timeline and draft findings, pass on committed fixes and lessons for the runbooks, and read past reviews.
+  described: true
+  permissions:
+  - pt:permission/post-incident-review/propose-review-findings
+  - pt:permission/post-incident-review/hand-over-committed-fixes
+  - pt:permission/post-incident-review/read-reviews
+  basis: contributes
+  roles:
+  - pt:role/site-reliability-engineer
+- id: pt:access/post-incident-review-leading
+  label: Leading a post-incident review
+  description: Prepare a blameless review, record the causes and fixes the people taking part agree, and pass the committed fixes on.
+  described: true
   permissions:
   - pt:permission/post-incident-review/propose-review-findings
   - pt:permission/post-incident-review/record-review-findings
@@ -1405,6 +1527,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/incident-coordinator
+- id: pt:access/post-incident-review-reading
+  label: Reading post-incident reviews
+  description: See the agreed findings and committed fixes from past reviews, to build the fixes.
+  described: true
+  permissions:
+  - pt:permission/post-incident-review/read-reviews
+  basis: contributes
+  roles:
+  - pt:role/product-engineer
 - id: pt:access/preparing-tmlu-review-evidence
   label: Preparing evidence for a TMLU review
   description: Sets delivered work against a member's commitments for the people who review, and sees whether a review is open or held.

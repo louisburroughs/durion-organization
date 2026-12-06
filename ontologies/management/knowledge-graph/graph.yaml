@@ -13385,6 +13385,153 @@ nodes:
       kind: contract
       contract_kind: cross-domain
     sources: ["mgmt:catalog/contract/shared-services-management-to-service-catalog-service-levels-service-agreements"]
+  - id: mgmt:term/continuity-exercise
+    type: Concept
+    label: "Continuity exercise"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/exercise-findings
+    type: Concept
+    label: "Exercise findings"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/service-agreement
+    type: Concept
+    label: "Service agreement"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/service-agreement-in-force
+    type: Concept
+    label: "Service agreement in force"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/decided-service-change
+    type: Concept
+    label: "Decided service change"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/card-chargeback
+    type: Concept
+    label: "Card chargeback"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/hand-back-by-the-billing-provider
+    type: Concept
+    label: "Hand-back (by the billing provider)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/payment-dispute
+    type: Concept
+    label: "Payment dispute"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/handed-back-chargeback
+    type: Concept
+    label: "Handed-back chargeback"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/chargeback-claim-file
+    type: Concept
+    label: "Chargeback claim file"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/corporate-brand
+    type: Concept
+    label: "Corporate brand"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/corporate-communications
+    type: Concept
+    label: "Corporate communications"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/brand-change
+    type: Concept
+    label: "Brand change"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/working-standard
+    type: Concept
+    label: "Working standard"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/regulatory-requirements
+    type: Concept
+    label: "Regulatory requirements"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/coverage-finding-regulatory-requirement
+    type: Concept
+    label: "Coverage finding (regulatory requirement)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/media-enquiry
+    type: Concept
+    label: "Media enquiry"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/spokesperson
+    type: Concept
+    label: "Spokesperson"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/enquiry-record
+    type: Concept
+    label: "Enquiry record"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/tax-plan
+    type: Concept
+    label: "Tax plan"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/outside-tax-adviser
+    type: Concept
+    label: "Outside tax adviser"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -34424,3 +34571,169 @@ edges:
   - from: mgmt:subdomain/enterprise-risk
     to: pt:contract/sre-to-enterprise-risk-report-of-actions-after-customer-data-loss
     type: documented_by
+  - from: mgmt:capability/emergency-declaration-and-coordination
+    to: bss:capability/post-incident-review
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Declaring and coordinating an emergency, stages 6 and 7"
+      note: "Closure (stage 6) before review (stage 7); mere order, because closure is undefined and the review rests on the incident's recovery."
+  - from: mgmt:capability/continuity-plan-exercising
+    to: mgmt:capability/corporate-continuity-planning
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/continuity-plan-exercising.md"
+      note: "Precondition 1 (an approved plan stands) holds only because Corporate continuity planning produced it (its guarantee 1)."
+  - from: mgmt:capability/continuity-plan-exercising
+    to: mgmt:capability/emergency-declaration-and-coordination
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/continuity-plan-exercising.md"
+      note: "Precondition 2 (the declared emergency and its binding decisions are recorded) holds only because that capability recorded them (its guarantees 2 and 6); stage 6 before stage 7."
+  - from: mgmt:capability/continuity-plan-exercising
+    to: mgmt:capability/enterprise-risk-register
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Declaring and coordinating an emergency, stage 7 and outcome)"
+      note: "Both used in stage 7; the journey outcome sends lessons to both the plan and the register, and neither waits on the other."
+  - from: mgmt:capability/continuity-plan-exercising
+    to: pt:capability/post-incident-review
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (stage 7 and its gap)"
+      note: "Both in stage 7; the team's review stays its own. Not requires: no context-map row carries its findings to Enterprise risk."
+  - from: mgmt:capability/continuity-plan-exercising
+    to: bss:capability/post-incident-review
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (stage 7 and its gap)"
+      note: "Both in stage 7; the team's review stays its own. Not requires: no context-map row carries its findings to Enterprise risk."
+  - from: mgmt:capability/emergency-declaration-and-coordination
+    to: pt:capability/post-incident-review
+    type: precedes
+    props:
+      basis: "mgmt:journey/cross-team-emergency stages 6 and 7"
+      note: "Stage 6 (closure) before stage 7; how closure is made known is open, so not requires"
+  - from: mgmt:capability/service-agreement-management
+    to: bss:capability/service-request-intake
+    type: precedes
+    props:
+      basis: "bss:journey/service-change-or-retirement"
+      note: "Stage 3 then stage 4 (journey order only)."
+  - from: mgmt:capability/service-agreement-management
+    to: bss:capability/service-catalog-publication
+    type: precedes
+    props:
+      basis: "bss:journey/service-change-or-retirement; bss:catalog/capability/service-catalog-publication open question 9"
+      note: "Stage 3 then stage 5; whether a listing change requires the agreement first is Business Support's open question."
+  - from: mgmt:contract/shared-services-management-to-service-catalog-service-levels-service-agreements
+    to: bss:term/service-agreement
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/shared-services-management-to-service-catalog-service-levels-service-agreements
+    to: bss:term/service-level
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/shared-services-management-to-service-catalog-service-levels-service-agreements
+    to: bss:term/service-catalog
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/shared-services-management-to-service-catalog-service-levels-service-agreements
+    to: mgmt:term/service-standard
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/payment-dispute-handling
+    to: mgmt:capability/escalated-chargeback-takeover
+    type: triggers
+    props:
+      basis: "Management context map, Revenue collection & billing operations to Disputes & claims; domain map Decisions from review, 'When does a card chargeback become a legal claim?'"
+      note: "The provider's hand-back, passed on under guarantee 2, starts the takeover in Disputes & claims."
+  - from: mgmt:capability/escalated-chargeback-takeover
+    to: mgmt:capability/dispute-settlement-and-resolution
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; mgmt:catalog/contract/dispute-settlement-and-resolution precondition 1"
+      note: "Stage 2 before stage 5 of pt:journey/customer-dispute-referral (and stage 4 before 5 of mgmt:journey/escalated-chargeback). Not requires: settlement rests on a claim recorded by Lawsuit and claim intake, and the record route is open."
+  - from: mgmt:contract/revenue-collection-billing-operations-to-disputes-claims-chargebacks-the-billing-provider-hands-back
+    to: mgmt:term/claim
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/revenue-collection-billing-operations-to-disputes-claims-chargebacks-the-billing-provider-hands-back
+    to: mgmt:term/card-chargeback
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/revenue-collection-billing-operations-to-disputes-claims-chargebacks-the-billing-provider-hands-back
+    to: mgmt:term/hand-back-by-the-billing-provider
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/revenue-collection-billing-operations-to-disputes-claims-chargebacks-the-billing-provider-hands-back
+    to: mgmt:term/standard-billing-service
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/regulatory-requirements-translation
+    to: mgmt:capability/obligations-register-publication
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/regulatory-requirements-translation; mgmt:catalog/contract/obligations-register-publication (Outputs); Management context map, Compliance to Standards"
+      note: "Translation's precondition 1 (a regulatory requirement handed over by Compliance) holds only because the register produces the 'Regulatory requirements' output to Standards."
+  - from: mgmt:capability/regulatory-requirements-translation
+    to: mgmt:capability/standards-publication-and-versioning
+    type: precedes
+    props:
+      basis: "mgmt:catalog/contract/regulatory-requirements-translation; mgmt:catalog/contract/standards-publication-and-versioning precondition 1"
+      note: "The approved working standard passes to publication (guarantee 1); publication also serves other approving capabilities, so not 'requires'."
+  - from: mgmt:capability/regulatory-requirements-translation
+    to: mgmt:capability/mandatory-cross-team-change-coordination
+    type: precedes
+    props:
+      basis: "mgmt:journey/obligation-adoption; mgmt:catalog/contract/mandatory-cross-team-change-coordination (Inputs)"
+      note: "Stage 4 before stage 6; coordination names Standards as the source of a forcing change from a standard or regulation, and only where one is needed."
+  - from: mgmt:capability/mandatory-cross-team-change-coordination
+    to: tech:capability/migration-method-development
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; tech:catalog/contract/migration-method-development precondition 1"
+      note: "Stage 2 (declaration) then stage 3 of the journey; not requires, because the capability also develops methods with no declared change, and whether it drafts the method of a declared change is open."
+  - from: mgmt:capability/media-relations
+    to: mgmt:capability/emergency-communications-coordination
+    type: requires
+    props:
+      basis: "Management domain map, Decisions from review, 'Who coordinates and approves what Durion says outside during a declared emergency?'; mgmt:catalog/policy/outside-communications-in-the-corporations-name point 3"
+      note: "In a declared emergency the press is told only the outside message approved there (precondition 3); stage 4 before stage 5."
+  - from: mgmt:capability/media-relations
+    to: mgmt:capability/disclosure-policy
+    type: requires
+    props:
+      basis: "mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company; graph relates_to mgmt:subdomain/governance ('the disclosure policy statements must pass')"
+      note: "An answer reaches a journalist only once it has passed the disclosure gate, whose Governance half is the check against the disclosure policy (precondition 2); stage 3 before stage 5."
+  - from: mgmt:capability/media-relations
+    to: mgmt:capability/corporate-records-keeping
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Communicating during a declared emergency"
+      note: "Stage 5 delivery before stage 6 record for the post-emergency review; order only."
+  - from: mgmt:capability/tax-planning
+    to: mgmt:capability/obligations-register-publication
+    type: requires
+    props:
+      basis: "mgmt:catalog/policy/obligations-published-once-for-every-domain; Management context map, Compliance to Tax & statutory filings, Tax rules"
+      note: "Tax planning's precondition 1 holds only because the register has published the tax rules for each jurisdiction (graph: Compliance is the source of the tax rules)."
+  - from: mgmt:capability/tax-planning
+    to: mgmt:capability/sales-tax-oversight
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Filing tax returns and statutory financial filings)"
+      note: "Order only: stage 1 before stage 2 of the filing cycle."
+  - from: mgmt:capability/tax-planning
+    to: mgmt:capability/tax-return-preparation
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Filing tax returns and statutory financial filings)"
+      note: "Order only: stage 1 before stage 3; no source says a return rests on the plan."

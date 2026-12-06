@@ -9496,6 +9496,97 @@ nodes:
       kind: contract
       contract_kind: cross-domain
     sources: ["pt:catalog/contract/sre-to-enterprise-risk-report-of-actions-after-customer-data-loss"]
+  - id: pt:term/emergency-referral
+    type: Concept
+    label: "Emergency referral"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/binding-emergency-decision
+    type: Concept
+    label: "Binding emergency decision"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/product-incident
+    type: Concept
+    label: "Product incident"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/passing-on-for-referral
+    type: Concept
+    label: "Passing on for referral"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/post-incident-review
+    type: Concept
+    label: "Post-incident review"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/committed-fix
+    type: Concept
+    label: "Committed fix"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/reported-incident
+    type: Concept
+    label: "Reported incident"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/customer-incident-notice
+    type: Concept
+    label: "Customer incident notice"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/affected-customers
+    type: Concept
+    label: "Affected customers"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/customer-data-loss-without-a-breach
+    type: Concept
+    label: "Customer data loss without a breach"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/report-of-actions-taken
+    type: Concept
+    label: "Report of actions taken"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/mandatory-cross-team-change
+    type: Concept
+    label: "Mandatory cross-team change"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/mandatory-change-progress
+    type: Concept
+    label: "Mandatory change progress"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
 
 edges:
   - from: pt:domain/product-development
@@ -25762,3 +25853,112 @@ edges:
   - from: pt:subdomain/sre
     to: pt:contract/sre-to-enterprise-risk-report-of-actions-after-customer-data-loss
     type: documented_by
+  - from: pt:capability/emergency-referral-and-response
+    to: mgmt:capability/emergency-declaration-and-coordination
+    type: triggers
+    props:
+      basis: "pt:catalog/contract/emergency-referral-and-response guarantee 1; mgmt:catalog/contract/emergency-declaration-and-coordination precondition 1; graph relation 'destination of the referral'"
+      note: "The referral makes that contract's precondition 1 true and starts the decision to declare or not (stage 1 to stage 2)."
+  - from: pt:capability/emergency-referral-and-response
+    to: pt:capability/incident-response
+    type: parallel_with
+    props:
+      basis: "graph description of pt:capability/emergency-referral-and-response; Product Team domain map, Decisions from review, 'What is reserved to the Management Team in an emergency?'"
+      note: "Same stage 1; the team keeps handling its own product incident while it refers and carries out the binding decisions."
+  - from: pt:capability/incident-response
+    to: mgmt:capability/emergency-declaration-and-coordination
+    type: precedes
+    props:
+      basis: "mgmt:journey/cross-team-emergency stages 1 and 2; mgmt:catalog/contract/emergency-declaration-and-coordination precondition 1"
+      note: "Stage 1 before stage 2; the declaration's precondition is the referral made in Emergency referral and response, so mere order"
+  - from: pt:capability/post-incident-review
+    to: pt:capability/incident-response
+    type: requires
+    props:
+      basis: "pt:catalog/contract/post-incident-review precondition 1"
+      note: "Precondition 1 of the review holds only because Incident response has handled the incident (its guarantee 1)"
+  - from: pt:capability/post-incident-review
+    to: bss:capability/post-incident-review
+    type: parallel_with
+    props:
+      basis: "pt:journey/security-incident-product-side stage 7 'Joint post-incident review'; mgmt:journey/cross-team-emergency stage 7"
+      note: "Both in stage 7; in a security incident the product side is reviewed jointly with the Security incident responder"
+  - from: pt:capability/customer-dispute-referral
+    to: mgmt:capability/payment-dispute-handling
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/customer-dispute-referral guarantee 3"
+      note: "Order only: stage 1 before stage 2 of pt:journey/customer-dispute-referral; a matter recognized as a card chargeback is left with Revenue collection & billing operations."
+  - from: pt:capability/incident-intake-and-reporting
+    to: pt:capability/incident-response
+    type: triggers
+    props:
+      basis: "Product Team context map row 'Customer support | SRE | reported incidents'; Product Team journey map, Handling a product incident, 'Comes from: Incident intake and reporting'; graph edge to pt:subdomain/sre"
+      note: "A confirmed reported incident starts incident handling in SRE."
+  - from: pt:capability/incident-intake-and-reporting
+    to: pt:capability/reliability-monitoring
+    type: parallel_with
+    props:
+      basis: "bss:journey/security-incident-response stage 1"
+      note: "Both in stage 1, two ways an incident first shows; neither uses the other's output."
+  - from: pt:capability/incident-intake-and-reporting
+    to: bss:capability/security-monitoring
+    type: parallel_with
+    props:
+      basis: "bss:journey/security-incident-response stage 1"
+      note: "Both in stage 1; neither uses the other's output."
+  - from: pt:capability/incident-intake-and-reporting
+    to: bss:capability/security-incident-response
+    type: precedes
+    props:
+      basis: "bss:journey/security-incident-response stages 1 and 2; Product Team and Business Support context maps"
+      note: "Stage 1 before stage 2; mere order, the report reaches Security operations through SRE and no row links Customer support with it."
+  - from: pt:contract/customer-support-to-sre-reported-incidents
+    to: pt:term/reported-incident
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/customer-support-to-sre-reported-incidents
+    to: pt:term/customer-support-request
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/customer-support-to-sre-reported-incidents
+    to: bss:term/security-incident
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:capability/customer-data-loss-handling
+    to: pt:capability/backup-and-restore-operation
+    type: triggers
+    props:
+      basis: "pt:catalog/contract/backup-and-restore-operation, input 'A need to restore' (from SRE when it leads recovery in a customer data loss); pt:catalog/contract/customer-data-loss-handling Outputs"
+      note: "The need to restore passed on starts a restore; both in stage 1"
+  - from: pt:capability/customer-data-loss-handling
+    to: bss:capability/data-loss-recovery-support
+    type: triggers
+    props:
+      basis: "bss:catalog/contract/data-loss-recovery-support precondition 1; context-map row 'SRE | Help when customer data is lost or corrupted without a security breach'"
+      note: "The report of the loss and the request for help make that contract's precondition 1 true; both in stage 1"
+  - from: pt:capability/customer-data-loss-handling
+    to: mgmt:capability/enterprise-risk-register
+    type: triggers
+    props:
+      basis: "mgmt:catalog/contract/enterprise-risk-register precondition 1 and guarantee 6; pt:catalog/contract/sre-to-enterprise-risk-report-of-actions-after-customer-data-loss"
+      note: "The report of the actions taken makes that contract's precondition 1 true and is recorded under its guarantee 6; both in stage 2"
+  - from: pt:contract/sre-to-enterprise-risk-report-of-actions-after-customer-data-loss
+    to: pt:term/customer-data-loss-without-a-breach
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/sre-to-enterprise-risk-report-of-actions-after-customer-data-loss
+    to: pt:term/report-of-actions-taken
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:capability/mandatory-change-planning
+    to: mgmt:capability/mandatory-cross-team-change-coordination
+    type: requires
+    props:
+      basis: "pt:catalog/contract/mandatory-change-planning precondition 1; mgmt:catalog/contract/mandatory-cross-team-change-coordination guarantees 1 and 2"
+      note: "Precondition 1 holds only because that capability declared the change and published it with its fixed date (same stage 6)."
