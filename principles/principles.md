@@ -7,6 +7,8 @@ sources: [mgmt:rag/organizational-operating-model]
 
 # The organization's core principles
 
+These principles are for the whole enterprise and face inward: they guide how we work. They are separate from the poster's five "Team principles".
+
 1. **Volcanoes, not puys: nothing stays still.** People grow by picking up roles, automating them and making new ones. They move between teams, form new teams, and some leave. This holds for every team and for the organization itself.
 2. **Our product is automation.** Automated capabilities are what we sell. AI is automation, whether it does the work or helps a person do it.
 3. **Customers, investors and team members are the three even legs of the tripod.** No leg outweighs another, and a decision that shortens one tips the whole.
