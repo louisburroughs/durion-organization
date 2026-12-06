@@ -266,7 +266,7 @@ Asked once · Journeys: mgmt:journey/non-payment-stop-and-resume · Would change
 Recommendation: same decision as Coaching & Advice question 9; answer it there. Survey question 9 covers whether AI may send walk invitations and settle logistics. AI may do so for a walk a person set up, and a person hosts. Sources: #1042
 
 ### Parked: policy content
-- Which periodic disclosures, if any, Durion Support Services owes a securities regulator, and when (US federal and state securities law; not in the RAG) (#864)
+- Which periodic disclosures, if any, Durion Software Solutions owes a securities regulator, and when (US federal and state securities law; not in the RAG) (#864)
 - How many times, and when, a failed payment is retried before service stops (#1034)
 
 ### Already decided
@@ -3130,7 +3130,7 @@ Why: Legal holds reach everything Durion holds and the holder carries them out (
 
 ### Questions for other domains
 
-**13. Does an outside tax firm prepare Durion Support Services' tax returns?**
+**13. Does an outside tax firm prepare Durion Software Solutions' tax returns?**
 Asked 2 times · Journeys: tech:journey/agent-framework-recommendation, tech:journey/model-integration-provision · Would change: provider and realization of the filing capability; hand-over scenarios
 
 - A. Yes, a third-party firm prepares them, through a provider hand-over.

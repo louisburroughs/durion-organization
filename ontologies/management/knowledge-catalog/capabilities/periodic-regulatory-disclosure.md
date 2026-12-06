@@ -86,11 +86,11 @@ Open. The graph says the disclosures are "about the company and its investors": 
 
 ## Evidence
 
-No outside evidence is in the RAG for this capability. Nothing in this entry states what US federal or state securities law, or Canadian provincial securities law, requires a company to disclose periodically, or whether any such duty applies to Durion Support Services. See the run notes, evidence needed.
+No outside evidence is in the RAG for this capability. Nothing in this entry states what US federal or state securities law, or Canadian provincial securities law, requires a company to disclose periodically, or whether any such duty applies to Durion Software Solutions. See the run notes, evidence needed.
 
 ## Open questions
 
-1. Whether any periodic disclosure to a securities regulator is due from Durion Support Services, which, to which regulator (US federal, the states involved, later a Canadian province) and when. No obligation is published and no source is in the RAG. Until it is answered, every operation that needs it stops.
+1. Whether any periodic disclosure to a securities regulator is due from Durion Software Solutions, which, to which regulator (US federal, the states involved, later a Canadian province) and when. No obligation is published and no source is in the RAG. Until it is answered, every operation that needs it stops.
 2. How the work divides with Compliance's regulatory filings and inspections (which submits routine filings and keeps the history of dealings with regulators) and whether the outside service submits on Durion's behalf.
 3. How the outside securities service is engaged: no context-map row links External legal counsel, or any other outside expert, to Existing investor relations.
 4. Who signs a disclosure for the company, and whether anyone beyond the accountable role holder approves (the graph: "may have to sign by law (jurisdiction to check)").

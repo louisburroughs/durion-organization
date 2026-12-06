@@ -1,6 +1,6 @@
 # Ontologies
 
-The ontologies of Durion Support Services, one per team. Each team ontology has the same five layers:
+The ontologies of Durion Software Solutions, one per team. Each team ontology has the same five layers:
 
 | Layer | Purpose | Format |
 | --- | --- | --- |

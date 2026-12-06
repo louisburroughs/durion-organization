@@ -19,7 +19,7 @@ sources:
 
 # Corporate brand stewardship
 
-Maintains the Durion Support Services logos, design system and style guide.
+Maintains the Durion Software Solutions logos, design system and style guide.
 
 It keeps the corporate brand. It does not keep a product brand, which stays with its Product Team, and it does not set the rules for using the corporate brand, which are a separate candidate capability in the same subdomain (`mgmt:capability/brand-usage-rules`, no entry yet).
 
@@ -27,7 +27,7 @@ It keeps the corporate brand. It does not keep a product brand, which stays with
 
 ## Where it sits
 
-Brand & corporate communications subdomain, Strategy & Governance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The subdomain holds "the Durion Support Services corporate brand (logos, design system and style guide) and its rules"; product brands, such as Positivity, stay with their Product Teams (Management domain map, Brand & corporate communications row; Decisions from review, "Who owns the corporate brand and corporate communications?").
+Brand & corporate communications subdomain, Strategy & Governance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The subdomain holds "the Durion Software Solutions corporate brand (logos, design system and style guide) and its rules"; product brands, such as Positivity, stay with their Product Teams (Management domain map, Brand & corporate communications row; Decisions from review, "Who owns the corporate brand and corporate communications?").
 
 Business Support supplies methods and training only; the Management Team produces its own marketing ([Business Support policy](../../../business-support/knowledge-catalog/policies/marketing-and-analytics-methods-and-training-only.md)). The context map carries "Marketing methods and training" from Business Support into Brand & corporate communications, realized by Business Support's [cross-domain contract](../../../business-support/knowledge-catalog/contracts/marketing-methods-training-to-brand-corporate-communications-marketing-methods-training.md), which says Business Support "holds none of its brand".
 

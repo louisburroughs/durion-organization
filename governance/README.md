@@ -18,14 +18,18 @@ The company's own founding and planning documents. **Every document here is a dr
 
 The playbook is general guidance, not legal or tax advice, as it says itself. The figures in the playbook and the expenses estimate are planning placeholders.
 
-## Where the drafts disagree
+## Where the drafts disagreed
 
-These differences are open. They are listed here so that no one settles them by accident.
+The drafts disagreed with each other and with the repository on seven points. The founder settled six of them on 6 December 2026; the decisions are in the Management Team's [domain map](../ontologies/management/domain-models/domain-map.md) under "Decisions from review".
 
-1. **The company's name.** The repository uses *Durion Support Services*. The charter, the questionnaire and the expenses estimate use *Durion Software Solutions*. The playbook uses *Durion Solutions, Inc.*
-2. **Who owns Positivity.** The questionnaire treats Positivity as open-source software held by a consortium, with Durion using it under licence. The playbook (revised 17 November 2026) assumes no consortium and has Durion own all of the Positivity code and trademarks, transferred from their current owner.
-3. **Founder ownership and vesting.** The questionnaire sets an equal founder split and three-year vesting with a one-year cliff. The playbook uses a 52/48 split and four-year vesting with a one-year cliff.
-4. **Board and deadlocks.** The questionnaire sets a three-person board and gives one founder a tiebreaker in technical and in business matters. The playbook starts with a two-person board and offers three ways to break a deadlock. Core principle 10 says there are no tie-breakers; it applies inside the enterprise, while these are corporate and founder-level rules, so how the two fit together is open.
-5. **Leadership.** The charter lists possible executive positions (CEO, CTO, CPO, COO, CFO, CRO, CSO). The domain maps name only the CEO and the CTO, and Product Teams have no managers. How the charter's executive functions map to the teams and their roles is open.
-6. **Services revenue.** The charter and the questionnaire say Durion is not principally a consultancy. The playbook's revenue includes managed services, hosting and integration, and flags that service revenue can affect QSBS eligibility.
-7. **Jurisdiction and location.** The charter leaves the jurisdiction to the founders. The playbook chooses Delaware and registers the company in South Carolina. The repository records Delaware from 1 January 2027 and does not yet record South Carolina.
+| Point | Decision |
+| --- | --- |
+| The company's name | **Durion Software Solutions**, as in the charter; **Durion** is the short name. "Durion Support Services" is an earlier name, and the playbook's "Durion Solutions, Inc." is not used. |
+| Who owns Positivity | **Not decided.** It depends on decisions outside Durion. The questionnaire (open source, held by a consortium) and the playbook (Durion owns all of it) stay drafts until then. |
+| Founder split and vesting | **The playbook's:** 52/48 and four-year vesting with a one-year cliff. |
+| Board and tie-breakers | **Teams have no tie-breakers** (core principle 10). **The C-suite needs them**, as the questionnaire sets out for founder-level decisions. The size of the board is not decided. |
+| Leadership | **The CEO and the CTO are the founder roles Durion starts with.** The charter's other C-suite positions are held as regular team members. |
+| Services revenue | **No conflict: a preference** for owning products. Services revenue is allowed. |
+| Jurisdiction and location | Delaware C corporation, **registered in South Carolina**. |
+
+The documents themselves are unchanged. Where one says otherwise, the decision above holds.

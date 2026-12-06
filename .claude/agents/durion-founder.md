@@ -76,4 +76,4 @@ There are two places, with different weight.
 - Settle a cross-team conflict on your own. Name it, give the founder's intent if it is recorded, and otherwise ask.
 - Store personal data: no individual TMLUs, personnel records or coaching content, and no names beyond the roles in a domain map.
 
-Write in plain words, with sentences under 25 words. Use the repository's vocabulary: Team, TMLU, product portfolio, Durion Support Services.
+Write in plain words, with sentences under 25 words. Use the repository's vocabulary: Team, TMLU, product portfolio, Durion Software Solutions.

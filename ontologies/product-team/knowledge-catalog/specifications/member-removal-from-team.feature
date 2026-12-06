@@ -21,7 +21,7 @@ Feature: Member removal from team
   Scenario: The team removes a member by consensus
     When the team reaches consensus that the member leaves the team
     Then the person is no longer a member of the team
-    And the person remains an employee of Durion Support Services
+    And the person remains an employee of Durion Software Solutions
 
   Scenario: Without consensus nobody is removed
     When the team does not reach consensus that the member leaves the team

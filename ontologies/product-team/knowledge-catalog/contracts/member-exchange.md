@@ -51,7 +51,7 @@ No vacancy, published role, budget result or approval is a precondition here: no
 1. An exchange the team has reached consensus on, and the other team has agreed to, is the agreed exchange and is recorded as such (scenario "An exchange agreed in each team is the agreed exchange").
 2. Without the team's consensus no exchange is agreed, nobody moves and the matter stays undecided inside the team (scenario "No exchange is agreed without the team's consensus").
 3. Without the other team's agreement no exchange is agreed and nobody moves; the team never arranges an exchange alone (scenario "The team cannot arrange an exchange alone").
-4. An exchange ends nobody's employment: each exchanged member remains an employee of Durion Support Services (scenario "An exchange ends nobody's employment"). The capability promises nothing about a member's role, pay, profit-share eligibility, employment record or access.
+4. An exchange ends nobody's employment: each exchanged member remains an employee of Durion Software Solutions (scenario "An exchange ends nobody's employment"). The capability promises nothing about a member's role, pay, profit-share eligibility, employment record or access.
 5. The agreed exchange is not the reallocation or the new commitments: the outgoing member's responsibilities are reallocated in Responsibilities & TMLUs, the incoming member is brought in through New member onboarding, and first commitments are negotiated in TMLU negotiation. This capability sets no commitment and holds no TMLU (scenario "The agreed exchange is not the reallocation or the new commitments").
 6. No AI agent takes part in proposing, agreeing or recording an exchange (capability entry, How it is done: human-only; no scenario).
 

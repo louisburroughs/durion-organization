@@ -1021,7 +1021,7 @@ nodes:
   - id: mgmt:capability/corporate-brand-stewardship
     type: Capability
     label: "Corporate brand stewardship"
-    description: "Maintains the Durion Support Services logos, design system and style guide."
+    description: "Maintains the Durion Software Solutions logos, design system and style guide."
     props:
       status: candidate
       basis: map
@@ -2721,7 +2721,7 @@ nodes:
   - id: mgmt:role/brand-communications-steward
     type: Actor
     label: "Brand and communications steward"
-    description: "Responsibility for the Durion Support Services corporate brand (logos, design system, style guide and their rules) and for corporate communications, leaving product brands with their Product Teams."
+    description: "Responsibility for the Durion Software Solutions corporate brand (logos, design system, style guide and their rules) and for corporate communications, leaving product brands with their Product Teams."
     props:
       status: candidate
       basis: proposal
@@ -5941,7 +5941,7 @@ nodes:
   - id: mgmt:journey/corporate-brand-change
     type: Journey
     label: "Changing the corporate brand"
-    description: "Changes the Durion Support Services logos, design system or style guide and rolls the change out to every team that uses them."
+    description: "Changes the Durion Software Solutions logos, design system or style guide and rolls the change out to every team that uses them."
     props:
       status: candidate
       basis: proposal

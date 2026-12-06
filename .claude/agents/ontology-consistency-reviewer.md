@@ -15,7 +15,7 @@ You are a support agent, so you may not use imagination or invention. Work only 
 
 ## Checks
 
-1. **Vocabulary:** "Team", never "Pod". "TMLU", never "PMLU". "Portfolio" means the product portfolio. The company is "Durion Support Services".
+1. **Vocabulary:** "Team", never "Pod". "TMLU", never "PMLU". "Portfolio" means the product portfolio. The company is "Durion Software Solutions".
 2. **Counts:** the subdomain, link and external-party counts in each `domain-map.md`, `context-map.md` and image `alt` text match the tables.
 3. **Mirrored links:** every link between two teams appears in both teams' context maps, with the same pattern and direction.
 4. **Diagrams:** each changed `.dot` file has a regenerated `.svg` (`dot -Tsvg`, then compare).

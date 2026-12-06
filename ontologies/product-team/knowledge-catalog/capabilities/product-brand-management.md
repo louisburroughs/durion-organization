@@ -32,7 +32,7 @@ This is a candidate capability (`props.status: candidate`, `basis: map`). Nothin
 
 Subdomain **Marketing** (`pt:subdomain/marketing`), Go-to-Market domain, Product Team. A subdomain says where the responsibility lives; it does not act.
 
-Product brands, such as Positivity, stay with their Product Teams; the Durion Support Services corporate brand (logos, design system and style guide) and its rules sit in Brand & corporate communications, Management Team (Management domain map, Brand & corporate communications row and Decisions from review, "Who owns the corporate brand and corporate communications?"; [policy](../../../management/knowledge-catalog/policies/outside-communications-in-the-corporations-name.md), points 1 and 2).
+Product brands, such as Positivity, stay with their Product Teams; the Durion Software Solutions corporate brand (logos, design system and style guide) and its rules sit in Brand & corporate communications, Management Team (Management domain map, Brand & corporate communications row and Decisions from review, "Who owns the corporate brand and corporate communications?"; [policy](../../../management/knowledge-catalog/policies/outside-communications-in-the-corporations-name.md), points 1 and 2).
 
 The graph relates the capability to **Brand & corporate communications** (`mgmt:subdomain/brand-corporate-communications`): "the corporate brand and its usage rules". No context-map row, in either team's map, carries anything between that subdomain and Marketing (open question 1).
 

@@ -15,7 +15,7 @@
 #          consists of; where a referred press enquiry is answered. See Open questions in capabilities/product-brand-management.md.
 Feature: Product brand management
   Creating and looking after the product's own brand,
-  beside the Durion Support Services corporate brand.
+  beside the Durion Software Solutions corporate brand.
 
   Scenario: The product brand becomes the team's only by consensus
     Given the Product marketer has shaped a draft product brand beside the corporate brand

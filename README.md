@@ -1,5 +1,5 @@
 # durion-organization
-A repository for the Ontologies of Durion Support Services
+A repository for the Ontologies of Durion Software Solutions
 
 AI agents: start with [`CLAUDE.md`](CLAUDE.md). Domain agents, skills and the research allow-list are indexed in [`.claude/README.md`](.claude/README.md).
 

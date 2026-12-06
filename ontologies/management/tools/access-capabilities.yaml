@@ -905,7 +905,7 @@ access_capabilities:
   - bss:role/marketing-methods-steward
 - id: mgmt:access/corporate-brand-upkeep
   label: Keeping the corporate brand
-  description: Drafting, deciding on and publishing changes to the Durion Support Services logos, design system and style guide.
+  description: Drafting, deciding on and publishing changes to the Durion Software Solutions logos, design system and style guide.
   described: true
   permissions:
   - mgmt:permission/corporate-brand-stewardship/propose-brand-change
