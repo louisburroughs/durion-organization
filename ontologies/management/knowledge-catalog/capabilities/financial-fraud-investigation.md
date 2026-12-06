@@ -1,0 +1,111 @@
+---
+id: mgmt:catalog/capability/financial-fraud-investigation
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/financial-fraud-investigation]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Accounting & financial reporting; Decisions from review, "Who owns employee expenses, company cards and financial fraud?" and "Can a Management Team member's complaint be investigated from inside?")
+  - ontologies/management/domain-models/context-map.md (section 1, Compliance to Accounting & financial reporting; no row carries fraud findings out of Accounting & financial reporting)
+  - ontologies/management/domain-models/journey-map.md (mgmt:journey/supplier-or-third-party-claim; mgmt:journey/suspected-financial-fraud; mgmt:journey/insurance-claim; mgmt:journey/fraud-prevention-strategy-cycle)
+  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, its edges, roles and journeys; none agreed)
+  - mgmt:catalog/capability/financial-fraud-controls
+  - mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy
+  - mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
+---
+
+# Financial fraud investigation
+
+Investigates suspected financial fraud, establishes the facts and the loss, and reports the findings to those who must act on them.
+
+## Where it sits
+
+Accounting & financial reporting subdomain, Finance & Investor Relations domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The domain map places "preventing, detecting and investigating financial fraud under Compliance's strategy" in this subdomain. Operating the controls that detect fraud is a capability of its own in the same subdomain (`mgmt:capability/financial-fraud-controls`); the strategy sits in Compliance (Risk & Compliance).
+
+The graph ties the capability to four subdomains in other domains, as destinations of what it finds:
+
+- Compliance: "destination of findings under the fraud-prevention strategy".
+- Employment & separation (Human Resources): "handling of the conduct of an employee involved".
+- Disputes & claims (Risk & Compliance): "destination of cases that lead to a claim".
+- Enterprise risk (Risk & Compliance): "destination of the loss for risk reporting and insurance".
+
+No context-map row carries any of these hand-overs yet (Open questions 3).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Financial controller (`mgmt:role/financial-controller`).
+- Contributing: Payables specialist (payment, expense and card records relevant to the case); Billing operations specialist (billing, refund and credit records relevant to the case).
+
+## How it is done
+
+Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: establishing facts about people is confidential and consequential, so a person leads; AI analyses the transactions.
+
+## Starts when
+
+A fraud control flags an anomaly, or someone reports suspected financial fraud (trigger of `mgmt:journey/suspected-financial-fraud`). The fraud alert is what was detected, not a finding (glossary, "Fraud alert"; `mgmt:catalog/contract/financial-fraud-controls`, guarantee 5).
+
+## Ends when
+
+The facts and the loss are established and the findings are reported to those who must act on them (graph description; outcome of `mgmt:journey/suspected-financial-fraud`). In `mgmt:journey/supplier-or-third-party-claim` the capability's part ends with the report, at stage 1, that a supplier or another party has failed to meet what it owes the corporation; taking in and pursuing the claim is Disputes & claims' (stages 2 to 4).
+
+## Exceptions
+
+Settled by a map, a decision or the graph:
+
+- The investigation does not set or change the fraud-prevention strategy or the controls; the strategy is Compliance's ([policy](../policies/fraud-controls-operated-in-finance-under-compliance-strategy.md)). Correcting the controls is a later stage of `mgmt:journey/suspected-financial-fraud` (stage 6), in financial fraud controls and the fraud-prevention strategy.
+- The investigation decides nothing about an employee's conduct: that is handled in Employment & separation (graph edge), where corrective outcome decisions sit (`mgmt:journey/suspected-financial-fraud`, stage 5).
+- The investigation does not take in or pursue a claim: every claim by or against the corporation, whoever the other party, is handled in Disputes & claims ([policy](../policies/disputes-and-claims-handled-in-disputes-claims.md), points 1 and 3).
+- The investigation books nothing: booking the loss is provision and liability accounting (`mgmt:journey/suspected-financial-fraud`, stage 6; `mgmt:journey/supplier-or-third-party-claim`, stage 5).
+
+Not settled; each is an open question:
+
+- The suspicion concerns the Financial controller or someone who works on the investigation (Open questions 1).
+- The investigation involves an employee: how it joins HR's own investigation (Open questions 2; gap in `mgmt:journey/suspected-financial-fraud`, stage 4).
+- The findings are to reach another domain (Open questions 3).
+- Records must be preserved: Accounting & financial reporting is not among those who may request a legal hold (Open questions 4; gap in `mgmt:journey/suspected-financial-fraud`, stage 3).
+- A finding shows a supplier or another party owes the corporation: when it becomes a claim (Open questions 5).
+- The facts may need reporting to an authority (Open questions 6).
+
+## Rules it depends on
+
+- [Finance operates the fraud controls under Compliance's strategy](../policies/fraud-controls-operated-in-finance-under-compliance-strategy.md) (Management Team, draft): point 1 places investigating in Accounting & financial reporting; point 2 keeps the strategy in Compliance.
+- [Disputes and claims of the corporation are handled in Disputes & claims](../policies/disputes-and-claims-handled-in-disputes-claims.md) (Management Team, draft): a fraud finding that leads to a claim is pursued there.
+- [Who may request a legal hold](../../../business-support/knowledge-catalog/policies/who-may-request-a-legal-hold.md) (Business Support Team, draft): Accounting & financial reporting is not named.
+- Decision "Can a Management Team member's complaint be investigated from inside?" ("Nobody investigates a complaint about themselves"): recorded for complaints about Management Team members; whether it reaches a fraud investigation is not said (Open questions 1).
+
+## Used by
+
+- `mgmt:journey/supplier-or-third-party-claim`, stage 1, "Report of the failure" (the journey's trigger names Finance among those who report; "Comes from: Accounting: financial fraud investigation").
+- `mgmt:journey/suspected-financial-fraud`, stages 4 ("Investigation of the facts and loss") and 5 ("Reporting of findings and follow-on action").
+- `mgmt:journey/insurance-claim`, stage 1, "Notice of the loss or claim to Enterprise risk".
+- `mgmt:journey/fraud-prevention-strategy-cycle`, stage 4, "Intake of fraud findings".
+
+## Specification
+
+[`../specifications/financial-fraud-investigation.feature`](../specifications/financial-fraud-investigation.feature)
+
+## Contract
+
+[`../contracts/financial-fraud-investigation.md`](../contracts/financial-fraud-investigation.md) (draft)
+
+## Personal data
+
+Yes, flagged. The investigation establishes facts that may concern an employee, a card holder, a customer or a person at a supplier, and the records it draws on (payments, expenses, cards, billing, refunds, credits) may identify them. The investigation record is held in Accounting & financial reporting. Which security, privacy and retention rules bind it is for Business Support's Data Management & Security to say; nothing is in a catalog.
+
+## Evidence
+
+No outside evidence is in the RAG for this capability. Nothing in this entry states a legal rule. See the run notes, evidence needed (reporting fraud to authorities; investigating employees; US federal and state, Canada federal and provincial).
+
+## Open questions
+
+1. Who investigates when the suspicion concerns the Financial controller or someone who works on the investigation. The decision that nobody investigates a complaint about themselves covers complaints about Management Team members only.
+2. How an investigation that involves an employee joins HR's investigation (`mgmt:capability/complaint-investigation`) and what facts about the employee cross (gap in `mgmt:journey/suspected-financial-fraud`, stage 4).
+3. How the findings reach Compliance, Employment & separation, Disputes & claims and Enterprise risk: the graph names all four as destinations, and no context-map row carries any of them.
+4. How records are preserved: Accounting & financial reporting may not request a legal hold itself; the journey gap says it "would go through Compliance or Disputes & claims", which is not recorded as a route.
+5. When a finding that a supplier or another party owes the corporation becomes a claim for Disputes & claims; the same point is open for a vendor issue (`mgmt.undecided.vendor-issue-to-claim-handover`).
+6. Whether and by whom suspected fraud is reported to law enforcement or another authority. No source in the repository; Compliance is the single point of contact for government inquiries, which is not the same thing.
+7. Whether an outside investigator is used, and when (for example where the suspicion concerns a C-level executive, whose complaints the board has investigated externally).
+8. What the AI may analyse and which records it may read; the mode's reason says only that AI analyses the transactions.
+9. Who, besides the Financial controller, may read the findings.

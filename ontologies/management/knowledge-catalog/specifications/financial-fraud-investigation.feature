@@ -1,0 +1,47 @@
+# id: mgmt:catalog/specification/financial-fraud-investigation
+# status: draft
+# steward: TBD
+# capability: mgmt:capability/financial-fraud-investigation
+# sources: ontologies/management/domain-models/domain-map.md (Accounting & financial reporting;
+#          Decisions from review, "Who owns employee expenses, company cards and financial fraud?"),
+#          ontologies/management/domain-models/journey-map.md (mgmt:journey/suspected-financial-fraud;
+#          mgmt:journey/supplier-or-third-party-claim),
+#          ontologies/management/knowledge-graph/graph.yaml (capability description, edges and candidate mode)
+# rules: mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy,
+#        mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
+# Not covered, because undecided: who investigates when the suspicion concerns the Financial controller or
+# someone on the investigation; how an investigation involving an employee joins HR's investigation; how
+# findings cross to Compliance, Employment & separation, Disputes & claims and Enterprise risk; how records are
+# preserved; when a finding becomes a claim; reporting to an authority; use of an outside investigator.
+# See Open questions in capabilities/financial-fraud-investigation.md.
+Feature: Financial fraud investigation
+
+  Scenario: Suspected fraud is investigated with a person leading and AI analysing the transactions
+    Given a fraud control has raised a fraud alert, or someone has reported suspected financial fraud
+    When the suspicion is taken up for investigation in Accounting & financial reporting
+    Then the Financial controller leads the investigation
+    And AI analyses the transactions concerned
+    And the facts and the loss are established by the investigation, not taken from the alert
+
+  Scenario: The records of the area concerned are drawn on
+    Given an investigation concerns payments, expenses, cards, billing, refunds or credits
+    When the facts are being established
+    Then the payment, expense, card, billing, refund and credit records relevant to the case are drawn on
+    And the records stay where they are kept
+
+  Scenario: Findings that a supplier or another party owes the corporation are reported as a failure
+    Given an investigation has established that a supplier or another party failed to meet what it owes the corporation
+    When the findings are reported
+    Then the failure is reported for a claim against that party
+    And the investigation does not pursue the claim itself
+
+  Scenario: An employee's conduct is left to Employment & separation
+    Given an investigation's findings concern the conduct of an employee
+    When the findings are reported
+    Then no outcome about the employee is decided in the investigation
+
+  Scenario: The investigation neither changes the controls nor books the loss
+    Given an investigation has established the facts and the loss
+    When the investigation ends
+    Then the fraud-prevention strategy and the fraud controls are unchanged by the investigation
+    And the loss is not booked by the investigation
