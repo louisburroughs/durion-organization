@@ -1,0 +1,94 @@
+---
+id: bss:catalog/contract/anonymised-pattern-sharing
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: bss:capability/anonymised-pattern-sharing
+graph_nodes: [bss:capability/anonymised-pattern-sharing]
+sources: [bss:catalog/capability/anonymised-pattern-sharing, bss:catalog/specification/anonymised-pattern-sharing, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/capability/data-protection-impact-checks, mgmt:catalog/contract/retention-risk-review, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md]
+---
+
+# Anonymised pattern sharing: capability contract
+
+Promises that recurring themes from coaching can be turned into anonymised patterns, judged by the coach not to identify anyone, and shared where an agreed message carries them; and promises every team that nothing said in coaching, and no person, crosses the confidentiality wall with them. It sits in Team & individual coaching. The grouping of inputs and outputs, and the shape of a pattern, are *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| Recurring themes from coaching | Themes the coach sees recur across engagements, before they are stripped | Team & individual coaching, held by the Self-management coach; it never leaves the engagement | yes | always |
+| Recurring themes from conflict coaching | Themes the Conflict coach sees recur, already without case content (graph, contributing role) | Conflict coaching & advice, `bss:role/mediator` | no, once stripped; whether that holds is the coach's judgement (open question 2) | conditional: when conflict coaching contributes |
+| Recurring improvement themes | Themes seen across the kaizen and gemba walks (graph, contributing role) | Team & individual coaching, `bss:role/improvement-walk-host` | no | conditional |
+| Ask for patterns at a review point | That a review of engagement and retention has reached stage 3 (`mgmt:journey/engagement-and-retention-review`) | Open: no context-map row carries it from Talent retention (open question 1) | no | open |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| Anonymised pattern | A recurring theme, stripped of what was said and of anything naming people, judged by the coach not to identify anyone | Conflict coaching & advice (context map, section 1, both ways); held in Team & individual coaching. To Talent retention: open (open question 1) | no |
+| Suggested wording | Wording AI proposes for a pattern the coach has already stripped | `bss:role/self-management-coach` | no |
+| That a pattern was withheld | A fact that a distilled pattern was judged able to identify someone and was not shared; nothing of its content | Held in Team & individual coaching | no |
+
+Nothing said in coaching, no engagement or case note, and no person's identity is an output of this capability.
+
+## Preconditions
+
+1. Themes recur across coaching and conflict coaching engagements (scenario "A recurring theme becomes an anonymised pattern shared between the two kinds of coaching"; `bss:journey/anonymised-pattern-sharing`, trigger).
+2. Before AI helps word a pattern, the Self-management coach has stripped the theme of what was said and of anything naming people (scenario "AI helps word only what the coach has already stripped"; graph mode reason).
+3. Before a pattern is shared, the coach has judged that it does not identify a person or an engagement (scenario "A pattern that could point to a person is not shared"; graph mode reason). Open: the test for that judgement (open question 2), and whether a privacy check is also required (open question 3).
+4. A pattern leaves Team & individual coaching only to a recipient a context-map row carries it to: today, Conflict coaching & advice (context map, section 1; `CLAUDE.md`, "Between domains, only agreed messages cross"). Open for Talent retention (open question 1).
+
+## Guarantees
+
+1. A shared pattern names no person and holds nothing that was said (scenario "A recurring theme becomes an anonymised pattern shared between the two kinds of coaching"; graph description).
+2. A pattern the coach judges could identify a person or an engagement is not shared (scenario "A pattern that could point to a person is not shared").
+3. AI works only from what the coach has already stripped and judges nothing; the judgement of re-identification risk stays with the coach (scenario "AI helps word only what the coach has already stripped"; graph mode reason).
+4. Engagement and case notes stay in the subdomain that holds them; between Team & individual coaching and Conflict coaching & advice only patterns cross, both ways (scenario "A recurring theme becomes an anonymised pattern shared between the two kinds of coaching"; context map, sections 1 and 2).
+5. Whoever asks, including a review of engagement and retention, nothing said in coaching is passed on; only anonymised patterns, agreed outcomes and, on escalation, the list of steps already taken cross the confidentiality wall (scenario "A review of engagement and retention learns nothing that was said in coaching"; `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`).
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| No theme recurs across engagements | `bss.not-ready.no-recurring-coaching-theme` (new) | No pattern is distilled | Waits until a theme recurs |
+| The coach judges a pattern could identify a person or an engagement | `bss.declined.pattern-could-identify-person` (new) | The pattern is not shared; only the fact that one was withheld is kept | The coach rewords it more broadly, or leaves it |
+| Somebody outside coaching asks what was said, or about a person or an engagement | `bss.not-permitted.coaching-content-behind-confidentiality-wall` (exists) | Nothing said is passed on | Uses anonymised patterns where a row carries them; on escalation, asks for the steps already taken |
+| Notes of one engagement are to be passed to the other coaching subdomain | `bss.not-permitted.engagement-notes-stay-in-subdomain` (exists) | Nothing of the engagement is passed | Shares a pattern instead |
+| Something said in coaching, not yet stripped, is to be given to AI | `bss.undecided.coaching-content-given-to-ai` (exists) | Nothing said is given to AI | Raises the open question (policy, open question 4) |
+| It must be known whether a pattern is anonymous enough, beyond the coach's judgement | `bss.undecided.anonymisation-test` (new) | The pattern is not shared on that basis | Raises the open question (open question 2) |
+| It must be known whether a privacy check is required before a pattern is shared | `bss.undecided.privacy-check-required` (exists) | As that code states | Raises the open question (open question 3) |
+| A pattern is to go to a recipient no context-map row carries it to, such as Talent retention | `bss.undecided.anonymised-pattern-recipient` (new) | Nothing is handed over | Raises the open question (open question 1) |
+
+## Rules enforced
+
+- `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`: guarantees 1, 4 and 5; errors `bss.not-permitted.coaching-content-behind-confidentiality-wall` and `bss.not-permitted.engagement-notes-stay-in-subdomain`.
+- Graph mode reason for `bss:capability/anonymised-pattern-sharing` (candidate, not a catalog rule): guarantees 2 and 3; error `bss.declined.pattern-could-identify-person`. The error's name is *Proposed* shape.
+- Context-map design rule "Between domains, only agreed messages cross" (`CLAUDE.md`; Business Support context map, design principle 4): precondition 4; error `bss.undecided.anonymised-pattern-recipient`.
+
+## Related capabilities
+
+Edges to capabilities of `mgmt:journey/engagement-and-retention-review` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `bss:capability/anonymised-pattern-sharing` | precedes | `mgmt:capability/retention-risk-review` | Stage 3 before stage 4 (Management journey map). Not `requires`: whether the review draws on patterns is open on both sides (`mgmt:catalog/contract/retention-risk-review`, open question 4; open question 1 here) |
+
+No edge to engagement measurement (stage 1), exit feedback collection (stage 2) or the stage 5 decisions is reported: nothing produced there is a precondition here, and only the order of the stages links them.
+
+## Links
+
+- Capability entry: [`../capabilities/anonymised-pattern-sharing.md`](../capabilities/anonymised-pattern-sharing.md)
+- Specification: [`../specifications/anonymised-pattern-sharing.feature`](../specifications/anonymised-pattern-sharing.feature)
+- Rules: [`../policies/coaching-content-stays-behind-confidentiality-wall.md`](../policies/coaching-content-stays-behind-confidentiality-wall.md)
+- Decisions: Business Support domain map, Decisions from review, "What is shared on escalation?" (for guarantee 5).
+- Cross-domain contracts it relies on: none exists, and none was written. The exchange with Conflict coaching & advice is inside the Coaching & Advice domain; no context-map row carries patterns to the Management Team's Talent retention.
+
+## Open questions
+
+1. No context-map row, in either team's map, carries anonymised patterns from Team & individual coaching to Talent retention, although the Management journey uses this capability at stage 3 (entry, open question 1).
+2. The test for adequate anonymisation, including how few engagements are too few (entry, open question 2).
+3. Whether a privacy check by the Privacy officer is required before a pattern is shared (entry, open question 3).
+4. What a pattern holds, how long it is kept, and whether a recipient may pass it on (entry, open question 4).
+5. Whether patterns go to People-practice training & materials, and on which row (entry, open question 5).

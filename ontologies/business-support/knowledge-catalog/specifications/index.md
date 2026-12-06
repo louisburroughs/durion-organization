@@ -12,6 +12,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Analytics data-use guidance](analytics-data-use-guidance.feature) | 5 scenarios. | draft |
 | [Analytics method library](analytics-method-library.feature) | 4 scenarios. | draft |
 | [Analytics training delivery](analytics-training-delivery.feature) | 5 scenarios. | draft |
+| [Anonymised pattern sharing](anonymised-pattern-sharing.feature) | 4 scenarios. | draft |
 | [Applicant record keeping](applicant-record-keeping.feature) | 5 scenarios. | draft |
 | [Application intake](application-intake.feature) | 3 scenarios. | draft |
 | [Breach notification](breach-notification.feature) | 4 scenarios. | draft |
@@ -36,6 +37,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Data classification](data-classification.feature) | 4 scenarios. | draft |
 | [Data loss recovery support](data-loss-recovery-support.feature) | 5 scenarios. | draft |
 | [Data protection impact checks](data-protection-impact-checks.feature) | 4 scenarios. | draft |
+| [Data quality management](data-quality-management.feature) | 5 scenarios. | draft |
 | [Delegated limits publication](delegated-limits-publication.feature) | 4 scenarios. | draft |
 | [Demand and capacity planning](demand-and-capacity-planning.feature) | 5 scenarios. | draft |
 | [Conflict coaching](disagreement-mediation.feature) | 4 scenarios. | draft |

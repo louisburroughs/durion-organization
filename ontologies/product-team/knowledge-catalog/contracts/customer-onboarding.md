@@ -1,0 +1,129 @@
+---
+id: pt:catalog/contract/customer-onboarding
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/customer-onboarding
+graph_nodes: [pt:capability/customer-onboarding]
+sources:
+  - pt:catalog/capability/customer-onboarding
+  - pt:catalog/specification/customer-onboarding
+  - pt:catalog/policy/customer-specific-setup-led-in-customer-onboarding-education
+  - pt:catalog/contract/customer-onboarding-education-to-devops-data-migration-and-environment
+  - pt:catalog/contract/customer-onboarding-education-to-product-engineering-integration-work
+  - pt:catalog/contract/customer-environment-and-data-migration
+  - pt:catalog/contract/new-account-handover
+  - pt:catalog/contract/subscription-order-handling
+  - pt:catalog/contract/account-expansion
+  - bss:catalog/policy/access-follows-access-policy
+  - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Customer onboarding: capability contract
+
+Promises a customer with agreed terms that the customer-specific setup those terms call for is planned and led by a person in Customer onboarding & education, done where each part sits, and put to it for acceptance only once every part has been handed back; and promises Sales & customer contracts and Pricing & subscriptions that onboarding agrees no terms and changes no subscription. Written for `pt:journey/account-expansion`, stage 5 ("Additional setup and training"), and to hold for `pt:journey/customer-onboarding`. It states no law. The grouping of inputs and outputs, and the names "onboarding plan", "setup requirements" and "integration request", are *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The agreed terms the setup is for | For a new customer, the new account and its agreed terms; for an expansion, that the subscription was changed on expanded terms and what the expansion calls for | Customer success & accounts (shared kernel; the new account reaches it over "Sales & customer contracts \| Customer success & accounts \| new accounts"); Customer success partner for an expansion. Open: no context-map row from Sales & customer contracts or Pricing & subscriptions to this subdomain (entry, open question 4) | Open: yes where the customer is a person or a contact person is named; held in Sales & customer contracts (customer contract register) | always |
+| What the customer needs set up | The configuration, the environment and data to migrate, and the integrations the customer needs | External party: customers. Open: no context-map row from customers to this subdomain (entry, open question 9) | Open, as above | always |
+| The migration result | The customer's environment with its data migrated, approved by the Delivery engineer | DevOps ([cross-domain contract](customer-onboarding-education-to-devops-data-migration-and-environment.md); `pt:catalog/contract/customer-environment-and-data-migration`, guarantee 1) | Open, as the customer's data; held in DevOps | when the setup calls for it |
+| The integrations built | That the integrations asked for are in place | Product engineering ([cross-domain contract](customer-onboarding-education-to-product-engineering-integration-work.md)). Open: whether approved before hand-back (entry, open question 7) | no | when the setup calls for them |
+| Onboarding guides and training material | What the customer's users learn the setup from | Education content author (same subdomain; graph role edge) | no | Open |
+| The customer's answer | Whether the customer accepts the setup put to it | External party: customers. Open: on no recorded link (entry, open question 9) | yes; the customer's contact; held in Customer onboarding & education | to end the setup; criteria Open |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The onboarding plan and setup requirements | What setup the customer needs and where each part is done | Onboarding specialist; Customer success partner (`pt:journey/customer-onboarding`, stage 2) | Open, as the agreed terms |
+| The setup request | The environment and the data to be migrated | DevOps ([cross-domain contract](customer-onboarding-education-to-devops-data-migration-and-environment.md)) | Open, as the agreed terms |
+| The integration request | The integrations the setup calls for | Product engineering ([cross-domain contract](customer-onboarding-education-to-product-engineering-integration-work.md)) | no |
+| The configured product | That the product is configured for the customer | Customer onboarding & education | no |
+| The setup put for acceptance, and the customer's answer | That the setup was put to the customer, and whether it accepted | External party: customers; Account executive (`pt:journey/customer-onboarding`, stage 6) | yes, as the customer's answer |
+| The training need | Which of the customer's users need training on the setup | Customer training delivery (same subdomain; `pt:journey/account-expansion`, stage 5; `pt:journey/customer-onboarding`, stage 7) | no |
+| That onboarding has ended | A fact about the customer's onboarding | Customer success & accounts (graph edge "take-over of the ongoing relationship after onboarding"; shared kernel). Open: when (entry, open question 3) | no |
+| A request beyond the agreed terms | What the customer asked for that its terms do not cover | Customer success partner (shared kernel) | Open, as the agreed terms |
+
+## Preconditions
+
+1. The customer has agreed terms that call for customer-specific setup: a new account handed over (`pt:capability/new-account-handover`) or a subscription changed on expanded terms (`pt:capability/subscription-order-handling`, after Customer terms negotiation and Contract signature routing) (scenario "The setup a customer's agreed terms call for is planned and asked of where it is done").
+2. Before any part of the setup is asked of DevOps or Product engineering, or the product is configured: the Onboarding specialist has recorded the onboarding plan and setup requirements (same scenario).
+3. Before the setup is put to the customer for acceptance: the product is configured, every part asked of DevOps and Product engineering has been handed back, and the Delivery engineer has approved the migration result (scenario "A setup is not put to the customer for acceptance until every part has been handed back"; `pt:catalog/contract/customer-environment-and-data-migration`, guarantee 2).
+
+## Guarantees
+
+1. On agreed terms, the onboarding plan and setup requirements are recorded by the Onboarding specialist, and the environment and data migration the setup calls for are asked of DevOps and its integrations of Product engineering ("The setup a customer's agreed terms call for is planned and asked of where it is done").
+2. The environment and data migration are done in DevOps and the integrations in Product engineering; the configuration of the product is done here, and onboarding does neither of the other parts ("Customer-specific setup is led in Customer onboarding and done where each part sits"; policy).
+3. Nothing is put to the customer for acceptance until every part asked for has been handed back and the migration result approved ("A setup is not put to the customer for acceptance until every part has been handed back").
+4. Onboarding agrees no terms, signs nothing, sets no price and changes no subscription; something the customer asks for that its agreed terms do not cover is not set up and is brought to the Customer success partner ("Onboarding agrees no terms").
+5. The training the onboarding plan calls for is passed to Customer training delivery ("The training a setup calls for is passed to customer training").
+6. It grants no access to the customer's environment (entry, Exceptions; `bss:catalog/policy/access-follows-access-policy`; no scenario).
+
+It promises nothing about what acceptance requires, what follows a customer that does not accept, when onboarding ends, or how the customer's data is handled on its way to migration (entry, open questions 1, 3 and 5).
+
+## Error behaviour
+
+`pt.not-ready.migration-result-not-approved`, `pt.undecided.handover-to-onboarding-not-agreed`, `pt.undecided.failed-migration-or-unaccepted-setup`, `pt.undecided.migrated-customer-data-handling-rules`, `pt.undecided.customer-access-on-environment-setup` and `pt.not-permitted.production-access-granted-in-identity-access-management` exist; the other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A plan is to be recorded and no agreed terms calling for setup have been received (precondition 1) | `pt.not-ready.agreed-terms-not-received` | No plan is recorded and nothing is asked of DevOps or Product engineering | Waits for the new account or the changed subscription |
+| A part of the setup is to be asked for, the product configured or the setup put for acceptance, and no onboarding plan is recorded (precondition 2) | `pt.not-ready.onboarding-plan-not-recorded` | Nothing is asked for or configured | Has the Onboarding specialist record the plan and setup requirements |
+| The setup is to be put for acceptance and a part asked for has not been handed back (precondition 3) | `pt.not-ready.setup-not-handed-back` | Nothing is put to the customer (guarantee 3) | Waits for DevOps or Product engineering to hand the part back |
+| The setup is to be put for acceptance and the Delivery engineer has not approved the migration result (precondition 3) | `pt.not-ready.migration-result-not-approved` | Nothing is put to the customer (guarantee 3) | Waits for the Delivery engineer's approval in DevOps |
+| Customer onboarding is asked to set up the environment, migrate the data or build an integration itself | `pt.not-permitted.setup-part-done-in-devops-or-product-engineering` | It is not done here (guarantee 2) | Asks it of DevOps or Product engineering over the cross-domain contract |
+| Onboarding is asked to agree or change terms, set a price or change the subscription, or to set up what the agreed terms do not cover | `pt.not-permitted.onboarding-agrees-no-terms` | Nothing is set up and no term is changed (guarantee 4) | Brings the request to the Customer success partner; terms to Customer terms negotiation, the subscription to Subscription order handling |
+| Onboarding is asked to grant access to the customer's environment | `pt.not-permitted.production-access-granted-in-identity-access-management` | No access is changed here (guarantee 6) | Passes an access request to Identity & access management (Business Support Team) |
+| An onboarding is looked for and none is recorded for the customer | `pt.not-found.customer-onboarding-not-found` | Nothing is returned | Checks whether agreed terms were received |
+| The new account or the changed subscription is to come straight from Sales & customer contracts or Pricing & subscriptions | `pt.undecided.handover-to-onboarding-not-agreed` | Nothing crosses on an unrecorded link | Stops and raises the open question (entry, open question 4) |
+| It must be said what the customer accepts and against what criteria | `pt.undecided.customer-acceptance-criteria` | No setup is recorded as accepted on an assumed criterion | Stops and raises the open question (entry, open question 1) |
+| The customer does not accept the setup | `pt.undecided.failed-migration-or-unaccepted-setup` | Nothing is removed or redone on an assumed rule | Stops and raises the open question (entry, open question 1) |
+| Onboarding is to be recorded as ended and passed to Customer success & accounts | `pt.undecided.customer-onboarding-end-not-defined` | Nothing is recorded as ended on an assumption | Stops and raises the open question (entry, open question 3) |
+| It must be said whether an expansion calls for additional setup, or who decides | `pt.undecided.expansion-setup-need-not-defined` | No additional setup is started or refused on an assumption | Stops and raises the open question (entry, open question 2) |
+| The customer's data is to pass to DevOps and its handling rules must be known | `pt.undecided.migrated-customer-data-handling-rules` | Nothing is passed on an assumed rule | Stops and raises the open question (entry, open question 5) |
+| It must be said who grants the customer's users access to the environment | `pt.undecided.customer-access-on-environment-setup` | Open | Stops and raises the open question (entry, open question 8) |
+
+## Rules enforced
+
+- `pt:catalog/policy/customer-specific-setup-led-in-customer-onboarding-education`: guarantees 1 and 2 and the `not-permitted` error on setup parts.
+- `bss:catalog/policy/access-follows-access-policy`: guarantee 6.
+- `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: reaches the onboarding record and the customer's answer; it shows in no precondition or guarantee (no period is stated).
+- Guarantee 3 rests on `pt:catalog/contract/customer-environment-and-data-migration`, guarantee 2, and on the journey's stage order. Guarantee 4 rests on where terms and subscriptions sit (`pt:catalog/contract/account-expansion`, guarantee 4; journey stages 3 and 4), not on a catalog rule written for onboarding.
+
+## Related capabilities
+
+Edges within `pt:journey/account-expansion` only. Report only; proposed, not in a graph.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/subscription-order-handling` | precedes | `pt:capability/customer-onboarding` | Stage 4 before stage 5. Not `requires`: precondition 1 also holds for a new account, and how the changed subscription reaches this subdomain is open |
+| `pt:capability/customer-onboarding` | parallel_with | `pt:capability/customer-training-delivery` | Both at stage 5 with no order stated in this journey. In `pt:journey/customer-onboarding` training (stage 7) follows acceptance (stage 6) (entry, open question 6) |
+
+## Links
+
+- Capability entry: [`../capabilities/customer-onboarding.md`](../capabilities/customer-onboarding.md)
+- Specification: [`../specifications/customer-onboarding.feature`](../specifications/customer-onboarding.feature)
+- Rules: [`../policies/customer-specific-setup-led-in-customer-onboarding-education.md`](../policies/customer-specific-setup-led-in-customer-onboarding-education.md), [`access-follows-access-policy`](../../../business-support/knowledge-catalog/policies/access-follows-access-policy.md), [`retention-schedule-and-legal-holds-reach-everything`](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)
+- Decisions: Product Team domain map, Decisions from review, "Who onboards customers and writes user guides and help content?" and "Where does customer-specific setup sit when a new customer starts (configuration, data migration, integration, customer acceptance)?"
+- Cross-domain contracts it relies on: [`customer-onboarding-education-to-devops-data-migration-and-environment.md`](customer-onboarding-education-to-devops-data-migration-and-environment.md) and [`customer-onboarding-education-to-product-engineering-integration-work.md`](customer-onboarding-education-to-product-engineering-integration-work.md) (owner side). The other sides' capability contracts: [`customer-environment-and-data-migration`](customer-environment-and-data-migration.md); Customer integration building has none.
+
+## Open questions
+
+1. What customer acceptance requires, and what follows when the customer does not accept.
+2. Whether every expansion calls for additional setup, and who decides that one does.
+3. When onboarding ends and passes to Customer success & accounts.
+4. How the agreed terms reach Customer onboarding & education; no context-map row from Sales & customer contracts or Pricing & subscriptions.
+5. Which rules govern the customer's data on its way to migration. No law is stated; US federal and state law (states not listed) and Canadian federal and provincial law would bear on it and no source is in the RAG.
+6. The order of setup and training: parallel in `pt:journey/account-expansion`, sequential in `pt:journey/customer-onboarding`.
+7. What Product engineering hands back, and whether an integration is approved first.
+8. Who grants the customer's users access to the environment.
+9. No context-map row from Customer onboarding & education to Customers.

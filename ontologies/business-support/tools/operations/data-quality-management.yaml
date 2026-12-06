@@ -1,0 +1,271 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/data-quality-management, for one journey:
+# resolving a business data quality problem (bss:journey/data-quality-issue, stages 1, 3 and 5).
+#
+# Kept visible: a problem reported by another team is an input fact, not a request the Data
+# steward approves. The Data steward approves what Data governance & stewardship drafts
+# (expectations, assessments, follow-ups), never a team's fix. The data is fixed at source by
+# its owner, not here.
+
+id: "bss:tools/operations/data-quality-management"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/data-quality-management"
+contract: "bss:catalog/contract/data-quality-management"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/data-quality-management/propose-quality-expectation"
+    purpose: "Draft a quality expectation for a catalogued business data asset."
+    kind: command
+    when_to_use: >-
+      Use it when an expectation for a catalogued asset is to be defined or changed. An agent
+      drafts it; nothing stands until the Data steward approves it.
+    when_not_to_use: >-
+      Do not use it for an asset not in the catalog or for a product's own ontology. A draft
+      binds nobody, and whether an approved one binds a Product Team is undecided.
+    inputs:
+      - fact: "The catalog entry of the asset"
+        from: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The drafted quality expectation"
+        to: "bss:role/data-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 6]
+    errors:
+      - "bss.not-found.data-asset-not-in-catalog"
+      - "bss.declined.product-ontology-stays-with-team"
+    permission: "bss:permission/data-quality-management/propose-quality-expectation"
+    callers:
+      roles:
+        - "bss:role/data-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/data-steward"
+      moment: before_effect
+      what_is_approved: "The quality expectation, before any check runs against it."
+    open: true
+    open_note: "What an expectation consists of and what starts one are open (contract open question 5)."
+
+  - id: "bss:operation/data-quality-management/approve-quality-expectation"
+    purpose: "Approve a drafted quality expectation so that it stands and checks may run against it."
+    kind: command
+    when_to_use: >-
+      Use it when the Data steward has reviewed a drafted expectation for a catalogued asset.
+    when_not_to_use: >-
+      An AI agent never calls it. Approving does not make the expectation binding on a Product
+      Team; that is undecided.
+    inputs:
+      - fact: "The drafted quality expectation"
+        from: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved quality expectation"
+        to: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "bss.declined.quality-expectation-not-accepted"
+      - "bss.undecided.quality-expectation-binding-on-team"
+    permission: "bss:permission/data-quality-management/approve-quality-expectation"
+    callers:
+      roles:
+        - "bss:role/data-steward"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/data-steward"
+      moment: before_effect
+      what_is_approved: "The quality expectation, before any check runs against it."
+    open: true
+    open_note: "Whether and how an approved expectation reaches or binds the data's owner is open (contract open question 1)."
+
+  - id: "bss:operation/data-quality-management/check-data-quality"
+    purpose: "Check an asset's data against its approved expectations and list what does not meet them."
+    kind: query
+    when_to_use: >-
+      Use it to find quality problems in a catalogued asset by rule, against approved
+      expectations only. A failure found is a reported problem for assessment.
+    when_not_to_use: >-
+      It changes no data and puts nothing to an owner. Never check against a draft expectation.
+    inputs:
+      - fact: "The approved quality expectation"
+        from: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+        required: always
+      - fact: "The catalog entry of the asset"
+        from: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The reported quality problem"
+        to: "bss:role/data-steward"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "bss.not-found.data-asset-not-in-catalog"
+      - "bss.not-ready.quality-expectation-not-approved"
+    permission: "bss:permission/data-quality-management/check-data-quality"
+    callers:
+      roles:
+        - "bss:role/data-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "A failure may carry examples of affected records; treated as personal data until Privacy & data protection says otherwise (contract open question 8)."
+
+  - id: "bss:operation/data-quality-management/propose-quality-assessment"
+    purpose: "Take in a reported quality problem and draft the assessment of its impact and cause."
+    kind: command
+    when_to_use: >-
+      Use it when a check, an analysis or a team reports data that does not meet its
+      expectations. A report from another team is an input fact, not a request to approve.
+      An agent drafts the assessment, naming the recorded owner.
+    when_not_to_use: >-
+      It changes no data and sends nothing until the Data steward approves. Do not use it to
+      take in a report over a link no context-map row carries.
+    inputs:
+      - fact: "The reported quality problem"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "No context-map row carries a report from another team (contract open question 3); a check run here is the only recorded route."
+      - fact: "The recorded owner of the asset"
+        from: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+        required: always
+        note: "From Business data ownership assignment; whether an owner is a person is open."
+    outputs:
+      - fact: "The drafted assessment of impact and cause"
+        to: "bss:role/data-steward"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 3, 4]
+    errors:
+      - "bss.not-found.data-asset-not-in-catalog"
+      - "bss.not-found.data-asset-owner-not-recorded"
+      - "bss.undecided.data-quality-problem-route"
+    permission: "bss:permission/data-quality-management/propose-quality-assessment"
+    callers:
+      roles:
+        - "bss:role/data-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/data-steward"
+      moment: before_effect
+      what_is_approved: "The assessment of impact and cause, before it is put to the owner or handed on."
+    open: true
+    open_note: "The route for reports from other teams, and a suspected breach found during assessment, are open (contract open questions 3 and 7)."
+
+  - id: "bss:operation/data-quality-management/approve-quality-assessment"
+    purpose: "Approve an assessment so that the problem is put to the data's recorded owner, or goes on as a non-breach data loss."
+    kind: command
+    when_to_use: >-
+      Use it when the Data steward has reviewed a drafted assessment. Customer data lost or
+      corrupted inside a product goes on to Data loss recovery support.
+    when_not_to_use: >-
+      An AI agent never calls it. It fixes no data, takes over no product ontology and moves
+      no loss away from the Product Team.
+    inputs:
+      - fact: "The drafted assessment of impact and cause"
+        from: "bss:subdomain/data-governance-stewardship"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The approved assessment of impact and cause"
+        to: "open"
+        personal_data: true
+      - fact: "The hand-on to non-breach data loss"
+        to: "bss:role/data-steward"
+        personal_data: true
+    preconditions: [2, 3]
+    guarantees: [1, 3, 4, 5, 6]
+    errors:
+      - "bss.not-ready.quality-assessment-not-approved"
+      - "bss.not-found.data-asset-owner-not-recorded"
+      - "bss.declined.data-fix-stays-with-owner"
+      - "bss.declined.product-ontology-stays-with-team"
+      - "bss.declined.data-loss-restoration-stays-with-team"
+      - "bss.undecided.data-quality-problem-route"
+      - "bss.undecided.corporate-data-quality-fix-route"
+    permission: "bss:permission/data-quality-management/approve-quality-assessment"
+    callers:
+      roles:
+        - "bss:role/data-steward"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/data-steward"
+      moment: before_effect
+      what_is_approved: "The assessment of impact and cause, before it is put to the owner or handed on."
+    open: true
+    open_note: "No context-map row carries the assessment to an owner in another team, and no fix route exists for corporate data (contract open questions 3 and 6)."
+
+  - id: "bss:operation/data-quality-management/record-quality-follow-up"
+    purpose: "Record, once the owner reports the fix at source, that the problem is fixed."
+    kind: command
+    when_to_use: >-
+      Use it at follow-up, once the data's owner has reported the problem fixed at source. An
+      agent drafts the follow-up; the Data steward approves it before it is recorded.
+    when_not_to_use: >-
+      Never record a problem as fixed before the owner reports it. It sends no notice to users
+      of the data while who they are is undecided.
+    inputs:
+      - fact: "The owner's report of the fix"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "No context-map row carries it back from a Product Team or the Management Team (contract open question 3)."
+    outputs:
+      - fact: "The follow-up record"
+        to: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+      - fact: "The notice to users of the data"
+        to: "open"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [1, 6, 7]
+    errors:
+      - "bss.not-ready.quality-problem-not-fixed-at-source"
+      - "bss.not-ready.quality-assessment-not-approved"
+      - "bss.undecided.data-quality-notice-recipients"
+    permission: "bss:permission/data-quality-management/record-quality-follow-up"
+    callers:
+      roles:
+        - "bss:role/data-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/data-steward"
+      moment: before_effect
+      what_is_approved: "The follow-up, before the problem is recorded as fixed."
+    open: true
+    open_note: "Who the users of the data are, how they are told, and what follows when the owner does not fix are open (contract open questions 2 and 4)."
+
+events: []
+
+open_questions:
+  - "No event is defined: no context-map row carries a quality problem in, or an assessment, follow-up or notice out, and no cross-domain contract exists."
+  - "The secondary mode is deterministic: check-data-quality runs by rule against approved expectations; what an expectation consists of is not recorded."
+  - "No decline operation is designed: a decline is the Data steward not approving (bss.declined.quality-expectation-not-accepted)."
+  - "Reports and assessments are marked as holding personal data on a cautious reading (contract open question 8); to be reviewed with Privacy & data protection."

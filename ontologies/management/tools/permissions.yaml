@@ -876,6 +876,36 @@ permissions:
   ai_agent: unattended
   description: See which certifications stand as gained or kept, and which audits are handed over and waiting.
   described: true
+- id: mgmt:permission/code-of-conduct-application/record-conduct-concern
+  capability: mgmt:capability/code-of-conduct-application
+  kind: command
+  operations:
+  - mgmt:operation/code-of-conduct-application/record-conduct-concern
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/code-of-conduct-application/hand-over-complaint-referral
+  capability: mgmt:capability/code-of-conduct-application
+  kind: command
+  operations:
+  - mgmt:operation/code-of-conduct-application/hand-over-complaint-referral
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/code-of-conduct-application/record-in-team-handling
+  capability: mgmt:capability/code-of-conduct-application
+  kind: command
+  operations:
+  - mgmt:operation/code-of-conduct-application/record-in-team-handling
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/code-of-conduct-stewardship/propose-code-change
   capability: mgmt:capability/code-of-conduct-stewardship
   kind: command
@@ -1166,6 +1196,56 @@ permissions:
   ai_agent: none
   description: Read whether and how protection and support were taken up for a complainant, inside Human Resources only.
   described: true
+- id: mgmt:permission/complaint-intake/check-complaint-route
+  capability: mgmt:capability/complaint-intake
+  kind: query
+  operations:
+  - mgmt:operation/complaint-intake/check-complaint-route
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/complaint-intake/record-complaint
+  capability: mgmt:capability/complaint-intake
+  kind: command
+  operations:
+  - mgmt:operation/complaint-intake/record-complaint
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/complaint-intake/hand-over-complaint
+  capability: mgmt:capability/complaint-intake
+  kind: command
+  operations:
+  - mgmt:operation/complaint-intake/hand-over-complaint
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/complaint-intake/hand-over-complainant
+  capability: mgmt:capability/complaint-intake
+  kind: command
+  operations:
+  - mgmt:operation/complaint-intake/hand-over-complainant
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/complaint-intake/read-complaint
+  capability: mgmt:capability/complaint-intake
+  kind: query
+  operations:
+  - mgmt:operation/complaint-intake/read-complaint
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/complaint-investigation/check-investigator-independence
   capability: mgmt:capability/complaint-investigation
   kind: query
@@ -3076,6 +3156,56 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see, inside Finance & Investor Relations, how much of each funding envelope a product and team has used and the results against it for a closed period. No personal data.
   described: true
+- id: mgmt:permission/governance-report-handling/record-report-received
+  capability: mgmt:capability/governance-report-handling
+  kind: command
+  operations:
+  - mgmt:operation/governance-report-handling/record-report-received
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/governance-report-handling/check-report-route
+  capability: mgmt:capability/governance-report-handling
+  kind: query
+  operations:
+  - mgmt:operation/governance-report-handling/check-report-route
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/governance-report-handling/hand-over-report-for-investigation
+  capability: mgmt:capability/governance-report-handling
+  kind: command
+  operations:
+  - mgmt:operation/governance-report-handling/hand-over-report-for-investigation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/governance-report-handling/hand-over-report-to-board
+  capability: mgmt:capability/governance-report-handling
+  kind: command
+  operations:
+  - mgmt:operation/governance-report-handling/hand-over-report-to-board
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/governance-report-handling/hand-over-findings-to-decider
+  capability: mgmt:capability/governance-report-handling
+  kind: command
+  operations:
+  - mgmt:operation/governance-report-handling/hand-over-findings-to-decider
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/government-inquiry-response/record-inquiry
   capability: mgmt:capability/government-inquiry-response
   kind: command
@@ -3246,6 +3376,66 @@ permissions:
   ai_agent: none
   description: Lets a person decline a prepared load, so that the HR/payroll system keeps the rates it held. Never given to an AI agent.
   described: true
+- id: mgmt:permission/industry-and-analyst-relations/record-relationship
+  capability: mgmt:capability/industry-and-analyst-relations
+  kind: command
+  operations:
+  - mgmt:operation/industry-and-analyst-relations/record-relationship
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/industry-and-analyst-relations/propose-briefing
+  capability: mgmt:capability/industry-and-analyst-relations
+  kind: command
+  operations:
+  - mgmt:operation/industry-and-analyst-relations/propose-briefing
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/industry-and-analyst-relations/publish-briefing
+  capability: mgmt:capability/industry-and-analyst-relations
+  kind: command
+  operations:
+  - mgmt:operation/industry-and-analyst-relations/publish-briefing
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/industry-and-analyst-relations/withdraw-briefing
+  capability: mgmt:capability/industry-and-analyst-relations
+  kind: command
+  operations:
+  - mgmt:operation/industry-and-analyst-relations/withdraw-briefing
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/industry-and-analyst-relations/record-market-intelligence
+  capability: mgmt:capability/industry-and-analyst-relations
+  kind: command
+  operations:
+  - mgmt:operation/industry-and-analyst-relations/record-market-intelligence
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/industry-and-analyst-relations/list-relationships
+  capability: mgmt:capability/industry-and-analyst-relations
+  kind: query
+  operations:
+  - mgmt:operation/industry-and-analyst-relations/list-relationships
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/insurance-programme-management/hand-over-claim-notification
   capability: mgmt:capability/insurance-programme-management
   kind: command

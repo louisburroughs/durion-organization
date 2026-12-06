@@ -1,0 +1,197 @@
+# Tool design for the capability "Capacity planning practice". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/capacity-planning-practice, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here forecasts a product's load, plans or changes its capacity,
+# computes its comparison of actual use with the forecast, sets a budget or requires a team
+# to use a practice. No provider or product is named anywhere in this file.
+
+id: "tech:tools/operations/capacity-planning-practice"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/capacity-planning-practice"
+contract: "tech:catalog/contract/capacity-planning-practice"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/capacity-planning-practice/propose-capacity-planning-practice"
+    purpose: "Draft a capacity planning practice and its tooling, for the Reliability practice engineer to approve."
+    kind: command
+    when_to_use: >-
+      Use it when a practice for forecasting load, planning capacity and its cost and comparing
+      actual use with the forecast is needed, or an offered one must change. An AI agent may draft
+      it. The draft is offered to no team until it is approved.
+    when_not_to_use: >-
+      Do not use it to forecast a product's load or plan its capacity: that is the Product Team's
+      Capacity and cost planning. Do not use it to say what a plan's approval commits, which periods
+      a plan covers or where tracked cost comes from.
+    inputs:
+      - fact: "A drafted capacity planning practice"
+        from: "tech:subdomain/reliability-observability-practices"
+        personal_data: false
+        required: always
+      - fact: "Load and usage metrics tooling"
+        from: "tech:role/observability-tooling-engineer"
+        personal_data: false
+        required: open
+        note: "Open: whether offered here or in Monitoring tooling provision (contract open question 2)."
+    outputs:
+      - fact: "The drafted practice, awaiting approval"
+        to: "tech:role/reliability-practice-engineer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 5, 6]
+    errors:
+      - "tech.undecided.capacity-usage-metrics-tooling-split"
+      - "tech.declined.capacity-practice-sets-no-budget"
+      - "pt.undecided.capacity-plan-budget-commitment"
+      - "pt.undecided.capacity-plan-periods-undefined"
+      - "pt.undecided.capacity-cost-tracking-source-undefined"
+    permission: "tech:permission/capacity-planning-practice/propose-capacity-planning-practice"
+    callers:
+      roles:
+        - "tech:role/reliability-practice-engineer"
+        - "tech:role/observability-tooling-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/reliability-practice-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted practice, before any team is offered it."
+    open: true
+    open_note: "The split with Monitoring tooling provision, what prompts a practice and the Product Team's undecided points are open (contract open questions 2 to 4)."
+
+  - id: "tech:operation/capacity-planning-practice/approve-capacity-planning-practice"
+    purpose: "Approve a drafted capacity planning practice, so that it is offered with its tooling to every Product Team."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Reliability practice engineer role has checked the drafted
+      practice and its tooling and accepts them.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves nothing in any product, changes no budget and
+      requires no team to use the practice.
+    inputs:
+      - fact: "A drafted capacity planning practice"
+        from: "tech:subdomain/reliability-observability-practices"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline of the practice"
+        from: "tech:role/reliability-practice-engineer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "An offered capacity planning practice"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 3, 4, 5, 6]
+    errors:
+      - "tech.not-found.capacity-planning-practice-draft-not-found"
+      - "tech.not-ready.capacity-planning-practice-not-approved"
+      - "tech.declined.capacity-planning-practice-is-not-a-requirement"
+      - "tech.undecided.capacity-planning-practice-route-to-product-team"
+      - "tech.undecided.capacity-planning-practice-checks-before-approval"
+    permission: "tech:permission/capacity-planning-practice/approve-capacity-planning-practice"
+    callers:
+      roles:
+        - "tech:role/reliability-practice-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/reliability-practice-engineer"
+      moment: before_effect
+      what_is_approved: "That the drafted practice and its tooling are offered to every Product Team."
+    open: true
+    open_note: "Which row carries the practice to SRE and DevOps, and what is checked before approval, are open (contract open questions 1 and 3)."
+
+  - id: "tech:operation/capacity-planning-practice/decline-capacity-planning-practice"
+    purpose: "Decline a drafted capacity planning practice, so that no team is offered it."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Reliability practice engineer role does not accept the
+      drafted practice.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no practice already offered and changes no product.
+    inputs:
+      - fact: "A drafted capacity planning practice"
+        from: "tech:subdomain/reliability-observability-practices"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline of the practice"
+        from: "tech:role/reliability-practice-engineer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That a practice is offered to no team"
+        to: "tech:subdomain/reliability-observability-practices"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "tech.not-found.capacity-planning-practice-draft-not-found"
+      - "tech.declined.capacity-planning-practice-not-accepted"
+    permission: "tech:permission/capacity-planning-practice/decline-capacity-planning-practice"
+    callers:
+      roles:
+        - "tech:role/reliability-practice-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/reliability-practice-engineer"
+      moment: before_effect
+      what_is_approved: "That the drafted practice does not stand."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/capacity-planning-practice/list-capacity-planning-practices"
+    purpose: "List the capacity planning practices and tooling offered to Product Teams."
+    kind: query
+    when_to_use: >-
+      Use it when a Product Team plans growth, a launch or a cost review and looks for the practices
+      on offer for forecasting its load and planning its capacity and cost.
+    when_not_to_use: >-
+      It never returns a draft as an offered practice. It returns no product's forecast, plan, cost
+      or comparison of actual use, and says nothing about whether a team uses a practice.
+    inputs:
+      - fact: "That the offered practices are asked for"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to approve. Also asked from DevOps and from within the Technical Team; the route is open (contract open question 1)."
+    outputs:
+      - fact: "An offered capacity planning practice"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 2, 5]
+    errors:
+      - "tech.not-found.no-capacity-planning-practice-offered"
+      - "tech.declined.capacity-planning-is-provided-not-run"
+    permission: "tech:permission/capacity-planning-practice/list-capacity-planning-practices"
+    callers:
+      roles:
+        - "tech:role/reliability-practice-engineer"
+        - "tech:role/observability-tooling-engineer"
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/delivery-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which context-map row carries the practice to SRE and DevOps is open (contract open question 1)."
+
+open_questions:
+  - "No event is emitted: no cross-domain contract is recorded as carrying a capacity planning practice to SRE or DevOps (contract open question 1)."
+  - "No operation offers load and usage metrics tooling on its own: whether it is offered here or in Monitoring tooling provision is open (contract open question 2)."
+  - "No operation withdraws a superseded practice (contract open question 5)."
+  - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the capability offers practices and runs nothing in a product."

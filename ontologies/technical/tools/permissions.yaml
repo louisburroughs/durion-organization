@@ -1166,6 +1166,36 @@ permissions:
   ai_agent: none
   description: Record that a build-or-buy outcome no longer stands; held by a person, never an AI agent.
   described: true
+- id: tech:permission/business-decision-traceability/record-decision-link
+  capability: tech:capability/business-decision-traceability
+  kind: command
+  operations:
+  - tech:operation/business-decision-traceability/record-decision-link
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/business-decision-traceability/check-decision-links
+  capability: tech:capability/business-decision-traceability
+  kind: query
+  operations:
+  - tech:operation/business-decision-traceability/check-decision-links
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/business-decision-traceability/read-decision-link
+  capability: tech:capability/business-decision-traceability
+  kind: query
+  operations:
+  - tech:operation/business-decision-traceability/read-decision-link
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/capability-and-cross-domain-contract-method/propose-contract-method
   capability: tech:capability/capability-and-cross-domain-contract-method
   kind: command
@@ -1246,6 +1276,46 @@ permissions:
   ai_agent: with_person
   description: Read a person's recorded capability assessment.
   described: true
+- id: tech:permission/capacity-planning-practice/propose-capacity-planning-practice
+  capability: tech:capability/capacity-planning-practice
+  kind: command
+  operations:
+  - tech:operation/capacity-planning-practice/propose-capacity-planning-practice
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/capacity-planning-practice/approve-capacity-planning-practice
+  capability: tech:capability/capacity-planning-practice
+  kind: command
+  operations:
+  - tech:operation/capacity-planning-practice/approve-capacity-planning-practice
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/capacity-planning-practice/decline-capacity-planning-practice
+  capability: tech:capability/capacity-planning-practice
+  kind: command
+  operations:
+  - tech:operation/capacity-planning-practice/decline-capacity-planning-practice
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/capacity-planning-practice/list-capacity-planning-practices
+  capability: tech:capability/capacity-planning-practice
+  kind: query
+  operations:
+  - tech:operation/capacity-planning-practice/list-capacity-planning-practices
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/commitment-matching/read-commitment-matches
   capability: tech:capability/commitment-matching
   kind: query

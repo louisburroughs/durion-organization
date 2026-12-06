@@ -1,0 +1,84 @@
+---
+id: bss:catalog/capability/anonymised-pattern-sharing
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/anonymised-pattern-sharing]
+sources: [ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md, ontologies/management/domain-models/context-map.md, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, mgmt:catalog/capability/retention-risk-review, mgmt:catalog/contract/retention-risk-review]
+---
+
+# Anonymised pattern sharing
+
+**Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed.
+
+Distils recurring themes from coaching into anonymised patterns that can cross the confidentiality wall without naming people.
+
+## Where it sits
+
+Team & individual coaching, in the Coaching & Advice domain of the Business Support Team (graph, `part_of`). A subdomain says where the responsibility lives; it does not act.
+
+The graph relates it to Conflict coaching & advice ("exchange of anonymised patterns, both ways"), matching the context-map row "Team & individual coaching | Conflict coaching & advice (both ways) | anonymised patterns | The two kinds of coaching learn from each other without naming people" (context map, section 1). It also relates it to People-practice training & materials ("reinforcement of coaching with people-practice training"). Inside Coaching & Advice, "Engagement and case notes stay inside each subdomain; only anonymised patterns are shared" (context map, section 2).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Self-management coach (`bss:role/self-management-coach`).
+- Contributing: Conflict coach (`bss:role/mediator`), "Anonymised recurring themes from conflict coaching, without case content"; Improvement walk host (`bss:role/improvement-walk-host`), "Recurring improvement themes seen across the kaizen and gemba walks".
+- In `mgmt:journey/engagement-and-retention-review`, stage 3, the journey names the Self-management coach only. The Management Team's Reward and retention specialist (`mgmt:role/reward-and-retention-specialist`) uses the review that follows in stage 4; whether that role receives anything from this capability is open (open question 1).
+
+## How it is done
+
+Candidate, from the graph: **AI-assisted**, **in-house**. "Only the coach holds the confidential content and must judge re-identification risk; AI helps word patterns the coach has already stripped." So the coach strips the content and judges whether a pattern could identify anyone; AI only helps with the wording of what is already stripped.
+
+## Starts when
+
+- Recurring themes appear across coaching and conflict coaching engagements (`bss:journey/anonymised-pattern-sharing`, trigger; stage 1, "Distillation of recurring themes").
+- In `mgmt:journey/engagement-and-retention-review`: stage 3, "Use of anonymised coaching patterns", after engagement signals (stage 1) and exit feedback (stage 2) have been gathered, during an engagement survey or review point or a rise in departures (journey trigger). What this capability is asked for at that point, and by which message, is not recorded (open question 1).
+
+## Ends when
+
+Anonymised patterns have reached the places that can act on them, with no content or person identifiable (`bss:journey/anonymised-pattern-sharing`, outcome). For the Management journey, whether a pattern reaches Talent retention at all is open (open question 1); until it is decided, the Management journey's stage 3 ends with nothing passed to it.
+
+## Exceptions
+
+Settled by recorded statements:
+
+- **Somebody outside coaching asks what was said, or about a person or an engagement.** Nothing said is passed on; only anonymised patterns, agreed outcomes and, on escalation, the list of steps already taken cross the wall ([Coaching content stays behind the confidentiality wall](../policies/coaching-content-stays-behind-confidentiality-wall.md)). This holds for a retention review: the Management Team's own entry records that "Nothing the member said in coaching ... reaches the review" (`mgmt:catalog/capability/retention-risk-review`, Exceptions).
+- **A pattern could point to a person.** It is not shared: patterns cross "without naming people" (graph description) and the coach "must judge re-identification risk" (graph mode reason).
+- **AI is asked to judge or to work from content.** AI helps word patterns the coach has already stripped and judges nothing (graph mode reason). What AI may be given of coaching content in general is open (policy, open question 4).
+- **Notes of one engagement to another Coaching & Advice subdomain.** Not passed: engagement and case notes stay in their subdomain; only patterns cross (context map, section 2).
+
+Not settled; each is an open question:
+
+- The test for adequate anonymisation (open question 2).
+- Whether a privacy check is required before a pattern is shared (open question 3).
+- Patterns to Talent retention (open question 1).
+
+## Rules it depends on
+
+- [Coaching content stays behind the confidentiality wall](../policies/coaching-content-stays-behind-confidentiality-wall.md) (`bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`, Business Support, draft).
+- [People risk is reported in aggregate only](../../../management/knowledge-catalog/policies/people-risk-reported-in-aggregate-only.md) (Management Team, draft): the Management side's rule for what leaves Human Resources. It does not bind this capability; it is listed because the same small-group question arises (open question 2).
+- Context-map design rule "Between domains, only agreed messages cross" (`CLAUDE.md`; Business Support context map, design principle 4). Not a catalog entry of its own.
+
+## Used by
+
+- `mgmt:journey/engagement-and-retention-review`, stage 3, "Use of anonymised coaching patterns". This entry, its specification and its contract were written for this use.
+- `bss:journey/anonymised-pattern-sharing` (home journey), stages 1 and 3. Listed from the graph; covered where its sources are clear.
+
+## Specification
+
+[`../specifications/anonymised-pattern-sharing.feature`](../specifications/anonymised-pattern-sharing.feature)
+
+## Contract
+
+[`../contracts/anonymised-pattern-sharing.md`](../contracts/anonymised-pattern-sharing.md) (draft). No cross-domain contract was written: the exchange with Conflict coaching & advice stays inside the Coaching & Advice domain, and no context-map row carries patterns to the Management Team's Talent retention (open question 1).
+
+## Open questions
+
+1. **No context-map row carries anonymised patterns to the Management Team.** The Management journey uses this capability at stage 3, before Talent retention's review (stage 4), but neither the Business Support nor the Management context map has a row for it; the Management Team's retention-risk review lists the patterns as an input with an open source (`mgmt:catalog/contract/retention-risk-review`, input "Anonymised coaching patterns" and open question 4). Design principle 3 lets anonymised patterns cross the wall; it does not say to whom. Until a row is recorded, nothing is handed to Talent retention.
+2. **The test for adequate anonymisation is not defined** (gap in `bss:journey/anonymised-pattern-sharing`, stage 1). In a small company a theme from few engagements could point to a team or a person; the Management Team has the same undecided point for aggregates (`mgmt:catalog/policy/people-risk-reported-in-aggregate-only`, open questions). Until defined, the coach's judgement is the only test (graph mode reason).
+3. **Whether a privacy check is required before a pattern is shared.** The home journey puts a re-identification check by the Privacy officer at stage 2 (Data protection impact checks); the Management journey has no such stage; when a check is required is undecided (`bss.undecided.privacy-check-required`; `bss:catalog/capability/data-protection-impact-checks`, open question 2).
+4. What a pattern holds, how long it is kept, and whether recipients may pass it on: nothing records it. The shape of a pattern in the contract is *Proposed*.
+5. Whether patterns go to People-practice training & materials on the row "People-practice training & materials | Team & individual coaching (both ways) | people-practice coaching". The graph relates them; the row names coaching, not patterns. Not needed for the Management journey.
+6. Outside evidence is missing: whether any US federal or state law, or Canadian federal or provincial law, bears on drawing anonymised patterns from coaching conversations or on what counts as de-identified information about employees. The US states where people work are not listed. Nothing here states the law.

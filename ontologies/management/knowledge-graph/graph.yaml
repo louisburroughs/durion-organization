@@ -521,6 +521,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Recording and routing are programmable, but people raising a complaint need a person they can trust to receive it."
+    sources: ["mgmt:catalog/capability/complaint-intake", "mgmt:catalog/contract/complaint-intake"]
   - id: mgmt:capability/complaint-investigation
     type: Capability
     label: "Complaint investigation"
@@ -588,6 +589,7 @@ nodes:
       mode_reason: "Investigating a report about Governance needs an independent, trusted person and strict confidentiality; AI only helps with the record."
 
   # Capabilities of Strategy
+    sources: ["mgmt:catalog/capability/governance-report-handling", "mgmt:catalog/contract/governance-report-handling"]
   - id: mgmt:capability/strategic-theme-setting
     type: Capability
     label: "Strategic theme setting"
@@ -689,6 +691,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "Relationships with analysts and industry groups are held between people; AI only helps prepare briefings and follow-ups."
+    sources: ["mgmt:catalog/capability/industry-and-analyst-relations", "mgmt:catalog/contract/industry-and-analyst-relations"]
   - id: mgmt:capability/company-benchmarking
     type: Capability
     label: "Company benchmarking"
@@ -2208,6 +2211,7 @@ nodes:
       mode_reason: "Applying conduct rules to peers needs judgement, confidentiality and accountability that members must carry themselves."
 
   # Capabilities of Membership & hiring
+    sources: ["mgmt:catalog/capability/code-of-conduct-application", "mgmt:catalog/contract/code-of-conduct-application"]
   - id: mgmt:capability/member-selection
     type: Capability
     label: "Member selection"
@@ -14261,6 +14265,66 @@ nodes:
       status: draft
       glossary: mgmt:catalog/glossary
     sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:specification/code-of-conduct-application
+    type: Document
+    label: "Code of conduct application (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/code-of-conduct-application"]
+  - id: mgmt:specification/complaint-intake
+    type: Document
+    label: "Complaint intake (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/complaint-intake"]
+  - id: mgmt:specification/governance-report-handling
+    type: Document
+    label: "Governance report handling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/governance-report-handling"]
+  - id: mgmt:specification/industry-and-analyst-relations
+    type: Document
+    label: "Industry and analyst relations (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/industry-and-analyst-relations"]
+  - id: mgmt:contract/code-of-conduct-application
+    type: Document
+    label: "Code of conduct application: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/code-of-conduct-application"]
+  - id: mgmt:contract/complaint-intake
+    type: Document
+    label: "Complaint intake: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/complaint-intake"]
+  - id: mgmt:contract/governance-report-handling
+    type: Document
+    label: "Governance report handling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/governance-report-handling"]
+  - id: mgmt:contract/industry-and-analyst-relations
+    type: Document
+    label: "Industry and analyst relations: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/industry-and-analyst-relations"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -36199,3 +36263,57 @@ edges:
     props:
       basis: "mgmt:catalog/contract/aggregate-people-risk-reporting (input 'Retention-risk trends'); Management glossary, Retention-risk trends"
       note: "Its retention-risk trends are an input of aggregate people-risk reporting; not requires, since that report can be made from other signals. Both are in stage 1 of mgmt:journey/people-risk-reporting."
+  - from: mgmt:capability/code-of-conduct-application
+    to: mgmt:policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
+    type: governed_by
+  - from: mgmt:capability/code-of-conduct-application
+    to: mgmt:policy/complaints-about-management-team-members-received-in-governance
+    type: governed_by
+  - from: mgmt:capability/code-of-conduct-application
+    to: mgmt:policy/consensus-unless-on-the-executive-decision-list
+    type: governed_by
+  - from: mgmt:capability/code-of-conduct-application
+    to: mgmt:specification/code-of-conduct-application
+    type: documented_by
+  - from: mgmt:capability/complaint-intake
+    to: mgmt:policy/complaints-about-management-team-members-received-in-governance
+    type: governed_by
+  - from: mgmt:capability/complaint-intake
+    to: mgmt:policy/people-risk-reported-in-aggregate-only
+    type: governed_by
+  - from: mgmt:capability/complaint-intake
+    to: mgmt:specification/complaint-intake
+    type: documented_by
+  - from: mgmt:capability/governance-report-handling
+    to: mgmt:policy/complaints-about-management-team-members-received-in-governance
+    type: governed_by
+  - from: mgmt:capability/governance-report-handling
+    to: mgmt:policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
+    type: governed_by
+  - from: mgmt:capability/governance-report-handling
+    to: mgmt:policy/people-risk-reported-in-aggregate-only
+    type: governed_by
+  - from: mgmt:capability/governance-report-handling
+    to: mgmt:specification/governance-report-handling
+    type: documented_by
+  - from: mgmt:capability/industry-and-analyst-relations
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/industry-and-analyst-relations
+    to: mgmt:policy/outside-communications-in-the-corporations-name
+    type: governed_by
+  - from: mgmt:capability/industry-and-analyst-relations
+    to: mgmt:specification/industry-and-analyst-relations
+    type: documented_by
+  - from: mgmt:capability/code-of-conduct-application
+    to: mgmt:contract/code-of-conduct-application
+    type: documented_by
+  - from: mgmt:capability/complaint-intake
+    to: mgmt:contract/complaint-intake
+    type: documented_by
+  - from: mgmt:capability/governance-report-handling
+    to: mgmt:contract/governance-report-handling
+    type: documented_by
+  - from: mgmt:capability/industry-and-analyst-relations
+    to: mgmt:contract/industry-and-analyst-relations
+    type: documented_by

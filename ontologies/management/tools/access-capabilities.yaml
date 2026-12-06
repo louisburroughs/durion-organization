@@ -559,6 +559,17 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/enterprise-risk-officer
+- id: mgmt:access/code-of-conduct-application
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/code-of-conduct-application/record-conduct-concern
+  - mgmt:permission/code-of-conduct-application/hand-over-complaint-referral
+  - mgmt:permission/code-of-conduct-application/record-in-team-handling
+  basis: owned_by
+  roles:
+  - mgmt:role/management-consensus-facilitator
 - id: mgmt:access/collect-and-attribute-revenue
   label: Collect and attribute product revenue
   description: Record the payments collected through the billing service, attribute them to the earning team and pass revenue by team and cash receipts on.
@@ -715,6 +726,19 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/employment-and-separation-officer
+- id: mgmt:access/complaint-intake
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/complaint-intake/check-complaint-route
+  - mgmt:permission/complaint-intake/record-complaint
+  - mgmt:permission/complaint-intake/hand-over-complaint
+  - mgmt:permission/complaint-intake/hand-over-complainant
+  - mgmt:permission/complaint-intake/read-complaint
+  basis: owned_by
+  roles:
+  - mgmt:role/employee-relations-investigator
 - id: mgmt:access/complaint-investigation-work
   label: Investigating complaints
   description: Check independence, open an investigation, record findings, pass findings on for a decision and confirm a complainant has protection.
@@ -1898,6 +1922,19 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/treasurer
+- id: mgmt:access/governance-report-handling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/governance-report-handling/record-report-received
+  - mgmt:permission/governance-report-handling/check-report-route
+  - mgmt:permission/governance-report-handling/hand-over-report-for-investigation
+  - mgmt:permission/governance-report-handling/hand-over-report-to-board
+  - mgmt:permission/governance-report-handling/hand-over-findings-to-decider
+  basis: owned_by
+  roles:
+  - mgmt:role/employee-relations-investigator
 - id: mgmt:access/government-inquiry-following
   label: Following an inquiry that overlaps a dispute
   description: Reads where an inquiry stands so that a dispute or a legal hold already in place can be coordinated with it.
@@ -2109,6 +2146,20 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/payroll-and-benefits-administrator
+- id: mgmt:access/industry-and-analyst-relations
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/industry-and-analyst-relations/record-relationship
+  - mgmt:permission/industry-and-analyst-relations/propose-briefing
+  - mgmt:permission/industry-and-analyst-relations/publish-briefing
+  - mgmt:permission/industry-and-analyst-relations/withdraw-briefing
+  - mgmt:permission/industry-and-analyst-relations/record-market-intelligence
+  - mgmt:permission/industry-and-analyst-relations/list-relationships
+  basis: owned_by
+  roles:
+  - mgmt:role/chief-executive-officer
 - id: mgmt:access/insurance-claim-reading-for-disputes
   label: Follow the insurance claim beside the defence
   description: Read the cover in force and where an insurance claim stands while directing the defence of the same claim.

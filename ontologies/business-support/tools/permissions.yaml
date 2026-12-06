@@ -226,6 +226,46 @@ permissions:
   ai_agent: with_person
   description: Record that approved analytics training was delivered to the team that asked for it, and pass method feedback to the methods steward; records nothing about an individual.
   described: true
+- id: bss:permission/anonymised-pattern-sharing/propose-pattern-wording
+  capability: bss:capability/anonymised-pattern-sharing
+  kind: command
+  operations:
+  - bss:operation/anonymised-pattern-sharing/propose-pattern-wording
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/anonymised-pattern-sharing/record-anonymised-pattern
+  capability: bss:capability/anonymised-pattern-sharing
+  kind: command
+  operations:
+  - bss:operation/anonymised-pattern-sharing/record-anonymised-pattern
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/anonymised-pattern-sharing/hand-over-anonymised-pattern
+  capability: bss:capability/anonymised-pattern-sharing
+  kind: command
+  operations:
+  - bss:operation/anonymised-pattern-sharing/hand-over-anonymised-pattern
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/anonymised-pattern-sharing/list-anonymised-patterns
+  capability: bss:capability/anonymised-pattern-sharing
+  kind: query
+  operations:
+  - bss:operation/anonymised-pattern-sharing/list-anonymised-patterns
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/applicant-record-keeping/record-screening-step
   capability: bss:capability/applicant-record-keeping
   kind: command
@@ -1076,6 +1116,66 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read the approved result of a data protection impact check and its compliant path.
   described: true
+- id: bss:permission/data-quality-management/propose-quality-expectation
+  capability: bss:capability/data-quality-management
+  kind: command
+  operations:
+  - bss:operation/data-quality-management/propose-quality-expectation
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/data-quality-management/approve-quality-expectation
+  capability: bss:capability/data-quality-management
+  kind: command
+  operations:
+  - bss:operation/data-quality-management/approve-quality-expectation
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/data-quality-management/check-data-quality
+  capability: bss:capability/data-quality-management
+  kind: query
+  operations:
+  - bss:operation/data-quality-management/check-data-quality
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/data-quality-management/propose-quality-assessment
+  capability: bss:capability/data-quality-management
+  kind: command
+  operations:
+  - bss:operation/data-quality-management/propose-quality-assessment
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/data-quality-management/approve-quality-assessment
+  capability: bss:capability/data-quality-management
+  kind: command
+  operations:
+  - bss:operation/data-quality-management/approve-quality-assessment
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/data-quality-management/record-quality-follow-up
+  capability: bss:capability/data-quality-management
+  kind: command
+  operations:
+  - bss:operation/data-quality-management/record-quality-follow-up
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/delegated-limits-publication/publish-limits
   capability: bss:capability/delegated-limits-publication
   kind: command

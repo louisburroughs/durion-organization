@@ -1366,6 +1366,46 @@ permissions:
   ai_agent: with_person
   description: Put a lesson brought back from a walk to the team's own consensus decision on whether to adopt it.
   described: true
+- id: pt:permission/customer-account-reviews/check-review-evidence
+  capability: pt:capability/customer-account-reviews
+  kind: query
+  operations:
+  - pt:operation/customer-account-reviews/check-review-evidence
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/customer-account-reviews/record-review-outcome
+  capability: pt:capability/customer-account-reviews
+  kind: command
+  operations:
+  - pt:operation/customer-account-reviews/record-review-outcome
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/customer-account-reviews/record-diagnosed-cause
+  capability: pt:capability/customer-account-reviews
+  kind: command
+  operations:
+  - pt:operation/customer-account-reviews/record-diagnosed-cause
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/customer-account-reviews/read-account-review
+  capability: pt:capability/customer-account-reviews
+  kind: query
+  operations:
+  - pt:operation/customer-account-reviews/read-account-review
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/customer-analysis/record-customer-findings
   capability: pt:capability/customer-analysis
   kind: command
@@ -1666,6 +1706,86 @@ permissions:
   ai_agent: unattended
   description: Lets the holder see how far a customer's closure has come; names the customer and returns none of its data.
   described: true
+- id: pt:permission/customer-experience-design/propose-design
+  capability: pt:capability/customer-experience-design
+  kind: command
+  operations:
+  - pt:operation/customer-experience-design/propose-design
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/customer-experience-design/record-agreed-design
+  capability: pt:capability/customer-experience-design
+  kind: command
+  operations:
+  - pt:operation/customer-experience-design/record-agreed-design
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/customer-experience-design/record-alignment
+  capability: pt:capability/customer-experience-design
+  kind: command
+  operations:
+  - pt:operation/customer-experience-design/record-alignment
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/customer-experience-design/read-design
+  capability: pt:capability/customer-experience-design
+  kind: query
+  operations:
+  - pt:operation/customer-experience-design/read-design
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/customer-integration-building/propose-customer-integration
+  capability: pt:capability/customer-integration-building
+  kind: command
+  operations:
+  - pt:operation/customer-integration-building/propose-customer-integration
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/customer-integration-building/approve-customer-integration
+  capability: pt:capability/customer-integration-building
+  kind: command
+  operations:
+  - pt:operation/customer-integration-building/approve-customer-integration
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/customer-integration-building/decline-customer-integration
+  capability: pt:capability/customer-integration-building
+  kind: command
+  operations:
+  - pt:operation/customer-integration-building/decline-customer-integration
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/customer-integration-building/read-customer-integrations
+  capability: pt:capability/customer-integration-building
+  kind: query
+  operations:
+  - pt:operation/customer-integration-building/read-customer-integrations
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/customer-need-synthesis/propose-stated-need
   capability: pt:capability/customer-need-synthesis
   kind: command
@@ -1766,6 +1886,66 @@ permissions:
   ai_agent: with_person
   description: 'See a customer''s off-boarding: the case, its approval, the steps done and whether it is complete.'
   described: true
+- id: pt:permission/customer-onboarding/record-onboarding-plan
+  capability: pt:capability/customer-onboarding
+  kind: command
+  operations:
+  - pt:operation/customer-onboarding/record-onboarding-plan
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/customer-onboarding/request-setup-work
+  capability: pt:capability/customer-onboarding
+  kind: command
+  operations:
+  - pt:operation/customer-onboarding/request-setup-work
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/customer-onboarding/record-configuration
+  capability: pt:capability/customer-onboarding
+  kind: command
+  operations:
+  - pt:operation/customer-onboarding/record-configuration
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/customer-onboarding/record-customer-acceptance
+  capability: pt:capability/customer-onboarding
+  kind: command
+  operations:
+  - pt:operation/customer-onboarding/record-customer-acceptance
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/customer-onboarding/hand-over-to-customer-success
+  capability: pt:capability/customer-onboarding
+  kind: command
+  operations:
+  - pt:operation/customer-onboarding/hand-over-to-customer-success
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/customer-onboarding/read-onboarding
+  capability: pt:capability/customer-onboarding
+  kind: query
+  operations:
+  - pt:operation/customer-onboarding/read-onboarding
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/customer-screening-referral/request-screening
   capability: pt:capability/customer-screening-referral
   kind: command
@@ -1836,6 +2016,46 @@ permissions:
   ai_agent: with_person
   description: See the commercial terms agreed with a customer, before or after signature.
   described: true
+- id: pt:permission/customer-training-delivery/propose-course-material
+  capability: pt:capability/customer-training-delivery
+  kind: command
+  operations:
+  - pt:operation/customer-training-delivery/propose-course-material
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/customer-training-delivery/approve-course-material
+  capability: pt:capability/customer-training-delivery
+  kind: command
+  operations:
+  - pt:operation/customer-training-delivery/approve-course-material
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/customer-training-delivery/record-training-delivered
+  capability: pt:capability/customer-training-delivery
+  kind: command
+  operations:
+  - pt:operation/customer-training-delivery/record-training-delivered
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/customer-training-delivery/read-training
+  capability: pt:capability/customer-training-delivery
+  kind: query
+  operations:
+  - pt:operation/customer-training-delivery/read-training
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/deadlock-escalation/propose-escalation
   capability: pt:capability/deadlock-escalation
   kind: command
@@ -4006,6 +4226,56 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read the team's agreed continuity plan, which may hold what members have said of their own plans.
   described: true
+- id: pt:permission/product-design-system-upkeep/check-design-system-consistency
+  capability: pt:capability/product-design-system-upkeep
+  kind: query
+  operations:
+  - pt:operation/product-design-system-upkeep/check-design-system-consistency
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/product-design-system-upkeep/propose-design-system-change
+  capability: pt:capability/product-design-system-upkeep
+  kind: command
+  operations:
+  - pt:operation/product-design-system-upkeep/propose-design-system-change
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/product-design-system-upkeep/approve-design-system-change
+  capability: pt:capability/product-design-system-upkeep
+  kind: command
+  operations:
+  - pt:operation/product-design-system-upkeep/approve-design-system-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/product-design-system-upkeep/decline-design-system-change
+  capability: pt:capability/product-design-system-upkeep
+  kind: command
+  operations:
+  - pt:operation/product-design-system-upkeep/decline-design-system-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/product-design-system-upkeep/read-product-design-system
+  capability: pt:capability/product-design-system-upkeep
+  kind: query
+  operations:
+  - pt:operation/product-design-system-upkeep/read-product-design-system
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/product-handover/propose-product-handover-material
   capability: pt:capability/product-handover
   kind: command
@@ -5346,6 +5616,36 @@ permissions:
   ai_agent: with_person
   description: See the outcome of a rule's correctness review.
   described: true
+- id: pt:permission/sales-channel-selection/propose-sales-channels
+  capability: pt:capability/sales-channel-selection
+  kind: command
+  operations:
+  - pt:operation/sales-channel-selection/propose-sales-channels
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/sales-channel-selection/publish-agreed-sales-channels
+  capability: pt:capability/sales-channel-selection
+  kind: command
+  operations:
+  - pt:operation/sales-channel-selection/publish-agreed-sales-channels
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/sales-channel-selection/read-sales-channels
+  capability: pt:capability/sales-channel-selection
+  kind: query
+  operations:
+  - pt:operation/sales-channel-selection/read-sales-channels
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/sales-target-setting/propose-sales-targets
   capability: pt:capability/sales-target-setting
   kind: command
@@ -5896,6 +6196,46 @@ permissions:
   ai_agent: with_person
   description: Lets a member read the team's recorded succession case, which may concern members' futures.
   described: true
+- id: pt:permission/support-demand-planning/record-forecast
+  capability: pt:capability/support-demand-planning
+  kind: command
+  operations:
+  - pt:operation/support-demand-planning/record-forecast
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/support-demand-planning/record-comparison
+  capability: pt:capability/support-demand-planning
+  kind: command
+  operations:
+  - pt:operation/support-demand-planning/record-comparison
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/support-demand-planning/record-effort-needed
+  capability: pt:capability/support-demand-planning
+  kind: command
+  operations:
+  - pt:operation/support-demand-planning/record-effort-needed
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/support-demand-planning/list-forecasts
+  capability: pt:capability/support-demand-planning
+  kind: query
+  operations:
+  - pt:operation/support-demand-planning/list-forecasts
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/support-issue-pattern-capture/record-pattern
   capability: pt:capability/support-issue-pattern-capture
   kind: command
@@ -6026,6 +6366,36 @@ permissions:
   ai_agent: unattended
   description: Read customer support requests and their recorded resolutions, which name customer contacts.
   described: true
+- id: pt:permission/support-service-design/propose-design
+  capability: pt:capability/support-service-design
+  kind: command
+  operations:
+  - pt:operation/support-service-design/propose-design
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/support-service-design/record-agreed-design
+  capability: pt:capability/support-service-design
+  kind: command
+  operations:
+  - pt:operation/support-service-design/record-agreed-design
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/support-service-design/read-design
+  capability: pt:capability/support-service-design
+  kind: query
+  operations:
+  - pt:operation/support-service-design/read-design
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/team-decision-record/propose-decision-entry
   capability: pt:capability/team-decision-record
   kind: command

@@ -751,6 +751,29 @@ access_capabilities:
   roles:
   - tech:role/component-maintainer
   - tech:role/reference-architect
+- id: tech:access/business-decision-traceability
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/business-decision-traceability/record-decision-link
+  - tech:permission/business-decision-traceability/check-decision-links
+  - tech:permission/business-decision-traceability/read-decision-link
+  basis: owned_by
+  roles:
+  - tech:role/reference-architect
+- id: tech:access/capacity-planning-practice
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/capacity-planning-practice/propose-capacity-planning-practice
+  - tech:permission/capacity-planning-practice/approve-capacity-planning-practice
+  - tech:permission/capacity-planning-practice/decline-capacity-planning-practice
+  - tech:permission/capacity-planning-practice/list-capacity-planning-practices
+  basis: owned_by
+  roles:
+  - tech:role/reliability-practice-engineer
 - id: tech:access/catalog-refresh-step-lookup-for-teams
   label: Finding a catalog refresh step for a team's pipeline
   description: See which catalog refresh steps are available and which generator version each runs, before taking one into the team's own pipeline.

@@ -1,0 +1,179 @@
+# Tool design for the capability "Support service design". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/support-service-design, to the
+# template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: AI drafts and analyses for a person and makes no design on
+# its own; a design takes effect only once the team has agreed it by
+# consensus; nothing is bought here; nothing crosses to Consensus decisions &
+# escalation, SRE (beyond reported incidents) or Purchasing & outside services
+# while no context-map row carries it.
+
+id: "pt:tools/operations/support-service-design"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/support-service-design"
+contract: "pt:catalog/contract/support-service-design"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+
+operations:
+  - id: "pt:operation/support-service-design/propose-design"
+    purpose: "Propose the support service's channels, hours, priorities, escalation procedures and tools, for the team's agreement."
+    kind: command
+    when_to_use: >-
+      Use it when the support service is set up or reviewed, a release is to be prepared for, or an agreed customer experience design is carried into support.
+      A person proposes; AI supplies analysis and drafts.
+    when_not_to_use: >-
+      It puts nothing into effect and buys nothing.
+      It assumes no promised service level, sets no limit for AI answering and assumes no self-service channel while those are open.
+    inputs:
+      - fact: "Support performance results"
+        from: "pt:subdomain/customer-support"
+        personal_data: false
+        required: conditional
+        note: "At a review."
+      - fact: "Support effort needed"
+        from: "pt:subdomain/customer-support"
+        personal_data: false
+        required: conditional
+        note: "At a review."
+      - fact: "The support service design already agreed"
+        from: "pt:subdomain/customer-support"
+        personal_data: false
+        required: conditional
+        note: "At a review."
+      - fact: "Help content"
+        from: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
+        required: conditional
+        note: "When self-service is a channel; how it reaches customers is open (contract open question 5)."
+      - fact: "Incident handling"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: open
+        note: "No row carries escalation alignment (contract open question 4)."
+      - fact: "The agreed customer experience design"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: false
+        required: conditional
+        note: "When carrying a customer experience design into support."
+      - fact: "What a release changes"
+        from: "pt:role/support-specialist"
+        personal_data: false
+        required: conditional
+        note: "When preparing for a release."
+      - fact: "Promised service levels"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "No row from Sales & customer contracts (contract open question 1)."
+    outputs:
+      - fact: "Proposed support service design"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 5]
+    errors:
+      - "pt.undecided.promised-service-levels-to-customer-support-not-agreed"
+      - "pt.undecided.support-case-limits-for-ai"
+      - "pt.undecided.support-escalation-alignment-with-sre-not-agreed"
+      - "pt.undecided.help-content-channel-to-customers"
+      - "pt.undecided.support-service-design-content-undefined"
+      - "pt.undecided.support-design-to-team-decision-handover-not-agreed"
+      - "pt.declined.support-measures-are-not-a-decision"
+    permission: "pt:permission/support-service-design/propose-design"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+        - "pt:role/incident-coordinator"
+        - "pt:role/education-content-author"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The proposal goes to the team's consensus over no recorded row; service levels, AI limits, escalation alignment, the self-service channel and a design's content are open (contract open questions 1 to 5 and 7)."
+
+  - id: "pt:operation/support-service-design/record-agreed-design"
+    purpose: "Record a support service design the team has agreed by consensus as the way the product's support works."
+    kind: command
+    when_to_use: >-
+      Use it once the team has agreed a proposed design by consensus, so Support request handling works to it.
+    when_not_to_use: >-
+      It records nothing the team has not agreed; the design already agreed stands until then.
+      It buys no tool the design names: that need goes to Purchasing & outside services.
+    inputs:
+      - fact: "Proposed support service design"
+        from: "pt:subdomain/customer-support"
+        personal_data: false
+        required: always
+      - fact: "The team's decision on the support service"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "No context-map row carries it to Customer support (contract open question 3)."
+    outputs:
+      - fact: "Agreed support service design"
+        to: "pt:subdomain/customer-support"
+        personal_data: false
+      - fact: "Need for a support tool"
+        to: "open"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2, 3, 4]
+    errors:
+      - "pt.not-ready.support-service-design-not-agreed"
+      - "pt.not-found.team-decision-not-recorded"
+      - "pt.not-permitted.support-tool-bought-outside-purchasing"
+      - "pt.undecided.support-design-to-team-decision-handover-not-agreed"
+    permission: "pt:permission/support-service-design/record-agreed-design"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The team's decision reaches Customer support, and a tool need reaches Purchasing & outside services, over no recorded row (contract open questions 3 and 9)."
+
+  - id: "pt:operation/support-service-design/read-design"
+    purpose: "Read the support service design in force, or a proposed one."
+    kind: query
+    when_to_use: >-
+      Use it to handle support requests to the agreed channels, priorities and escalation, to prepare support for a release, or to start a review.
+    when_not_to_use: >-
+      It changes nothing.
+      A proposed design it returns is not in effect until the team has agreed it.
+    inputs:
+      - fact: "Agreed support service design"
+        from: "pt:subdomain/customer-support"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Agreed support service design"
+        to: "pt:role/support-specialist"
+        personal_data: false
+      - fact: "Proposed support service design"
+        to: "pt:role/support-specialist"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 3]
+    errors:
+      - "pt.not-found.support-service-design-not-found"
+    permission: "pt:permission/support-service-design/read-design"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+        - "pt:role/incident-coordinator"
+        - "pt:role/education-content-author"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "The input from Consensus decisions & escalation and the output of a proposal to it have no context-map row; the subdomain id is named for the input as the place the decision is made, not as an agreed link."
+  - "Whether Support request handling's AI limits are set here changes that capability's outcomes; until decided, propose-design sets none."

@@ -1,0 +1,209 @@
+# Tool design for the capability "Complaint intake" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/complaint-intake, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the capability is AI-assisted. A person receives every complaint;
+# an AI agent may help record it and check its route only in a session that person
+# drives. No operation investigates a complaint or decides an outcome.
+
+id: "mgmt:tools/operations/complaint-intake"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/complaint-intake"
+contract: "mgmt:catalog/contract/complaint-intake"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/complaint-intake/check-complaint-route"
+    purpose: "Check whether a complaint brought to intake is received here, and whether it is a conduct or a wage complaint."
+    kind: query
+    when_to_use: >-
+      Use it when a complaint is brought to intake, before it is recorded, to know whether it is received here
+      or belongs in Governance or in governance report handling.
+    when_not_to_use: >-
+      It records nothing and decides nothing about the complaint's merits.
+      It does not decide whether a matter is a peer disagreement for conflict coaching; that is undecided.
+    inputs:
+      - fact: "The complaint"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From the employee who raises it, or passed on from Employee HR enquiries. What else it holds is open (contract open question 1)."
+      - fact: "Whether the person complained about is a Management Team member"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Where intake learns it is not recorded (contract open question 5)."
+      - fact: "That the person raising it is an employee"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Contract open question 3."
+    outputs:
+      - fact: "That a matter is not received here, and where it belongs"
+        to: "mgmt:role/employee-relations-investigator"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [5, 6]
+    errors:
+      - "mgmt.not-permitted.management-member-complaint-in-complaint-intake"
+      - "mgmt.not-permitted.report-about-governance-taken-as-complaint"
+      - "mgmt.undecided.complaint-from-non-employee"
+      - "mgmt.undecided.complaint-or-peer-disagreement"
+    permission: "mgmt:permission/complaint-intake/check-complaint-route"
+    callers:
+      roles:
+        - "mgmt:role/employee-relations-investigator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 3, 4 and 5: a person who is not a current employee, complaint or peer disagreement, and where the subject's membership is learned."
+
+  - id: "mgmt:operation/complaint-intake/record-complaint"
+    purpose: "Record in Employment & separation that a conduct or wage complaint has been received by a person."
+    kind: command
+    when_to_use: >-
+      Use it once the route check shows the complaint is received here, including a complaint passed on from
+      an HR enquiry.
+    when_not_to_use: >-
+      Never for a complaint about a Management Team member, which Governance receives, or a report about
+      Governance, which governance report handling receives.
+      Never unattended: an AI agent may only prepare the record for the person who receives the complaint.
+    inputs:
+      - fact: "The complaint"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Contract open question 1: what it holds and in what form."
+    outputs:
+      - fact: "The complaint record"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 4, 7, 8]
+    errors:
+      - "mgmt.not-permitted.management-member-complaint-in-complaint-intake"
+      - "mgmt.not-permitted.report-about-governance-taken-as-complaint"
+      - "mgmt.not-permitted.complaint-received-by-ai-agent"
+      - "mgmt.undecided.complaint-content"
+      - "mgmt.undecided.intake-recipient-named-in-complaint"
+    permission: "mgmt:permission/complaint-intake/record-complaint"
+    callers:
+      roles:
+        - "mgmt:role/employee-relations-investigator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 and 3: what a complaint holds, and a person at intake named in it."
+
+  - id: "mgmt:operation/complaint-intake/hand-over-complaint"
+    purpose: "Pass a recorded complaint on for investigation in Employment & separation."
+    kind: command
+    when_to_use: >-
+      Use it once the complaint is recorded, to start its investigation.
+      It is a hand-over inside Human Resources, not a request for approval.
+    when_not_to_use: >-
+      It investigates nothing and decides no outcome.
+      Never unattended; who passes the complaint on is a parked role question.
+    inputs:
+      - fact: "The complaint record"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "The complaint passed on for investigation"
+        to: "mgmt:role/employee-relations-investigator"
+        personal_data: true
+    preconditions: [4]
+    guarantees: [2, 7, 8]
+    errors:
+      - "mgmt.not-ready.complaint-not-received"
+      - "mgmt.undecided.complaint-withdrawn"
+    permission: "mgmt:permission/complaint-intake/hand-over-complaint"
+    callers:
+      roles:
+        - "mgmt:role/employee-relations-investigator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2: who passes a complaint from intake to investigation (parked role question)."
+
+  - id: "mgmt:operation/complaint-intake/hand-over-complainant"
+    purpose: "Hand the person who raised a recorded complaint over for protection and support in Organizational well-being."
+    kind: command
+    when_to_use: >-
+      Use it once the complaint is recorded, so that protection and support can be taken up.
+    when_not_to_use: >-
+      It offers no protection measure itself and passes nothing outside Human Resources.
+      Never unattended.
+    inputs:
+      - fact: "The complaint record"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "The complainant needing protection and support"
+        to: "mgmt:role/well-being-and-safety-coordinator"
+        personal_data: true
+    preconditions: [4]
+    guarantees: [3, 8]
+    errors:
+      - "mgmt.not-ready.complaint-not-received"
+      - "mgmt.undecided.complaint-withdrawn"
+    permission: "mgmt:permission/complaint-intake/hand-over-complainant"
+    callers:
+      roles:
+        - "mgmt:role/employee-relations-investigator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/complaint-intake/read-complaint"
+    purpose: "Read a recorded complaint and whether it has been passed on for investigation and its complainant handed over."
+    kind: query
+    when_to_use: >-
+      Use it inside Human Resources to see where a recorded complaint stands at intake.
+    when_not_to_use: >-
+      It shows nothing of the investigation, the protection measures or the outcome.
+      Never answers a request from outside Human Resources; complaint trends are reported in aggregate elsewhere.
+    inputs:
+      - fact: "The complaint asked about"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "The complaint record"
+        to: "mgmt:role/employee-relations-investigator"
+        personal_data: true
+    preconditions: []
+    guarantees: [8]
+    errors:
+      - "mgmt.not-found.complaint-not-recorded"
+      - "mgmt.not-permitted.complaint-record-requested-outside-human-resources"
+    permission: "mgmt:permission/complaint-intake/read-complaint"
+    callers:
+      roles:
+        - "mgmt:role/employee-relations-investigator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No event is emitted: the hand-overs stay inside Human Resources and no cross-domain contract carries anything to Governance or Business Support."
+  - "No operation withdraws a complaint: the handling is open (mgmt.undecided.complaint-withdrawn). The withdraw verb is not used."
+  - "The graph's secondary mode is deterministic (recording and routing are programmable); the route check is a query a person runs, and no automatic routing is designed."
+  - "No operation passes a peer disagreement to Business Support's Conflict coaching & advice: no rule and no context-map row."
+  - "A complaint is personal data about at least two people; how long the record is kept is open, and no review of the personal-data flags by Data Management & Security has been done."

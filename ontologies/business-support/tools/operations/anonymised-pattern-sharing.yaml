@@ -1,0 +1,185 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/anonymised-pattern-sharing, for
+# mgmt:journey/engagement-and-retention-review, stage 3.
+# Kept visible: no operation stores or passes on anything said in coaching, and nothing is
+# handed to the Management Team's Talent retention until a context-map row carries it.
+
+id: "bss:tools/operations/anonymised-pattern-sharing"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/anonymised-pattern-sharing"
+contract: "bss:catalog/contract/anonymised-pattern-sharing"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/anonymised-pattern-sharing/propose-pattern-wording"
+    purpose: "Suggest wording for a pattern the coach has already stripped of what was said and of anything naming people."
+    kind: command
+    when_to_use: >-
+      Use it when the Self-management coach has stripped a recurring theme and wants help
+      wording it as a pattern.
+    when_not_to_use: >-
+      Never give it anything said in coaching or anything naming a person. It does not judge
+      whether a pattern could identify someone; the coach does. It shares nothing.
+    inputs:
+      - fact: "Recurring themes from coaching"
+        from: "bss:role/self-management-coach"
+        personal_data: false
+        required: always
+        note: "Only as already stripped by the coach (contract precondition 2); the unstripped themes never reach this operation."
+    outputs:
+      - fact: "Suggested wording"
+        to: "bss:role/self-management-coach"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [3]
+    errors:
+      - "bss.not-ready.no-recurring-coaching-theme"
+      - "bss.undecided.coaching-content-given-to-ai"
+    permission: "bss:permission/anonymised-pattern-sharing/propose-pattern-wording"
+    callers:
+      roles:
+        - "bss:role/self-management-coach"
+        - "bss:role/mediator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "bss:operation/anonymised-pattern-sharing/record-anonymised-pattern"
+    purpose: "Record a pattern the coach has judged not to identify any person or engagement, or record that one was withheld."
+    kind: command
+    when_to_use: >-
+      Use it when the Self-management coach, or the Conflict coach for patterns from conflict
+      coaching, has judged a distilled pattern and wants it kept for sharing, or has withheld it.
+    when_not_to_use: >-
+      Do not record anything said, any engagement or case note, or any person. An AI agent
+      does not call it: the judgement of re-identification risk is the coach's.
+    inputs:
+      - fact: "Recurring themes from coaching"
+        from: "bss:subdomain/team-individual-coaching"
+        personal_data: true
+        required: always
+        note: "Read by the coach only; what is recorded is the stripped pattern."
+      - fact: "Recurring themes from conflict coaching"
+        from: "bss:role/mediator"
+        personal_data: false
+        required: conditional
+        note: "When conflict coaching contributes; already without case content."
+      - fact: "Recurring improvement themes"
+        from: "bss:role/improvement-walk-host"
+        personal_data: false
+        required: conditional
+        note: "When the kaizen and gemba walks contribute."
+    outputs:
+      - fact: "Anonymised pattern"
+        to: "bss:subdomain/team-individual-coaching"
+        personal_data: false
+      - fact: "That a pattern was withheld"
+        to: "bss:subdomain/team-individual-coaching"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [1, 2, 3]
+    errors:
+      - "bss.not-ready.no-recurring-coaching-theme"
+      - "bss.declined.pattern-could-identify-person"
+      - "bss.undecided.anonymisation-test"
+      - "bss.undecided.privacy-check-required"
+    permission: "bss:permission/anonymised-pattern-sharing/record-anonymised-pattern"
+    callers:
+      roles:
+        - "bss:role/self-management-coach"
+        - "bss:role/mediator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "The test for adequate anonymisation (contract open question 2) and whether a privacy check is required first (contract open question 3) are not decided."
+
+  - id: "bss:operation/anonymised-pattern-sharing/hand-over-anonymised-pattern"
+    purpose: "Share a recorded anonymised pattern with a recipient a context-map row carries it to."
+    kind: command
+    when_to_use: >-
+      Use it to share a recorded pattern between Team & individual coaching and Conflict
+      coaching & advice, in either direction.
+    when_not_to_use: >-
+      Do not use it to hand a pattern to the Management Team's Talent retention or any other
+      recipient no context-map row carries it to. It never passes engagement or case notes.
+    inputs:
+      - fact: "Anonymised pattern"
+        from: "bss:subdomain/team-individual-coaching"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Ask for patterns at a review point"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "From Talent retention at stage 3 of the Management journey; no context-map row carries it (contract open question 1)."
+    outputs:
+      - fact: "Anonymised pattern"
+        to: "bss:subdomain/mediation-conflict-resolution"
+        personal_data: false
+    preconditions: [3, 4]
+    guarantees: [1, 4, 5]
+    errors:
+      - "bss.not-permitted.engagement-notes-stay-in-subdomain"
+      - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
+      - "bss.undecided.anonymised-pattern-recipient"
+    permission: "bss:permission/anonymised-pattern-sharing/hand-over-anonymised-pattern"
+    callers:
+      roles:
+        - "bss:role/self-management-coach"
+        - "bss:role/mediator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Recipients outside Coaching & Advice, including Talent retention, are open (contract open question 1); People-practice training & materials is open (contract open question 5)."
+
+  - id: "bss:operation/anonymised-pattern-sharing/list-anonymised-patterns"
+    purpose: "List the anonymised patterns shared with the caller's subdomain."
+    kind: query
+    when_to_use: >-
+      Use it when a coach wants the patterns the other kind of coaching has shared, to learn
+      from them without naming people.
+    when_not_to_use: >-
+      It returns no engagement, case note, person or patterns withheld. Somebody outside
+      Coaching & Advice does not use it until a context-map row carries patterns to them.
+    inputs:
+      - fact: "Anonymised pattern"
+        from: "bss:subdomain/team-individual-coaching"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Anonymised pattern"
+        to: "bss:subdomain/mediation-conflict-resolution"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [4, 5]
+    errors:
+      - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
+      - "bss.undecided.anonymised-pattern-recipient"
+    permission: "bss:permission/anonymised-pattern-sharing/list-anonymised-patterns"
+    callers:
+      roles:
+        - "bss:role/self-management-coach"
+        - "bss:role/mediator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No context-map row carries anonymised patterns to the Management Team's Talent retention, so no cross-domain contract and no event exist (contract open question 1)."
+  - "The test for adequate anonymisation is not decided; the coach's judgement is the only test (contract open question 2)."
+  - "Whether a privacy check is required before a pattern is shared is not decided (contract open question 3)."
+  - "What a pattern holds and how long it is kept are not decided (contract open question 4)."

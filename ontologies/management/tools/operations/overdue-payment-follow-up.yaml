@@ -17,8 +17,8 @@ contract: "mgmt:catalog/contract/overdue-payment-follow-up"
 mode: "deterministic"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: the standard billing service."
 
 operations:
   - id: "mgmt:operation/overdue-payment-follow-up/record-payment-retry"

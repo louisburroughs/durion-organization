@@ -10,8 +10,8 @@ contract: "mgmt:catalog/contract/complainant-protection-and-support"
 mode: "human-only"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: manual
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a hiring and employment application."
 
 operations:
   - id: "mgmt:operation/complainant-protection-and-support/record-protection-taken-up"

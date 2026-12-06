@@ -647,6 +647,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Only the coach holds the confidential content and must judge re-identification risk; AI helps word patterns the coach has already stripped."
+    sources: ["bss:catalog/capability/anonymised-pattern-sharing", "bss:catalog/contract/anonymised-pattern-sharing"]
   - id: bss:capability/complaint-route-signposting
     type: Capability
     label: "Complaint route signposting"
@@ -1206,6 +1207,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Checks run as rules and AI drafts expectations and follow-ups, but a role approves expectations that bind the data's owners."
+    sources: ["bss:catalog/capability/data-quality-management", "bss:catalog/contract/data-quality-management"]
   - id: bss:capability/data-classification
     type: Capability
     label: "Data classification"
@@ -10807,6 +10809,36 @@ nodes:
       status: draft
       glossary: bss:catalog/glossary
     sources: ["bss:catalog/glossary"]
+  - id: bss:specification/anonymised-pattern-sharing
+    type: Document
+    label: "Anonymised pattern sharing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/anonymised-pattern-sharing"]
+  - id: bss:specification/data-quality-management
+    type: Document
+    label: "Data quality management (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/data-quality-management"]
+  - id: bss:contract/anonymised-pattern-sharing
+    type: Document
+    label: "Anonymised pattern sharing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/anonymised-pattern-sharing"]
+  - id: bss:contract/data-quality-management
+    type: Document
+    label: "Data quality management: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/data-quality-management"]
 
 edges:
   - from: bss:domain/service-management
@@ -27190,3 +27222,24 @@ edges:
     props:
       basis: "ontologies/technical/domain-models/journey-map.md; bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall"
       note: "Order only: stage 4 before stage 5 of tech:journey/unselected-ready-member; nothing from coaching reaches the review."
+  - from: bss:capability/anonymised-pattern-sharing
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: bss:capability/anonymised-pattern-sharing
+    to: mgmt:policy/people-risk-reported-in-aggregate-only
+    type: governed_by
+  - from: bss:capability/anonymised-pattern-sharing
+    to: bss:specification/anonymised-pattern-sharing
+    type: documented_by
+  - from: bss:capability/data-quality-management
+    to: bss:policy/data-catalog-leaves-product-ontologies-with-their-teams
+    type: governed_by
+  - from: bss:capability/data-quality-management
+    to: bss:specification/data-quality-management
+    type: documented_by
+  - from: bss:capability/anonymised-pattern-sharing
+    to: bss:contract/anonymised-pattern-sharing
+    type: documented_by
+  - from: bss:capability/data-quality-management
+    to: bss:contract/data-quality-management
+    type: documented_by

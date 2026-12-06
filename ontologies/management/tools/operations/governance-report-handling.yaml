@@ -1,0 +1,196 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/governance-report-handling"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/governance-report-handling"
+contract: "mgmt:catalog/contract/governance-report-handling"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/governance-report-handling/record-report-received"
+    purpose: "Record that a report about Governance has been received in Employment & separation."
+    kind: command
+    when_to_use: >-
+      Use it when a person brings a concern about Governance or a person acting in it to Human
+      Resources, directly or after Governance has pointed them here.
+    when_not_to_use: >-
+      Not for a complaint about another Management Team member, which Governance receives, or for
+      any other complaint, which complaint intake receives. Never unattended.
+    inputs:
+      - fact: "The report about Governance"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From the person reporting; what a report holds is open (entry open question 8)."
+      - fact: "Whether the report concerns a C-level executive, or a Management Team member below C-level"
+        from: "open"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The record that a report about Governance was received, and its route"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 6, 7]
+    errors:
+      - "mgmt.not-permitted.matter-not-a-report-about-governance"
+      - "mgmt.undecided.report-about-governance-member-route"
+      - "mgmt.not-permitted.governance-report-handled-in-governance"
+      - "mgmt.not-permitted.governance-report-handled-by-ai-agent"
+    permission: "mgmt:permission/governance-report-handling/record-report-received"
+    callers:
+      roles:
+        - "mgmt:role/employee-relations-investigator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a complaint about a Management Team member acting in Governance is received here is open (entry open question 1)."
+
+  - id: "mgmt:operation/governance-report-handling/check-report-route"
+    purpose: "Check whether a received report is for the board or for investigation here, and that the investigator is not its subject."
+    kind: query
+    when_to_use: >-
+      Use it after receipt, before the report is passed on, to see whether it concerns a C-level
+      executive and whether the person who would investigate is the person it concerns.
+    when_not_to_use: >-
+      It routes nothing and names no other investigator.
+    inputs:
+      - fact: "The record that a report about Governance was received, and its route"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "Whether the report is for the board or may be investigated here with this investigator"
+        to: "mgmt:role/employee-relations-investigator"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [2, 3]
+    errors:
+      - "mgmt.not-ready.governance-report-not-received"
+      - "mgmt.not-permitted.c-level-complaint-investigated-in-house"
+      - "mgmt.not-permitted.investigator-is-subject-of-complaint"
+      - "mgmt.undecided.substitute-investigator"
+    permission: "mgmt:permission/governance-report-handling/check-report-route"
+    callers:
+      roles:
+        - "mgmt:role/employee-relations-investigator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who investigates when the investigator is the subject is not decided."
+
+  - id: "mgmt:operation/governance-report-handling/hand-over-report-for-investigation"
+    purpose: "Pass a report not about a C-level executive on for investigation, and hand the person reporting over for protection."
+    kind: command
+    when_to_use: >-
+      Use it once the route check shows the report may be investigated here by someone who is not
+      its subject.
+    when_not_to_use: >-
+      Never for a report about a C-level executive, and never to Governance. Never unattended: an
+      AI agent may only prepare the record for the person handing it over.
+    inputs:
+      - fact: "The record that a report about Governance was received, and its route"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The report passed on for investigation"
+        to: "mgmt:role/employee-relations-investigator"
+        personal_data: true
+      - fact: "The person reporting, needing protection and support"
+        to: "mgmt:role/well-being-and-safety-coordinator"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 3, 4, 6, 7]
+    errors:
+      - "mgmt.not-ready.governance-report-not-received"
+      - "mgmt.not-permitted.c-level-complaint-investigated-in-house"
+      - "mgmt.not-permitted.investigator-is-subject-of-complaint"
+      - "mgmt.not-permitted.governance-report-handled-in-governance"
+      - "mgmt.not-permitted.governance-report-handled-by-ai-agent"
+    permission: "mgmt:permission/governance-report-handling/hand-over-report-for-investigation"
+    callers:
+      roles:
+        - "mgmt:role/employee-relations-investigator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/governance-report-handling/hand-over-report-to-board"
+    purpose: "Take a report about a C-level executive to the board, which manages an external investigator."
+    kind: command
+    when_to_use: >-
+      Reserved for when a route to the board that does not pass through Governance is agreed; until
+      then every call stops on the open question and the report stays in Employment & separation.
+    when_not_to_use: >-
+      Not for a report about anyone below C-level. It investigates and decides nothing.
+    inputs:
+      - fact: "The record that a report about Governance was received, and its route"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "A report about a C-level executive, for the board"
+        to: "external party: board of directors & advisors"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 2, 6, 7]
+    errors:
+      - "mgmt.not-ready.governance-report-not-received"
+      - "mgmt.undecided.governance-report-route-to-board"
+      - "mgmt.not-permitted.governance-report-handled-by-ai-agent"
+    permission: "mgmt:permission/governance-report-handling/hand-over-report-to-board"
+    callers:
+      roles:
+        - "mgmt:role/employee-relations-investigator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How a report reaches the board without passing through Governance is not decided (journey stage 2 gap; entry open question 2)."
+
+  - id: "mgmt:operation/governance-report-handling/hand-over-findings-to-decider"
+    purpose: "Pass the findings on a report about Governance to whoever decides the outcome."
+    kind: command
+    when_to_use: >-
+      Reserved for when a route to the C-level executives is agreed, and the decider is known; until
+      then every call stops on the open question and the findings stay in Employment & separation.
+    when_not_to_use: >-
+      It decides no outcome, and passes nothing to a team or to Governance.
+    inputs:
+      - fact: "The investigation findings"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The findings for the decision-maker"
+        to: "open"
+        personal_data: true
+    preconditions: [1, 2, 4]
+    guarantees: [5, 6, 7]
+    errors:
+      - "mgmt.not-found.investigation-findings-not-recorded"
+      - "mgmt.undecided.findings-handover-to-executives-not-agreed"
+      - "mgmt.undecided.governance-report-decider-not-defined"
+      - "mgmt.not-permitted.investigation-findings-requested-outside-human-resources"
+      - "mgmt.undecided.investigation-notice-to-people-concerned"
+    permission: "mgmt:permission/governance-report-handling/hand-over-findings-to-decider"
+    callers:
+      roles:
+        - "mgmt:role/employee-relations-investigator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries findings to the C-level executives, and the decider for a report about Governance as a function is not recorded (entry open questions 3 and 4)."
+
+open_questions:
+  - "No event is defined: every hand-over stays inside Human Resources or has no context-map row and no cross-domain contract."
+  - "The capability is AI-assisted: every command allows an AI agent only with a person, and no approval block is set."
+  - "The board is reached only through Governance on the context map; the hand-over to the board stays open until a route is decided."

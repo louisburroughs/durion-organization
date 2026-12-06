@@ -128,6 +128,18 @@ access_capabilities:
   roles:
   - pt:role/business-analyst
   - mgmt:role/portfolio-steward
+- id: bss:access/anonymised-pattern-sharing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/anonymised-pattern-sharing/propose-pattern-wording
+  - bss:permission/anonymised-pattern-sharing/record-anonymised-pattern
+  - bss:permission/anonymised-pattern-sharing/hand-over-anonymised-pattern
+  - bss:permission/anonymised-pattern-sharing/list-anonymised-patterns
+  basis: owned_by
+  roles:
+  - bss:role/self-management-coach
 - id: bss:access/applicant-records-for-retention-and-privacy
   label: Find applicant records for retention, holds and privacy requests
   description: Finds which applicant records Candidate screening support holds so that the retention schedule, a legal hold or a candidate's privacy request can be carried out; the records manager can also see a record produced under a hold.
@@ -675,6 +687,20 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/site-reliability-engineer
+- id: bss:access/data-quality-management
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/data-quality-management/propose-quality-expectation
+  - bss:permission/data-quality-management/approve-quality-expectation
+  - bss:permission/data-quality-management/check-data-quality
+  - bss:permission/data-quality-management/propose-quality-assessment
+  - bss:permission/data-quality-management/approve-quality-assessment
+  - bss:permission/data-quality-management/record-quality-follow-up
+  basis: owned_by
+  roles:
+  - bss:role/data-steward
 - id: bss:access/data-use-guidance-stewardship
   label: Keep the analytics data-use guidance
   description: Draft, approve and read the guidance teams follow when using business data in their own analysis.

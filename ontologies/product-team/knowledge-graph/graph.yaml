@@ -152,6 +152,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI can update components and find inconsistencies; a role approves each change because it alters the whole product's look."
+    sources: ["pt:catalog/capability/product-design-system-upkeep", "pt:catalog/contract/product-design-system-upkeep"]
   - id: pt:capability/usability-testing
     type: Capability
     label: "Usability testing"
@@ -270,6 +271,7 @@ nodes:
       mode_reason: "AI builds the integration to the contract; a role approves it and deals with the customer's technical people where needed."
 
   # Capabilities of DevOps
+    sources: ["pt:catalog/capability/customer-integration-building", "pt:catalog/contract/customer-integration-building"]
   - id: pt:capability/release-deployment
     type: Capability
     label: "Release deployment"
@@ -622,6 +624,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Choosing channels is an infrequent strategic decision for the team; AI supplies channel performance evidence and options."
+    sources: ["pt:catalog/capability/sales-channel-selection", "pt:catalog/contract/sales-channel-selection"]
   - id: pt:capability/sales-target-setting
     type: Capability
     label: "Sales target setting"
@@ -866,6 +869,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Choosing channels, hours, priorities and escalation is a team judgement and commitment; AI can supply analysis and drafts."
+    sources: ["pt:catalog/capability/support-service-design", "pt:catalog/contract/support-service-design"]
   - id: pt:capability/support-performance-measurement
     type: Capability
     label: "Support performance measurement"
@@ -889,6 +893,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Forecasting volume and comparing it with actuals is routine modelling; the team reviews the resulting effort estimate rather than each forecast."
+    sources: ["pt:catalog/capability/support-demand-planning", "pt:catalog/contract/support-demand-planning"]
   - id: pt:capability/stopped-service-customer-handling
     type: Capability
     label: "Stopped-service customer handling"
@@ -946,6 +951,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Reviews are conversations between people about value and needs; AI prepares the evidence and records the outcome."
+    sources: ["pt:catalog/capability/customer-account-reviews", "pt:catalog/contract/customer-account-reviews"]
   - id: pt:capability/customer-experience-design
     type: Capability
     label: "Customer experience design"
@@ -956,6 +962,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Designing the intended experience and its improvement plan is a judgement the team agrees by consensus, with AI drafting and analysing."
+    sources: ["pt:catalog/capability/customer-experience-design", "pt:catalog/contract/customer-experience-design"]
   - id: pt:capability/customer-off-boarding
     type: Capability
     label: "Customer off-boarding"
@@ -1037,6 +1044,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Customer-specific setup, migration and acceptance need a person coordinating with the customer and other subdomains; AI handles routine steps."
+    sources: ["pt:catalog/capability/customer-onboarding", "pt:catalog/contract/customer-onboarding"]
   - id: pt:capability/user-guide-and-help-content-authoring
     type: Capability
     label: "User guide and help content authoring"
@@ -1059,6 +1067,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "Live training is led by a person who adapts to the customer; AI can draft the course material for approval."
+    sources: ["pt:catalog/capability/customer-training-delivery", "pt:catalog/contract/customer-training-delivery"]
   - id: pt:capability/help-content-currency
     type: Capability
     label: "Help content currency"
@@ -11492,6 +11501,165 @@ nodes:
       status: draft
       glossary: pt:catalog/glossary
     sources: ["pt:catalog/glossary"]
+  - id: pt:specification/customer-account-reviews
+    type: Document
+    label: "Customer account reviews (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/customer-account-reviews"]
+  - id: pt:specification/customer-experience-design
+    type: Document
+    label: "Customer experience design (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/customer-experience-design"]
+  - id: pt:specification/customer-integration-building
+    type: Document
+    label: "Customer integration building (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/customer-integration-building"]
+  - id: pt:specification/product-design-system-upkeep
+    type: Document
+    label: "Product design system upkeep (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/product-design-system-upkeep"]
+  - id: pt:specification/sales-channel-selection
+    type: Document
+    label: "Sales channel selection (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/sales-channel-selection"]
+  - id: pt:specification/support-demand-planning
+    type: Document
+    label: "Support demand planning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/support-demand-planning"]
+  - id: pt:contract/customer-account-reviews
+    type: Document
+    label: "Customer account reviews: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/customer-account-reviews"]
+  - id: pt:contract/customer-experience-design
+    type: Document
+    label: "Customer experience design: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/customer-experience-design"]
+  - id: pt:contract/customer-integration-building
+    type: Document
+    label: "Customer integration building: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/customer-integration-building"]
+  - id: pt:contract/product-design-system-upkeep
+    type: Document
+    label: "Product design system upkeep: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/product-design-system-upkeep"]
+  - id: pt:contract/sales-channel-selection
+    type: Document
+    label: "Sales channel selection: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/sales-channel-selection"]
+  - id: pt:policy/customer-specific-setup-led-in-customer-onboarding-education
+    type: Rule
+    label: "Customer-specific setup is led in Customer onboarding & education, with the integrations in Product engineering and the data migration and environment in DevOps"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["pt:catalog/policy/customer-specific-setup-led-in-customer-onboarding-education"]
+  - id: pt:specification/customer-onboarding
+    type: Document
+    label: "Customer onboarding (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/customer-onboarding"]
+  - id: pt:specification/support-service-design
+    type: Document
+    label: "Support service design (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/support-service-design"]
+  - id: pt:contract/support-demand-planning
+    type: Document
+    label: "Support demand planning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/support-demand-planning"]
+  - id: pt:contract/support-service-design
+    type: Document
+    label: "Support service design: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/support-service-design"]
+  - id: pt:contract/customer-onboarding-education-to-devops-data-migration-and-environment
+    type: Document
+    label: "Customer onboarding & education to DevOps, data migration and the environment: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/customer-onboarding-education-to-devops-data-migration-and-environment"]
+  - id: pt:contract/customer-onboarding-education-to-product-engineering-integration-work
+    type: Document
+    label: "Customer onboarding & education to Product engineering, integration work: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/customer-onboarding-education-to-product-engineering-integration-work"]
+  - id: pt:contract/customer-onboarding
+    type: Document
+    label: "Customer onboarding: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/customer-onboarding"]
+  - id: pt:specification/customer-training-delivery
+    type: Document
+    label: "Customer training delivery (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/customer-training-delivery"]
+  - id: pt:contract/customer-training-delivery
+    type: Document
+    label: "Customer training delivery: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/customer-training-delivery"]
 
 edges:
   - from: pt:domain/product-development
@@ -29617,3 +29785,129 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/journey-map.md (Resolving a customer complaint, stage 6)"
       note: "Both are in stage 6 of Resolving a customer complaint and each works from the recorded resolutions on its own."
+  - from: pt:capability/customer-account-reviews
+    to: pt:policy/team-keeps-its-customer-contract-register
+    type: governed_by
+  - from: pt:capability/customer-account-reviews
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: pt:capability/customer-account-reviews
+    to: pt:specification/customer-account-reviews
+    type: documented_by
+  - from: pt:capability/customer-experience-design
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/customer-experience-design
+    to: pt:policy/team-designs-its-own-product
+    type: governed_by
+  - from: pt:capability/customer-experience-design
+    to: pt:specification/customer-experience-design
+    type: documented_by
+  - from: pt:capability/customer-integration-building
+    to: bss:policy/access-follows-access-policy
+    type: governed_by
+  - from: pt:capability/customer-integration-building
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: pt:capability/customer-integration-building
+    to: pt:specification/customer-integration-building
+    type: documented_by
+  - from: pt:capability/product-design-system-upkeep
+    to: pt:policy/team-designs-its-own-product
+    type: governed_by
+  - from: pt:capability/product-design-system-upkeep
+    to: pt:specification/product-design-system-upkeep
+    type: documented_by
+  - from: pt:capability/sales-channel-selection
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/sales-channel-selection
+    to: pt:specification/sales-channel-selection
+    type: documented_by
+  - from: pt:capability/support-demand-planning
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/support-demand-planning
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: pt:capability/support-demand-planning
+    to: pt:specification/support-demand-planning
+    type: documented_by
+  - from: pt:capability/customer-account-reviews
+    to: pt:contract/customer-account-reviews
+    type: documented_by
+  - from: pt:capability/customer-experience-design
+    to: pt:contract/customer-experience-design
+    type: documented_by
+  - from: pt:capability/customer-integration-building
+    to: pt:contract/customer-integration-building
+    type: documented_by
+  - from: pt:capability/product-design-system-upkeep
+    to: pt:contract/product-design-system-upkeep
+    type: documented_by
+  - from: pt:capability/sales-channel-selection
+    to: pt:contract/sales-channel-selection
+    type: documented_by
+  - from: pt:capability/customer-onboarding
+    to: pt:policy/customer-specific-setup-led-in-customer-onboarding-education
+    type: governed_by
+  - from: pt:subdomain/customer-onboarding-education
+    to: pt:policy/customer-specific-setup-led-in-customer-onboarding-education
+    type: governed_by
+  - from: pt:subdomain/product-engineering
+    to: pt:policy/customer-specific-setup-led-in-customer-onboarding-education
+    type: governed_by
+  - from: pt:subdomain/devops
+    to: pt:policy/customer-specific-setup-led-in-customer-onboarding-education
+    type: governed_by
+  - from: pt:capability/customer-onboarding
+    to: bss:policy/access-follows-access-policy
+    type: governed_by
+  - from: pt:capability/customer-onboarding
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: pt:capability/customer-onboarding
+    to: pt:specification/customer-onboarding
+    type: documented_by
+  - from: pt:capability/support-service-design
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/support-service-design
+    to: pt:policy/team-keeps-its-customer-contract-register
+    type: governed_by
+  - from: pt:capability/support-service-design
+    to: pt:policy/team-owns-and-oversees-its-own-ai-agent
+    type: governed_by
+  - from: pt:capability/support-service-design
+    to: pt:specification/support-service-design
+    type: documented_by
+  - from: pt:capability/support-demand-planning
+    to: pt:contract/support-demand-planning
+    type: documented_by
+  - from: pt:capability/support-service-design
+    to: pt:contract/support-service-design
+    type: documented_by
+  - from: pt:subdomain/customer-onboarding-education
+    to: pt:contract/customer-onboarding-education-to-devops-data-migration-and-environment
+    type: documented_by
+  - from: pt:subdomain/devops
+    to: pt:contract/customer-onboarding-education-to-devops-data-migration-and-environment
+    type: documented_by
+  - from: pt:subdomain/customer-onboarding-education
+    to: pt:contract/customer-onboarding-education-to-product-engineering-integration-work
+    type: documented_by
+  - from: pt:subdomain/product-engineering
+    to: pt:contract/customer-onboarding-education-to-product-engineering-integration-work
+    type: documented_by
+  - from: pt:capability/customer-onboarding
+    to: pt:contract/customer-onboarding
+    type: documented_by
+  - from: pt:capability/customer-training-delivery
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: pt:capability/customer-training-delivery
+    to: pt:specification/customer-training-delivery
+    type: documented_by
+  - from: pt:capability/customer-training-delivery
+    to: pt:contract/customer-training-delivery
+    type: documented_by

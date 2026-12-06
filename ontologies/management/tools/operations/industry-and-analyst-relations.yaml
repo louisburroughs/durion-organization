@@ -1,0 +1,227 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/industry-and-analyst-relations"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/industry-and-analyst-relations"
+contract: "mgmt:catalog/contract/industry-and-analyst-relations"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/industry-and-analyst-relations/record-relationship"
+    purpose: "Record a relationship with an industry analyst, or the corporation's participation in a trade or industry group."
+    kind: command
+    when_to_use: >-
+      Use it to keep the record of which analysts and which trade or industry groups the corporation
+      has a relationship with or takes part in.
+    when_not_to_use: >-
+      Do not use it to decide to join or leave a group; who decides that is open. It records no
+      briefing and no market intelligence.
+    inputs:
+      - fact: "The relationship or participation"
+        from: "mgmt:subdomain/strategy"
+        personal_data: true
+        required: always
+        note: "Contact details of analysts and association representatives."
+    outputs:
+      - fact: "The relationship record"
+        to: "mgmt:subdomain/strategy"
+        personal_data: true
+    preconditions: []
+    guarantees: [3]
+    errors:
+      - "mgmt.undecided.industry-group-participation-decision"
+    permission: "mgmt:permission/industry-and-analyst-relations/record-relationship"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/brand-communications-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who decides to join or leave a trade or industry group, and what membership may commit the corporation to, is not recorded (entry open question 4)."
+
+  - id: "mgmt:operation/industry-and-analyst-relations/propose-briefing"
+    purpose: "Prepare a briefing for industry analysts or an industry group, to take through the disclosure gate."
+    kind: command
+    when_to_use: >-
+      Use it to prepare what the corporation will say to analysts or an industry group, before it goes
+      to the disclosure gate.
+    when_not_to_use: >-
+      Nothing reaches analysts on a prepared briefing. Do not use it for a product brand, which the
+      Product Team briefs on, or to expose an internal plan or the portfolio model.
+    inputs:
+      - fact: "The matter for a briefing"
+        from: "mgmt:subdomain/strategy"
+        personal_data: false
+        required: always
+        note: "Whether it holds personal data depends on the matter; no row brings a matter from another domain."
+    outputs:
+      - fact: "The prepared briefing"
+        to: "mgmt:role/chief-executive-officer"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [2, 3, 6]
+    errors:
+      - "mgmt.not-permitted.product-brand-communication"
+      - "mgmt.declined.internal-plan-or-portfolio-model-not-for-release"
+    permission: "mgmt:permission/industry-and-analyst-relations/propose-briefing"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/brand-communications-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/industry-and-analyst-relations/publish-briefing"
+    purpose: "Give analysts or an industry group a briefing that has passed the disclosure gate, and record it."
+    kind: command
+    when_to_use: >-
+      Use it when a role holder gives the briefing, written or spoken, after it has passed the
+      disclosure gate.
+    when_not_to_use: >-
+      Never for a briefing that has not passed the gate. Do not use it to correct a briefing already
+      given; how that is done is open.
+    inputs:
+      - fact: "The prepared briefing"
+        from: "mgmt:subdomain/strategy"
+        personal_data: false
+        required: always
+      - fact: "That the briefing has passed the disclosure gate"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+        note: "Compliance's half of the gate comes from mgmt:subdomain/compliance; how the halves combine is open."
+      - fact: "The approval of the briefing"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Whether an approval beyond the gate is needed, and whose, is open (entry open question 1)."
+    outputs:
+      - fact: "The briefing given"
+        to: "external party: industry analysts & associations"
+        personal_data: true
+      - fact: "The relationship record"
+        to: "mgmt:subdomain/strategy"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "mgmt.not-ready.communication-not-cleared-at-disclosure-gate"
+      - "mgmt.undecided.communication-approver-by-kind"
+      - "mgmt.undecided.analyst-briefing-link-not-agreed"
+      - "mgmt.undecided.communication-correction-or-withdrawal"
+    permission: "mgmt:permission/industry-and-analyst-relations/publish-briefing"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a briefing needs approval beyond the gate is open, and no context-map row carries a briefing out to analysts (entry open questions 1 and 3)."
+
+  - id: "mgmt:operation/industry-and-analyst-relations/withdraw-briefing"
+    purpose: "Withhold a prepared briefing with reasons, and record that it was not given."
+    kind: command
+    when_to_use: >-
+      Use it when the role holder decides a prepared briefing is not to be given.
+    when_not_to_use: >-
+      Do not use it for a briefing already given; correcting or withdrawing one is open.
+    inputs:
+      - fact: "The prepared briefing"
+        from: "mgmt:subdomain/strategy"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The withholding of a briefing"
+        to: "mgmt:subdomain/strategy"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [4]
+    errors:
+      - "mgmt.declined.communication-withheld"
+    permission: "mgmt:permission/industry-and-analyst-relations/withdraw-briefing"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/industry-and-analyst-relations/record-market-intelligence"
+    purpose: "Record what analysts and associations tell Durion, in Durion's terms, as market intelligence for Strategy."
+    kind: command
+    when_to_use: >-
+      Use it when an analyst or an association gives Durion its view of the market through the
+      relationship.
+    when_not_to_use: >-
+      Do not use it to interpret the market or set strategy; Market intelligence gathering interprets it.
+      Do not pass on material whose licence terms are not known.
+    inputs:
+      - fact: "What analysts and associations tell Durion"
+        from: "external party: industry analysts & associations"
+        personal_data: true
+        required: always
+        note: "Translated at the edge through an anti-corruption layer."
+    outputs:
+      - fact: "The market intelligence received"
+        to: "mgmt:subdomain/strategy"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [5]
+    errors:
+      - "mgmt.undecided.market-material-licence-terms"
+    permission: "mgmt:permission/industry-and-analyst-relations/record-market-intelligence"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Licence terms of analyst and association material are not known (entry open question 7)."
+
+  - id: "mgmt:operation/industry-and-analyst-relations/list-relationships"
+    purpose: "List the relationships, participations and briefings given."
+    kind: query
+    when_to_use: >-
+      Use it to see which analysts and groups the corporation deals with and what they were told.
+    when_not_to_use: >-
+      It holds contact details of analysts and representatives, so it is not for general reading.
+    inputs: []
+    outputs:
+      - fact: "The relationship record"
+        to: "mgmt:subdomain/strategy"
+        personal_data: true
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "mgmt.not-found.industry-relationship-not-found"
+    permission: "mgmt:permission/industry-and-analyst-relations/list-relationships"
+    callers:
+      roles:
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/brand-communications-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "What a relationship or briefing record holds and how long it is kept are not recorded (entry open question 8)."
+
+open_questions:
+  - "Human-only (graph mode) allows no AI agent on any operation; the secondary AI-assisted mode (AI helps prepare briefings and follow-ups) has no operation of its own."
+  - "No cross-domain contract carries a briefing out to industry analysts & associations, so no event is emitted."
+  - "No operation corrects or withdraws a briefing already given (mgmt.undecided.communication-correction-or-withdrawal)."

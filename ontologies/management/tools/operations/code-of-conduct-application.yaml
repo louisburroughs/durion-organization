@@ -1,0 +1,132 @@
+# Tool design for the capability "Code of conduct application". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/code-of-conduct-application, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the code is Governance's and its content is not in a catalog. No operation here
+# sets the code, investigates a complaint or decides its outcome. No AI agent may call any
+# operation here (mode human-only).
+
+id: "mgmt:tools/operations/code-of-conduct-application"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/code-of-conduct-application"
+contract: "mgmt:catalog/contract/code-of-conduct-application"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/code-of-conduct-application/record-conduct-concern"
+    purpose: "Record a conduct concern in the Management Team's own work or decisions, recognized against the code Governance sets."
+    kind: command
+    when_to_use: >-
+      Use it when a member raises, or the team notices, a conduct concern in the team's own work or decisions.
+    when_not_to_use: >-
+      Do not use it for a personal stake in a decision; that is Decision conflict handling.
+      It judges nobody, investigates nothing and decides no outcome.
+      A concern about someone outside the Management Team goes to complaint intake in Employment & separation.
+    inputs:
+      - fact: "The conduct concern"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Raised by a member, the consensus facilitator or the membership steward; no graph role stands for any member. Confidential."
+      - fact: "The code of conduct in force"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+        note: "Open: no context-map row carries the code to this subdomain (contract open question 2)."
+    outputs:
+      - fact: "The concern recognized against the code"
+        to: "mgmt:role/management-consensus-facilitator"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 5, 6]
+    errors:
+      - "mgmt.not-found.code-of-conduct-not-in-force"
+      - "mgmt.not-permitted.complaint-not-about-management-member"
+      - "mgmt.undecided.conduct-concern-about-facilitator-or-whole-team"
+    permission: "mgmt:permission/code-of-conduct-application/record-conduct-concern"
+    callers:
+      roles:
+        - "mgmt:role/management-consensus-facilitator"
+        - "mgmt:role/management-membership-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 and 4: how the code reaches the team, and who applies it when the concern is about the facilitator or the whole team."
+
+  - id: "mgmt:operation/code-of-conduct-application/hand-over-complaint-referral"
+    purpose: "Refer a complaint about a Management Team member, arising in the team's work, to Governance, where such complaints are received."
+    kind: command
+    when_to_use: >-
+      Use it when a recognized concern is a complaint about a Management Team member, at any level.
+    when_not_to_use: >-
+      Never use it to investigate the complaint or decide its outcome; both sit outside the team.
+      Do not use it for a concern about someone who is not a Management Team member.
+    inputs:
+      - fact: "The concern recognized against the code"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "A complaint about a Management Team member, referred"
+        to: "mgmt:subdomain/governance"
+        personal_data: true
+    preconditions: [1, 3]
+    guarantees: [2, 3, 5]
+    errors:
+      - "mgmt.not-permitted.complaint-not-about-management-member"
+      - "mgmt.not-permitted.complaint-investigated-in-team"
+      - "mgmt.undecided.conduct-complaint-referral-link-not-agreed"
+    permission: "mgmt:permission/code-of-conduct-application/hand-over-complaint-referral"
+    callers:
+      roles:
+        - "mgmt:role/management-consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 3: no context-map row carries the referral to Governance, so no event is written; who decides that a concern has become a complaint is not recorded."
+
+  - id: "mgmt:operation/code-of-conduct-application/record-in-team-handling"
+    purpose: "Record that a conduct concern was handled within the team, short of a complaint."
+    kind: command
+    when_to_use: >-
+      Reserved for when the steward records what the team may handle itself short of a complaint.
+    when_not_to_use: >-
+      Until then it is not used: every such case stops on the open question.
+      Never use it for a complaint about a member, which goes to Governance.
+    inputs:
+      - fact: "The concern recognized against the code"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "That the concern was handled within the team"
+        to: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 5]
+    errors:
+      - "mgmt.undecided.conduct-concern-handled-within-team"
+    permission: "mgmt:permission/code-of-conduct-application/record-in-team-handling"
+    callers:
+      roles:
+        - "mgmt:role/management-consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: what the team may handle itself is not defined (journey gap, stage 2)."
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row or cross-domain contract carries the referral from Consensus decisions & escalation to Governance."
+  - "The code is named as an input fact only; no context-map row carries it to the Management Team's own Consensus decisions & escalation."
+  - "Records of concerns are confidential personal data of members; who else may read them is not recorded."

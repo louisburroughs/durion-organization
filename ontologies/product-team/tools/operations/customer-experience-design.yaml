@@ -1,0 +1,187 @@
+# Tool design for the capability "Customer experience design". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/customer-experience-design, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: AI drafts and analyses; the team agrees the design by consensus;
+# no AI agent records agreement or an alignment with no person present, and
+# nothing here designs or changes the product's interface.
+
+id: "pt:tools/operations/customer-experience-design"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/customer-experience-design"
+contract: "pt:catalog/contract/customer-experience-design"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/customer-experience-design/propose-design"
+    purpose: "Draft or revise the customer experience design and improvement plan."
+    kind: command
+    when_to_use: >-
+      Use it when the team sets out or revisits the customer experience its product offers.
+      An AI agent may draft and analyse from the stated needs and support measures in a session a person is driving.
+    when_not_to_use: >-
+      A draft is not the team's design and is never carried into support, onboarding or success.
+      It does not design the product's interface.
+    inputs:
+      - fact: "Stated customer needs"
+        from: "pt:subdomain/customer-feedback-discovery"
+        personal_data: false
+        required: conditional
+        note: "When held."
+      - fact: "Support performance measures"
+        from: "pt:subdomain/customer-support"
+        personal_data: false
+        required: conditional
+        note: "When held."
+    outputs:
+      - fact: "A drafted customer experience design and improvement plan"
+        to: "pt:role/customer-success-partner"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 6]
+    errors:
+      - "pt.not-found.customer-experience-design-not-found"
+    permission: "pt:permission/customer-experience-design/propose-design"
+    callers:
+      roles:
+        - "pt:role/customer-success-partner"
+        - "pt:role/customer-insight-steward"
+        - "pt:role/onboarding-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 4: what a design and an improvement plan contain."
+
+  - id: "pt:operation/customer-experience-design/record-agreed-design"
+    purpose: "Record the customer experience design and improvement plan the team has agreed by consensus."
+    kind: command
+    when_to_use: >-
+      Use it when the team's consensus decision on a drafted design and plan has been reached.
+      The agreed design is then available to Customer support, Customer onboarding & education and Customer success & accounts.
+    when_not_to_use: >-
+      Never with no person present, and never on a vote or tie-breaker. It does not take the decision; the team does, by consensus.
+    inputs:
+      - fact: "A drafted customer experience design and improvement plan"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The team's consensus decision on the design and plan"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "No context-map row carries it (contract open question 5)."
+    outputs:
+      - fact: "The agreed customer experience design and improvement plan"
+        to: "pt:subdomain/customer-support"
+        personal_data: false
+      - fact: "The agreed customer experience design and improvement plan"
+        to: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
+      - fact: "The agreed customer experience design and improvement plan"
+        to: "pt:subdomain/customer-success-accounts"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3, 6]
+    errors:
+      - "pt.not-found.customer-experience-design-not-found"
+      - "pt.not-ready.customer-experience-design-not-agreed"
+      - "pt.declined.vote-or-tie-breaker"
+    permission: "pt:permission/customer-experience-design/record-agreed-design"
+    callers:
+      roles:
+        - "pt:role/customer-success-partner"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/customer-experience-design/record-alignment"
+    purpose: "Record whether an update to the product's design system or interface fits the agreed customer experience, with the differences found."
+    kind: command
+    when_to_use: >-
+      Use it when the product's design system or interface has been updated and reviewed and is to be aligned with the agreed customer experience design.
+      The Customer success partner and the Product designer record it together.
+    when_not_to_use: >-
+      It never designs or changes the product's interface; that sits in Product design & UX.
+      It does not decide what follows a difference found, which is open.
+    inputs:
+      - fact: "The interface change"
+        from: "pt:subdomain/product-design-ux"
+        personal_data: false
+        required: always
+        note: "No context-map row carries it (contract open question 2)."
+      - fact: "The agreed customer experience design and improvement plan"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: false
+        required: always
+        note: "What happens when none is agreed is open (contract open question 3)."
+    outputs:
+      - fact: "The alignment"
+        to: "pt:subdomain/product-design-ux"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [4, 5, 6]
+    errors:
+      - "pt.not-found.design-not-found"
+      - "pt.undecided.alignment-without-agreed-customer-experience-design"
+      - "pt.undecided.customer-experience-misalignment"
+    permission: "pt:permission/customer-experience-design/record-alignment"
+    callers:
+      roles:
+        - "pt:role/customer-success-partner"
+        - "pt:role/product-designer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 2 and 3: what follows a difference, no row to Product design & UX, aligning with no agreed design."
+
+  - id: "pt:operation/customer-experience-design/read-design"
+    purpose: "Read the agreed customer experience design and improvement plan, or a draft and its alignments."
+    kind: query
+    when_to_use: >-
+      Use it to deliver the designed experience in support, onboarding and success, or to prepare an alignment.
+    when_not_to_use: >-
+      It changes nothing. A draft it returns is not the team's design.
+    inputs:
+      - fact: "The design asked about"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The agreed customer experience design and improvement plan"
+        to: "pt:subdomain/customer-support"
+        personal_data: false
+    preconditions: []
+    guarantees: [3]
+    errors:
+      - "pt.not-found.customer-experience-design-not-found"
+      - "pt.not-ready.customer-experience-design-not-agreed"
+    permission: "pt:permission/customer-experience-design/read-design"
+    callers:
+      roles:
+        - "pt:role/customer-success-partner"
+        - "pt:role/customer-insight-steward"
+        - "pt:role/onboarding-specialist"
+        - "pt:role/support-specialist"
+        - "pt:role/product-designer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: no cross-domain contract carries the interface change or the alignment between Customer success & accounts and Product design & UX (contract open question 2)."
+  - "What follows a difference found in an alignment, and whether rollout waits, is undecided (contract open question 1)."

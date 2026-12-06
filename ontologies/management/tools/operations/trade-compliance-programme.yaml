@@ -12,7 +12,7 @@ mode: "ai-assisted"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "The legal judgement is handed to outside counsel; the operations describe the hand-over, the hand-back and what Compliance publishes and holds."
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a compliance obligations and filings application."
 
 operations:
   - id: "mgmt:operation/trade-compliance-programme/hand-over-counsel-question"

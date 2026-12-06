@@ -1,0 +1,86 @@
+---
+id: pt:catalog/contract/customer-onboarding-education-to-product-engineering-integration-work
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: pt:subdomain/customer-onboarding-education
+  to: pt:subdomain/product-engineering
+  carries: "Integration work for a new customer's setup"
+  maps: [ontologies/product-team/domain-models/context-map.md]
+graph_nodes: [pt:subdomain/customer-onboarding-education, pt:subdomain/product-engineering, pt:capability/customer-onboarding, pt:capability/customer-integration-building]
+sources:
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - pt:catalog/policy/customer-specific-setup-led-in-customer-onboarding-education
+  - pt:catalog/contract/customer-onboarding
+---
+
+# Customer onboarding & education to Product engineering, integration work: cross-domain contract
+
+Promises Product engineering (Product Team, Product Development domain) that an integration request it receives from Customer onboarding & education (Customer Experience domain) states the integrations a customer's setup calls for, recorded by the Onboarding specialist, and that Customer onboarding & education keeps leading the setup and its acceptance. The link is inside one team but between two of its domains, so only an agreed message crosses.
+
+## Context-map link realized
+
+- Product Team context map, section 1, Subdomain connections: "Customer onboarding & education | Product engineering | Integration work for a new customer's setup | Customer onboarding & education leads customer-specific setup; Product engineering does the integrations" (`ontologies/product-team/domain-models/context-map.md`).
+
+The graph gives the same link as the capability's relation to Product engineering: "the integrations of a customer-specific setup" (`pt:capability/customer-onboarding` relates_to `pt:subdomain/product-engineering`). The work is done in Customer integration building (`pt:capability/customer-integration-building`: "Building the integrations that a new customer's customer-specific setup calls for"), which has no catalog contract yet.
+
+## Owner
+
+Customer onboarding & education (Product Team, Customer Experience) owns the meaning of the integration request: which integrations the customer's setup calls for, on its agreed terms. It is the row's "From" side and leads customer-specific setup ([policy](../policies/customer-specific-setup-led-in-customer-onboarding-education.md)). Product engineering is its customer and owns the integrations and how they are built. *Proposed*: ownership by the "From" side follows the existing contracts and is not settled (open question 1). (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| The integration request | The integrations a customer's setup calls for, and with what the customer uses | no, as *Proposed*; Open where a customer's technical contact is named | Once the Onboarding specialist has recorded the onboarding plan and setup requirements (`pt:catalog/contract/customer-onboarding`, precondition 2 and guarantee 1) |
+
+## Required
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+| The integrations built | That the integrations asked for are in place for the customer | no | Before the setup is put to the customer for acceptance (`pt:catalog/contract/customer-onboarding`, precondition 3). Open: whether approved in Product engineering before hand-back (open question 2) |
+
+## Permitted interactions
+
+Kind of interface: an agreed message between two domains of one team. It is not an approval gate: Customer onboarding & education does not approve how an integration is built.
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| Customer onboarding & education (Onboarding specialist) | State the integration request; receive the integrations built; put the setup to the customer for acceptance | Build an integration itself; put the setup to the customer before the integrations asked for are handed back |
+| Product engineering (Product engineer) | Build the integrations asked for, deal with the customer's technical people where needed (graph mode reason), and hand them back | Lead the setup or record the customer's acceptance (policy). Open: whether it may build an integration no request states |
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| Integration request | pt (proposed in this run) | Proposed name; in no glossary |
+| Customer-specific setup | pt (proposed in this run) | Domain-map wording; in no glossary |
+
+## Error behaviour
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| An integration is to be built and no integration request has been stated | `pt.not-ready.integration-request-not-stated` | Has the Onboarding specialist state the request |
+| The setup is to be put for acceptance and an integration asked for has not been handed back | `pt.not-ready.setup-not-handed-back` | Customer onboarding & education waits for the hand-back |
+| Customer onboarding & education is asked to build an integration itself | `pt.not-permitted.setup-part-done-in-devops-or-product-engineering` | Asks it of Product engineering over this contract |
+| It must be said whether an integration is approved before it is handed back, and by whom | `pt.undecided.customer-integration-approval-before-handback` | Both sides stop and raise the open question |
+
+## Links
+
+- Capability contracts on each side: Customer onboarding & education: [`customer-onboarding.md`](customer-onboarding.md). Product engineering: Customer integration building (`pt:capability/customer-integration-building`) has none.
+- Specifications: [`../specifications/customer-onboarding.feature`](../specifications/customer-onboarding.feature)
+- Rules: [`../policies/customer-specific-setup-led-in-customer-onboarding-education.md`](../policies/customer-specific-setup-led-in-customer-onboarding-education.md)
+- Decisions: Product Team domain map, Decisions from review, "Where does customer-specific setup sit when a new customer starts (configuration, data migration, integration, customer acceptance)?"
+
+## Open questions
+
+1. Which side owns what the row carries; this contract takes the "From" side, as the existing contracts do. Needs agreement from `pt-product-development`.
+2. Whether an integration is approved before it is handed back, and by which role: the graph's mode reason says "a role approves it"; no contract states it.
+3. What the integration request must hold, and how Product engineering reaches the customer's technical people (no context-map row from Product engineering to Customers).
+4. The row speaks of "a new customer's setup"; whether it also carries the additional setup of an expanded account (`pt:journey/account-expansion`, stage 5) is not recorded.

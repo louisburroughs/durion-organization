@@ -1,0 +1,199 @@
+# Tool design for the capability "Support demand planning". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/support-demand-planning, to the
+# template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: forecasts and comparisons are recorded unattended and the
+# effort estimate is reviewed afterwards; the effort needed is evidence, never
+# a member's commitment or the team's decision; nothing crosses to Project
+# management or comes from Business analytics while no context-map row carries it.
+
+id: "pt:tools/operations/support-demand-planning"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/support-demand-planning"
+contract: "pt:catalog/contract/support-demand-planning"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: not_decided
+
+operations:
+  - id: "pt:operation/support-demand-planning/record-forecast"
+    purpose: "Forecast the volume of support requests for a period and record the forecast."
+    kind: command
+    when_to_use: >-
+      Use it when the support service is set up or comes up for review, to forecast how many support requests to expect.
+    when_not_to_use: >-
+      It sets no effort and changes no support practice.
+      It forecasts nothing on an assumed period, and takes in no analysis from Business analytics.
+    inputs:
+      - fact: "Customer support requests"
+        from: "pt:subdomain/customer-support"
+        personal_data: false
+        required: always
+        note: "Counts only; the requests stay in Customer support."
+      - fact: "The forecast periods"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "No period is recorded (contract open question 1)."
+      - fact: "Usage and customer analysis"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "No context-map row from Business analytics (contract open question 4)."
+    outputs:
+      - fact: "Support demand forecast"
+        to: "pt:role/support-specialist"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 5]
+    errors:
+      - "pt.not-ready.support-request-volume-not-available"
+      - "pt.undecided.support-forecast-periods-undefined"
+      - "pt.undecided.analysis-findings-handover-not-agreed"
+    permission: "pt:permission/support-demand-planning/record-forecast"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/support-specialist"
+      moment: after_effect
+      what_is_approved: "The recorded forecast, reviewed afterwards with the effort estimate; which role reviews for the team is open."
+    open: true
+    open_note: "Forecast periods, analysis from Business analytics and the reviewing role are open (contract open questions 1, 4 and 5)."
+
+  - id: "pt:operation/support-demand-planning/record-comparison"
+    purpose: "Compare actual support request volume with the forecast for a period that has passed, and record the comparison."
+    kind: command
+    when_to_use: >-
+      Use it once a forecast period has passed and its support requests are held in Customer support.
+    when_not_to_use: >-
+      It records no comparison for a period with no support requests held.
+      It judges no one's work and decides nothing on support.
+    inputs:
+      - fact: "Support demand forecast"
+        from: "pt:subdomain/customer-support"
+        personal_data: false
+        required: always
+      - fact: "Customer support requests"
+        from: "pt:subdomain/customer-support"
+        personal_data: false
+        required: always
+        note: "Counts for the period."
+    outputs:
+      - fact: "Forecast comparison"
+        to: "pt:role/support-specialist"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [3]
+    errors:
+      - "pt.not-ready.support-request-volume-not-available"
+      - "pt.not-found.support-demand-forecast-not-found"
+    permission: "pt:permission/support-demand-planning/record-comparison"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/support-specialist"
+      moment: after_effect
+      what_is_approved: "The recorded comparison, reviewed afterwards with the effort estimate."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/support-demand-planning/record-effort-needed"
+    purpose: "Work out from the forecast the support effort needed and record it for the team's review."
+    kind: command
+    when_to_use: >-
+      Use it after a forecast is recorded, so the Support specialist can bring the effort needed to the design of the support service and to the matching of support effort to commitments.
+    when_not_to_use: >-
+      It matches no work to a member and is not a commitment or a team decision.
+      It states no effort on an assumed basis and passes nothing to Project management while no context-map row carries it.
+    inputs:
+      - fact: "Support demand forecast"
+        from: "pt:subdomain/customer-support"
+        personal_data: false
+        required: always
+      - fact: "Support performance results"
+        from: "pt:subdomain/customer-support"
+        personal_data: false
+        required: open
+        note: "Whether the effort is worked out from them is open (contract open question 2)."
+    outputs:
+      - fact: "Support effort needed"
+        to: "pt:role/support-specialist"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 4]
+    errors:
+      - "pt.not-found.support-demand-forecast-not-found"
+      - "pt.undecided.support-effort-basis-undefined"
+      - "pt.undecided.support-effort-to-project-management-handover-not-agreed"
+      - "pt.undecided.support-effort-review-not-defined"
+    permission: "pt:permission/support-demand-planning/record-effort-needed"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/support-specialist"
+      moment: after_effect
+      what_is_approved: "The effort estimate, reviewed for the team afterwards (graph mode reason); the reviewing role is a Proposed choice."
+    open: true
+    open_note: "How volume becomes effort, the hand-over to Project management and the review are open (contract open questions 2, 3 and 5)."
+
+  - id: "pt:operation/support-demand-planning/list-forecasts"
+    purpose: "List the recorded forecasts, comparisons and effort needed, by period."
+    kind: query
+    when_to_use: >-
+      Use it to prepare a review of the support service or the matching of support effort to members' commitments.
+    when_not_to_use: >-
+      It changes nothing.
+      What it returns is evidence, not a member's commitment or the team's decision on support.
+    inputs:
+      - fact: "Support demand forecast"
+        from: "pt:subdomain/customer-support"
+        personal_data: false
+        required: always
+        note: "Which period is asked about."
+    outputs:
+      - fact: "Support demand forecast"
+        to: "pt:role/support-specialist"
+        personal_data: false
+      - fact: "Forecast comparison"
+        to: "pt:role/support-specialist"
+        personal_data: false
+      - fact: "Support effort needed"
+        to: "pt:role/support-specialist"
+        personal_data: false
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "pt.not-found.support-demand-forecast-not-found"
+      - "pt.declined.support-effort-is-not-a-commitment"
+      - "pt.declined.support-measures-are-not-a-decision"
+    permission: "pt:permission/support-demand-planning/list-forecasts"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+        - "pt:role/work-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "The Work coordinator reads it at stage 4 (journey map); no context-map row carries it from Customer support to Project management (contract open question 3)."
+
+open_questions:
+  - "The mode's rule puts a review after the effect; the graph says 'the team reviews', so the Support specialist as reviewer is a Proposed choice."
+  - "The Work coordinator as a caller of list-forecasts rests on the journey's stage 4 only; the graph gives that role no edge to this capability."

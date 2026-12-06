@@ -34,8 +34,10 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Billing service sourcing](billing-service-sourcing.md) | Sources the one standard billing service for every product, most likely a third party so card data and sales-tax handling stay with the provider. | draft |
 | [Budget tracking](budget-tracking.md) | Following the Technical Team's spending against its operating budget and adjusting plans when needed. | draft |
 | [Build-or-buy evaluation](build-or-buy-evaluation.md) | Decides, for a technical component, whether to source it or build it. | draft |
+| [Business decision traceability](business-decision-traceability.md) | Linking each recorded architecture decision to the business decision it implements (graph description, meaning unchanged). | draft |
 | [Capability and cross-domain contract method](capability-and-cross-domain-contract-method.md) | Provides the method and templates for capability contracts and contracts between domains (graph description). | draft |
 | [Capability assessment](capability-assessment.md) | Assesses what a new hire or developing employee can already do and where they need to grow. | draft |
+| [Capacity planning practice](capacity-planning-practice.md) | Offers practices and tooling for forecasting a product's production load, planning its infrastructure capacity and cost, and comparing actual use with the forecast (graph description, meaning unchanged). | draft |
 | [Commitment matching](commitment-matching.md) | Matching planned work to the commitments members have made in their TMLUs. | draft |
 | [Component adoption support](component-adoption-support.md) | Documents the shared components products embed and helps teams embed and upgrade them (graph description: "Documenting components and helping teams embed and upgrade them"). | draft |
 | [Component advisory and withdrawal](component-advisory-and-withdrawal.md) | Warns the teams that adopted a shared component when it is found faulty, and issues a corrected release or withdraws it. | draft |

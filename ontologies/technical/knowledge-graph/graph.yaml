@@ -1018,6 +1018,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Matching a decision record to its business decision is pattern work AI can do, with link checks in code and sampled review."
+    sources: ["tech:catalog/capability/business-decision-traceability", "tech:catalog/contract/business-decision-traceability"]
   - id: tech:capability/technical-risk-reporting
     type: Capability
     label: "Technical risk reporting"
@@ -1463,6 +1464,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI builds forecasting practices and tooling for a role to approve; comparing actual use with the forecast is computed."
+    sources: ["tech:catalog/capability/capacity-planning-practice", "tech:catalog/contract/capacity-planning-practice"]
   - id: tech:capability/agent-action-observability
     type: Capability
     label: "Agent action observability"
@@ -10466,6 +10468,36 @@ nodes:
       status: draft
       glossary: tech:catalog/glossary
     sources: ["tech:catalog/glossary"]
+  - id: tech:specification/business-decision-traceability
+    type: Document
+    label: "Business decision traceability (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/business-decision-traceability"]
+  - id: tech:specification/capacity-planning-practice
+    type: Document
+    label: "Capacity planning practice (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/capacity-planning-practice"]
+  - id: tech:contract/capacity-planning-practice
+    type: Document
+    label: "Capacity planning practice: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/capacity-planning-practice"]
+  - id: tech:contract/business-decision-traceability
+    type: Document
+    label: "Business decision traceability: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/business-decision-traceability"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -25043,3 +25075,27 @@ edges:
     props:
       basis: "ontologies/technical/domain-models/journey-map.md (Responding to a ready member who stays unselected, 'Leads to: Management Team: retention risk review'); tech:catalog/contract/advancement-and-transfer-reporting third output"
       note: "The approved report of ready members long unselected starts the review; not requires, because the review also starts from engagement signals in other journeys."
+  - from: tech:capability/business-decision-traceability
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/business-decision-traceability
+    to: pt:policy/rules-classified-by-kind
+    type: governed_by
+  - from: tech:capability/business-decision-traceability
+    to: tech:specification/business-decision-traceability
+    type: documented_by
+  - from: tech:capability/capacity-planning-practice
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/capacity-planning-practice
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: tech:capability/capacity-planning-practice
+    to: tech:specification/capacity-planning-practice
+    type: documented_by
+  - from: tech:capability/capacity-planning-practice
+    to: tech:contract/capacity-planning-practice
+    type: documented_by
+  - from: tech:capability/business-decision-traceability
+    to: tech:contract/business-decision-traceability
+    type: documented_by

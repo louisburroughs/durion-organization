@@ -39,6 +39,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Contract definition](contract-definition.feature) | 5 scenarios. | draft |
 | [Contract signature routing](contract-signature-routing.feature) | 4 scenarios. | draft |
 | [Cross-team improvement sharing](cross-team-improvement-sharing.feature) | 5 scenarios. | draft |
+| [Customer account reviews](customer-account-reviews.feature) | 5 scenarios. | draft |
 | [Customer analysis](customer-analysis.feature) | 4 scenarios. | draft |
 | [Customer contract register](customer-contract-register.feature) | 5 scenarios. | draft |
 | [Customer data loss handling](customer-data-loss-handling.feature) | 5 scenarios. | draft |
@@ -46,10 +47,14 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Customer dispute referral](customer-dispute-referral.feature) | 5 scenarios. | draft |
 | [Customer environment and data migration](customer-environment-and-data-migration.feature) | 4 scenarios. | draft |
 | [Customer environment closure](customer-environment-closure.feature) | 5 scenarios. | draft |
+| [Customer experience design](customer-experience-design.feature) | 4 scenarios. | draft |
+| [Customer integration building](customer-integration-building.feature) | 5 scenarios. | draft |
 | [Customer need synthesis](customer-need-synthesis.feature) | 5 scenarios. | draft |
 | [Customer off-boarding](customer-off-boarding.feature) | 5 scenarios. | draft |
+| [Customer onboarding](customer-onboarding.feature) | 5 scenarios. | draft |
 | [Customer screening referral](customer-screening-referral.feature) | 4 scenarios. | draft |
 | [Customer terms negotiation](customer-terms-negotiation.feature) | 4 scenarios. | draft |
+| [Customer training delivery](customer-training-delivery.feature) | 4 scenarios. | draft |
 | [Deadlock escalation](deadlock-escalation.feature) | 5 scenarios. | draft |
 | [Delivery pipeline operation](delivery-pipeline-operation.feature) | 5 scenarios. | draft |
 | [Domain agent scoping](domain-agent-scoping.feature) | 5 scenarios. | draft |
@@ -107,6 +112,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Product brand management](product-brand-management.feature) | 5 scenarios. | draft |
 | [Product business model outline](product-business-model-outline.feature) | 4 scenarios. | draft |
 | [Product continuity planning](product-continuity-planning.feature) | 4 scenarios. | draft |
+| [Product design system upkeep](product-design-system-upkeep.feature) | 4 scenarios. | draft |
 | [Product handover](product-handover.feature) | 4 scenarios. | draft |
 | [Product health assessment](product-health-assessment.feature) | 3 scenarios. | draft |
 | [Product launch coordination](product-launch-coordination.feature) | 5 scenarios. | draft |
@@ -137,6 +143,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Roadmap prioritization](roadmap-prioritization.feature) | 5 scenarios. | draft |
 | [Rule classification and state modeling](rule-classification-and-state-modeling.feature) | 5 scenarios. | draft |
 | [Rule correctness review](rule-correctness-review.feature) | 5 scenarios. | draft |
+| [Sales channel selection](sales-channel-selection.feature) | 5 scenarios. | draft |
 | [Sales target setting](sales-target-setting.feature) | 5 scenarios. | draft |
 | [Sandbox environment provisioning](sandbox-environment-provisioning.feature) | 5 scenarios. | draft |
 | [Scope change initiation](scope-change-initiation.feature) | 4 scenarios. | draft |
@@ -150,9 +157,11 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Strategic domain modeling](strategic-domain-modeling.feature) | 5 scenarios. | draft |
 | [Subscription order handling](subscription-order-handling.feature) | 5 scenarios. | draft |
 | [Succession case preparation](succession-case-preparation.feature) | 4 scenarios. | draft |
+| [Support demand planning](support-demand-planning.feature) | 5 scenarios. | draft |
 | [Support issue pattern capture](support-issue-pattern-capture.feature) | 4 scenarios. | draft |
 | [Support performance measurement](support-performance-measurement.feature) | 4 scenarios. | draft |
 | [Support request handling](support-request-handling.feature) | 5 scenarios. | draft |
+| [Support service design](support-service-design.feature) | 5 scenarios. | draft |
 | [Team decision record](team-decision-record.feature) | 4 scenarios. | draft |
 | [Team process improvement](team-process-improvement.feature) | 5 scenarios. | draft |
 | [Team rebuild cooperation](team-rebuild-cooperation.feature) | 4 scenarios. | draft |

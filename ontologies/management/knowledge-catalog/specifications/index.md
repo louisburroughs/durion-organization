@@ -28,6 +28,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Cash flow and treasury management](cash-flow-and-treasury-management.feature) | 5 scenarios. | draft |
 | [Central revenue collection](central-revenue-collection.feature) | 4 scenarios. | draft |
 | [Certification and external audits](certification-and-external-audits.feature) | 4 scenarios. | draft |
+| [Code of conduct application](code-of-conduct-application.feature) | 5 scenarios. | draft |
 | [Code of conduct stewardship](code-of-conduct-stewardship.feature) | 4 scenarios. | draft |
 | [Collective separation measures](collective-separation-measures.feature) | 5 scenarios. | draft |
 | [Commitment matching](commitment-matching.feature) | 4 scenarios. | draft |
@@ -41,6 +42,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Company card administration](company-card-administration.feature) | 4 scenarios. | draft |
 | [Company software administration](company-software-administration.feature) | 5 scenarios. | draft |
 | [Complainant protection and support](complainant-protection-and-support.feature) | 4 scenarios. | draft |
+| [Complaint intake](complaint-intake.feature) | 5 scenarios. | draft |
 | [Complaint investigation](complaint-investigation.feature) | 5 scenarios. | draft |
 | [Conditions of employment publication](conditions-of-employment-publication.feature) | 3 scenarios. | draft |
 | [Conflict-of-interest rule setting](conflict-of-interest-rule-setting.feature) | 4 scenarios. | draft |
@@ -87,10 +89,12 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Fixed-asset accounting](fixed-asset-accounting.feature) | 5 scenarios. | draft |
 | [Fraud-prevention strategy](fraud-prevention-strategy.feature) | 5 scenarios. | draft |
 | [Funding envelope accounting](funding-envelope-accounting.feature) | 5 scenarios. | draft |
+| [Governance report handling](governance-report-handling.feature) | 5 scenarios. | draft |
 | [Government inquiry response](government-inquiry-response.feature) | 5 scenarios. | draft |
 | [Health and safety obligation tracking](health-and-safety-obligation-tracking.feature) | 4 scenarios. | draft |
 | [Hiring procedures](hiring-procedures.feature) | 4 scenarios. | draft |
 | [HR/payroll system configuration](hr-payroll-system-configuration.feature) | 5 scenarios. | draft |
+| [Industry and analyst relations](industry-and-analyst-relations.feature) | 4 scenarios. | draft |
 | [Insurance programme management](insurance-programme-management.feature) | 4 scenarios. | draft |
 | [Internal capability assessment](internal-capability-assessment.feature) | 4 scenarios. | draft |
 | [Internal corporate announcements](internal-corporate-announcements.feature) | 4 scenarios. | draft |

@@ -1,0 +1,228 @@
+# Tool design for the capability "Customer integration building". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/customer-integration-building, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here leads a setup, records a customer's
+# acceptance, sets up an environment, migrates data, deploys to production,
+# grants access or reaches the customer's technical people directly
+# (contract open question 1).
+
+id: "pt:tools/operations/customer-integration-building"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/customer-integration-building"
+contract: "pt:catalog/contract/customer-integration-building"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/customer-integration-building/propose-customer-integration"
+    purpose: "Build an integration a new customer's setup needs, in the customer's environment, and put it to the accountable role."
+    kind: command
+    when_to_use: >-
+      Use it when Customer onboarding has stated which integrations the setup
+      needs and DevOps has handed on the customer's environment. The
+      integration is handed back to nobody until it is approved.
+    when_not_to_use: >-
+      Do not use it without a stated integration or an environment, to set up
+      an environment, migrate data, deploy to production or grant access. Do
+      not use it to deal with the customer's technical people directly: that
+      route is undecided.
+    inputs:
+      - fact: "The integration request"
+        from: "pt:subdomain/customer-onboarding-education"
+        personal_data: true
+        required: always
+        note: "Personal data where the customer is a person or a contact person is named."
+      - fact: "The environment the integrations run in"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The contracts the integration is built to"
+        from: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+        required: open
+        note: "Which contract governs a customer integration is not recorded (contract open question 8)."
+      - fact: "Technical facts about the customer's systems"
+        from: "external party: customers"
+        personal_data: false
+        required: open
+        note: "No context-map row carries it to Product engineering (contract open question 1)."
+      - fact: "The data handling rules for customer data an integration carries"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Not linked (contract open question 2)."
+    outputs:
+      - fact: "The built integration"
+        to: "pt:role/product-engineer"
+        personal_data: true
+      - fact: "What was not built"
+        to: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 3, 4, 5]
+    errors:
+      - "pt.not-ready.customer-integrations-not-stated"
+      - "pt.not-found.customer-environment-not-found"
+      - "pt.not-ready.customer-environment-not-ready-for-integrations"
+      - "pt.not-permitted.setup-step-outside-integration-building"
+      - "pt.not-permitted.production-access-granted-in-identity-access-management"
+      - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
+      - "pt.provider-unavailable.customer-system-not-reachable"
+      - "pt.undecided.customer-technical-contact-route"
+      - "pt.undecided.integration-customer-data-handling-rules"
+      - "pt.undecided.integration-unbuildable-or-unaccepted"
+      - "pt.undecided.approved-standards-not-written"
+    permission: "pt:permission/customer-integration-building/propose-customer-integration"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-engineer"
+      moment: before_effect
+      what_is_approved: "The built integration, before it is handed back for the customer's acceptance."
+    open: true
+    open_note: "Contract open questions 1, 2, 4, 6 and 8: the customer contact route, data handling rules, an unbuildable integration, standards and the governing contract."
+
+  - id: "pt:operation/customer-integration-building/approve-customer-integration"
+    purpose: "Approve a built integration, so that it is handed back to Customer onboarding as part of the setup for the customer's acceptance."
+    kind: command
+    when_to_use: >-
+      Use it when the accountable role has looked at the built integration and
+      accepts it.
+    when_not_to_use: >-
+      Never called by an AI agent. It is not the customer's acceptance, which
+      is led in Customer onboarding & education, and it deploys nothing.
+    inputs:
+      - fact: "The built integration"
+        from: "pt:subdomain/product-engineering"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "The approval"
+        from: "pt:role/product-engineer"
+        personal_data: false
+        required: always
+        note: "Open: whether another role's view is a condition (contract open question 7)."
+    outputs:
+      - fact: "The built integration"
+        to: "pt:subdomain/customer-onboarding-education"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 4]
+    errors:
+      - "pt.not-found.customer-integration-not-found"
+      - "pt.not-ready.customer-integration-not-approved"
+    permission: "pt:permission/customer-integration-building/approve-customer-integration"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-engineer"
+      moment: before_effect
+      what_is_approved: "The built integration."
+    open: true
+    open_note: "Contract open questions 3, 5 and 7: no cross-domain contract carries the hand-back, release before hand-back is open, and what exactly is approved."
+
+  - id: "pt:operation/customer-integration-building/decline-customer-integration"
+    purpose: "Decline a built integration, so that it does not stand and nothing is handed back."
+    kind: command
+    when_to_use: >-
+      Use it when the accountable role does not accept the built integration.
+    when_not_to_use: >-
+      Never called by an AI agent. It removes nothing from the customer's
+      environment: what happens to an integration that is not accepted is
+      undecided.
+    inputs:
+      - fact: "The built integration"
+        from: "pt:subdomain/product-engineering"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "The approval"
+        from: "pt:role/product-engineer"
+        personal_data: false
+        required: always
+        note: "Here: that the role declines."
+    outputs:
+      - fact: "That the integration does not stand"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "pt.declined.customer-integration-not-accepted"
+      - "pt.not-found.customer-integration-not-found"
+      - "pt.undecided.integration-unbuildable-or-unaccepted"
+    permission: "pt:permission/customer-integration-building/decline-customer-integration"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-engineer"
+      moment: before_effect
+      what_is_approved: "That the integration is declined and does not stand."
+    open: true
+    open_note: "Contract open question 4: what happens to an integration that is not accepted."
+
+  - id: "pt:operation/customer-integration-building/read-customer-integrations"
+    purpose: "Read which integrations a customer's setup needs, which are built and approved, and which were not built."
+    kind: query
+    when_to_use: >-
+      Use it to follow a customer's integrations, for instance before the
+      hand-back for acceptance or before billing is set up.
+    when_not_to_use: >-
+      It changes nothing and returns none of the customer's data. It does not
+      say whether the customer has accepted the setup.
+    inputs:
+      - fact: "The customer asked about"
+        from: "pt:subdomain/customer-onboarding-education"
+        personal_data: true
+        required: always
+        note: "Personal data where the customer is a person."
+    outputs:
+      - fact: "The built integration"
+        to: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
+      - fact: "What was not built"
+        to: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.customer-integration-not-found"
+    permission: "pt:permission/customer-integration-building/read-customer-integrations"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+        - "pt:role/onboarding-specialist"
+        - "pt:role/delivery-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: the row 'Customer onboarding & education | Product engineering | Integration work for a new customer's setup' has no cross-domain contract (contract open question 3)."
+  - "How the customer's technical people and systems are reached is undecided (contract open question 1); no operation covers it."
+  - "Customer data an integration carries may hold personal data of any kind; the data handling rules are not linked, and the personal-data flags have not been reviewed by Data Management & Security."

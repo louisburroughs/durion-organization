@@ -34,8 +34,10 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Billing service sourcing](billing-service-sourcing.feature) | 5 scenarios. | draft |
 | [Budget tracking](budget-tracking.feature) | 5 scenarios. | draft |
 | [Build-or-buy evaluation](build-or-buy-evaluation.feature) | 4 scenarios. | draft |
+| [Business decision traceability](business-decision-traceability.feature) | 4 scenarios. | draft |
 | [Capability and cross-domain contract method](capability-and-cross-domain-contract-method.feature) | 4 scenarios. | draft |
 | [Capability assessment](capability-assessment.feature) | 5 scenarios. | draft |
+| [Capacity planning practice](capacity-planning-practice.feature) | 4 scenarios. | draft |
 | [Commitment matching](commitment-matching.feature) | 4 scenarios. | draft |
 | [Component adoption support](component-adoption-support.feature) | 5 scenarios. | draft |
 | [Component advisory and withdrawal](component-advisory-and-withdrawal.feature) | 5 scenarios. | draft |

@@ -755,6 +755,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/customer-success-partner
+- id: pt:access/customer-account-reviews
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/customer-account-reviews/check-review-evidence
+  - pt:permission/customer-account-reviews/record-review-outcome
+  - pt:permission/customer-account-reviews/record-diagnosed-cause
+  - pt:permission/customer-account-reviews/read-account-review
+  basis: owned_by
+  roles:
+  - pt:role/customer-success-partner
 - id: pt:access/customer-base-analysis
   label: Analyse the customer base
   description: Run customer analysis on prepared data, record the findings and review them afterwards.
@@ -904,6 +916,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/delivery-engineer
+- id: pt:access/customer-experience-design
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/customer-experience-design/propose-design
+  - pt:permission/customer-experience-design/record-agreed-design
+  - pt:permission/customer-experience-design/record-alignment
+  - pt:permission/customer-experience-design/read-design
+  basis: owned_by
+  roles:
+  - pt:role/customer-success-partner
 - id: pt:access/customer-feedback-contributing
   label: Passing customer feedback on
   description: Passing questions, complaints and account signals into the team's body of customer feedback.
@@ -968,6 +992,18 @@ access_capabilities:
   - pt:role/product-marketer
   - pt:role/customer-insight-steward
   - pt:role/customer-success-partner
+- id: pt:access/customer-integration-building
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/customer-integration-building/propose-customer-integration
+  - pt:permission/customer-integration-building/approve-customer-integration
+  - pt:permission/customer-integration-building/decline-customer-integration
+  - pt:permission/customer-integration-building/read-customer-integrations
+  basis: owned_by
+  roles:
+  - pt:role/product-engineer
 - id: pt:access/customer-migration-preparation
   label: Preparing a customer's migration
   description: Supplying the migration tooling and preparing a migration result for the Delivery engineer's approval, and following its progress.
@@ -1010,6 +1046,20 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/support-specialist
+- id: pt:access/customer-onboarding
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/customer-onboarding/record-onboarding-plan
+  - pt:permission/customer-onboarding/request-setup-work
+  - pt:permission/customer-onboarding/record-configuration
+  - pt:permission/customer-onboarding/record-customer-acceptance
+  - pt:permission/customer-onboarding/hand-over-to-customer-success
+  - pt:permission/customer-onboarding/read-onboarding
+  basis: owned_by
+  roles:
+  - pt:role/onboarding-specialist
 - id: pt:access/customer-setup-progress-reading
   label: Following a customer's setup
   description: Seeing whether a customer's environment and migrated data are ready, while coordinating the customer-specific setup and its acceptance.
@@ -1053,6 +1103,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/account-executive
+- id: pt:access/customer-training-delivery
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/customer-training-delivery/propose-course-material
+  - pt:permission/customer-training-delivery/approve-course-material
+  - pt:permission/customer-training-delivery/record-training-delivered
+  - pt:permission/customer-training-delivery/read-training
+  basis: owned_by
+  roles:
+  - pt:role/education-content-author
 - id: pt:access/deadlock-escalation-preparation
   label: Preparing an escalation
   description: 'Preparing the team''s case when consensus has failed: drafting the escalation and the record of steps already taken, and following where it stands.'
@@ -2466,6 +2528,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/product-marketer
+- id: pt:access/product-design-system-upkeep
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/product-design-system-upkeep/check-design-system-consistency
+  - pt:permission/product-design-system-upkeep/propose-design-system-change
+  - pt:permission/product-design-system-upkeep/approve-design-system-change
+  - pt:permission/product-design-system-upkeep/decline-design-system-change
+  - pt:permission/product-design-system-upkeep/read-product-design-system
+  basis: owned_by
+  roles:
+  - pt:role/product-designer
 - id: pt:access/product-design-work
   label: Designing the product
   description: Draft and record designs, review them for accessibility, and run usability sessions and record their findings.
@@ -3430,6 +3505,17 @@ access_capabilities:
   roles:
   - pt:role/product-marketer
   - pt:role/account-executive
+- id: pt:access/sales-channel-selection
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/sales-channel-selection/propose-sales-channels
+  - pt:permission/sales-channel-selection/publish-agreed-sales-channels
+  - pt:permission/sales-channel-selection/read-sales-channels
+  basis: owned_by
+  roles:
+  - pt:role/account-executive
 - id: pt:access/sales-opportunity-working
   label: Working sales opportunities
   description: Qualify leads, close opportunities as won or lost and ask Business Support for a contract for a deal.
@@ -3867,6 +3953,18 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/continuity-steward
+- id: pt:access/support-demand-planning
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/support-demand-planning/record-forecast
+  - pt:permission/support-demand-planning/record-comparison
+  - pt:permission/support-demand-planning/record-effort-needed
+  - pt:permission/support-demand-planning/list-forecasts
+  basis: owned_by
+  roles:
+  - pt:role/support-specialist
 - id: pt:access/support-issue-pattern-recording
   label: Recording recurring support questions and complaints
   description: Recording what recurs across customer support requests as patterns, and reading them back, as part of running customer support.
@@ -3909,6 +4007,17 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/customer-insight-steward
+- id: pt:access/support-service-design
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/support-service-design/propose-design
+  - pt:permission/support-service-design/record-agreed-design
+  - pt:permission/support-service-design/read-design
+  basis: owned_by
+  roles:
+  - pt:role/support-specialist
 - id: pt:access/take-in-reasons-for-leaving
   label: Take in reasons for leaving
   description: Record and read the reasons departing customers give, as customer signals.

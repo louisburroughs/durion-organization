@@ -12,6 +12,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Analytics data-use guidance](analytics-data-use-guidance.md) | Guides teams on using business data in analysis in line with the published data-governance and privacy policies. | draft |
 | [Analytics method library](analytics-method-library.md) | Publishes and maintains the shared analytics methods that Product Teams and the Management Team use to produce their own analysis. | draft |
 | [Analytics training delivery](analytics-training-delivery.md) | Designs and delivers analytics training so team members can produce and interpret their own analysis to the shared methods and reporting standards. | draft |
+| [Anonymised pattern sharing](anonymised-pattern-sharing.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Applicant record keeping](applicant-record-keeping.md) | Keeps, for each role a team asks to have screened, the record of the applications received, the screening steps taken and their outcomes, outside this repository. | draft |
 | [Application intake](application-intake.md) | Receives applications from candidates and shortlists from recruiting partners for a team's open role. | draft |
 | [Breach notification](breach-notification.md) | Decides whether a security incident triggers notification duties and prepares the notices to authorities and affected people (graph description, candidate). | draft |
@@ -36,6 +37,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Data classification](data-classification.md) | Assigns each data asset a classification that decides which privacy, retention and security controls apply to it (graph description, candidate). | draft |
 | [Data loss recovery support](data-loss-recovery-support.md) | Helps a Product Team establish what customer data was lost or corrupted inside its product without a security breach, who owns it and what state it should be restored to, and helps prepare the account of actions taken that goes to the... | draft |
 | [Data protection impact checks](data-protection-impact-checks.md) | Checks a planned product feature, process or vendor for privacy impact and helps the team design a compliant path. | draft |
+| [Data quality management](data-quality-management.md) | Defines quality expectations for business data, and tracks and follows up on quality problems with the data's owners (graph description, candidate). | draft |
 | [Delegated limits publication](delegated-limits-publication.md) | Publishing in the service catalog the limits the Management Team sets for outside buying, delegated contract signature and team pricing, the last of which also covers service credits and refunds. | draft |
 | [Demand and capacity planning](demand-and-capacity-planning.md) | Turning usage into a view of demand so Business Support can plan where its capacity is needed. | draft |
 | [Conflict coaching](disagreement-mediation.md) | Coaches the people in a disagreement and advises them on ways through it, so they reach their own resolution. | draft |
