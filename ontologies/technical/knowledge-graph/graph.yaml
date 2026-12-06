@@ -6981,6 +6981,118 @@ nodes:
       kind: contract
       contract_kind: cross-domain
     sources: ["tech:catalog/contract/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change"]
+  - id: tech:term/outside-change-to-a-recommended-component
+    type: Concept
+    label: "Outside change (to a recommended component)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/recommendation-review
+    type: Concept
+    label: "Recommendation review"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/mandatory-change-tooling
+    type: Concept
+    label: "Mandatory change tooling"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/completion-evidence-of-a-mandatory-change
+    type: Concept
+    label: "Completion evidence (of a mandatory change)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/method-for-a-mandatory-change
+    type: Concept
+    label: "Method for a mandatory change"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/model-integration
+    type: Concept
+    label: "Model integration"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/anti-corruption-layer-model-integration
+    type: Concept
+    label: "Anti-corruption layer (model integration)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/model-need
+    type: Concept
+    label: "Model need"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/framework-evaluation
+    type: Concept
+    label: "Framework evaluation"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/trial-results
+    type: Concept
+    label: "Trial results"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/candidate-agent-framework-or-automation-tool
+    type: Concept
+    label: "Candidate (agent framework or automation tool)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/watch-list
+    type: Concept
+    label: "Watch list"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/scouting-scope
+    type: Concept
+    label: "Scouting scope"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/experiment-findings
+    type: Concept
+    label: "Experiment findings"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/adoption-help
+    type: Concept
+    label: "Adoption help"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/packaged-reusable-asset
+    type: Concept
+    label: "Packaged reusable asset"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -17945,3 +18057,201 @@ edges:
   - from: tech:subdomain/technology-portability-migration-methods
     to: tech:contract/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change
     type: documented_by
+  - from: tech:capability/component-maintenance-and-release
+    to: pt:capability/release-deployment
+    type: precedes
+    props:
+      basis: "tech:journey/shared-vendor-reselection"
+      note: "Stage 4 (integration to the new vendor's service) before stage 6 (switch-over). Mere order."
+  - from: tech:capability/standard-billing-integration
+    to: pt:capability/release-deployment
+    type: precedes
+    props:
+      basis: "tech:journey/shared-vendor-reselection"
+      note: "Stage 4 before stage 6. Mere order."
+  - from: tech:capability/recommended-component-watch
+    to: mgmt:capability/supplier-risk-and-exit-planning
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Reselecting the vendor for a shared component, stage 1)"
+      note: "Same stage 1 of tech:journey/shared-vendor-reselection; no source says either waits for or gives the other anything."
+  - from: tech:capability/recommended-component-watch
+    to: tech:capability/shared-vendor-selection
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md; tech:catalog/contract/shared-vendor-selection precondition 2 (open)"
+      note: "Order only: stage 1 before stage 2; not requires or triggers because who decides that a vendor must be replaced is not set."
+  - from: tech:capability/cross-team-migration-method
+    to: tech:capability/mandatory-change-tooling
+    type: precedes
+    props:
+      basis: "tech:journey/mandatory-change-tooling-supply stages 2 and 3; graph relation of tech:capability/mandatory-change-tooling to tech:subdomain/technology-portability-migration-methods"
+      note: "The method is supplied before the tooling is built; not requires, as no source says tooling cannot be built without a method."
+  - from: tech:capability/standard-billing-integration
+    to: tech:capability/mandatory-change-tooling
+    type: precedes
+    props:
+      basis: "tech:journey/shared-vendor-reselection stages 4 and 5"
+      note: "Order of the journey only: the integration to the new vendor's service is ready before the change is declared and tooled."
+  - from: tech:capability/mandatory-change-tooling
+    to: pt:capability/release-deployment
+    type: precedes
+    props:
+      basis: "tech:journey/shared-vendor-reselection stages 5 and 6"
+      note: "Order of the journey only: the tooling is supplied before each Product Team switches over and deploys."
+  - from: tech:capability/cross-team-migration-method
+    to: mgmt:capability/mandatory-cross-team-change-coordination
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/cross-team-migration-method.md; mgmt:catalog/contract/mandatory-cross-team-change-coordination guarantees 1 and 2"
+      note: "Precondition 1 (the change declared mandatory with its fixed date) holds only because Mandatory cross-team change coordination declared it; both in stage 5."
+  - from: tech:capability/shared-vendor-selection
+    to: tech:capability/cross-team-migration-method
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/cross-team-migration-method.md"
+      note: "Journey order, stage 2 then stage 5; also tech:journey/mandatory-change-method-supply stages 2 and 3. Not requires: whether the method waits for the selection is open."
+  - from: tech:capability/cross-team-migration-method
+    to: pt:capability/release-deployment
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/cross-team-migration-method.md"
+      note: "Journey order, stage 5 then stage 6 (switch-over in each product). Order only: how the method reaches the teams is open."
+  - from: tech:contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-tooling-for-a-mandatory-change
+    to: tech:term/mandatory-cross-team-change
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-tooling-for-a-mandatory-change
+    to: tech:term/fixed-date-of-a-mandatory-change
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-tooling-for-a-mandatory-change
+    to: tech:term/mandatory-change-tooling
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-tooling-for-a-mandatory-change
+    to: tech:term/completion-evidence-of-a-mandatory-change
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change
+    to: mgmt:term/mandatory-cross-team-change
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change
+    to: tech:term/mandatory-cross-team-change
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change
+    to: mgmt:term/fixed-date-of-a-mandatory-change
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change
+    to: tech:term/method-for-a-mandatory-change
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/model-integration
+    to: tech:capability/vendor-and-licence-assessment
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Providing a model integration)"
+      note: "Both in stage 1, selection of provider and model; no source shows either using the other's output."
+  - from: tech:capability/model-integration
+    to: bss:capability/access-provisioning
+    type: requires
+    props:
+      basis: "tech:catalog/contract/model-integration; journey-map stage 3; Technical and Business Support context maps, access requests"
+      note: "Precondition 3 of the model integration contract (sandbox access to the provider) holds only because Access provisioning granted it, on the access requests row."
+  - from: tech:capability/model-integration
+    to: tech:capability/component-maintenance-and-release
+    type: precedes
+    props:
+      basis: "journey-map; tech:catalog/contract/component-maintenance-and-release"
+      note: "Stage 4 before stage 5. Not requires: that contract takes a component from the maintained reusable set, not an integration from here."
+  - from: tech:capability/model-integration
+    to: tech:capability/recommendation-and-adoption-register
+    type: precedes
+    props:
+      basis: "journey-map"
+      note: "Stage 4 before stage 5; no context-map row carries the integration to the register."
+  - from: tech:capability/vendor-and-licence-assessment
+    to: tech:capability/agent-framework-evaluation
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Recommending an agent framework or automation tool)"
+      note: "Stage 2 before stage 3. Not requires: whether a trial waits for the assessment is not recorded."
+  - from: tech:capability/agent-framework-evaluation
+    to: tech:capability/practical-experimentation
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/knowledge-graph/graph.yaml (relates_to edge to tech:subdomain/technology-research-experiments); journey-map stage 3"
+      note: "Both in stage 3; the graph calls the experiments 'the practical experiments behind an evaluation', but no contract shows the evaluation resting on an experiment's output."
+  - from: tech:capability/agent-framework-evaluation
+    to: tech:capability/build-or-buy-evaluation
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md; tech:catalog/contract/build-or-buy-evaluation"
+      note: "Stage 3 before stage 4, with the Agent tooling engineer in both. Not requires: the build-or-buy contract takes no framework evaluation as an input."
+  - from: tech:capability/technology-scouting
+    to: tech:capability/vendor-and-licence-assessment
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/technology-scouting.md"
+      note: "Journey order, stage 1 then stage 2; also tech:journey/technology-scouting-to-experiment stages 1 and 3. Not requires: a candidate can also come from a vendor or a Product Team, and the hand-on has no context-map row."
+  - from: tech:capability/vendor-and-licence-assessment
+    to: tech:capability/practical-experimentation
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/practical-experimentation.md"
+      note: "Journey order, stage 2 then stage 3. Not requires: whether a trial waits for the assessment is a recorded gap."
+  - from: tech:capability/practical-experimentation
+    to: tech:capability/agent-framework-evaluation
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/practical-experimentation.md"
+      note: "Both in stage 3, and in stage 5 of tech:journey/technology-scouting-to-experiment; the Agent tooling engineer contributes framework trials as experiments."
+  - from: tech:capability/practical-experimentation
+    to: tech:capability/build-or-buy-evaluation
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/practical-experimentation.md"
+      note: "Journey order, stage 3 then stage 4. Not requires: no context-map row carries findings to Component sourcing."
+  - from: tech:capability/adoption-support
+    to: tech:capability/recommendation-and-adoption-register
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/adoption-support.md"
+      note: "Precondition 1 (the register shows the recommendation) holds only because the register produced it; journey stage 5 then 6."
+  - from: tech:capability/adoption-documentation
+    to: tech:capability/adoption-support
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/adoption-support.md"
+      note: "Both in stage 6; documentation comes before the announcement in tech:journey/innovation-packaging-and-release (stages 3 and 6). Not requires: no source says help waits for documentation."
+  - from: tech:contract/packaging-dissemination-to-product-engineering-packaged-reusable-assets
+    to: tech:term/packaged-innovation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/packaging-dissemination-to-product-engineering-packaged-reusable-assets
+    to: tech:term/adoption
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/packaging-dissemination-to-product-engineering-packaged-reusable-assets
+    to: tech:term/adoption-documentation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/packaging-dissemination-to-product-engineering-packaged-reusable-assets
+    to: tech:term/packaged-reusable-asset
+    type: relates_to
+    props:
+      role: "shared-meaning"

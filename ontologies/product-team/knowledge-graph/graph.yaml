@@ -9250,6 +9250,132 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["pt:catalog/contract/shipped-component-inventory"]
+  - id: pt:term/release
+    type: Concept
+    label: "Release"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/deployment-record
+    type: Concept
+    label: "Deployment record"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/switch-over-to-a-replacement-vendor
+    type: Concept
+    label: "Switch-over (to a replacement vendor)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/delivery-risk
+    type: Concept
+    label: "Delivery risk"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/shipped-component-inventory
+    type: Concept
+    label: "Shipped component inventory"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/progress-of-the-planned-work
+    type: Concept
+    label: "Progress of the planned work"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/work-systems
+    type: Concept
+    label: "Work systems"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/action-trail-of-an-ai-agent
+    type: Concept
+    label: "Action trail (of an AI agent)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/agent-control-change
+    type: Concept
+    label: "Agent control change"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/ai-agent-risk-report
+    type: Concept
+    label: "AI agent risk report"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/live-product-change
+    type: Concept
+    label: "Live product change"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/records-the-product-holds
+    type: Concept
+    label: "Records the product holds"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/customer-support-request
+    type: Concept
+    label: "Customer support request"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/recorded-resolution
+    type: Concept
+    label: "Recorded resolution"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/set-limits-for-ai-customer-support
+    type: Concept
+    label: "Set limits for AI (customer support)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/marketing-goals
+    type: Concept
+    label: "Marketing goals"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/sales-targets
+    type: Concept
+    label: "Sales targets"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/draft-of-the-marketing-goals-draft-of-the-sales-targets
+    type: Concept
+    label: "Draft of the marketing goals / draft of the sales targets"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
 
 edges:
   - from: pt:domain/product-development
@@ -25291,3 +25417,120 @@ edges:
   - from: pt:capability/shipped-component-inventory
     to: pt:contract/shipped-component-inventory
     type: documented_by
+  - from: pt:capability/release-deployment
+    to: mgmt:capability/mandatory-cross-team-change-coordination
+    type: requires
+    props:
+      basis: "pt:catalog/contract/release-deployment; mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management"
+      note: "A switch-over is deployed as a mandatory change only once the Management Team has declared it with its date (precondition 2)."
+  - from: pt:contract/devops-to-enterprise-risk-delivery-risk
+    to: pt:term/delivery-risk
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:capability/shipped-component-inventory
+    to: tech:capability/component-intake
+    type: parallel_with
+    props:
+      basis: "bss:journey/open-source-licence-clearance stage 1"
+      note: "Both at stage 1, Request for licence advice; no source orders them."
+  - from: pt:capability/shipped-component-inventory
+    to: tech:capability/build-or-buy-evaluation
+    type: parallel_with
+    props:
+      basis: "bss:journey/open-source-licence-clearance stage 1"
+      note: "Both at stage 1; no source orders them."
+  - from: pt:capability/shipped-component-inventory
+    to: bss:capability/open-source-licence-advice
+    type: precedes
+    props:
+      basis: "bss:journey/open-source-licence-clearance"
+      note: "Stage 1 before stage 2. Mere order: no row carries the request, so not triggers."
+  - from: pt:capability/shipped-component-inventory
+    to: tech:capability/recommendation-and-adoption-register
+    type: parallel_with
+    props:
+      basis: "bss:journey/open-source-licence-clearance stage 4; tech:catalog/policy/one-register-of-recommendations-and-adoptions point 3"
+      note: "Both at stage 4; separate records, no source orders them."
+  - from: pt:capability/tmlu-review
+    to: bss:capability/individual-management-coaching
+    type: precedes
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/individual-management-coaching.md"
+      note: "Stage 2 before stage 4; the stage name says the review shows the need, but coaching needs the colleague's own request and the review's result is not an input"
+  - from: pt:capability/progress-tracking
+    to: pt:capability/work-planning
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/work-planning.md (guarantee 1, Outputs); ontologies/product-team/knowledge-catalog/contracts/progress-tracking.md"
+      note: "Precondition 1: the planned work tracked is Work planning's output, which names Progress tracking as a receiver."
+  - from: pt:capability/commitment-and-capacity-matching
+    to: pt:capability/progress-tracking
+    type: precedes
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/commitment-and-capacity-matching.md (guarantee 2); pt:journey/work-planning-cycle"
+      note: "Stage 3 before stage 4; the matches are available for planning and tracking the team's work, but no source says tracking cannot run without them."
+  - from: pt:capability/progress-tracking
+    to: pt:capability/trade-off-reporting
+    type: precedes
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/trade-off-reporting.md (Inputs); ontologies/product-team/domain-models/context-map.md ('progress & trade-offs')"
+      note: "Stage 4 before stage 5; Trade-off reporting takes the progress of the planned work when a trade-off touches work under way, so not requires."
+  - from: pt:capability/live-product-maintenance
+    to: bss:capability/retention-schedule-management
+    type: requires
+    props:
+      basis: "pt:catalog/contract/live-product-maintenance"
+      note: "A disposal of records the product holds rests on the published period (precondition 2)."
+  - from: pt:capability/live-product-maintenance
+    to: bss:capability/legal-hold-handling
+    type: requires
+    props:
+      basis: "pt:catalog/contract/live-product-maintenance; bss:catalog/contract/legal-hold-handling guarantee 5"
+      note: "That no hold covers the records comes from the check at stage 4 (precondition 3)."
+  - from: pt:capability/live-product-maintenance
+    to: pt:capability/production-ai-agent-oversight
+    type: parallel_with
+    props:
+      basis: "bss:journey/retention-and-disposal-cycle stage 5"
+      note: "Both dispose of records the product holds at stage 5; no source orders them."
+  - from: pt:capability/production-ai-agent-oversight
+    to: bss:capability/retention-schedule-management
+    type: requires
+    props:
+      basis: "pt:catalog/contract/production-ai-agent-oversight"
+      note: "A disposal of trail entries rests on the published period for AI agent logs (precondition 2)."
+  - from: pt:capability/production-ai-agent-oversight
+    to: bss:capability/legal-hold-handling
+    type: requires
+    props:
+      basis: "pt:catalog/contract/production-ai-agent-oversight"
+      note: "That no hold covers the trail comes from the check at stage 4 (precondition 3)."
+  - from: pt:contract/sre-to-enterprise-risk-risk-from-own-ai-agents
+    to: pt:term/ai-agent-risk-report
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/sre-to-enterprise-risk-risk-from-own-ai-agents
+    to: pt:term/action-trail-of-an-ai-agent
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:capability/marketing-goal-setting
+    to: pt:capability/sales-target-setting
+    type: parallel_with
+    props:
+      basis: "pt:catalog/contract/marketing-goal-setting"
+      note: "Same stage 3; no source orders them"
+  - from: pt:capability/marketing-goal-setting
+    to: pt:capability/market-and-competitor-analysis
+    type: parallel_with
+    props:
+      basis: "pt:catalog/contract/marketing-goal-setting"
+      note: "Same stage 3; neither uses the other's output"
+  - from: pt:capability/sales-target-setting
+    to: pt:capability/market-and-competitor-analysis
+    type: parallel_with
+    props:
+      basis: "pt:catalog/contract/sales-target-setting"
+      note: "Same stage 3; neither uses the other's output"

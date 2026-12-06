@@ -1874,8 +1874,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft, with AI help, the messages each outside audience needs during a declared emergency; a draft is never released.
+  described: true
 - id: mgmt:permission/emergency-communications-coordination/approve-emergency-message
   capability: mgmt:capability/emergency-communications-coordination
   kind: command
@@ -1884,8 +1884,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve an emergency message for an outside audience after it has passed the disclosure gate; only a person may do this.
+  described: true
 - id: mgmt:permission/emergency-communications-coordination/decline-emergency-message
   capability: mgmt:capability/emergency-communications-coordination
   kind: command
@@ -1894,8 +1894,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Withhold an emergency message with reasons; only a person may do this.
+  described: true
 - id: mgmt:permission/emergency-communications-coordination/publish-emergency-message
   capability: mgmt:capability/emergency-communications-coordination
   kind: command
@@ -1904,8 +1904,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send an approved emergency message to its audience or to the Product Team that delivers it, and record what was said.
+  described: true
 - id: mgmt:permission/emergency-communications-coordination/read-emergency-message-record
   capability: mgmt:capability/emergency-communications-coordination
   kind: query
@@ -1914,8 +1914,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which messages were approved and sent to which audience during a declared emergency.
+  described: true
 - id: mgmt:permission/emergency-declaration-and-coordination/record-emergency-declaration
   capability: mgmt:capability/emergency-declaration-and-coordination
   kind: command
@@ -1924,8 +1924,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that a person in the Management Team has declared a referred incident an emergency, which tells the referring team and Brand & corporate communications.
+  described: true
 - id: mgmt:permission/emergency-declaration-and-coordination/decline-emergency-referral
   capability: mgmt:capability/emergency-declaration-and-coordination
   kind: command
@@ -1934,8 +1934,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that a referred incident is not declared an emergency, so it stays with the team that handles it.
+  described: true
 - id: mgmt:permission/emergency-declaration-and-coordination/record-binding-decision
   capability: mgmt:capability/emergency-declaration-and-coordination
   kind: command
@@ -1944,8 +1944,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record a binding decision made during a declared emergency and the teams it binds; the record may hold facts about people.
+  described: true
 - id: mgmt:permission/emergency-declaration-and-coordination/hand-over-emergency-loss-notice
   capability: mgmt:capability/emergency-declaration-and-coordination
   kind: command
@@ -1954,8 +1954,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Give the Enterprise risk officer notice that a declared emergency brought a loss that may be insured.
+  described: true
 - id: mgmt:permission/emergency-declaration-and-coordination/read-declared-emergency
   capability: mgmt:capability/emergency-declaration-and-coordination
   kind: query
@@ -1964,8 +1964,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Read a declared emergency and the binding decisions recorded with it, which may include facts about people.
+  described: true
 - id: mgmt:permission/employee-expense-reimbursement/record-expense-claim
   capability: mgmt:capability/employee-expense-reimbursement
   kind: command
@@ -2214,8 +2214,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Ask whether a legal hold covers company data on a piece of equipment due to leave use, without seeing the matter behind the hold.
+  described: true
 - id: mgmt:permission/equipment-disposal/propose-disposal
   capability: mgmt:capability/equipment-disposal
   kind: command
@@ -2224,8 +2224,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Prepare the removal of company data and the disposal route for a piece of equipment, for a role holder to confirm.
+  described: true
 - id: mgmt:permission/equipment-disposal/approve-data-removal
   capability: mgmt:capability/equipment-disposal
   kind: command
@@ -2234,8 +2234,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Confirm that company data has been removed from a piece of equipment before it is disposed of.
+  described: true
 - id: mgmt:permission/equipment-disposal/dispose-equipment
   capability: mgmt:capability/equipment-disposal
   kind: command
@@ -2244,8 +2244,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Take a piece of equipment out of use, dispose of it by the confirmed route and record the disposal.
+  described: true
 - id: mgmt:permission/equipment-disposal/read-disposal-record
   capability: mgmt:capability/equipment-disposal
   kind: query
@@ -2254,8 +2254,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See that a piece of equipment was disposed of, when and by which route, as evidence.
+  described: true
 - id: mgmt:permission/escalated-deadlock-resolution/read-escalated-decision
   capability: mgmt:capability/escalated-deadlock-resolution
   kind: query
@@ -4404,8 +4404,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See, with AI help, which people are available and able to keep a product running whose team cannot run it; this shows named people and arranges nothing.
+  described: true
 - id: mgmt:permission/product-cover-arrangement/record-cover-arrangement
   capability: mgmt:capability/product-cover-arrangement
   kind: command
@@ -4414,8 +4414,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the cover arranged for a product (who keeps it running, from when, on the terms agreed) after each person has agreed.
+  described: true
 - id: mgmt:permission/product-cover-arrangement/notify-cover-arranged
   capability: mgmt:capability/product-cover-arrangement
   kind: event
@@ -4424,8 +4424,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Tell a Product Team the cover arranged for its product, and later that the cover has ended and which team runs the product again.
+  described: true
 - id: mgmt:permission/product-cover-arrangement/record-product-return
   capability: mgmt:capability/product-cover-arrangement
   kind: command
@@ -4434,8 +4434,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that a team has taken a product back from cover, so the cover ends.
+  described: true
 - id: mgmt:permission/product-cover-arrangement/read-cover
   capability: mgmt:capability/product-cover-arrangement
   kind: query
@@ -4444,8 +4444,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See whether a product is run under cover, by whom and since when, and whether it has been returned to a team.
+  described: true
 - id: mgmt:permission/product-sale-and-spin-off/read-product-sale
   capability: mgmt:capability/product-sale-and-spin-off
   kind: query
@@ -5474,8 +5474,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a team's request for an exception to an approved standard.
+  described: true
 - id: mgmt:permission/standards-exception-and-non-conformance-handling/record-shortfall-report
   capability: mgmt:capability/standards-exception-and-non-conformance-handling
   kind: command
@@ -5484,8 +5484,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a report that a product or service does not meet an approved standard.
+  described: true
 - id: mgmt:permission/standards-exception-and-non-conformance-handling/propose-assessment
   capability: mgmt:capability/standards-exception-and-non-conformance-handling
   kind: command
@@ -5494,8 +5494,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft an assessment of an exception request or a shortfall, with the Technical Team's advice, for the Standards steward to decide.
+  described: true
 - id: mgmt:permission/standards-exception-and-non-conformance-handling/approve-exception
   capability: mgmt:capability/standards-exception-and-non-conformance-handling
   kind: command
@@ -5504,8 +5504,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Grant a team's request for an exception to an approved standard and tell the team.
+  described: true
 - id: mgmt:permission/standards-exception-and-non-conformance-handling/decline-exception
   capability: mgmt:capability/standards-exception-and-non-conformance-handling
   kind: command
@@ -5514,8 +5514,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Refuse a team's request for an exception to an approved standard and tell the team.
+  described: true
 - id: mgmt:permission/standards-exception-and-non-conformance-handling/read-decision
   capability: mgmt:capability/standards-exception-and-non-conformance-handling
   kind: query
@@ -5524,8 +5524,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the decision on a request for an exception, or the state of a reported shortfall.
+  described: true
 - id: mgmt:permission/standards-publication-and-versioning/publish-standard
   capability: mgmt:capability/standards-publication-and-versioning
   kind: command
@@ -5534,8 +5534,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Publish a standard Standards has approved, or an approved change to one as a new version.
+  described: true
 - id: mgmt:permission/standards-publication-and-versioning/publish-retirement
   capability: mgmt:capability/standards-publication-and-versioning
   kind: command
@@ -5544,8 +5544,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Publish the approved retirement of a standard, with any successor it names.
+  described: true
 - id: mgmt:permission/standards-publication-and-versioning/hand-over-service-standard
   capability: mgmt:capability/standards-publication-and-versioning
   kind: command
@@ -5554,8 +5554,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Pass a published standard that shared services must meet to Shared services management.
+  described: true
 - id: mgmt:permission/standards-publication-and-versioning/list-standards-in-force
   capability: mgmt:capability/standards-publication-and-versioning
   kind: query
@@ -5564,8 +5564,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See which approved standards and versions are published and which are retired.
+  described: true
 - id: mgmt:permission/statutory-financial-filing/hand-over-filing-instruction
   capability: mgmt:capability/statutory-financial-filing
   kind: command
@@ -5574,8 +5574,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Instruct the outside filing service to prepare a statutory financial filing that has fallen due, giving it the financial records of the closed period.
+  described: true
 - id: mgmt:permission/statutory-financial-filing/record-prepared-filing
   capability: mgmt:capability/statutory-financial-filing
   kind: command
@@ -5584,8 +5584,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a statutory financial filing the outside filing service hands back, so the Financial controller can review it; nothing is submitted.
+  described: true
 - id: mgmt:permission/statutory-financial-filing/approve-statutory-filing
   capability: mgmt:capability/statutory-financial-filing
   kind: command
@@ -5594,8 +5594,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a prepared statutory financial filing for submission (a person only, never an AI agent).
+  described: true
 - id: mgmt:permission/statutory-financial-filing/decline-statutory-filing
   capability: mgmt:capability/statutory-financial-filing
   kind: command
@@ -5604,8 +5604,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a prepared statutory financial filing so that it is not submitted (a person only, never an AI agent).
+  described: true
 - id: mgmt:permission/statutory-financial-filing/issue-statutory-filing
   capability: mgmt:capability/statutory-financial-filing
   kind: command
@@ -5614,8 +5614,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Submit an approved statutory financial filing to the authority it is due to and record that it was made.
+  described: true
 - id: mgmt:permission/strategic-partnership-planning/record-potential-partner
   capability: mgmt:capability/strategic-partnership-planning
   kind: command
@@ -5944,8 +5944,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Instruct the outside tax firm to prepare a tax return that has fallen due, giving it the financial records of the closed period.
+  described: true
 - id: mgmt:permission/tax-return-preparation/record-prepared-return
   capability: mgmt:capability/tax-return-preparation
   kind: command
@@ -5954,8 +5954,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a tax return the outside tax firm hands back, so the Financial controller can review it; nothing is filed.
+  described: true
 - id: mgmt:permission/tax-return-preparation/approve-tax-return
   capability: mgmt:capability/tax-return-preparation
   kind: command
@@ -5964,8 +5964,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a prepared tax return for filing (a person only, never an AI agent).
+  described: true
 - id: mgmt:permission/tax-return-preparation/decline-tax-return
   capability: mgmt:capability/tax-return-preparation
   kind: command
@@ -5974,8 +5974,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a prepared tax return so that it is not filed (a person only, never an AI agent).
+  described: true
 - id: mgmt:permission/tax-return-preparation/issue-tax-return
   capability: mgmt:capability/tax-return-preparation
   kind: command
@@ -5984,8 +5984,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: File an approved tax return with the tax authority and record that it was filed.
+  described: true
 - id: mgmt:permission/tax-return-preparation/hand-over-tax-due-or-refund
   capability: mgmt:capability/tax-return-preparation
   kind: command
@@ -5994,8 +5994,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Pass the tax a filed return shows as due, or the refund it claims, to Capital planning for payment and to Accounting & financial reporting for recording; pays nothing itself.
+  described: true
 - id: mgmt:permission/team-and-consolidated-bookkeeping/record-book-entry
   capability: mgmt:capability/team-and-consolidated-bookkeeping
   kind: command

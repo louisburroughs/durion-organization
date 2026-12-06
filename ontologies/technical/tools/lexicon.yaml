@@ -21,12 +21,23 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/packaging-dissemination-to-product-engineering-packaged-reusable-assets
   related: []
 - key: tech:term/adoption-documentation
   terms:
     en:
     - Adoption documentation
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/packaging-dissemination-to-product-engineering-packaged-reusable-assets
+  related: []
+- key: tech:term/adoption-help
+  terms:
+    en:
+    - Adoption help
   capabilities: []
   rules: []
   operations: []
@@ -105,6 +116,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/anti-corruption-layer-model-integration
+  terms:
+    en:
+    - Anti-corruption layer (model integration)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/approved-off-boarding-tools
   terms:
     en:
@@ -171,6 +191,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/candidate-agent-framework-or-automation-tool
+  terms:
+    en:
+    - Candidate (agent framework or automation tool)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/candidate-component
   terms:
     en:
@@ -215,6 +244,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: tech:term/completion-evidence-of-a-mandatory-change
+  terms:
+    en:
+    - Completion evidence (of a mandatory change)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-tooling-for-a-mandatory-change
   related: []
 - key: tech:term/confirmation-of-budget-for-the-hire
   terms:
@@ -344,6 +383,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/experiment-findings
+  terms:
+    en:
+    - Experiment findings
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/fact-about-a-review
   terms:
     en:
@@ -380,6 +428,16 @@ entries:
   operations: []
   documents:
   - mgmt:contract/shared-services-management-to-project-management-mandatory-cross-team-changes-and-their-dates
+  - tech:contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-tooling-for-a-mandatory-change
+  related: []
+- key: tech:term/framework-evaluation
+  terms:
+    en:
+    - Framework evaluation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: tech:term/graduate-hire
   terms:
@@ -530,6 +588,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/mandatory-change-tooling
+  terms:
+    en:
+    - Mandatory change tooling
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-tooling-for-a-mandatory-change
+  related: []
 - key: tech:term/mandatory-cross-team-change
   terms:
     en:
@@ -539,6 +607,8 @@ entries:
   operations: []
   documents:
   - mgmt:contract/shared-services-management-to-project-management-mandatory-cross-team-changes-and-their-dates
+  - tech:contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-tooling-for-a-mandatory-change
+  - tech:contract/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change
   related: []
 - key: tech:term/matter-under-decision
   terms:
@@ -587,6 +657,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/method-for-a-mandatory-change
+  terms:
+    en:
+    - Method for a mandatory change
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change
+  related: []
 - key: tech:term/model-change-notice
   terms:
     en:
@@ -596,6 +676,24 @@ entries:
   operations: []
   documents:
   - tech:contract/automation-agent-tooling-to-product-engineering-model-change-notice
+  related: []
+- key: tech:term/model-integration
+  terms:
+    en:
+    - Model integration
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/model-need
+  terms:
+    en:
+    - Model need
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: tech:term/move-date
   terms:
@@ -696,6 +794,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/outside-change-to-a-recommended-component
+  terms:
+    en:
+    - Outside change (to a recommended component)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/packaged-innovation
   terms:
     en:
@@ -703,7 +810,18 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/packaging-dissemination-to-product-engineering-packaged-reusable-assets
+  related: []
+- key: tech:term/packaged-reusable-asset
+  terms:
+    en:
+    - Packaged reusable asset
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/packaging-dissemination-to-product-engineering-packaged-reusable-assets
   related: []
 - key: tech:term/pairing-mentor
   terms:
@@ -878,6 +996,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/recommendation-review
+  terms:
+    en:
+    - Recommendation review
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/recommendation-technical-team
   terms:
     en:
@@ -1031,6 +1158,15 @@ entries:
   terms:
     en:
     - Scheduled initial assessment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/scouting-scope
+  terms:
+    en:
+    - Scouting scope
   capabilities: []
   rules: []
   operations: []
@@ -1259,6 +1395,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/trial-results
+  terms:
+    en:
+    - Trial results
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/unmatched-work
   terms:
     en:
@@ -1291,6 +1436,15 @@ entries:
   terms:
     en:
     - Version (of a release)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/watch-list
+  terms:
+    en:
+    - Watch list
   capabilities: []
   rules: []
   operations: []

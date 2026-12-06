@@ -50,6 +50,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/account-of-actions-taken
+  terms:
+    en:
+    - Account of actions taken
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/adapted-programme
   terms:
     en:
@@ -187,6 +196,15 @@ entries:
   terms:
     en:
     - Awareness material
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/blocked-path
+  terms:
+    en:
+    - Blocked path
   capabilities: []
   rules: []
   operations: []
@@ -363,7 +381,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/team-individual-coaching-to-responsibilities-tmlus-coaching
   related: []
 - key: bss:term/commitment-flag
   terms:
@@ -403,6 +422,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/compliant-alternative
+  terms:
+    en:
+    - Compliant alternative
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/compliant-path
   terms:
     en:
@@ -410,7 +438,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/regulatory-compliance-advisory-to-product-roadmap-improvement-compliant-path-design
   related: []
 - key: bss:term/compliant-path-design
   terms:
@@ -419,7 +448,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/regulatory-compliance-advisory-to-product-roadmap-improvement-compliant-path-design
   related: []
 - key: bss:term/confidentiality-wall
   terms:
@@ -431,6 +461,7 @@ entries:
   documents:
   - bss:contract/consensus-facilitation-escalation-support-to-governance-escalation-steps-already-taken
   - bss:contract/mediation-conflict-resolution-to-consensus-decisions-escalation-conflict-coaching
+  - bss:contract/team-individual-coaching-to-responsibilities-tmlus-coaching
   - bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
   related: []
 - key: bss:term/confirmation-of-need
@@ -784,6 +815,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/deviation-from-the-work-plan
+  terms:
+    en:
+    - Deviation from the work plan
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/direct-discussion
   terms:
     en:
@@ -822,6 +862,15 @@ entries:
   - bss:contract/contract-support-to-procurement-contract-drafting-for-shared-vendors
   - bss:contract/contract-support-to-sales-customer-contracts-contract-drafts-for-deals
   related: []
+- key: bss:term/draft-security-policy
+  terms:
+    en:
+    - Draft security policy
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/earlier-advice
   terms:
     en:
@@ -847,7 +896,10 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination
+  - mgmt:contract/enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination
+  - mgmt:contract/enterprise-risk-to-tech-consensus-decisions-escalation-emergency-declaration-and-coordination
   related: []
 - key: bss:term/engaged-recruiting-partner
   terms:
@@ -896,6 +948,15 @@ entries:
   documents:
   - bss:contract/consensus-decisions-escalation-to-governance-own-hiring-decisions-escalated
   related: []
+- key: bss:term/evidence-of-delivered-work-business-support-team
+  terms:
+    en:
+    - Evidence of delivered work (Business Support Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/evidence-of-disposal
   terms:
     en:
@@ -921,7 +982,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/regulatory-compliance-advisory-to-product-roadmap-improvement-compliant-path-design
   related: []
 - key: bss:term/explanation-of-the-tmlu-procedures
   terms:
@@ -1053,6 +1115,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/hold-scope-view
+  terms:
+    en:
+    - Hold scope view
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/holder-of-a-record
   terms:
     en:
@@ -1081,6 +1152,16 @@ entries:
   operations: []
   documents:
   - bss:contract/security-operations-incident-response-to-sre-incident-handling
+  related: []
+- key: bss:term/individual-management-coaching
+  terms:
+    en:
+    - Individual management coaching
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/team-individual-coaching-to-responsibilities-tmlus-coaching
   related: []
 - key: bss:term/intended-use-of-a-component
   terms:
@@ -1146,6 +1227,7 @@ entries:
   documents:
   - bss:contract/records-management-retention-to-customer-success-accounts-data-rules-for-customer-off-boarding
   - bss:contract/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support
+  - bss:contract/regulatory-compliance-advisory-to-records-management-retention-legal-hold-requests
   - mgmt:contract/tax-statutory-filings-to-compliance-the-need-for-a-legal-hold
   related: []
 - key: bss:term/legal-hold-request
@@ -1156,6 +1238,7 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/regulatory-compliance-advisory-to-records-management-retention-legal-hold-requests
   - mgmt:contract/tax-statutory-filings-to-compliance-the-need-for-a-legal-hold
   related: []
 - key: bss:term/legal-minimum-for-retention
@@ -1211,7 +1294,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/regulatory-compliance-advisory-to-records-management-retention-legal-hold-requests
   related: []
 - key: bss:term/list-of-needs
   terms:
@@ -1258,11 +1342,21 @@ entries:
   operations: []
   documents:
   - bss:contract/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support
+  - bss:contract/regulatory-compliance-advisory-to-records-management-retention-legal-hold-requests
   related: []
 - key: bss:term/member-arriving-by-transfer
   terms:
     en:
     - Member arriving by transfer
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/method-library-review
+  terms:
+    en:
+    - Method library review
   capabilities: []
   rules: []
   operations: []
@@ -1336,6 +1430,15 @@ entries:
   terms:
     en:
     - New member
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/non-breach-data-loss
+  terms:
+    en:
+    - Non-breach data loss
   capabilities: []
   rules: []
   operations: []
@@ -1464,6 +1567,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/outside-security-tester
+  terms:
+    en:
+    - Outside security tester
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/outside-service-s-reading-of-a-contract
   terms:
     en:
@@ -1528,6 +1640,24 @@ entries:
   documents:
   - bss:contract/people-practice-training-materials-to-membership-hiring-training
   - mgmt:contract/talent-acquisition-to-people-practice-training-materials-role-and-pay-frameworks
+  related: []
+- key: bss:term/personal-data-inventory
+  terms:
+    en:
+    - Personal data inventory
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/personal-data-involved
+  terms:
+    en:
+    - Personal data involved
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: bss:term/phasing
   terms:
@@ -1644,6 +1774,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/privacy-request
+  terms:
+    en:
+    - Privacy request
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/privacy-requirements
   terms:
     en:
@@ -1733,6 +1872,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/progress-of-the-team-s-work-business-support-team
+  terms:
+    en:
+    - Progress of the team's work (Business Support Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/proposed-hand-over
   terms:
     en:
@@ -1767,6 +1915,17 @@ entries:
   capabilities: []
   rules: []
   operations: []
+  documents:
+  - bss:contract/security-policy-risk-to-product-engineering-security-policies
+  - bss:contract/security-policy-risk-to-technical-standards-security-policies
+  related: []
+- key: bss:term/published-service-level
+  terms:
+    en:
+    - Published service level
+  capabilities: []
+  rules: []
+  operations: []
   documents: []
   related: []
 - key: bss:term/purchase-requirements
@@ -1792,6 +1951,15 @@ entries:
   terms:
     en:
     - Quote-comparison template
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/rated-finding-security-test
+  terms:
+    en:
+    - Rated finding (security test)
   capabilities: []
   rules: []
   operations: []
@@ -1943,6 +2111,15 @@ entries:
   documents:
   - bss:contract/service-catalog-service-levels-to-purchasing-outside-services-service-catalog
   related: []
+- key: bss:term/request-to-lift-a-hold
+  terms:
+    en:
+    - Request to lift a hold
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/request-to-vendors
   terms:
     en:
@@ -2044,6 +2221,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/retired-security-policy
+  terms:
+    en:
+    - Retired security policy
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/review-outcome-method-library
+  terms:
+    en:
+    - Review outcome (method library)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/review-result
   terms:
     en:
@@ -2134,7 +2329,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/regulatory-compliance-advisory-to-records-management-retention-legal-hold-requests
   related: []
 - key: bss:term/scoped-need
   terms:
@@ -2198,7 +2394,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - bss:contract/security-policy-risk-to-product-engineering-security-policies
   related: []
 - key: bss:term/security-guidance
   terms:
@@ -2218,11 +2415,40 @@ entries:
   operations: []
   documents:
   - bss:contract/security-operations-incident-response-to-sre-incident-handling
+  - mgmt:contract/enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination
   related: []
 - key: bss:term/security-risk-assessment
   terms:
     en:
     - Security risk assessment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/security-test
+  terms:
+    en:
+    - Security test
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/self-management-need
+  terms:
+    en:
+    - Self-management need
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - bss:contract/team-individual-coaching-to-responsibilities-tmlus-coaching
+  related: []
+- key: bss:term/service-agreement
+  terms:
+    en:
+    - Service agreement
   capabilities: []
   rules: []
   operations: []
@@ -2254,6 +2480,15 @@ entries:
   terms:
     en:
     - Service level performance report
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/service-level-proposal
+  terms:
+    en:
+    - Service level proposal
   capabilities: []
   rules: []
   operations: []
@@ -2301,6 +2536,15 @@ entries:
   terms:
     en:
     - Shared library
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/shared-marketing-method
+  terms:
+    en:
+    - Shared marketing method
   capabilities: []
   rules: []
   operations: []
@@ -2451,6 +2695,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/state-to-restore
+  terms:
+    en:
+    - State to restore
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/steps-already-taken
   terms:
     en:
@@ -2468,6 +2721,15 @@ entries:
   terms:
     en:
     - Steps that remain
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/support-with-a-tmlu-review
+  terms:
+    en:
+    - Support with a TMLU review
   capabilities: []
   rules: []
   operations: []
@@ -2526,6 +2788,7 @@ entries:
   rules: []
   operations: []
   documents:
+  - bss:contract/team-individual-coaching-to-responsibilities-tmlus-coaching
   - bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
   related: []
 - key: bss:term/team-membership-business-support-team
@@ -2588,6 +2851,15 @@ entries:
   terms:
     en:
     - Terms in question
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/test-scope-security-test
+  terms:
+    en:
+    - Test scope (security test)
   capabilities: []
   rules: []
   operations: []
@@ -2786,6 +3058,15 @@ entries:
   terms:
     en:
     - Unusual case
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/usage-and-satisfaction-evidence
+  terms:
+    en:
+    - Usage and satisfaction evidence
   capabilities: []
   rules: []
   operations: []

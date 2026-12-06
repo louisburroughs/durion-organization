@@ -39,10 +39,31 @@ access_capabilities:
   - pt:role/customer-success-partner
   - pt:role/delivery-engineer
   - pt:role/product-engineer
-- id: tech:access/adoption-support
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/adoption-support-asking
+  label: Ask about adopting an item
+  description: A Product Team member asks routine questions about adopting a recommended or packaged item.
+  described: true
+  permissions:
+  - tech:permission/adoption-support/read-routine-adoption-answer
+  basis: cross-team-caller
+  roles:
+  - pt:role/product-engineer
+- id: tech:access/adoption-support-contributing
+  label: Contribute to adoption help
+  description: Give demonstrations from experiments or learning support through shared work.
+  described: true
+  permissions:
+  - tech:permission/adoption-support/record-demonstration
+  - tech:permission/adoption-support/record-adoption-help
+  - tech:permission/adoption-support/list-adoption-help
+  basis: contributes
+  roles:
+  - tech:role/technology-researcher
+  - tech:role/mentor
+- id: tech:access/adoption-support-giving
+  label: Help teams adopt
+  description: Demonstrate recommended or packaged items and record help given to adopting teams.
+  described: true
   permissions:
   - tech:permission/adoption-support/record-demonstration
   - tech:permission/adoption-support/record-adoption-help
@@ -73,10 +94,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/talent-pathway-steward
-- id: tech:access/agent-framework-evaluation
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/agent-framework-evaluation-reading
+  label: Read framework evaluations
+  description: See how candidate agent frameworks were judged, to give the view of their fit with the domain agent methods.
+  described: true
+  permissions:
+  - tech:permission/agent-framework-evaluation/read-framework-evaluation
+  basis: contributes
+  roles:
+  - tech:role/agent-methods-engineer
+- id: tech:access/agent-framework-trial-and-evaluation
+  label: Trial and judge candidate agent frameworks
+  description: Run sandbox trials of a candidate agent framework or automation tool, record the results and record the judgement of its fit for teams.
+  described: true
   permissions:
   - tech:permission/agent-framework-evaluation/record-framework-trial-results
   - tech:permission/agent-framework-evaluation/record-framework-evaluation
@@ -269,10 +299,28 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/work-coordinator
-- id: tech:access/cross-team-migration-method
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/cross-team-migration-method-management-reading
+  label: Read the method for a declared change
+  description: Shared services management reads the method supplied for a change it has declared and tracks.
+  described: true
+  permissions:
+  - tech:permission/cross-team-migration-method/read-migration-method
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/shared-services-agreement-owner
+- id: tech:access/cross-team-migration-method-reading
+  label: Read mandatory-change methods
+  description: Read the method supplied for a change, to help teams apply it.
+  described: true
+  permissions:
+  - tech:permission/cross-team-migration-method/read-migration-method
+  basis: contributes
+  roles:
+  - tech:role/innovation-disseminator
+- id: tech:access/cross-team-migration-method-stewardship
+  label: Decide and supply mandatory-change methods
+  description: Draft, decide and supply the method for a change every team must make by a fixed date.
+  described: true
   permissions:
   - tech:permission/cross-team-migration-method/propose-migration-method
   - tech:permission/cross-team-migration-method/issue-migration-method
@@ -428,10 +476,10 @@ access_capabilities:
   - tech:role/sourcing-analyst
   - pt:role/product-engineer
   - pt:role/delivery-engineer
-- id: tech:access/mandatory-change-tooling
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/mandatory-change-tooling-supply
+  label: Supply tooling for mandatory changes
+  description: Draft, approve or decline, and make available the pipeline tooling with which teams make a declared mandatory change and show it is done.
+  described: true
   permissions:
   - tech:permission/mandatory-change-tooling/propose-change-tooling
   - tech:permission/mandatory-change-tooling/approve-change-tooling
@@ -441,6 +489,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/pipeline-tooling-engineer
+- id: tech:access/mandatory-change-tooling-use
+  label: Use the tooling for a mandatory change
+  description: See the approved tooling for a declared mandatory change, to plan and make the change in a team's own product or to track it.
+  described: true
+  permissions:
+  - tech:permission/mandatory-change-tooling/read-change-tooling
+  basis: cross-team-caller
+  roles:
+  - pt:role/delivery-engineer
+  - pt:role/product-engineer
+  - pt:role/work-coordinator
+  - mgmt:role/shared-services-agreement-owner
+  - tech:role/portability-method-steward
 - id: tech:access/match-mentors
   label: Match mentors to people in development
   description: See suited mentors, propose and approve pairings, read who has a mentor, and read the development plan a match is made from.
@@ -555,19 +616,36 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/agent-tooling-engineer
-- id: tech:access/model-integration
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/model-integration-approval
+  label: Approve or decline model integrations
+  description: Decide whether a drafted model integration is available for release and registration.
+  described: true
+  permissions:
+  - tech:permission/model-integration/approve-model-integration
+  - tech:permission/model-integration/decline-model-integration
+  basis: owned_by
+  roles:
+  - tech:role/agent-tooling-engineer
+- id: tech:access/model-integration-building
+  label: Build model integrations
+  description: Request sandbox access to an AI model provider and draft integrations and their anti-corruption layers for approval.
+  described: true
   permissions:
   - tech:permission/model-integration/request-provider-sandbox-access
   - tech:permission/model-integration/propose-model-integration
-  - tech:permission/model-integration/approve-model-integration
-  - tech:permission/model-integration/decline-model-integration
   - tech:permission/model-integration/read-model-integration
   basis: owned_by
   roles:
   - tech:role/agent-tooling-engineer
+- id: tech:access/model-integration-reading
+  label: Find the integration a model change touches
+  description: See which approved integration connects to a provider's model, to give provider change and end-of-support input.
+  described: true
+  permissions:
+  - tech:permission/model-integration/read-model-integration
+  basis: contributes
+  roles:
+  - tech:role/model-provider-watcher
 - id: tech:access/model-provider-watching
   label: Watching model providers and telling the teams
   description: Recording what AI model providers announce about their models, finding the teams known to depend on an affected model, telling them, and reviewing afterwards what was detected and told.
@@ -666,10 +744,23 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/work-coordinator
-- id: tech:access/practical-experimentation
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/practical-experimentation-contributing
+  label: Contribute to experiments
+  description: Help set up framework trials and follow experiments and their findings.
+  described: true
+  permissions:
+  - tech:permission/practical-experimentation/propose-experiment
+  - tech:permission/practical-experimentation/read-experiment-findings
+  - tech:permission/practical-experimentation/list-experiments
+  basis: contributes
+  roles:
+  - tech:role/agent-tooling-engineer
+  - tech:role/mentor
+  - tech:role/sandbox-steward
+- id: tech:access/practical-experimentation-running
+  label: Run experiments and record findings
+  description: Set up experiments in tools-development sandboxes and record their confirmed findings.
+  described: true
   permissions:
   - tech:permission/practical-experimentation/propose-experiment
   - tech:permission/practical-experimentation/record-experiment-findings
@@ -742,10 +833,20 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/technology-researcher
-- id: tech:access/recommended-component-watch
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/recommendation-change-passing
+  label: Passing recommendation changes to the register
+  description: Pass an approved change to a recommendation into the register, so adopters can be warned, and read the watch's record.
+  described: true
+  permissions:
+  - tech:permission/recommended-component-watch/hand-over-recommendation-change
+  - tech:permission/recommended-component-watch/list-outside-changes
+  basis: contributes
+  roles:
+  - tech:role/component-maintainer
+- id: tech:access/recommended-component-watching
+  label: Watching recommended components
+  description: 'Run and review the watch on what the Technical Team recommends: record outside changes, put recommendations up for review, pass on approved changes and read the record.'
+  described: true
   permissions:
   - tech:permission/recommended-component-watch/record-outside-change
   - tech:permission/recommended-component-watch/propose-recommendation-review
@@ -1092,10 +1193,10 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - mgmt:role/people-and-pay-framework-steward
-- id: tech:access/technology-scouting
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/technology-scouting-and-review
+  label: Keep and review the watch list
+  description: Record what scouting finds and review the watch list afterwards.
+  described: true
   permissions:
   - tech:permission/technology-scouting/record-watch-list-entry
   - tech:permission/technology-scouting/list-watch-list
@@ -1103,6 +1204,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/technology-researcher
+- id: tech:access/technology-scouting-reading
+  label: Read the watch list
+  description: See what scouting is tracking, for example to put forward a candidate agent framework.
+  described: true
+  permissions:
+  - tech:permission/technology-scouting/list-watch-list
+  - tech:permission/technology-scouting/read-watch-list-entry
+  basis: contributes
+  roles:
+  - tech:role/agent-tooling-engineer
 - id: tech:access/tmlu-review-evidence-of-delivered-work
   label: Giving evidence of delivered work to a TMLU review
   description: Setting a member's delivered work against the member's commitments for a review, and seeing whether the review has been held and with which result, to plan work against it.

@@ -384,8 +384,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send the third-party legal expert service a team's blocked plan and what blocks it, asking what would be compliant.
+  described: true
 - id: bss:permission/compliant-path-design/record-path-advice
   capability: bss:capability/compliant-path-design
   kind: command
@@ -394,8 +394,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the outside service's advice on what would be compliant for a team's blocked plan.
+  described: true
 - id: bss:permission/compliant-path-design/propose-compliant-alternatives
   capability: bss:capability/compliant-path-design
   kind: command
@@ -404,8 +404,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Give a team the compliant alternatives worked out with it; this never approves, refuses or chooses the team's plan.
+  described: true
 - id: bss:permission/compliant-path-design/read-compliant-alternatives
   capability: bss:capability/compliant-path-design
   kind: query
@@ -414,8 +414,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the compliant alternatives given to a team and the open points named in them.
+  described: true
 - id: bss:permission/consensus-decision-making/request-team-decision
   capability: bss:capability/consensus-decision-making
   kind: command
@@ -884,8 +884,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record, with a Product Team, what customer data was lost or corrupted without a security breach, who owns it and the state to restore it to.
+  described: true
 - id: bss:permission/data-loss-recovery-support/hand-over-security-cause
   capability: bss:capability/data-loss-recovery-support
   kind: command
@@ -894,8 +894,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Pass a customer data loss to security incident response when a security incident is found behind it.
+  described: true
 - id: bss:permission/data-loss-recovery-support/propose-actions-account
   capability: bss:capability/data-loss-recovery-support
   kind: command
@@ -904,8 +904,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft, with a Product Team, its account of the actions taken on a customer data loss for its report to the Management Team.
+  described: true
 - id: bss:permission/data-loss-recovery-support/read-loss-record
   capability: bss:capability/data-loss-recovery-support
   kind: query
@@ -914,8 +914,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read what was established for a customer data loss and whether a security cause moved the case.
+  described: true
 - id: bss:permission/data-protection-impact-checks/propose-privacy-check-result
   capability: bss:capability/data-protection-impact-checks
   kind: command
@@ -1474,8 +1474,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that a named colleague has asked for coaching on self-management.
+  described: true
 - id: bss:permission/individual-management-coaching/propose-session-plan
   capability: bss:capability/individual-management-coaching
   kind: command
@@ -1484,8 +1484,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Prepare, with the help of AI, a session plan and practice material for a colleague's coaching, without anything the colleague said.
+  described: true
 - id: bss:permission/individual-management-coaching/record-coaching-given
   capability: bss:capability/individual-management-coaching
   kind: command
@@ -1494,8 +1494,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that coaching was given to a named colleague, without anything that was said.
+  described: true
 - id: bss:permission/individual-management-coaching/read-coaching-status
   capability: bss:capability/individual-management-coaching
   kind: query
@@ -1504,8 +1504,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: As the coach, see whether a colleague's requested coaching has been received or given.
+  described: true
 - id: bss:permission/ip-assignment-preparation/hand-over-ip-assignment-instruction
   capability: bss:capability/ip-assignment-preparation
   kind: command
@@ -1664,8 +1664,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send the third-party legal expert service the question of what a hold for a matter the Legal domain advises on must cover, once the Legal hold requester has approved the wording.
+  described: true
 - id: bss:permission/legal-hold-requests/record-hold-scope-advice
   capability: bss:capability/legal-hold-requests
   kind: command
@@ -1674,8 +1674,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the outside service's view of which records, systems and people a hold must cover; the view can name people.
+  described: true
 - id: bss:permission/legal-hold-requests/propose-hold-request
   capability: bss:capability/legal-hold-requests
   kind: command
@@ -1684,8 +1684,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft the Legal domain's legal hold request from the outside service's view; nothing is sent until the Legal hold requester approves.
+  described: true
 - id: bss:permission/legal-hold-requests/approve-hold-request
   capability: bss:capability/legal-hold-requests
   kind: command
@@ -1694,8 +1694,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted legal hold request so that it goes directly to Records management & retention; a person only, never an AI agent.
+  described: true
 - id: bss:permission/legal-hold-requests/request-hold-lifting
   capability: bss:capability/legal-hold-requests
   kind: command
@@ -1704,8 +1704,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Ask Records management & retention to lift a hold the Legal domain requested, once the matter has ended.
+  described: true
 - id: bss:permission/legal-hold-requests/list-hold-requests
   capability: bss:capability/legal-hold-requests
   kind: query
@@ -1714,8 +1714,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which holds the Legal domain has asked for and asked to lift, with the view and approval behind each; a request can name people.
+  described: true
 - id: bss:permission/legal-obligation-tracking/hand-over-obligation-change
   capability: bss:capability/legal-obligation-tracking
   kind: command
@@ -1834,8 +1834,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Prepare a new or revised shared marketing method and put it forward for the Marketing methods steward's approval; nothing is published by this alone.
+  described: true
 - id: bss:permission/marketing-method-library/approve-method-release
   capability: bss:capability/marketing-method-library
   kind: command
@@ -1844,8 +1844,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve or decline a proposed marketing method, which publishes it in the shared library for every team; a person only, never an AI agent.
+  described: true
 - id: bss:permission/marketing-method-library/read-published-method
   capability: bss:capability/marketing-method-library
   kind: query
@@ -1854,8 +1854,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the approved marketing methods in the shared library; open to every team that runs its own marketing, with no request or approval.
+  described: true
 - id: bss:permission/marketing-method-library/propose-review-outcome
   capability: bss:capability/marketing-method-library
   kind: command
@@ -1864,8 +1864,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: At the library's scheduled review, propose marks to keep or to revise each published marketing method, from usage and satisfaction evidence; no mark stands until approved.
+  described: true
 - id: bss:permission/marketing-method-library/approve-review-outcome
   capability: bss:capability/marketing-method-library
   kind: command
@@ -1874,8 +1874,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve or decline the proposed review marks for the marketing method library; a person only, never an AI agent.
+  described: true
 - id: bss:permission/mediation-suitability-screening/record-kind-of-matter
   capability: bss:capability/mediation-suitability-screening
   kind: command
@@ -2234,8 +2234,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record or update, for a product or corporate process, the kinds of personal data it holds, whose data it is and the jurisdictions it falls under; reviewed by the Privacy officer afterwards. No individual's data.
+  described: true
 - id: bss:permission/personal-data-inventory/check-personal-data-involved
   capability: bss:capability/personal-data-inventory
   kind: query
@@ -2244,8 +2244,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which kinds of personal data a security incident's scope touches, whose they are and under which jurisdictions, from the personal data inventory.
+  described: true
 - id: bss:permission/personal-data-inventory/list-entries-for-review
   capability: bss:capability/personal-data-inventory
   kind: query
@@ -2254,8 +2254,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: List the personal data inventory entries recorded since the last review, for the Privacy officer to review and confirm jurisdictions.
+  described: true
 - id: bss:permission/preliminary-candidate-screening/propose-screening-result
   capability: bss:capability/preliminary-candidate-screening
   kind: command
@@ -2314,8 +2314,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Find and draft the facts and records Compliance has asked for in a data protection authority's inquiry; nothing is released until the Privacy officer approves. Touches personal data.
+  described: true
 - id: bss:permission/privacy-request-handling/approve-inquiry-facts
   capability: bss:capability/privacy-request-handling
   kind: command
@@ -2324,8 +2324,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve which facts and records about a privacy matter are supplied to Compliance for an authority's inquiry. Releases personal data inside Durion.
+  described: true
 - id: bss:permission/privacy-request-handling/propose-request-response
   capability: bss:capability/privacy-request-handling
   kind: command
@@ -2334,8 +2334,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Find a person's data and draft the response to their privacy request, with any correction or deletion; nothing is released or deleted until approved. Touches personal data.
+  described: true
 - id: bss:permission/privacy-request-handling/approve-request-response
   capability: bss:capability/privacy-request-handling
   kind: command
@@ -2344,8 +2344,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve the response to a person's privacy request and any correction or deletion holders are to carry out. Releases or deletes personal data.
+  described: true
 - id: bss:permission/privacy-request-handling/read-request-record
   capability: bss:capability/privacy-request-handling
   kind: query
@@ -2354,8 +2354,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the record of what was supplied for an inquiry or answered and done for a person's privacy request. Holds personal data.
+  described: true
 - id: bss:permission/privacy-requirements-publication/propose-privacy-requirements
   capability: bss:capability/privacy-requirements-publication
   kind: command
@@ -2544,8 +2544,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record, without anyone acting on each item, how each of the Business Support Team's planned work items stands against the plan; the work coordinator reviews it afterwards.
+  described: true
 - id: bss:permission/progress-tracking/publish-team-progress
   capability: bss:capability/progress-tracking
   kind: command
@@ -2554,8 +2554,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Make the progress of the Business Support Team's work against its plan visible to the team's members and the work coordinator.
+  described: true
 - id: bss:permission/progress-tracking/list-team-progress
   capability: bss:capability/progress-tracking
   kind: query
@@ -2564,8 +2564,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See how the Business Support Team's planned work items stand against the plan, including those whose status is not known.
+  described: true
 - id: bss:permission/progress-tracking/check-delivered-work
   capability: bss:capability/progress-tracking
   kind: query
@@ -2574,8 +2574,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the evidence of one Business Support Team member's delivered work, set against the work matched to the member, for a TMLU review; never the TMLU's content.
+  described: true
 - id: bss:permission/purchase-requirements-definition/issue-purchase-requirements-drafts
   capability: bss:capability/purchase-requirements-definition
   kind: command
@@ -2614,8 +2614,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Ask Business Support's TMLU facilitator to support the review of one of the team's members' TMLU; shows that a named member's review is open.
+  described: true
 - id: bss:permission/quarterly-tmlu-review-facilitation/notify-review-due
   capability: bss:capability/quarterly-tmlu-review-facilitation
   kind: event
@@ -2624,8 +2624,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send a team a reminder that a member's TMLU review falls due.
+  described: true
 - id: bss:permission/quarterly-tmlu-review-facilitation/propose-review-agenda
   capability: bss:capability/quarterly-tmlu-review-facilitation
   kind: command
@@ -2634,8 +2634,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Prepare, with the help of AI, an agenda for a TMLU review a team asked to have supported, for the team to use or leave.
+  described: true
 - id: bss:permission/quarterly-tmlu-review-facilitation/record-support-ended
   capability: bss:capability/quarterly-tmlu-review-facilitation
   kind: command
@@ -2644,8 +2644,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that the support of a member's TMLU review has ended, without any result or anything said.
+  described: true
 - id: bss:permission/quarterly-tmlu-review-facilitation/read-support-status
   capability: bss:capability/quarterly-tmlu-review-facilitation
   kind: query
@@ -2654,8 +2654,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See whether support with a member's TMLU review has been asked for, is under way or has ended.
+  described: true
 - id: bss:permission/quote-comparison/issue-quote-comparison
   capability: bss:capability/quote-comparison
   kind: command
@@ -3274,8 +3274,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a new or revised security policy or standard for approval.
+  described: true
 - id: bss:permission/security-policy-and-standards/approve-security-policy
   capability: bss:capability/security-policy-and-standards
   kind: command
@@ -3284,8 +3284,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve or decline a draft security policy, a revision or a retirement before it takes effect for every team.
+  described: true
 - id: bss:permission/security-policy-and-standards/publish-security-policy
   capability: bss:capability/security-policy-and-standards
   kind: command
@@ -3294,8 +3294,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Publish an approved security policy, or its revision, to every team.
+  described: true
 - id: bss:permission/security-policy-and-standards/withdraw-security-policy
   capability: bss:capability/security-policy-and-standards
   kind: command
@@ -3304,8 +3304,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Retire a published security policy so that it no longer binds any team.
+  described: true
 - id: bss:permission/security-policy-and-standards/read-security-policy
   capability: bss:capability/security-policy-and-standards
   kind: query
@@ -3314,8 +3314,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the published security policy that covers a matter, such as removing company data from a device.
+  described: true
 - id: bss:permission/security-risk-assessment/propose-security-risk-assessment
   capability: bss:capability/security-risk-assessment
   kind: command
@@ -3354,8 +3354,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Prepare the scope of an independent security test of a product or system for the Security risk architect to approve.
+  described: true
 - id: bss:permission/security-testing/approve-test-scope
   capability: bss:capability/security-testing
   kind: command
@@ -3364,8 +3364,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve or decline the scope of a security test before anything goes to an outside tester.
+  described: true
 - id: bss:permission/security-testing/hand-over-test-scope
   capability: bss:capability/security-testing
   kind: command
@@ -3374,8 +3374,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send an approved test scope to the outside tester engaged for the test.
+  described: true
 - id: bss:permission/security-testing/record-test-findings
   capability: bss:capability/security-testing
   kind: command
@@ -3384,8 +3384,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the findings an outside tester returns, translated into Durion's terms, with proposed ratings.
+  described: true
 - id: bss:permission/security-testing/approve-rated-findings
   capability: bss:capability/security-testing
   kind: command
@@ -3394,8 +3394,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve or decline the rated findings of a security test so that they go to the owning team and to Security operations.
+  described: true
 - id: bss:permission/security-testing/read-rated-findings
   capability: bss:capability/security-testing
   kind: query
@@ -3404,8 +3404,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the approved rated findings of a security test of a product or system.
+  described: true
 - id: bss:permission/service-catalog-publication/propose-catalog-change
   capability: bss:capability/service-catalog-publication
   kind: command
@@ -3444,8 +3444,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft a proposed service level for a Business Support service, with the analysis of past performance and demand behind it, for the Service catalog owner to judge; it sets and publishes nothing.
+  described: true
 - id: bss:permission/service-level-definition/record-service-level
   capability: bss:capability/service-level-definition
   kind: command
@@ -3454,8 +3454,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Set the service level of a Business Support service as a commitment to teams, in step with the service agreement in force; held by a person, never by an AI agent.
+  described: true
 - id: bss:permission/service-level-definition/publish-service-level
   capability: bss:capability/service-level-definition
   kind: command
@@ -3464,8 +3464,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Publish the service levels the Service catalog owner has set, with the one service catalog, so every team reads the same levels.
+  described: true
 - id: bss:permission/service-level-definition/read-service-levels
   capability: bss:capability/service-level-definition
   kind: query
@@ -3474,8 +3474,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the published service levels of Business Support's services; no approval and no charge.
+  described: true
 - id: bss:permission/service-level-performance-reporting/issue-performance-report
   capability: bss:capability/service-level-performance-reporting
   kind: command

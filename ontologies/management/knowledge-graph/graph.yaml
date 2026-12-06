@@ -13101,6 +13101,146 @@ nodes:
       kind: contract
       contract_kind: cross-domain
     sources: ["mgmt:catalog/contract/standards-to-product-engineering-exception-requests-and-decisions"]
+  - id: mgmt:term/return-of-the-product-to-a-team
+    type: Concept
+    label: "Return of the product to a team"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/terms-of-cover
+    type: Concept
+    label: "Terms of cover"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/binding-emergency-decision
+    type: Concept
+    label: "Binding emergency decision"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/emergency-loss-notice
+    type: Concept
+    label: "Emergency loss notice"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/emergency-referral
+    type: Concept
+    label: "Emergency referral"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/approved-standard
+    type: Concept
+    label: "Approved standard"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/published-version-of-a-standard
+    type: Concept
+    label: "Published version (of a standard)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/service-standard
+    type: Concept
+    label: "Service standard"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/tax-return
+    type: Concept
+    label: "Tax return"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/statutory-financial-filing
+    type: Concept
+    label: "Statutory financial filing"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/filing-obligation
+    type: Concept
+    label: "Filing obligation"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/outside-tax-firm
+    type: Concept
+    label: "Outside tax firm"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/outside-filing-service
+    type: Concept
+    label: "Outside filing service"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/financial-records
+    type: Concept
+    label: "Financial records"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/exception-to-an-approved-standard
+    type: Concept
+    label: "Exception to an approved standard"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/shortfall-against-an-approved-standard
+    type: Concept
+    label: "Shortfall (against an approved standard)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/data-removal-before-disposal
+    type: Concept
+    label: "Data removal (before disposal)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/company-data-removal-equipment
+    type: Concept
+    label: "Company data removal (equipment)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/disposal-record-equipment
+    type: Concept
+    label: "Disposal record (equipment)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/emergency-message-record
+    type: Concept
+    label: "Emergency message record"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -33825,3 +33965,213 @@ edges:
   - from: mgmt:subdomain/shared-services-management
     to: tech:contract/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change
     type: documented_by
+  - from: mgmt:capability/team-failure-determination
+    to: mgmt:capability/product-cover-arrangement
+    type: precedes
+    props:
+      basis: "mgmt:catalog/contract/team-failure-determination guarantee 6; mgmt:journey/failing-team-response"
+      note: "Stage 3 before stage 4 of the failing-team journey; order only, the determination chooses no response and cover is also arranged without one."
+  - from: mgmt:capability/product-cover-arrangement
+    to: mgmt:capability/product-team-rebuilding
+    type: parallel_with
+    props:
+      basis: "mgmt:journey/product-cover-arrangement outcome and stage 6; pt:journey/product-cover-handover stages 4 and 5"
+      note: "The product runs under cover while its team is rebuilt, until the rebuilt team takes it back."
+  - from: mgmt:capability/product-cover-arrangement
+    to: mgmt:capability/risk-assessment-and-treatment
+    type: precedes
+    props:
+      basis: "mgmt:journey/failing-team-response"
+      note: "Stage 4 before stage 5, Reporting of the risk; order only, no row is agreed to carry the cover situation."
+  - from: mgmt:contract/product-portfolio-management-to-product-succession-continuity-cover-for-a-product-whose-team-cannot-run-it
+    to: mgmt:term/cover-for-a-product
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/product-portfolio-management-to-product-succession-continuity-cover-for-a-product-whose-team-cannot-run-it
+    to: pt:term/product-handover
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/product-portfolio-management-to-product-succession-continuity-cover-for-a-product-whose-team-cannot-run-it
+    to: pt:term/continuity-plan
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/product-portfolio-management-to-product-succession-continuity-cover-for-a-product-whose-team-cannot-run-it
+    to: mgmt:term/return-of-the-product-to-a-team
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/mandatory-cross-team-change-coordination
+    to: tech:capability/mandatory-change-tooling
+    type: triggers
+    props:
+      basis: "trigger of tech:journey/mandatory-change-tooling-supply; tech:catalog/contract/mandatory-change-tooling precondition 1"
+      note: "The declaration of the change as mandatory starts the supply of tooling for it."
+  - from: mgmt:capability/emergency-declaration-and-coordination
+    to: mgmt:capability/insurance-programme-management
+    type: triggers
+    props:
+      basis: "mgmt:catalog/contract/emergency-declaration-and-coordination guarantee 4; mgmt:catalog/contract/insurance-programme-management precondition 1; graph role edge 'Risk picture and insurer notification during the emergency'; journey map, Making an insurance claim"
+      note: "The notice of a loss from a declared emergency makes the insurance contract's precondition 1 true, so the Enterprise risk officer decides whether the insurer is notified (stage 1 to stage 2)."
+  - from: mgmt:contract/enterprise-risk-to-brand-corporate-communications-declared-emergencies
+    to: mgmt:term/declared-emergency
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/enterprise-risk-to-brand-corporate-communications-declared-emergencies
+    to: mgmt:term/approved-outside-message
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination
+    to: mgmt:term/declared-emergency
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination
+    to: bss:term/emergency-referral
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination
+    to: mgmt:term/binding-emergency-decision
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination
+    to: mgmt:term/declared-emergency
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination
+    to: bss:term/emergency-referral
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination
+    to: bss:term/security-incident
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/enterprise-risk-to-tech-consensus-decisions-escalation-emergency-declaration-and-coordination
+    to: mgmt:term/declared-emergency
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/enterprise-risk-to-tech-consensus-decisions-escalation-emergency-declaration-and-coordination
+    to: bss:term/emergency-referral
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/standards-publication-and-versioning
+    to: bss:capability/analytics-method-library
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, reporting standard lifecycle"
+      note: "Stage 4 before stage 5 (Business Support's publication); applies only where stage 4 applies"
+  - from: mgmt:contract/standards-to-product-engineering-approved-standards
+    to: pt:term/approved-standard
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/standards-to-product-engineering-approved-standards
+    to: pt:term/exception-to-an-approved-standard
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/statutory-financial-filing
+    to: mgmt:capability/period-close
+    type: requires
+    props:
+      basis: "mgmt:journey/tax-and-statutory-filing-cycle description ('from the closed books'); ontologies/management/knowledge-catalog/contracts/statutory-financial-filing.md"
+      note: "Precondition 2 (the period the filing covers is closed) holds only because the period close produced it."
+  - from: mgmt:capability/tax-return-preparation
+    to: mgmt:capability/period-close
+    type: requires
+    props:
+      basis: "mgmt:journey/tax-and-statutory-filing-cycle description ('from the closed books'); ontologies/management/knowledge-catalog/contracts/tax-return-preparation.md"
+      note: "Precondition 2 (the period the return covers is closed) holds only because the period close produced it."
+  - from: mgmt:capability/board-reporting
+    to: mgmt:capability/statutory-financial-filing
+    type: precedes
+    props:
+      basis: "mgmt:journey/annual-financial-statements-and-audit stages 4 and 5"
+      note: "Order only: stage 4 before stage 5; whether a filing waits for the board is a journey gap."
+  - from: mgmt:capability/board-reporting
+    to: mgmt:capability/tax-return-preparation
+    type: precedes
+    props:
+      basis: "mgmt:journey/annual-financial-statements-and-audit stages 4 and 5"
+      note: "Order only: stage 4 before stage 5; whether a return waits for the board is a journey gap."
+  - from: mgmt:capability/tax-return-preparation
+    to: mgmt:capability/statutory-financial-filing
+    type: parallel_with
+    props:
+      basis: "mgmt:journey/annual-financial-statements-and-audit stage 5; mgmt:journey/tax-and-statutory-filing-cycle stage 3"
+      note: "Both in stage 5 of this journey and stage 3 of the filing cycle; no source orders them."
+  - from: mgmt:capability/statutory-financial-filing
+    to: mgmt:capability/investor-reporting
+    type: parallel_with
+    props:
+      basis: "mgmt:journey/annual-financial-statements-and-audit stage 5"
+      note: "Both in stage 5; no source orders them."
+  - from: mgmt:capability/tax-return-preparation
+    to: mgmt:capability/investor-reporting
+    type: parallel_with
+    props:
+      basis: "mgmt:journey/annual-financial-statements-and-audit stage 5"
+      note: "Both in stage 5; no source orders them."
+  - from: mgmt:capability/certification-and-external-audits
+    to: mgmt:capability/standards-exception-and-non-conformance-handling
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Gaining and keeping a certification"
+      note: "Stage 4 (audit and findings recorded in Standards) before stage 5; no source says a finding starts this capability by itself"
+  - from: mgmt:capability/standards-exception-and-non-conformance-handling
+    to: mgmt:capability/control-remediation-follow-up
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Gaining and keeping a certification"
+      note: "Both in stage 5; no source orders them or splits the findings between them"
+  - from: mgmt:contract/standards-to-product-engineering-exception-requests-and-decisions
+    to: pt:term/approved-standard
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/standards-to-product-engineering-exception-requests-and-decisions
+    to: pt:term/exception-to-an-approved-standard
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/equipment-disposal
+    to: bss:capability/security-policy-and-standards
+    type: requires
+    props:
+      basis: "graph relates_to edge 'removal of company data from equipment disposed of there'; Management domain map, Workplace technology & support; mgmt:catalog/policy/workplace-technology-within-security-and-access-policies"
+      note: "Company data is removed from equipment before disposal within Business Support's published security policies."
+  - from: mgmt:capability/equipment-disposal
+    to: bss:capability/legal-hold-handling
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/equipment-disposal; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything"
+      note: "Precondition 3 (no hold covers the data) holds only because legal hold handling says whether a hold covers it; stage 4 before stage 5"
+  - from: mgmt:capability/equipment-disposal
+    to: bss:capability/records-disposal
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, retention and disposal cycle stage 5"
+      note: "Both in stage 5; each holder disposes of what it holds and no source orders them"
+  - from: mgmt:capability/emergency-communications-coordination
+    to: mgmt:capability/outbound-disclosure-compliance-check
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/emergency-communications-coordination precondition 2; mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company point 2"
+      note: "A message leaves only once it has passed the disclosure gate, whose Compliance half is that check (both at stage 4)."
+  - from: mgmt:capability/emergency-communications-coordination
+    to: mgmt:capability/regulator-relationship-management
+    type: precedes
+    props:
+      basis: "bss:journey/personal-data-breach-notification"
+      note: "Stage 4 before stage 5 (delivery of notices and record of what was sent); order only, who delivers to an authority is open."

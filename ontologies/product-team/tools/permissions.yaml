@@ -1484,8 +1484,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a fix, patch or dependency upgrade for the released product; the draft changes nothing until the Product engineer approves it.
+  described: true
 - id: pt:permission/live-product-maintenance/approve-live-product-change
   capability: pt:capability/live-product-maintenance
   kind: command
@@ -1494,8 +1494,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted change to the live product, or a drafted disposal of records the product holds, so that it is passed to DevOps or carried out.
+  described: true
 - id: pt:permission/live-product-maintenance/decline-live-product-change
   capability: pt:capability/live-product-maintenance
   kind: command
@@ -1504,8 +1504,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted change to the live product or a drafted disposal, so that it does not stand.
+  described: true
 - id: pt:permission/live-product-maintenance/dispose-product-held-records
   capability: pt:capability/live-product-maintenance
   kind: command
@@ -1514,8 +1514,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Dispose of records the product holds whose published retention period has passed and that no legal hold covers; may touch customer personal data.
+  described: true
 - id: pt:permission/live-product-maintenance/read-live-product-changes
   capability: pt:capability/live-product-maintenance
   kind: query
@@ -1524,8 +1524,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See the drafted, approved and declined changes and disposals for the product, without their record content.
+  described: true
 - id: pt:permission/long-absence-cover/read-cover-plan
   capability: pt:capability/long-absence-cover
   kind: query
@@ -1634,8 +1634,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a draft of the product's marketing goals and measures for the team to agree; the draft is not the team's goals.
+  described: true
 - id: pt:permission/marketing-goal-setting/publish-agreed-marketing-goals
   capability: pt:capability/marketing-goal-setting
   kind: command
@@ -1644,8 +1644,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Make marketing goals the team has agreed by consensus stand as the team's marketing goals and agreed measures.
+  described: true
 - id: pt:permission/marketing-goal-setting/read-marketing-goals
   capability: pt:capability/marketing-goal-setting
   kind: query
@@ -1654,8 +1654,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See the team's marketing goals and measures, or a draft marked as a draft.
+  described: true
 - id: pt:permission/member-departure-handling/record-resignation
   capability: pt:capability/member-departure-handling
   kind: command
@@ -2574,8 +2574,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a restriction of the product's AI agent, or its restoration to service; reads the agent's actions, which may hold personal data.
+  described: true
 - id: pt:permission/production-ai-agent-oversight/approve-agent-control-change
   capability: pt:capability/production-ai-agent-oversight
   kind: command
@@ -2584,8 +2584,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a restriction or restoration of the product's AI agent, a disposal of its action trail or a report of its risk.
+  described: true
 - id: pt:permission/production-ai-agent-oversight/decline-agent-control-change
   capability: pt:capability/production-ai-agent-oversight
   kind: command
@@ -2594,8 +2594,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted restriction, restoration, disposal or risk report for the product's AI agent.
+  described: true
 - id: pt:permission/production-ai-agent-oversight/dispose-agent-action-trail
   capability: pt:capability/production-ai-agent-oversight
   kind: command
@@ -2604,8 +2604,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Dispose of entries of the AI agent's action trail whose published period has passed and that no legal hold covers; may touch personal data.
+  described: true
 - id: pt:permission/production-ai-agent-oversight/issue-agent-risk-report
   capability: pt:capability/production-ai-agent-oversight
   kind: command
@@ -2614,8 +2614,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send the team's report of its own AI agent's risk to Enterprise risk in the Management Team.
+  described: true
 - id: pt:permission/production-ai-agent-oversight/read-agent-action-trail
   capability: pt:capability/production-ai-agent-oversight
   kind: query
@@ -2624,8 +2624,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the AI agent's action trail and its current state; the trail may hold personal data.
+  described: true
 - id: pt:permission/production-infrastructure-operation/propose-production-change
   capability: pt:capability/production-infrastructure-operation
   kind: command
@@ -2714,8 +2714,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets an AI agent, acting for the Work coordinator, record how each piece of the team's planned work stands from status gathered from work systems, without anyone acting on each item; the Work coordinator reviews it afterwards.
+  described: true
 - id: pt:permission/progress-tracking/publish-team-progress
   capability: pt:capability/progress-tracking
   kind: command
@@ -2724,8 +2724,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets an AI agent, acting for the Work coordinator, make the progress of the team's planned work visible to the team's members, without naming who did which work while that is undecided.
+  described: true
 - id: pt:permission/progress-tracking/list-team-progress
   capability: pt:capability/progress-tracking
   kind: query
@@ -2734,8 +2734,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Work coordinator, or an agent in a session the Work coordinator drives, read the current progress of the team's planned work; it changes nothing.
+  described: true
 - id: pt:permission/proposed-ontology-drafting/propose-ontology-outline
   capability: pt:capability/proposed-ontology-drafting
   kind: command
@@ -2884,8 +2884,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Check whether a release exists, is approved for deployment and, for a mandatory change, whether the change has been declared.
+  described: true
 - id: pt:permission/release-deployment/publish-release-to-production
   capability: pt:capability/release-deployment
   kind: command
@@ -2894,8 +2894,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Deploy an approved release of the product to production through the team's pipeline.
+  described: true
 - id: pt:permission/release-deployment/notify-deployment
   capability: pt:capability/release-deployment
   kind: event
@@ -2904,8 +2904,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Tell SRE that a deployment of the product is under way or done.
+  described: true
 - id: pt:permission/release-deployment/issue-delivery-risk-report
   capability: pt:capability/release-deployment
   kind: command
@@ -2914,8 +2914,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Send the team's delivery risk to Enterprise risk in the Management Team.
+  described: true
 - id: pt:permission/release-deployment/read-deployment-record
   capability: pt:capability/release-deployment
   kind: query
@@ -2924,8 +2924,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See which releases were deployed to production, when, and with what result.
+  described: true
 - id: pt:permission/reliability-monitoring/record-reliability-measurement
   capability: pt:capability/reliability-monitoring
   kind: command
@@ -3214,8 +3214,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a draft of the product's sales targets and measures for the team to agree; the draft is not the team's targets.
+  described: true
 - id: pt:permission/sales-target-setting/publish-agreed-sales-targets
   capability: pt:capability/sales-target-setting
   kind: command
@@ -3224,8 +3224,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Make sales targets the team has agreed by consensus stand as the team's sales targets, for the revenue expectation and reporting.
+  described: true
 - id: pt:permission/sales-target-setting/read-sales-targets
   capability: pt:capability/sales-target-setting
   kind: query
@@ -3234,8 +3234,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See the team's sales targets and measures, or a draft marked as a draft.
+  described: true
 - id: pt:permission/service-credit-and-refund-decisions/propose-credit-or-refund-decision
   capability: pt:capability/service-credit-and-refund-decisions
   kind: command
@@ -3284,8 +3284,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Generate and record, at each build, the third-party and open-source components and versions the product ships.
+  described: true
 - id: pt:permission/shipped-component-inventory/check-component-shipped
   capability: pt:capability/shipped-component-inventory
   kind: query
@@ -3294,8 +3294,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Check whether the product, as last built, ships a named component or version.
+  described: true
 - id: pt:permission/shipped-component-inventory/read-shipped-component-inventory
   capability: pt:capability/shipped-component-inventory
   kind: query
@@ -3304,8 +3304,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the whole inventory of components and versions the product ships.
+  described: true
 - id: pt:permission/strategic-domain-modeling/propose-domain-model-draft
   capability: pt:capability/strategic-domain-modeling
   kind: command
@@ -3424,8 +3424,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Take in a customer's support request from a support channel and triage it; the request names the customer contact.
+  described: true
 - id: pt:permission/support-request-handling/record-resolution
   capability: pt:capability/support-request-handling
   kind: command
@@ -3434,8 +3434,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Answer a customer's support request from the product's approved catalog, record how it was resolved and pass its questions and complaints to Customer feedback & discovery.
+  described: true
 - id: pt:permission/support-request-handling/hand-over-case
   capability: pt:capability/support-request-handling
   kind: command
@@ -3444,8 +3444,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Hand an escalated, disputed or sensitive customer support case to the Support specialist.
+  described: true
 - id: pt:permission/support-request-handling/issue-emergency-message
   capability: pt:capability/support-request-handling
   kind: command
@@ -3454,8 +3454,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: In a declared emergency, deliver to the team's own customers the outside message the Management Team's Brand & corporate communications approved, unchanged.
+  described: true
 - id: pt:permission/support-request-handling/issue-breach-notice
   capability: pt:capability/support-request-handling
   kind: command
@@ -3464,8 +3464,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Tell a customer whose data a breach involves what the Privacy officer decided it is to be told; not usable until the route to customers is decided.
+  described: true
 - id: pt:permission/support-request-handling/list-requests
   capability: pt:capability/support-request-handling
   kind: query
@@ -3474,8 +3474,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read customer support requests and their recorded resolutions, which name customer contacts.
+  described: true
 - id: pt:permission/team-decision-record/propose-decision-entry
   capability: pt:capability/team-decision-record
   kind: command

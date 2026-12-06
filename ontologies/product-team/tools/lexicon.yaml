@@ -23,6 +23,25 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/action-trail-of-an-ai-agent
+  terms:
+    en:
+    - Action trail (of an AI agent)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/sre-to-enterprise-risk-risk-from-own-ai-agents
+  related: []
+- key: pt:term/agent-control-change
+  terms:
+    en:
+    - Agent control change
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/agreed-commercial-terms
   terms:
     en:
@@ -78,6 +97,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/ai-agent-risk-report
+  terms:
+    en:
+    - AI agent risk report
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/sre-to-enterprise-risk-risk-from-own-ai-agents
+  related: []
 - key: pt:term/analysis-question
   terms:
     en:
@@ -115,7 +144,9 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/standards-to-product-engineering-approved-standards
+  - mgmt:contract/standards-to-product-engineering-exception-requests-and-decisions
   related: []
 - key: pt:term/architecture-decision
   terms:
@@ -421,7 +452,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/product-portfolio-management-to-product-succession-continuity-cover-for-a-product-whose-team-cannot-run-it
   related: []
 - key: pt:term/corporate-rules-for-a-bonus-structure
   terms:
@@ -545,6 +577,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/customer-support-request
+  terms:
+    en:
+    - Customer support request
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/data-rules-for-a-retirement
   terms:
     en:
@@ -627,10 +668,29 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/delivery-risk
+  terms:
+    en:
+    - Delivery risk
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/devops-to-enterprise-risk-delivery-risk
+  related: []
 - key: pt:term/departing-member
   terms:
     en:
     - Departing member
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/deployment-record
+  terms:
+    en:
+    - Deployment record
   capabilities: []
   rules: []
   operations: []
@@ -667,6 +727,15 @@ entries:
   terms:
     en:
     - Draft division for a new product idea
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/draft-of-the-marketing-goals-draft-of-the-sales-targets
+  terms:
+    en:
+    - Draft of the marketing goals / draft of the sales targets
   capabilities: []
   rules: []
   operations: []
@@ -769,7 +838,9 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/standards-to-product-engineering-approved-standards
+  - mgmt:contract/standards-to-product-engineering-exception-requests-and-decisions
   related: []
 - key: pt:term/exchange-of-members
   terms:
@@ -1046,6 +1117,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/live-product-change
+  terms:
+    en:
+    - Live product change
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/load-forecast
   terms:
     en:
@@ -1086,6 +1166,15 @@ entries:
   terms:
     en:
     - Marketing effectiveness insights
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/marketing-goals
+  terms:
+    en:
+    - Marketing goals
   capabilities: []
   rules: []
   operations: []
@@ -1508,7 +1597,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/product-portfolio-management-to-product-succession-continuity-cover-for-a-product-whose-team-cannot-run-it
   related: []
 - key: pt:term/product-health
   terms:
@@ -1604,6 +1694,15 @@ entries:
   - bss:contract/product-economics-profit-participation-to-profit-participation-allocation-profit-participation
   - mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
   - pt:contract/profit-participation-allocation-to-payroll-benefits-bonus-allocations
+  related: []
+- key: pt:term/progress-of-the-planned-work
+  terms:
+    en:
+    - Progress of the planned work
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: pt:term/promised-service-level
   terms:
@@ -1775,6 +1874,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/recorded-resolution
+  terms:
+    en:
+    - Recorded resolution
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/records-the-product-holds
+  terms:
+    en:
+    - Records the product holds
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/recovery-rehearsal
   terms:
     en:
@@ -1826,6 +1943,15 @@ entries:
   terms:
     en:
     - Register entry (customer contract)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/release
+  terms:
+    en:
+    - Release
   capabilities: []
   rules: []
   operations: []
@@ -2098,6 +2224,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/sales-targets
+  terms:
+    en:
+    - Sales targets
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/screening-referral
   terms:
     en:
@@ -2150,6 +2285,15 @@ entries:
   - bss:contract/pricing-budgeting-expense-advisory-to-customer-success-accounts-advice-on-the-financial-effect
   - pt:contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided
   related: []
+- key: pt:term/set-limits-for-ai-customer-support
+  terms:
+    en:
+    - Set limits for AI (customer support)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/setup-request
   terms:
     en:
@@ -2163,6 +2307,15 @@ entries:
   terms:
     en:
     - Shared innovation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/shipped-component-inventory
+  terms:
+    en:
+    - Shipped component inventory
   capabilities: []
   rules: []
   operations: []
@@ -2294,6 +2447,15 @@ entries:
   terms:
     en:
     - Successor member
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/switch-over-to-a-replacement-vendor
+  terms:
+    en:
+    - Switch-over (to a replacement vendor)
   capabilities: []
   rules: []
   operations: []
@@ -2558,4 +2720,13 @@ entries:
   operations: []
   documents:
   - pt:contract/project-management-to-product-engineering-planned-work
+  related: []
+- key: pt:term/work-systems
+  terms:
+    en:
+    - Work systems
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []

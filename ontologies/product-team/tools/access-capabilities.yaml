@@ -312,6 +312,42 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/customer-success-partner
+- id: pt:access/commercial-goal-budget-input
+  label: Bring budget views to sales targets and read the team's commercial goals
+  description: Help draft sales targets with their effect on the budget, and read the agreed sales targets and marketing goals when planning the budget and forecast.
+  described: true
+  permissions:
+  - pt:permission/marketing-goal-setting/read-marketing-goals
+  - pt:permission/sales-target-setting/read-sales-targets
+  - pt:permission/sales-target-setting/propose-sales-targets
+  basis: contributes
+  roles:
+  - pt:role/team-finance-steward
+- id: pt:access/commercial-goal-contribution
+  label: Contribute to and use the team's commercial goals
+  description: Help draft sales targets and marketing goals with baselines and measures, and read the agreed goals for analysis, forecasting and the budget.
+  described: true
+  permissions:
+  - pt:permission/marketing-goal-setting/propose-marketing-goals
+  - pt:permission/marketing-goal-setting/read-marketing-goals
+  - pt:permission/sales-target-setting/propose-sales-targets
+  - pt:permission/sales-target-setting/read-sales-targets
+  basis: contributes
+  roles:
+  - pt:role/business-analyst
+- id: pt:access/commercial-goal-viewing
+  label: View the team's commercial goals
+  description: Read the team's sales targets and marketing goals for pricing, selling and facilitating the team's agreement.
+  described: true
+  permissions:
+  - pt:permission/marketing-goal-setting/read-marketing-goals
+  - pt:permission/sales-target-setting/read-sales-targets
+  basis: contributes
+  roles:
+  - pt:role/pricing-steward
+  - pt:role/consensus-facilitator
+  - pt:role/account-executive
+  - pt:role/product-marketer
 - id: pt:access/commercial-results-reading
   label: Read the product's commercial results
   description: 'Read the team''s commercial results report as evidence: alongside the product P&L, for sales targets, marketing goals and prices.'
@@ -708,6 +744,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/customer-insight-steward
+- id: pt:access/customer-notice-delivery
+  label: Deliver notices to the team's customers
+  description: Deliver an approved emergency message, or a breach notice once decided, to the team's own customers.
+  described: true
+  permissions:
+  - pt:permission/support-request-handling/issue-emergency-message
+  - pt:permission/support-request-handling/issue-breach-notice
+  basis: owned_by
+  roles:
+  - pt:role/support-specialist
 - id: pt:access/customer-setup-progress-reading
   label: Following a customer's setup
   description: Seeing whether a customer's environment and migrated data are ready, while coordinating the customer-specific setup and its acceptance.
@@ -717,6 +763,28 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/onboarding-specialist
+- id: pt:access/customer-support-record-reading
+  label: Read the customer support record
+  description: Look up customers' support requests and how they were resolved, for account work and help content.
+  described: true
+  permissions:
+  - pt:permission/support-request-handling/list-requests
+  basis: contributes
+  roles:
+  - pt:role/education-content-author
+  - pt:role/customer-success-partner
+- id: pt:access/customer-support-request-handling
+  label: Handle customer support requests
+  description: Take in, triage, answer and resolve customers' support requests, hand difficult cases to a person, and read the support record.
+  described: true
+  permissions:
+  - pt:permission/support-request-handling/record-request
+  - pt:permission/support-request-handling/record-resolution
+  - pt:permission/support-request-handling/hand-over-case
+  - pt:permission/support-request-handling/list-requests
+  basis: owned_by
+  roles:
+  - pt:role/support-specialist
 - id: pt:access/customer-terms-agreement
   label: Agreeing terms with customers
   description: Check proposed terms against the team's plans and prices, record the terms agreed with a customer or that a negotiation ended without agreement, and read agreed terms.
@@ -751,6 +819,15 @@ access_capabilities:
   roles:
   - pt:role/team-governance-liaison
   - pt:role/consensus-facilitator
+- id: pt:access/deployment-watch
+  label: Watch deployments
+  description: See what was deployed and when, to watch production health during and after a deployment.
+  described: true
+  permissions:
+  - pt:permission/release-deployment/read-deployment-record
+  basis: contributes
+  roles:
+  - pt:role/site-reliability-engineer
 - id: pt:access/domain-model-drafting-and-agreement-recording
   label: Draft the domain model and record the team's agreement
   description: 'The work of modelling the product''s domain: drafting and putting forward a division into subdomains, recording that the team has agreed it by consensus, and reading the model.'
@@ -937,10 +1014,21 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/account-executive
-- id: pt:access/live-product-maintenance
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/live-product-maintenance-contribution
+  label: Contribute signals and disposals to live product maintenance
+  description: Raise defect and vulnerability signals as drafted changes, prepare disposals of records the product holds, and see the state of changes.
+  described: true
+  permissions:
+  - pt:permission/live-product-maintenance/propose-live-product-change
+  - pt:permission/live-product-maintenance/dispose-product-held-records
+  - pt:permission/live-product-maintenance/read-live-product-changes
+  basis: contributes
+  roles:
+  - pt:role/site-reliability-engineer
+- id: pt:access/live-product-maintenance-engineering
+  label: Maintain the live product
+  description: Draft, approve or decline fixes, patches and upgrades to the released product, and dispose of records it holds under the retention schedule.
+  described: true
   permissions:
   - pt:permission/live-product-maintenance/propose-live-product-change
   - pt:permission/live-product-maintenance/approve-live-product-change
@@ -950,6 +1038,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/product-engineer
+- id: pt:access/live-product-maintenance-view
+  label: See live product changes
+  description: See which changes were passed to DevOps for deployment.
+  described: true
+  permissions:
+  - pt:permission/live-product-maintenance/read-live-product-changes
+  basis: contributes
+  roles:
+  - pt:role/delivery-engineer
 - id: pt:access/long-absence-cover-consultation
   label: Consulting the cover for a long absence
   description: See who covers an absent member's responsibilities, to replan the team's work or to check the effect on the product's continuity.
@@ -995,10 +1092,10 @@ access_capabilities:
   roles:
   - pt:role/product-marketer
   - pt:role/pricing-steward
-- id: pt:access/marketing-goal-setting
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/marketing-goal-drafting
+  label: Draft and record the team's marketing goals
+  description: Prepare marketing goals and measures for the team, and record them as the team's once the team has agreed them by consensus.
+  described: true
   permissions:
   - pt:permission/marketing-goal-setting/propose-marketing-goals
   - pt:permission/marketing-goal-setting/publish-agreed-marketing-goals
@@ -1464,10 +1561,20 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/business-analyst
+- id: pt:access/production-ai-agent-incident-coordination
+  label: Coordinate an AI agent incident
+  description: Read the agent's action trail and draft a restriction when an agent's wrong action becomes an incident.
+  described: true
+  permissions:
+  - pt:permission/production-ai-agent-oversight/propose-agent-control-change
+  - pt:permission/production-ai-agent-oversight/read-agent-action-trail
+  basis: contributes
+  roles:
+  - pt:role/incident-coordinator
 - id: pt:access/production-ai-agent-oversight
-  label: TODO
-  description: TODO
-  described: false
+  label: Oversee the product's AI agent
+  description: Watch the agent's action trail, restrict or restore it, dispose of the trail under the retention schedule and report the agent's risk to Enterprise risk.
+  described: true
   permissions:
   - pt:permission/production-ai-agent-oversight/propose-agent-control-change
   - pt:permission/production-ai-agent-oversight/approve-agent-control-change
@@ -1478,6 +1585,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/site-reliability-engineer
+- id: pt:access/production-ai-agent-trail-view
+  label: See the AI agent's action trail
+  description: Read the agent's action trail and state to maintain the trail and halt controls in the product.
+  described: true
+  permissions:
+  - pt:permission/production-ai-agent-oversight/read-agent-action-trail
+  basis: contributes
+  roles:
+  - pt:role/product-engineer
 - id: pt:access/production-reliability-input
   label: Propose production changes for reliability
   description: Drafting changes to production that reliability needs and reading the state of production, without approving them.
@@ -1501,17 +1617,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/delivery-engineer
-- id: pt:access/progress-tracking
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/progress-tracking/record-work-status
-  - pt:permission/progress-tracking/publish-team-progress
-  - pt:permission/progress-tracking/list-team-progress
-  basis: owned_by
-  roles:
-  - pt:role/work-coordinator
 - id: pt:access/promised-service-level-reading
   label: Reading promised service levels
   description: Read the service levels promised to each customer, to monitor reliability against them or to design plans. Rests on the context-map rows to SRE and Pricing & subscriptions; the graph's edges are to those subdomains, not to the roles.
@@ -1665,9 +1770,9 @@ access_capabilities:
   roles:
   - pt:role/delivery-engineer
 - id: pt:access/release-deployment
-  label: TODO
-  description: TODO
-  described: false
+  label: Deploy releases to production
+  description: Check that a release is ready, deploy it through the pipeline, notify SRE, report delivery risk and read the deployment record.
+  described: true
   permissions:
   - pt:permission/release-deployment/check-release-ready
   - pt:permission/release-deployment/publish-release-to-production
@@ -1677,6 +1782,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/delivery-engineer
+- id: pt:access/release-readiness-view
+  label: Prepare releases for deployment
+  description: Check that a release is ready for deployment and see what was deployed.
+  described: true
+  permissions:
+  - pt:permission/release-deployment/check-release-ready
+  - pt:permission/release-deployment/read-deployment-record
+  basis: contributes
+  roles:
+  - pt:role/product-engineer
 - id: pt:access/reliability-record-reading
   label: Reading the reliability record
   description: Reading the product's reliability measurements and detections while running production or instrumenting the product.
@@ -1944,10 +2059,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/account-executive
-- id: pt:access/sales-target-setting
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/sales-target-drafting
+  label: Draft and record the team's sales targets
+  description: Prepare sales targets and measures for the team, and record them as the team's once the team has agreed them by consensus.
+  described: true
   permissions:
   - pt:permission/sales-target-setting/propose-sales-targets
   - pt:permission/sales-target-setting/publish-agreed-sales-targets
@@ -1994,9 +2109,9 @@ access_capabilities:
   roles:
   - tech:role/technology-researcher
 - id: pt:access/shipped-component-inventory
-  label: TODO
-  description: TODO
-  described: false
+  label: Keep the product's component inventory
+  description: Generate the inventory of shipped components at each build, check whether the product ships a component, and read the inventory.
+  described: true
   permissions:
   - pt:permission/shipped-component-inventory/record-shipped-components
   - pt:permission/shipped-component-inventory/check-component-shipped
@@ -2004,6 +2119,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/product-engineer
+- id: pt:access/shipped-component-inventory-generation
+  label: Generate the component inventory in the pipeline
+  description: Run the inventory generation in the build pipeline and read the result.
+  described: true
+  permissions:
+  - pt:permission/shipped-component-inventory/record-shipped-components
+  - pt:permission/shipped-component-inventory/check-component-shipped
+  - pt:permission/shipped-component-inventory/read-shipped-component-inventory
+  basis: contributes
+  roles:
+  - pt:role/delivery-engineer
 - id: pt:access/stake-identification
   label: Identifying stakes in a removal, a TMLU review or a bonus allocation
   description: Checking a matter of the role's own kind for members' stakes and seeing the interests declared in it.
@@ -2186,20 +2312,6 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/continuity-steward
-- id: pt:access/support-request-handling
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/support-request-handling/record-request
-  - pt:permission/support-request-handling/record-resolution
-  - pt:permission/support-request-handling/hand-over-case
-  - pt:permission/support-request-handling/issue-emergency-message
-  - pt:permission/support-request-handling/issue-breach-notice
-  - pt:permission/support-request-handling/list-requests
-  basis: owned_by
-  roles:
-  - pt:role/support-specialist
 - id: pt:access/take-in-reasons-for-leaving
   label: Take in reasons for leaving
   description: Record and read the reasons departing customers give, as customer signals.
@@ -2254,6 +2366,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/consensus-facilitator
+- id: pt:access/team-progress-tracking
+  label: Track the team's progress
+  description: Gather and record how the team's planned work stands, show it to the members, read it for trade-off reports, and review its accuracy afterwards.
+  described: true
+  permissions:
+  - pt:permission/progress-tracking/record-work-status
+  - pt:permission/progress-tracking/publish-team-progress
+  - pt:permission/progress-tracking/list-team-progress
+  basis: owned_by
+  roles:
+  - pt:role/work-coordinator
 - id: pt:access/team-rebuild-continuity-needs
   label: Stating the product's continuity needs in a rebuild
   description: Add what the product needs to stay supported to the team's account for the Portfolio steward during a rebuild.

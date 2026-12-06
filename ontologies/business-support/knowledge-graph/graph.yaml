@@ -9956,6 +9956,209 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["bss:catalog/contract/data-loss-recovery-support"]
+  - id: bss:term/non-breach-data-loss
+    type: Concept
+    label: "Non-breach data loss"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/state-to-restore
+    type: Concept
+    label: "State to restore"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/account-of-actions-taken
+    type: Concept
+    label: "Account of actions taken"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/progress-of-the-team-s-work-business-support-team
+    type: Concept
+    label: "Progress of the team's work (Business Support Team)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/evidence-of-delivered-work-business-support-team
+    type: Concept
+    label: "Evidence of delivered work (Business Support Team)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/deviation-from-the-work-plan
+    type: Concept
+    label: "Deviation from the work plan"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/individual-management-coaching
+    type: Concept
+    label: "Individual management coaching"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/self-management-need
+    type: Concept
+    label: "Self-management need"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/support-with-a-tmlu-review
+    type: Concept
+    label: "Support with a TMLU review"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/security-test
+    type: Concept
+    label: "Security test"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/outside-security-tester
+    type: Concept
+    label: "Outside security tester"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/rated-finding-security-test
+    type: Concept
+    label: "Rated finding (security test)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/test-scope-security-test
+    type: Concept
+    label: "Test scope (security test)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/draft-security-policy
+    type: Concept
+    label: "Draft security policy"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/retired-security-policy
+    type: Concept
+    label: "Retired security policy"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/shared-marketing-method
+    type: Concept
+    label: "Shared marketing method"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/method-library-review
+    type: Concept
+    label: "Method library review"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/review-outcome-method-library
+    type: Concept
+    label: "Review outcome (method library)"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/usage-and-satisfaction-evidence
+    type: Concept
+    label: "Usage and satisfaction evidence"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/service-level-proposal
+    type: Concept
+    label: "Service level proposal"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/published-service-level
+    type: Concept
+    label: "Published service level"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/service-agreement
+    type: Concept
+    label: "Service agreement"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/personal-data-inventory
+    type: Concept
+    label: "Personal data inventory"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/privacy-request
+    type: Concept
+    label: "Privacy request"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/personal-data-involved
+    type: Concept
+    label: "Personal data involved"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/request-to-lift-a-hold
+    type: Concept
+    label: "Request to lift a hold"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/hold-scope-view
+    type: Concept
+    label: "Hold scope view"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/compliant-alternative
+    type: Concept
+    label: "Compliant alternative"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/blocked-path
+    type: Concept
+    label: "Blocked path"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
 
 edges:
   - from: bss:domain/service-management
@@ -25256,3 +25459,311 @@ edges:
   - from: bss:capability/data-loss-recovery-support
     to: bss:contract/data-loss-recovery-support
     type: documented_by
+  - from: bss:capability/licence-clearance-recording
+    to: pt:capability/shipped-component-inventory
+    type: precedes
+    props:
+      basis: "bss:journey/open-source-licence-clearance"
+      note: "Stage 3 before stage 4, the update after adoption. Mere order: the inventory does not rest on the clearance record."
+  - from: bss:capability/reporting-standards-definition
+    to: mgmt:capability/standards-publication-and-versioning
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, reporting standard lifecycle"
+      note: "Stage 3 (drafting and consultation) before stage 4; applies only where a reporting standard is ruled Management-approved"
+  - from: bss:capability/data-loss-recovery-support
+    to: bss:capability/contract-drafting
+    type: parallel_with
+    props:
+      basis: "bss:journey/vendor-dependency-preparation stage 4 (graph uses edges)"
+      note: "Both at stage 4, 'Securing of exit and data-return terms'; no source orders them or says what passes between them."
+  - from: bss:capability/progress-tracking
+    to: bss:capability/team-work-planning
+    type: requires
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/progress-tracking.md"
+      note: "Precondition 1: there is an approved plan to track against only because planning made it the current plan (team-work-planning contract guarantee 1); stage 2 before stage 4."
+  - from: bss:capability/progress-tracking
+    to: bss:capability/work-to-commitment-matching
+    type: requires
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/progress-tracking.md"
+      note: "Precondition 2, for evidence about a member: the matched work exists only because matching recorded it (its contract guarantee 1 and output 'The matched work' to Progress tracking); stage 3 before stage 4."
+  - from: bss:capability/progress-tracking
+    to: bss:capability/tmlu-review
+    type: precedes
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/tmlu-review.md (Inputs); bss:journey/team-work-planning-cycle"
+      note: "Stage 4 before stage 5; TMLU review takes evidence of work delivered from Progress tracking. Not requires: the TMLU review contract leaves open whether a review can be held without it."
+  - from: bss:capability/progress-tracking
+    to: bss:capability/service-level-performance-reporting
+    type: parallel_with
+    props:
+      basis: "bss:journey/team-work-planning-cycle stage 4"
+      note: "Both in stage 4, 'Tracking of progress'; no source shows that either needs the other."
+  - from: bss:capability/vendor-security-requirements
+    to: tech:capability/model-integration
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md"
+      note: "Stage 2 before the build in stage 4 (model integration also sits in stage 1). Not requires: no security requirement is yet stated for the integration to rest on."
+  - from: bss:capability/data-protection-impact-checks
+    to: tech:capability/model-integration
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md"
+      note: "Stage 2 before the build in stage 4 (model integration also sits in stage 1). Not requires: no data class is yet stated for the integration to rest on."
+  - from: bss:capability/quarterly-tmlu-review-facilitation
+    to: bss:capability/tmlu-needs-identification
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/quarterly-tmlu-review-facilitation.md"
+      note: "Both in stage 1 of bss:journey/quarterly-tmlu-review; both are services a team may not ask for, neither makes a precondition of the other"
+  - from: bss:capability/quarterly-tmlu-review-facilitation
+    to: pt:capability/tmlu-review
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/quarterly-tmlu-review-facilitation.md; pt:catalog/contract/tmlu-review"
+      note: "Both in stage 2; the review does not need the support and the support adds no precondition to the review"
+  - from: bss:capability/quarterly-tmlu-review-facilitation
+    to: bss:capability/tmlu-commitment-negotiation-support
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Stage 2 before stage 3; mere order, only where a revision is needed and the team asks"
+  - from: bss:capability/quarterly-tmlu-review-facilitation
+    to: bss:capability/individual-management-coaching
+    type: precedes
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/quarterly-tmlu-review-facilitation.md guarantee 6"
+      note: "Stage 2 before stage 4; mere order, nothing of the review passes to coaching"
+  - from: bss:capability/individual-management-coaching
+    to: bss:capability/team-coaching
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/knowledge-catalog/contracts/individual-management-coaching.md"
+      note: "Both in stage 4; each starts on its own request"
+  - from: bss:contract/team-individual-coaching-to-responsibilities-tmlus-coaching
+    to: bss:term/team-member-letter-of-understanding-tmlu
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/team-individual-coaching-to-responsibilities-tmlus-coaching
+    to: bss:term/confidentiality-wall
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/team-individual-coaching-to-responsibilities-tmlus-coaching
+    to: bss:term/coaching-engagement
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/team-individual-coaching-to-responsibilities-tmlus-coaching
+    to: bss:term/individual-management-coaching
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/team-individual-coaching-to-responsibilities-tmlus-coaching
+    to: bss:term/self-management-need
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:capability/security-testing
+    to: mgmt:capability/control-testing
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Gaining and keeping a certification, stage 3"
+      note: "Both at stage 3 (readiness assessment against the certification standard); no source orders them or says one feeds the other."
+  - from: bss:capability/security-testing
+    to: mgmt:capability/certification-and-external-audits
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Gaining and keeping a certification, stages 3 and 4"
+      note: "Readiness testing (stage 3) comes before the external audit (stage 4). Not requires: no row carries findings to Standards."
+  - from: bss:capability/security-policy-and-standards
+    to: bss:capability/legal-hold-handling
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Device from purchase to disposal, stage 5; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything"
+      note: "Both at stage 5 (data removal); a hold is carried out by the holder whatever the security policy says."
+  - from: bss:contract/security-policy-risk-to-product-engineering-security-policies
+    to: bss:term/published-security-policy
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/security-policy-risk-to-product-engineering-security-policies
+    to: bss:term/security-and-access-policies
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/security-policy-risk-to-technical-standards-security-policies
+    to: bss:term/published-security-policy
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:capability/team-usage-reporting
+    to: bss:capability/marketing-method-library
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (Periodic review of the method library and training offer)"
+      note: "Usage evidence is gathered at stage 1 before the review at stage 2; not requires, as the evidence conditions the review only and no row carries it"
+  - from: bss:capability/service-satisfaction-measurement
+    to: bss:capability/marketing-method-library
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (Periodic review of the method library and training offer)"
+      note: "Satisfaction evidence is gathered at stage 1 before the review at stage 2"
+  - from: bss:capability/marketing-method-library
+    to: bss:capability/analytics-method-library
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Both at stage 2; no source orders them"
+  - from: bss:capability/marketing-method-library
+    to: bss:capability/reporting-standards-definition
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Both at stage 2; no source orders them"
+  - from: bss:capability/marketing-method-library
+    to: bss:capability/demand-and-capacity-planning
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Stage 2 before stage 3; order only"
+  - from: bss:capability/marketing-method-library
+    to: bss:capability/service-catalog-publication
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md; bss:catalog/contract/marketing-method-library"
+      note: "The reviewed offer is reflected in the service catalog at stage 4; not requires or triggers, as no context-map row carries the review outcome"
+  - from: bss:capability/demand-and-capacity-planning
+    to: bss:capability/service-level-definition
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (method-library-review); bss:catalog/contract/service-level-definition"
+      note: "Stage 3 comes before stage 4; the graph names demand evidence as a contribution to the review of service levels, but no source makes the capacity plan a condition of a level."
+  - from: bss:capability/service-level-definition
+    to: bss:capability/service-catalog-publication
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md; glossary 'Service level'; bss:catalog/contract/service-level-definition"
+      note: "Both are named in stage 4 and service levels are published with the service catalog; no source orders them within the stage."
+  - from: bss:capability/personal-data-inventory
+    to: bss:capability/data-catalog-maintenance
+    type: requires
+    props:
+      basis: "bss:catalog/contract/personal-data-inventory precondition 1; bss:catalog/contract/data-catalog-maintenance guarantee 3; context-map row 'data inventory'; graph edge"
+      note: "Precondition 1 (the asset is marked in the data catalog as holding personal data) holds only because Data catalog maintenance produced the marking."
+  - from: bss:capability/personal-data-inventory
+    to: bss:capability/breach-notification
+    type: precedes
+    props:
+      basis: "bss:journey/personal-data-breach-notification stages 1 and 2; bss:catalog/contract/breach-notification Inputs"
+      note: "Stage 1 before stage 2; Breach notification takes 'the personal data involved' as an input but none of its preconditions names it."
+  - from: bss:capability/breach-notification
+    to: bss:capability/privacy-request-handling
+    type: precedes
+    props:
+      basis: "bss:journey/personal-data-breach-notification stages 5 and 6"
+      note: "Stage 5 (delivery of notices) before stage 6 (follow-up of authority questions); the breach record is an input, no precondition rests on it."
+  - from: bss:capability/privacy-request-handling
+    to: mgmt:capability/government-inquiry-response
+    type: precedes
+    props:
+      basis: "mgmt:catalog/policy/compliance-leads-every-government-inquiry point 2; mgmt:catalog/contract/government-inquiry-response precondition 3"
+      note: "Facts and records are supplied before Compliance responds. Not reported as requires: no context-map row carries them from Privacy & data protection."
+  - from: bss:capability/privacy-request-handling
+    to: bss:capability/records-production
+    type: parallel_with
+    props:
+      basis: "bss:journey/personal-data-breach-notification stage 6; graph contributing role bss:role/records-manager"
+      note: "Both at stage 6 for the same inquiry: retained records reach Privacy request handling through the Records manager while company records called for are produced in Records production."
+  - from: bss:capability/breach-notification
+    to: mgmt:capability/emergency-communications-coordination
+    type: precedes
+    props:
+      basis: "bss:journey/personal-data-breach-notification stages 2 to 4; graph relations of both capabilities"
+      note: "Notices are prepared after the Privacy officer's decision and approved here when the breach is part of a declared emergency; not requires, since the approval also covers messages that are not breach notices."
+  - from: bss:capability/breach-notification
+    to: pt:capability/support-request-handling
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (Notifying a personal data breach, stages 2 and 3); pt:catalog/contract/support-request-handling, Related capabilities"
+      note: "Stage 2 (assessment of notification duties) comes before stage 3 (notification of customers whose data it is). Mere order: no recorded hand-over makes a precondition of Support request handling rest on Breach notification's output, so requires is not reported."
+  - from: bss:capability/legal-hold-requests
+    to: bss:capability/legal-hold-handling
+    type: triggers
+    props:
+      basis: "bss:journey/legal-hold stage 1; context-map row 'Regulatory & compliance advisory | Records management & retention | Legal hold requests'; bss:catalog/contract/legal-hold-handling precondition 1"
+      note: "The Legal domain's approved request starts the placing of a hold, and its request to lift starts the release, in Records management & retention."
+  - from: bss:contract/regulatory-compliance-advisory-to-records-management-retention-legal-hold-requests
+    to: bss:term/legal-hold
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/regulatory-compliance-advisory-to-records-management-retention-legal-hold-requests
+    to: bss:term/legal-hold-request
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/regulatory-compliance-advisory-to-records-management-retention-legal-hold-requests
+    to: bss:term/matter
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/regulatory-compliance-advisory-to-records-management-retention-legal-hold-requests
+    to: bss:term/scope-of-a-hold
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/regulatory-compliance-advisory-to-records-management-retention-legal-hold-requests
+    to: bss:term/lifting-of-a-hold
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:capability/legal-constraint-explanation
+    to: bss:capability/compliant-path-design
+    type: precedes
+    props:
+      basis: "bss:catalog/contract/legal-constraint-explanation guarantee 4; bss:journey/compliant-path-design stages 2 and 4"
+      note: "A team told its path is blocked is offered compliant-path design; the design journey orders explanation (stage 2) before design (stage 4). Not requires: the blocking constraint can also come from a data protection impact check."
+  - from: bss:capability/compliant-path-design
+    to: bss:capability/data-protection-impact-checks
+    type: parallel_with
+    props:
+      basis: "bss:journey/method-application-help stage 4; bss:journey/compliant-path-design stage 4"
+      note: "Both are used at stage 4 here and in bss:journey/compliant-path-design, where the Privacy officer works beside the Regulatory advisor; no source orders them."
+  - from: bss:capability/goal-and-measure-setting-methods
+    to: pt:capability/marketing-goal-setting
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md; Business Support context map design principles 1 and 2"
+      note: "Stage 2 before stage 3 of bss:journey/method-application-help; not requires, the team needs no method to set goals"
+  - from: bss:capability/goal-and-measure-setting-methods
+    to: pt:capability/sales-target-setting
+    type: precedes
+    props:
+      basis: "same"
+      note: "Stage 2 before stage 3; not requires"
+  - from: bss:capability/marketing-method-library
+    to: pt:capability/marketing-goal-setting
+    type: precedes
+    props:
+      basis: "ontologies/business-support/knowledge-graph/graph.yaml (journey stages)"
+      note: "Stage 2 before stage 3; mere order"
+  - from: bss:contract/regulatory-compliance-advisory-to-product-roadmap-improvement-compliant-path-design
+    to: bss:term/compliant-path-design
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/regulatory-compliance-advisory-to-product-roadmap-improvement-compliant-path-design
+    to: bss:term/compliant-path
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: bss:contract/regulatory-compliance-advisory-to-product-roadmap-improvement-compliant-path-design
+    to: bss:term/explanation-of-legal-constraints
+    type: relates_to
+    props:
+      role: "shared-meaning"

@@ -118,6 +118,16 @@ entries:
   operations: []
   documents:
   - mgmt:contract/brand-corporate-communications-to-customer-support-emergency-messages
+  - mgmt:contract/enterprise-risk-to-brand-corporate-communications-declared-emergencies
+  related: []
+- key: mgmt:term/approved-standard
+  terms:
+    en:
+    - Approved standard
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: mgmt:term/arranged-auditor
   terms:
@@ -354,6 +364,16 @@ entries:
   operations: []
   documents:
   - tech:contract/component-sourcing-build-or-buy-to-revenue-collection-billing-operations-standard-billing-service
+  related: []
+- key: mgmt:term/binding-emergency-decision
+  terms:
+    en:
+    - Binding emergency decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination
   related: []
 - key: mgmt:term/board-membership-change
   terms:
@@ -786,6 +806,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/company-data-removal-equipment
+  terms:
+    en:
+    - Company data removal (equipment)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/company-intranet
   terms:
     en:
@@ -1078,7 +1107,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - mgmt:contract/product-portfolio-management-to-product-succession-continuity-cover-for-a-product-whose-team-cannot-run-it
   related: []
 - key: mgmt:term/coverage-finding
   terms:
@@ -1121,6 +1151,15 @@ entries:
   terms:
     en:
     - Custody of an original TMLU
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/data-removal-before-disposal
+  terms:
+    en:
+    - Data removal (before disposal)
   capabilities: []
   rules: []
   operations: []
@@ -1183,6 +1222,10 @@ entries:
   documents:
   - bss:contract/security-operations-incident-response-to-sre-incident-handling
   - mgmt:contract/brand-corporate-communications-to-customer-support-emergency-messages
+  - mgmt:contract/enterprise-risk-to-brand-corporate-communications-declared-emergencies
+  - mgmt:contract/enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination
+  - mgmt:contract/enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination
+  - mgmt:contract/enterprise-risk-to-tech-consensus-decisions-escalation-emergency-declaration-and-coordination
   related: []
 - key: mgmt:term/delegated-decision
   terms:
@@ -1338,6 +1381,15 @@ entries:
   - mgmt:contract/existing-investor-relations-to-strategy-investor-feedback
   - mgmt:contract/governance-to-existing-investor-relations-disclosure-policy
   related: []
+- key: mgmt:term/disposal-record-equipment
+  terms:
+    en:
+    - Disposal record (equipment)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/drafted-change-to-the-organization-ontology
   terms:
     en:
@@ -1387,6 +1439,33 @@ entries:
   terms:
     en:
     - Emergency access reset
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/emergency-loss-notice
+  terms:
+    en:
+    - Emergency loss notice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/emergency-message-record
+  terms:
+    en:
+    - Emergency message record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/emergency-referral
+  terms:
+    en:
+    - Emergency referral
   capabilities: []
   rules: []
   operations: []
@@ -1506,6 +1585,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/exception-to-an-approved-standard
+  terms:
+    en:
+    - Exception to an approved standard
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/executed-ip-assignment
   terms:
     en:
@@ -1580,6 +1668,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/filing-obligation
+  terms:
+    en:
+    - Filing obligation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/finance-system
   terms:
     en:
@@ -1612,6 +1709,15 @@ entries:
   terms:
     en:
     - Financial period
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/financial-records
+  terms:
+    en:
+    - Financial records
   capabilities: []
   rules: []
   operations: []
@@ -1669,7 +1775,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change
   related: []
 - key: mgmt:term/fraud-alert
   terms:
@@ -2195,7 +2302,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change
   related: []
 - key: mgmt:term/market-intelligence
   terms:
@@ -2582,10 +2690,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/outside-filing-service
+  terms:
+    en:
+    - Outside filing service
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/outside-securities-service
   terms:
     en:
     - Outside securities service
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/outside-tax-firm
+  terms:
+    en:
+    - Outside tax firm
   capabilities: []
   rules: []
   operations: []
@@ -3102,6 +3228,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/published-version-of-a-standard
+  terms:
+    en:
+    - Published version (of a standard)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/published-version-of-the-obligations-register
   terms:
     en:
@@ -3376,6 +3511,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/return-of-the-product-to-a-team
+  terms:
+    en:
+    - Return of the product to a team
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - mgmt:contract/product-portfolio-management-to-product-succession-continuity-cover-for-a-product-whose-team-cannot-run-it
+  related: []
 - key: mgmt:term/return-with-reasons
   terms:
     en:
@@ -3638,6 +3783,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/service-standard
+  terms:
+    en:
+    - Service standard
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/settlement
   terms:
     en:
@@ -3670,6 +3824,15 @@ entries:
   terms:
     en:
     - Shareholder or investor vote
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/shortfall-against-an-approved-standard
+  terms:
+    en:
+    - Shortfall (against an approved standard)
   capabilities: []
   rules: []
   operations: []
@@ -3796,6 +3959,15 @@ entries:
   documents:
   - pt:contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided
   - tech:contract/component-sourcing-build-or-buy-to-revenue-collection-billing-operations-standard-billing-service
+  related: []
+- key: mgmt:term/statutory-financial-filing
+  terms:
+    en:
+    - Statutory financial filing
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: mgmt:term/steps-already-taken
   terms:
@@ -3983,6 +4155,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/tax-return
+  terms:
+    en:
+    - Tax return
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/tax-withholding-set-up
   terms:
     en:
@@ -4108,6 +4289,15 @@ entries:
   terms:
     en:
     - Termination execution
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/terms-of-cover
+  terms:
+    en:
+    - Terms of cover
   capabilities: []
   rules: []
   operations: []
