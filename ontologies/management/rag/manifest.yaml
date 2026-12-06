@@ -27,6 +27,56 @@ sources:
       Figure 1, corrects the page header to Durion Support Services, and gives the Technical
       Team and corporate governance their own pages (16 pages). Rev 7 replaced "Pod" with
       "Team" and PMLU with TMLU. The .md file is a text copy for retrieval.
+  - id: mgmt:rag/company-charter
+    title: "Durion Software Solutions: Company Charter (draft)"
+    kind: other
+    path: ../../../governance/Durion Software Solutions — Company Charter.md
+    area: strategy-and-governance
+    owner: TBD
+    licence: Internal Durion document
+    reviewed: 2026-12-06
+    notes: >-
+      Draft, not ratified or filed. Vision, mission, the business model (Find, Research,
+      Modernize, Replace), market and product strategy, ownership, capital, governance,
+      leadership positions, IP, data and AI, profits and exit. Uses the name "Durion Software
+      Solutions"; the repository uses "Durion Support Services" (open, see governance/README.md).
+  - id: mgmt:rag/founders-questionnaire
+    title: "Durion Software Solutions: Founders Questionnaire (draft)"
+    kind: other
+    path: ../../../governance/Durion Software Solutions — Founders Questionnaire.md
+    area: strategy-and-governance
+    owner: TBD
+    licence: Internal Durion document
+    reviewed: 2026-12-06
+    notes: >-
+      Draft. The founders' answers on ownership, corporate structure, decision rights,
+      vesting, time commitment, departure, IP, product ownership, outside financing and the
+      Founders Agreement. Differs from the C-Corp playbook on Positivity, the founder split,
+      vesting and the board (see governance/README.md).
+  - id: mgmt:rag/c-corp-strategy-playbook
+    title: "Durion Solutions, Inc.: Clean-Slate Delaware C Corporation Playbook (rev 2, draft)"
+    kind: other
+    path: ../../../governance/Durion_C_Corp_Strategy_Playbook_rev2_Durion_owns_IP.docx.md
+    area: strategy-and-governance
+    owner: TBD
+    licence: Internal Durion document
+    reviewed: 2026-12-06
+    notes: >-
+      Draft, revised 17 November 2026; general guidance, not legal or tax advice (it says so
+      itself). Delaware C corporation that owns all of the Positivity IP; capitalization and a
+      priced round, QSBS (US federal, IRC 1202), IP transfer, Delaware franchise tax, and
+      registration in South Carolina. Figures are planning assumptions to confirm with counsel.
+  - id: mgmt:rag/startup-expenses-estimate
+    title: "Durion startup expenses (draft planning estimate)"
+    kind: other
+    path: ../../../governance/durion-startup-expenses.md
+    area: strategy-and-governance
+    owner: TBD
+    licence: Internal Durion document
+    reviewed: 2026-12-06
+    notes: >-
+      Draft planning placeholders: one-time formation and launch costs and six months of
+      operating overhead, before payroll and product engineering. Not a budget.
   - id: mgmt:rag/research-note-employment-eligibility
     title: "Research note: employment eligibility verification (US federal, Canada federal)"
     kind: research-note
