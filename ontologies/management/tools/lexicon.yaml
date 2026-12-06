@@ -873,6 +873,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/commitment-match
+  terms:
+    en:
+    - Commitment match
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/committed-investor
   terms:
     en:
@@ -1567,6 +1576,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/drafted-service-performance-review
+  terms:
+    en:
+    - Drafted service performance review
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/drift
   terms:
     en:
@@ -2199,6 +2217,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/improvements-agreed-at-the-previous-review
+  terms:
+    en:
+    - Improvements agreed at the previous review
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/incident-facts
   terms:
     en:
@@ -2361,6 +2388,24 @@ entries:
   terms:
     en:
     - Joiner signal
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/key-person-dependency-finding
+  terms:
+    en:
+    - Key-person dependency finding
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/key-person-dependency-management-team
+  terms:
+    en:
+    - Key-person dependency (Management Team)
   capabilities: []
   rules: []
   operations: []
@@ -4116,6 +4161,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/service-performance-review-result
+  terms:
+    en:
+    - Service performance review result
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/service-standard
   terms:
     en:
@@ -4726,6 +4780,15 @@ entries:
   terms:
     en:
     - Uncovered subdomain
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/unmatched-work
+  terms:
+    en:
+    - Unmatched work
   capabilities: []
   rules: []
   operations: []

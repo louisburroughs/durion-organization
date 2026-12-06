@@ -1715,6 +1715,28 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/bss-membership-coordinator
+- id: bss:access/own-process-change-consensus-view
+  label: Preparing the team's consensus on a process change
+  description: See the figures behind a proposed process change and the changes already adopted, to convene the team's consensus decision on it.
+  described: true
+  permissions:
+  - bss:permission/team-process-improvement/read-process-measures
+  - bss:permission/team-process-improvement/list-process-changes
+  basis: contributes
+  roles:
+  - bss:role/bss-consensus-steward
+- id: bss:access/own-process-improvement-work
+  label: Improving the team's own processes
+  description: Read the figures on the team's processes, propose changes to the team, record the changes it adopts and carried out, and list them for sharing.
+  described: true
+  permissions:
+  - bss:permission/team-process-improvement/read-process-measures
+  - bss:permission/team-process-improvement/propose-process-change
+  - bss:permission/team-process-improvement/record-process-change
+  - bss:permission/team-process-improvement/list-process-changes
+  basis: owned_by
+  roles:
+  - bss:role/bss-work-coordinator
 - id: bss:access/own-profit-share-allocation-keeping
   label: Preparing and keeping the team's profit-share allocation
   description: Preparing the proposal for dividing the Business Support Team's profit share among its members, putting it to the team, and keeping the allocation the team agreed.
@@ -3129,18 +3151,6 @@ access_capabilities:
   - bss:role/bss-work-coordinator
   - bss:role/bss-budget-steward
   - bss:role/bss-tmlu-record-keeper
-- id: bss:access/team-process-improvement
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - bss:permission/team-process-improvement/read-process-measures
-  - bss:permission/team-process-improvement/propose-process-change
-  - bss:permission/team-process-improvement/record-process-change
-  - bss:permission/team-process-improvement/list-process-changes
-  basis: owned_by
-  roles:
-  - bss:role/bss-work-coordinator
 - id: bss:access/team-purchase-of-partner-service
   label: Ask for engagement help as the team's buyer
   description: 'As the role that places the team''s order for the partner''s service: ask for help engaging the chosen partner.'

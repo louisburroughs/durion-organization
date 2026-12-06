@@ -29284,3 +29284,9 @@ edges:
   - from: pt:subdomain/product-engineering
     to: tech:contract/reference-architectures-patterns-to-product-engineering-reference-architectures
     type: documented_by
+  - from: pt:capability/rule-correctness-review
+    to: tech:capability/rule-correctness-review-method
+    type: requires
+    props:
+      basis: "pt:catalog/contract/rule-correctness-review precondition 4; tech:catalog/contract/rule-correctness-review-method guarantee 1; Product Team domain map, Decisions from review"
+      note: "The review's precondition 4 ('The Technical Team's method for checking that a rule is right is available') holds only because the method capability set and offered a version (its guarantee 1)."

@@ -964,8 +964,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Propose which of the Management Team's planned work goes to which member, and report work no member's commitments cover; nothing binds until confirmed and approved.
+  described: true
 - id: mgmt:permission/commitment-matching/approve-commitment-match
   capability: mgmt:capability/commitment-matching
   kind: command
@@ -974,8 +974,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a match of planned work to a Management Team member who has confirmed taking it on, so that it stands in the team's plan.
+  described: true
 - id: mgmt:permission/commitment-matching/read-commitment-match
   capability: mgmt:capability/commitment-matching
   kind: query
@@ -984,8 +984,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which of the Management Team's planned work is matched to which member, and which work is unmatched.
+  described: true
 - id: mgmt:permission/company-benchmarking/read-benchmark-comparison
   capability: mgmt:capability/company-benchmarking
   kind: query
@@ -3544,8 +3544,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See, from the team's records, where the Management Team's work rests on a single member's knowledge, access or relationships; this shows which member each dependency rests on.
+  described: true
 - id: mgmt:permission/key-person-dependency-management/record-key-person-dependency
   capability: mgmt:capability/key-person-dependency-management
   kind: command
@@ -3554,8 +3554,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the Management Team's key-person dependency findings, which name the member each rests on, in the team's own records.
+  described: true
 - id: mgmt:permission/key-person-dependency-management/hand-over-dependency
   capability: mgmt:capability/key-person-dependency-management
   kind: command
@@ -3564,8 +3564,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Pass a recorded dependency, by responsibility and without naming a person, to deputy cover, to reallocation or to Membership & hiring.
+  described: true
 - id: mgmt:permission/key-person-dependency-management/issue-continuity-input
   capability: mgmt:capability/key-person-dependency-management
   kind: command
@@ -3574,8 +3574,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Give the corporate continuity plan which of the Management Team's responsibilities depend on a single member, by responsibility only.
+  described: true
 - id: mgmt:permission/lawsuit-and-claim-intake/propose-claim-record
   capability: mgmt:capability/lawsuit-and-claim-intake
   kind: command
@@ -5484,8 +5484,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft, with AI help, a proposed allocation of the Management Team's responsibilities among its members; the proposal binds nobody.
+  described: true
 - id: mgmt:permission/responsibility-allocation/record-allocation
   capability: mgmt:capability/responsibility-allocation
   kind: command
@@ -5494,8 +5494,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record which Management Team member holds which responsibility, once the member has accepted it and the team has reached consensus, or record that no member takes a responsibility on.
+  described: true
 - id: mgmt:permission/responsibility-allocation/read-allocation
   capability: mgmt:capability/responsibility-allocation
   kind: query
@@ -5504,8 +5504,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which Management Team member currently holds which of the team's responsibilities.
+  described: true
 - id: mgmt:permission/responsibility-coverage-review/propose-coverage-findings
   capability: mgmt:capability/responsibility-coverage-review
   kind: command
@@ -5904,8 +5904,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Compare a shared service's reported performance and usage for a period with its agreement and published service levels; it changes nothing.
+  described: true
 - id: mgmt:permission/service-performance-review/propose-review
   capability: mgmt:capability/service-performance-review
   kind: command
@@ -5914,8 +5914,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft a review of a shared service's performance for the Shared services agreement owner to judge; a draft is never the result.
+  described: true
 - id: mgmt:permission/service-performance-review/approve-review
   capability: mgmt:capability/service-performance-review
   kind: command
@@ -5924,8 +5924,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Approve a drafted service performance review so that it becomes the review result for the service and period.
+  described: true
 - id: mgmt:permission/service-performance-review/decline-review
   capability: mgmt:capability/service-performance-review
   kind: command
@@ -5934,8 +5934,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Decline a drafted service performance review so that no result is recorded for it.
+  described: true
 - id: mgmt:permission/service-performance-review/read-review-result
   capability: mgmt:capability/service-performance-review
   kind: query
@@ -5944,8 +5944,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the approved performance review result for a shared service and period.
+  described: true
 - id: mgmt:permission/service-standards-alignment/check-agreement-against-standards
   capability: mgmt:capability/service-standards-alignment
   kind: query

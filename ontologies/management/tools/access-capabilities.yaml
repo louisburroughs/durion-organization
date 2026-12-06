@@ -602,17 +602,6 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/people-and-pay-framework-steward
-- id: mgmt:access/commitment-matching
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/commitment-matching/propose-commitment-match
-  - mgmt:permission/commitment-matching/approve-commitment-match
-  - mgmt:permission/commitment-matching/read-commitment-match
-  basis: owned_by
-  roles:
-  - mgmt:role/management-work-coordinator
 - id: mgmt:access/company-benchmarking
   label: Benchmark the corporation against other companies
   description: Compile, approve or return a comparison of the corporation with other companies, and read the approved one.
@@ -2248,18 +2237,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/financial-controller
-- id: mgmt:access/key-person-dependency-management
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/key-person-dependency-management/check-key-person-dependency
-  - mgmt:permission/key-person-dependency-management/record-key-person-dependency
-  - mgmt:permission/key-person-dependency-management/hand-over-dependency
-  - mgmt:permission/key-person-dependency-management/issue-continuity-input
-  basis: owned_by
-  roles:
-  - mgmt:role/management-responsibilities-steward
 - id: mgmt:access/leave-administration
   label: Administer leave
   description: Record employees' leave and long absences, work out entitlement from the published rules, and read the leave record.
@@ -2355,6 +2332,26 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/management-budget-steward
+- id: mgmt:access/management-commitment-match-reading
+  label: See how the Management Team's work is matched
+  description: See which planned work is matched to which member, as the source of members' responsibilities and commitments.
+  described: true
+  permissions:
+  - mgmt:permission/commitment-matching/read-commitment-match
+  basis: contributes
+  roles:
+  - mgmt:role/management-responsibilities-steward
+- id: mgmt:access/management-commitment-matching
+  label: Match the Management Team's work to members
+  description: Propose, approve and follow the matching of the team's planned work to the members who confirm taking it on.
+  described: true
+  permissions:
+  - mgmt:permission/commitment-matching/propose-commitment-match
+  - mgmt:permission/commitment-matching/approve-commitment-match
+  - mgmt:permission/commitment-matching/read-commitment-match
+  basis: owned_by
+  roles:
+  - mgmt:role/management-work-coordinator
 - id: mgmt:access/management-decision-record-keeping
   label: Keeping the Management Team's decision record
   description: Drafting the record of each decision the team reaches by consensus, having the members confirm it, reading it, and disposing of it under the retention schedule and any legal hold.
@@ -2379,6 +2376,18 @@ access_capabilities:
   - mgmt:role/management-membership-steward
   - mgmt:role/management-responsibilities-steward
   - mgmt:role/management-budget-steward
+- id: mgmt:access/management-key-person-dependency
+  label: Managing the Management Team's key-person dependency
+  description: Find where the team's own work rests on one member, keep those findings in the team's records, pass each to the capability that can reduce it, and give the continuity plan the team's input on critical people.
+  described: true
+  permissions:
+  - mgmt:permission/key-person-dependency-management/check-key-person-dependency
+  - mgmt:permission/key-person-dependency-management/record-key-person-dependency
+  - mgmt:permission/key-person-dependency-management/hand-over-dependency
+  - mgmt:permission/key-person-dependency-management/issue-continuity-input
+  basis: owned_by
+  roles:
+  - mgmt:role/management-responsibilities-steward
 - id: mgmt:access/management-profit-share-board-record
   label: Recording the board's decision on the Management Team's profit share
   description: See where the allocation stands and record whether the board approved it. The role is named in the journey's board-approval stage; the graph has no contributing edge from it to this capability.
@@ -2421,6 +2430,28 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/management-budget-steward
+- id: mgmt:access/management-responsibility-allocation
+  label: Allocate the Management Team's responsibilities
+  description: Propose, record and look up who in the Management Team holds which responsibility, after a departure, an absence, a coverage finding or a new member's arrival.
+  described: true
+  permissions:
+  - mgmt:permission/responsibility-allocation/propose-allocation
+  - mgmt:permission/responsibility-allocation/record-allocation
+  - mgmt:permission/responsibility-allocation/read-allocation
+  basis: owned_by
+  roles:
+  - mgmt:role/management-responsibilities-steward
+- id: mgmt:access/management-responsibility-allocation-reading
+  label: Look up who holds which Management Team responsibility
+  description: See the current allocation of responsibilities to facilitate the team's consensus on it, to plan and match work, or to take in a gap.
+  described: true
+  permissions:
+  - mgmt:permission/responsibility-allocation/read-allocation
+  basis: contributes
+  roles:
+  - mgmt:role/management-consensus-facilitator
+  - mgmt:role/management-work-coordinator
+  - mgmt:role/management-membership-steward
 - id: mgmt:access/management-responsibility-coverage-drafting
   label: Supplying load evidence to a coverage review
   description: Having a draft of the coverage findings made with the work plan's evidence of members' load; confirming stays with the responsibilities steward.
@@ -3397,17 +3428,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/investor-relations-officer
-- id: mgmt:access/responsibility-allocation
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/responsibility-allocation/propose-allocation
-  - mgmt:permission/responsibility-allocation/record-allocation
-  - mgmt:permission/responsibility-allocation/read-allocation
-  basis: owned_by
-  roles:
-  - mgmt:role/management-responsibilities-steward
 - id: mgmt:access/revenue-concentration-monitoring
   label: Monitor revenue concentration
   description: Set the concentration thresholds, have the concentration measured and read the exposure.
@@ -3590,10 +3610,10 @@ access_capabilities:
   - bss:role/service-catalog-owner
   - bss:role/service-request-coordinator
   - bss:role/service-demand-analyst
-- id: mgmt:access/service-performance-review
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/service-performance-reviewing
+  label: Reviewing shared-service performance
+  description: Compare a shared service's reported measures with its agreement, draft the review, approve or decline it, and read the approved result to agree and follow up improvements.
+  described: true
   permissions:
   - mgmt:permission/service-performance-review/check-performance-against-agreement
   - mgmt:permission/service-performance-review/propose-review

@@ -13888,6 +13888,55 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["mgmt:catalog/contract/service-performance-review"]
+  - id: mgmt:term/commitment-match
+    type: Concept
+    label: "Commitment match"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/unmatched-work
+    type: Concept
+    label: "Unmatched work"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/drafted-service-performance-review
+    type: Concept
+    label: "Drafted service performance review"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/service-performance-review-result
+    type: Concept
+    label: "Service performance review result"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/improvements-agreed-at-the-previous-review
+    type: Concept
+    label: "Improvements agreed at the previous review"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/key-person-dependency-management-team
+    type: Concept
+    label: "Key-person dependency (Management Team)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/key-person-dependency-finding
+    type: Concept
+    label: "Key-person dependency finding"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -35378,3 +35427,75 @@ edges:
   - from: mgmt:capability/service-performance-review
     to: mgmt:contract/service-performance-review
     type: documented_by
+  - from: mgmt:capability/member-departure-handover
+    to: mgmt:capability/responsibility-allocation
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (mgmt-member-departure-handover); mgmt:catalog/contract/member-departure-handover output 2"
+      note: "Stage 3 before stage 4; the handover passes who is to hold each responsibility to Responsibility allocation. Not requires: which of the two decides is open (mgmt.undecided.handover-and-allocation-division)."
+  - from: mgmt:capability/responsibility-allocation
+    to: mgmt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/responsibility-allocation precondition 3; graph mode reason; journey stage 4"
+      note: "An allocation stands only on the team's consensus (precondition 3)."
+  - from: mgmt:capability/commitment-matching
+    to: mgmt:capability/team-work-planning
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/commitment-matching precondition 1; mgmt:catalog/contract/team-work-planning outputs"
+      note: "There is planned work to match only because Team work planning drafted, revised or approved it (precondition 1)."
+  - from: mgmt:capability/commitment-matching
+    to: mgmt:capability/responsibility-allocation
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/commitment-matching precondition 2; graph relation 'source of members' responsibilities and commitments'"
+      note: "Work is matched against the allocation of responsibilities that Responsibility allocation records (precondition 2); stage 4 before stage 5."
+  - from: mgmt:capability/service-performance-review
+    to: bss:capability/team-process-improvement
+    type: precedes
+    props:
+      basis: "mgmt:journey/service-performance-review stages 3 and 4; bss:catalog/contract/team-process-improvement precondition 1"
+      note: "Stage 3 before stage 4; the review result is one starting point for a proposal, not the only one, so not requires."
+  - from: mgmt:capability/service-performance-review
+    to: bss:capability/service-level-performance-reporting
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/service-performance-review"
+      note: "Precondition 2 (a service level performance report issued for the service and period) holds only because that capability issued it."
+  - from: mgmt:capability/service-performance-review
+    to: mgmt:capability/service-agreement-management
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/service-performance-review; mgmt:catalog/contract/service-agreement-management guarantee 4"
+      note: "Precondition 1 (an agreement in force) holds only because Service agreement management produced it."
+  - from: mgmt:capability/service-performance-review
+    to: bss:capability/team-work-planning
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Reviewing shared-service performance)"
+      note: "Stage 3 then stage 4 (journey order only)."
+  - from: mgmt:capability/service-performance-review
+    to: bss:capability/demand-and-capacity-planning
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Reviewing shared-service performance)"
+      note: "Stage 3 then stage 4 (journey order only)."
+  - from: mgmt:capability/service-performance-review
+    to: tech:capability/team-process-improvement
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Reviewing shared-service performance)"
+      note: "Stage 3 then stage 4 (journey order only)."
+  - from: mgmt:capability/backup-and-recovery-requirements-approval
+    to: tech:capability/backup-and-recovery-practice
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Assuring backup and recovery, stages 2 and 3); tech:catalog/contract/backup-and-recovery-practice precondition 3"
+      note: "Stage 2 before stage 3; a practice is offered as meeting only approved requirements, but they reach teams through Standards publication and versioning, outside this journey, and no row carries them to Reliability & observability practices, so not requires."
+  - from: mgmt:capability/key-person-dependency-management
+    to: mgmt:capability/corporate-continuity-planning
+    type: precedes
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/key-person-dependency-management.md (Related capabilities); mgmt:catalog/contract/corporate-continuity-planning Inputs; journey map, Keeping the corporate continuity plan ready"
+      note: "Inputs on critical people are gathered at stage 1 and the plan is prepared or revised at stage 3; the continuity contract lists the Management Team's own key-person dependency as an input. Mere order: no context-map row carries it and whether it names members is undecided."

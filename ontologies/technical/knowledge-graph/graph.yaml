@@ -10090,6 +10090,195 @@ nodes:
       kind: contract
       contract_kind: cross-domain
     sources: ["tech:catalog/contract/reference-architectures-patterns-to-product-engineering-reference-architectures"]
+  - id: tech:term/retired-sandbox
+    type: Concept
+    label: "Retired sandbox"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/kept-sandbox
+    type: Concept
+    label: "Kept sandbox"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/record-of-upkeep
+    type: Concept
+    label: "Record of upkeep"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/limits-of-unattended-upkeep
+    type: Concept
+    label: "Limits of unattended upkeep"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/notice-that-a-sandbox-is-no-longer-needed
+    type: Concept
+    label: "Notice that a sandbox is no longer needed"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/reference-architecture
+    type: Concept
+    label: "Reference architecture"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/published-reference-architecture
+    type: Concept
+    label: "Published reference architecture"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/process-change-technical-team
+    type: Concept
+    label: "Process change (Technical Team)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/process-measure
+    type: Concept
+    label: "Process measure"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/service-performance-review-finding
+    type: Concept
+    label: "Service performance review finding"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/budget-position-technical-team
+    type: Concept
+    label: "Budget position (Technical Team)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/variance-of-the-technical-team-s-spending
+    type: Concept
+    label: "Variance (of the Technical Team's spending)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/proposed-adjustment-of-plans
+    type: Concept
+    label: "Proposed adjustment of plans"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/generator-in-another-language
+    type: Concept
+    label: "Generator in another language"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/reference-generator-version
+    type: Concept
+    label: "Reference generator version"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/reference-inputs
+    type: Concept
+    label: "Reference inputs"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/equivalence-finding
+    type: Concept
+    label: "Equivalence finding"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/difference-report
+    type: Concept
+    label: "Difference report"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/reliability-practice
+    type: Concept
+    label: "Reliability practice"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/backup-and-recovery-practice
+    type: Concept
+    label: "Backup and recovery practice"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/recovery-demonstration
+    type: Concept
+    label: "Recovery demonstration"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/suspected-generator-fault
+    type: Concept
+    label: "Suspected generator fault"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/generator-fault-warning
+    type: Concept
+    label: "Generator fault warning"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/permission-mapping
+    type: Concept
+    label: "Permission mapping"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/adopter-fault-warning
+    type: Concept
+    label: "Adopter fault warning"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/confirmed-fault-in-a-packaged-innovation
+    type: Concept
+    label: "Confirmed fault (in a packaged innovation)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/rule-correctness-review-method
+    type: Concept
+    label: "Rule correctness review method"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -24230,3 +24419,257 @@ edges:
   - from: tech:subdomain/reference-architectures-patterns
     to: tech:contract/reference-architectures-patterns-to-product-engineering-reference-architectures
     type: documented_by
+  - from: tech:capability/recommendation-and-adoption-register
+    to: tech:capability/sandbox-upkeep
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/sandbox-upkeep.md (Related capabilities); tech:journey/agent-tooling-retirement"
+      note: "Order only: the tooling is withdrawn from the register at stage 3, its sandboxes retired at stage 5. Not requires: the register's contract has no guarantee recording a withdrawal, and how the notice arrives is open."
+  - from: tech:capability/technology-transfer-support
+    to: tech:capability/sandbox-upkeep
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/sandbox-upkeep.md (Related capabilities); tech:journey/agent-tooling-retirement"
+      note: "Order only: migration help is stage 4, retirement of sandboxes stage 5; no source says retirement waits for the help to end."
+  - from: tech:capability/adoption-support
+    to: tech:capability/sandbox-upkeep
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/sandbox-upkeep.md (Related capabilities); tech:journey/agent-tooling-retirement"
+      note: "Order only, as for technology transfer support."
+  - from: tech:capability/sandbox-upkeep
+    to: bss:capability/retention-schedule-management
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/sandbox-upkeep.md (Related capabilities); bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything"
+      note: "Both at stage 5, 'Retirement of sandboxes and records'. Not requires: no period is published for sandbox records and no context-map row carries the schedule to the Technical Team."
+  - from: tech:capability/architecture-demonstration
+    to: tech:capability/observability-pattern-design
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/observability-pattern-design.md, Related capabilities"
+      note: "Order only: stage 2 before stage 3; whether a confirmed demonstration is needed first is open."
+  - from: tech:capability/observability-pattern-adoption
+    to: tech:capability/observability-pattern-design
+    type: requires
+    props:
+      basis: "tech:catalog/contract/observability-pattern-adoption precondition 1; tech:catalog/contract/observability-pattern-design guarantee 1"
+      note: "Adoption's precondition 1 (an observability pattern has been made available) holds only because Observability pattern design made it available; that contract names this capability."
+  - from: tech:capability/reference-architecture-publication
+    to: tech:capability/observability-pattern-design
+    type: requires
+    props:
+      basis: "tech:catalog/contract/reference-architecture-publication precondition 2; journey outcome; context-map row 'observability patterns'"
+      note: "Publication's precondition 2 (an approved observability pattern) is made true by Observability pattern design."
+  - from: tech:capability/reference-architecture-publication
+    to: tech:capability/architecture-demonstration
+    type: requires
+    props:
+      basis: "tech:catalog/contract/reference-architecture-publication precondition 3; journey outcome 'published, demonstrated'"
+      note: "Publication's precondition 3 (a confirmed demonstration) is made true by Architecture demonstration, guarantee 3."
+  - from: tech:capability/reference-architecture-publication
+    to: pt:capability/architecture-and-framework-selection
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/architecture-and-framework-selection Inputs"
+      note: "Order only: stage 4 before stage 5; that contract takes reference architectures 'when they exist'."
+  - from: tech:capability/reference-architecture-publication
+    to: tech:capability/recommendation-and-adoption-register
+    type: precedes
+    props:
+      basis: "tech:catalog/contract/recommendation-and-adoption-register error tech.undecided.what-counts-as-a-recommendation"
+      note: "Order only: stage 4 before stage 5; not triggers, because whether a reference architecture is a recommendation is undecided."
+  - from: tech:contract/reference-architectures-patterns-to-reliability-observability-practices-observability-patterns
+    to: tech:term/observability-pattern
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/reference-architectures-patterns-to-reliability-observability-practices-observability-patterns
+    to: tech:term/reference-architecture
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/reference-architectures-patterns-to-reliability-observability-practices-observability-patterns
+    to: tech:term/observability-practice
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/reference-architectures-patterns-to-product-engineering-reference-architectures
+    to: tech:term/reference-architecture
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/reference-architectures-patterns-to-product-engineering-reference-architectures
+    to: tech:term/observability-pattern
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/reference-architectures-patterns-to-product-engineering-reference-architectures
+    to: tech:term/adoption
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/team-process-improvement
+    to: bss:capability/team-process-improvement
+    type: parallel_with
+    props:
+      basis: "Technical and Management domain maps, Decisions from review 'Who measures and improves the company's own processes'; mgmt:journey/service-performance-review stage 4"
+      note: "Both at stage 4; each team improves its own processes."
+  - from: tech:capability/budget-tracking
+    to: mgmt:capability/team-spend-reporting
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/budget-tracking.md; mgmt:journey/team-spend-and-results-reporting"
+      note: "Precondition 2 (the team's spend for the period has been reported to it) holds only because Payables issued and delivered the spend report (journey stages 1 and 3)."
+  - from: tech:capability/budget-tracking
+    to: mgmt:capability/budget-spend-tracking
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/budget-tracking.md, guarantee 6"
+      note: "Same stage 4; each team tracks its own spend and none waits for another."
+  - from: tech:capability/budget-tracking
+    to: bss:capability/budget-to-actuals-tracking
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/budget-tracking.md, guarantee 6"
+      note: "Same stage 4; each team tracks its own spend and none waits for another."
+  - from: tech:capability/budget-tracking
+    to: pt:capability/budget-tracking-and-variance
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/budget-tracking.md, guarantee 6"
+      note: "Same stage 4; each team tracks its own spend and none waits for another."
+  - from: tech:capability/generator-validation-for-other-languages
+    to: tech:capability/mcp-tool-catalog-generation
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/generator-validation-for-other-languages.md; tech:catalog/contract/mcp-tool-catalog-generation guarantee 3"
+      note: "The reference generator version compared with exists only because MCP tool catalog generation released it (precondition 2); both in stage 3."
+  - from: tech:capability/mcp-specification-tracking
+    to: tech:capability/generator-validation-for-other-languages
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Taking up a change to the MCP specification)"
+      note: "Order only, stage 2 then stage 3; whether the effect assessment names generators in other languages is not recorded."
+  - from: tech:capability/generator-validation-for-other-languages
+    to: tech:capability/component-adoption-support
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Taking up a change to the MCP specification)"
+      note: "Order only, stage 3 then stage 4; whether the notice to adopting teams carries the finding is not recorded."
+  - from: tech:capability/generator-validation-for-other-languages
+    to: tech:capability/recommendation-and-adoption-register
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Taking up a change to the MCP specification)"
+      note: "Order only, stage 3 then stage 4; no context-map row carries a finding to Reusable frameworks & components."
+  - from: tech:capability/reliability-practice-guidance
+    to: tech:capability/incident-practice-guidance
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/reliability-practice-guidance.md (Related capabilities)"
+      note: "Both in stage 4 of tech:journey/incident-practice-learning, same subdomain; neither contract names an input from the other; the runbook line is open."
+  - from: tech:capability/reliability-practice-guidance
+    to: tech:capability/monitoring-tooling-provision
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/monitoring-tooling-provision.md (Inputs); journey-map stage 4"
+      note: "Both in stage 4; Monitoring tooling provision's input 'Alerting needs derived from the service-level targets' has its need Open, so not requires."
+  - from: tech:capability/product-team-innovation-intake
+    to: tech:capability/reliability-practice-guidance
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Improving practice from reliability incidents)"
+      note: "Stage 3 (intake of the lesson) before stage 4 (revision); no row carries the lesson, so not requires."
+  - from: tech:capability/reliability-practice-guidance
+    to: tech:capability/adoption-documentation
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Improving practice from reliability incidents); tech:catalog/contract/adoption-documentation"
+      note: "Stage 4 (revision) before stage 5 (offering of the revision); Adoption documentation's contract names no input from this capability and no row carries it, so not requires."
+  - from: tech:capability/backup-and-recovery-practice
+    to: tech:capability/standards-check-definition
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Assuring backup and recovery, stage 3)"
+      note: "Both in stage 3; neither contract lists an input from the other on a recorded row."
+  - from: tech:capability/backup-and-recovery-practice
+    to: pt:capability/backup-and-restore-operation
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (stages 4 and 5); tech:catalog/contract/backup-and-recovery-practice guarantee 6"
+      note: "Stage 4 before stage 5; a team uses a practice by choice and Backup and restore operation's contract lists no input from this capability, so not requires."
+  - from: tech:capability/generator-fault-notification
+    to: tech:capability/recommendation-and-adoption-register
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/generator-fault-notification.md"
+      note: "Precondition 4: the adopting teams to warn are known only because the register gives them (register guarantee 3); stage 3 before stage 4."
+  - from: tech:capability/generator-fault-notification
+    to: bss:capability/security-incident-response
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Correcting a faulty MCP generator)"
+      note: "Journey order, stage 1 before stage 2, only when the fault has a security effect; not triggers, as no rule or row says when."
+  - from: tech:capability/generator-fault-notification
+    to: bss:capability/vulnerability-tracking
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Correcting a faulty MCP generator)"
+      note: "Journey order, stage 1 before stage 2; same condition."
+  - from: tech:capability/generator-fault-notification
+    to: tech:capability/mcp-tool-catalog-generation
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Correcting a faulty MCP generator)"
+      note: "Journey order, stage 4 before stage 5; whether the corrected release depends on the warning is open."
+  - from: tech:capability/generator-fault-notification
+    to: tech:capability/mcp-catalog-refresh
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Correcting a faulty MCP generator)"
+      note: "Journey order, stage 4 before stage 5."
+  - from: tech:capability/adopter-fault-notification
+    to: tech:capability/recommendation-and-adoption-register
+    type: requires
+    props:
+      basis: "tech:catalog/contract/adopter-fault-notification; tech:journey/adopter-fault-notification stages 3 and 4"
+      note: "Precondition 4 (the adopting teams) holds only because the register gives them (register contract guarantee 3)."
+  - from: tech:capability/cross-context-validation
+    to: tech:capability/adopter-fault-notification
+    type: precedes
+    props:
+      basis: "tech:journey/adopter-fault-notification; tech:catalog/contract/cross-context-validation"
+      note: "Order only: stage 2 (re-testing and confirmation) before stage 4; the validation contract states no guarantee about confirming a fault, so not requires."
+  - from: tech:capability/adopter-fault-notification
+    to: tech:capability/component-maintenance-and-release
+    type: precedes
+    props:
+      basis: "tech:journey/adopter-fault-notification"
+      note: "Order only: stage 4 before stage 5; no source says the warning starts a corrected release."
+  - from: tech:capability/adopter-fault-notification
+    to: tech:capability/component-advisory-and-withdrawal
+    type: precedes
+    props:
+      basis: "tech:journey/adopter-fault-notification"
+      note: "Order only: stage 4 before stage 5; whether both warn adopters is open."
+  - from: tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-method-for-checking-that-a-rule-is-right
+    to: pt:term/rule-correctness-review
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-method-for-checking-that-a-rule-is-right
+    to: pt:term/review-outcome-rule-correctness-review
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-method-for-checking-that-a-rule-is-right
+    to: pt:term/approved-catalog
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-method-for-checking-that-a-rule-is-right
+    to: tech:term/rule-correctness-review-method
+    type: relates_to
+    props:
+      role: "shared-meaning"

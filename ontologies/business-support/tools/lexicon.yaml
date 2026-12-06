@@ -1263,6 +1263,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: bss:term/kaizen-and-gemba-walk
+  terms:
+    en:
+    - Kaizen and gemba walk
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: bss:term/kind-of-record
   terms:
     en:
@@ -2021,6 +2030,15 @@ entries:
   terms:
     en:
     - Privileged access register
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: bss:term/process-change
+  terms:
+    en:
+    - Process change
   capabilities: []
   rules: []
   operations: []

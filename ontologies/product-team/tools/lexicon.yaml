@@ -231,6 +231,7 @@ entries:
   - pt:contract/catalog-stewardship-change-control-to-marketing-accurate-positioning
   - pt:contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog
   - tech:contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods
+  - tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-method-for-checking-that-a-rule-is-right
   - tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling
   related: []
 - key: pt:term/approved-contract
@@ -3201,7 +3202,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-method-for-checking-that-a-rule-is-right
   related: []
 - key: pt:term/review-result
   terms:
@@ -3260,7 +3262,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-method-for-checking-that-a-rule-is-right
   related: []
 - key: pt:term/rule-draft
   terms:

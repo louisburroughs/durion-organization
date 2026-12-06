@@ -10658,6 +10658,20 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["bss:catalog/contract/team-process-improvement"]
+  - id: bss:term/process-change
+    type: Concept
+    label: "Process change"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
+  - id: bss:term/kaizen-and-gemba-walk
+    type: Concept
+    label: "Kaizen and gemba walk"
+    props:
+      status: draft
+      glossary: bss:catalog/glossary
+    sources: ["bss:catalog/glossary"]
 
 edges:
   - from: bss:domain/service-management
@@ -26875,3 +26889,45 @@ edges:
   - from: bss:capability/team-process-improvement
     to: bss:contract/team-process-improvement
     type: documented_by
+  - from: bss:capability/service-level-performance-reporting
+    to: bss:capability/team-process-improvement
+    type: precedes
+    props:
+      basis: "mgmt:journey/service-performance-review; graph edge to Service usage & demand reporting"
+      note: "Stage 1 before stage 4; one source of figures."
+  - from: bss:capability/service-satisfaction-measurement
+    to: bss:capability/team-process-improvement
+    type: precedes
+    props:
+      basis: "mgmt:journey/service-performance-review"
+      note: "Stage 2 before stage 4; one source of figures."
+  - from: bss:capability/team-process-improvement
+    to: bss:capability/team-work-planning
+    type: triggers
+    props:
+      basis: "bss:catalog/contract/team-process-improvement guarantee 1; bss:catalog/capability/team-work-planning, Starts when (a process change; mgmt:journey/service-performance-review stage 4); bss:journey/team-process-improvement stage 3"
+      note: "An adopted process change passes the work to carry it out to Team work planning."
+  - from: bss:capability/team-process-improvement
+    to: tech:capability/team-process-improvement
+    type: parallel_with
+    props:
+      basis: "mgmt:journey/service-performance-review stage 4; four domain maps, Decisions from review"
+      note: "Same stage; each team improves its own processes."
+  - from: bss:capability/team-process-improvement
+    to: mgmt:capability/service-agreement-management
+    type: parallel_with
+    props:
+      basis: "mgmt:journey/service-performance-review stage 4; bss:catalog/contract/team-process-improvement guarantee 3"
+      note: "Same stage; agreement changes are made there, process changes here."
+  - from: bss:capability/team-usage-reporting
+    to: mgmt:capability/service-performance-review
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Reviewing shared-service performance)"
+      note: "Stage 1 then stage 3; the usage reports are an input but reach Shared services management over no row."
+  - from: bss:capability/service-satisfaction-measurement
+    to: mgmt:capability/service-performance-review
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Reviewing shared-service performance)"
+      note: "Stage 2 then stage 3; whether the review needs a satisfaction result is open."

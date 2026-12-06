@@ -14,6 +14,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/adopter-fault-warning
+  terms:
+    en:
+    - Adopter fault warning
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/adopting-team
   terms:
     en:
@@ -33,6 +42,7 @@ entries:
   operations: []
   documents:
   - tech:contract/packaging-dissemination-to-product-engineering-packaged-reusable-assets
+  - tech:contract/reference-architectures-patterns-to-product-engineering-reference-architectures
   related: []
 - key: tech:term/adoption-documentation
   terms:
@@ -357,6 +367,15 @@ entries:
   documents:
   - tech:contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection
   related: []
+- key: tech:term/backup-and-recovery-practice
+  terms:
+    en:
+    - Backup and recovery practice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/billing-sourcing-result
   terms:
     en:
@@ -371,6 +390,15 @@ entries:
   terms:
     en:
     - Binding emergency decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/budget-position-technical-team
+  terms:
+    en:
+    - Budget position (Technical Team)
   capabilities: []
   rules: []
   operations: []
@@ -554,6 +582,15 @@ entries:
   terms:
     en:
     - Confirmed demonstration
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/confirmed-fault-in-a-packaged-innovation
+  terms:
+    en:
+    - Confirmed fault (in a packaged innovation)
   capabilities: []
   rules: []
   operations: []
@@ -811,6 +848,15 @@ entries:
   documents:
   - tech:contract/mentoring-skill-growth-to-technology-research-experiments-learning-through-experiments
   related: []
+- key: tech:term/difference-report
+  terms:
+    en:
+    - Difference report
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/documentation-and-permissions-check-result
   terms:
     en:
@@ -977,6 +1023,15 @@ entries:
   documents:
   - tech:contract/automation-agent-tooling-to-product-engineering-model-change-notice
   related: []
+- key: tech:term/equivalence-finding
+  terms:
+    en:
+    - Equivalence finding
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/escalation-to-the-management-team
   terms:
     en:
@@ -1132,6 +1187,24 @@ entries:
   terms:
     en:
     - Generalized innovation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/generator-fault-warning
+  terms:
+    en:
+    - Generator fault warning
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/generator-in-another-language
+  terms:
+    en:
+    - Generator in another language
   capabilities: []
   rules: []
   operations: []
@@ -1347,6 +1420,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/kept-sandbox
+  terms:
+    en:
+    - Kept sandbox
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/knowledge-format
   terms:
     en:
@@ -1402,6 +1484,15 @@ entries:
   terms:
     en:
     - Licence record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/limits-of-unattended-upkeep
+  terms:
+    en:
+    - Limits of unattended upkeep
   capabilities: []
   rules: []
   operations: []
@@ -1697,6 +1788,15 @@ entries:
   - tech:operation/new-hire-onboarding/hand-over-to-assessment
   documents: []
   related: []
+- key: tech:term/notice-that-a-sandbox-is-no-longer-needed
+  terms:
+    en:
+    - Notice that a sandbox is no longer needed
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/observability-pattern
   terms:
     en:
@@ -1705,6 +1805,8 @@ entries:
   rules: []
   operations: []
   documents:
+  - tech:contract/reference-architectures-patterns-to-product-engineering-reference-architectures
+  - tech:contract/reference-architectures-patterns-to-reliability-observability-practices-observability-patterns
   - tech:contract/reliability-observability-practices-to-sre-observability-practices-tooling
   related: []
 - key: tech:term/observability-practice
@@ -1715,6 +1817,7 @@ entries:
   rules: []
   operations: []
   documents:
+  - tech:contract/reference-architectures-patterns-to-reliability-observability-practices-observability-patterns
   - tech:contract/reliability-observability-practices-to-sre-observability-practices-tooling
   related: []
 - key: tech:term/observation-method-revision
@@ -1889,6 +1992,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/permission-mapping
+  terms:
+    en:
+    - Permission mapping
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/permissions-file
   terms:
     en:
@@ -2033,6 +2145,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/process-change-technical-team
+  terms:
+    en:
+    - Process change (Technical Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/process-measure
+  terms:
+    en:
+    - Process measure
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/product-ontology
   terms:
     en:
@@ -2097,6 +2227,15 @@ entries:
   operations: []
   documents:
   - tech:contract/technical-standards-to-standards-retirement-proposals-and-exception-advice
+  related: []
+- key: tech:term/proposed-adjustment-of-plans
+  terms:
+    en:
+    - Proposed adjustment of plans
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: tech:term/proposed-ai-agent-requirements
   terms:
@@ -2178,6 +2317,15 @@ entries:
   terms:
     en:
     - Published criteria (advancement and transfer)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/published-reference-architecture
+  terms:
+    en:
+    - Published reference architecture
   capabilities: []
   rules: []
   operations: []
@@ -2312,6 +2460,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/record-of-upkeep
+  terms:
+    en:
+    - Record of upkeep
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/recorded-adopter-of-a-shared-model
   terms:
     en:
@@ -2325,6 +2482,44 @@ entries:
   terms:
     en:
     - Recorded commitments
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/recovery-demonstration
+  terms:
+    en:
+    - Recovery demonstration
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/reference-architecture
+  terms:
+    en:
+    - Reference architecture
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/reference-architectures-patterns-to-product-engineering-reference-architectures
+  - tech:contract/reference-architectures-patterns-to-reliability-observability-practices-observability-patterns
+  related: []
+- key: tech:term/reference-generator-version
+  terms:
+    en:
+    - Reference generator version
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/reference-inputs
+  terms:
+    en:
+    - Reference inputs
   capabilities: []
   rules: []
   operations: []
@@ -2411,6 +2606,15 @@ entries:
   operations: []
   documents:
   - tech:contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
+  related: []
+- key: tech:term/reliability-practice
+  terms:
+    en:
+    - Reliability practice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: tech:term/remaining-development-needs
   terms:
@@ -2517,6 +2721,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/retired-sandbox
+  terms:
+    en:
+    - Retired sandbox
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/reusable-component
   terms:
     en:
@@ -2562,6 +2775,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: tech:term/rule-correctness-review-method
+  terms:
+    en:
+    - Rule correctness review method
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-method-for-checking-that-a-rule-is-right
   related: []
 - key: tech:term/rule-proposal
   terms:
@@ -2613,6 +2836,15 @@ entries:
   terms:
     en:
     - Selected member
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/service-performance-review-finding
+  terms:
+    en:
+    - Service performance review finding
   capabilities: []
   rules: []
   operations: []
@@ -2836,6 +3068,15 @@ entries:
   terms:
     en:
     - Suspected fault (in agent tooling)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/suspected-generator-fault
+  terms:
+    en:
+    - Suspected generator fault
   capabilities: []
   rules: []
   operations: []
@@ -3070,6 +3311,15 @@ entries:
   terms:
     en:
     - Validation result
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/variance-of-the-technical-team-s-spending
+  terms:
+    en:
+    - Variance (of the Technical Team's spending)
   capabilities: []
   rules: []
   operations: []
