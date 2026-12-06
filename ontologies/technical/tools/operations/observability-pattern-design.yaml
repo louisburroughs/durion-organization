@@ -1,0 +1,202 @@
+# Tool design for the capability "Observability pattern design". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/observability-pattern-design, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/reference-architecture-lifecycle, stage 3, and the capability contract only.
+# Kept visible: no operation here installs, operates or monitors anything in a product, and no
+# operation makes a pattern binding. Every command waits for the Reference architect BEFORE it
+# takes effect.
+
+id: "tech:tools/operations/observability-pattern-design"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/observability-pattern-design"
+contract: "tech:catalog/contract/observability-pattern-design"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/observability-pattern-design/propose-observability-pattern"
+    purpose: "Draft, with AI, how a team can observe a reference architecture once it is running, and put it to the Reference architect."
+    kind: command
+    when_to_use: >-
+      Use it when a reference architecture is being prepared and needs its observability pattern.
+      The draft is a proposal only.
+    when_not_to_use: >-
+      Do not use it for an architecture that is not recorded. Nothing is made available to
+      Reliability & observability practices until the Reference architect approves it.
+    inputs:
+      - fact: "The reference architecture being prepared"
+        from: "tech:subdomain/reference-architectures-patterns"
+        personal_data: false
+        required: always
+      - fact: "The confirmed demonstration"
+        from: "tech:subdomain/reference-architectures-patterns"
+        personal_data: false
+        required: open
+        note: "Contract open question 4: whether it is needed before a pattern is drafted."
+    outputs:
+      - fact: "A drafted observability pattern, awaiting approval"
+        to: "tech:role/reference-architect"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "tech.not-found.reference-architecture-not-found"
+      - "tech.undecided.observability-pattern-content-not-defined"
+      - "tech.undecided.telemetry-personal-data-handling"
+    permission: "tech:permission/observability-pattern-design/propose-observability-pattern"
+    callers:
+      roles:
+        - "tech:role/reference-architect"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/reference-architect"
+      moment: before_effect
+      what_is_approved: "The drafted pattern, before anything is made available."
+    open: true
+    open_note: "Contract open questions 1, 4 and 5: what a pattern contains, demonstration first, personal data in telemetry."
+
+  - id: "tech:operation/observability-pattern-design/approve-observability-pattern"
+    purpose: "Approve a drafted pattern as workable for a team that runs the architecture, so that it is made available to Reliability & observability practices."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Reference architect role has checked the draft and finds it
+      workable for a team that runs the architecture.
+    when_not_to_use: >-
+      Never called by an AI agent. Approving makes the pattern binding on no team and runs nothing
+      in any product. Not usable while what "workable" is checked against is undecided.
+    inputs:
+      - fact: "A drafted observability pattern, awaiting approval"
+        from: "tech:subdomain/reference-architectures-patterns"
+        personal_data: false
+        required: always
+      - fact: "The Reference architect's decision"
+        from: "tech:role/reference-architect"
+        personal_data: false
+        required: always
+      - fact: "The fit with observability tooling"
+        from: "tech:role/observability-tooling-engineer"
+        personal_data: false
+        required: open
+        note: "Contract open question 3."
+    outputs:
+      - fact: "An observability pattern"
+        to: "tech:subdomain/reliability-observability-practices"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [1, 3, 4]
+    errors:
+      - "tech.not-found.observability-pattern-draft-not-found"
+      - "tech.not-ready.observability-pattern-not-approved"
+      - "tech.undecided.observability-pattern-workability-criteria"
+      - "tech.declined.observability-pattern-is-not-a-requirement"
+      - "tech.declined.observability-is-provided-not-run"
+    permission: "tech:permission/observability-pattern-design/approve-observability-pattern"
+    callers:
+      roles:
+        - "tech:role/reference-architect"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/reference-architect"
+      moment: before_effect
+      what_is_approved: "That the pattern is workable for a team that runs the architecture and may be made available."
+    open: true
+    open_note: "Contract open questions 2 and 3: what workable is checked against, and the Observability tooling engineer's part."
+
+  - id: "tech:operation/observability-pattern-design/decline-observability-pattern"
+    purpose: "Decline a drafted pattern, so that nothing is made available."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Reference architect role does not find the draft workable.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no pattern already made available.
+    inputs:
+      - fact: "A drafted observability pattern, awaiting approval"
+        from: "tech:subdomain/reference-architectures-patterns"
+        personal_data: false
+        required: always
+      - fact: "The Reference architect's decision"
+        from: "tech:role/reference-architect"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That no pattern is made available"
+        to: "tech:role/reference-architect"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2]
+    errors:
+      - "tech.not-found.observability-pattern-draft-not-found"
+      - "tech.declined.observability-pattern-not-accepted"
+    permission: "tech:permission/observability-pattern-design/decline-observability-pattern"
+    callers:
+      roles:
+        - "tech:role/reference-architect"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/reference-architect"
+      moment: before_effect
+      what_is_approved: "That the drafted pattern is not made available."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/observability-pattern-design/read-observability-pattern"
+    purpose: "Read the approved observability pattern of a reference architecture."
+    kind: query
+    when_to_use: >-
+      Use it in Observability pattern adoption, to draft a practice from a pattern, or in Reference
+      architecture publication, to publish an architecture with its pattern.
+    when_not_to_use: >-
+      It changes nothing. It never returns a draft as an approved pattern, and a pattern binds no
+      team.
+    inputs:
+      - fact: "An observability pattern"
+        from: "tech:subdomain/reference-architectures-patterns"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "An observability pattern"
+        to: "tech:subdomain/reliability-observability-practices"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [1, 4]
+    errors:
+      - "tech.not-found.no-observability-pattern-described"
+      - "tech.not-ready.observability-pattern-not-approved"
+    permission: "tech:permission/observability-pattern-design/read-observability-pattern"
+    callers:
+      roles:
+        - "tech:role/reference-architect"
+        - "tech:role/observability-tooling-engineer"
+        - "tech:role/reliability-practice-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "tech:event/observability-pattern-design/observability-pattern-made-available"
+    direction: emits
+    fact: "An observability pattern"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/reference-architectures-patterns-to-reliability-observability-practices-observability-patterns"
+    counterpart: "tech:subdomain/reliability-observability-practices"
+    operation: "tech:operation/observability-pattern-design/approve-observability-pattern"
+
+open_questions:
+  - "No operation revises or withdraws a pattern: revision and retirement are not recorded (contract open question 6)."
+  - "Other journeys use this capability (tech:journey/monitoring-tooling-lifecycle); those uses are outside this design."

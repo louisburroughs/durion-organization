@@ -4,6 +4,19 @@
 id: tech:tools/access-capabilities
 status: draft
 access_capabilities:
+- id: tech:access/adopter-fault-notification
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/adopter-fault-notification/propose-adopter-fault-warning
+  - tech:permission/adopter-fault-notification/approve-adopter-fault-warning
+  - tech:permission/adopter-fault-notification/decline-adopter-fault-warning
+  - tech:permission/adopter-fault-notification/list-innovation-adopters
+  - tech:permission/adopter-fault-notification/read-adopter-fault-warning
+  basis: owned_by
+  roles:
+  - tech:role/innovation-disseminator
 - id: tech:access/adoption-documentation-approval
   label: Approving adoption documentation
   description: Draft, approve or decline documentation of packaged innovations and approved tools, and read what is approved.
@@ -586,6 +599,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/capability-assessor
+- id: tech:access/backup-and-recovery-practice
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/backup-and-recovery-practice/propose-backup-recovery-practice
+  - tech:permission/backup-and-recovery-practice/record-recovery-demonstration
+  - tech:permission/backup-and-recovery-practice/publish-backup-recovery-practice
+  - tech:permission/backup-and-recovery-practice/decline-backup-recovery-practice
+  - tech:permission/backup-and-recovery-practice/list-backup-recovery-practices
+  basis: owned_by
+  roles:
+  - tech:role/reliability-practice-engineer
 - id: tech:access/backup-requirements-drafting-help
   label: Helping draft backup and recovery requirements
   description: Help draft backup and recovery requirements from reference architectures and reliability practice, and follow what was proposed and decided; approve or send nothing.
@@ -639,6 +665,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/sourcing-analyst
+- id: tech:access/budget-tracking
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/budget-tracking/record-spend-against-budget
+  - tech:permission/budget-tracking/read-budget-position
+  - tech:permission/budget-tracking/check-budget-variance
+  - tech:permission/budget-tracking/propose-plan-adjustment
+  basis: owned_by
+  roles:
+  - tech:role/team-budget-steward
 - id: tech:access/build-or-buy-evaluation
   label: Decide whether a component is sourced or built
   description: Compare the options to source and to build a technical component, record the outcome, read it and withdraw it when it no longer stands.
@@ -1282,6 +1320,19 @@ access_capabilities:
   roles:
   - tech:role/membership-coordinator
   - tech:role/talent-pathway-steward
+- id: tech:access/generator-fault-notification
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/generator-fault-notification/propose-generator-fault-warning
+  - tech:permission/generator-fault-notification/approve-generator-fault-warning
+  - tech:permission/generator-fault-notification/decline-generator-fault-warning
+  - tech:permission/generator-fault-notification/list-generator-adopters
+  - tech:permission/generator-fault-notification/read-generator-fault-warning
+  basis: owned_by
+  roles:
+  - tech:role/mcp-generator-maintainer
 - id: tech:access/generator-update-approval
   label: Approving generator updates
   description: Approve or decline the generator updates proposed from MCP specification changes before they go to release.
@@ -1289,6 +1340,20 @@ access_capabilities:
   permissions:
   - tech:permission/mcp-specification-tracking/approve-generator-update
   - tech:permission/mcp-specification-tracking/decline-generator-update
+  basis: owned_by
+  roles:
+  - tech:role/mcp-generator-maintainer
+- id: tech:access/generator-validation-for-other-languages
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/generator-validation-for-other-languages/check-catalog-equivalence
+  - tech:permission/generator-validation-for-other-languages/propose-equivalence-test-suite
+  - tech:permission/generator-validation-for-other-languages/approve-equivalence-test-suite
+  - tech:permission/generator-validation-for-other-languages/approve-difference-finding
+  - tech:permission/generator-validation-for-other-languages/record-equivalence-finding
+  - tech:permission/generator-validation-for-other-languages/read-equivalence-finding
   basis: owned_by
   roles:
   - tech:role/mcp-generator-maintainer
@@ -1958,6 +2023,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/onboarding-guide
+- id: tech:access/observability-pattern-design
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/observability-pattern-design/propose-observability-pattern
+  - tech:permission/observability-pattern-design/approve-observability-pattern
+  - tech:permission/observability-pattern-design/decline-observability-pattern
+  - tech:permission/observability-pattern-design/read-observability-pattern
+  basis: owned_by
+  roles:
+  - tech:role/reference-architect
 - id: tech:access/observability-practice-adoption
   label: Adopting observability practices
   description: 'Turn reference architectures'' observability patterns into practices: draft them, approve or decline them, and see what is offered.'
@@ -2549,6 +2626,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/sourcing-analyst
+- id: tech:access/reference-architecture-publication
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/reference-architecture-publication/propose-reference-architecture
+  - tech:permission/reference-architecture-publication/approve-reference-architecture
+  - tech:permission/reference-architecture-publication/decline-reference-architecture
+  - tech:permission/reference-architecture-publication/list-reference-architectures
+  basis: owned_by
+  roles:
+  - tech:role/reference-architect
 - id: tech:access/registry-catalog-alignment-curation
   label: Aligning the registry with the data catalog
   description: Comparing registry entries with the data catalog, drafting, approving or declining alignments of the registry, and following up the differences left listed.
@@ -2638,6 +2727,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/component-maintainer
+- id: tech:access/reliability-practice-guidance
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/reliability-practice-guidance/propose-reliability-practice
+  - tech:permission/reliability-practice-guidance/publish-reliability-practice
+  - tech:permission/reliability-practice-guidance/decline-reliability-practice
+  - tech:permission/reliability-practice-guidance/list-reliability-practices
+  basis: owned_by
+  roles:
+  - tech:role/reliability-practice-engineer
 - id: tech:access/report-packaged-innovations-and-adoptions
   label: Report packaged innovations and their adoptions
   description: Passing recommended packaged innovations and the teams that adopted them to the one register, and looking up what it shows. The Innovation disseminator is named with the register in journeys, not as a contributing role in the graph.
@@ -2817,6 +2918,18 @@ access_capabilities:
   - pt:role/catalog-steward
   - pt:role/practitioner-researcher
   - pt:role/domain-modeler
+- id: tech:access/rule-correctness-review-method
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/rule-correctness-review-method/propose-method
+  - tech:permission/rule-correctness-review-method/publish-method
+  - tech:permission/rule-correctness-review-method/decline-method
+  - tech:permission/rule-correctness-review-method/read-method
+  basis: owned_by
+  roles:
+  - tech:role/ontology-quality-toolsmith
 - id: tech:access/rule-proposal-method-drafting-help
   label: Help draft the rule-proposal method
   description: Contribute drafts of the rule-proposal method for fit with the ontology lifecycle, and read the approved method.
@@ -2901,6 +3014,18 @@ access_capabilities:
   - tech:permission/sandbox-provisioning/issue-sandbox
   - tech:permission/sandbox-provisioning/record-lab-environment-ready
   - tech:permission/sandbox-provisioning/check-sandbox-ready
+  basis: owned_by
+  roles:
+  - tech:role/sandbox-steward
+- id: tech:access/sandbox-upkeep
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/sandbox-upkeep/issue-sandbox-update
+  - tech:permission/sandbox-upkeep/withdraw-sandbox
+  - tech:permission/sandbox-upkeep/dispose-sandbox-records
+  - tech:permission/sandbox-upkeep/list-upkeep-record
   basis: owned_by
   roles:
   - tech:role/sandbox-steward
@@ -3261,6 +3386,18 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/tmlu-steward
+- id: tech:access/team-process-improvement
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/team-process-improvement/list-process-measurements
+  - tech:permission/team-process-improvement/propose-process-change
+  - tech:permission/team-process-improvement/record-agreed-process-change
+  - tech:permission/team-process-improvement/hand-over-agreed-change-for-sharing
+  basis: owned_by
+  roles:
+  - tech:role/work-coordinator
 - id: tech:access/team-progress-tracking
   label: Tracking the team's progress
   description: Keeping the progress of the Technical Team's work recorded and visible to its members, reviewing its accuracy afterwards, and giving evidence of a member's delivered work to a TMLU review.

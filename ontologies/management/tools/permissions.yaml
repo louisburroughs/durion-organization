@@ -956,6 +956,36 @@ permissions:
   ai_agent: none
   description: Lets the holder, a person and never an AI agent, pass the people affected by a collective measure on for the termination decision and for final pay and benefits; it terminates nobody. Touches personal data.
   described: true
+- id: mgmt:permission/commitment-matching/propose-commitment-match
+  capability: mgmt:capability/commitment-matching
+  kind: command
+  operations:
+  - mgmt:operation/commitment-matching/propose-commitment-match
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/commitment-matching/approve-commitment-match
+  capability: mgmt:capability/commitment-matching
+  kind: command
+  operations:
+  - mgmt:operation/commitment-matching/approve-commitment-match
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/commitment-matching/read-commitment-match
+  capability: mgmt:capability/commitment-matching
+  kind: query
+  operations:
+  - mgmt:operation/commitment-matching/read-commitment-match
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/company-benchmarking/read-benchmark-comparison
   capability: mgmt:capability/company-benchmarking
   kind: query
@@ -3506,6 +3536,46 @@ permissions:
   ai_agent: unattended
   description: May see how far the setup of a new employee has got and what it is waiting for.
   described: true
+- id: mgmt:permission/key-person-dependency-management/check-key-person-dependency
+  capability: mgmt:capability/key-person-dependency-management
+  kind: query
+  operations:
+  - mgmt:operation/key-person-dependency-management/check-key-person-dependency
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/key-person-dependency-management/record-key-person-dependency
+  capability: mgmt:capability/key-person-dependency-management
+  kind: command
+  operations:
+  - mgmt:operation/key-person-dependency-management/record-key-person-dependency
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/key-person-dependency-management/hand-over-dependency
+  capability: mgmt:capability/key-person-dependency-management
+  kind: command
+  operations:
+  - mgmt:operation/key-person-dependency-management/hand-over-dependency
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/key-person-dependency-management/issue-continuity-input
+  capability: mgmt:capability/key-person-dependency-management
+  kind: command
+  operations:
+  - mgmt:operation/key-person-dependency-management/issue-continuity-input
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/lawsuit-and-claim-intake/propose-claim-record
   capability: mgmt:capability/lawsuit-and-claim-intake
   kind: command
@@ -5406,6 +5476,36 @@ permissions:
   ai_agent: unattended
   description: Ask whether a kind of decision is reserved to the Management Team or is the team's own to decide.
   described: true
+- id: mgmt:permission/responsibility-allocation/propose-allocation
+  capability: mgmt:capability/responsibility-allocation
+  kind: command
+  operations:
+  - mgmt:operation/responsibility-allocation/propose-allocation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/responsibility-allocation/record-allocation
+  capability: mgmt:capability/responsibility-allocation
+  kind: command
+  operations:
+  - mgmt:operation/responsibility-allocation/record-allocation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/responsibility-allocation/read-allocation
+  capability: mgmt:capability/responsibility-allocation
+  kind: query
+  operations:
+  - mgmt:operation/responsibility-allocation/read-allocation
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/responsibility-coverage-review/propose-coverage-findings
   capability: mgmt:capability/responsibility-coverage-review
   kind: command
@@ -5796,6 +5896,56 @@ permissions:
   ai_agent: unattended
   description: See the service agreement currently in force for a Business Support service, or that it has been withdrawn.
   described: true
+- id: mgmt:permission/service-performance-review/check-performance-against-agreement
+  capability: mgmt:capability/service-performance-review
+  kind: query
+  operations:
+  - mgmt:operation/service-performance-review/check-performance-against-agreement
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/service-performance-review/propose-review
+  capability: mgmt:capability/service-performance-review
+  kind: command
+  operations:
+  - mgmt:operation/service-performance-review/propose-review
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/service-performance-review/approve-review
+  capability: mgmt:capability/service-performance-review
+  kind: command
+  operations:
+  - mgmt:operation/service-performance-review/approve-review
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/service-performance-review/decline-review
+  capability: mgmt:capability/service-performance-review
+  kind: command
+  operations:
+  - mgmt:operation/service-performance-review/decline-review
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/service-performance-review/read-review-result
+  capability: mgmt:capability/service-performance-review
+  kind: query
+  operations:
+  - mgmt:operation/service-performance-review/read-review-result
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/service-standards-alignment/check-agreement-against-standards
   capability: mgmt:capability/service-standards-alignment
   kind: query

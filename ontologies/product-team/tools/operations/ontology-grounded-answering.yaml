@@ -19,7 +19,8 @@ contract: "pt:catalog/contract/ontology-grounded-answering"
 mode: "ai-autonomous"
 provider: "in-house"
 
-realization: not_decided
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer support desk."
 
 operations:
   - id: "pt:operation/ontology-grounded-answering/check-grounding"

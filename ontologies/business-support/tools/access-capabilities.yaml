@@ -3129,6 +3129,18 @@ access_capabilities:
   - bss:role/bss-work-coordinator
   - bss:role/bss-budget-steward
   - bss:role/bss-tmlu-record-keeper
+- id: bss:access/team-process-improvement
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/team-process-improvement/read-process-measures
+  - bss:permission/team-process-improvement/propose-process-change
+  - bss:permission/team-process-improvement/record-process-change
+  - bss:permission/team-process-improvement/list-process-changes
+  basis: owned_by
+  roles:
+  - bss:role/bss-work-coordinator
 - id: bss:access/team-purchase-of-partner-service
   label: Ask for engagement help as the team's buyer
   description: 'As the role that places the team''s order for the partner''s service: ask for help engaging the chosen partner.'

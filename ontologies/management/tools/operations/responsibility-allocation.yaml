@@ -1,0 +1,164 @@
+# Tool design for the capability "Responsibility allocation" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/responsibility-allocation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here records an allocation a member has not accepted or the team
+# has not agreed by consensus, administers a leave, states a membership need, opens a vacancy
+# or plans work.
+
+id: "mgmt:tools/operations/responsibility-allocation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/responsibility-allocation"
+contract: "mgmt:catalog/contract/responsibility-allocation"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/responsibility-allocation/propose-allocation"
+    purpose: "Propose a balanced allocation of the responsibilities set out for allocation among the Management Team's members."
+    kind: command
+    when_to_use: >-
+      Use it when a departing or absent member's responsibilities have been handed over, a coverage finding is
+      confirmed or a new member is to take first responsibilities, to give the team a starting point.
+      The proposal binds no member.
+    when_not_to_use: >-
+      Do not use it to record an allocation: that needs the member's acceptance and the team's consensus.
+      It never administers a leave, states a membership need, opens a vacancy or plans work.
+      Never used with no person present.
+    inputs:
+      - fact: "Which responsibilities are to be allocated or reallocated"
+        from: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "From the departure handover, a confirmed coverage finding or onboarding."
+      - fact: "Which member holds which responsibility now"
+        from: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "A balanced allocation proposed with AI help"
+        to: "mgmt:role/management-responsibilities-steward"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2, 4, 5]
+    errors:
+      - "mgmt.not-ready.responsibilities-to-allocate-not-set-out"
+      - "mgmt.not-ready.allocation-of-responsibilities-missing"
+      - "mgmt.not-permitted.leave-need-or-plan-outside-allocation"
+      - "mgmt.undecided.allocation-touching-named-authority"
+      - "mgmt.undecided.handing-back-after-long-absence"
+      - "mgmt.undecided.responsibilities-during-open-complaint"
+    permission: "mgmt:permission/responsibility-allocation/propose-allocation"
+    callers:
+      roles:
+        - "mgmt:role/management-responsibilities-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 3, 5 and 6: named authority, the return from a long absence and an open complaint."
+
+  - id: "mgmt:operation/responsibility-allocation/record-allocation"
+    purpose: "Record that a member holds a responsibility, once the member has accepted it and the team has reached consensus."
+    kind: command
+    when_to_use: >-
+      Use it when the member who is to take a responsibility on has accepted it and the team has reached consensus
+      on the allocation; the result is the allocation of responsibilities the team's other capabilities read.
+      Use it also to report a responsibility no member takes on.
+    when_not_to_use: >-
+      Do not use it without the member's acceptance and the team's consensus, or to settle a disagreement by vote.
+      It never administers a leave, states a membership need, opens a vacancy or plans work.
+    inputs:
+      - fact: "Which responsibilities are to be allocated or reallocated"
+        from: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "That the member who is to take a responsibility on has accepted it"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From the member; the graph has no role for a member as such."
+      - fact: "That the team has reached consensus on the allocation"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: "Each member's position stays with the team."
+    outputs:
+      - fact: "Which member holds which responsibility, after the change"
+        to: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+      - fact: "Which responsibility no member has accepted; it names no person"
+        to: "mgmt:role/management-responsibilities-steward"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "mgmt.not-ready.responsibilities-to-allocate-not-set-out"
+      - "mgmt.not-ready.responsibility-not-accepted-by-member"
+      - "mgmt.declined.consensus-not-reached"
+      - "mgmt.declined.vote-or-tie-breaker"
+      - "mgmt.not-permitted.leave-need-or-plan-outside-allocation"
+      - "mgmt.undecided.handover-and-allocation-division"
+      - "mgmt.undecided.no-member-accepts-responsibility"
+      - "mgmt.undecided.allocation-touching-named-authority"
+      - "mgmt.undecided.management-tmlu-not-ratified"
+    permission: "mgmt:permission/responsibility-allocation/record-allocation"
+    callers:
+      roles:
+        - "mgmt:role/management-responsibilities-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 and 4: whether the handover or this capability decides, and what follows when no member accepts."
+
+  - id: "mgmt:operation/responsibility-allocation/read-allocation"
+    purpose: "Read the Management Team's current allocation of responsibilities."
+    kind: query
+    when_to_use: >-
+      Use it to hand over a departing member's responsibilities, to name deputies, to review coverage, or to match
+      planned work to members' commitments.
+    when_not_to_use: >-
+      It changes nothing. A proposed allocation is not returned as the allocation.
+    inputs:
+      - fact: "The allocation asked about"
+        from: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Which member holds which responsibility, after the change"
+        to: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-ready.allocation-of-responsibilities-missing"
+    permission: "mgmt:permission/responsibility-allocation/read-allocation"
+    callers:
+      roles:
+        - "mgmt:role/management-responsibilities-steward"
+        - "mgmt:role/management-consensus-facilitator"
+        - "mgmt:role/management-work-coordinator"
+        - "mgmt:role/management-membership-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: everything the capability takes in and hands on stays inside the Team Management domain, and no context-map row touches Responsibilities & TMLUs."
+  - "The member's acceptance has no caller role: the graph has no role for a member as such."
+  - "Whether the team's consensus on an allocation is also recorded in Team decision recording is open (contract open question 7)."
+  - "The existing codes mgmt.not-ready.allocation-of-responsibilities-missing and mgmt.undecided.management-tmlu-not-ratified are reused with a wider meaning than errors.md gives them."
+  - "The allocation is personal data about members; no review of the personal-data flags by Data Management & Security has been done."

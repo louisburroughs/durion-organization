@@ -1802,6 +1802,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Measurement can be automatic, but the team itself decides and carries out the changes to how it works."
+    sources: ["bss:catalog/capability/team-process-improvement", "bss:catalog/contract/team-process-improvement"]
   - id: bss:capability/cross-team-improvement-sharing
     type: Capability
     label: "Cross-team improvement sharing"
@@ -10642,6 +10643,21 @@ nodes:
       status: draft
       glossary: bss:catalog/glossary
     sources: ["bss:catalog/glossary"]
+  - id: bss:specification/team-process-improvement
+    type: Document
+    label: "Team process improvement (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/team-process-improvement"]
+  - id: bss:contract/team-process-improvement
+    type: Document
+    label: "Team process improvement: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/team-process-improvement"]
 
 edges:
   - from: bss:domain/service-management
@@ -26847,3 +26863,15 @@ edges:
     props:
       basis: "Business Support journey map, Setting and maintaining a security policy, stages 3 and 4"
       note: "Stage 3 (publication of the policy) before stage 4; not requires, as no context-map row carries the policy to Standards."
+  - from: bss:capability/team-process-improvement
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/team-process-improvement
+    to: bss:policy/usage-is-not-a-basis-for-charging
+    type: governed_by
+  - from: bss:capability/team-process-improvement
+    to: bss:specification/team-process-improvement
+    type: documented_by
+  - from: bss:capability/team-process-improvement
+    to: bss:contract/team-process-improvement
+    type: documented_by

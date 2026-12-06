@@ -1,0 +1,124 @@
+---
+id: tech:catalog/capability/backup-and-recovery-practice
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/backup-and-recovery-practice]
+sources:
+  - ontologies/technical/domain-models/domain-map.md (Delivery Practices & Tooling; Reliability & observability practices; purpose, "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decisions "DevOps, CI/CD & reliability" and "Production operations"; Decisions from review "Who approves technical standards?", "Who sets the backup and recovery requirements every product must meet?" and "How far do legal holds and the retention schedule reach?")
+  - ontologies/technical/domain-models/context-map.md (domain coupling "Delivery Practices & Tooling → Product Teams", open host service; Product Teams, "Reliability & observability practices | observability practices & tooling | Out to the team")
+  - ontologies/product-team/domain-models/context-map.md (section 4, "The Technical Team runs nothing for the team"; Technical Team, "SRE | observability practices & tooling | Into the Product Team")
+  - ontologies/product-team/domain-models/journey-map.md (Assuring backup and recovery, stages 3 and 4)
+  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, mode reason, roles and relations; none agreed)
+  - ontologies/product-team/knowledge-graph/graph.yaml (pt:journey/backup-and-recovery-assurance, stage roles)
+  - mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - mgmt:catalog/capability/backup-and-recovery-requirements-approval
+  - tech:catalog/capability/backup-and-recovery-requirements-proposal
+  - tech:catalog/capability/standards-check-definition
+  - pt:catalog/contract/backup-and-restore-operation
+  - pt:catalog/contract/recovery-exercising
+  - tech:catalog/contract/reliability-observability-practices-to-sre-observability-practices-tooling
+---
+
+# Backup and recovery practice
+
+Defines and demonstrates practices and tooling for backing up a product, restoring it and exercising its recovery, so that Product Teams can meet the approved backup and recovery requirements (graph description, meaning unchanged). It offers a practice and its tooling; it backs up, restores and rehearses no product, and what it offers binds no team.
+
+This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
+
+## Where it sits
+
+Subdomain **Reliability & observability practices** (`tech:subdomain/reliability-observability-practices`), in the Technical Team's **Delivery Practices & Tooling** domain. The domain map gives the subdomain "Reliability practices and monitoring tooling that teams operate themselves". The subdomain says where the responsibility sits; it does not act.
+
+The graph relates the capability to three subdomains in other domains:
+
+- **Technical standards** (Technical Team, Architecture & Standards), "proposal of the backup and recovery requirements". No context-map row joins Technical standards and Reliability & observability practices (open question 4; also `tech:catalog/capability/backup-and-recovery-requirements-proposal`, open question 3).
+- **Standards** (Management Team), "approval of the requirements". No context-map row carries the approved requirements to this subdomain (open question 4).
+- **SRE** (Product Team), "backup, restore and recovery exercises for the team's product". The only row from this subdomain to SRE carries "observability practices & tooling"; whether it also carries backup and recovery practice is not recorded (open question 3). The Product Team's Backup and restore operation sits in **DevOps**, where no row from this subdomain ends (open question 3).
+
+The interface to Product Teams is an **open host service**: "Tooling the teams run themselves" (Technical context map, domain coupling).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Reliability practice engineer (`tech:role/reliability-practice-engineer`).
+- **Contributing:** Pipeline tooling engineer (`tech:role/pipeline-tooling-engineer`), "Automation of backup and restore exercises as pipeline jobs".
+- **Named on the journey's stages:** stage 3, Standards proposer (`tech:role/standards-proposer`), Reliability practice engineer and Pipeline tooling engineer; stage 4, Site reliability engineer (`pt:role/site-reliability-engineer`) and Standards steward (`mgmt:role/standards-steward`). The Standards steward has no graph edge to this capability; its part at stage 4 is not recorded (open question 1).
+
+## How it is done
+
+Candidate, from the graph: mode **AI-assisted**, secondary **deterministic**; provider **in-house**. Reason given there: "A person must judge that the practice meets the approved requirements and demonstrate recovery; backup and restore tooling runs as code." *Proposed:* so an AI agent may help draft a practice and its tooling; a person holding the Reliability practice engineer role decides whether it is offered; the tooling, once offered, runs as code in each Product Team's own pipeline, never in the Technical Team's.
+
+## Starts when
+
+- Standards has decided on backup and recovery requirements and a practice and tooling for meeting them are to be defined (`pt:journey/backup-and-recovery-assurance`, stage 3, "Definition of testable checks, practice and tooling", after stage 2, "Decision in Standards").
+- Approved requirements newly apply, or are revised (journey trigger), so an offered practice may need to change.
+
+## Ends when
+
+- A drafted practice and its tooling have been accepted by the Reliability practice engineer and are offered to every Product Team; or the draft has been declined and is offered to no team.
+- At stage 4 ("Intake of the approved requirements and practice by the team"), the team takes up what is offered by its own choice. Taking it up, and backing up, restoring and rehearsing the product, are the Product Team's (`pt:capability/backup-and-restore-operation`, DevOps; `pt:capability/recovery-exercising`, SRE).
+
+## Exceptions
+
+Settled by a recorded decision or a catalog rule:
+
+- **Provided, not run.** The Technical Team runs nothing in production; Product Teams build, deploy and run their own products (Technical domain map, purpose and scope decisions "DevOps, CI/CD & reliability" and "Production operations"; [policy](../policies/tools-development-sandboxes-are-non-production.md), point 1). "The Technical Team runs nothing for the team" (Product Team context map, section 4). So it backs up, restores and rehearses no product, and records no product's recovery result.
+- **Demonstrated only in the Technical Team's own sandboxes.** A recovery is demonstrated in a tools-development sandbox, never in production or in a Product Team's sandbox ([policy](../policies/tools-development-sandboxes-are-non-production.md), points 1 and 2).
+- **Offered, not required; the requirements are Standards'.** "Demonstrate, don't police ... Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map). The requirements are proposed in Technical standards and approved in Standards, and each Product Team meets them (Decisions from review, "Who sets the backup and recovery requirements every product must meet?"; [policy](../../../management/knowledge-catalog/policies/corporate-continuity-plan-sits-in-enterprise-risk.md), point 2). A practice adds no requirement and binds no team.
+- **Not presented as meeting what is not approved.** The practice exists "so that Product Teams can meet the approved backup and recovery requirements" (graph description), and the journey defines it after the decision in Standards (stages 2 and 3). A practice is not offered as meeting requirements Standards has not approved.
+- **Retention and legal holds are not set here.** "Records management & retention sets the rules and whoever holds the record carries them out", for everything Durion holds, including customer data inside a product (Technical domain map, Decisions from review, "How far do legal holds and the retention schedule reach?"; [policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)). A practice sets no retention period and does not override a legal hold.
+- **Not the corporate continuity plan**, which sits in Enterprise risk (same Management policy, point 1).
+- **A drafted practice is not an offered one.** A person decides whether what AI drafts is offered (graph mode and reason; candidate).
+
+Not settled; each is an open question:
+
+- The Standards steward's part at stage 4, and whether publication of the approved requirements belongs in that stage (open question 1).
+- Whether a practice may be offered before any requirements are approved (open question 2).
+- Which context-map rows carry the practice and tooling to SRE and DevOps (open question 3), and the approved requirements and check definitions to this subdomain (open question 4).
+- The line with Standards check definition and with the observability tooling capabilities (open questions 5 and 6).
+- Whether a recovery must be demonstrated before a practice is accepted (open question 7).
+
+## Rules it depends on
+
+- [Tools-development sandboxes are non-production](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft), points 1 and 2.
+- [The corporate continuity plan sits in Enterprise risk](../../../management/knowledge-catalog/policies/corporate-continuity-plan-sits-in-enterprise-risk.md) (Management Team, draft), points 1 and 2.
+- [The retention schedule and legal holds reach everything Durion holds](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support Team, draft).
+- "Demonstrate, don't police" and "Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose). Recorded; no Technical catalog entry.
+- No law is stated. Whether any law or customer contract requires backups or recovery of a given form (US federal and the states involved, which are not listed; Canada) is not in the RAG; a practice offered here states none.
+
+## Used by
+
+| Journey | Stage |
+| --- | --- |
+| `pt:journey/backup-and-recovery-assurance`, Assuring backup and recovery | 3, Definition of testable checks, practice and tooling; 4, Intake of the approved requirements and practice by the team |
+
+The specification and contract are written for this journey. No other journey in the graphs uses the capability.
+
+## Specification
+
+[`../specifications/backup-and-recovery-practice.feature`](../specifications/backup-and-recovery-practice.feature)
+
+## Contract
+
+[`../contracts/backup-and-recovery-practice.md`](../contracts/backup-and-recovery-practice.md) (draft). No cross-domain contract is written: no context-map row is recorded as carrying backup and recovery practice to SRE or DevOps (open question 3). The existing [`reliability-observability-practices-to-sre-observability-practices-tooling.md`](../contracts/reliability-observability-practices-to-sre-observability-practices-tooling.md) carries observability practices only.
+
+## Personal data
+
+None is held here. A practice says how a team backs up and restores its product; it holds no customer, user or member data, and nothing the Technical Team operates holds a product's backups. Backups themselves may hold customer personal data; they stay in the product (`pt:catalog/capability/backup-and-restore-operation`, open question 6). A demonstration in a tools-development sandbox uses no production or customer data on any recorded rule; which data may enter a sandbox is not stated (policy, "Not settled by this rule").
+
+## Open questions
+
+1. **For the steward: stage 4.** The journey names this capability at stage 4, "Intake of the approved requirements and practice by the team", with the Site reliability engineer and the Standards steward. This capability only offers; intake is the team's. The Standards steward has no edge to this capability, and publishing approved requirements sits in `mgmt:capability/standards-publication-and-versioning`, which the journey does not use. Whether stage 4 should use Standards publication and versioning (and a Product Team capability for intake) instead of, or beside, this one would change the stage's capabilities and roles. Needs agreement from `mgmt-shared-operations` and `pt-product-development`.
+2. **For the steward: a practice before any approved requirements.** None are approved yet (Product Team glossary, "Approved backup and recovery requirements": "Their content is not written"). Whether a general backup and recovery practice may be offered before then, or nothing is offered until Standards approves requirements, would change the outcome of the specification's first scenario.
+3. **Route to the Product Team.** The only row from this subdomain carries "observability practices & tooling" to SRE. Whether it carries backup and recovery practice, and how the tooling reaches DevOps, where Backup and restore operation sits, is not recorded. Needs agreement from `pt-product-development`.
+4. **Route in.** No row carries the approved requirements from Standards, or the check definitions from Technical standards, to Reliability & observability practices. Needs agreement from `tech-architecture-standards` and `mgmt-shared-operations`.
+5. **Line with Standards check definition** (`tech:capability/standards-check-definition`, same stage): a check definition states the requirements in testable form; this capability offers a way to meet them. Whether its tooling runs those checks is not recorded.
+6. **Line with the observability tooling capabilities** (`tech.undecided.observability-tooling-split`): whether backup and restore tooling is provided here or in Monitoring tooling provision.
+7. **What is checked before acceptance**, including whether a recovery must be demonstrated in a sandbox first (graph mode reason names both judging and demonstrating, without an order).
+8. **Rehearsals against production.** Whether a team's rehearsal may touch production is open on the Product Team side (`pt.undecided.recovery-rehearsal-against-production`); a practice offered here does not settle it.
+9. **Withdrawing a superseded practice** when requirements are revised is not covered.
+10. **Role question, parked:** who holds the Reliability practice engineer role is for the Management domain map's open questions.

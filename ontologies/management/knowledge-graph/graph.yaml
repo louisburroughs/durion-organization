@@ -1927,6 +1927,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Measures come from reporting by rule and AI can write the review; a role holder judges each result and what follows."
+    sources: ["mgmt:catalog/capability/service-performance-review", "mgmt:catalog/contract/service-performance-review"]
   - id: mgmt:capability/service-standards-alignment
     type: Capability
     label: "Service standards alignment"
@@ -2269,6 +2270,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "AI can propose a balanced allocation, but each member must personally accept the responsibilities and the team must agree."
+    sources: ["mgmt:catalog/capability/responsibility-allocation", "mgmt:catalog/contract/responsibility-allocation"]
   - id: mgmt:capability/member-tmlu-agreement
     type: Capability
     label: "Member TMLU agreement"
@@ -2327,6 +2329,7 @@ nodes:
       mode_reason: "AI can spot single-holder knowledge and access from records; reducing reliance on relationships takes members' own effort."
 
   # Capabilities of Project management
+    sources: ["mgmt:catalog/capability/key-person-dependency-management", "mgmt:catalog/contract/key-person-dependency-management"]
   - id: mgmt:capability/team-work-planning
     type: Capability
     label: "Team work planning"
@@ -2349,6 +2352,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Matching work to recorded commitments is largely mechanical, but each member confirms what they take on."
+    sources: ["mgmt:catalog/capability/commitment-matching", "mgmt:catalog/contract/commitment-matching"]
   - id: mgmt:capability/progress-tracking
     type: Capability
     label: "Progress tracking"
@@ -13824,6 +13828,66 @@ nodes:
       status: draft
       glossary: mgmt:catalog/glossary
     sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:specification/commitment-matching
+    type: Document
+    label: "Commitment matching (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/commitment-matching"]
+  - id: mgmt:specification/key-person-dependency-management
+    type: Document
+    label: "Key-person dependency management (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/key-person-dependency-management"]
+  - id: mgmt:specification/responsibility-allocation
+    type: Document
+    label: "Responsibility allocation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/responsibility-allocation"]
+  - id: mgmt:specification/service-performance-review
+    type: Document
+    label: "Service performance review (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/service-performance-review"]
+  - id: mgmt:contract/commitment-matching
+    type: Document
+    label: "Commitment matching: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/commitment-matching"]
+  - id: mgmt:contract/key-person-dependency-management
+    type: Document
+    label: "Key-person dependency management: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/key-person-dependency-management"]
+  - id: mgmt:contract/responsibility-allocation
+    type: Document
+    label: "Responsibility allocation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/responsibility-allocation"]
+  - id: mgmt:contract/service-performance-review
+    type: Document
+    label: "Service performance review: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/service-performance-review"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -35260,3 +35324,57 @@ edges:
     props:
       basis: "pt:journey/backup-and-recovery-assurance stages 2-3; mgmt:journey/technical-standard-approval stages 2 and 6"
       note: "Testable checks are defined after the decision in Standards."
+  - from: mgmt:capability/commitment-matching
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/commitment-matching
+    to: mgmt:specification/commitment-matching
+    type: documented_by
+  - from: mgmt:capability/key-person-dependency-management
+    to: pt:policy/team-manages-its-own-key-person-dependency
+    type: governed_by
+  - from: mgmt:capability/key-person-dependency-management
+    to: mgmt:policy/corporate-continuity-plan-sits-in-enterprise-risk
+    type: governed_by
+  - from: mgmt:capability/key-person-dependency-management
+    to: mgmt:policy/people-risk-reported-in-aggregate-only
+    type: governed_by
+  - from: mgmt:capability/key-person-dependency-management
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/key-person-dependency-management
+    to: mgmt:specification/key-person-dependency-management
+    type: documented_by
+  - from: mgmt:capability/responsibility-allocation
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/responsibility-allocation
+    to: mgmt:policy/consensus-unless-on-the-executive-decision-list
+    type: governed_by
+  - from: mgmt:capability/responsibility-allocation
+    to: mgmt:policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
+    type: governed_by
+  - from: mgmt:capability/responsibility-allocation
+    to: mgmt:specification/responsibility-allocation
+    type: documented_by
+  - from: mgmt:capability/service-performance-review
+    to: bss:policy/usage-is-not-a-basis-for-charging
+    type: governed_by
+  - from: mgmt:capability/service-performance-review
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: mgmt:capability/service-performance-review
+    to: mgmt:specification/service-performance-review
+    type: documented_by
+  - from: mgmt:capability/commitment-matching
+    to: mgmt:contract/commitment-matching
+    type: documented_by
+  - from: mgmt:capability/key-person-dependency-management
+    to: mgmt:contract/key-person-dependency-management
+    type: documented_by
+  - from: mgmt:capability/responsibility-allocation
+    to: mgmt:contract/responsibility-allocation
+    type: documented_by
+  - from: mgmt:capability/service-performance-review
+    to: mgmt:contract/service-performance-review
+    type: documented_by

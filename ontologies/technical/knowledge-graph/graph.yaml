@@ -301,6 +301,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Adopters come from the register by rule and AI drafts the warning; a role holder approves the advice given."
+    sources: ["tech:catalog/capability/adopter-fault-notification", "tech:catalog/contract/adopter-fault-notification"]
   - id: tech:capability/tooling-needs-gathering
     type: Capability
     label: "Tooling needs gathering"
@@ -395,6 +396,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Non-production environments carry low risk, so AI can update and retire them within set limits; a role reviews afterwards."
+    sources: ["tech:catalog/capability/sandbox-upkeep", "tech:catalog/contract/sandbox-upkeep"]
   - id: tech:capability/non-production-isolation
     type: Capability
     label: "Non-production isolation"
@@ -710,6 +712,7 @@ nodes:
       mode_reason: "Whether a rule is right, not merely consistent, rests on human domain judgement, so the method is designed by a person with AI help."
 
   # Capabilities of Domain agent methods
+    sources: ["tech:catalog/capability/rule-correctness-review-method", "tech:catalog/contract/rule-correctness-review-method"]
   - id: tech:capability/agent-led-domain-research
     type: Capability
     label: "Agent-led domain research"
@@ -779,6 +782,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "Equivalence of two catalogs is a programmable comparison; AI-written test suites and unexplained differences need a role holder's approval."
+    sources: ["tech:catalog/capability/generator-validation-for-other-languages", "tech:catalog/contract/generator-validation-for-other-languages"]
   - id: tech:capability/tool-catalog-refresh-in-pipelines
     type: Capability
     label: "Tool-catalog refresh in pipelines"
@@ -815,6 +819,7 @@ nodes:
       mode_reason: "AI drafts the warning and the fix, but a wrong permission mapping is serious enough that a role holder approves both."
 
   # Capabilities of Automation & agent tooling
+    sources: ["tech:catalog/capability/generator-fault-notification", "tech:catalog/contract/generator-fault-notification"]
   - id: tech:capability/agent-framework-evaluation
     type: Capability
     label: "Agent framework evaluation"
@@ -952,6 +957,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft and assemble the architecture from proven work; a role must vouch that it is proven before teams rely on it."
+    sources: ["tech:catalog/capability/reference-architecture-publication", "tech:catalog/contract/reference-architecture-publication"]
   - id: tech:capability/pattern-catalog-curation
     type: Capability
     label: "Pattern catalog curation"
@@ -973,6 +979,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can derive signals and dashboards from a reference architecture; a role checks they are workable for a team that runs it."
+    sources: ["tech:catalog/capability/observability-pattern-design", "tech:catalog/contract/observability-pattern-design"]
   - id: tech:capability/architecture-demonstration
     type: Capability
     label: "Architecture demonstration"
@@ -1394,6 +1401,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Choosing service-level targets and procedures to recommend, and demonstrating them to teams, needs a person's judgement and credibility; AI drafts."
+    sources: ["tech:catalog/capability/reliability-practice-guidance", "tech:catalog/contract/reliability-practice-guidance"]
   - id: tech:capability/monitoring-tooling-provision
     type: Capability
     label: "Monitoring tooling provision"
@@ -1439,6 +1447,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "A person must judge that the practice meets the approved requirements and demonstrate recovery; backup and restore tooling runs as code."
+    sources: ["tech:catalog/capability/backup-and-recovery-practice", "tech:catalog/contract/backup-and-recovery-practice"]
   - id: tech:capability/capacity-planning-practice
     type: Capability
     label: "Capacity planning practice"
@@ -1917,6 +1926,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Measurement can be automated, but deciding what to change in how members work together is the members' own judgement."
+    sources: ["tech:catalog/capability/team-process-improvement", "tech:catalog/contract/team-process-improvement"]
   - id: tech:capability/cross-team-improvement-sharing
     type: Capability
     label: "Cross-team improvement sharing"
@@ -1951,6 +1961,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "Comparing spending with budget is calculation; only adjusting plans when a variance appears needs members' approval."
+    sources: ["tech:catalog/capability/budget-tracking", "tech:catalog/contract/budget-tracking"]
   - id: tech:capability/profit-share-allocation
     type: Capability
     label: "Profit-share allocation"
@@ -9890,6 +9901,195 @@ nodes:
       status: draft
       glossary: tech:catalog/glossary
     sources: ["tech:catalog/glossary"]
+  - id: tech:specification/adopter-fault-notification
+    type: Document
+    label: "Adopter fault notification (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/adopter-fault-notification"]
+  - id: tech:specification/backup-and-recovery-practice
+    type: Document
+    label: "Backup and recovery practice (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/backup-and-recovery-practice"]
+  - id: tech:specification/budget-tracking
+    type: Document
+    label: "Budget tracking (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/budget-tracking"]
+  - id: tech:specification/generator-fault-notification
+    type: Document
+    label: "Generator fault notification (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/generator-fault-notification"]
+  - id: tech:specification/generator-validation-for-other-languages
+    type: Document
+    label: "Generator validation for other languages (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/generator-validation-for-other-languages"]
+  - id: tech:specification/observability-pattern-design
+    type: Document
+    label: "Observability pattern design (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/observability-pattern-design"]
+  - id: tech:specification/reference-architecture-publication
+    type: Document
+    label: "Reference architecture publication (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/reference-architecture-publication"]
+  - id: tech:specification/reliability-practice-guidance
+    type: Document
+    label: "Reliability practice guidance (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/reliability-practice-guidance"]
+  - id: tech:specification/rule-correctness-review-method
+    type: Document
+    label: "Rule correctness review method (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/rule-correctness-review-method"]
+  - id: tech:specification/sandbox-upkeep
+    type: Document
+    label: "Sandbox upkeep (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/sandbox-upkeep"]
+  - id: tech:specification/team-process-improvement
+    type: Document
+    label: "Team process improvement (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/team-process-improvement"]
+  - id: tech:contract/adopter-fault-notification
+    type: Document
+    label: "Adopter fault notification: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/adopter-fault-notification"]
+  - id: tech:contract/backup-and-recovery-practice
+    type: Document
+    label: "Backup and recovery practice: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/backup-and-recovery-practice"]
+  - id: tech:contract/budget-tracking
+    type: Document
+    label: "Budget tracking: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/budget-tracking"]
+  - id: tech:contract/generator-fault-notification
+    type: Document
+    label: "Generator fault notification: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/generator-fault-notification"]
+  - id: tech:contract/generator-validation-for-other-languages
+    type: Document
+    label: "Generator validation for other languages: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/generator-validation-for-other-languages"]
+  - id: tech:contract/observability-pattern-design
+    type: Document
+    label: "Observability pattern design: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/observability-pattern-design"]
+  - id: tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-method-for-checking-that-a-rule-is-right
+    type: Document
+    label: "Ontology quality & validation tooling to Catalog stewardship & change control, the method for checking that a rule is right: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-method-for-checking-that-a-rule-is-right"]
+  - id: tech:contract/reference-architecture-publication
+    type: Document
+    label: "Reference architecture publication: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/reference-architecture-publication"]
+  - id: tech:contract/reference-architectures-patterns-to-reliability-observability-practices-observability-patterns
+    type: Document
+    label: "Observability patterns: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/reference-architectures-patterns-to-reliability-observability-practices-observability-patterns"]
+  - id: tech:contract/reliability-practice-guidance
+    type: Document
+    label: "Reliability practice guidance: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/reliability-practice-guidance"]
+  - id: tech:contract/rule-correctness-review-method
+    type: Document
+    label: "Rule correctness review method: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/rule-correctness-review-method"]
+  - id: tech:contract/sandbox-upkeep
+    type: Document
+    label: "Sandbox upkeep: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/sandbox-upkeep"]
+  - id: tech:contract/team-process-improvement
+    type: Document
+    label: "Team process improvement: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/team-process-improvement"]
+  - id: tech:contract/reference-architectures-patterns-to-product-engineering-reference-architectures
+    type: Document
+    label: "Reference architectures: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/reference-architectures-patterns-to-product-engineering-reference-architectures"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -23886,3 +24086,147 @@ edges:
     props:
       basis: "pt:catalog/contract/reliability-monitoring Inputs; journey-map stages"
       note: "Stage 3 before stage 5; Reliability monitoring's input 'Observability practices and tooling' has need Open, so not requires."
+  - from: tech:capability/adopter-fault-notification
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/adopter-fault-notification
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/adopter-fault-notification
+    to: bss:policy/security-policies-published-once-for-every-team
+    type: governed_by
+  - from: tech:capability/adopter-fault-notification
+    to: tech:specification/adopter-fault-notification
+    type: documented_by
+  - from: tech:capability/backup-and-recovery-practice
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/backup-and-recovery-practice
+    to: mgmt:policy/corporate-continuity-plan-sits-in-enterprise-risk
+    type: governed_by
+  - from: tech:capability/backup-and-recovery-practice
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/backup-and-recovery-practice
+    to: tech:specification/backup-and-recovery-practice
+    type: documented_by
+  - from: tech:capability/budget-tracking
+    to: mgmt:policy/spend-reported-back-to-each-team
+    type: governed_by
+  - from: tech:capability/budget-tracking
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: tech:capability/budget-tracking
+    to: tech:specification/budget-tracking
+    type: documented_by
+  - from: tech:capability/generator-fault-notification
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/generator-fault-notification
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/generator-fault-notification
+    to: tech:specification/generator-fault-notification
+    type: documented_by
+  - from: tech:capability/generator-validation-for-other-languages
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/generator-validation-for-other-languages
+    to: tech:specification/generator-validation-for-other-languages
+    type: documented_by
+  - from: tech:capability/observability-pattern-design
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/observability-pattern-design
+    to: tech:specification/observability-pattern-design
+    type: documented_by
+  - from: tech:capability/reference-architecture-publication
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/reference-architecture-publication
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/reference-architecture-publication
+    to: tech:specification/reference-architecture-publication
+    type: documented_by
+  - from: tech:capability/reliability-practice-guidance
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/reliability-practice-guidance
+    to: tech:specification/reliability-practice-guidance
+    type: documented_by
+  - from: tech:capability/rule-correctness-review-method
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/rule-correctness-review-method
+    to: pt:policy/domain-agents-propose-stewards-decide
+    type: governed_by
+  - from: tech:capability/rule-correctness-review-method
+    to: pt:policy/evidence-becomes-knowledge-only-through-the-catalog
+    type: governed_by
+  - from: tech:capability/rule-correctness-review-method
+    to: tech:specification/rule-correctness-review-method
+    type: documented_by
+  - from: tech:capability/sandbox-upkeep
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/sandbox-upkeep
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/sandbox-upkeep
+    to: tech:specification/sandbox-upkeep
+    type: documented_by
+  - from: tech:capability/team-process-improvement
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: tech:capability/team-process-improvement
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/team-process-improvement
+    to: tech:specification/team-process-improvement
+    type: documented_by
+  - from: tech:capability/adopter-fault-notification
+    to: tech:contract/adopter-fault-notification
+    type: documented_by
+  - from: tech:capability/backup-and-recovery-practice
+    to: tech:contract/backup-and-recovery-practice
+    type: documented_by
+  - from: tech:capability/budget-tracking
+    to: tech:contract/budget-tracking
+    type: documented_by
+  - from: tech:capability/generator-fault-notification
+    to: tech:contract/generator-fault-notification
+    type: documented_by
+  - from: tech:capability/generator-validation-for-other-languages
+    to: tech:contract/generator-validation-for-other-languages
+    type: documented_by
+  - from: tech:capability/observability-pattern-design
+    to: tech:contract/observability-pattern-design
+    type: documented_by
+  - from: tech:subdomain/ontology-quality-validation-tooling
+    to: tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-method-for-checking-that-a-rule-is-right
+    type: documented_by
+  - from: tech:capability/reference-architecture-publication
+    to: tech:contract/reference-architecture-publication
+    type: documented_by
+  - from: tech:subdomain/reference-architectures-patterns
+    to: tech:contract/reference-architectures-patterns-to-reliability-observability-practices-observability-patterns
+    type: documented_by
+  - from: tech:subdomain/reliability-observability-practices
+    to: tech:contract/reference-architectures-patterns-to-reliability-observability-practices-observability-patterns
+    type: documented_by
+  - from: tech:capability/reliability-practice-guidance
+    to: tech:contract/reliability-practice-guidance
+    type: documented_by
+  - from: tech:capability/rule-correctness-review-method
+    to: tech:contract/rule-correctness-review-method
+    type: documented_by
+  - from: tech:capability/sandbox-upkeep
+    to: tech:contract/sandbox-upkeep
+    type: documented_by
+  - from: tech:capability/team-process-improvement
+    to: tech:contract/team-process-improvement
+    type: documented_by
+  - from: tech:subdomain/reference-architectures-patterns
+    to: tech:contract/reference-architectures-patterns-to-product-engineering-reference-architectures
+    type: documented_by

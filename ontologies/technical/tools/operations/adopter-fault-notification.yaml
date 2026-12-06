@@ -1,0 +1,248 @@
+# Tool design for the capability "Adopter fault notification". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/adopter-fault-notification, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/adopter-fault-notification, stage 4, and the capability contract only.
+# Kept visible: these operations draft, approve or decline a warning to the teams that adopted a
+# faulty packaged innovation, and read who adopted it. No operation corrects or withdraws the
+# component, acts in a product, requires a team to act or handles a vulnerability.
+
+id: "tech:tools/operations/adopter-fault-notification"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/adopter-fault-notification"
+contract: "tech:catalog/contract/adopter-fault-notification"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/adopter-fault-notification/propose-adopter-fault-warning"
+    purpose: "Draft a warning, with guidance on what to do, to the teams that adopted a packaged innovation whose fault has been confirmed, and put it forward for approval."
+    kind: command
+    when_to_use: >-
+      Use it when a fault in a packaged innovation has been re-tested and confirmed by the Innovation
+      generalizer and the register has given the adopting teams. An AI agent may draft the warning.
+      Nothing reaches a team until the Innovation disseminator approves it.
+    when_not_to_use: >-
+      Never for a shared component, recommended agent tooling, a shared semantic model or a product's own
+      component. It corrects or withdraws nothing, and it never states a duty to act.
+    inputs:
+      - fact: "The faulty packaged innovation"
+        from: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+        required: always
+      - fact: "The reported or found fault"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "An adopting team's report comes on no context-map row; the Technical Team may find the fault itself (contract open question 5)."
+      - fact: "The confirmation of the fault"
+        from: "tech:subdomain/generalization-validation"
+        personal_data: false
+        required: always
+      - fact: "The adopting teams"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: always
+        note: "No context-map row from Reusable frameworks & components (contract open question 5)."
+    outputs:
+      - fact: "The drafted warning, awaiting approval"
+        to: "tech:role/innovation-disseminator"
+        personal_data: false
+    preconditions: [1, 2, 3, 4]
+    guarantees: [3, 4]
+    errors:
+      - "tech.declined.fault-warning-only-for-packaged-innovations"
+      - "tech.not-found.packaged-innovation-not-found"
+      - "tech.not-ready.innovation-fault-not-stated"
+      - "tech.not-ready.innovation-fault-not-confirmed"
+      - "tech.undecided.adopter-action-on-fault-warning"
+      - "tech.undecided.adopter-fault-warning-and-component-advisory-overlap"
+      - "tech.declined.outside-adopter-fault-notification"
+      - "tech.declined.vulnerability-handling-sits-in-security-operations"
+    permission: "tech:permission/adopter-fault-notification/propose-adopter-fault-warning"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+        - "tech:role/innovation-generalizer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/innovation-disseminator"
+      moment: before_effect
+      what_is_approved: "That the drafted warning and its guidance may go to the adopting teams."
+    open: true
+    open_note: "Contract open questions 1, 2, 5 and 6: overlap with Component advisory and withdrawal, scope beyond packaged innovations, the route of a fault report, and what the guidance says."
+
+  - id: "tech:operation/adopter-fault-notification/approve-adopter-fault-warning"
+    purpose: "Approve the drafted warning, so that it is sent to every adopting team the register shows."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Innovation disseminator role has checked the drafted warning and its
+      guidance against the confirmed fault.
+    when_not_to_use: >-
+      Never called by an AI agent. It requires nothing of a team, changes nothing in a product and
+      corrects or withdraws no component.
+    inputs:
+      - fact: "The drafted warning, awaiting approval"
+        from: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+        required: always
+      - fact: "The decision on the draft"
+        from: "tech:role/innovation-disseminator"
+        personal_data: false
+        required: always
+      - fact: "The adopting teams"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The adopter fault warning"
+        to: "open"
+        personal_data: false
+      - fact: "That a warning was issued, and to which teams"
+        to: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+    preconditions: [3, 4, 5]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "tech.not-found.adopter-fault-warning-not-found"
+      - "tech.not-ready.innovation-fault-not-confirmed"
+      - "tech.not-found.recommendation-not-in-register"
+      - "tech.undecided.innovation-adopters-beyond-register"
+      - "tech.undecided.adopter-fault-warning-route"
+      - "tech.undecided.adopter-fault-security-referral"
+      - "tech.undecided.adopter-fault-warning-and-component-advisory-overlap"
+    permission: "tech:permission/adopter-fault-notification/approve-adopter-fault-warning"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/innovation-disseminator"
+      moment: before_effect
+      what_is_approved: "The warning and guidance sent to the adopting teams."
+    open: true
+    open_note: "Contract open questions 3, 4 and 5: a security-relevant fault, teams not in the register, and no row carrying the warning to Product engineering."
+
+  - id: "tech:operation/adopter-fault-notification/decline-adopter-fault-warning"
+    purpose: "Record that the drafted warning is not accepted, so that nothing is sent."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Innovation disseminator role does not accept the drafted warning or
+      its guidance.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not overturn the confirmation of the fault and changes no
+      warning issued earlier.
+    inputs:
+      - fact: "The drafted warning, awaiting approval"
+        from: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+        required: always
+      - fact: "The decision on the draft"
+        from: "tech:role/innovation-disseminator"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That nothing is sent"
+        to: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+    preconditions: [5]
+    guarantees: [1]
+    errors:
+      - "tech.not-found.adopter-fault-warning-not-found"
+      - "tech.declined.adopter-fault-warning-not-accepted"
+    permission: "tech:permission/adopter-fault-notification/decline-adopter-fault-warning"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/innovation-disseminator"
+      moment: before_effect
+      what_is_approved: "That the drafted warning is not accepted and nothing is sent."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/adopter-fault-notification/list-innovation-adopters"
+    purpose: "List the teams the register shows as having adopted the faulty packaged innovation."
+    kind: query
+    when_to_use: >-
+      Use it when a warning is being drafted or approved and the teams to warn must be known.
+    when_not_to_use: >-
+      It records no adoption and changes nothing in the register. It never names a person.
+    inputs:
+      - fact: "The faulty packaged innovation"
+        from: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The adopting teams"
+        to: "tech:role/innovation-disseminator"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "tech.not-found.recommendation-not-in-register"
+      - "tech.undecided.what-counts-as-a-recommendation"
+      - "tech.undecided.innovation-adopters-beyond-register"
+      - "tech.undecided.adopter-fault-warning-route"
+    permission: "tech:permission/adopter-fault-notification/list-innovation-adopters"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+        - "tech:role/innovation-generalizer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 4 and 5: teams not in the register, and no row from Reusable frameworks & components."
+
+  - id: "tech:operation/adopter-fault-notification/read-adopter-fault-warning"
+    purpose: "Read a drafted or issued warning, its standing and the teams it went to."
+    kind: query
+    when_to_use: >-
+      Use it when checking whether adopters of a faulty packaged innovation have been warned, to which
+      teams, and with what guidance.
+    when_not_to_use: >-
+      It never returns a draft as approved. It says nothing about what a team did in its own product.
+    inputs:
+      - fact: "The faulty packaged innovation"
+        from: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That a warning was issued, and to which teams"
+        to: "tech:role/innovation-disseminator"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "tech.not-ready.adopter-fault-warning-not-approved"
+      - "tech.not-found.adopter-fault-warning-not-found"
+    permission: "tech:permission/adopter-fault-notification/read-adopter-fault-warning"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+        - "tech:role/innovation-generalizer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No event is emitted: no cross-domain contract carries a fault warning to a Product Team; the row 'packaged reusable assets' is not recorded as carrying it."
+  - "No operation corrects or withdraws the component: that is stage 5, in Reusable frameworks & components."
+  - "Whether this capability or Component advisory and withdrawal warns when the packaged innovation has become a shared component is open (contract open question 1)."
+  - "No review of the personal-data flags by Data Management & Security has been done; whether a fault report carries customer or incident data is not recorded."

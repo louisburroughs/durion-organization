@@ -6,6 +6,7 @@ What the business can do. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
+| [Adopter fault notification](adopter-fault-notification.md) | Warns the teams that adopted a packaged innovation when it is found faulty after adoption, and tells them what to do about it (graph description). | draft |
 | [Adoption documentation](adoption-documentation.md) | Documents packaged innovations so that a team can understand and adopt them without the originators. | draft |
 | [Adoption support](adoption-support.md) | Helping other teams adopt a packaged innovation, driven by demonstrated value and never as an approval gate. | draft |
 | [ADR and DDR practice](adr-and-ddr-practice.md) | Maintains the practice for recording architecture and domain decisions alongside specifications (graph description). | draft |
@@ -27,8 +28,10 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Ambiguity detection](ambiguity-detection.md) | Defines how domain agents find ambiguous or conflicting terms and rules and raise them as open questions (graph description). | draft |
 | [API documentation standards](api-documentation-standards.md) | The Technical Team can maintain the Swagger/OpenAPI documentation standards that say how product APIs are documented (graph description, meaning unchanged). | draft |
 | [Architecture demonstration](architecture-demonstration.md) | Builds working demonstrations of an architecture so that teams can judge it on demonstrated value rather than instruction (graph description, meaning unchanged). | draft |
+| [Backup and recovery practice](backup-and-recovery-practice.md) | Defines and demonstrates practices and tooling for backing up a product, restoring it and exercising its recovery, so that Product Teams can meet the approved backup and recovery requirements (graph description, meaning unchanged). | draft |
 | [Backup and recovery requirements proposal](backup-and-recovery-requirements-proposal.md) | Drafts and proposes for approval the backup and recovery requirements every product must meet, in a form each Product Team can test against (graph description). | draft |
 | [Billing service sourcing](billing-service-sourcing.md) | Sources the one standard billing service for every product, most likely a third party so card data and sales-tax handling stay with the provider. | draft |
+| [Budget tracking](budget-tracking.md) | Following the Technical Team's spending against its operating budget and adjusting plans when needed. | draft |
 | [Build-or-buy evaluation](build-or-buy-evaluation.md) | Decides, for a technical component, whether to source it or build it. | draft |
 | [Capability and cross-domain contract method](capability-and-cross-domain-contract-method.md) | Provides the method and templates for capability contracts and contracts between domains (graph description). | draft |
 | [Capability assessment](capability-assessment.md) | Assesses what a new hire or developing employee can already do and where they need to grow. | draft |
@@ -53,6 +56,8 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Emergency referral and response](emergency-referral-and-response.md) | Referring to the Management Team a matter that crosses teams or cannot wait for the Technical Team's consensus, and carrying out the binding decisions the Management Team makes in a declared emergency. | draft |
 | [Escalation to Management](escalation-to-management.md) | Taking issues the Technical Team cannot resolve by consensus to the Management Team for resolution. | draft |
 | [Experiment-based learning](experiment-based-learning.md) | Develops members' skills by having them work on real experiments alongside mentors. | draft |
+| [Generator fault notification](generator-fault-notification.md) | Warns the teams using a generator when it is found to produce a wrong MCP tool catalog or permission mapping, and releases a corrected generator (graph description). | draft |
+| [Generator validation for other languages](generator-validation-for-other-languages.md) | Checks that generators written for other languages produce an equivalent MCP tool catalog (graph description). | draft |
 | [Gherkin acceptance criteria method](gherkin-acceptance-criteria-method.md) | Provides the practice and templates for writing acceptance criteria in Gherkin (graph description). | draft |
 | [Graduate intake](graduate-intake.md) | Receives graduate hires coming from universities and the research community into onboarding. | draft |
 | [Hiring within corporate procedures](hiring-within-corporate-procedures.md) | Hiring selected members in line with corporate personnel and budget procedures. | draft |
@@ -80,6 +85,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [New-hire onboarding](new-hire-onboarding.md) | Welcomes new hires and developing employees placed in the Technical Team and gets them working in its lab environment. | draft |
 | [Non-production isolation](non-production-isolation.md) | Keeps the Technical Team's tools-development sandboxes separate from any production system and from the Product Teams' own product-development sandboxes. | draft |
 | [Observability pattern adoption](observability-pattern-adoption.md) | Turns the observability patterns in the reference architectures into practices and tooling Product Teams can use (graph description, unchanged in meaning). | draft |
+| [Observability pattern design](observability-pattern-design.md) | Describes, for each reference architecture, how a team can observe it once it is running (graph description). | draft |
 | [Ontology check integration](ontology-check-integration.md) | Packages ontology quality checks and agent automation so they run as pipeline steps (graph description). | draft |
 | [Ontology consistency checking](ontology-consistency-checking.md) | Provides tooling that checks an ontology's layers and entries for contradictions and broken references (graph description). | draft |
 | [Ontology coverage measurement](ontology-coverage-measurement.md) | Provides tooling that measures how much of a product's domain its ontology covers. | draft |
@@ -105,8 +111,10 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Readiness review](readiness-review.md) | Judges a member's readiness to advance or transfer against the published criteria, using the growth shown through mentoring. | draft |
 | [Recommendation and adoption register](recommendation-and-adoption-register.md) | Keeps the Technical Team's one register of what it has recommended, covering components, frameworks and packaged innovations, and of which teams adopted each one. | draft |
 | [Recommended component watch](recommended-component-watch.md) | Watches the components the Technical Team has recommended for vulnerabilities, licence changes and end of support, and reviews the recommendation when one occurs. | draft |
+| [Reference architecture publication](reference-architecture-publication.md) | Publishes proven reference architectures that Product Teams can adopt for their own products (graph description). | draft |
 | [Registry and data catalog alignment](registry-and-data-catalog-alignment.md) | Keeping the shared semantic model registry's entries and knowledge formats in step with Business Support's data catalog and stewardship (graph description). | draft |
 | [Release and roll-back practice](release-and-roll-back-practice.md) | Durion can define and demonstrate practices and pipeline tooling for planning a release, judging its deployment risk and rolling it back (graph description). | draft |
+| [Reliability practice guidance](reliability-practice-guidance.md) | Defines and demonstrates reliability practices, including service-level targets and operating procedures (runbooks), that Product Teams apply to the products they operate (graph description, unchanged in meaning). | draft |
 | [Research agenda setting](research-agenda-setting.md) | Choosing which technologies, tools and methods the Technical Team investigates next, from scouting results, Product Team innovations and stated needs (graph description). | draft |
 | [Research method piloting](research-method-piloting.md) | Pilots new interview and observation methods with domain practitioners before offering them to Product Teams (graph description). | draft |
 | [Research partnership coordination](research-partnership-coordination.md) | Working with universities and the research community on shared research questions and experiments. | draft |
@@ -114,8 +122,10 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Responsibility cover planning](responsibility-cover-planning.md) | Identifying responsibilities, knowledge and tool or sandbox access held by a single Technical Team member and arranging a second member able to cover each, and reallocating a member's responsibilities and planning cover during a long... | draft |
 | [Reuse readiness assessment](reuse-readiness-assessment.md) | Judges, from the validation evidence, whether an innovation is ready to be packaged for other teams. | draft |
 | [Reverse engineer existing product](reverse-engineer-existing-product.md) | Maintains the method and tooling for turning an existing product's code, decision records, stories and business-rule documents into ontology drafts that the Product Team reviews and agrees (graph description). | draft |
+| [Rule correctness review method](rule-correctness-review-method.md) | Provides the method a catalog steward uses to check that an ontology rule is right, not only consistent with the rest of the ontology (graph description, meaning unchanged). | draft |
 | [Rule proposal for stewards](rule-proposal-for-stewards.md) | Defines how domain agents draft candidate rules, labelled as proposals, for human stewards to decide meaning (graph description). | draft |
 | [Sandbox provisioning](sandbox-provisioning.md) | Sets up the non-production environments in which the Technical Team develops and tests its tools. | draft |
+| [Sandbox upkeep](sandbox-upkeep.md) | Keeps the Technical Team's tools-development sandboxes usable and current, and retires them when they are no longer needed. | draft |
 | [Security policy incorporation](security-policy-incorporation.md) | Builds Business Support's security and privacy policies into the standards the Technical Team proposes (graph description). | draft |
 | [Semantic model registration](semantic-model-registration.md) | Recording reusable semantic models and domain knowledge in the shared semantic model registry, each with the team that built and governs it (graph description). | draft |
 | [Shared model adoption support](shared-model-adoption-support.md) | Helping other teams find, adopt and reuse models registered in the shared semantic model registry. | draft |
@@ -129,6 +139,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Standards publication and guidance](standards-publication-and-guidance.md) | Publishes approved standards to teams with help to meet them, and keeps unapproved proposals clearly marked as advice (graph description). | draft |
 | [Story-to-capability decomposition method](story-to-capability-decomposition-method.md) | Providing the method and templates for turning user stories into capabilities. | draft |
 | [Team decision record keeping](team-decision-record-keeping.md) | Recording the Technical Team's collective decisions so members can find and revisit them, and carrying out the retention schedule and any legal hold on those records. | draft |
+| [Team process improvement](team-process-improvement.md) | Measuring and improving the Technical Team's own working processes, as each team does for itself (graph description). | draft |
 | [Team risk reporting](team-risk-reporting.md) | Identifies the risks to the Technical Team's own work, commitments and budget and reports them to the Management Team. | draft |
 | [Team work planning](team-work-planning.md) | Planning the Technical Team's own work across its experiments, methods and tooling, including the method and tooling it supplies for a mandatory cross-team change in time for its fixed date. | draft |
 | [Technical risk reporting](technical-risk-reporting.md) | Surfaces technical risk found in architecture decisions to the Management Team. | draft |

@@ -4326,6 +4326,46 @@ permissions:
   ai_agent: with_person
   description: Dispose of the part of the team's decision record that the retention schedule no longer requires to be kept, never while a legal hold applies.
   described: true
+- id: bss:permission/team-process-improvement/read-process-measures
+  capability: bss:capability/team-process-improvement
+  kind: query
+  operations:
+  - bss:operation/team-process-improvement/read-process-measures
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/team-process-improvement/propose-process-change
+  capability: bss:capability/team-process-improvement
+  kind: command
+  operations:
+  - bss:operation/team-process-improvement/propose-process-change
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/team-process-improvement/record-process-change
+  capability: bss:capability/team-process-improvement
+  kind: command
+  operations:
+  - bss:operation/team-process-improvement/record-process-change
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/team-process-improvement/list-process-changes
+  capability: bss:capability/team-process-improvement
+  kind: query
+  operations:
+  - bss:operation/team-process-improvement/list-process-changes
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: bss:permission/team-risk-reporting/list-team-risks
   capability: bss:capability/team-risk-reporting
   kind: query

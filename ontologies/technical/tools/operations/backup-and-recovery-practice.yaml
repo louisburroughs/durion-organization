@@ -1,0 +1,247 @@
+# Tool design for the capability "Backup and recovery practice". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/backup-and-recovery-practice, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here backs up, restores or rehearses a product, runs tooling
+# in a team's pipeline, sets a retention period or requires a team to use a practice.
+# No provider or product is named anywhere in this file.
+
+id: "tech:tools/operations/backup-and-recovery-practice"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/backup-and-recovery-practice"
+contract: "tech:catalog/contract/backup-and-recovery-practice"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/backup-and-recovery-practice/propose-backup-recovery-practice"
+    purpose: "Draft a backup and recovery practice and its tooling, for the Reliability practice engineer to accept or decline."
+    kind: command
+    when_to_use: >-
+      Use it when a practice is needed for approved backup and recovery requirements, or an offered
+      one must change because the requirements were revised. An AI agent may help draft, in a session
+      a person is driving. The draft is offered to no team until it is accepted.
+    when_not_to_use: >-
+      Do not use it to set or add to a requirement, set a retention period or say whether a team's
+      rehearsal may touch production. It backs up, restores and rehearses no product.
+    inputs:
+      - fact: "A drafted backup and recovery practice"
+        from: "tech:subdomain/reliability-observability-practices"
+        personal_data: false
+        required: always
+      - fact: "Backup and restore exercise automation"
+        from: "tech:role/pipeline-tooling-engineer"
+        personal_data: false
+        required: conditional
+        note: "When the practice comes with tooling."
+      - fact: "The approved backup and recovery requirements"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: open
+        note: "Open: no context-map row to this subdomain, and none is approved yet (contract open questions 2 and 4)."
+      - fact: "Check definitions for the approved requirements"
+        from: "tech:subdomain/technical-standards"
+        personal_data: false
+        required: open
+        note: "Open: no context-map row to this subdomain (contract open questions 4 and 5)."
+    outputs:
+      - fact: "The drafted practice, awaiting acceptance"
+        to: "tech:role/reliability-practice-engineer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 6, 7]
+    errors:
+      - "tech.undecided.approved-backup-requirements-route-to-practice"
+      - "tech.undecided.backup-recovery-practice-before-approved-requirements"
+      - "tech.undecided.observability-tooling-split"
+      - "tech.declined.backup-retention-is-set-in-records-management"
+      - "pt.undecided.recovery-rehearsal-against-production"
+    permission: "tech:permission/backup-and-recovery-practice/propose-backup-recovery-practice"
+    callers:
+      roles:
+        - "tech:role/reliability-practice-engineer"
+        - "tech:role/pipeline-tooling-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The routes for the approved requirements and check definitions, a practice before any approval, and the split with Monitoring tooling provision are open (contract open questions 2, 4 and 5)."
+
+  - id: "tech:operation/backup-and-recovery-practice/record-recovery-demonstration"
+    purpose: "Record that backing up, restoring and recovering with a drafted practice was demonstrated in a tools-development sandbox, and whether it worked."
+    kind: command
+    when_to_use: >-
+      Use it after a recovery with the drafted practice and tooling has been demonstrated in one of
+      the Technical Team's tools-development sandboxes. An AI agent may help write the record, in a
+      session a person is driving.
+    when_not_to_use: >-
+      Never for a demonstration in production, in a team's product or in a Product Team's sandbox. It
+      records no product's recovery result: that is the team's, in Recovery exercising.
+    inputs:
+      - fact: "A drafted backup and recovery practice"
+        from: "tech:subdomain/reliability-observability-practices"
+        personal_data: false
+        required: always
+      - fact: "A recovery demonstration"
+        from: "tech:subdomain/reliability-observability-practices"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A recorded recovery demonstration"
+        to: "tech:subdomain/reliability-observability-practices"
+        personal_data: false
+    preconditions: [1, 4]
+    guarantees: [4, 5]
+    errors:
+      - "tech.not-found.backup-recovery-practice-draft-not-found"
+      - "tech.declined.demonstration-outside-tools-development-sandbox"
+      - "tech.declined.product-backup-and-recovery-stays-with-team"
+      - "tech.undecided.backup-recovery-practice-checks-before-acceptance"
+    permission: "tech:permission/backup-and-recovery-practice/record-recovery-demonstration"
+    callers:
+      roles:
+        - "tech:role/reliability-practice-engineer"
+        - "tech:role/pipeline-tooling-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a demonstration must come before acceptance, and which data may enter the sandbox, are open (contract open question 6; tools-development sandbox policy)."
+
+  - id: "tech:operation/backup-and-recovery-practice/publish-backup-recovery-practice"
+    purpose: "Accept a drafted backup and recovery practice and offer it, with its tooling, to every Product Team."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Reliability practice engineer role has judged that the drafted
+      practice meets the approved requirements and accepts it.
+    when_not_to_use: >-
+      Never called by an AI agent. It changes nothing in any product, requires no team to use the
+      practice and adds nothing to the approved requirements.
+    inputs:
+      - fact: "A drafted backup and recovery practice"
+        from: "tech:subdomain/reliability-observability-practices"
+        personal_data: false
+        required: always
+      - fact: "The acceptance or the decline of the practice"
+        from: "tech:role/reliability-practice-engineer"
+        personal_data: false
+        required: always
+      - fact: "The approved backup and recovery requirements"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: always
+        note: "None is approved yet; the route to this subdomain is open (contract open question 4)."
+    outputs:
+      - fact: "An offered backup and recovery practice"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 3, 6, 7]
+    errors:
+      - "tech.not-found.backup-recovery-practice-draft-not-found"
+      - "tech.not-ready.backup-recovery-practice-not-accepted"
+      - "tech.not-ready.backup-recovery-requirements-not-approved"
+      - "tech.declined.backup-recovery-practice-is-not-a-requirement"
+      - "tech.undecided.backup-recovery-practice-route-to-product-team"
+      - "tech.undecided.backup-recovery-practice-checks-before-acceptance"
+    permission: "tech:permission/backup-and-recovery-practice/publish-backup-recovery-practice"
+    callers:
+      roles:
+        - "tech:role/reliability-practice-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/reliability-practice-engineer"
+      moment: before_effect
+      what_is_approved: "That the drafted practice and its tooling are offered to every Product Team."
+    open: true
+    open_note: "Which rows carry the practice to SRE and DevOps, and what is checked before acceptance, are open (contract open questions 3 and 6)."
+
+  - id: "tech:operation/backup-and-recovery-practice/decline-backup-recovery-practice"
+    purpose: "Decline a drafted backup and recovery practice, so that no team is offered it."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Reliability practice engineer role does not accept the drafted
+      practice.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no practice already offered and changes no product.
+    inputs:
+      - fact: "A drafted backup and recovery practice"
+        from: "tech:subdomain/reliability-observability-practices"
+        personal_data: false
+        required: always
+      - fact: "The acceptance or the decline of the practice"
+        from: "tech:role/reliability-practice-engineer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That a practice is offered to no team"
+        to: "tech:subdomain/reliability-observability-practices"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "tech.not-found.backup-recovery-practice-draft-not-found"
+      - "tech.declined.backup-recovery-practice-not-accepted"
+    permission: "tech:permission/backup-and-recovery-practice/decline-backup-recovery-practice"
+    callers:
+      roles:
+        - "tech:role/reliability-practice-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/reliability-practice-engineer"
+      moment: before_effect
+      what_is_approved: "That the drafted practice does not stand."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/backup-and-recovery-practice/list-backup-recovery-practices"
+    purpose: "List the backup and recovery practices and tooling offered to Product Teams."
+    kind: query
+    when_to_use: >-
+      Use it when a Product Team takes in approved backup and recovery requirements, sets up or
+      corrects its backups, or prepares a recovery rehearsal and looks for the practices on offer.
+    when_not_to_use: >-
+      It never returns a draft as an offered practice. It says nothing about a product's backups,
+      its recovery results or whether a team uses a practice.
+    inputs:
+      - fact: "That the offered practices are asked for"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to approve. Also asked from DevOps and from within the Technical Team; the route is open (contract open question 3)."
+    outputs:
+      - fact: "An offered backup and recovery practice"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: [5]
+    guarantees: [1, 2, 6]
+    errors:
+      - "tech.not-found.no-backup-recovery-practice-offered"
+      - "tech.declined.product-backup-and-recovery-stays-with-team"
+    permission: "tech:permission/backup-and-recovery-practice/list-backup-recovery-practices"
+    callers:
+      roles:
+        - "tech:role/reliability-practice-engineer"
+        - "tech:role/pipeline-tooling-engineer"
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/delivery-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which context-map row carries the practice to SRE and DevOps is open (contract open question 3)."
+
+open_questions:
+  - "No event is emitted: no cross-domain contract is recorded as carrying backup and recovery practice to SRE or DevOps (contract open question 3)."
+  - "No operation takes in the approved requirements or check definitions by event: no row carries them to this subdomain (contract open question 4)."
+  - "No operation withdraws a superseded practice (contract open question 7)."
+  - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the capability offers practices and runs nothing in a product."

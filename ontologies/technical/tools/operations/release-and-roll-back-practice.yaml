@@ -19,8 +19,8 @@ contract: "tech:catalog/contract/release-and-roll-back-practice"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: tools-development sandboxes Durion provisions."
 
 operations:
   - id: "tech:operation/release-and-roll-back-practice/propose-release-practice"

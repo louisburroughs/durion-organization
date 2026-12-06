@@ -29278,3 +29278,9 @@ edges:
     props:
       basis: "pt:journey/rule-correctness-review outcome; pt:catalog/contract/rule-correctness-review guarantee 5"
       note: "A rule found wrong is passed to error correction; not requires, since in pt:journey/ai-agent-misbehaviour the finding comes from finding the cause"
+  - from: pt:subdomain/catalog-stewardship-change-control
+    to: tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-method-for-checking-that-a-rule-is-right
+    type: documented_by
+  - from: pt:subdomain/product-engineering
+    to: tech:contract/reference-architectures-patterns-to-product-engineering-reference-architectures
+    type: documented_by

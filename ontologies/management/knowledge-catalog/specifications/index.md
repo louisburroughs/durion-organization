@@ -30,6 +30,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Certification and external audits](certification-and-external-audits.feature) | 4 scenarios. | draft |
 | [Code of conduct stewardship](code-of-conduct-stewardship.feature) | 4 scenarios. | draft |
 | [Collective separation measures](collective-separation-measures.feature) | 5 scenarios. | draft |
+| [Commitment matching](commitment-matching.feature) | 4 scenarios. | draft |
 | [Consensus decision-making (common)](common-consensus-decision-making.feature) | 9 scenarios. | draft |
 | [Hiring within corporate procedures (common)](common-hiring-within-corporate-procedures.feature) | 5 scenarios. | draft |
 | [Member selection (common)](common-member-selection.feature) | 7 scenarios. | draft |
@@ -97,6 +98,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Investor reporting](investor-reporting.feature) | 5 scenarios. | draft |
 | [IP ownership and assignment approval](ip-ownership-and-assignment-approval.feature) | 5 scenarios. | draft |
 | [Joiner and leaver setup](joiner-and-leaver-setup.feature) | 3 scenarios. | draft |
+| [Key-person dependency management](key-person-dependency-management.feature) | 5 scenarios. | draft |
 | [Lawsuit and claim intake](lawsuit-and-claim-intake.feature) | 5 scenarios. | draft |
 | [Leave administration](leave-administration.feature) | 5 scenarios. | draft |
 | [Mandatory cross-team change coordination](mandatory-cross-team-change-coordination.feature) | 5 scenarios. | draft |
@@ -143,6 +145,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Regulatory requirements translation](regulatory-requirements-translation.feature) | 5 scenarios. | draft |
 | [Renewal and licence tracking](renewal-and-licence-tracking.feature) | 4 scenarios. | draft |
 | [Reserved authority definition](reserved-authority-definition.feature) | 4 scenarios. | draft |
+| [Responsibility allocation](responsibility-allocation.feature) | 4 scenarios. | draft |
 | [Responsibility coverage review](responsibility-coverage-review.feature) | 4 scenarios. | draft |
 | [Responsibility deputy cover](responsibility-deputy-cover.feature) | 5 scenarios. | draft |
 | [Revenue concentration monitoring](revenue-concentration-monitoring.feature) | 3 scenarios. | draft |
@@ -154,6 +157,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Sales tax oversight](sales-tax-oversight.feature) | 4 scenarios. | draft |
 | [Sanctions and export screening](sanctions-and-export-screening.feature) | 5 scenarios. | draft |
 | [Service agreement management](service-agreement-management.feature) | 4 scenarios. | draft |
+| [Service performance review](service-performance-review.feature) | 5 scenarios. | draft |
 | [Service standards alignment](service-standards-alignment.feature) | 5 scenarios. | draft |
 | [Shared vendor contract ownership](shared-vendor-contract-ownership.feature) | 5 scenarios. | draft |
 | [Shareholder vote administration](shareholder-vote-administration.feature) | 5 scenarios. | draft |

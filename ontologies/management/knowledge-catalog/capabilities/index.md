@@ -30,6 +30,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Certification and external audits](certification-and-external-audits.md) | Works with standards and certification bodies on the certifications Durion seeks or holds, and on the audits that maintain them. | draft |
 | [Code of conduct stewardship](code-of-conduct-stewardship.md) | Sets and maintains the code of conduct that every team applies. | draft |
 | [Collective separation measures](collective-separation-measures.md) | Plans and carries out the measures needed when many people leave at once, including the notices and consultation that apply. | draft |
+| [Commitment matching](commitment-matching.md) | Matching planned work to the commitments the Management Team's members have made. | draft |
 | [Consensus decision-making (common)](common-consensus-decision-making.md) | The team reaches a decision by consensus, never by voting. | draft |
 | [Hiring within corporate procedures (common)](common-hiring-within-corporate-procedures.md) | The team hands its selected hire over for employment and follows the corporate hiring procedures. | draft |
 | [Member selection (common)](common-member-selection.md) | The team interviews and selects its new member itself. | draft |
@@ -98,6 +99,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Investor reporting](investor-reporting.md) | Reports to investors and shareholders on use of capital, portfolio progress and financial statements under the disclosure policy. | draft |
 | [IP ownership and assignment approval](ip-ownership-and-assignment-approval.md) | Holds Durion's intellectual property and approves the IP assignments Business Support prepares. | draft |
 | [Joiner and leaver setup](joiner-and-leaver-setup.md) | Equipping new people with devices and software when they join, and recovering devices and closing accounts when they leave. | draft |
+| [Key-person dependency management](key-person-dependency-management.md) | Identifying where the Management Team's own work depends on a single member's knowledge, access or relationships, and reducing that dependency beyond the cover a named deputy gives. | draft |
 | [Lawsuit and claim intake](lawsuit-and-claim-intake.md) | Receives lawsuits, claims and legal demands made against the corporation, and the claims the corporation has against others, records them, requests a legal hold directly from Records management & retention and starts their handling. | draft |
 | [Leave administration](leave-administration.md) | Records leave requested, taken and remaining for each employee, administers the leave in a long absence, and applies it to pay and benefits. | draft |
 | [Mandatory cross-team change coordination](mandatory-cross-team-change-coordination.md) | Declares a change that every Product Team must make by a fixed date as mandatory, and tracks each team's progress to that date. | draft |
@@ -147,6 +149,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Regulatory requirements translation](regulatory-requirements-translation.md) | Turns the regulatory requirements published in Compliance into working standards that teams can apply. | draft |
 | [Renewal and licence tracking](renewal-and-licence-tracking.md) | Tracking the corporation's subscriptions, licences and vendor contract renewals so they are renewed, renegotiated or ended on time. | draft |
 | [Reserved authority definition](reserved-authority-definition.md) | Defines which decisions are reserved to the Management Team and which are delegated to teams, including who may change the business model, beside the named authority of the CEO and the CTO that the executive decision list records. | draft |
+| [Responsibility allocation](responsibility-allocation.md) | Allocating the Management Team's responsibilities among its members. | draft |
 | [Responsibility coverage review](responsibility-coverage-review.md) | Checking periodically that every Management Team subdomain has a member responsible for it and that no member is overcommitted. | draft |
 | [Responsibility deputy cover](responsibility-deputy-cover.md) | Naming, for each responsibility a Management Team member holds, who steps in when that member is suddenly unavailable, and keeping that cover current. | draft |
 | [Revenue concentration monitoring](revenue-concentration-monitoring.md) | Watches the exposure created by dependence on large clients and key accounts and feeds it into the enterprise risk picture. | draft |
@@ -158,6 +161,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Sales tax oversight](sales-tax-oversight.md) | Checks that the sales tax the billing provider handles is reflected correctly in the corporation's tax position. | draft |
 | [Sanctions and export screening](sanctions-and-export-screening.md) | Screens the parties the corporation deals with, and the transactions the trade-compliance programme covers, against sanctions and export restrictions, and decides what follows a match. | draft |
 | [Service agreement management](service-agreement-management.md) | Agrees, maintains and renews the service agreements with the Business Support and Technical Teams for the services they provide. | draft |
+| [Service performance review](service-performance-review.md) | Reviews how the agreed services perform against their agreements, using usage and demand reporting (graph description). | draft |
 | [Service standards alignment](service-standards-alignment.md) | Keeps the service agreements in step with the approved service standards that shared services must meet. | draft |
 | [Shared vendor contract ownership](shared-vendor-contract-ownership.md) | Holds the contract and owns the relationship with each vendor that every product depends on, such as the billing provider. | draft |
 | [Shareholder vote administration](shareholder-vote-administration.md) | Organizes shareholder and investor votes and records their outcomes. | draft |

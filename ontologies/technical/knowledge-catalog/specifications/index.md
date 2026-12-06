@@ -6,6 +6,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
+| [Adopter fault notification](adopter-fault-notification.feature) | 4 scenarios. | draft |
 | [Adoption documentation](adoption-documentation.feature) | 4 scenarios. | draft |
 | [Adoption support](adoption-support.feature) | 4 scenarios. | draft |
 | [ADR and DDR practice](adr-and-ddr-practice.feature) | 4 scenarios. | draft |
@@ -27,8 +28,10 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Ambiguity detection](ambiguity-detection.feature) | 5 scenarios. | draft |
 | [API documentation standards](api-documentation-standards.feature) | 4 scenarios. | draft |
 | [Architecture demonstration](architecture-demonstration.feature) | 5 scenarios. | draft |
+| [Backup and recovery practice](backup-and-recovery-practice.feature) | 5 scenarios. | draft |
 | [Backup and recovery requirements proposal](backup-and-recovery-requirements-proposal.feature) | 5 scenarios. | draft |
 | [Billing service sourcing](billing-service-sourcing.feature) | 5 scenarios. | draft |
+| [Budget tracking](budget-tracking.feature) | 5 scenarios. | draft |
 | [Build-or-buy evaluation](build-or-buy-evaluation.feature) | 4 scenarios. | draft |
 | [Capability and cross-domain contract method](capability-and-cross-domain-contract-method.feature) | 4 scenarios. | draft |
 | [Capability assessment](capability-assessment.feature) | 5 scenarios. | draft |
@@ -52,6 +55,8 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Emergency referral and response](emergency-referral-and-response.feature) | 5 scenarios. | draft |
 | [Escalation to Management](escalation-to-management.feature) | 4 scenarios. | draft |
 | [Experiment-based learning](experiment-based-learning.feature) | 5 scenarios. | draft |
+| [Generator fault notification](generator-fault-notification.feature) | 5 scenarios. | draft |
+| [Generator validation for other languages](generator-validation-for-other-languages.feature) | 5 scenarios. | draft |
 | [Gherkin acceptance criteria method](gherkin-acceptance-criteria-method.feature) | 4 scenarios. | draft |
 | [Graduate intake](graduate-intake.feature) | 4 scenarios. | draft |
 | [Hiring within corporate procedures](hiring-within-corporate-procedures.feature) | 5 scenarios. | draft |
@@ -78,6 +83,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [New-hire onboarding](new-hire-onboarding.feature) | 5 scenarios. | draft |
 | [Non-production isolation](non-production-isolation.feature) | 4 scenarios. | draft |
 | [Observability pattern adoption](observability-pattern-adoption.feature) | 4 scenarios. | draft |
+| [Observability pattern design](observability-pattern-design.feature) | 4 scenarios. | draft |
 | [Ontology check integration](ontology-check-integration.feature) | 5 scenarios. | draft |
 | [Ontology consistency checking](ontology-consistency-checking.feature) | 5 scenarios. | draft |
 | [Ontology coverage measurement](ontology-coverage-measurement.feature) | 5 scenarios. | draft |
@@ -102,8 +108,10 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Readiness review](readiness-review.feature) | 4 scenarios. | draft |
 | [Recommendation and adoption register](recommendation-and-adoption-register.feature) | 5 scenarios. | draft |
 | [Recommended component watch](recommended-component-watch.feature) | 4 scenarios. | draft |
+| [Reference architecture publication](reference-architecture-publication.feature) | 4 scenarios. | draft |
 | [Registry and data catalog alignment](registry-and-data-catalog-alignment.feature) | 5 scenarios. | draft |
 | [Release and roll-back practice](release-and-roll-back-practice.feature) | 5 scenarios. | draft |
+| [Reliability practice guidance](reliability-practice-guidance.feature) | 4 scenarios. | draft |
 | [Research agenda setting](research-agenda-setting.feature) | 4 scenarios. | draft |
 | [Research method piloting](research-method-piloting.feature) | 5 scenarios. | draft |
 | [Research partnership coordination](research-partnership-coordination.feature) | 5 scenarios. | draft |
@@ -111,8 +119,10 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Responsibility cover planning](responsibility-cover-planning.feature) | 4 scenarios. | draft |
 | [Reuse readiness assessment](reuse-readiness-assessment.feature) | 4 scenarios. | draft |
 | [Reverse engineer existing product](reverse-engineer-existing-product.feature) | 5 scenarios. | draft |
+| [Rule correctness review method](rule-correctness-review-method.feature) | 5 scenarios. | draft |
 | [Rule proposal for stewards](rule-proposal-for-stewards.feature) | 5 scenarios. | draft |
 | [Sandbox provisioning](sandbox-provisioning.feature) | 4 scenarios. | draft |
+| [Sandbox upkeep](sandbox-upkeep.feature) | 5 scenarios. | draft |
 | [Security policy incorporation](security-policy-incorporation.feature) | 5 scenarios. | draft |
 | [Semantic model registration](semantic-model-registration.feature) | 5 scenarios. | draft |
 | [Shared model adoption support](shared-model-adoption-support.feature) | 5 scenarios. | draft |
@@ -125,6 +135,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Standards publication and guidance](standards-publication-and-guidance.feature) | 5 scenarios. | draft |
 | [Story-to-capability decomposition method](story-to-capability-decomposition-method.feature) | 4 scenarios. | draft |
 | [Team decision record keeping](team-decision-record-keeping.feature) | 4 scenarios. | draft |
+| [Team process improvement](team-process-improvement.feature) | 5 scenarios. | draft |
 | [Team risk reporting](team-risk-reporting.feature) | 5 scenarios. | draft |
 | [Team work planning](team-work-planning.feature) | 5 scenarios. | draft |
 | [Technical risk reporting](technical-risk-reporting.feature) | 4 scenarios. | draft |

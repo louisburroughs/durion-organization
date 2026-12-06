@@ -1,0 +1,48 @@
+# id: tech:catalog/specification/reference-architecture-publication
+# status: draft
+# steward: TBD
+# capability: tech:capability/reference-architecture-publication
+# sources: ontologies/technical/domain-models/domain-map.md (Reference architectures & patterns; purpose,
+#          "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decision
+#          "Architecture & platform services"; Decisions from review "Who approves technical standards?"),
+#          ontologies/technical/domain-models/context-map.md (section 1, "observability patterns"; section 4,
+#          "reference architectures | Out to the team"),
+#          ontologies/product-team/domain-models/context-map.md ("Product engineering | reference architectures"),
+#          ontologies/technical/domain-models/journey-map.md (Reference architecture from proven pattern to
+#          retirement, outcome and stage 4),
+#          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
+#          pt:catalog/contract/architecture-and-framework-selection (precondition 2)
+# rules: tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1),
+#        tech:catalog/policy/one-register-of-recommendations-and-adoptions (point 1)
+# Not covered, because undecided: what counts as proven, and whether a sandbox demonstration is enough;
+# retirement of a superseded architecture; what a reference architecture contains; whether it is a
+# recommendation the register holds; whether it can become a proposed standard. See Open questions in
+# capabilities/reference-architecture-publication.md.
+Feature: Reference architecture publication
+
+  Scenario: A reference architecture is published once the Reference architect vouches that it is proven
+    Given a reference architecture has been drafted with AI from proven work
+    And its demonstration has been confirmed
+    And its observability pattern has been approved
+    When the Reference architect vouches that the architecture is proven
+    Then the reference architecture is published, with its observability pattern, for every Product Team's Product engineering
+
+  Scenario: A drafted architecture that is not vouched for, or is declined, is not published
+    Given a reference architecture has been drafted with AI
+    When the Reference architect has not vouched for it, or declines it
+    Then it is not published
+    And the reference architectures already published are unchanged
+
+  Scenario: An architecture is not published without how to observe it and a confirmed demonstration
+    Given a reference architecture has been drafted with AI
+    And it has no approved observability pattern, or its demonstration has not been confirmed
+    When it is put forward for publication
+    Then it is not published
+
+  Scenario: A published reference architecture is advice, and each team chooses its own architecture
+    Given a reference architecture has been published
+    When a Product Team chooses the architecture for its product
+    Then the team is free to adopt it, adapt it or not use it
+    And departing from it needs no exception
+    And only a standard approved in the Management Team's Standards subdomain would bind the team
+    And no adoption is recorded by publishing it

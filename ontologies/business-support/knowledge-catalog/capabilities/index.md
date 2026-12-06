@@ -124,6 +124,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Team capacity planning](team-capacity-planning.md) | Balancing the team's available capacity against expected demand for its services. | draft |
 | [Team coaching](team-coaching.md) | Coaches a whole team on working without managers, helping it build its own sustainable ways of working. | draft |
 | [Team decision log](team-decision-log.md) | Recording the team's collective decisions and their status so members can find and revisit them. | draft |
+| [Team process improvement](team-process-improvement.md) | Measuring and improving the Business Support Team's own working processes, with the team itself deciding and carrying out the changes (graph description). | draft |
 | [Team risk reporting](team-risk-reporting.md) | Identifying the risks to the Business Support Team's own delivery and budget and reporting them to the Management Team's enterprise risk owner. | draft |
 | [Team usage reporting](team-usage-reporting.md) | Reporting each team's service usage back to it transparently. | draft |
 | [Team work planning](team-work-planning.md) | Planning and coordinating the Business Support Team's own work. | draft |

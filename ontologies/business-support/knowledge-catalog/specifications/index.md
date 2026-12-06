@@ -124,6 +124,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Team capacity planning](team-capacity-planning.feature) | 4 scenarios. | draft |
 | [Team coaching](team-coaching.feature) | 4 scenarios. | draft |
 | [Team decision log](team-decision-log.feature) | 4 scenarios. | draft |
+| [Team process improvement](team-process-improvement.feature) | 4 scenarios. | draft |
 | [Team risk reporting](team-risk-reporting.feature) | 4 scenarios. | draft |
 | [Team usage reporting](team-usage-reporting.feature) | 5 scenarios. | draft |
 | [Team work planning](team-work-planning.feature) | 4 scenarios. | draft |

@@ -602,6 +602,17 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/people-and-pay-framework-steward
+- id: mgmt:access/commitment-matching
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/commitment-matching/propose-commitment-match
+  - mgmt:permission/commitment-matching/approve-commitment-match
+  - mgmt:permission/commitment-matching/read-commitment-match
+  basis: owned_by
+  roles:
+  - mgmt:role/management-work-coordinator
 - id: mgmt:access/company-benchmarking
   label: Benchmark the corporation against other companies
   description: Compile, approve or return a comparison of the corporation with other companies, and read the approved one.
@@ -2237,6 +2248,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/financial-controller
+- id: mgmt:access/key-person-dependency-management
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/key-person-dependency-management/check-key-person-dependency
+  - mgmt:permission/key-person-dependency-management/record-key-person-dependency
+  - mgmt:permission/key-person-dependency-management/hand-over-dependency
+  - mgmt:permission/key-person-dependency-management/issue-continuity-input
+  basis: owned_by
+  roles:
+  - mgmt:role/management-responsibilities-steward
 - id: mgmt:access/leave-administration
   label: Administer leave
   description: Record employees' leave and long absences, work out entitlement from the published rules, and read the leave record.
@@ -3374,6 +3397,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/investor-relations-officer
+- id: mgmt:access/responsibility-allocation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/responsibility-allocation/propose-allocation
+  - mgmt:permission/responsibility-allocation/record-allocation
+  - mgmt:permission/responsibility-allocation/read-allocation
+  basis: owned_by
+  roles:
+  - mgmt:role/management-responsibilities-steward
 - id: mgmt:access/revenue-concentration-monitoring
   label: Monitor revenue concentration
   description: Set the concentration thresholds, have the concentration measured and read the exposure.
@@ -3556,6 +3590,19 @@ access_capabilities:
   - bss:role/service-catalog-owner
   - bss:role/service-request-coordinator
   - bss:role/service-demand-analyst
+- id: mgmt:access/service-performance-review
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/service-performance-review/check-performance-against-agreement
+  - mgmt:permission/service-performance-review/propose-review
+  - mgmt:permission/service-performance-review/approve-review
+  - mgmt:permission/service-performance-review/decline-review
+  - mgmt:permission/service-performance-review/read-review-result
+  basis: owned_by
+  roles:
+  - mgmt:role/shared-services-agreement-owner
 - id: mgmt:access/service-standards-alignment-review
   label: Reviewing service agreements against service standards
   description: See where a service agreement does and does not meet the approved service standards, to supply the current standards and their versions.

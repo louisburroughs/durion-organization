@@ -1,0 +1,178 @@
+# Tool design for the capability "Commitment matching" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/commitment-matching, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here matches work to a member who has not confirmed it, allocates
+# or reallocates a responsibility, or reads a TMLU.
+
+id: "mgmt:tools/operations/commitment-matching"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/commitment-matching"
+contract: "mgmt:catalog/contract/commitment-matching"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/commitment-matching/propose-commitment-match"
+    purpose: "Propose which planned work goes to which member, from the plan and the allocation of responsibilities, and report work no member's commitments cover."
+    kind: command
+    when_to_use: >-
+      Use it when work is planned or replanned: after a member departs or is absent, after responsibilities are
+      reallocated, at the start of a planning period, or when a member is on leave.
+      The proposal binds no member until the member confirms and the match is approved.
+    when_not_to_use: >-
+      Never use it to allocate or reallocate a responsibility, or to read a member's TMLU.
+      It decides nothing about unmatched work beyond reporting it.
+    inputs:
+      - fact: "The drafted, revised or current plan of the team's work, including open commitments to replan"
+        from: "mgmt:subdomain/project-management"
+        personal_data: true
+        required: always
+        note: "Open: whether the draft or only the approved plan is matched (contract open question 4)."
+      - fact: "Which member holds which responsibility, after any reallocation"
+        from: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "What each member has committed to"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "A TMLU for Management Team members is not ratified (contract open question 1)."
+      - fact: "That a member has left, is absent or is on leave, and when; never the reason"
+        from: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: conditional
+        note: "When a member is not available. For leave, no context-map row carries the notice from Payroll & benefits (contract open question 7)."
+    outputs:
+      - fact: "Which planned work is proposed for which member"
+        to: "mgmt:role/management-work-coordinator"
+        personal_data: true
+      - fact: "Which planned work no member's commitments cover; it names no person"
+        to: "mgmt:role/management-work-coordinator"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 4, 5]
+    errors:
+      - "mgmt.not-ready.planned-work-to-match-missing"
+      - "mgmt.not-ready.allocation-of-responsibilities-missing"
+      - "mgmt.declined.commitment-matching-allocates-no-responsibility"
+      - "mgmt.undecided.unmatched-work-follow-up"
+      - "mgmt.undecided.matching-and-plan-approval-order"
+      - "mgmt.undecided.overcommitment-measure"
+      - "mgmt.undecided.management-tmlu-not-ratified"
+    permission: "mgmt:permission/commitment-matching/propose-commitment-match"
+    callers:
+      roles:
+        - "mgmt:role/management-work-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/management-work-coordinator"
+      moment: before_effect
+      what_is_approved: "That the proposed matches, once each member has confirmed, are the team's matches of work to members."
+    open: true
+    open_note: "Contract open questions 1, 3 and 4: where commitments are read from, what follows for unmatched work, and the order against plan approval."
+
+  - id: "mgmt:operation/commitment-matching/approve-commitment-match"
+    purpose: "Approve a proposed match that the member has confirmed, so that the work is matched to that member in the team's plan."
+    kind: command
+    when_to_use: >-
+      Use it when the member has confirmed taking on the matched work and the match is to be passed on to the plan
+      and to progress tracking.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      Do not use it for a match the member has not confirmed; it allocates no responsibility and changes no allocation.
+    inputs:
+      - fact: "Which planned work is proposed for which member"
+        from: "mgmt:subdomain/project-management"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "That the member confirms taking on the matched work"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From the member; the graph has no role for a member as such."
+      - fact: "That the confirmed match is approved"
+        from: "mgmt:role/management-work-coordinator"
+        personal_data: false
+        required: always
+        note: "The approver is Proposed (contract open question 2)."
+    outputs:
+      - fact: "Which planned work is matched to which member, confirmed and approved"
+        to: "mgmt:subdomain/project-management"
+        personal_data: true
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "mgmt.not-ready.commitment-match-not-confirmed-by-member"
+      - "mgmt.not-ready.commitment-match-not-approved"
+      - "mgmt.declined.commitment-match-not-approved"
+      - "mgmt.undecided.commitment-match-approver"
+      - "mgmt.undecided.declined-commitment-match"
+    permission: "mgmt:permission/commitment-matching/approve-commitment-match"
+    callers:
+      roles:
+        - "mgmt:role/management-work-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/management-work-coordinator"
+      moment: before_effect
+      what_is_approved: "That the confirmed match stands and the work is matched to that member."
+    open: true
+    open_note: "Contract open questions 2 and 6: who approves besides the member, and a member who declines."
+
+  - id: "mgmt:operation/commitment-matching/read-commitment-match"
+    purpose: "Read which planned work is matched to which member, and which work is unmatched."
+    kind: query
+    when_to_use: >-
+      Use it to track progress against the plan, to see the load on members in a coverage review, or to follow
+      the replanning of a departing or absent member's open commitments.
+    when_not_to_use: >-
+      It changes nothing. A proposed match is not returned as a match.
+    inputs:
+      - fact: "The planned work asked about"
+        from: "mgmt:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Which planned work is matched to which member, confirmed and approved"
+        to: "mgmt:subdomain/project-management"
+        personal_data: true
+      - fact: "Which planned work no member's commitments cover; it names no person"
+        to: "mgmt:role/management-work-coordinator"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-found.commitment-match-not-found"
+    permission: "mgmt:permission/commitment-matching/read-commitment-match"
+    callers:
+      roles:
+        - "mgmt:role/management-work-coordinator"
+        - "mgmt:role/management-responsibilities-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: everything the capability takes in and hands on stays inside the Team Management domain; the notice of leave from Payroll & benefits has no context-map row or cross-domain contract (contract open question 7)."
+  - "The member's confirmation has no caller role: the graph has no role for a member as such."
+  - "The existing codes mgmt.not-ready.allocation-of-responsibilities-missing and mgmt.undecided.management-tmlu-not-ratified are reused with a wider meaning than errors.md gives them."
+  - "Matches are personal data about members; no review of the personal-data flags by Data Management & Security has been done."

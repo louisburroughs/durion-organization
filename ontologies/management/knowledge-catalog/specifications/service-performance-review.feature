@@ -1,0 +1,43 @@
+# id: mgmt:catalog/specification/service-performance-review
+# status: draft
+# steward: TBD
+# capability: mgmt:capability/service-performance-review
+# sources: ontologies/management/domain-models/journey-map.md (Reviewing shared-service performance, stages 1 to 6, trigger and outcome),
+#          ontologies/management/knowledge-graph/graph.yaml (description, mode reason),
+#          mgmt:catalog/contract/service-agreement-management, bss:catalog/contract/service-level-performance-reporting
+# Limited to mgmt:journey/service-performance-review, stages 3 and 6, and to Business Support services.
+# Not covered, because undecided: what follows a poor review; Technical Team services; publication to Product Teams;
+# a review with no satisfaction result; when a review falls due. See Open questions in capabilities/service-performance-review.md.
+Feature: Service performance review
+
+  Scenario: A service's performance is reviewed against its agreement
+    Given a service agreement is in force for a Business Support service
+    And a service level performance report has been issued for the service for the period under review
+    When the Shared services agreement owner approves the drafted review
+    Then the review result shows how the service performed against its agreement and its published service levels
+    And the review result is to hand for agreeing improvements
+
+  Scenario: A drafted review is not the review's result
+    Given a review of a Business Support service has been drafted
+    And the Shared services agreement owner has not approved it
+    When the review result for the service is read
+    Then no review result is shown for that period
+
+  Scenario: Nothing is reviewed without reported performance
+    Given a service agreement is in force for a Business Support service
+    And no service level performance report has been issued for the service
+    When a review of the service is asked for
+    Then no review is drafted
+    And no measure is assumed in place of the report
+
+  Scenario: A review changes no agreement by itself
+    Given the Shared services agreement owner has approved a review result showing the service does not match its agreement
+    When the review is complete
+    Then the service agreement in force stays as it was
+    And any change to it is agreed by both sides in Service agreement management
+
+  Scenario: The next review follows up the improvements agreed at the last one
+    Given improvements were agreed for a Business Support service after its previous review
+    And the next review of the service falls due
+    When the Shared services agreement owner approves the drafted review
+    Then the review result shows whether each improvement agreed at the previous review was made
