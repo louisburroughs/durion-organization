@@ -516,6 +516,46 @@ permissions:
   ai_agent: with_person
   description: Read the approved research method domain agents follow in gathering and citing evidence.
   described: true
+- id: tech:permission/agent-requirements-drafting/record-agent-requirements-draft
+  capability: tech:capability/agent-requirements-drafting
+  kind: command
+  operations:
+  - tech:operation/agent-requirements-drafting/record-agent-requirements-draft
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/agent-requirements-drafting/approve-agent-requirements-draft
+  capability: tech:capability/agent-requirements-drafting
+  kind: command
+  operations:
+  - tech:operation/agent-requirements-drafting/approve-agent-requirements-draft
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/agent-requirements-drafting/propose-agent-requirements
+  capability: tech:capability/agent-requirements-drafting
+  kind: command
+  operations:
+  - tech:operation/agent-requirements-drafting/propose-agent-requirements
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/agent-requirements-drafting/read-agent-requirements
+  capability: tech:capability/agent-requirements-drafting
+  kind: query
+  operations:
+  - tech:operation/agent-requirements-drafting/read-agent-requirements
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/agent-tooling-from-methods/record-method-selection
   capability: tech:capability/agent-tooling-from-methods
   kind: command
@@ -566,6 +606,46 @@ permissions:
   ai_agent: with_person
   description: Read the approved tooling for a method and which method it implements.
   described: true
+- id: tech:permission/ai-agent-standards-proposal/propose-agent-requirements-draft
+  capability: tech:capability/ai-agent-standards-proposal
+  kind: command
+  operations:
+  - tech:operation/ai-agent-standards-proposal/propose-agent-requirements-draft
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/ai-agent-standards-proposal/approve-agent-requirements-proposal
+  capability: tech:capability/ai-agent-standards-proposal
+  kind: command
+  operations:
+  - tech:operation/ai-agent-standards-proposal/approve-agent-requirements-proposal
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/ai-agent-standards-proposal/decline-agent-requirements-draft
+  capability: tech:capability/ai-agent-standards-proposal
+  kind: command
+  operations:
+  - tech:operation/ai-agent-standards-proposal/decline-agent-requirements-draft
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/ai-agent-standards-proposal/read-agent-requirements-proposal
+  capability: tech:capability/ai-agent-standards-proposal
+  kind: query
+  operations:
+  - tech:operation/ai-agent-standards-proposal/read-agent-requirements-proposal
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/ai-assisted-interview-method/propose-interview-method
   capability: tech:capability/ai-assisted-interview-method
   kind: command
@@ -1816,6 +1896,46 @@ permissions:
   ai_agent: with_person
   description: See whether a packaged innovation's recommendation and its adoptions have already been passed to the register.
   described: true
+- id: tech:permission/innovation-generalization/propose-generalization
+  capability: tech:capability/innovation-generalization
+  kind: command
+  operations:
+  - tech:operation/innovation-generalization/propose-generalization
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/innovation-generalization/approve-generalization
+  capability: tech:capability/innovation-generalization
+  kind: command
+  operations:
+  - tech:operation/innovation-generalization/approve-generalization
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/innovation-generalization/decline-generalization
+  capability: tech:capability/innovation-generalization
+  kind: command
+  operations:
+  - tech:operation/innovation-generalization/decline-generalization
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/innovation-generalization/read-generalized-innovation
+  capability: tech:capability/innovation-generalization
+  kind: query
+  operations:
+  - tech:operation/innovation-generalization/read-generalized-innovation
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/innovation-packaging/propose-package
   capability: tech:capability/innovation-packaging
   kind: command
@@ -3486,6 +3606,46 @@ permissions:
   ai_agent: with_person
   description: See the differences between the registry and the data catalog that are not settled, and which side each lies on.
   described: true
+- id: tech:permission/release-and-roll-back-practice/propose-release-practice
+  capability: tech:capability/release-and-roll-back-practice
+  kind: command
+  operations:
+  - tech:operation/release-and-roll-back-practice/propose-release-practice
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/release-and-roll-back-practice/publish-release-practice
+  capability: tech:capability/release-and-roll-back-practice
+  kind: command
+  operations:
+  - tech:operation/release-and-roll-back-practice/publish-release-practice
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/release-and-roll-back-practice/decline-release-practice
+  capability: tech:capability/release-and-roll-back-practice
+  kind: command
+  operations:
+  - tech:operation/release-and-roll-back-practice/decline-release-practice
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/release-and-roll-back-practice/list-release-practices
+  capability: tech:capability/release-and-roll-back-practice
+  kind: query
+  operations:
+  - tech:operation/release-and-roll-back-practice/list-release-practices
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/research-agenda-setting/list-candidate-topics
   capability: tech:capability/research-agenda-setting
   kind: query
@@ -3946,6 +4106,36 @@ permissions:
   ai_agent: with_person
   description: See the searches and adoption help recorded, by model and team, for review; changes nothing.
   described: true
+- id: tech:permission/shared-model-fault-notification/issue-fault-warning
+  capability: tech:capability/shared-model-fault-notification
+  kind: command
+  operations:
+  - tech:operation/shared-model-fault-notification/issue-fault-warning
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/shared-model-fault-notification/list-fault-warnings
+  capability: tech:capability/shared-model-fault-notification
+  kind: query
+  operations:
+  - tech:operation/shared-model-fault-notification/list-fault-warnings
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/shared-model-fault-notification/read-fault-warning
+  capability: tech:capability/shared-model-fault-notification
+  kind: query
+  operations:
+  - tech:operation/shared-model-fault-notification/read-fault-warning
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/shared-vendor-selection/check-vendor-candidates
   capability: tech:capability/shared-vendor-selection
   kind: query

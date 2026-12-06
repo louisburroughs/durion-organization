@@ -3125,6 +3125,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/portfolio-steward
+- id: mgmt:access/product-ontology-guideline-approval
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/product-ontology-guideline-approval/check-guideline-proposal
+  - mgmt:permission/product-ontology-guideline-approval/propose-guideline-decision
+  - mgmt:permission/product-ontology-guideline-approval/approve-guideline
+  - mgmt:permission/product-ontology-guideline-approval/decline-guideline
+  basis: owned_by
+  roles:
+  - mgmt:role/standards-steward
 - id: mgmt:access/product-sale-negotiation-lead
   label: Leading the negotiation of a product sale
   description: 'The Chief executive officer''s contribution to a product sale or spin-off (leadership of negotiations): reading it and contributing to its case, and reading a product''s succession decision.'

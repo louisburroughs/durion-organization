@@ -1,0 +1,199 @@
+# Tool design for the capability "Innovation generalization". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/innovation-generalization, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: pt:journey/local-innovation-sharing, stage 6, and the capability contract only.
+id: "tech:tools/operations/innovation-generalization"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/innovation-generalization"
+contract: "tech:catalog/contract/innovation-generalization"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/innovation-generalization/propose-generalization"
+    purpose: "Restate a received innovation out of its origin team's terms in general terms and put the draft generalization to the Innovation generalizer."
+    kind: command
+    when_to_use: >-
+      Use it when an innovation recorded as received has been put forward for generalization and is to be
+      restated in general terms. The draft stands for nothing until the Innovation generalizer approves it.
+    when_not_to_use: >-
+      It never validates, packages or offers anything for reuse, never touches the origin team's product
+      and assigns no intellectual property. It does not decide whether a local trial is enough to put an
+      innovation forward.
+    inputs:
+      - fact: "The received innovation"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: always
+        note: "Whether the material names the member who made the discovery is open (entry, Personal data)."
+      - fact: "Experiment results and lessons"
+        from: "tech:role/technology-researcher"
+        personal_data: false
+        required: open
+        note: "Whether a Technical Team experiment is needed in this journey is open (contract open question 1)."
+      - fact: "The result of the local trial"
+        from: "pt:subdomain/local-innovation"
+        personal_data: false
+        required: open
+        note: "Arrives with the shared innovation; whether it counts as a result that holds up is open (contract open question 1)."
+    outputs:
+      - fact: "The draft generalization, awaiting approval"
+        to: "tech:role/innovation-generalizer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 3, 4, 5]
+    errors:
+      - "tech.not-found.received-innovation-not-found"
+      - "tech.not-ready.innovation-not-put-forward-for-generalization"
+      - "tech.undecided.promising-result-criterion-not-defined"
+      - "tech.undecided.ip-recording-before-generalization"
+      - "tech.undecided.innovation-material-data-rules-not-stated"
+      - "tech.withdrawn.innovation-withdrawn-by-origin-team"
+      - "tech.declined.outside-innovation-generalization"
+    permission: "tech:permission/innovation-generalization/propose-generalization"
+    callers:
+      roles:
+        - "tech:role/innovation-generalizer"
+        - "tech:role/technology-researcher"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/innovation-generalizer"
+      moment: before_effect
+      what_is_approved: "That the draft keeps the original meaning of the innovation, before it stands as a generalized innovation."
+    open: true
+    open_note: "Contract open questions 1, 3 and 4: what puts an innovation forward with no Technical Team experiment, whether IP recording comes first, and which data may be carried into a draft."
+
+  - id: "tech:operation/innovation-generalization/approve-generalization"
+    purpose: "Approve a draft generalization, so that it stands as a generalized innovation available for cross-context validation."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Innovation generalizer role has checked the draft against the
+      received innovation and agrees it keeps the original meaning.
+    when_not_to_use: >-
+      Never called by an AI agent. Approving validates, packages, releases and recommends nothing, and
+      offers the innovation to no team.
+    inputs:
+      - fact: "The draft generalization, awaiting approval"
+        from: "tech:subdomain/generalization-validation"
+        personal_data: false
+        required: always
+      - fact: "The approval"
+        from: "tech:role/innovation-generalizer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The generalized innovation"
+        to: "tech:subdomain/generalization-validation"
+        personal_data: false
+    preconditions: [3, 4]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "tech.not-ready.generalization-not-drafted"
+      - "tech.undecided.meaning-check-with-origin-team-route"
+    permission: "tech:permission/innovation-generalization/approve-generalization"
+    callers:
+      roles:
+        - "tech:role/innovation-generalizer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/innovation-generalizer"
+      moment: before_effect
+      what_is_approved: "That the generalized innovation stands and is available for cross-context validation."
+    open: true
+    open_note: "Contract open question 2: how the original meaning is checked with the origin team is not recorded."
+
+  - id: "tech:operation/innovation-generalization/decline-generalization"
+    purpose: "Decline a draft generalization that does not keep the original meaning, so that it stands for nothing."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Innovation generalizer role finds the draft loses or changes the
+      meaning of the innovation as its origin team stated it.
+    when_not_to_use: >-
+      Never called by an AI agent. Declining a draft says nothing about the innovation's worth and changes
+      nothing in the origin team's product.
+    inputs:
+      - fact: "The draft generalization, awaiting approval"
+        from: "tech:subdomain/generalization-validation"
+        personal_data: false
+        required: always
+      - fact: "The approval"
+        from: "tech:role/innovation-generalizer"
+        personal_data: false
+        required: always
+        note: "Here: declined."
+    outputs:
+      - fact: "That the draft generalization was declined"
+        to: "tech:role/innovation-generalizer"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2, 4]
+    errors:
+      - "tech.not-ready.generalization-not-drafted"
+      - "tech.declined.generalization-not-accepted"
+    permission: "tech:permission/innovation-generalization/decline-generalization"
+    callers:
+      roles:
+        - "tech:role/innovation-generalizer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/innovation-generalizer"
+      moment: before_effect
+      what_is_approved: "That the draft is declined and stands for nothing."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/innovation-generalization/read-generalized-innovation"
+    purpose: "Find the approved generalized innovation for a received innovation."
+    kind: query
+    when_to_use: >-
+      Use it when a validation, a readiness judgement or packaging needs the innovation in its general
+      form, or to check whether a received innovation has been generalized.
+    when_not_to_use: >-
+      It never returns a draft that has not been approved, changes nothing and offers nothing for reuse.
+    inputs:
+      - fact: "The received innovation"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "The innovation asked about; an input fact, not a request to generalize."
+    outputs:
+      - fact: "The generalized innovation"
+        to: "tech:role/innovation-disseminator"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [1, 2, 3]
+    errors:
+      - "tech.not-found.generalized-innovation-not-found"
+    permission: "tech:permission/innovation-generalization/read-generalized-innovation"
+    callers:
+      roles:
+        - "tech:role/innovation-generalizer"
+        - "tech:role/technology-researcher"
+        - "tech:role/innovation-disseminator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is defined: the innovation comes from Technology research & experiments and the generalized innovation goes to Cross-context validation, both inside the domain; no cross-domain contract carries anything from this capability."
+  - "No operation replies to the origin team or checks meaning with it: no context-map row runs back to Local innovation (contract open question 2)."
+  - "No operation handles a withdrawal by the origin team beyond raising the error (contract open question 5)."
+  - "No review of the personal-data flags by Data Management & Security has been done."

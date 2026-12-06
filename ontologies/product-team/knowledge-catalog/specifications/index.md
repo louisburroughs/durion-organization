@@ -134,6 +134,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Roadmap item handoff](roadmap-item-handoff.feature) | 5 scenarios. | draft |
 | [Roadmap prioritization](roadmap-prioritization.feature) | 5 scenarios. | draft |
 | [Rule classification and state modeling](rule-classification-and-state-modeling.feature) | 5 scenarios. | draft |
+| [Rule correctness review](rule-correctness-review.feature) | 5 scenarios. | draft |
 | [Sales target setting](sales-target-setting.feature) | 5 scenarios. | draft |
 | [Sandbox environment provisioning](sandbox-environment-provisioning.feature) | 5 scenarios. | draft |
 | [Scope change initiation](scope-change-initiation.feature) | 4 scenarios. | draft |

@@ -42,6 +42,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Cross-context validation](cross-context-validation.feature) | 4 scenarios. | draft |
 | [Cross-team migration method](cross-team-migration-method.feature) | 4 scenarios. | draft |
 | [Customer off-boarding automation tooling](customer-off-boarding-automation-tooling.feature) | 5 scenarios. | draft |
+| [Decision input to standards](decision-input-to-standards.feature) | 4 scenarios. | draft |
 | [Dependency watch tooling](dependency-watch-tooling.feature) | 4 scenarios. | draft |
 | [Design method guidance](design-method-guidance.feature) | 4 scenarios. | draft |
 | [Development planning](development-planning.feature) | 5 scenarios. | draft |

@@ -1,0 +1,191 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/product-ontology-guideline-approval.
+id: "mgmt:tools/operations/product-ontology-guideline-approval"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/product-ontology-guideline-approval"
+contract: "mgmt:catalog/contract/product-ontology-guideline-approval"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/product-ontology-guideline-approval/check-guideline-proposal"
+    purpose: "Review a proposed product-ontology guideline against the existing guidelines and recorded decisions."
+    kind: query
+    when_to_use: >-
+      Use it when the Technical Team has proposed a new or changed guideline, before anyone decides on it.
+    when_not_to_use: >-
+      It changes nothing and approves nothing. Its findings are not a decision and bind no product ontology.
+    inputs:
+      - fact: "The proposed guideline"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+        note: "Whether the proposal arrives directly or through Technical standards is open."
+      - fact: "The existing guidelines and recorded decisions"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+      - fact: "The result of the consistency checks"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: open
+        note: "Whether the checks must pass first is open (contract open question 5)."
+    outputs:
+      - fact: "The review findings"
+        to: "mgmt:role/standards-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "mgmt.not-found.guideline-proposal-not-found"
+      - "mgmt.undecided.guideline-proposal-route"
+    permission: "mgmt:permission/product-ontology-guideline-approval/check-guideline-proposal"
+    callers:
+      roles:
+        - "mgmt:role/standards-steward"
+        - "mgmt:role/chief-technology-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "The route of a proposal into Standards is open (contract open question 3)."
+
+  - id: "mgmt:operation/product-ontology-guideline-approval/propose-guideline-decision"
+    purpose: "Draft a recommended decision on a reviewed guideline, with the reasons, for the Standards steward."
+    kind: command
+    when_to_use: >-
+      Use it once the review findings are ready, to put a recommendation to approve or not to the Standards steward.
+    when_not_to_use: >-
+      A recommendation is not a decision. Do not use it to change a guideline's wording, or before the
+      Product Teams have been heard if a rule comes to require it.
+    inputs:
+      - fact: "The proposed guideline"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+      - fact: "The review findings"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: always
+      - fact: "Technical judgement"
+        from: "mgmt:role/chief-technology-officer"
+        personal_data: false
+        required: open
+        note: "Whether it is required for every guideline is open."
+      - fact: "Product Teams' views"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "How Product Teams' ontology stewards are heard is open (contract open question 1)."
+    outputs:
+      - fact: "The guideline decision"
+        to: "mgmt:role/standards-steward"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 5]
+    errors:
+      - "mgmt.not-ready.guideline-review-not-done"
+      - "mgmt.undecided.guideline-product-team-hearing"
+    permission: "mgmt:permission/product-ontology-guideline-approval/propose-guideline-decision"
+    callers:
+      roles:
+        - "mgmt:role/standards-steward"
+        - "mgmt:role/chief-technology-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/standards-steward"
+      moment: before_effect
+      what_is_approved: "That the recommended decision goes forward to the Standards steward's own decision."
+    open: true
+    open_note: "Hearing the Product Teams and the CTO's part are open (contract open questions 1 and 5)."
+
+  - id: "mgmt:operation/product-ontology-guideline-approval/approve-guideline"
+    purpose: "Approve a proposed guideline as a standard every product ontology follows, and pass it to publication."
+    kind: command
+    when_to_use: >-
+      Use it when the Standards steward has read the proposal and the review findings and approves it.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not mark the guideline Established, which waits for the decision
+      to be recorded, and it does not publish the guideline.
+    inputs:
+      - fact: "The guideline decision"
+        from: "mgmt:role/standards-steward"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved guideline"
+        to: "mgmt:subdomain/standards"
+        personal_data: false
+      - fact: "The guideline decision"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 4, 5]
+    errors:
+      - "mgmt.not-found.guideline-proposal-not-found"
+      - "mgmt.not-ready.guideline-review-not-done"
+      - "mgmt.not-ready.guideline-not-approved-in-standards"
+      - "mgmt.undecided.guideline-decision-recording-handoff"
+    permission: "mgmt:permission/product-ontology-guideline-approval/approve-guideline"
+    callers:
+      roles:
+        - "mgmt:role/standards-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/standards-steward"
+      moment: before_effect
+      what_is_approved: "The guideline, as proposed, as a standard every product ontology follows."
+    open: true
+    open_note: "How the decision reaches a Decisions from review table is open (contract open question 2)."
+
+  - id: "mgmt:operation/product-ontology-guideline-approval/decline-guideline"
+    purpose: "Leave a proposed guideline Proposed, with the reasons for the Technical Team."
+    kind: command
+    when_to_use: >-
+      Use it when the Standards steward does not approve the proposed guideline.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not withdraw a guideline already approved, and it does not
+      decide a team's exception to an approved guideline.
+    inputs:
+      - fact: "The guideline decision"
+        from: "mgmt:role/standards-steward"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The guideline decision"
+        to: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [3, 5]
+    errors:
+      - "mgmt.declined.guideline-kept-proposed"
+      - "mgmt.undecided.guideline-proposal-route"
+    permission: "mgmt:permission/product-ontology-guideline-approval/decline-guideline"
+    callers:
+      roles:
+        - "mgmt:role/standards-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/standards-steward"
+      moment: before_effect
+      what_is_approved: "That the guideline stays Proposed, with the reasons given."
+    open: true
+    open_note: "No context-map row carries the decision back to Knowledge Engineering (contract open question 3)."
+
+events: []
+
+open_questions:
+  - "No event is defined: no cross-domain contract carries a product-ontology guideline between Knowledge Engineering and Standards, or a guideline decision from Standards to Governance."
+  - "Whether the Management Team decides by consensus or the Standards steward decides alone is open; the approver role is the graph's candidate owner."

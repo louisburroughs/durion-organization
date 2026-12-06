@@ -43,6 +43,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Cross-context validation](cross-context-validation.md) | Tests that a generalized innovation works beyond the team and product where it started. | draft |
 | [Cross-team migration method](cross-team-migration-method.md) | Supplying the method for a change that every team must make by a fixed date, such as moving off a shared technology or provider. | draft |
 | [Customer off-boarding automation tooling](customer-off-boarding-automation-tooling.md) | Builds the tools that automate the end of a customer subscription, following the process Business Support develops, for each Product Team to run on its own product. | draft |
+| [Decision input to standards](decision-input-to-standards.md) | Passes recurring or significant recorded decisions on as input to proposed standards (graph description). | draft |
 | [Dependency watch tooling](dependency-watch-tooling.md) | Pipeline tooling that tells a Product Team when a component its product ships has a known vulnerability, a licence change or has reached end of support, and helps it upgrade. | draft |
 | [Design method guidance](design-method-guidance.md) | Provides design and UX methods that Product Teams can adopt (graph description). | draft |
 | [Development planning](development-planning.md) | Turns an assessment into a development plan that mentoring then works from. | draft |

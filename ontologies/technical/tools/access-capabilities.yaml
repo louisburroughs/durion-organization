@@ -253,6 +253,18 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/agent-tooling-engineer
+- id: tech:access/agent-requirements-drafting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/agent-requirements-drafting/record-agent-requirements-draft
+  - tech:permission/agent-requirements-drafting/approve-agent-requirements-draft
+  - tech:permission/agent-requirements-drafting/propose-agent-requirements
+  - tech:permission/agent-requirements-drafting/read-agent-requirements
+  basis: owned_by
+  roles:
+  - tech:role/agent-tooling-engineer
 - id: tech:access/agent-safeguard-drafting
   label: Drafting safeguards for interview and observation agents
   description: Comparing and drafting the parts of the safeguards that apply to AI agents taking part in practitioner interviews and observation.
@@ -297,6 +309,18 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/observability-tooling-engineer
+- id: tech:access/ai-agent-standards-proposal
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/ai-agent-standards-proposal/propose-agent-requirements-draft
+  - tech:permission/ai-agent-standards-proposal/approve-agent-requirements-proposal
+  - tech:permission/ai-agent-standards-proposal/decline-agent-requirements-draft
+  - tech:permission/ai-agent-standards-proposal/read-agent-requirements-proposal
+  basis: owned_by
+  roles:
+  - tech:role/standards-proposer
 - id: tech:access/allocate-team-responsibilities
   label: Allocate the team's responsibilities
   description: 'Keep the Technical Team''s allocation of responsibilities: see who holds what, see load, skills and gaps, and record a responsibility a member has agreed to take.'
@@ -1257,6 +1281,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/innovation-disseminator
+- id: tech:access/innovation-generalization
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/innovation-generalization/propose-generalization
+  - tech:permission/innovation-generalization/approve-generalization
+  - tech:permission/innovation-generalization/decline-generalization
+  - tech:permission/innovation-generalization/read-generalized-innovation
+  basis: owned_by
+  roles:
+  - tech:role/innovation-generalizer
 - id: tech:access/interview-method-agent-input
   label: Contribute the agent side of the interview method
   description: Draft revisions that say what interview agents need of the method, and read the method agents are built on.
@@ -2308,6 +2344,18 @@ access_capabilities:
   - tech:role/ontology-methodologist
   - pt:role/domain-modeler
   - bss:role/data-steward
+- id: tech:access/release-and-roll-back-practice
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/release-and-roll-back-practice/propose-release-practice
+  - tech:permission/release-and-roll-back-practice/publish-release-practice
+  - tech:permission/release-and-roll-back-practice/decline-release-practice
+  - tech:permission/release-and-roll-back-practice/list-release-practices
+  basis: owned_by
+  roles:
+  - tech:role/pipeline-tooling-engineer
 - id: tech:access/release-shared-components
   label: Release shared components
   description: Drafting, deciding on and publishing releases of the shared frameworks and components products embed.
@@ -2593,6 +2641,17 @@ access_capabilities:
   - tech:permission/shared-model-adoption-support/record-governing-team-referral
   - tech:permission/shared-model-adoption-support/request-curator-help
   - tech:permission/shared-model-adoption-support/list-adoption-help
+  basis: owned_by
+  roles:
+  - tech:role/semantic-registry-curator
+- id: tech:access/shared-model-fault-notification
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/shared-model-fault-notification/issue-fault-warning
+  - tech:permission/shared-model-fault-notification/list-fault-warnings
+  - tech:permission/shared-model-fault-notification/read-fault-warning
   basis: owned_by
   roles:
   - tech:role/semantic-registry-curator

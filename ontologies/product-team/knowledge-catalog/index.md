@@ -11,5 +11,5 @@ Read this index first, then one group's index. What each folder holds is in the 
 | [Policies](policies/index.md) | 22 | Rules Durion has chosen |
 | [Invariants](invariants/index.md) | 1 | Rules that must always hold |
 | State models | 0 | Lifecycles of key entities |
-| [Specifications](specifications/index.md) | 156 | Expected behaviour, in Gherkin |
-| [Contracts](contracts/index.md) | 184 | What each capability and each link between domains promises |
+| [Specifications](specifications/index.md) | 157 | Expected behaviour, in Gherkin |
+| [Contracts](contracts/index.md) | 186 | What each capability and each link between domains promises |

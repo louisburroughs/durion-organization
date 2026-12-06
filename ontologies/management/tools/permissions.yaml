@@ -4766,6 +4766,46 @@ permissions:
   ai_agent: with_person
   description: See whether a product is run under cover, by whom and since when, and whether it has been returned to a team.
   described: true
+- id: mgmt:permission/product-ontology-guideline-approval/check-guideline-proposal
+  capability: mgmt:capability/product-ontology-guideline-approval
+  kind: query
+  operations:
+  - mgmt:operation/product-ontology-guideline-approval/check-guideline-proposal
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/product-ontology-guideline-approval/propose-guideline-decision
+  capability: mgmt:capability/product-ontology-guideline-approval
+  kind: command
+  operations:
+  - mgmt:operation/product-ontology-guideline-approval/propose-guideline-decision
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/product-ontology-guideline-approval/approve-guideline
+  capability: mgmt:capability/product-ontology-guideline-approval
+  kind: command
+  operations:
+  - mgmt:operation/product-ontology-guideline-approval/approve-guideline
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/product-ontology-guideline-approval/decline-guideline
+  capability: mgmt:capability/product-ontology-guideline-approval
+  kind: command
+  operations:
+  - mgmt:operation/product-ontology-guideline-approval/decline-guideline
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/product-sale-and-spin-off/read-product-sale
   capability: mgmt:capability/product-sale-and-spin-off
   kind: query

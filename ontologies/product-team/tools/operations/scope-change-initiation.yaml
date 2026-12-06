@@ -1,0 +1,251 @@
+# Tool design for the capability "Scope change initiation". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/scope-change-initiation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: an AI flag starts nothing until the Roadmap steward confirms it.
+# No operation here changes the roadmap, records the team's decision or decides
+# anything about the product mandate.
+
+id: "pt:tools/operations/scope-change-initiation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/scope-change-initiation"
+contract: "pt:catalog/contract/scope-change-initiation"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/scope-change-initiation/propose-scope-change"
+    purpose: "Flag a candidate improvement or need as changing what the product covers, with the comparison with the domain model behind it."
+    kind: command
+    when_to_use: >-
+      Use it when a roadmap item, a candidate improvement or a stated need may
+      change what the product covers. An AI agent may compare it with the
+      domain model and raise the flag. The flag starts nothing until the
+      Roadmap steward confirms it.
+    when_not_to_use: >-
+      Never use it to order an improvement within the existing scope; that is
+      Roadmap prioritization. It changes no roadmap and decides nothing about
+      the product mandate.
+    inputs:
+      - fact: "The candidate change: a roadmap item, candidate improvement or customer need"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: "A stated need may come from Customer feedback & discovery over the row 'feedback & needs'; whether it can identify a customer or a person is not recorded (contract open question 6)."
+      - fact: "The domain model"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: open
+        note: "No context-map row carries it to Product roadmap & improvement (contract open question 3)."
+      - fact: "The Domain modeler's input on whether the change alters the domain boundaries"
+        from: "pt:role/domain-modeler"
+        personal_data: false
+        required: open
+        note: "Contract open question 3."
+    outputs:
+      - fact: "The flagged scope change, with the comparison behind it"
+        to: "pt:role/roadmap-steward"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 4, 5]
+    errors:
+      - "pt.not-found.domain-model-not-found"
+      - "pt.undecided.new-product-scope-boundary"
+      - "pt.undecided.domain-model-reading-not-agreed"
+      - "pt.not-permitted.scope-change-initiation-decides-nothing"
+    permission: "pt:permission/scope-change-initiation/propose-scope-change"
+    callers:
+      roles:
+        - "pt:role/roadmap-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/roadmap-steward"
+      moment: before_effect
+      what_is_approved: "That the candidate changes what the product covers, before the scope change starts."
+    open: true
+    open_note: "Contract open questions 1 and 3: where the existing scope ends, and how the domain model reaches the comparison."
+
+  - id: "pt:operation/scope-change-initiation/approve-scope-change"
+    purpose: "Confirm that a flagged candidate is a scope change to start with the model."
+    kind: command
+    when_to_use: >-
+      Use it when the Roadmap steward has read the flag and the comparison
+      behind it and confirms the scope change.
+    when_not_to_use: >-
+      Never called by an AI agent. Confirming is not the team's decision on the
+      scope change and does not decide whether it replaces the product mandate.
+    inputs:
+      - fact: "The flagged scope change"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The Roadmap steward's confirmation"
+        from: "pt:role/roadmap-steward"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The confirmed scope change, ready to hand on"
+        to: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2, 5]
+    errors:
+      - "pt.not-found.scope-change-not-found"
+    permission: "pt:permission/scope-change-initiation/approve-scope-change"
+    callers:
+      roles:
+        - "pt:role/roadmap-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/roadmap-steward"
+      moment: before_effect
+      what_is_approved: "That the flagged candidate is a scope change to start with the model."
+    open: true
+    open_note: "Contract open question 2 (for the steward): whether the Roadmap steward's confirmation is enough, or the team's consensus is needed first."
+
+  - id: "pt:operation/scope-change-initiation/decline-scope-change"
+    purpose: "Decline a flagged scope change so that it does not stand and nothing starts."
+    kind: command
+    when_to_use: >-
+      Use it when the Roadmap steward finds that the flagged candidate is not a
+      scope change to start.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not withdraw a scope change already
+      handed on and does not place the candidate in the roadmap.
+    inputs:
+      - fact: "The flagged scope change"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The Roadmap steward's decline"
+        from: "pt:role/roadmap-steward"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the flag does not stand"
+        to: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+    preconditions: []
+    guarantees: [3]
+    errors:
+      - "pt.not-found.scope-change-not-found"
+      - "pt.declined.scope-change-flag-not-confirmed"
+    permission: "pt:permission/scope-change-initiation/decline-scope-change"
+    callers:
+      roles:
+        - "pt:role/roadmap-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/roadmap-steward"
+      moment: before_effect
+      what_is_approved: "That the flagged candidate is not a scope change and nothing starts."
+    open: true
+    open_note: "Contract open question 4: what becomes of a candidate whose flag is declined."
+
+  - id: "pt:operation/scope-change-initiation/hand-over-scope-change"
+    purpose: "Hand a confirmed scope change to Domain modeling & context mapping, where the change starts with the model."
+    kind: command
+    when_to_use: >-
+      Use it once the Roadmap steward has confirmed the scope change, so that
+      Scope change modeling can start.
+    when_not_to_use: >-
+      Never hand on a flag that has not been confirmed. It records no team
+      decision, changes no roadmap and decides nothing about the product
+      mandate.
+    inputs:
+      - fact: "The confirmed scope change"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The confirmed scope change"
+        to: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 2, 5]
+    errors:
+      - "pt.not-ready.scope-change-not-confirmed"
+      - "pt.not-found.scope-change-not-found"
+      - "pt.not-permitted.scope-change-initiation-decides-nothing"
+    permission: "pt:permission/scope-change-initiation/hand-over-scope-change"
+    callers:
+      roles:
+        - "pt:role/roadmap-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/roadmap-steward"
+      moment: before_effect
+      what_is_approved: "That the confirmed scope change goes to Domain modeling & context mapping."
+    open: true
+    open_note: "Cross-domain contract open questions 1 and 3: what a scope change must hold, and whether it can be withdrawn once handed on."
+
+  - id: "pt:operation/scope-change-initiation/list-scope-changes"
+    purpose: "List flagged scope changes awaiting confirmation, and confirmed scope changes handed on."
+    kind: query
+    when_to_use: >-
+      Use it to see which candidates have been flagged, confirmed or declined,
+      or, when modelling starts, which confirmed scope changes have been handed
+      on.
+    when_not_to_use: >-
+      It changes nothing. A flag that has not been confirmed is never returned
+      as a scope change to model.
+    inputs:
+      - fact: "The product asked about"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Flagged scope changes and whether each is confirmed or declined; confirmed scope changes handed on"
+        to: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "pt.not-found.scope-change-not-found"
+    permission: "pt:permission/scope-change-initiation/list-scope-changes"
+    callers:
+      roles:
+        - "pt:role/roadmap-steward"
+        - "pt:role/domain-modeler"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "pt:event/scope-change-initiation/scope-change-handed-over"
+    direction: emits
+    fact: "The confirmed scope change, to be modelled"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/product-roadmap-improvement-to-domain-modeling-context-mapping-scope-changes"
+    counterpart: "pt:subdomain/domain-modeling-context-mapping"
+    operation: "pt:operation/scope-change-initiation/hand-over-scope-change"
+
+open_questions:
+  - "Whether the Roadmap steward's confirmation is enough to start a scope change or the team's consensus is needed first is for the steward (contract open question 2); approve-scope-change may change shape when it is answered."
+  - "No context-map row carries the domain model or the Domain modeler's input to Product roadmap & improvement (contract open question 3); a builder cannot fix what the comparison may read until it is answered."
+  - "Where the existing product scope ends and how it is stated is not recorded (contract open question 1); the flag has no test to check against."
+  - "Whether scope changes are pushed when confirmed or read when modelling starts is open in the cross-domain contract (question 4); both an event and a list operation are designed."
+  - "The personal-data flags assume needs are stated by kind (contract open question 6); not reviewed by Data Management & Security."
