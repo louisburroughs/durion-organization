@@ -6,9 +6,11 @@ What the business can do. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
+| [Accessibility design](accessibility-design.md) | Designing the interface so that people with disabilities can use the product (graph description). | draft |
 | [Account expansion](account-expansion.md) | Identifying and pursuing opportunities for an existing customer to use more of the product. | draft |
 | [Account health monitoring](account-health-monitoring.md) | Tracking how well each customer account is succeeding with the product and spotting accounts at risk. | draft |
 | [Analytics data preparation](analytics-data-preparation.md) | Frames the questions an analysis must answer, and collects and prepares the usage, customer and commercial data it needs. | draft |
+| [API documentation](api-documentation.md) | The team can keep its product's API documentation complete and in step with its contracts (graph description, meaning unchanged). | draft |
 | [Approved knowledge publishing](approved-knowledge-publishing.md) | Making the approved catalog available as the product's published language for support, marketing and customer education. | draft |
 | [Architecture and framework selection](architecture-and-framework-selection.md) | Choosing and recording the product's architectures and frameworks within the approved standards, and asking for an exception to a standard where the team needs one. | draft |
 | [Authorized venture handover](authorized-venture-handover.md) | Passes the proposal, the drafted ontology and what the proposing team learned to whoever takes up the venture once the Management Team has authorized it, including the first members it forms for a new Product Team. | draft |
@@ -20,6 +22,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Budget tracking and variance](budget-tracking-and-variance.md) | Comparing actual spend and revenue with the budget, including the expense and company-card spend reported back from Payables and the cost of service credits and refunds, and flagging variances for the team to decide on. | draft |
 | [Campaign management](campaign-management.md) | Plans, runs and reviews the team's campaigns through marketing channels and agencies. | draft |
 | [Capacity and cost planning](capacity-and-cost-planning.md) | Forecasting production load, planning the infrastructure capacity to meet it and tracking what that capacity costs. | draft |
+| [Catalog change control](catalog-change-control.md) | The team can update its catalog before the product's behaviour changes, and check the ontology with the validation tooling (graph description, meaning unchanged). | draft |
 | [Catalog version history](catalog-version-history.md) | Keeping the history of approved meaning so that the team can establish which version of a term or rule was in force at a given time and who approved it. | draft |
 | [Change impact tracing](change-impact-tracing.md) | Tracing what a change of meaning affects across contracts, code, help content and positioning. | draft |
 | [Channel performance analysis](channel-performance-analysis.md) | Measures how each sales and marketing channel performs and reports the findings to the team. | draft |
@@ -27,6 +30,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Commitment and capacity matching](commitment-and-capacity-matching.md) | Matching planned work to the responsibilities and commitments members have taken on. | draft |
 | [Conflict of interest handling](conflict-of-interest-handling.md) | Recognizing when a member has a personal stake in a team decision, such as a removal, a bonus allocation or a TMLU review, and applying the conflict-of-interest rule set in Governance so the decision can still be made and stand. | draft |
 | [Consensus decision-making](consensus-decision-making.md) | Reaching the team's collective decisions by consensus, never by voting. | draft |
+| [Contract definition](contract-definition.md) | The team can write and maintain the capability contracts and cross-domain contracts that make its catalog rules enforceable (graph description, meaning unchanged). | draft |
 | [Contract signature routing](contract-signature-routing.md) | Gets each customer contract signed under delegated authority when within limits, and by the Management Team when above them. | draft |
 | [Customer analysis](customer-analysis.md) | Analyzes the customer base, such as segments, acquisition and retention patterns. | draft |
 | [Customer contract register](customer-contract-register.md) | Keeps the register of the team's signed customer contracts, what each one obliges the team to do and the service levels promised to each customer. | draft |
@@ -40,6 +44,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Customer screening referral](customer-screening-referral.md) | Passes a prospective customer's details to Compliance for trade screening before terms are agreed, and acts on the result. | draft |
 | [Customer terms negotiation](customer-terms-negotiation.md) | Agrees commercial terms with a customer on the plans and prices the team has set. | draft |
 | [Deadlock escalation](deadlock-escalation.md) | Taking an issue that stays unresolved after direct discussion, renegotiation, facilitation and conflict coaching to the Management Team. | draft |
+| [Delivery pipeline operation](delivery-pipeline-operation.md) | Building and running the product's build, test and deployment pipelines (graph description). | draft |
 | [Emergency referral and response](emergency-referral-and-response.md) | Recognizing when a situation crosses teams or cannot wait for consensus, raising it to the Management Team at once, and carrying out the binding decisions that come back while the team keeps handling its own product incident (graph... | draft |
 | [Facilitation, coaching and advice requests](facilitation-and-mediation-requests.md) | Asking Business Support for consensus facilitation, coaching or advice when the team cannot reach consensus or settle a disagreement on its own. | draft |
 | [Feature implementation](feature-implementation.md) | Building and coding the product to the approved catalog and contracts (graph description). | draft |
@@ -54,6 +59,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Key dependency tracking](key-dependency-tracking.md) | Managing the team's own key-person dependency: identifying where the product's operation, knowledge or critical access rests with a single holder, and reducing those dependencies before they threaten support of the product. | draft |
 | [Lead generation](lead-generation.md) | Turns prospect interest into leads and hands them to sales. | draft |
 | [Live product maintenance](live-product-maintenance.md) | Keeping the released product healthy by fixing defects, applying patches and upgrading its dependencies. | draft |
+| [Local innovation trials](local-innovation-trials.md) | Tries a promising local idea on a small scale to show whether it has value before sharing or proposing it. | draft |
 | [Long-absence cover](long-absence-cover.md) | Reallocating an absent member's responsibilities and planning cover when a member is away for a long period. | draft |
 | [Mandatory change planning](mandatory-change-planning.md) | Planning a change the Management Team has declared mandatory into the team's own work, fitting it against other commitments and reporting progress toward the fixed date (graph description, candidate). | draft |
 | [Market and competitor analysis](market-and-competitor-analysis.md) | Studies the product's market, its size and competing or substitute products to inform positioning and pricing. | draft |
@@ -79,10 +85,12 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Plan and subscription design](plan-and-subscription-design.md) | Defines the product's plans and subscription tiers and what each includes, including the service levels and guarantees each plan offers. | draft |
 | [Post-incident review](post-incident-review.md) | Reviewing incidents and turning what was learned into fixes for the product (graph description). | draft |
 | [Price setting](price-setting.md) | Sets and revises the product's prices within the Management Team's pricing limits. | draft |
+| [Product brand management](product-brand-management.md) | Creates and looks after the product's own brand, beside the corporate brand (graph description). | draft |
 | [Product business model outline](product-business-model-outline.md) | Sets out, as part of a new product proposal, how the proposed product would earn and what it would need before it pays for itself. | draft |
 | [Product continuity planning](product-continuity-planning.md) | Planning how a successful product stays supported as the team and its members change. | draft |
 | [Product handover](product-handover.md) | Passing the product and its knowledge to successors or a receiving team once the Management Team has decided on a transfer, or to whoever the Management Team arranges as cover when the team cannot run its product. | draft |
 | [Product health assessment](product-health-assessment.md) | Judging from roadmap and product results whether the product and its team remain sustainable. | draft |
+| [Product launch coordination](product-launch-coordination.md) | Prepares and runs the market launch of a product or major release, checks that the team is ready for it and reviews the launch afterwards (graph description). | draft |
 | [Product P&L review](product-p-l-review.md) | Reading and interpreting the product's profit and loss from the books the Management Team keeps, so the team can act on it. | draft |
 | [Product positioning](product-positioning.md) | Defines who the product is for and how it is described, using the approved language of the product ontology. | draft |
 | [Product purchasing](product-purchasing.md) | Selecting and ordering goods and outside services for the product within the team's buying limits and budget. | draft |
@@ -95,17 +103,20 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Proposed ontology drafting](proposed-ontology-drafting.md) | Outlining the proposed ontology that a new product would start from. | draft |
 | [Purchase submission for payment](purchase-submission-for-payment.md) | Confirming what was received and passing the team's purchases to the Management Team's Payables to be paid. | draft |
 | [R&D fund allocation](r-d-fund-allocation.md) | Committing part of the team's profit share to research and development for the product. | draft |
+| [RAG source curation](rag-source-curation.md) | The team can find, license, record and maintain the reference material held as evidence in the product's RAG (graph description, meaning unchanged). | draft |
 | [Recovery exercising](recovery-exercising.md) | Rehearsing the product's recovery from backup and from loss of service, and recording whether it met the approved requirements. | draft |
 | [Release deployment](release-deployment.md) | Deploying the product's releases to production. | draft |
 | [Release planning and rollback](release-planning-and-rollback.md) | Planning each release, weighing its deployment risk, preparing the way back and telling those affected what is changing. | draft |
 | [Reliability monitoring](reliability-monitoring.md) | Observing the running product and tracking its reliability against the team's own targets and the service levels promised to customers. | draft |
 | [Renewal management](renewal-management.md) | Preparing and carrying out customer renewals, including the renewal conversation and review with the customer. | draft |
+| [Research privacy safeguards](research-privacy-safeguards.md) | The team can apply the published privacy requirements to its practitioner research, covering what is collected from practitioners and how it is kept (graph description, meaning unchanged). | draft |
 | [Responsibility allocation](responsibility-allocation.md) | Allocating the team's responsibilities among its members and surfacing gaps, overlaps and responsibilities held by one member only. | draft |
 | [Revenue and cost forecasting](revenue-and-cost-forecasting.md) | Projecting the product's revenue and costs, including the cost of running it in production, for the coming periods from prices, subscriptions and planned spend. | draft |
 | [Revenue expectation forecasting](revenue-expectation-forecasting.md) | Turning prices, plans and subscription numbers into revenue expectations for the team budget. | draft |
 | [Roadmap item handoff](roadmap-item-handoff.md) | Turning agreed roadmap items into defined items the team can plan into work (graph description). | draft |
 | [Roadmap prioritization](roadmap-prioritization.md) | Deciding and ordering the improvements to the product within its existing scope, as a collective team decision informed by strategy, feedback and analysis. | draft |
 | [Sales target setting](sales-target-setting.md) | Sets the product's sales goals and the measures used to track them, for the team to agree. | draft |
+| [Sandbox environment provisioning](sandbox-environment-provisioning.md) | Providing the team's non-production sandboxes for development and testing (graph description). | draft |
 | [Secure coding](secure-coding.md) | Building the product so that it meets the security policies and approved standards it must accept. | draft |
 | [Service credit and refund decisions](service-credit-and-refund-decisions.md) | Deciding whether a customer receives a service credit or refund, within the team pricing limit, and passing the decision to central billing to issue. | draft |
 | [Shipped component inventory](shipped-component-inventory.md) | Recording which third-party and open-source components and versions the product ships, using the Technical Team's tooling. | draft |
@@ -122,6 +133,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [TMLU record keeping](tmlu-record-keeping.md) | Keeping the team's own TMLU records within the team and carrying out the retention rules and legal holds that apply to them. | draft |
 | [TMLU review](tmlu-review.md) | Reviewing each member's TMLU against what was committed and revising it when responsibilities change. | draft |
 | [Trade-off reporting](trade-off-reporting.md) | Setting out progress and trade-offs in scope, time and capacity for the team to decide on by consensus. | draft |
+| [Usability testing](usability-testing.md) | Trying designs and prototypes with users to find usability problems before and after release (graph description). | draft |
 | [Usage analysis](usage-analysis.md) | Analyzes how customers use the product and reports usage insights for the roadmap. | draft |
 | [User experience design](user-experience-design.md) | Designing the product's user flows, interactions and interface before they are built (graph description). | draft |
 | [User guide and help content authoring](user-guide-and-help-content-authoring.md) | Writing and maintaining user guides and help content from the product's approved catalog. | draft |

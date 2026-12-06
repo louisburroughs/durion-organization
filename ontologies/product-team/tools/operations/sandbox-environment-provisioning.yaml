@@ -1,0 +1,180 @@
+# Tool design for the capability "Sandbox environment provisioning". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/sandbox-environment-provisioning, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: sandboxes are created and removed from templates as code, within
+# limits a role owns; a sandbox never runs the product for customers, and no
+# production or customer data is placed in one while the rule is undecided.
+
+id: "pt:tools/operations/sandbox-environment-provisioning"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/sandbox-environment-provisioning"
+contract: "pt:catalog/contract/sandbox-environment-provisioning"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/sandbox-environment-provisioning/publish-sandbox-template"
+    purpose: "Publish the sandbox template and limits from which sandboxes are created."
+    kind: command
+    when_to_use: >-
+      Use it when the Site reliability engineer sets or changes the template or the limits.
+    when_not_to_use: >-
+      It creates no sandbox. It never makes a template that runs the product for customers.
+    inputs:
+      - fact: "The sandbox template"
+        from: "pt:role/site-reliability-engineer"
+        personal_data: false
+        required: always
+        note: "With the Delivery engineer's infrastructure templates shared with production."
+      - fact: "The sandbox limits"
+        from: "pt:role/site-reliability-engineer"
+        personal_data: false
+        required: always
+        note: "Open: what they hold (contract open question 3)."
+    outputs:
+      - fact: "The published sandbox template and limits"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: []
+    guarantees: [3, 4]
+    errors:
+      - "pt.not-permitted.sandbox-used-as-production"
+    permission: "pt:permission/sandbox-environment-provisioning/publish-sandbox-template"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 3: what the template and limits hold, and how a change to them is agreed."
+
+  - id: "pt:operation/sandbox-environment-provisioning/issue-sandbox"
+    purpose: "Create a sandbox from the template for a member who needs a non-production environment."
+    kind: command
+    when_to_use: >-
+      Use it when a member asks for a sandbox to develop or test the product, including to build a
+      feature or trial a local innovation. It runs as code, within the limits.
+    when_not_to_use: >-
+      Not for running the product for customers: that is production, through DevOps. It places no
+      production or customer data in the sandbox.
+    inputs:
+      - fact: "The sandbox request"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The published sandbox template and limits"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Data for the sandbox"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "Flagged as possible personal data: whether production or customer data may be used is undecided (contract open question 1)."
+    outputs:
+      - fact: "The provided sandbox"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "pt.not-ready.sandbox-template-not-defined"
+      - "pt.declined.sandbox-request-outside-limits"
+      - "pt.undecided.production-or-customer-data-in-sandbox"
+      - "pt.undecided.sandbox-use-outside-the-team"
+      - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
+    permission: "pt:permission/sandbox-environment-provisioning/issue-sandbox"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+        - "pt:role/innovation-liaison"
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/delivery-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 and 4: data in a sandbox, and use from outside the team."
+
+  - id: "pt:operation/sandbox-environment-provisioning/dispose-sandbox"
+    purpose: "Remove a sandbox that is no longer needed."
+    kind: command
+    when_to_use: >-
+      Use it when the member using a sandbox, or the Site reliability engineer, asks for its removal.
+    when_not_to_use: >-
+      Not for sandboxes nobody has asked to remove: retiring them is undecided.
+    inputs:
+      - fact: "The removal request"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The removal of a sandbox"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: []
+    guarantees: [5]
+    errors:
+      - "pt.not-found.sandbox-not-found"
+      - "pt.undecided.sandbox-retirement-and-cost"
+      - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
+    permission: "pt:permission/sandbox-environment-provisioning/dispose-sandbox"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+        - "pt:role/innovation-liaison"
+        - "pt:role/site-reliability-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2: retirement of sandboxes nobody asks to remove, and their cost."
+
+  - id: "pt:operation/sandbox-environment-provisioning/list-sandboxes"
+    purpose: "List the team's sandboxes."
+    kind: query
+    when_to_use: >-
+      Use it to see which sandboxes exist, for example before asking for one or removing one.
+    when_not_to_use: >-
+      It changes nothing and shows nothing held inside a sandbox.
+    inputs:
+      - fact: "The team asked about"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The team's sandboxes"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "pt.not-found.sandbox-not-found"
+    permission: "pt:permission/sandbox-environment-provisioning/list-sandboxes"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/product-engineer"
+        - "pt:role/delivery-engineer"
+        - "pt:role/innovation-liaison"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "Whether production or customer data may enter a sandbox is undecided; the data input is flagged and has not been reviewed by Data Management & Security (contract open question 1)."
+  - "Retirement of sandboxes nobody asks to remove, and their cost, has no operation (contract open question 2)."

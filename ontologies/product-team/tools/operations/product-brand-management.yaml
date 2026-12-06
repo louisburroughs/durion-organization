@@ -1,0 +1,187 @@
+# Tool design for the capability "Product brand management". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/product-brand-management, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a product brand stands only by the team's consensus. No
+# operation here agrees a product brand for the team, changes the corporate
+# brand, or assigns intellectual property.
+
+id: "pt:tools/operations/product-brand-management"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/product-brand-management"
+contract: "pt:catalog/contract/product-brand-management"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/product-brand-management/propose-product-brand"
+    purpose: "Shape a draft product brand beside the corporate brand, for the team to agree."
+    kind: command
+    when_to_use: >-
+      Use it when the product brand is to be created or revised, with options AI produces and checks for consistency.
+      The Product marketer chooses what goes into the draft; the draft is not the team's product brand.
+    when_not_to_use: >-
+      Do not use it to record what the team agreed: that is record-product-brand.
+      It never changes the corporate brand and never runs with no person present.
+    inputs:
+      - fact: "The team's positioning, or its draft"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: open
+        note: "Whether a positioning is a condition is open (contract open question 5)."
+      - fact: "The corporate brand and its usage rules"
+        from: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+        required: open
+        note: "No context-map row carries them; how far they bind is open (contract open question 1)."
+      - fact: "Marketing methods"
+        from: "bss:subdomain/marketing-methods-training"
+        personal_data: false
+        required: conditional
+        note: "When the team uses one; not a condition."
+    outputs:
+      - fact: "The draft product brand"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 5]
+    errors:
+      - "pt.undecided.corporate-brand-rules-for-product-marketing"
+      - "mgmt.undecided.corporate-and-product-brand-boundary"
+      - "bss.declined.marketing-and-analysis-stay-with-team"
+    permission: "pt:permission/product-brand-management/propose-product-brand"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 5 and 6: corporate brand rules, positioning as a condition, what a product brand consists of."
+
+  - id: "pt:operation/product-brand-management/record-product-brand"
+    purpose: "Record the product brand the team agreed by consensus, so that it stands as the team's product brand."
+    kind: command
+    when_to_use: >-
+      Use it once the team has reached consensus on a draft product brand.
+      A draft the team did not agree is not recorded as the product brand; the earlier one stays.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It does not settle the brand by a vote or tie-breaker, assigns no intellectual property and sends nothing outside the company.
+    inputs:
+      - fact: "The draft product brand"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The team's consensus decision on the draft"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The team's product brand"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+      - fact: "The team's product brand, for sales"
+        to: "pt:subdomain/sales-customer-contracts"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 4]
+    errors:
+      - "pt.not-ready.product-brand-not-drafted"
+      - "pt.not-ready.product-brand-not-agreed"
+      - "pt.declined.consensus-not-reached"
+      - "pt.declined.vote-or-tie-breaker"
+      - "pt.not-permitted.product-brand-assigns-no-intellectual-property"
+      - "pt.undecided.product-marketing-disclosure-gate"
+    permission: "pt:permission/product-brand-management/record-product-brand"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+        - "pt:role/consensus-facilitator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 and 3: notice for IP recording and the disclosure gate."
+
+  - id: "pt:operation/product-brand-management/request-corporate-brand-change"
+    purpose: "Ask Brand & corporate communications for a change or new element in the corporate brand that the product brand needs."
+    kind: command
+    when_to_use: >-
+      Use it when the product brand cannot be shaped beside the corporate brand as it stands.
+    when_not_to_use: >-
+      It changes nothing in the corporate brand; the change is decided in Brand & corporate communications.
+      It never runs with no person present.
+    inputs:
+      - fact: "The draft product brand"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "A request for a change or new element in the corporate brand"
+        to: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+    preconditions: []
+    guarantees: [3]
+    errors:
+      - "pt.not-permitted.corporate-brand-changed-in-team"
+      - "pt.undecided.product-brand-handover-not-agreed"
+    permission: "pt:permission/product-brand-management/request-corporate-brand-change"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: no context-map row carries the request to Brand & corporate communications."
+
+  - id: "pt:operation/product-brand-management/read-product-brand"
+    purpose: "Read the team's product brand, or the current draft, and whether the team has agreed it."
+    kind: query
+    when_to_use: >-
+      Use it when materials are written, campaigns planned or a sale is prepared.
+    when_not_to_use: >-
+      It changes nothing.
+      A draft is never returned as the team's product brand.
+    inputs:
+      - fact: "The product whose brand is asked about"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The product brand, and whether the team has agreed it"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.product-brand-not-found"
+      - "pt.not-ready.product-brand-not-agreed"
+    permission: "pt:permission/product-brand-management/read-product-brand"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+        - "pt:role/account-executive"
+        - "pt:role/business-analyst"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row links Marketing with Brand & corporate communications or with Intellectual property support (contract open questions 1 and 2)."
+  - "No operation receives a press enquiry referred by Media relations: no row carries it and where in the team it is answered is open (contract open question 4); it would carry personal data."
+  - "No operation gives notice of a new product brand for IP recording: whether teams must notify is undecided (contract open question 2)."
+  - "The Consensus facilitator is given the record permission from the journey stage, not from a graph edge to this capability."

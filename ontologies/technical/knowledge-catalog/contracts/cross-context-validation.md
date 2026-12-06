@@ -1,0 +1,114 @@
+---
+id: tech:catalog/contract/cross-context-validation
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/cross-context-validation
+graph_nodes: [tech:capability/cross-context-validation]
+sources:
+  - tech:catalog/capability/cross-context-validation
+  - tech:catalog/specification/cross-context-validation
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - tech:catalog/contract/sandbox-provisioning
+  - tech:catalog/contract/non-production-isolation
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/knowledge-graph/graph.yaml
+---
+
+# Cross-context validation: capability contract
+
+Promises Packaging & dissemination, and the teams that may later pick an item up, that an item is a validated innovation only once the Innovation generalizer has approved a validation result showing it works beyond its origin, and that validation runs only in the Technical Team's isolated tools-development sandboxes, never in production. Written for `tech:journey/domain-agent-tooling-release`, stage 4. The names "validation result" and "approved validation result", and the grouping of inputs and outputs, are *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The item to validate | In this journey, agent tooling implementing a published domain agent method, built and tested in a sandbox; generally, a generalized innovation | Automation & agent tooling (Agent tooling from methods; Agent tooling engineer). Open: no context-map row (entry, open question 1). Otherwise Generalization & validation itself (Innovation generalization) | no | always |
+| The origin of the item | Which team and product the item was built for or discovered in, so that "beyond its origin" can be judged. Open: what counts for tooling built from a published method (entry, open question 2) | Innovation generalizer; Agent tooling engineer | no | always |
+| A validation sandbox | A tools-development sandbox provisioned for the validation and kept isolated | Tools-development sandboxes (Sandbox provisioning, guarantee 1; Non-production isolation, guarantees 1 and 2); Sandbox steward | no | always |
+| Ontology validation tooling | Tooling to check an item that touches product ontologies | Ontology quality toolsmith (graph). Open: no context-map row from Ontology quality & validation tooling (entry, open question 7) | no | when the item touches product ontologies |
+| The approval | Approved or declined, as a true account of the trials | Innovation generalizer (`tech:role/innovation-generalizer`) | no | before any result stands |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The validation result, awaiting approval | The trials run, the contexts tried, and where the item worked and where it did not | Innovation generalizer | no |
+| The approved validation result | Where the item was shown to work beyond its origin and where it was not | Packaging & dissemination, with the item, as a validated innovation when it was shown to work (row "validated innovations"); Innovation disseminator. Open: whether the Agent tooling engineer is told (entry, open question 4) | no |
+| That the validation result was declined | That the prepared result does not stand | Innovation generalizer; whoever prepared it | no |
+
+## Preconditions
+
+1. An item to validate has been handed over: in this journey, agent tooling built and tested in a tools-development sandbox (journey stage 3; specification, first scenario, Given). Open: by which route (entry, open question 1).
+2. A tools-development sandbox has been provisioned for the validation (`tech:catalog/contract/sandbox-provisioning`, precondition 1 lists "a validation" as a need, guarantee 1; graph `relates_to` Tools-development sandboxes).
+3. That sandbox is kept separate from production and from Product Teams' sandboxes (`tech:catalog/contract/non-production-isolation`, guarantees 1 and 2; third scenario).
+4. For a result to stand: a validation result has been prepared from trials in other contexts (graph mode reason; first and second scenarios). Open: which contexts (entry, open question 2).
+5. For a result to stand: the Innovation generalizer has approved it (graph mode reason; first and second scenarios).
+
+## Guarantees
+
+1. An approved validation result states where the item was shown to work beyond its origin and where it was not, and an item shown to work passes to Packaging & dissemination as a validated innovation ("An approved validation result passes a validated innovation on for packaging"; context-map row "validated innovations").
+2. A prepared result that the Innovation generalizer has not approved, or has declined, makes no item a validated innovation, and nothing passes on it ("A prepared validation result is not a validation until the Innovation generalizer approves it").
+3. Validation runs only in a tools-development sandbox kept separate from production and from Product Teams' sandboxes; nothing is validated in production or in a product's environment ("Validation runs only in the Technical Team's isolated tools-development sandboxes"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1).
+4. An item the approved result does not show working beyond its origin is not handed to Packaging & dissemination as a validated innovation ("An item not shown to work beyond its origin is not handed on").
+5. A validation result obliges no team to adopt the item and approves nothing in any product (Technical domain map, purpose, "Demonstrate, don't police"). No scenario states it.
+
+Not promised, because nothing recorded supports it: which contexts or how many are tried (entry, open question 2); validation in a Product Team's own sandbox (open question 3); what happens to an item that does not hold up (open question 4); validation on real or practitioner data (open question 5); a readiness judgement before packaging (open question 6).
+
+## Error behaviour
+
+`tech.undecided.sandbox-data-rules-not-stated` exists (raised by Sandbox provisioning); the other codes are new and are reported in the run notes for `errors.md`.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| Validation is asked for and no item has been handed over | `tech.not-ready.nothing-to-validate` | Nothing is run (precondition 1) | Hands the built and tested tooling, or the generalized innovation, over first |
+| Validation is to run and no isolated tools-development sandbox is ready for it | `tech.not-ready.validation-sandbox-not-ready` | Nothing is run anywhere else (preconditions 2 and 3; guarantee 3) | Asks the Sandbox steward for a sandbox, then tries again |
+| A validation result is to be approved or declined and none has been prepared | `tech.not-ready.validation-result-not-prepared` | Nothing is approved (precondition 4) | Has the trials run and the result prepared first |
+| The Innovation generalizer declines the validation result | `tech.declined.validation-result-not-accepted` | The item is not a validated innovation; nothing passes on (guarantee 2) | Has the trials rerun or the result corrected, and proposes it again |
+| A validation result is asked for an item and none has been approved | `tech.not-found.validation-result-not-found` | Nothing is returned; no prepared result is returned in its place | Checks whether the item has been validated |
+| A validation run is asked for in production or in a product's environment | `tech.declined.validation-in-production` | Nothing runs there (guarantee 3) | Validates in a tools-development sandbox |
+| A validation run is asked for in a Product Team's own product-development sandbox | `tech.undecided.validation-in-product-team-sandbox` | Nothing runs there on an assumption | Stops and raises the open question (entry, open question 3) |
+| It is needed which contexts count as beyond the item's origin, or how many must be tried | `tech.undecided.validation-contexts-not-defined` | No result is approved against an invented criterion | Stops and raises the open question (entry, open question 2) |
+| The built tooling is to come to this subdomain from Automation & agent tooling, and no agreed link carries it | `tech.undecided.agent-tooling-to-validation-route` | Nothing is taken in on an unrecorded link | Stops and raises the open question (entry, open question 1) |
+| A validation run needs real or practitioner data and the rules for which data may enter a sandbox are not stated | `tech.undecided.sandbox-data-rules-not-stated` | No such data is used | Stops and raises the open question (entry, open question 5) |
+
+## Rules enforced
+
+- [tech:catalog/policy/tools-development-sandboxes-are-non-production](../policies/tools-development-sandboxes-are-non-production.md) (point 1): precondition 3, guarantee 3, `tech.declined.validation-in-production`.
+- Technical domain map, purpose, "Demonstrate, don't police" (no catalog entry): guarantee 5.
+- The capability's candidate mode (graph: "a role holder approves each validation result"): preconditions 4 and 5, guarantees 1 and 2. A candidate, not a rule.
+
+## Related capabilities
+
+Edges to other capabilities of `tech:journey/domain-agent-tooling-release` only. Report only; proposed.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Agent tooling from methods (`tech:capability/agent-tooling-from-methods`) | precedes | Cross-context validation | Stage 3 before stage 4; the tooling validated is what stage 3 builds (precondition 1). Not `requires`: no agreed link brings the tooling to this subdomain (entry, open question 1) |
+| Cross-context validation | requires | Sandbox provisioning (`tech:capability/sandbox-provisioning`) | Precondition 2 holds only because Sandbox provisioning set the sandbox up (its guarantee 1; its precondition 1 names "a validation" as a need) |
+| Cross-context validation | requires | Non-production isolation (`tech:capability/non-production-isolation`) | Precondition 3 holds only because Non-production isolation keeps the sandbox separate (its guarantees 1 and 2) |
+
+The edge from Innovation packaging, which requires this capability's guarantee 1, is reported in that contract.
+
+## Links
+
+- Capability entry: [`../capabilities/cross-context-validation.md`](../capabilities/cross-context-validation.md)
+- Specification: [`../specifications/cross-context-validation.feature`](../specifications/cross-context-validation.feature)
+- Rules: [`../policies/tools-development-sandboxes-are-non-production.md`](../policies/tools-development-sandboxes-are-non-production.md)
+- Decisions: Technical domain map, purpose ("Practices and tooling, not execution"; "Demonstrate, don't police"); scope decision "Production operations"; Decisions from review, "Lab environments".
+- Cross-domain contracts it relies on: none. The validated innovation goes to Packaging & dissemination inside the same domain (shared kernel); the tooling comes from Automation & agent tooling on no recorded row.
+
+## Open questions
+
+1. How the built tooling reaches Generalization & validation (entry, open question 1): precondition 1 names the fact, not an agreed route.
+2. Which contexts count as beyond the origin, and how many (entry, open question 2): preconditions 4 and 5 cannot be checked against a stated criterion.
+3. Validation in a willing Product Team's own sandbox (entry, open question 3).
+4. What happens to an item that does not hold up, and whether the Agent tooling engineer is told (entry, open question 4).
+5. Which data may be used in a validation run (entry, open question 5).
+6. Whether a readiness judgement comes between validation and packaging in this journey (entry, open question 6).
+7. How ontology validation tooling reaches this subdomain (entry, open question 7).
+8. The secondary mode is deterministic; whether automated tests alone may produce a result in some runs is not recorded. Every result here needs approval.

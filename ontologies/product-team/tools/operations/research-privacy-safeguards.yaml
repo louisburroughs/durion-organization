@@ -1,0 +1,210 @@
+# Tool design for the capability "Research privacy safeguards" (Product Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/research-privacy-safeguards, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# The mode is AI-assisted: no command is unattended. Nothing here approves or
+# refuses the team's research on Business Support's behalf, and nothing sets a
+# retention period.
+
+id: "pt:tools/operations/research-privacy-safeguards"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/research-privacy-safeguards"
+contract: "pt:catalog/contract/research-privacy-safeguards"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/research-privacy-safeguards/check-research-against-requirements"
+    purpose: "Show which published privacy requirements bear on a planned round of practitioner research, and what is not covered."
+    kind: query
+    when_to_use: >-
+      Use it when the team plans practitioner research, or when the privacy requirements have changed,
+      to see which published requirements apply to what will be collected and how it will be kept.
+    when_not_to_use: >-
+      It never treats a draft requirement as one, and it approves or refuses nothing. It does not say
+      which US state or Canadian law applies.
+    inputs:
+      - fact: "The published privacy requirements"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: always
+      - fact: "The planned research"
+        from: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: false
+        required: always
+      - fact: "The safeguards practitioner research must follow"
+        from: "tech:subdomain/practitioner-research-methods"
+        personal_data: false
+        required: open
+        note: "Whether a row carries them and whether they bind is open (contract open question 4)."
+    outputs:
+      - fact: "The safeguards applied to the research"
+        to: "pt:role/practitioner-researcher"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "bss.not-ready.privacy-requirements-not-approved"
+      - "bss.not-found.no-privacy-requirement-published"
+      - "bss.undecided.privacy-jurisdictions-in-scope"
+      - "pt.undecided.technical-research-safeguards-binding"
+    permission: "pt:permission/research-privacy-safeguards/check-research-against-requirements"
+    callers:
+      roles:
+        - "pt:role/practitioner-researcher"
+        - "pt:role/domain-modeler"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which jurisdictions apply and whether the Technical Team's safeguards bind are open (contract open questions 2 and 4)."
+
+  - id: "pt:operation/research-privacy-safeguards/record-safeguards-applied"
+    purpose: "Record how a round of practitioner research applies the published requirements: what is collected and how it is kept."
+    kind: command
+    when_to_use: >-
+      Use it when the Practitioner researcher has decided how the research meets the published
+      requirements, before practitioners are recruited.
+    when_not_to_use: >-
+      It does not obtain or record a practitioner's consent, which is not defined. It records no
+      practitioner's personal data and is not an approval by Business Support.
+    inputs:
+      - fact: "The safeguards applied to the research"
+        from: "pt:role/practitioner-researcher"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The safeguards applied to the research"
+        to: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 6]
+    errors:
+      - "bss.not-ready.privacy-requirements-not-approved"
+      - "pt.undecided.practitioner-consent-recording"
+    permission: "pt:permission/research-privacy-safeguards/record-safeguards-applied"
+    callers:
+      roles:
+        - "pt:role/practitioner-researcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How consent is obtained and recorded is open (contract open question 1)."
+
+  - id: "pt:operation/research-privacy-safeguards/request-requirement-explanation"
+    purpose: "Ask Privacy & data protection what a published requirement means for the research, or for help to meet it."
+    kind: command
+    when_to_use: >-
+      Use it when the team is unsure how a published requirement bears on its practitioner research.
+    when_not_to_use: >-
+      Never to ask for the research to be checked, approved or refused; a data protection impact check
+      is a separate request. Never include a practitioner's personal data in the question.
+    inputs:
+      - fact: "A question about a requirement"
+        from: "pt:role/practitioner-researcher"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A question about a requirement"
+        to: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "bss.declined.privacy-publication-is-not-a-check"
+      - "bss.not-found.no-privacy-requirement-published"
+    permission: "pt:permission/research-privacy-safeguards/request-requirement-explanation"
+    callers:
+      roles:
+        - "pt:role/practitioner-researcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/research-privacy-safeguards/list-research-records"
+    purpose: "List the research records the team holds, with whether a legal hold covers each and whether its period has passed."
+    kind: query
+    when_to_use: >-
+      Use it to see which research records may be kept or disposed of.
+    when_not_to_use: >-
+      It shows kinds of record and their status, not their content. It sets no period.
+    inputs:
+      - fact: "The research records"
+        from: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: true
+        required: always
+      - fact: "A legal hold on research records"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: conditional
+        note: "When one is placed; no row carries it (contract open question 5)."
+    outputs:
+      - fact: "Research records kept or disposed of"
+        to: "pt:role/practitioner-researcher"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [4, 5]
+    errors:
+      - "pt.not-found.research-records-not-found"
+      - "pt.undecided.research-records-retention-period"
+    permission: "pt:permission/research-privacy-safeguards/list-research-records"
+    callers:
+      roles:
+        - "pt:role/practitioner-researcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No retention period is set and no row carries a legal hold (contract open questions 3 and 5)."
+
+  - id: "pt:operation/research-privacy-safeguards/dispose-research-records"
+    purpose: "Dispose of research records whose period has passed and which no legal hold covers."
+    kind: command
+    when_to_use: >-
+      Use it when the period Records management & retention sets for a kind of research record has
+      passed and no legal hold covers the records.
+    when_not_to_use: >-
+      Never on a period the team sets itself, never for records under a legal hold, and never by an
+      AI agent alone.
+    inputs:
+      - fact: "The research records"
+        from: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: true
+        required: always
+      - fact: "The retention period for research records"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+        note: "No period is set (contract open question 3)."
+    outputs:
+      - fact: "Research records kept or disposed of"
+        to: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: true
+    preconditions: [2, 3]
+    guarantees: [4, 5]
+    errors:
+      - "pt.not-found.research-records-not-found"
+      - "pt.declined.research-records-under-legal-hold"
+      - "pt.not-ready.research-records-retention-period-not-passed"
+      - "pt.undecided.research-records-retention-period"
+    permission: "pt:permission/research-privacy-safeguards/dispose-research-records"
+    callers:
+      roles:
+        - "pt:role/practitioner-researcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No period is set, and whether Records management & retention is told of a disposal is open (contract open questions 3 and 5)."
+
+open_questions:
+  - "No event: the only cross-domain contract on this capability's links (privacy requirements) is owned and emitted by Business Support; the team consumes it as an input fact."
+  - "How consent is obtained and recorded is not defined, so no operation records it (contract open question 1)."
+  - "The retention schedule and legal holds reach the team by no context-map row (contract open question 5)."
+  - "The personal-data flags on research records have not been reviewed by Data Management & Security."

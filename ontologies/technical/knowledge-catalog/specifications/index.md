@@ -10,19 +10,24 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Adoption support](adoption-support.feature) | 4 scenarios. | draft |
 | [Advancement and transfer reporting](advancement-and-transfer-reporting.feature) | 5 scenarios. | draft |
 | [Advancement criteria definition](advancement-criteria-definition.feature) | 5 scenarios. | draft |
+| [Agent evaluation tooling](agent-evaluation-tooling.feature) | 5 scenarios. | draft |
 | [Agent framework evaluation](agent-framework-evaluation.feature) | 5 scenarios. | draft |
+| [Agent tooling from methods](agent-tooling-from-methods.feature) | 5 scenarios. | draft |
 | [Billing service sourcing](billing-service-sourcing.feature) | 5 scenarios. | draft |
 | [Build-or-buy evaluation](build-or-buy-evaluation.feature) | 4 scenarios. | draft |
 | [Capability assessment](capability-assessment.feature) | 5 scenarios. | draft |
 | [Commitment matching](commitment-matching.feature) | 4 scenarios. | draft |
+| [Component adoption support](component-adoption-support.feature) | 5 scenarios. | draft |
 | [Component advisory and withdrawal](component-advisory-and-withdrawal.feature) | 5 scenarios. | draft |
 | [Component intake](component-intake.feature) | 5 scenarios. | draft |
 | [Component inventory tooling](component-inventory-tooling.feature) | 5 scenarios. | draft |
 | [Component maintenance and release](component-maintenance-and-release.feature) | 5 scenarios. | draft |
 | [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.feature) | 5 scenarios. | draft |
+| [Cross-context validation](cross-context-validation.feature) | 4 scenarios. | draft |
 | [Cross-team migration method](cross-team-migration-method.feature) | 4 scenarios. | draft |
 | [Customer off-boarding automation tooling](customer-off-boarding-automation-tooling.feature) | 5 scenarios. | draft |
 | [Dependency watch tooling](dependency-watch-tooling.feature) | 4 scenarios. | draft |
+| [Design method guidance](design-method-guidance.feature) | 4 scenarios. | draft |
 | [Development planning](development-planning.feature) | 5 scenarios. | draft |
 | [Emergency referral and response](emergency-referral-and-response.feature) | 5 scenarios. | draft |
 | [Escalation to Management](escalation-to-management.feature) | 4 scenarios. | draft |
@@ -30,6 +35,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Graduate intake](graduate-intake.feature) | 4 scenarios. | draft |
 | [Hiring within corporate procedures](hiring-within-corporate-procedures.feature) | 5 scenarios. | draft |
 | [Incident practice guidance](incident-practice-guidance.feature) | 5 scenarios. | draft |
+| [Innovation packaging](innovation-packaging.feature) | 4 scenarios. | draft |
 | [Learning effectiveness review](learning-effectiveness-review.feature) | 5 scenarios. | draft |
 | [Licence clearance record keeping](licence-clearance-record-keeping.feature) | 5 scenarios. | draft |
 | [Mandatory change tooling](mandatory-change-tooling.feature) | 5 scenarios. | draft |
@@ -44,8 +50,13 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [New-hire onboarding](new-hire-onboarding.feature) | 5 scenarios. | draft |
 | [Non-production isolation](non-production-isolation.feature) | 4 scenarios. | draft |
 | [Observability pattern adoption](observability-pattern-adoption.feature) | 4 scenarios. | draft |
+| [Ontology consistency checking](ontology-consistency-checking.feature) | 5 scenarios. | draft |
+| [Ontology coverage measurement](ontology-coverage-measurement.feature) | 5 scenarios. | draft |
+| [Pattern catalog curation](pattern-catalog-curation.feature) | 5 scenarios. | draft |
+| [Pipeline ontology checks](pipeline-ontology-checks.feature) | 5 scenarios. | draft |
 | [Portability pattern capture](portability-pattern-capture.feature) | 5 scenarios. | draft |
 | [Practical experimentation](practical-experimentation.feature) | 4 scenarios. | draft |
+| [Practitioner research safeguards](practitioner-research-safeguards.feature) | 5 scenarios. | draft |
 | [Product Team innovation intake](product-team-innovation-intake.feature) | 5 scenarios. | draft |
 | [Profit-share allocation](profit-share-allocation.feature) | 5 scenarios. | draft |
 | [Progress tracking](progress-tracking.feature) | 5 scenarios. | draft |
@@ -59,6 +70,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Sandbox provisioning](sandbox-provisioning.feature) | 4 scenarios. | draft |
 | [Shared vendor selection](shared-vendor-selection.feature) | 5 scenarios. | draft |
 | [Standard billing integration](standard-billing-integration.feature) | 5 scenarios. | draft |
+| [Standards check definition](standards-check-definition.feature) | 4 scenarios. | draft |
 | [Standards exception advice](standards-exception-advice.feature) | 4 scenarios. | draft |
 | [Team decision record keeping](team-decision-record-keeping.feature) | 4 scenarios. | draft |
 | [Team risk reporting](team-risk-reporting.feature) | 5 scenarios. | draft |

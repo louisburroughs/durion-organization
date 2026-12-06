@@ -13,7 +13,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: ""
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
 
 operations:
   - id: "bss:operation/legal-awareness-training/hand-over-training-content"

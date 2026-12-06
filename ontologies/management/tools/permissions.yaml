@@ -2456,6 +2456,56 @@ permissions:
   ai_agent: none
   description: Return the outcome of an escalated decision to the team that escalated it.
   described: true
+- id: mgmt:permission/executive-decision-list/check-matter
+  capability: mgmt:capability/executive-decision-list
+  kind: query
+  operations:
+  - mgmt:operation/executive-decision-list/check-matter
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/executive-decision-list/read-list
+  capability: mgmt:capability/executive-decision-list
+  kind: query
+  operations:
+  - mgmt:operation/executive-decision-list/read-list
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/executive-decision-list/propose-list-change
+  capability: mgmt:capability/executive-decision-list
+  kind: command
+  operations:
+  - mgmt:operation/executive-decision-list/propose-list-change
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/executive-decision-list/approve-list-change
+  capability: mgmt:capability/executive-decision-list
+  kind: command
+  operations:
+  - mgmt:operation/executive-decision-list/approve-list-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/executive-decision-list/decline-list-change
+  capability: mgmt:capability/executive-decision-list
+  kind: command
+  operations:
+  - mgmt:operation/executive-decision-list/decline-list-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/exit-feedback-collection/request-exit-feedback
   capability: mgmt:capability/exit-feedback-collection
   kind: command

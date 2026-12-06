@@ -1540,6 +1540,19 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/corporate-secretary
+- id: mgmt:access/executive-decision-list
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/executive-decision-list/check-matter
+  - mgmt:permission/executive-decision-list/read-list
+  - mgmt:permission/executive-decision-list/propose-list-change
+  - mgmt:permission/executive-decision-list/approve-list-change
+  - mgmt:permission/executive-decision-list/decline-list-change
+  basis: owned_by
+  roles:
+  - mgmt:role/corporate-secretary
 - id: mgmt:access/executive-rule-reading
   label: Executive rule reading
   description: Reads the code of conduct and the reserved and delegated decision rights that the executives agree.

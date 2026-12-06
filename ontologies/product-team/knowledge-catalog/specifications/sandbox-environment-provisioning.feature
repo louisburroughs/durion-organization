@@ -1,0 +1,42 @@
+# id: pt:catalog/specification/sandbox-environment-provisioning
+# status: draft
+# steward: TBD
+# capability: pt:capability/sandbox-environment-provisioning
+# sources: ontologies/product-team/domain-models/domain-map.md (SRE), ontologies/product-team/domain-models/context-map.md
+#          (SRE | Product engineering | fixes, sandbox environments), ontologies/product-team/domain-models/journey-map.md
+#          (Providing a development sandbox), ontologies/product-team/knowledge-graph/graph.yaml (candidate mode and its reason),
+#          ontologies/technical/domain-models/domain-map.md (Decisions from review, "Lab environments")
+# rules: pt:catalog/policy/team-keeps-its-own-product-development-sandboxes
+# Not covered, because undecided: which data may enter a sandbox; retiring sandboxes nobody asks to remove,
+# and their cost; use of a team's sandbox from outside the team; what the template and limits hold.
+# See Open questions in capabilities/sandbox-environment-provisioning.md.
+Feature: Sandbox environment provisioning
+
+  Scenario: A member who needs a non-production environment is given a sandbox from the template
+    Given a member needs a non-production environment to develop or test the product
+    And the request is within the sandbox limits
+    When the member asks for a sandbox
+    Then a sandbox is created from the sandbox template
+    And it is available to the member for development and testing
+
+  Scenario: A request outside the sandbox limits is not met
+    Given a member asks for a sandbox
+    And the request is outside the sandbox limits
+    When the request is handled
+    Then no sandbox is created
+
+  Scenario: A sandbox is never used to run the product for customers
+    Given a sandbox has been provided
+    When it would be used to run the product for its customers
+    Then it is not used for that
+    And the product runs for customers only in production, through DevOps
+
+  Scenario: A sandbox is removed on request
+    Given a sandbox is no longer needed
+    When its removal is asked for
+    Then the sandbox is removed
+
+  Scenario: The team's sandboxes are its own
+    Given the Technical Team keeps its own tools-development sandboxes
+    When the team develops or tests its product
+    Then it does so in the team's own sandboxes, provided in SRE

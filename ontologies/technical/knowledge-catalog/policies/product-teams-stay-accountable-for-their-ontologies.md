@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 supersedes:
-graph_nodes: [tech:domain/knowledge-engineering, tech:subdomain/ontology-quality-validation-tooling]
+graph_nodes: [tech:domain/knowledge-engineering, tech:subdomain/ontology-quality-validation-tooling, tech:capability/ontology-coverage-measurement, tech:capability/pipeline-ontology-checks]
 rule_kind: application-policy
 sources:
   - ontologies/technical/domain-models/domain-map.md
@@ -46,3 +46,4 @@ The product-ontology guidelines (guide 6, "Quality and safeguards") say "The Tec
 ## Governs
 
 - [`../capabilities/ontology-coverage-measurement.md`](../capabilities/ontology-coverage-measurement.md)
+- [`../capabilities/pipeline-ontology-checks.md`](../capabilities/pipeline-ontology-checks.md)

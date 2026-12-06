@@ -1,0 +1,287 @@
+# Tool design for the capability "Product launch coordination". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/product-launch-coordination, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the launch decision is a person's. AI tracks the readiness
+# checklists and drafts the review; no operation lets an AI agent decide that
+# a launch goes, confirm an area's readiness, or record the review.
+
+id: "pt:tools/operations/product-launch-coordination"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/product-launch-coordination"
+contract: "pt:catalog/contract/product-launch-coordination"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/product-launch-coordination/record-launch"
+    purpose: "Take in a launch: what is released and when, from a confirmed roadmap item."
+    kind: command
+    when_to_use: >-
+      Use it when the roadmap has scheduled a new product or a major release for customers and the item has been handed on.
+    when_not_to_use: >-
+      It never changes what is released or when; that is the team's roadmap, changed only by consensus.
+      It deploys nothing, and it never runs with no person present.
+    inputs:
+      - fact: "What is released and when"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: "No context-map row carries it to Marketing (contract open question 4)."
+    outputs:
+      - fact: "The launch"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "pt.not-ready.roadmap-item-not-confirmed"
+      - "pt.not-found.roadmap-item-not-found"
+      - "pt.not-permitted.launch-changes-no-release-content"
+      - "pt.undecided.launch-handover-not-agreed"
+    permission: "pt:permission/product-launch-coordination/record-launch"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+        - "pt:role/roadmap-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 4: no context-map row from Product roadmap & improvement to Marketing."
+
+  - id: "pt:operation/product-launch-coordination/request-launch-readiness"
+    purpose: "Ask sales, support and education to prepare for the launch and confirm their readiness."
+    kind: command
+    when_to_use: >-
+      Use it once a launch is taken in, so that each area can prepare and confirm its own readiness.
+    when_not_to_use: >-
+      It confirms no area's readiness; each area confirms its own.
+      It never runs with no person present.
+    inputs:
+      - fact: "The launch"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "What the release changes"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: conditional
+        note: "When available; no context-map row carries it to Marketing."
+    outputs:
+      - fact: "The request to prepare for the launch"
+        to: "pt:subdomain/customer-support"
+        personal_data: false
+      - fact: "The request to prepare for the launch, for guides and training"
+        to: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
+      - fact: "The request to prepare for the launch, for sales"
+        to: "pt:subdomain/sales-customer-contracts"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "pt.not-found.launch-not-found"
+      - "pt.undecided.launch-handover-not-agreed"
+    permission: "pt:permission/product-launch-coordination/request-launch-readiness"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 4: no context-map row between Marketing and Customer support or Customer onboarding & education."
+
+  - id: "pt:operation/product-launch-coordination/check-launch-readiness"
+    purpose: "Check, area by area, whether the launch is ready: positioning, material, plans, and the readiness each area has confirmed."
+    kind: query
+    when_to_use: >-
+      Use it to track the readiness checklist before the launch decision.
+      AI may run it to keep the checklist current.
+    when_not_to_use: >-
+      It changes nothing and decides nothing.
+      It never reports an area as ready that has not confirmed its own readiness.
+    inputs:
+      - fact: "The launch"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The team's positioning"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Approved marketing material for the release"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The plans and prices for the release"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: always
+        note: "Whether the billing setup is a condition is open (contract open question 2)."
+      - fact: "Sales readiness"
+        from: "pt:role/account-executive"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Support and education readiness"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Confirmed by Customer Experience; no context-map row carries it (contract open question 4)."
+    outputs:
+      - fact: "The launch readiness"
+        to: "pt:role/product-marketer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "pt.not-found.launch-not-found"
+      - "pt.not-ready.positioning-not-agreed"
+      - "pt.not-ready.marketing-material-not-approved"
+      - "pt.not-ready.prices-and-plans-not-agreed"
+      - "pt.not-ready.launch-area-readiness-not-confirmed"
+      - "pt.undecided.launch-readiness-criteria"
+    permission: "pt:permission/product-launch-coordination/check-launch-readiness"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+        - "pt:role/account-executive"
+        - "pt:role/support-specialist"
+        - "pt:role/education-content-author"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2: what counts as ready for each area."
+
+  - id: "pt:operation/product-launch-coordination/record-launch-decision"
+    purpose: "Record a person's judgement that the launch goes, or does not."
+    kind: command
+    when_to_use: >-
+      Use it once every area has confirmed its readiness and a person has judged the launch.
+    when_not_to_use: >-
+      Never called by an AI agent: the go or no-go judgement is a person's.
+      It deploys nothing and rolls nothing back, and it sends nothing outside the company.
+    inputs:
+      - fact: "The launch readiness"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The launch decision"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Who makes it is open (contract open question 1)."
+    outputs:
+      - fact: "The launch decision, recorded"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [3, 5]
+    errors:
+      - "pt.not-ready.launch-area-readiness-not-confirmed"
+      - "pt.undecided.launch-decision-holder"
+      - "pt.undecided.launch-readiness-criteria"
+      - "pt.undecided.launch-before-deployment"
+      - "pt.not-permitted.deployment-sits-in-devops"
+      - "pt.undecided.product-marketing-disclosure-gate"
+    permission: "pt:permission/product-launch-coordination/record-launch-decision"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 2, 5 and 6: who decides, what follows when an area is not ready, order with deployment, disclosure gate."
+
+  - id: "pt:operation/product-launch-coordination/record-launch-review"
+    purpose: "Record the launch review, from a draft AI prepared and the post-launch results."
+    kind: command
+    when_to_use: >-
+      Use it after the launch has run and Business analytics has passed its post-launch results.
+    when_not_to_use: >-
+      Never called by an AI agent: a drafted review is not the review until a person records it.
+      It changes no agreed roadmap.
+    inputs:
+      - fact: "Post-launch results"
+        from: "pt:subdomain/business-analytics"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The drafted launch review"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: conditional
+        note: "When AI has drafted one."
+    outputs:
+      - fact: "The launch review"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [3, 4]
+    errors:
+      - "pt.not-ready.launch-not-run"
+      - "pt.not-ready.launch-review-not-recorded"
+      - "pt.undecided.launch-handover-not-agreed"
+    permission: "pt:permission/product-launch-coordination/record-launch-review"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 3 and 4: the review's place on stage 6 and its route to Product roadmap & improvement."
+
+  - id: "pt:operation/product-launch-coordination/read-launch"
+    purpose: "Read a launch: what is released and when, its readiness, the launch decision and the launch review."
+    kind: query
+    when_to_use: >-
+      Use it when preparing to sell, support or analyse a release, or when the roadmap is reviewed.
+    when_not_to_use: >-
+      It changes nothing.
+      A drafted review is never returned as the launch review.
+    inputs:
+      - fact: "The release whose launch is asked about"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The launch, its readiness, decision and review"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 3, 4]
+    errors:
+      - "pt.not-found.launch-not-found"
+      - "pt.not-ready.launch-review-not-recorded"
+    permission: "pt:permission/product-launch-coordination/read-launch"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+        - "pt:role/account-executive"
+        - "pt:role/business-analyst"
+        - "pt:role/roadmap-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row carries a launch hand-over between Marketing and Product roadmap & improvement, Customer support or Customer onboarding & education (contract open question 4)."
+  - "Who makes the launch decision is open; record-launch-decision names the Product marketer as caller only because it is the accountable role."
+  - "The Support specialist and the Education content author are given check-launch-readiness from journey stage 4, not from a graph edge to this capability."

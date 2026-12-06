@@ -1,0 +1,205 @@
+# Tool design for the capability "Pattern catalog curation". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/pattern-catalog-curation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/migration-method-development, stage 5, and the capability contract only.
+# Kept visible: no operation here makes a pattern binding, proposes a standard, records a
+# recommendation or takes in a portability pattern the Portability method steward has not approved.
+# An approved portability pattern is an input fact received on its cross-domain contract, not a
+# command. Every command waits for the Reference architect BEFORE it takes effect.
+
+id: "tech:tools/operations/pattern-catalog-curation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/pattern-catalog-curation"
+contract: "tech:catalog/contract/pattern-catalog-curation"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/pattern-catalog-curation/propose-catalog-pattern"
+    purpose: "Describe, with AI, a pattern or a revision of one for the pattern catalog and put it to the Reference architect."
+    kind: command
+    when_to_use: >-
+      Use it when an approved portability pattern has arrived with its transfer records, or when a
+      catalogued pattern is to be refreshed. The description is a proposal only.
+    when_not_to_use: >-
+      Do not use it for a portability pattern the Portability method steward has not approved, or for
+      another pattern while no source of evidence is recorded. Nothing enters the catalog until the
+      Reference architect confirms it.
+    inputs:
+      - fact: "An approved portability pattern"
+        from: "tech:subdomain/technology-portability-migration-methods"
+        personal_data: false
+        required: conditional
+        note: "When the pattern is a portability pattern; received on the cross-domain contract for the row 'portability patterns'."
+      - fact: "Evidence of another proven pattern"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Contract open question 3."
+    outputs:
+      - fact: "A described pattern, awaiting confirmation"
+        to: "tech:role/reference-architect"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 4]
+    errors:
+      - "tech.not-ready.portability-pattern-not-approved"
+      - "tech.not-found.portability-pattern-not-found"
+      - "tech.undecided.pattern-evidence-source-not-defined"
+      - "tech.undecided.ontology-preservation-measure-not-defined"
+    permission: "tech:permission/pattern-catalog-curation/propose-catalog-pattern"
+    callers:
+      roles:
+        - "tech:role/reference-architect"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/reference-architect"
+      moment: before_effect
+      what_is_approved: "The described pattern or revision, before anything enters the catalog."
+    open: true
+    open_note: "Contract open questions 2, 3 and 5: preserving an ontology, other sources of proven patterns, what starts a refresh."
+
+  - id: "tech:operation/pattern-catalog-curation/approve-catalog-pattern"
+    purpose: "Confirm that a described pattern, or its revision, was proven in use, so that it enters the pattern catalog."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Reference architect role has checked the described pattern and
+      confirms it was proven in use.
+    when_not_to_use: >-
+      Never called by an AI agent. Confirming makes the pattern no standard and no recommendation and
+      requires nothing of any team. Not usable while what counts as proven in use is undecided.
+    inputs:
+      - fact: "A described pattern, awaiting confirmation"
+        from: "tech:subdomain/reference-architectures-patterns"
+        personal_data: false
+        required: always
+      - fact: "The Reference architect's decision"
+        from: "tech:role/reference-architect"
+        personal_data: false
+        required: always
+      - fact: "The meaning of proven in use"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Contract open question 1, including whether a method tried only in a sandbox counts."
+    outputs:
+      - fact: "A catalogued pattern"
+        to: "tech:subdomain/reference-architectures-patterns"
+        personal_data: false
+      - fact: "A proven pattern as a candidate for a standard"
+        to: "tech:subdomain/technical-standards"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 5]
+    errors:
+      - "tech.not-found.catalog-pattern-draft-not-found"
+      - "tech.not-ready.catalog-pattern-not-confirmed"
+      - "tech.undecided.proven-in-use-not-defined"
+      - "tech.declined.catalog-pattern-is-not-a-standard"
+    permission: "tech:permission/pattern-catalog-curation/approve-catalog-pattern"
+    callers:
+      roles:
+        - "tech:role/reference-architect"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/reference-architect"
+      moment: before_effect
+      what_is_approved: "That the pattern was proven in use and may enter the catalog."
+    open: true
+    open_note: "Contract open question 1: what counts as proven in use."
+
+  - id: "tech:operation/pattern-catalog-curation/decline-catalog-pattern"
+    purpose: "Decline a described pattern or revision, so that the catalog stays as it was."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Reference architect role does not confirm that the described
+      pattern was proven in use.
+    when_not_to_use: >-
+      Never called by an AI agent. It removes nothing already in the catalog and declines no
+      portability pattern in Portability pattern capture.
+    inputs:
+      - fact: "A described pattern, awaiting confirmation"
+        from: "tech:subdomain/reference-architectures-patterns"
+        personal_data: false
+        required: always
+      - fact: "The Reference architect's decision"
+        from: "tech:role/reference-architect"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A described pattern, awaiting confirmation"
+        to: "tech:subdomain/reference-architectures-patterns"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [3]
+    errors:
+      - "tech.not-found.catalog-pattern-draft-not-found"
+      - "tech.declined.catalog-pattern-not-accepted"
+    permission: "tech:permission/pattern-catalog-curation/decline-catalog-pattern"
+    callers:
+      roles:
+        - "tech:role/reference-architect"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/reference-architect"
+      moment: before_effect
+      what_is_approved: "That the described pattern does not enter the catalog."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/pattern-catalog-curation/list-catalog-patterns"
+    purpose: "List the patterns in the pattern catalog, with what each draws on."
+    kind: query
+    when_to_use: >-
+      Use it to find a catalogued pattern, for a reference architecture, or when the Standards
+      proposer looks for proven patterns as candidates for standards.
+    when_not_to_use: >-
+      It changes nothing. It never returns a described pattern awaiting confirmation as a catalogued
+      one, and a listed pattern binds no team.
+    inputs:
+      - fact: "A catalogued pattern"
+        from: "tech:subdomain/reference-architectures-patterns"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A catalogued pattern"
+        to: "tech:role/reference-architect"
+        personal_data: false
+      - fact: "A proven pattern as a candidate for a standard"
+        to: "tech:role/standards-proposer"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [1, 2, 5]
+    errors:
+      - "tech.not-found.catalog-pattern-not-found"
+    permission: "tech:permission/pattern-catalog-curation/list-catalog-patterns"
+    callers:
+      roles:
+        - "tech:role/reference-architect"
+        - "tech:role/standards-proposer"
+        - "tech:role/portability-method-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 4: whether Product Teams read the catalog."
+
+open_questions:
+  - "No event is emitted: the only cross-domain link is the incoming row 'portability patterns', whose contract is owned by the other side; the row 'proven patterns' is inside Architecture & Standards."
+  - "No operation retires a pattern from the catalog: retirement is not recorded (contract open question 5)."
+  - "No operation tells Technology portability & migration methods which patterns were catalogued (contract open question 7)."
+  - "Other journeys use this capability; those uses are outside this design."

@@ -1,0 +1,47 @@
+# id: tech:catalog/specification/ontology-coverage-measurement
+# status: draft
+# steward: TBD
+# capability: tech:capability/ontology-coverage-measurement
+# sources: ontologies/technical/domain-models/domain-map.md (Knowledge Engineering; purpose),
+#          ontologies/technical/domain-models/context-map.md ("quality criteria"; "ontology validation tooling"),
+#          ontologies/technical/domain-models/journey-map.md (Developing a technology migration method, stage 4;
+#          Releasing ontology quality and validation tooling, stages 2 to 4), graph mode and mode reason (candidate)
+# rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies,
+#        tech:catalog/policy/tools-development-sandboxes-are-non-production
+# Not covered, because undecided: what coverage means (domain covered, or artefacts complete) and what it is
+# measured against; what "without losing its ontology" is measured against after a transfer; the limits of the
+# AI comparison; whether a Product Team's results are shared back; what follows an estimate found wrong at review.
+# See Open questions in capabilities/ontology-coverage-measurement.md.
+Feature: Ontology coverage measurement
+
+  Scenario: Coverage is measured against the coverage definition
+    Given an ontology is to be measured
+    And a coverage definition from Ontology engineering methods exists for it
+    When its coverage is measured
+    Then a coverage measurement is recorded stating how much of the domain the ontology covers
+    And the coverage measurement names the coverage definition it was measured against
+
+  Scenario: Measuring coverage changes nothing in the ontology measured
+    Given a Product Team's ontology is measured
+    When the coverage measurement is recorded
+    Then no entry of the ontology is changed
+    And nothing is approved or required of the Product Team
+    And the Product Team remains accountable for its ontology
+
+  Scenario: An AI estimate of coverage is reviewed after it is recorded
+    Given AI has estimated how much of a domain an ontology covers
+    When the coverage measurement is recorded
+    Then it is recorded without waiting for a person
+    And the Ontology quality toolsmith reviews it afterwards
+
+  Scenario: The Technical Team measures coverage only in its tools-development sandboxes
+    Given the Technical Team measures an ontology while developing the tooling or checking a trial transfer
+    When the coverage is measured
+    Then the measurement runs in a tools-development sandbox
+    And nothing is run in production
+
+  Scenario: Coverage tooling is offered for Product Teams to run themselves
+    Given a version of the coverage tooling has been validated on more than one ontology
+    When it is offered to Product Teams
+    Then each Product Team may run it on its own ontology by its own choice
+    And the offer is not an approval gate on any team

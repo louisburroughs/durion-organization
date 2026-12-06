@@ -1,0 +1,94 @@
+---
+id: tech:catalog/capability/cross-context-validation
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/cross-context-validation]
+sources:
+  - ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation, Generalization & validation; purpose "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decision "Production operations"; Decisions from review, "Lab environments")
+  - ontologies/technical/domain-models/context-map.md (Generalization & validation to Packaging & dissemination, "validated innovations"; Tools-development sandboxes to Technology research & experiments, "sandboxes for experiments"; design principles 1 and 3; Experimentation & Innovation shared kernel)
+  - ontologies/technical/domain-models/journey-map.md (Turning agent methods into reusable tooling, stage 4; Generalizing and validating an innovation, stage 3 and its gap)
+  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, roles and journeys; none agreed)
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - tech:catalog/contract/sandbox-provisioning
+  - tech:catalog/contract/non-production-isolation
+---
+
+# Cross-context validation
+
+Tests that a generalized innovation works beyond the team and product where it started.
+
+## Where it sits
+
+Generalization & validation subdomain, Experimentation & Innovation domain, Technical Team: "Turning a team-specific innovation into something general, and testing that it works beyond its origin" (Technical domain map). (A subdomain says where the responsibility lives; it does not act.) Restating an innovation in general terms is Innovation generalization, and judging from the evidence whether it is ready to be packaged is Reuse readiness assessment, other candidate capabilities of the same subdomain. The test environments come from Tools-development sandboxes, in the same domain (graph: `relates_to` "source of the non-production test environments"; the domain shares one model, Technical context map, section 2).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Innovation generalizer (`tech:role/innovation-generalizer`), who approves each validation result (graph mode reason).
+- Contributing: Sandbox steward (`tech:role/sandbox-steward`), "Non-production test environments for validation runs"; Ontology quality toolsmith (`tech:role/ontology-quality-toolsmith`), "Validation tooling for innovations that touch product ontologies" (graph).
+- Named with it in `tech:journey/domain-agent-tooling-release`, stage 4: the Agent tooling engineer (`tech:role/agent-tooling-engineer`).
+
+## How it is done
+
+Candidate. Mode: AI-led and human-approved (secondary: deterministic). Provider: in-house. Reason given in the graph: "AI can set up and run trials in other contexts with automated tests; a role holder approves each validation result."
+
+## Starts when
+
+- In `tech:journey/domain-agent-tooling-release`, stage 4, "Validation beyond the originating team": agent tooling implementing a published domain agent method has been built and tested in a tools-development sandbox (stage 3, Agent tooling from methods, Sandbox provisioning, Non-production isolation) and is to be shown to work beyond the team it was built for. How the tooling passes from Automation & agent tooling to this subdomain is not recorded (Open questions, 1).
+- Generally: a generalized innovation is to be tested beyond its origin (`tech:journey/innovation-generalization-and-validation`, stage 3, after generalization at stage 1 and sandbox preparation at stage 2).
+
+## Ends when
+
+The Innovation generalizer has approved a validation result stating where the item was shown to work beyond its origin and where it was not, and an item shown to work passes to Packaging & dissemination as a validated innovation (context-map row "validated innovations"); or the prepared result has been declined and stands for nothing. *Proposed:* this entry calls the prepared result "the validation result" and the approved one "the approved validation result".
+
+## Exceptions
+
+Settled by a recorded decision or a catalog rule:
+
+- **Only in the Technical Team's tools-development sandboxes.** Validation runs in non-production sandboxes kept separate from production and from Product Teams' sandboxes; nothing is validated in production or in a product (`tech:catalog/policy/tools-development-sandboxes-are-non-production`; scope decision "Production operations"; `tech:catalog/contract/non-production-isolation`, guarantees 1, 2 and 4).
+- **A prepared result is not a validation.** No result stands until a role holder approves it (graph mode reason; candidate).
+- **Only what holds up passes on.** Only validated innovations are packaged for others (context-map row "validated innovations", "Validated innovations are packaged for others"); an item not shown to work beyond its origin is not handed on as one.
+- **Validation binds no team.** Adoption is driven by demonstrated value; only Standards-approved standards bind (Technical domain map, purpose).
+
+Not settled; each is an open question:
+
+- Which contexts count as "beyond the originating team" for tooling the Technical Team built from a published method, and how many must be tried (Open questions, 2).
+- Whether a validation may use a willing Product Team's own product-development sandbox (Open questions, 3).
+- What happens to an item that is not shown to work (Open questions, 4).
+- Which data may be used in a validation run (Open questions, 5).
+
+## Rules it depends on
+
+- [Tools-development sandboxes are non-production](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft): where validation runs.
+- Technical domain map, purpose, "Demonstrate, don't police" (no catalog entry): a validation result obliges no team.
+- No law is stated. The RAG holds no source on the use of real or practitioner data in non-production testing (run notes, `evidence_needed`).
+
+## Used by
+
+- `tech:journey/domain-agent-tooling-release`, "Turning agent methods into reusable tooling", stage 4, "Validation beyond the originating team". The specification and contract are written for this journey.
+- Also, in the graph, not taken through phase 5 here: `tech:journey/innovation-generalization-and-validation` (stage 3), `tech:journey/mcp-generator-release` (stage 4), `tech:journey/agent-tooling-fault-correction` (stage 1), `tech:journey/pipeline-tooling-development` (stage 4), `tech:journey/adopter-fault-notification` (stage 2), `tech:journey/ontology-method-development` (stage 5), `tech:journey/ontology-quality-tool-release` (stage 3) and `tech:journey/ontology-quality-tool-fault` (stage 1).
+
+## Specification
+
+[`../specifications/cross-context-validation.feature`](../specifications/cross-context-validation.feature)
+
+## Contract
+
+[`../contracts/cross-context-validation.md`](../contracts/cross-context-validation.md) (draft)
+
+## Personal data
+
+None is described. A validation result describes an item and where it works; it names teams and products, not people. Domain agent tooling works on a product ontology's sources, which can include practitioner research material; which data may enter a sandbox is not stated (`tech.undecided.sandbox-data-rules-not-stated`), so no validation run is promised on real data.
+
+## Open questions
+
+1. **From Automation & agent tooling to Generalization & validation.** No context-map row carries agent tooling from Automation & agent tooling (AI & Agent Engineering) to this subdomain; the only rows into it are "promising results" from Technology research & experiments. The tooling is not shown to pass through Innovation generalization in this journey. Needs agreement from `tech-ai-agent-engineering` (run notes, `handovers_without_row`).
+2. **What "beyond its origin" means here.** The journey's trigger is that teams ask for tooling to run a published method; which team is the "originating team", which other teams or products are tried, and how many, is not recorded.
+3. **Product Teams' sandboxes.** "Whether validation may use a willing Product Team's own product-development sandbox, besides the Technical Team's, is not decided" (Technical journey map, *Generalizing and validating an innovation*, stage 3, gap). No scenario covers it.
+4. **An item that does not hold up.** Whether it returns to Automation & agent tooling for change, ends, or is recorded somewhere, is not recorded.
+5. **Data in validation runs.** Which data may enter a sandbox belongs to Business Support's security and privacy policies and is not stated (`tech:catalog/policy/tools-development-sandboxes-are-non-production`, "Not settled"). Needs agreement from `bss-data-management-security`.
+6. **Readiness before packaging.** In this journey packaging (stage 5) follows validation directly; Reuse readiness assessment, which in *Generalizing and validating an innovation* judges readiness from the validation evidence, is not a stage here. Whether it should be is not recorded.
+7. **Ontology validation tooling.** The graph has the Ontology quality toolsmith contribute validation tooling for innovations that touch product ontologies, as domain agent tooling does; no context-map row links Ontology quality & validation tooling to Generalization & validation. Needs agreement from `tech-knowledge-engineering`.
+8. **Role question, parked:** who holds the Innovation generalizer role belongs in the Management domain map's open questions.

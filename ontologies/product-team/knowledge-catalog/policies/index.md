@@ -7,7 +7,10 @@ Rules Durion has chosen. Back to the [catalog index](../index.md).
 | Entry | Description | Status |
 | --- | --- | --- |
 | [The team sets its own bonus structure, within corporate rules](bonus-structure-within-corporate-rules.md) | Deciding a Product Team's bonus structure is delegated to that team, within corporate rules. | draft |
+| [The catalog is updated before the product's behaviour changes](catalog-updated-before-behavior-changes.md) | A change to the product's business meaning is made in the catalog first. | draft |
+| [Evidence becomes approved knowledge only through the catalog](evidence-becomes-knowledge-only-through-the-catalog.md) | What the team gathers into its RAG, and what practitioner research finds, is evidence. | draft |
 | [The team sets its own prices and plans, within the team pricing limit](prices-and-plans-within-the-team-pricing-limit.md) | **The team decides.** A Product Team sets the prices and plans of its own product. | draft |
+| [Rights to third-party reference material are not assumed; each source's licence is recorded](reference-material-rights-not-assumed.md) | The team does not assume it has the right to hold or use third-party reference material in its RAG. | draft |
 | [Subscription fees are paid by card on file or prepayment; non-payment stops service, and central billing does the stopping](subscription-fees-by-card-on-file-or-prepayment.md) | Customers pay subscription fees by card on file or prepayment. | draft |
 | [The team allocates its own profit participation, to marketing, bonuses and R&D](team-allocates-its-own-profit-participation.md) | Allocating a Product Team's share of its product's net subscription profits is delegated to that team. | draft |
 | [The team arranges exchanges of members](team-arranges-member-exchanges.md) | A Product Team may arrange an exchange of members with another team. | draft |

@@ -1,0 +1,95 @@
+---
+id: pt:catalog/capability/sandbox-environment-provisioning
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/sandbox-environment-provisioning]
+sources:
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/technical/domain-models/domain-map.md
+  - pt:catalog/policy/team-keeps-its-own-product-development-sandboxes
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+---
+
+# Sandbox environment provisioning
+
+Providing the team's non-production sandboxes for development and testing (graph description).
+
+This is a candidate capability (`props.status: candidate`, `basis: map`). Nothing in this entry is agreed until its steward approves it.
+
+## Where it sits
+
+Subdomain **SRE**, in the Product Team's **Product Development** domain (`pt:subdomain/sre`): "SRE also provides the team's own product-development sandboxes, its non-production environments for development and testing" (domain map). (A subdomain says where the responsibility lives; it does not act.)
+
+The graph relates it to **Product engineering** (same domain): "use of the sandboxes". Context-map row "SRE | Product engineering | fixes, sandbox environments | Incidents become fixes, and SRE provides the sandboxes where changes are tried first".
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Site reliability engineer (`pt:role/site-reliability-engineer`).
+- **Contributing:** Delivery engineer (`pt:role/delivery-engineer`): "Pipelines and infrastructure templates shared with production".
+- Named on journey stages as users of a sandbox: Product engineer (`pt:role/product-engineer`), in `pt:journey/sandbox-lifecycle`, stage 1; Innovation liaison (`pt:role/innovation-liaison`), in `pt:journey/local-innovation-sharing`, stage 3, and on stage 5 of `pt:journey/feature-delivery`.
+
+## How it is done
+
+Candidate, from the graph: **mode** deterministic; **provider** in-house. Reason given: "Sandboxes are created and removed on request from templates as code; a role owns the templates and limits." *Proposed:* this entry calls them "the sandbox template" and "the sandbox limits"; what they hold is not recorded.
+
+## Starts when
+
+A member needs a non-production environment to develop or test the product (trigger of `pt:journey/sandbox-lifecycle`; stage 1, "Request for a sandbox"), including while a feature is built (`pt:journey/feature-delivery`, stage 5) or a local innovation is trialled (`pt:journey/local-innovation-sharing`, stage 3).
+
+## Ends when
+
+- The sandbox is provided from the template and is in use for development and testing (`pt:journey/sandbox-lifecycle`, stages 2 and 3).
+- Later, the sandbox is removed on request (stage 4; graph mode reason).
+
+## Exceptions
+
+Settled by the domain map or a recorded decision:
+
+- **Non-production only.** A sandbox is a non-production environment; it is never used to run the product for its customers ([team keeps its own product-development sandboxes](../policies/team-keeps-its-own-product-development-sandboxes.md), point 3).
+- **The team's own.** The team's sandboxes are not the Technical Team's tools-development sandboxes (policy, point 1; Technical domain map, Decisions from review, "Lab environments").
+- **Within the template and limits.** A sandbox is created only from the template, within the limits (graph mode reason). What the limits are is open.
+
+Not settled; each is an open question:
+
+- Which data may enter a sandbox, in particular production or customer data (journey-map gap, `pt:journey/sandbox-lifecycle`, stage 2; outcome "with no production data exposed").
+- Retiring sandboxes nobody asks to remove, and their cost (journey-map gap, stage 4).
+- Whether anyone outside the team (for example a Technical Team validation) may use a team's sandbox.
+
+## Rules it depends on
+
+- [The team keeps its own product-development sandboxes, provided in SRE, as non-production environments](../policies/team-keeps-its-own-product-development-sandboxes.md) (Product Team, draft).
+- [Tools-development sandboxes are non-production and are for the Technical Team's tools development](../../../technical/knowledge-catalog/policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft), point 2.
+- Business Support's security and privacy policies bind the team; none on sandbox data is stated.
+
+## Used by
+
+| Journey | Stage |
+| --- | --- |
+| `pt:journey/feature-delivery` | 5, Building of the feature |
+| `pt:journey/sandbox-lifecycle` | 1, Request for a sandbox; 2, Provision of the sandbox; 4, Removal of the sandbox |
+| `pt:journey/local-innovation-sharing` | 3, Small-scale trial |
+
+The specification and contract are written for `pt:journey/feature-delivery`, drawing on `pt:journey/sandbox-lifecycle` for the request and removal.
+
+## Specification
+
+[`../specifications/sandbox-environment-provisioning.feature`](../specifications/sandbox-environment-provisioning.feature)
+
+## Contract
+
+[`../contracts/sandbox-environment-provisioning.md`](../contracts/sandbox-environment-provisioning.md) (draft)
+
+## Open questions
+
+1. **Data in a sandbox.** Whether production or customer data may enter a sandbox, and on what terms. The journey's outcome is "no production data exposed", but no rule is linked. Needs agreement from `bss-data-management-security`. Would change the outcome of the provisioning scenario and add a precondition.
+2. **Retirement and cost.** No capability covers retiring sandboxes nobody asks to remove, or their cost (journey-map gap, stage 4); whether it sits here or with Team budget & P&L is open.
+3. **The template and limits.** What they hold, and how a change to them is agreed. The Delivery engineer's templates are "shared with production".
+4. **Use from outside the team.** Whether a Technical Team validation may use a willing team's sandbox (open in the Technical Team's policy).
+5. **Providers.** Sandboxes may run with a cloud or technology provider; the external-party row for those providers lands in DevOps, not SRE.
+6. **Keeping a sandbox apart from production.** No capability in the Product Team covers it; the Technical Team's Non-production isolation covers only its own sandboxes.

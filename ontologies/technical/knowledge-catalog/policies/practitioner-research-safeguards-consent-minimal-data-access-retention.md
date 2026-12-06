@@ -1,0 +1,50 @@
+---
+id: tech:catalog/policy/practitioner-research-safeguards-consent-minimal-data-access-retention
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+graph_nodes: [tech:subdomain/practitioner-research-methods, tech:capability/practitioner-research-safeguards]
+rule_kind: application-policy
+sources:
+  - mgmt:rag/organizational-operating-model
+  - guidelines/product-ontology/04-practitioner-research.md
+  - guidelines/product-ontology/README.md
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - bss:catalog/policy/privacy-requirements-published-once-for-every-team
+  - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+---
+
+# Practitioner research safeguards: consent, minimal data, restricted access, defined retention
+
+Draft. Not agreed until a steward approves it. The safeguards below are **proposed** in the operating model and in the product-ontology guidelines (guide 4 and rule 13, both tagged *Proposed*); the operating model lists "practitioner research safeguards" among the decisions to ratify before scaling. This entry records them where they sit; it does not make them ratified.
+
+## Statement
+
+Practitioner research (AI-assisted interviews and observation of domain practitioners) follows these safeguards:
+
+1. **Informed consent.** Informed consent and authorization are obtained before recording.[^1]
+2. **Minimal sensitive data.** Research records what the knowledge needs, not more.[^1]
+3. **Restricted access.** Access to recordings and transcripts is restricted.[^1]
+4. **Defined retention.** Retention for recordings and transcripts is defined, and they are deleted when it ends.[^1] The period is set in Records management & retention (Business Support), and whoever holds the records carries it out.[^2]
+5. **Knowledge, not people's data.** Personal details are kept out of the knowledge catalog and the knowledge graph; they hold knowledge, not people's data.[^3]
+6. **They follow Business Support's policies.** The safeguards follow Business Support's privacy and records policies.[^3] Those policies bind every team as they are; the safeguards add no privacy requirement and set no retention period of their own.[^4]
+7. **Where it sits.** The safeguards are set in the Technical Team's Practitioner research methods ("Methods and safeguards for AI-assisted interviews and observation of domain practitioners"). The Technical Team owns the research methods and the interview-agent tooling; the Product Team runs the research.[^5]
+
+## Classification
+
+`application-policy`: a choice about how Durion runs practitioner research, proposed in the operating model (a working draft, which is evidence and not policy) and in the guidelines. It states no law. Whether any of points 1 to 4 is also required by law, and in which jurisdiction, is not recorded in the repository: the RAG holds no source on consent to record an interview, or on the privacy of research participants, for the US (federal or any state) or Canada (federal or any province).
+
+## Open questions
+
+1. How informed consent is obtained and recorded (gap in `pt:journey/practitioner-research-round`, stage 3).
+2. Which US states' privacy and recording-consent rules apply, which depends on where practitioners are; whether Canadian federal or provincial law applies when practitioners in Canada are interviewed (gap in `tech:journey/practitioner-research-method-release`, stage 2).
+3. No retention period is set for research recordings and transcripts (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, open question 1).
+4. How far a safeguard binds a Product Team beyond the Business Support policy it carries out. The guidelines are proposed by the Technical Team and approved in the Management Team's Standards subdomain; rule 13 is not yet approved.
+
+[^1]: Operating model, "From evidence to approved knowledge": "Proposed safeguards: obtain informed consent and authorization, minimize sensitive data, restrict access and define retention for recordings and transcripts" (`mgmt:rag/organizational-operating-model`); guide 4, Safeguards (Proposed); guidelines rule 13 (Proposed).
+[^2]: `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, points 1 and 2.
+[^3]: Guide 4, Safeguards (Proposed): "They follow Business Support's privacy and records policies"; "Keep personal details out of the catalog and the graph: they hold knowledge, not people's data."
+[^4]: `bss:catalog/policy/privacy-requirements-published-once-for-every-team`, points 2 to 4; Technical context map, design principle 2 ("The only binding constraints are standards the Management Team's Standards subdomain has approved, and Business Support's security and privacy policies").
+[^5]: Technical domain map, Knowledge Engineering, Practitioner research methods; guide 4, last paragraph.

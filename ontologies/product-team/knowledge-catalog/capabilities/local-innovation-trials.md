@@ -1,0 +1,103 @@
+---
+id: pt:catalog/capability/local-innovation-trials
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/local-innovation-trials]
+sources:
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/journey-map.md
+  - mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team
+  - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - pt:catalog/capability/innovation-capture
+  - pt:catalog/capability/r-d-fund-allocation
+  - pt:catalog/contract/innovation-sharing
+  - pt:catalog/contract/new-product-idea-referral
+---
+
+# Local innovation trials
+
+Tries a promising local idea on a small scale to show whether it has value before sharing or proposing it. A trial ends with a person's judgement of the innovation's value, recorded with the innovation in Local innovation; it shares nothing and passes nothing on.
+
+## Where it sits
+
+Local innovation subdomain, Product Evolution domain, Product Team (`pt:subdomain/local-innovation`). (A subdomain says where the responsibility lives; it does not act.)
+
+The graph relates no other subdomain to this capability. Two contributing roles from other domains reach it (below); the context map has no row between their subdomains and Local innovation (open questions 3 and 4).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Innovation liaison (`pt:role/innovation-liaison`), whose role description includes "running small local trials of them".
+- Contributing: Site reliability engineer (`pt:role/site-reliability-engineer`): "Provision of the non-production sandbox for a trial". Profit participation steward (`pt:role/profit-participation-steward`): "Handover of the committed R&D fund for trials".
+- Also named at the stages that use it: Product engineer and Delivery engineer (`pt:journey/local-innovation-sharing`, stage 3); Roadmap steward (`pt:journey/profit-funded-marketing-and-r-d`, stage 2).
+
+## How it is done
+
+Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: "Choosing what to try, running it on the live product and judging its value needs a person, with AI doing much of the build." The graph's mode reason says "on the live product"; the Site reliability engineer's contribution says "non-production sandbox". Which holds is open (open question 1).
+
+## Starts when
+
+- An innovation held in Local innovation is promising enough to try (graph description, "a promising local idea"; `pt:journey/local-innovation-sharing`, stage 3, "Small-scale trial", after capture at stage 1).
+- In `pt:journey/profit-funded-marketing-and-r-d`, stage 2, "Commitment of the R&D fund": the team commits R&D fund and the journey names this capability among the uses. Whether a trial is funded from the R&D share or the operating budget is not decided (gap on stage 2 of `pt:journey/local-innovation-sharing`; open question 2).
+
+What makes an idea "promising", and who chooses to try it, is not recorded beyond the graph's mode reason ("Choosing what to try ... needs a person").
+
+## Ends when
+
+The Innovation liaison has judged whether the trial showed the innovation has value, and that judgement is recorded with the innovation in Local innovation, where Innovation sharing or New product idea referral can take it into account (graph description, "before sharing or proposing it"). *Proposed:* the recorded judgement is called the **trial result**.
+
+## Exceptions
+
+Settled by the sources:
+
+- An AI-drafted assessment of the trial is not its result: judging value needs a person (graph mode reason).
+- A trial hands nothing to the Technical Team and passes nothing on as a new product idea. Handing over happens only in Innovation sharing and passing on only in New product idea referral, each once the Innovation liaison approves (`pt:catalog/contract/innovation-sharing`, guarantee 2; `pt:catalog/contract/new-product-idea-referral`, guarantee 2).
+- A trial records and assigns no intellectual property (`mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team`, points 3 and 4).
+
+Not settled; each is an open question:
+
+- The trial would run on the live product, or would use customer data.
+- No fund is available for the trial, or it is not decided which fund pays.
+- The trial shows no value: what then happens to the innovation.
+- The team, and not the Innovation liaison alone, is to decide what is tried.
+- A trial outgrows "small scale".
+
+## Rules it depends on
+
+- [`mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team`](../../../management/knowledge-catalog/policies/ip-assignment-reserved-to-the-management-team.md): a trial assigns no intellectual property.
+- [`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md): the record of a trial is a record the team keeps itself; no period is set.
+- Product Team domain map, Product Development, SRE row: "SRE also provides the team's own product-development sandboxes, its non-production environments for development and testing." No catalog policy states it, and none says a trial must run there.
+- Product Team domain map, "What the team decides": allocating profit participation to R&D is delegated to the team ([`pt:catalog/policy/team-allocates-its-own-profit-participation`](../policies/team-allocates-its-own-profit-participation.md)). Whether that reaches trials is open.
+
+The Technical Team's rule [Tools-development sandboxes are non-production](../../../technical/knowledge-catalog/policies/tools-development-sandboxes-are-non-production.md) covers the Technical Team's own sandboxes, not a Product Team's; it does not govern this capability.
+
+## Used by
+
+- `pt:journey/local-innovation-sharing`, stage 3, "Small-scale trial".
+- `pt:journey/profit-funded-marketing-and-r-d`, stage 2, "Commitment of the R&D fund".
+- `tech:journey/innovation-intake-and-experiment`, stage 1, "Sharing of the local innovation" (this run). Its trigger reads "A Product Team shares an innovation it discovered and trialled locally".
+
+## Specification
+
+[`../specifications/local-innovation-trials.feature`](../specifications/local-innovation-trials.feature)
+
+## Contract
+
+[`../contracts/local-innovation-trials.md`](../contracts/local-innovation-trials.md) (draft). A trial hands nothing across a domain boundary itself.
+
+## Open questions
+
+1. **Live product or sandbox.** The graph's mode reason says a trial runs "on the live product"; the Site reliability engineer's contribution says "non-production sandbox", and stage 3 of `pt:journey/local-innovation-sharing` uses Sandbox environment provisioning. Where a trial runs, and whether it may touch customers or customer data, changes what a trial may do. Needs agreement from `pt-product-development` (SRE) and, for customer data, `bss-data-management-security`.
+2. **Funding.** Whether a trial is funded from the R&D share or the operating budget is not decided (journey gap; also `pt:catalog/capability/r-d-fund-allocation`, open question 3). The graph's edge from the Profit participation steward ("committed R&D fund for trials") assumes the R&D share; the context map sends the R&D fund to Product roadmap & improvement, not Local innovation.
+3. **No row for the sandbox.** The context map carries "SRE | Product engineering | fixes, sandbox environments", not SRE to Local innovation. Product Development to Product Evolution is a partnership at domain level; whether a sandbox for a trial crosses by that row or needs its own is not recorded.
+4. **No row for the fund.** No row runs from Profit participation allocation to Local innovation (also `pt:catalog/contract/profit-participation-allocation-to-product-roadmap-improvement-r-d-fund`, open question 2).
+5. **Who decides what is tried.** The graph names a person; the Product Evolution domain is a partnership. Whether the Innovation liaison chooses, or the team by consensus, is not recorded; nor what "small scale" bounds.
+6. **Whether a trial must come before sharing or referral.** The graph description says "before sharing or proposing it" and the Technical journey's trigger says "trialled locally"; no rule makes it a condition (also `pt:catalog/capability/innovation-sharing`, open question 2).
+7. **A trial that shows no value.** Whether the innovation stays, is closed, or may still be shared is not recorded.
+8. **What a trial result holds**, and whether it may name members or hold customer information. *Proposed:* it names no person and no customer.
+9. The roles are candidates; who holds them is a role question, parked in the Management domain map's open questions.

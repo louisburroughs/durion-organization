@@ -6,6 +6,36 @@ status: draft
 generated_from:
 - operations/*.yaml
 permissions:
+- id: pt:permission/accessibility-design/check-design-accessibility
+  capability: pt:capability/accessibility-design
+  kind: query
+  operations:
+  - pt:operation/accessibility-design/check-design-accessibility
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/accessibility-design/record-accessibility-review
+  capability: pt:capability/accessibility-design
+  kind: command
+  operations:
+  - pt:operation/accessibility-design/record-accessibility-review
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/accessibility-design/read-accessibility-review
+  capability: pt:capability/accessibility-design
+  kind: query
+  operations:
+  - pt:operation/accessibility-design/read-accessibility-review
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/account-expansion/record-expansion-opportunity
   capability: pt:capability/account-expansion
   kind: command
@@ -116,6 +146,36 @@ permissions:
   ai_agent: with_person
   description: Report a data quality problem found while preparing data, for the data's owner to fix at source.
   described: true
+- id: pt:permission/api-documentation/publish-api-documentation
+  capability: pt:capability/api-documentation
+  kind: command
+  operations:
+  - pt:operation/api-documentation/publish-api-documentation
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/api-documentation/check-api-documentation
+  capability: pt:capability/api-documentation
+  kind: query
+  operations:
+  - pt:operation/api-documentation/check-api-documentation
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/api-documentation/record-explanatory-text
+  capability: pt:capability/api-documentation
+  kind: command
+  operations:
+  - pt:operation/api-documentation/record-explanatory-text
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/approved-knowledge-publishing/publish-approved-catalog
   capability: pt:capability/approved-knowledge-publishing
   kind: command
@@ -616,6 +676,56 @@ permissions:
   ai_agent: unattended
   description: Lets the holder read the product's capacity plan, load forecast and production cost forecast and whether they are approved; no personal data.
   described: true
+- id: pt:permission/catalog-change-control/propose-catalog-update
+  capability: pt:capability/catalog-change-control
+  kind: command
+  operations:
+  - pt:operation/catalog-change-control/propose-catalog-update
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/catalog-change-control/check-ontology
+  capability: pt:capability/catalog-change-control
+  kind: query
+  operations:
+  - pt:operation/catalog-change-control/check-ontology
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/catalog-change-control/approve-catalog-update
+  capability: pt:capability/catalog-change-control
+  kind: command
+  operations:
+  - pt:operation/catalog-change-control/approve-catalog-update
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/catalog-change-control/decline-catalog-update
+  capability: pt:capability/catalog-change-control
+  kind: command
+  operations:
+  - pt:operation/catalog-change-control/decline-catalog-update
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/catalog-change-control/check-catalog-readiness
+  capability: pt:capability/catalog-change-control
+  kind: query
+  operations:
+  - pt:operation/catalog-change-control/check-catalog-readiness
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/catalog-version-history/record-approved-version
   capability: pt:capability/catalog-version-history
   kind: command
@@ -846,6 +956,46 @@ permissions:
   ai_agent: none
   description: See whether a matter is a decision of the team or still undecided, without seeing any member's position.
   described: true
+- id: pt:permission/contract-definition/propose-contract
+  capability: pt:capability/contract-definition
+  kind: command
+  operations:
+  - pt:operation/contract-definition/propose-contract
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/contract-definition/approve-contract
+  capability: pt:capability/contract-definition
+  kind: command
+  operations:
+  - pt:operation/contract-definition/approve-contract
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/contract-definition/decline-contract
+  capability: pt:capability/contract-definition
+  kind: command
+  operations:
+  - pt:operation/contract-definition/decline-contract
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/contract-definition/read-contract
+  capability: pt:capability/contract-definition
+  kind: query
+  operations:
+  - pt:operation/contract-definition/read-contract
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/contract-signature-routing/check-contract-against-signature-limit
   capability: pt:capability/contract-signature-routing
   kind: query
@@ -1396,6 +1546,56 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see whether an unresolved issue is drafted, escalated or returned with an outcome, without seeing anything said in coaching.
   described: true
+- id: pt:permission/delivery-pipeline-operation/record-pipeline-run
+  capability: pt:capability/delivery-pipeline-operation
+  kind: command
+  operations:
+  - pt:operation/delivery-pipeline-operation/record-pipeline-run
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/delivery-pipeline-operation/propose-pipeline-change
+  capability: pt:capability/delivery-pipeline-operation
+  kind: command
+  operations:
+  - pt:operation/delivery-pipeline-operation/propose-pipeline-change
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/delivery-pipeline-operation/approve-pipeline-change
+  capability: pt:capability/delivery-pipeline-operation
+  kind: command
+  operations:
+  - pt:operation/delivery-pipeline-operation/approve-pipeline-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/delivery-pipeline-operation/decline-pipeline-change
+  capability: pt:capability/delivery-pipeline-operation
+  kind: command
+  operations:
+  - pt:operation/delivery-pipeline-operation/decline-pipeline-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/delivery-pipeline-operation/read-pipeline-runs
+  capability: pt:capability/delivery-pipeline-operation
+  kind: query
+  operations:
+  - pt:operation/delivery-pipeline-operation/read-pipeline-runs
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/emergency-referral-and-response/propose-referral
   capability: pt:capability/emergency-referral-and-response
   kind: command
@@ -1766,6 +1966,26 @@ permissions:
   ai_agent: unattended
   description: See the product's incidents, how they were handled and whether service is restored.
   described: true
+- id: pt:permission/innovation-capture/record-innovation
+  capability: pt:capability/innovation-capture
+  kind: command
+  operations:
+  - pt:operation/innovation-capture/record-innovation
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/innovation-capture/list-innovations
+  capability: pt:capability/innovation-capture
+  kind: query
+  operations:
+  - pt:operation/innovation-capture/list-innovations
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/innovation-sharing/propose-innovation-write-up
   capability: pt:capability/innovation-sharing
   kind: command
@@ -1916,6 +2136,36 @@ permissions:
   ai_agent: unattended
   description: See the drafted, approved and declined changes and disposals for the product, without their record content.
   described: true
+- id: pt:permission/local-innovation-trials/record-local-innovation-trial
+  capability: pt:capability/local-innovation-trials
+  kind: command
+  operations:
+  - pt:operation/local-innovation-trials/record-local-innovation-trial
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/local-innovation-trials/record-trial-result
+  capability: pt:capability/local-innovation-trials
+  kind: command
+  operations:
+  - pt:operation/local-innovation-trials/record-trial-result
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/local-innovation-trials/list-local-innovation-trials
+  capability: pt:capability/local-innovation-trials
+  kind: query
+  operations:
+  - pt:operation/local-innovation-trials/list-local-innovation-trials
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/long-absence-cover/read-cover-plan
   capability: pt:capability/long-absence-cover
   kind: query
@@ -2766,6 +3016,46 @@ permissions:
   ai_agent: unattended
   description: See the product's agreed prices, and proposals marked as proposals.
   described: true
+- id: pt:permission/product-brand-management/propose-product-brand
+  capability: pt:capability/product-brand-management
+  kind: command
+  operations:
+  - pt:operation/product-brand-management/propose-product-brand
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/product-brand-management/record-product-brand
+  capability: pt:capability/product-brand-management
+  kind: command
+  operations:
+  - pt:operation/product-brand-management/record-product-brand
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/product-brand-management/request-corporate-brand-change
+  capability: pt:capability/product-brand-management
+  kind: command
+  operations:
+  - pt:operation/product-brand-management/request-corporate-brand-change
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/product-brand-management/read-product-brand
+  capability: pt:capability/product-brand-management
+  kind: query
+  operations:
+  - pt:operation/product-brand-management/read-product-brand
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/product-business-model-outline/propose-business-model-outline
   capability: pt:capability/product-business-model-outline
   kind: command
@@ -2916,6 +3206,66 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read the product's current health judgement, which may concern the team's members.
   described: true
+- id: pt:permission/product-launch-coordination/record-launch
+  capability: pt:capability/product-launch-coordination
+  kind: command
+  operations:
+  - pt:operation/product-launch-coordination/record-launch
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/product-launch-coordination/request-launch-readiness
+  capability: pt:capability/product-launch-coordination
+  kind: command
+  operations:
+  - pt:operation/product-launch-coordination/request-launch-readiness
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/product-launch-coordination/check-launch-readiness
+  capability: pt:capability/product-launch-coordination
+  kind: query
+  operations:
+  - pt:operation/product-launch-coordination/check-launch-readiness
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/product-launch-coordination/record-launch-decision
+  capability: pt:capability/product-launch-coordination
+  kind: command
+  operations:
+  - pt:operation/product-launch-coordination/record-launch-decision
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/product-launch-coordination/record-launch-review
+  capability: pt:capability/product-launch-coordination
+  kind: command
+  operations:
+  - pt:operation/product-launch-coordination/record-launch-review
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/product-launch-coordination/read-launch
+  capability: pt:capability/product-launch-coordination
+  kind: query
+  operations:
+  - pt:operation/product-launch-coordination/read-launch
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/product-p-l-review/read-explained-p-l
   capability: pt:capability/product-p-l-review
   kind: query
@@ -3406,6 +3756,66 @@ permissions:
   ai_agent: unattended
   description: See the R&D fund the team has committed for a period and the work it is committed to, or that none has been committed.
   described: true
+- id: pt:permission/rag-source-curation/propose-source
+  capability: pt:capability/rag-source-curation
+  kind: command
+  operations:
+  - pt:operation/rag-source-curation/propose-source
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/rag-source-curation/approve-source
+  capability: pt:capability/rag-source-curation
+  kind: command
+  operations:
+  - pt:operation/rag-source-curation/approve-source
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/rag-source-curation/decline-source
+  capability: pt:capability/rag-source-curation
+  kind: command
+  operations:
+  - pt:operation/rag-source-curation/decline-source
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/rag-source-curation/record-source-review
+  capability: pt:capability/rag-source-curation
+  kind: command
+  operations:
+  - pt:operation/rag-source-curation/record-source-review
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/rag-source-curation/withdraw-source
+  capability: pt:capability/rag-source-curation
+  kind: command
+  operations:
+  - pt:operation/rag-source-curation/withdraw-source
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/rag-source-curation/read-source
+  capability: pt:capability/rag-source-curation
+  kind: query
+  operations:
+  - pt:operation/rag-source-curation/read-source
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/recovery-exercising/propose-recovery-result
   capability: pt:capability/recovery-exercising
   kind: command
@@ -3646,6 +4056,56 @@ permissions:
   ai_agent: with_person
   description: 'See a customer''s renewal: what was prepared and what outcome was recorded.'
   described: true
+- id: pt:permission/research-privacy-safeguards/check-research-against-requirements
+  capability: pt:capability/research-privacy-safeguards
+  kind: query
+  operations:
+  - pt:operation/research-privacy-safeguards/check-research-against-requirements
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/research-privacy-safeguards/record-safeguards-applied
+  capability: pt:capability/research-privacy-safeguards
+  kind: command
+  operations:
+  - pt:operation/research-privacy-safeguards/record-safeguards-applied
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/research-privacy-safeguards/request-requirement-explanation
+  capability: pt:capability/research-privacy-safeguards
+  kind: command
+  operations:
+  - pt:operation/research-privacy-safeguards/request-requirement-explanation
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/research-privacy-safeguards/list-research-records
+  capability: pt:capability/research-privacy-safeguards
+  kind: query
+  operations:
+  - pt:operation/research-privacy-safeguards/list-research-records
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/research-privacy-safeguards/dispose-research-records
+  capability: pt:capability/research-privacy-safeguards
+  kind: command
+  operations:
+  - pt:operation/research-privacy-safeguards/dispose-research-records
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/responsibility-allocation/read-allocation
   capability: pt:capability/responsibility-allocation
   kind: query
@@ -3876,6 +4336,46 @@ permissions:
   ai_agent: unattended
   description: See the team's sales targets and measures, or a draft marked as a draft.
   described: true
+- id: pt:permission/sandbox-environment-provisioning/publish-sandbox-template
+  capability: pt:capability/sandbox-environment-provisioning
+  kind: command
+  operations:
+  - pt:operation/sandbox-environment-provisioning/publish-sandbox-template
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/sandbox-environment-provisioning/issue-sandbox
+  capability: pt:capability/sandbox-environment-provisioning
+  kind: command
+  operations:
+  - pt:operation/sandbox-environment-provisioning/issue-sandbox
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/sandbox-environment-provisioning/dispose-sandbox
+  capability: pt:capability/sandbox-environment-provisioning
+  kind: command
+  operations:
+  - pt:operation/sandbox-environment-provisioning/dispose-sandbox
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/sandbox-environment-provisioning/list-sandboxes
+  capability: pt:capability/sandbox-environment-provisioning
+  kind: query
+  operations:
+  - pt:operation/sandbox-environment-provisioning/list-sandboxes
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/secure-coding/propose-security-change
   capability: pt:capability/secure-coding
   kind: command
@@ -4536,6 +5036,36 @@ permissions:
   ai_agent: unattended
   description: Lets the holder read the approved trade-off report the team is asked to decide on.
   described: true
+- id: pt:permission/usability-testing/propose-usability-session-plan
+  capability: pt:capability/usability-testing
+  kind: command
+  operations:
+  - pt:operation/usability-testing/propose-usability-session-plan
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/usability-testing/record-usability-findings
+  capability: pt:capability/usability-testing
+  kind: command
+  operations:
+  - pt:operation/usability-testing/record-usability-findings
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/usability-testing/read-usability-findings
+  capability: pt:capability/usability-testing
+  kind: query
+  operations:
+  - pt:operation/usability-testing/read-usability-findings
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/usage-analysis/record-usage-insights
   capability: pt:capability/usage-analysis
   kind: command
@@ -4556,6 +5086,96 @@ permissions:
   ai_agent: unattended
   description: See the team's insights on how customers use the product.
   described: true
+- id: pt:permission/user-experience-design/propose-design
+  capability: pt:capability/user-experience-design
+  kind: command
+  operations:
+  - pt:operation/user-experience-design/propose-design
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/user-experience-design/record-feasibility-input
+  capability: pt:capability/user-experience-design
+  kind: command
+  operations:
+  - pt:operation/user-experience-design/record-feasibility-input
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/user-experience-design/record-design
+  capability: pt:capability/user-experience-design
+  kind: command
+  operations:
+  - pt:operation/user-experience-design/record-design
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/user-experience-design/read-design
+  capability: pt:capability/user-experience-design
+  kind: query
+  operations:
+  - pt:operation/user-experience-design/read-design
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/user-guide-and-help-content-authoring/propose-content
+  capability: pt:capability/user-guide-and-help-content-authoring
+  kind: command
+  operations:
+  - pt:operation/user-guide-and-help-content-authoring/propose-content
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/user-guide-and-help-content-authoring/approve-content
+  capability: pt:capability/user-guide-and-help-content-authoring
+  kind: command
+  operations:
+  - pt:operation/user-guide-and-help-content-authoring/approve-content
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/user-guide-and-help-content-authoring/notify-content-published
+  capability: pt:capability/user-guide-and-help-content-authoring
+  kind: event
+  operations:
+  - pt:operation/user-guide-and-help-content-authoring/notify-content-published
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/user-guide-and-help-content-authoring/read-content
+  capability: pt:capability/user-guide-and-help-content-authoring
+  kind: query
+  operations:
+  - pt:operation/user-guide-and-help-content-authoring/read-content
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/user-guide-and-help-content-authoring/check-release-content-readiness
+  capability: pt:capability/user-guide-and-help-content-authoring
+  kind: query
+  operations:
+  - pt:operation/user-guide-and-help-content-authoring/check-release-content-readiness
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/work-planning/read-planned-work
   capability: pt:capability/work-planning
   kind: query

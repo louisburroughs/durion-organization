@@ -1,0 +1,116 @@
+---
+id: pt:catalog/capability/product-launch-coordination
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/product-launch-coordination]
+sources:
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - pt:catalog/invariant/consensus-not-voting
+  - pt:catalog/contract/roadmap-item-handoff
+  - pt:catalog/contract/product-positioning
+  - pt:catalog/contract/marketing-materials-production
+  - pt:catalog/contract/plan-and-subscription-design
+  - pt:catalog/contract/billing-service-configuration
+  - pt:catalog/contract/release-planning-and-rollback
+  - pt:catalog/contract/release-deployment
+  - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
+---
+
+# Product launch coordination
+
+Prepares and runs the market launch of a product or major release, checks that the team is ready for it and reviews the launch afterwards (graph description). In the journey *Launching a product or major release to market* (`pt:journey/product-launch`) it takes in what is released and when (stage 1) and checks readiness across sales, support and education (stage 4).
+
+This is a candidate capability (`props.status: candidate`, `basis: proposal`). Nothing in this entry is agreed until its steward approves it.
+
+## Where it sits
+
+Subdomain **Marketing** (`pt:subdomain/marketing`), Go-to-Market domain, Product Team: "The team's own positioning, materials and campaigns, grounded in the product ontology" (domain map). A subdomain says where the responsibility lives; it does not act.
+
+The graph relates the capability to four subdomains:
+
+- **Product roadmap & improvement** (Product Evolution): "source of what is being released and when". No context-map row links it with Marketing (open question 4).
+- **Sales & customer contracts** (Go-to-Market, same domain; shared kernel "Customer, lead, plan, price"): "readiness to sell the release".
+- **Customer support** (Customer Experience): "readiness to support the release". No context-map row links it with Marketing.
+- **Customer onboarding & education** (Customer Experience): "preparation of guides and training for the release". No context-map row links it with Marketing.
+
+Post-launch results arrive from Business analytics on the row "Business analytics | Marketing | insights" (same domain).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Product marketer (`pt:role/product-marketer`).
+- **Contributing:** Account executive (`pt:role/account-executive`): "Sales readiness for the release". Roadmap steward (`pt:role/roadmap-steward`): "Content and timing of the release from the roadmap". Business analyst (`pt:role/business-analyst`): "Post-launch results for the launch review".
+- **Named on stage 4 of the journey, with no graph edge to this capability:** Support specialist (`pt:role/support-specialist`) and Education content author (`pt:role/education-content-author`).
+
+## How it is done
+
+Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given: "Launch readiness is a cross-domain go or no-go judgement needing coordination between people; AI tracks checklists and drafts the review."
+
+*Proposed* (shape only): a **launch** (one product or major release taken to market), its **launch readiness** (the confirmation, area by area, that sales, support and education are ready), the **launch decision** (the go or no-go judgement, made by a person) and the **launch review** (what the launch did, recorded afterwards).
+
+## Starts when
+
+- The roadmap schedules a new product or a major release for customers (`pt:journey/product-launch`, trigger), and what is released and when has been handed on from Product roadmap & improvement (stage 1, with Roadmap item handoff).
+- In `pt:journey/release-education-readiness` (Customer Experience), launch coordination asks Customer Experience to prepare for a launch or major release (trigger and stage 1) and receives its confirmation of readiness (stage 4). Read for triggers only.
+
+## Ends when
+
+- The launch has run and the launch review is recorded (graph description, "reviews the launch afterwards"; journey outcome, "the launch is reviewed").
+- Or the launch is not judged ready to go. What follows (a later date, a launch without one area, or a return to the roadmap) is not recorded (open question 2).
+
+## Exceptions
+
+Settled by the graph, the maps or the catalog:
+
+- **The judgement is a person's.** AI tracks the checklists and drafts the review; it does not decide that the launch goes (graph mode reason, candidate).
+- **Each area confirms its own readiness.** Readiness of support and education is confirmed by Customer Experience back to launch coordination (`pt:journey/release-education-readiness`, stage 4); sales readiness sits with the Account executive (graph edge). Marketing does not declare another area ready.
+- **What is launched comes from the roadmap.** Launch coordination takes the content and timing of the release from Product roadmap & improvement (graph relation) and changes neither; the roadmap changes only by the team's consensus ([Consensus, never voting](../invariants/consensus-not-voting.md); `pt:catalog/contract/roadmap-item-handoff`, guarantees on handing on only agreed items).
+- **Nothing is deployed here.** An approved release is deployed in Release deployment (DevOps) and rolled back in Release planning and rollback (`pt:catalog/contract/release-deployment`; `pt:catalog/contract/release-planning-and-rollback`).
+- **The launch stands on the team's agreed positioning, approved material and agreed plans.** The journey outcome names "positioning, materials, plans and sales readiness in place"; each is the team's only once agreed or approved in its own capability (`pt:catalog/contract/product-positioning`; `pt:catalog/contract/marketing-materials-production`; `pt:catalog/contract/plan-and-subscription-design`).
+
+Not settled; each is an open question:
+
+- Who makes the go or no-go judgement: the Product marketer, the team by consensus, or someone else.
+- What counts as ready for each area, and what follows when one area is not ready.
+- Whether the market launch waits for the release to be deployed (the journey "Comes from: Product Development: release deployment"; no rule orders them).
+- Whether launch messages that leave the company pass Governance's disclosure gate (`pt.undecided.product-marketing-disclosure-gate`).
+
+## Rules it depends on
+
+- [Consensus, never voting](../invariants/consensus-not-voting.md) (Product Team invariant): the roadmap, the positioning and the plans a launch relies on are the team's only by consensus.
+- Product Team domain map, authority table: the team decides "the marketing approach and product pricing within limits". No catalog entry states it.
+- [What leaves the company passes the disclosure gate](../../../management/knowledge-catalog/policies/disclosure-gate-for-what-leaves-the-company.md) (Management Team): whether it covers a Product Team's own launch messages is open.
+- No external constraint is linked. The RAG holds no source on advertising claims made at a launch (US federal and state; Canada).
+
+## Used by
+
+| Journey | Stage |
+| --- | --- |
+| `pt:journey/product-launch`, Launching a product or major release to market | 1, Intake of what is released and when; 4, Readiness check across sales, support and education |
+| `pt:journey/release-education-readiness`, Preparing customers and support for a release | 1, Receipt of what the release changes; 4, Confirmation of readiness to launch coordination |
+
+This draft was written for the first row; the second was read for triggers only.
+
+## Specification
+
+[`../specifications/product-launch-coordination.feature`](../specifications/product-launch-coordination.feature)
+
+## Contract
+
+[`../contracts/product-launch-coordination.md`](../contracts/product-launch-coordination.md) (draft)
+
+## Open questions
+
+1. **Who makes the launch decision** (go or no-go). The graph calls it "a cross-domain go or no-go judgement needing coordination between people"; the authority table gives the team the marketing approach; no source says whether the Product marketer decides, or the team by consensus. For the steward: it changes the specification's outcome.
+2. **What counts as ready, and what follows when an area is not ready**: whether the launch waits, goes without that area, or returns to the roadmap. For the steward: it changes the specification's outcome.
+3. **The launch review is not on the journey's stage 6.** The graph description says this capability "reviews the launch afterwards", and the journey's outcome says the launch is reviewed, but stage 6 lists only Marketing effectiveness analysis and Improvement outcome review. For the steward: whether this capability belongs on stage 6 changes the journey's stages.
+4. **No context-map rows** carry what is released and when from Product roadmap & improvement to Marketing; the readiness request and confirmation between Marketing and Customer support or Customer onboarding & education; or the launch review to Product roadmap & improvement. No cross-domain contract is written. Needs agreement from `pt-product-evolution` and `pt-customer-experience`.
+5. **Order of market launch and deployment.** Whether the market launch may happen before the release is deployed is not recorded. Needs agreement from `pt-product-development`.
+6. **Notice of the release to customers** is a gap on `pt:journey/production-release` stage 3 (`pt.undecided.release-notice-to-customers`); whether the market launch carries it is not recorded.
+7. **Disclosure gate** for launch messages that leave the company (`pt.undecided.product-marketing-disclosure-gate`). Needs agreement from `mgmt-strategy-governance`.
+8. **Advertising rules** for claims made at a launch (US federal, then the states involved, then Canada): the RAG holds no source.

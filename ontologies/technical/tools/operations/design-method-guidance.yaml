@@ -1,0 +1,191 @@
+# Tool design for the capability "Design method guidance". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/design-method-guidance, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here designs a team's feature, approves a team's design or
+# requires a team to use a method. A team's request for the methods on offer is an input
+# fact, never a command that needs approval.
+
+id: "tech:tools/operations/design-method-guidance"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/design-method-guidance"
+contract: "tech:catalog/contract/design-method-guidance"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/design-method-guidance/propose-design-method"
+    purpose: "Draft a design or UX method, with material prepared with AI help, for the Design system steward to accept or decline."
+    kind: command
+    when_to_use: >-
+      Use it when a new design method is to be offered or an offered one must change. An AI agent
+      may help prepare the material in a session a person is driving. The draft is offered to no
+      team until it is accepted.
+    when_not_to_use: >-
+      Do not use it to design a team's feature or to set a requirement on teams: a requirement goes
+      the standards path. Do not use it for a method involving research with users until the
+      privacy question is settled.
+    inputs:
+      - fact: "A drafted design method"
+        from: "tech:subdomain/design-systems-ux-practices"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The drafted method, awaiting acceptance"
+        to: "tech:role/design-system-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "tech.undecided.design-method-involving-users-privacy"
+    permission: "tech:permission/design-method-guidance/propose-design-method"
+    callers:
+      roles:
+        - "tech:role/design-system-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which methods are offered, and methods involving the product's users, are open (contract open questions 2 and 5)."
+
+  - id: "tech:operation/design-method-guidance/publish-design-method"
+    purpose: "Accept a drafted design method and offer it to every Product Team's Product design & UX."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Design system steward role has checked the drafted method and
+      accepts it.
+    when_not_to_use: >-
+      Never called by an AI agent. It designs nothing in a product, approves no team's design and
+      requires no team to use the method.
+    inputs:
+      - fact: "A drafted design method"
+        from: "tech:subdomain/design-systems-ux-practices"
+        personal_data: false
+        required: always
+      - fact: "The acceptance or the decline of the method"
+        from: "tech:role/design-system-steward"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "An offered design method"
+        to: "pt:subdomain/product-design-ux"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 3, 4, 5]
+    errors:
+      - "tech.not-found.design-method-draft-not-found"
+      - "tech.not-ready.design-method-not-accepted"
+      - "tech.declined.design-method-is-not-a-requirement"
+    permission: "tech:permission/design-method-guidance/publish-design-method"
+    callers:
+      roles:
+        - "tech:role/design-system-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/design-system-steward"
+      moment: before_effect
+      what_is_approved: "That the drafted method is offered to every Product Team."
+    open: true
+    open_note: "Whether its adoption is recorded in the one register is open (contract open question 4)."
+
+  - id: "tech:operation/design-method-guidance/decline-design-method"
+    purpose: "Decline a drafted design method, so that no team is offered it."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Design system steward role does not accept the drafted
+      method.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no method already offered and changes nothing in any
+      product.
+    inputs:
+      - fact: "A drafted design method"
+        from: "tech:subdomain/design-systems-ux-practices"
+        personal_data: false
+        required: always
+      - fact: "The acceptance or the decline of the method"
+        from: "tech:role/design-system-steward"
+        personal_data: false
+        required: always
+        note: "Here: declined."
+    outputs:
+      - fact: "That a method is offered to no team"
+        to: "tech:subdomain/design-systems-ux-practices"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "tech.not-found.design-method-draft-not-found"
+      - "tech.declined.design-method-not-accepted"
+    permission: "tech:permission/design-method-guidance/decline-design-method"
+    callers:
+      roles:
+        - "tech:role/design-system-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/design-system-steward"
+      moment: before_effect
+      what_is_approved: "That the drafted method does not stand."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/design-method-guidance/list-design-methods"
+    purpose: "List the design methods offered to Product Teams."
+    kind: query
+    when_to_use: >-
+      Use it when a Product Team designs the user experience of a feature and looks for the methods
+      on offer, or when the Technical Team reviews what it offers.
+    when_not_to_use: >-
+      It never returns a draft as an offered method. It says nothing about a team's design and
+      whether a team uses a method, and it gives no demonstration.
+    inputs:
+      - fact: "That the offered methods are asked for"
+        from: "pt:subdomain/product-design-ux"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to approve. Also asked from within the Technical Team."
+    outputs:
+      - fact: "An offered design method"
+        to: "pt:subdomain/product-design-ux"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 2, 4]
+    errors:
+      - "tech.not-found.no-design-method-offered"
+      - "tech.declined.products-are-designed-by-the-product-team"
+      - "tech.undecided.design-method-demonstration-route"
+    permission: "tech:permission/design-method-guidance/list-design-methods"
+    callers:
+      roles:
+        - "tech:role/design-system-steward"
+        - "pt:role/product-designer"
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a team may ask for a demonstration on its own feature, and how, is open (contract open question 1)."
+
+events:
+  - id: "tech:event/design-method-guidance/design-method-offered"
+    direction: emits
+    fact: "An offered design method"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/design-systems-ux-practices-to-product-design-ux-design-methods-systems"
+    counterpart: "pt:subdomain/product-design-ux"
+    operation: "tech:operation/design-method-guidance/publish-design-method"
+
+open_questions:
+  - "No operation demonstrates a method on a team's own feature: no route or rule is recorded (contract open question 1)."
+  - "No operation takes in lessons from teams: no context-map row carries them back (contract open question 3)."
+  - "No operation withdraws a superseded method (contract open question 7)."
+  - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the capability offers methods and handles no user's data."

@@ -140,6 +140,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Design choices rest on judgement about users and product intent; AI drafts flows and mock-ups but a designer role leads."
+    sources: ["pt:catalog/capability/user-experience-design", "pt:catalog/contract/user-experience-design"]
   - id: pt:capability/product-design-system-upkeep
     type: Capability
     label: "Product design system upkeep"
@@ -161,6 +162,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Sessions with real users need a person to observe and build trust; AI helps plan, transcribe and summarise findings."
+    sources: ["pt:catalog/capability/usability-testing", "pt:catalog/contract/usability-testing"]
   - id: pt:capability/accessibility-design
     type: Capability
     label: "Accessibility design"
@@ -174,6 +176,7 @@ nodes:
       mode_reason: "Automated checks catch only part of accessibility; a person must judge real usability, and conformance may be required by law (jurisdiction to check)."
 
   # Capabilities of Product engineering
+    sources: ["pt:catalog/capability/accessibility-design", "pt:catalog/contract/accessibility-design"]
   - id: pt:capability/feature-implementation
     type: Capability
     label: "Feature implementation"
@@ -288,6 +291,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "Pipelines run as code; changes to them are drafted by AI and approved by a role."
+    sources: ["pt:catalog/capability/delivery-pipeline-operation", "pt:catalog/contract/delivery-pipeline-operation"]
   - id: pt:capability/production-infrastructure-operation
     type: Capability
     label: "Production infrastructure operation"
@@ -418,6 +422,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Sandboxes are created and removed on request from templates as code; a role owns the templates and limits."
+    sources: ["pt:catalog/capability/sandbox-environment-provisioning", "pt:catalog/contract/sandbox-environment-provisioning"]
   - id: pt:capability/recovery-exercising
     type: Capability
     label: "Recovery exercising"
@@ -534,6 +539,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Launch readiness is a cross-domain go or no-go judgement needing coordination between people; AI tracks checklists and drafts the review."
+    sources: ["pt:catalog/capability/product-launch-coordination", "pt:catalog/contract/product-launch-coordination"]
   - id: pt:capability/product-brand-management
     type: Capability
     label: "Product brand management"
@@ -544,6 +550,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Brand identity is a creative and reputational judgement beside the corporate brand; AI helps produce options and check consistency."
+    sources: ["pt:catalog/capability/product-brand-management", "pt:catalog/contract/product-brand-management"]
   - id: pt:capability/market-and-competitor-analysis
     type: Capability
     label: "Market and competitor analysis"
@@ -1035,6 +1042,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can write guides from the approved catalog; a person approves each before publication because customers rely on it."
+    sources: ["pt:catalog/capability/user-guide-and-help-content-authoring", "pt:catalog/contract/user-guide-and-help-content-authoring"]
   - id: pt:capability/customer-training-delivery
     type: Capability
     label: "Customer training delivery"
@@ -1163,6 +1171,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can find, summarise and record sources; a person must confirm the licence and accept each source as evidence."
+    sources: ["pt:catalog/capability/rag-source-curation", "pt:catalog/contract/rag-source-curation"]
   - id: pt:capability/practitioner-interviews-and-observation
     type: Capability
     label: "Practitioner interviews and observation"
@@ -1184,6 +1193,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Retention and redaction can be coded, but consent and what to collect need an accountable person; may be required by law (jurisdiction to check)."
+    sources: ["pt:catalog/capability/research-privacy-safeguards", "pt:catalog/contract/research-privacy-safeguards"]
   - id: pt:capability/evidence-handoff
     type: Capability
     label: "Evidence handoff"
@@ -1227,6 +1237,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI prepares the catalog update and validation tooling checks it by rule; a role holder approves each change before behavior changes."
+    sources: ["pt:catalog/capability/catalog-change-control", "pt:catalog/contract/catalog-change-control"]
   - id: pt:capability/change-impact-tracing
     type: Capability
     label: "Change impact tracing"
@@ -1336,6 +1347,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can write contracts from catalog rules; a role holder approves each because contracts bind other domains and enforce meaning."
+    sources: ["pt:catalog/capability/contract-definition", "pt:catalog/contract/contract-definition"]
   - id: pt:capability/api-documentation
     type: Capability
     label: "API documentation"
@@ -1347,6 +1359,7 @@ nodes:
       mode_secondary: [ai-autonomous]
       provider: in-house
       mode_reason: "Reference documentation is generated from the contracts; AI writes the explanatory text within set limits, reviewed afterwards."
+    sources: ["pt:catalog/capability/api-documentation", "pt:catalog/contract/api-documentation"]
   - id: pt:capability/permissions-catalog-maintenance
     type: Capability
     label: "Permissions catalog maintenance"
@@ -1771,6 +1784,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Committing profit share is a consensus trade-off against bonuses and R&D; AI supplies the evidence and scenarios."
+    sources: ["pt:catalog/capability/marketing-fund-allocation", "pt:catalog/contract/marketing-fund-allocation"]
   - id: pt:capability/r-d-fund-allocation
     type: Capability
     label: "R&D fund allocation"
@@ -1913,6 +1927,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "AI can log candidate innovations from the team's work as it happens at low risk; members add what only they notice."
+    sources: ["pt:catalog/capability/innovation-capture", "pt:catalog/contract/innovation-capture"]
   - id: pt:capability/innovation-sharing
     type: Capability
     label: "Innovation sharing"
@@ -1934,6 +1949,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Choosing what to try, running it on the live product and judging its value needs a person, with AI doing much of the build."
+    sources: ["pt:catalog/capability/local-innovation-trials", "pt:catalog/contract/local-innovation-trials"]
   - id: pt:capability/new-product-idea-referral
     type: Capability
     label: "New product idea referral"
@@ -9841,6 +9857,302 @@ nodes:
       status: draft
       glossary: pt:catalog/glossary
     sources: ["pt:catalog/glossary"]
+  - id: pt:policy/team-designs-its-own-product
+    type: Rule
+    label: "The team designs its own product, using the Technical Team's design methods where they help"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["pt:catalog/policy/team-designs-its-own-product"]
+  - id: pt:policy/team-keeps-its-own-product-development-sandboxes
+    type: Rule
+    label: "The team keeps its own product-development sandboxes, provided in SRE, as non-production environments"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["pt:catalog/policy/team-keeps-its-own-product-development-sandboxes"]
+  - id: pt:specification/innovation-capture
+    type: Document
+    label: "Innovation capture (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/innovation-capture"]
+  - id: pt:specification/marketing-fund-allocation
+    type: Document
+    label: "Marketing fund allocation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/marketing-fund-allocation"]
+  - id: pt:specification/product-launch-coordination
+    type: Document
+    label: "Product launch coordination (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/product-launch-coordination"]
+  - id: pt:specification/user-experience-design
+    type: Document
+    label: "User experience design (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/user-experience-design"]
+  - id: pt:specification/user-guide-and-help-content-authoring
+    type: Document
+    label: "User guide and help content authoring (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/user-guide-and-help-content-authoring"]
+  - id: pt:contract/innovation-capture
+    type: Document
+    label: "Innovation capture: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/innovation-capture"]
+  - id: pt:contract/marketing-fund-allocation
+    type: Document
+    label: "Marketing fund allocation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/marketing-fund-allocation"]
+  - id: pt:contract/profit-participation-allocation-to-marketing-marketing-fund
+    type: Document
+    label: "Profit participation allocation to Marketing, marketing fund: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/profit-participation-allocation-to-marketing-marketing-fund"]
+  - id: pt:contract/user-experience-design
+    type: Document
+    label: "User experience design: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/user-experience-design"]
+  - id: pt:contract/user-guide-and-help-content-authoring
+    type: Document
+    label: "User guide and help content authoring: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/user-guide-and-help-content-authoring"]
+  - id: pt:specification/accessibility-design
+    type: Document
+    label: "Accessibility design (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/accessibility-design"]
+  - id: pt:specification/local-innovation-trials
+    type: Document
+    label: "Local innovation trials (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/local-innovation-trials"]
+  - id: pt:specification/research-privacy-safeguards
+    type: Document
+    label: "Research privacy safeguards (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/research-privacy-safeguards"]
+  - id: pt:contract/accessibility-design
+    type: Document
+    label: "Accessibility design: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/accessibility-design"]
+  - id: pt:contract/local-innovation-trials
+    type: Document
+    label: "Local innovation trials: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/local-innovation-trials"]
+  - id: pt:contract/product-launch-coordination
+    type: Document
+    label: "Product launch coordination: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/product-launch-coordination"]
+  - id: pt:specification/product-brand-management
+    type: Document
+    label: "Product brand management (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/product-brand-management"]
+  - id: pt:specification/sandbox-environment-provisioning
+    type: Document
+    label: "Sandbox environment provisioning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/sandbox-environment-provisioning"]
+  - id: pt:specification/usability-testing
+    type: Document
+    label: "Usability testing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/usability-testing"]
+  - id: pt:contract/research-privacy-safeguards
+    type: Document
+    label: "Research privacy safeguards: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/research-privacy-safeguards"]
+  - id: pt:contract/usability-testing
+    type: Document
+    label: "Usability testing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/usability-testing"]
+  - id: pt:policy/evidence-becomes-knowledge-only-through-the-catalog
+    type: Rule
+    label: "Evidence becomes approved knowledge only through the catalog"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog"]
+  - id: pt:policy/reference-material-rights-not-assumed
+    type: Rule
+    label: "Rights to third-party reference material are not assumed; each source's licence is recorded"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["pt:catalog/policy/reference-material-rights-not-assumed"]
+  - id: pt:specification/rag-source-curation
+    type: Document
+    label: "RAG source curation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/rag-source-curation"]
+  - id: pt:contract/product-brand-management
+    type: Document
+    label: "Product brand management: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/product-brand-management"]
+  - id: pt:contract/sandbox-environment-provisioning
+    type: Document
+    label: "Sandbox environment provisioning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/sandbox-environment-provisioning"]
+  - id: pt:policy/catalog-updated-before-behavior-changes
+    type: Rule
+    label: "The catalog is updated before the product's behaviour changes"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["pt:catalog/policy/catalog-updated-before-behavior-changes"]
+  - id: pt:specification/delivery-pipeline-operation
+    type: Document
+    label: "Delivery pipeline operation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/delivery-pipeline-operation"]
+  - id: pt:contract/rag-source-curation
+    type: Document
+    label: "RAG source curation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/rag-source-curation"]
+  - id: pt:specification/catalog-change-control
+    type: Document
+    label: "Catalog change control (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/catalog-change-control"]
+  - id: pt:contract/catalog-change-control
+    type: Document
+    label: "Catalog change control: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/catalog-change-control"]
+  - id: pt:contract/delivery-pipeline-operation
+    type: Document
+    label: "Delivery pipeline operation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/delivery-pipeline-operation"]
+  - id: pt:specification/contract-definition
+    type: Document
+    label: "Contract definition (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/contract-definition"]
+  - id: pt:contract/contract-definition
+    type: Document
+    label: "Contract definition: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/contract-definition"]
+  - id: pt:contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog
+    type: Document
+    label: "Contracts & MCP tool catalog to Product engineering, contracts and MCP catalog: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog"]
+  - id: pt:specification/api-documentation
+    type: Document
+    label: "API documentation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/api-documentation"]
+  - id: pt:contract/api-documentation
+    type: Document
+    label: "API documentation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/api-documentation"]
 
 edges:
   - from: pt:domain/product-development
@@ -26402,3 +26714,228 @@ edges:
     props:
       basis: "ontologies/product-team/knowledge-catalog/contracts/automated-testing.md; pt:catalog/contract/release-deployment"
       note: "Stage 4 before stage 5; a release is 'built and verified in the pipeline' (glossary). Not requires: Release deployment's precondition is the release's approval"
+  - from: pt:subdomain/product-design-ux
+    to: pt:policy/team-designs-its-own-product
+    type: governed_by
+  - from: pt:capability/user-experience-design
+    to: pt:policy/team-designs-its-own-product
+    type: governed_by
+  - from: pt:capability/accessibility-design
+    to: pt:policy/team-designs-its-own-product
+    type: governed_by
+  - from: pt:capability/usability-testing
+    to: pt:policy/team-designs-its-own-product
+    type: governed_by
+  - from: pt:subdomain/sre
+    to: pt:policy/team-keeps-its-own-product-development-sandboxes
+    type: governed_by
+  - from: pt:capability/sandbox-environment-provisioning
+    to: pt:policy/team-keeps-its-own-product-development-sandboxes
+    type: governed_by
+  - from: pt:capability/innovation-capture
+    to: mgmt:policy/ip-assignment-reserved-to-the-management-team
+    type: governed_by
+  - from: pt:capability/innovation-capture
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: pt:capability/innovation-capture
+    to: pt:specification/innovation-capture
+    type: documented_by
+  - from: pt:capability/marketing-fund-allocation
+    to: pt:policy/team-allocates-its-own-profit-participation
+    type: governed_by
+  - from: pt:capability/marketing-fund-allocation
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/marketing-fund-allocation
+    to: mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support
+    type: governed_by
+  - from: pt:capability/marketing-fund-allocation
+    to: pt:specification/marketing-fund-allocation
+    type: documented_by
+  - from: pt:capability/product-launch-coordination
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/product-launch-coordination
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: pt:capability/product-launch-coordination
+    to: pt:specification/product-launch-coordination
+    type: documented_by
+  - from: pt:capability/user-experience-design
+    to: pt:specification/user-experience-design
+    type: documented_by
+  - from: pt:capability/user-guide-and-help-content-authoring
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: pt:capability/user-guide-and-help-content-authoring
+    to: pt:specification/user-guide-and-help-content-authoring
+    type: documented_by
+  - from: pt:capability/innovation-capture
+    to: pt:contract/innovation-capture
+    type: documented_by
+  - from: pt:capability/marketing-fund-allocation
+    to: pt:contract/marketing-fund-allocation
+    type: documented_by
+  - from: pt:subdomain/profit-participation-allocation
+    to: pt:contract/profit-participation-allocation-to-marketing-marketing-fund
+    type: documented_by
+  - from: pt:subdomain/marketing
+    to: pt:contract/profit-participation-allocation-to-marketing-marketing-fund
+    type: documented_by
+  - from: pt:capability/user-experience-design
+    to: pt:contract/user-experience-design
+    type: documented_by
+  - from: pt:capability/user-guide-and-help-content-authoring
+    to: pt:contract/user-guide-and-help-content-authoring
+    type: documented_by
+  - from: pt:subdomain/product-design-ux
+    to: tech:contract/design-systems-ux-practices-to-product-design-ux-design-methods-systems
+    type: documented_by
+  - from: pt:subdomain/catalog-stewardship-change-control
+    to: tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling
+    type: documented_by
+  - from: pt:capability/accessibility-design
+    to: pt:specification/accessibility-design
+    type: documented_by
+  - from: pt:capability/local-innovation-trials
+    to: mgmt:policy/ip-assignment-reserved-to-the-management-team
+    type: governed_by
+  - from: pt:capability/local-innovation-trials
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: pt:capability/local-innovation-trials
+    to: pt:policy/team-allocates-its-own-profit-participation
+    type: governed_by
+  - from: pt:capability/local-innovation-trials
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: pt:capability/local-innovation-trials
+    to: pt:specification/local-innovation-trials
+    type: documented_by
+  - from: pt:capability/research-privacy-safeguards
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: pt:capability/research-privacy-safeguards
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: pt:capability/research-privacy-safeguards
+    to: pt:specification/research-privacy-safeguards
+    type: documented_by
+  - from: pt:capability/accessibility-design
+    to: pt:contract/accessibility-design
+    type: documented_by
+  - from: pt:capability/local-innovation-trials
+    to: pt:contract/local-innovation-trials
+    type: documented_by
+  - from: pt:capability/product-launch-coordination
+    to: pt:contract/product-launch-coordination
+    type: documented_by
+  - from: pt:capability/product-brand-management
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/product-brand-management
+    to: mgmt:policy/outside-communications-in-the-corporations-name
+    type: governed_by
+  - from: pt:capability/product-brand-management
+    to: mgmt:policy/ip-assignment-reserved-to-the-management-team
+    type: governed_by
+  - from: pt:capability/product-brand-management
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: pt:capability/product-brand-management
+    to: pt:specification/product-brand-management
+    type: documented_by
+  - from: pt:capability/sandbox-environment-provisioning
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: pt:capability/sandbox-environment-provisioning
+    to: pt:specification/sandbox-environment-provisioning
+    type: documented_by
+  - from: pt:capability/usability-testing
+    to: pt:specification/usability-testing
+    type: documented_by
+  - from: pt:capability/research-privacy-safeguards
+    to: pt:contract/research-privacy-safeguards
+    type: documented_by
+  - from: pt:capability/usability-testing
+    to: pt:contract/usability-testing
+    type: documented_by
+  - from: pt:subdomain/knowledge-acquisition-practitioner-research
+    to: pt:policy/evidence-becomes-knowledge-only-through-the-catalog
+    type: governed_by
+  - from: pt:subdomain/catalog-stewardship-change-control
+    to: pt:policy/evidence-becomes-knowledge-only-through-the-catalog
+    type: governed_by
+  - from: pt:capability/rag-source-curation
+    to: pt:policy/evidence-becomes-knowledge-only-through-the-catalog
+    type: governed_by
+  - from: pt:subdomain/knowledge-acquisition-practitioner-research
+    to: pt:policy/reference-material-rights-not-assumed
+    type: governed_by
+  - from: pt:capability/rag-source-curation
+    to: pt:policy/reference-material-rights-not-assumed
+    type: governed_by
+  - from: pt:capability/rag-source-curation
+    to: pt:specification/rag-source-curation
+    type: documented_by
+  - from: pt:capability/product-brand-management
+    to: pt:contract/product-brand-management
+    type: documented_by
+  - from: pt:capability/sandbox-environment-provisioning
+    to: pt:contract/sandbox-environment-provisioning
+    type: documented_by
+  - from: pt:subdomain/catalog-stewardship-change-control
+    to: pt:policy/catalog-updated-before-behavior-changes
+    type: governed_by
+  - from: pt:capability/catalog-change-control
+    to: pt:policy/catalog-updated-before-behavior-changes
+    type: governed_by
+  - from: pt:capability/delivery-pipeline-operation
+    to: mgmt:policy/mandatory-cross-team-change-declared-in-shared-services-management
+    type: governed_by
+  - from: pt:capability/delivery-pipeline-operation
+    to: pt:specification/delivery-pipeline-operation
+    type: documented_by
+  - from: pt:capability/rag-source-curation
+    to: pt:contract/rag-source-curation
+    type: documented_by
+  - from: pt:capability/catalog-change-control
+    to: pt:policy/evidence-becomes-knowledge-only-through-the-catalog
+    type: governed_by
+  - from: pt:capability/catalog-change-control
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/catalog-change-control
+    to: pt:specification/catalog-change-control
+    type: documented_by
+  - from: pt:capability/catalog-change-control
+    to: pt:contract/catalog-change-control
+    type: documented_by
+  - from: pt:capability/delivery-pipeline-operation
+    to: pt:contract/delivery-pipeline-operation
+    type: documented_by
+  - from: pt:subdomain/knowledge-acquisition-practitioner-research
+    to: tech:contract/practitioner-research-methods-to-knowledge-acquisition-practitioner-research-practitioner-research-methods
+    type: documented_by
+  - from: pt:capability/contract-definition
+    to: pt:policy/catalog-updated-before-behavior-changes
+    type: governed_by
+  - from: pt:capability/contract-definition
+    to: pt:specification/contract-definition
+    type: documented_by
+  - from: pt:capability/contract-definition
+    to: pt:contract/contract-definition
+    type: documented_by
+  - from: pt:subdomain/contracts-mcp-tool-catalog
+    to: pt:contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog
+    type: documented_by
+  - from: pt:subdomain/product-engineering
+    to: pt:contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog
+    type: documented_by
+  - from: pt:capability/api-documentation
+    to: pt:specification/api-documentation
+    type: documented_by
+  - from: pt:capability/api-documentation
+    to: pt:contract/api-documentation
+    type: documented_by

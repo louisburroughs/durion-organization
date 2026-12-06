@@ -219,6 +219,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI can set up and run trials in other contexts with automated tests; a role holder approves each validation result."
+    sources: ["tech:catalog/capability/cross-context-validation", "tech:catalog/contract/cross-context-validation"]
   - id: tech:capability/reuse-readiness-assessment
     type: Capability
     label: "Reuse readiness assessment"
@@ -242,6 +243,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI can assemble the package and scripted builds can produce it; a role holder approves each package before release."
+    sources: ["tech:catalog/capability/innovation-packaging", "tech:catalog/contract/innovation-packaging"]
   - id: tech:capability/adoption-documentation
     type: Capability
     label: "Adoption documentation"
@@ -573,6 +575,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Safeguards on consent and confidentiality need an accountable person; a named person may be required by law (jurisdiction to check)."
+    sources: ["tech:catalog/capability/practitioner-research-safeguards", "tech:catalog/contract/practitioner-research-safeguards"]
   - id: tech:capability/research-method-piloting
     type: Capability
     label: "Research method piloting"
@@ -638,6 +641,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Estimating how much of a domain is covered needs AI comparison against sources, within set limits; counting entries is plain code."
+    sources: ["tech:catalog/capability/ontology-coverage-measurement", "tech:catalog/contract/ontology-coverage-measurement"]
   - id: tech:capability/ontology-freshness-measurement
     type: Capability
     label: "Ontology freshness measurement"
@@ -659,6 +663,7 @@ nodes:
       mode_secondary: [ai-autonomous]
       provider: in-house
       mode_reason: "Broken references and schema faults are found by code; AI flags contradictions in meaning that rules cannot detect."
+    sources: ["tech:catalog/capability/ontology-consistency-checking", "tech:catalog/contract/ontology-consistency-checking"]
   - id: tech:capability/pipeline-ontology-checks
     type: Capability
     label: "Pipeline ontology checks"
@@ -669,6 +674,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Packaging the measurements as pipeline checks is code that runs the same way every time in each team's pipeline."
+    sources: ["tech:catalog/capability/pipeline-ontology-checks", "tech:catalog/contract/pipeline-ontology-checks"]
   - id: tech:capability/rule-correctness-review-method
     type: Capability
     label: "Rule correctness review method"
@@ -812,6 +818,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI builds tooling from the written methods; a role holder checks it still matches the method before teams run it."
+    sources: ["tech:catalog/capability/agent-tooling-from-methods", "tech:catalog/contract/agent-tooling-from-methods"]
   - id: tech:capability/pipeline-automation
     type: Capability
     label: "Pipeline automation"
@@ -843,6 +850,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI builds the evaluation tooling; a role holder approves it, since teams rely on it to judge their agents' correctness."
+    sources: ["tech:catalog/capability/agent-evaluation-tooling", "tech:catalog/contract/agent-evaluation-tooling"]
   - id: tech:capability/agent-confirmation-and-halt-controls
     type: Capability
     label: "Agent confirmation and halt controls"
@@ -920,6 +928,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can collect, describe and refresh patterns; a role confirms each was really proven in use before it enters the catalog."
+    sources: ["tech:catalog/capability/pattern-catalog-curation", "tech:catalog/contract/pattern-catalog-curation"]
   - id: tech:capability/observability-pattern-design
     type: Capability
     label: "Observability pattern design"
@@ -1019,6 +1028,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI can turn a standard into testable rules; a role confirms the rules mean what was approved, then code applies them."
+    sources: ["tech:catalog/capability/standards-check-definition", "tech:catalog/contract/standards-check-definition"]
   - id: tech:capability/standards-publication-and-guidance
     type: Capability
     label: "Standards publication and guidance"
@@ -1108,6 +1118,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "AI can write documentation and answer most embedding and upgrade questions; a person steps in only for hard cases."
+    sources: ["tech:catalog/capability/component-adoption-support", "tech:catalog/contract/component-adoption-support"]
   - id: tech:capability/recommendation-and-adoption-register
     type: Capability
     label: "Recommendation and adoption register"
@@ -1222,6 +1233,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Choosing and teaching design methods rests on judgement about users and on working with teams; AI helps prepare material."
+    sources: ["tech:catalog/capability/design-method-guidance", "tech:catalog/contract/design-method-guidance"]
   - id: tech:capability/accessibility-practice-guidance
     type: Capability
     label: "Accessibility practice guidance"
@@ -1287,6 +1299,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Listing the components and versions a release ships is generated from build manifests by code, with no judgement on each release."
+    sources: ["tech:catalog/capability/component-inventory-tooling", "tech:catalog/contract/component-inventory-tooling"]
   - id: tech:capability/dependency-watch-tooling
     type: Capability
     label: "Dependency watch tooling"
@@ -1570,6 +1583,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Criteria shape people's careers and must be agreed by people who answer for them; AI helps draft and check consistency."
+    sources: ["tech:catalog/capability/advancement-criteria-definition", "tech:catalog/contract/advancement-criteria-definition"]
   - id: tech:capability/readiness-review
     type: Capability
     label: "Readiness review"
@@ -1827,6 +1841,7 @@ nodes:
       mode_secondary: [ai-autonomous]
       provider: in-house
       mode_reason: "AI can watch dependencies and prompt hand-offs, but resolving clashes between domains needs members to agree priorities."
+    sources: ["tech:catalog/capability/work-coordination", "tech:catalog/contract/work-coordination"]
   - id: tech:capability/team-risk-reporting
     type: Capability
     label: "Team risk reporting"
@@ -7646,6 +7661,295 @@ nodes:
       status: draft
       glossary: tech:catalog/glossary
     sources: ["tech:catalog/glossary"]
+  - id: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: Rule
+    label: "Product Teams stay accountable for their own ontologies; Knowledge Engineering supplies methods and tooling"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies"]
+  - id: tech:specification/advancement-criteria-definition
+    type: Document
+    label: "Advancement criteria definition (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/advancement-criteria-definition"]
+  - id: tech:specification/agent-tooling-from-methods
+    type: Document
+    label: "Agent tooling from methods (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/agent-tooling-from-methods"]
+  - id: tech:specification/component-adoption-support
+    type: Document
+    label: "Component adoption support (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/component-adoption-support"]
+  - id: tech:specification/component-inventory-tooling
+    type: Document
+    label: "Component inventory tooling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/component-inventory-tooling"]
+  - id: tech:specification/cross-context-validation
+    type: Document
+    label: "Cross-context validation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/cross-context-validation"]
+  - id: tech:specification/design-method-guidance
+    type: Document
+    label: "Design method guidance (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/design-method-guidance"]
+  - id: tech:specification/work-coordination
+    type: Document
+    label: "Work coordination (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/work-coordination"]
+  - id: tech:contract/advancement-criteria-definition
+    type: Document
+    label: "Advancement criteria definition: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/advancement-criteria-definition"]
+  - id: tech:contract/component-adoption-support
+    type: Document
+    label: "Component adoption support: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/component-adoption-support"]
+  - id: tech:contract/component-inventory-tooling
+    type: Document
+    label: "Component inventory tooling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/component-inventory-tooling"]
+  - id: tech:contract/work-coordination
+    type: Document
+    label: "Work coordination: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/work-coordination"]
+  - id: tech:specification/innovation-packaging
+    type: Document
+    label: "Innovation packaging (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/innovation-packaging"]
+  - id: tech:specification/ontology-consistency-checking
+    type: Document
+    label: "Ontology consistency checking (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/ontology-consistency-checking"]
+  - id: tech:specification/ontology-coverage-measurement
+    type: Document
+    label: "Ontology coverage measurement (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/ontology-coverage-measurement"]
+  - id: tech:contract/agent-tooling-from-methods
+    type: Document
+    label: "Agent tooling from methods: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/agent-tooling-from-methods"]
+  - id: tech:contract/cross-context-validation
+    type: Document
+    label: "Cross-context validation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/cross-context-validation"]
+  - id: tech:contract/design-method-guidance
+    type: Document
+    label: "Design method guidance: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/design-method-guidance"]
+  - id: tech:contract/design-systems-ux-practices-to-product-design-ux-design-methods-systems
+    type: Document
+    label: "Design methods and systems: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/design-systems-ux-practices-to-product-design-ux-design-methods-systems"]
+  - id: tech:contract/ontology-coverage-measurement
+    type: Document
+    label: "Ontology coverage measurement: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/ontology-coverage-measurement"]
+  - id: tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling
+    type: Document
+    label: "Ontology quality & validation tooling to Catalog stewardship & change control, ontology validation tooling: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling"]
+  - id: tech:specification/agent-evaluation-tooling
+    type: Document
+    label: "Agent evaluation tooling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/agent-evaluation-tooling"]
+  - id: tech:specification/pattern-catalog-curation
+    type: Document
+    label: "Pattern catalog curation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/pattern-catalog-curation"]
+  - id: tech:specification/standards-check-definition
+    type: Document
+    label: "Standards check definition (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/standards-check-definition"]
+  - id: tech:contract/agent-evaluation-tooling
+    type: Document
+    label: "Agent evaluation tooling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/agent-evaluation-tooling"]
+  - id: tech:contract/innovation-packaging
+    type: Document
+    label: "Innovation packaging: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/innovation-packaging"]
+  - id: tech:contract/ontology-consistency-checking
+    type: Document
+    label: "Ontology consistency checking: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/ontology-consistency-checking"]
+  - id: tech:contract/packaging-dissemination-to-reusable-frameworks-components-reusable-components
+    type: Document
+    label: "Packaging & dissemination to Reusable frameworks & components, reusable components: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/packaging-dissemination-to-reusable-frameworks-components-reusable-components"]
+  - id: tech:contract/standards-check-definition
+    type: Document
+    label: "Standards check definition: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/standards-check-definition"]
+  - id: tech:contract/technical-standards-to-ci-cd-practices-pipeline-tooling-standards-checks
+    type: Document
+    label: "Technical standards to CI/CD practices & pipeline tooling, standards checks: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/technical-standards-to-ci-cd-practices-pipeline-tooling-standards-checks"]
+  - id: tech:contract/pattern-catalog-curation
+    type: Document
+    label: "Pattern catalog curation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/pattern-catalog-curation"]
+  - id: tech:policy/practitioner-research-safeguards-consent-minimal-data-access-retention
+    type: Rule
+    label: "Practitioner research safeguards: consent, minimal data, restricted access, defined retention"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["tech:catalog/policy/practitioner-research-safeguards-consent-minimal-data-access-retention"]
+  - id: tech:specification/pipeline-ontology-checks
+    type: Document
+    label: "Pipeline ontology checks (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/pipeline-ontology-checks"]
+  - id: tech:contract/ontology-quality-validation-tooling-to-ci-cd-practices-pipeline-tooling-ontology-checks
+    type: Document
+    label: "Ontology quality & validation tooling to CI/CD practices & pipeline tooling, ontology checks: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/ontology-quality-validation-tooling-to-ci-cd-practices-pipeline-tooling-ontology-checks"]
+  - id: tech:contract/pipeline-ontology-checks
+    type: Document
+    label: "Pipeline ontology checks: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/pipeline-ontology-checks"]
+  - id: tech:specification/practitioner-research-safeguards
+    type: Document
+    label: "Practitioner research safeguards (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/practitioner-research-safeguards"]
+  - id: tech:contract/practitioner-research-safeguards
+    type: Document
+    label: "Practitioner research safeguards: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/practitioner-research-safeguards"]
+  - id: tech:contract/practitioner-research-methods-to-knowledge-acquisition-practitioner-research-practitioner-research-methods
+    type: Document
+    label: "Practitioner research methods to Knowledge acquisition & practitioner research, practitioner research methods: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/practitioner-research-methods-to-knowledge-acquisition-practitioner-research-practitioner-research-methods"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -19364,3 +19668,219 @@ edges:
     props:
       basis: "ontologies/technical/domain-models/journey-map.md"
       note: "Stage 4 before stage 5; tech:journey/team-consensus-decision puts recording (stage 4) before carrying the decision out in team plans (stage 5). Mere order."
+  - from: tech:domain/knowledge-engineering
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:subdomain/ontology-quality-validation-tooling
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/advancement-criteria-definition
+    to: tech:policy/transfer-needs-selection-by-the-receiving-team
+    type: governed_by
+  - from: tech:capability/advancement-criteria-definition
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: tech:capability/advancement-criteria-definition
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: tech:capability/advancement-criteria-definition
+    to: tech:specification/advancement-criteria-definition
+    type: documented_by
+  - from: tech:capability/agent-tooling-from-methods
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/agent-tooling-from-methods
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/agent-tooling-from-methods
+    to: tech:specification/agent-tooling-from-methods
+    type: documented_by
+  - from: tech:capability/component-adoption-support
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/component-adoption-support
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/component-adoption-support
+    to: tech:policy/one-standard-billing-service-for-every-product
+    type: governed_by
+  - from: tech:capability/component-adoption-support
+    to: pt:policy/team-records-the-components-its-product-ships
+    type: governed_by
+  - from: tech:capability/component-adoption-support
+    to: tech:specification/component-adoption-support
+    type: documented_by
+  - from: tech:capability/component-inventory-tooling
+    to: pt:policy/team-records-the-components-its-product-ships
+    type: governed_by
+  - from: tech:capability/component-inventory-tooling
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/component-inventory-tooling
+    to: tech:specification/component-inventory-tooling
+    type: documented_by
+  - from: tech:capability/cross-context-validation
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/cross-context-validation
+    to: tech:specification/cross-context-validation
+    type: documented_by
+  - from: tech:capability/design-method-guidance
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/design-method-guidance
+    to: tech:specification/design-method-guidance
+    type: documented_by
+  - from: tech:capability/ontology-coverage-measurement
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/ontology-coverage-measurement
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/work-coordination
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: tech:capability/work-coordination
+    to: mgmt:policy/cross-team-emergencies-declared-in-enterprise-risk
+    type: governed_by
+  - from: tech:capability/work-coordination
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/work-coordination
+    to: tech:specification/work-coordination
+    type: documented_by
+  - from: tech:capability/advancement-criteria-definition
+    to: tech:contract/advancement-criteria-definition
+    type: documented_by
+  - from: tech:capability/component-adoption-support
+    to: tech:contract/component-adoption-support
+    type: documented_by
+  - from: tech:capability/component-inventory-tooling
+    to: tech:contract/component-inventory-tooling
+    type: documented_by
+  - from: tech:capability/work-coordination
+    to: tech:contract/work-coordination
+    type: documented_by
+  - from: tech:capability/innovation-packaging
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/innovation-packaging
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/innovation-packaging
+    to: tech:specification/innovation-packaging
+    type: documented_by
+  - from: tech:capability/ontology-consistency-checking
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/ontology-consistency-checking
+    to: tech:specification/ontology-consistency-checking
+    type: documented_by
+  - from: tech:capability/ontology-coverage-measurement
+    to: tech:specification/ontology-coverage-measurement
+    type: documented_by
+  - from: tech:capability/agent-tooling-from-methods
+    to: tech:contract/agent-tooling-from-methods
+    type: documented_by
+  - from: tech:capability/cross-context-validation
+    to: tech:contract/cross-context-validation
+    type: documented_by
+  - from: tech:capability/design-method-guidance
+    to: tech:contract/design-method-guidance
+    type: documented_by
+  - from: tech:subdomain/design-systems-ux-practices
+    to: tech:contract/design-systems-ux-practices-to-product-design-ux-design-methods-systems
+    type: documented_by
+  - from: tech:capability/ontology-coverage-measurement
+    to: tech:contract/ontology-coverage-measurement
+    type: documented_by
+  - from: tech:subdomain/ontology-quality-validation-tooling
+    to: tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling
+    type: documented_by
+  - from: tech:capability/agent-evaluation-tooling
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/agent-evaluation-tooling
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/agent-evaluation-tooling
+    to: tech:specification/agent-evaluation-tooling
+    type: documented_by
+  - from: tech:capability/pattern-catalog-curation
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/pattern-catalog-curation
+    to: tech:specification/pattern-catalog-curation
+    type: documented_by
+  - from: tech:capability/standards-check-definition
+    to: tech:specification/standards-check-definition
+    type: documented_by
+  - from: tech:capability/agent-evaluation-tooling
+    to: tech:contract/agent-evaluation-tooling
+    type: documented_by
+  - from: tech:capability/innovation-packaging
+    to: tech:contract/innovation-packaging
+    type: documented_by
+  - from: tech:capability/ontology-consistency-checking
+    to: tech:contract/ontology-consistency-checking
+    type: documented_by
+  - from: tech:capability/ontology-consistency-checking
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:subdomain/packaging-dissemination
+    to: tech:contract/packaging-dissemination-to-reusable-frameworks-components-reusable-components
+    type: documented_by
+  - from: tech:subdomain/reusable-frameworks-components
+    to: tech:contract/packaging-dissemination-to-reusable-frameworks-components-reusable-components
+    type: documented_by
+  - from: tech:capability/standards-check-definition
+    to: tech:contract/standards-check-definition
+    type: documented_by
+  - from: tech:subdomain/technical-standards
+    to: tech:contract/technical-standards-to-ci-cd-practices-pipeline-tooling-standards-checks
+    type: documented_by
+  - from: tech:subdomain/ci-cd-practices-pipeline-tooling
+    to: tech:contract/technical-standards-to-ci-cd-practices-pipeline-tooling-standards-checks
+    type: documented_by
+  - from: tech:capability/pattern-catalog-curation
+    to: tech:contract/pattern-catalog-curation
+    type: documented_by
+  - from: tech:subdomain/practitioner-research-methods
+    to: tech:policy/practitioner-research-safeguards-consent-minimal-data-access-retention
+    type: governed_by
+  - from: tech:capability/practitioner-research-safeguards
+    to: tech:policy/practitioner-research-safeguards-consent-minimal-data-access-retention
+    type: governed_by
+  - from: tech:capability/pipeline-ontology-checks
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/pipeline-ontology-checks
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/pipeline-ontology-checks
+    to: tech:specification/pipeline-ontology-checks
+    type: documented_by
+  - from: tech:subdomain/ontology-quality-validation-tooling
+    to: tech:contract/ontology-quality-validation-tooling-to-ci-cd-practices-pipeline-tooling-ontology-checks
+    type: documented_by
+  - from: tech:subdomain/ci-cd-practices-pipeline-tooling
+    to: tech:contract/ontology-quality-validation-tooling-to-ci-cd-practices-pipeline-tooling-ontology-checks
+    type: documented_by
+  - from: tech:capability/pipeline-ontology-checks
+    to: tech:contract/pipeline-ontology-checks
+    type: documented_by
+  - from: tech:capability/practitioner-research-safeguards
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: tech:capability/practitioner-research-safeguards
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/practitioner-research-safeguards
+    to: tech:specification/practitioner-research-safeguards
+    type: documented_by
+  - from: tech:capability/practitioner-research-safeguards
+    to: tech:contract/practitioner-research-safeguards
+    type: documented_by
+  - from: tech:subdomain/practitioner-research-methods
+    to: tech:contract/practitioner-research-methods-to-knowledge-acquisition-practitioner-research-practitioner-research-methods
+    type: documented_by

@@ -1,0 +1,112 @@
+---
+id: tech:catalog/contract/innovation-packaging
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/innovation-packaging
+graph_nodes: [tech:capability/innovation-packaging]
+sources:
+  - tech:catalog/capability/innovation-packaging
+  - tech:catalog/specification/innovation-packaging
+  - tech:catalog/policy/one-register-of-recommendations-and-adoptions
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - tech:catalog/contract/cross-context-validation
+  - tech:catalog/contract/packaging-dissemination-to-reusable-frameworks-components-reusable-components
+  - tech:catalog/contract/packaging-dissemination-to-product-engineering-packaged-reusable-assets
+  - tech:catalog/contract/adoption-documentation
+  - tech:catalog/contract/recommendation-and-adoption-register
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/knowledge-graph/graph.yaml
+---
+
+# Innovation packaging: capability contract
+
+Promises Adoption documentation, Reusable frameworks & components and, through them, the teams, that a packaged innovation exists only for a validated innovation and only once the Innovation disseminator has approved its package; and promises that packaging records nothing in the register, binds no team and runs nothing in a product. Written for `tech:journey/domain-agent-tooling-release`, stage 5. The term "assembled package" and the grouping of inputs and outputs are *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The validated innovation | The item, in this journey the agent tooling, with its approved validation result showing it works beyond its origin | Generalization & validation (row "validated innovations"; Cross-context validation, guarantee 1); Innovation generalizer | no | always |
+| A shared model for reuse | A registered shared semantic model to package | Shared semantic model registry (row "shared models for reuse") | no | when the item is a registered shared model; not in this journey |
+| The approval | Approved or declined, as fit to release | Innovation disseminator (`tech:role/innovation-disseminator`) | no | before anything is released |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The assembled package, awaiting approval | The package as assembled; released to nobody. Open: what it holds (entry, open question 1) | Innovation disseminator | no |
+| The packaged innovation | A reusable asset other teams can pick up | Adoption documentation (same subdomain); Reusable frameworks & components (row "reusable components"; [cross-domain contract](packaging-dissemination-to-reusable-frameworks-components-reusable-components.md)). The Product Teams only once its documentation is approved (row "packaged reusable assets") | no |
+| That the package was declined | That the assembled package is not released | Innovation disseminator; whoever assembled it | no |
+
+## Preconditions
+
+1. The item is a validated innovation: the Innovation generalizer has approved a validation result showing it works beyond its origin (`tech:catalog/contract/cross-context-validation`, guarantees 1 and 4; row "validated innovations"; specification, first and third scenarios).
+2. A package has been assembled from it (graph mode reason; first and second scenarios). Open: what it holds (entry, open question 1).
+3. The Innovation disseminator has approved the package, before release (graph mode reason; first and second scenarios).
+
+## Guarantees
+
+1. An approved package is a packaged innovation, a reusable asset other teams can pick up, and it passes to Adoption documentation and to Reusable frameworks & components ("An approved package becomes a packaged innovation other teams can pick up"; rows "reusable components" and "packaged reusable assets").
+2. An assembled package that the Innovation disseminator has not approved, or has declined, is not a packaged innovation and reaches no team and no component set ("An assembled package is not released until the Innovation disseminator approves it").
+3. No package is assembled for an item without an approved validation result showing it works beyond its origin ("Only a validated innovation is packaged").
+4. Packaging records nothing in the recommendation and adoption register; that stays in Reusable frameworks & components ("Packaging records nothing in the register and binds no team"; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`, point 1).
+5. A packaged innovation obliges no team to adopt it, and the Technical Team runs it in no product (same scenario; Technical domain map, purpose; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1).
+
+Not promised, because nothing recorded supports it: what a package holds (entry, open question 1); a readiness judgement before packaging (open question 2); that every packaged innovation is taken into the maintained component set (open question 3); that the register holds the Technical Team's own tooling (open question 4); a licence check before packaging (open question 5); an announcement to the teams (open question 6).
+
+## Error behaviour
+
+`tech.declined.components-are-provided-not-run` and `tech.undecided.what-counts-as-a-recommendation` exist; the other codes are new and are reported in the run notes for `errors.md`.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| Packaging is asked for an item with no approved validation result showing it works beyond its origin | `tech.not-ready.innovation-not-validated` | No package is assembled (guarantee 3) | Has the item validated through Cross-context validation first |
+| A package is to be approved or declined and none has been assembled | `tech.not-ready.package-not-assembled` | Nothing is approved or released | Has the package assembled first |
+| The Innovation disseminator declines the assembled package | `tech.declined.package-not-accepted` | It is not a packaged innovation and reaches no team or component set (guarantee 2) | Changes the package and proposes it again |
+| A packaged innovation is asked for and none has been approved for the item | `tech.not-found.packaged-innovation-not-found` | Nothing is returned; no assembled package is returned in its place | Checks whether the item has been validated and its package approved |
+| Packaging is asked to put the package into a product, run it, or make a team take it | `tech.declined.components-are-provided-not-run` | Nothing is run and nothing is required of any team (guarantee 5) | The Product Team embeds and runs by its own choice; a requirement on every team comes only from a standard approved in Standards |
+| Packaging is asked to record the item, or its adoption, in the register | `tech.declined.packaging-is-not-registering` | Nothing is recorded here (guarantee 4) | Has the recommendation entered by Recommendation and adoption register |
+| It is needed what a package holds, to assemble or approve one | `tech.undecided.package-contents-not-defined` | No package is judged against an invented criterion | Stops and raises the open question (entry, open question 1) |
+| It is needed whether a readiness judgement must come before packaging | `tech.undecided.reuse-readiness-before-packaging` | Nothing is refused or packaged on that ground on an assumption | Stops and raises the open question (entry, open question 2) |
+| It is needed whether the packaged tooling is a recommendation the register holds | `tech.undecided.what-counts-as-a-recommendation` | Nothing is handed over as a recommendation on an assumption | Stops and raises the open question (entry, open question 4) |
+
+## Rules enforced
+
+- [tech:catalog/policy/one-register-of-recommendations-and-adoptions](../policies/one-register-of-recommendations-and-adoptions.md) (point 1): guarantee 4, `tech.declined.packaging-is-not-registering`.
+- [tech:catalog/policy/tools-development-sandboxes-are-non-production](../policies/tools-development-sandboxes-are-non-production.md) (point 1): guarantee 5, `tech.declined.components-are-provided-not-run`.
+- Technical domain map, purpose, "Demonstrate, don't police" (no catalog entry): guarantee 5.
+- The capability's candidate mode (graph: "a role holder approves each package before release"): preconditions 2 and 3, guarantees 1 and 2. A candidate, not a rule.
+
+## Related capabilities
+
+Edges to other capabilities of `tech:journey/domain-agent-tooling-release` only. Report only; proposed.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Innovation packaging | requires | Cross-context validation (`tech:capability/cross-context-validation`) | Precondition 1 holds only because Cross-context validation approved a result showing the item works beyond its origin (its guarantees 1 and 4); same domain, row "validated innovations" |
+| Adoption documentation (`tech:capability/adoption-documentation`) | requires | Innovation packaging | Its precondition 1, "an item to document exists: a packaged innovation", holds only because this capability's guarantee 1 made it true; both in stage 5 |
+| Innovation packaging | precedes | Recommendation and adoption register (`tech:capability/recommendation-and-adoption-register`) | Both in stage 5; a packaged innovation is one of the items the register holds (register contract, precondition 1). Not `requires`: whether the Technical Team's own tooling is a recommendation is undecided (entry, open question 4) |
+| Innovation packaging | precedes | Adoption support (`tech:capability/adoption-support`) | Order only: stage 5 before stage 6. Not `requires`: Adoption support also starts from an item the register shows (its precondition 1) |
+
+## Links
+
+- Capability entry: [`../capabilities/innovation-packaging.md`](../capabilities/innovation-packaging.md)
+- Specification: [`../specifications/innovation-packaging.feature`](../specifications/innovation-packaging.feature)
+- Rules: [`../policies/one-register-of-recommendations-and-adoptions.md`](../policies/one-register-of-recommendations-and-adoptions.md), [`../policies/tools-development-sandboxes-are-non-production.md`](../policies/tools-development-sandboxes-are-non-production.md)
+- Decisions: Technical domain map, purpose ("Practices and tooling, not execution"; "Demonstrate, don't police"); Decisions from review, "How many registers does the Technical Team keep of what it has recommended and who adopted it?"
+- Cross-domain contracts it relies on: [`packaging-dissemination-to-reusable-frameworks-components-reusable-components.md`](packaging-dissemination-to-reusable-frameworks-components-reusable-components.md) (written in this run); [`packaging-dissemination-to-product-engineering-packaged-reusable-assets.md`](packaging-dissemination-to-product-engineering-packaged-reusable-assets.md) (the asset reaches the Product Teams on that row, once documented).
+
+## Open questions
+
+1. What a package holds (entry, open question 1): precondition 2 cannot be checked against a stated criterion.
+2. Whether a readiness judgement comes before packaging in this journey (entry, open question 2).
+3. Whether released agent tooling is taken into the maintained component set (entry, open question 3).
+4. Whether the register holds the Technical Team's own tooling, and on which row a recommendation crosses (entry, open question 4).
+5. Whether a licence and component check comes before packaging (entry, open question 5).
+6. How a release is announced to the teams (entry, open question 6).
+7. The secondary mode is deterministic ("scripted builds can produce it"); whether a scripted build may produce a release without approval is not recorded. Every package here needs approval.

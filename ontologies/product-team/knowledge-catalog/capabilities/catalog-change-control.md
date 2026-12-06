@@ -1,0 +1,86 @@
+---
+id: pt:catalog/capability/catalog-change-control
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/catalog-change-control]
+sources:
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - pt:catalog/policy/catalog-updated-before-behavior-changes
+  - pt:catalog/contract/feature-implementation
+  - guidelines/product-ontology/03-knowledge-authority.md
+  - guidelines/product-ontology/06-quality.md
+  - mgmt:rag/organizational-operating-model
+---
+
+# Catalog change control
+
+The team can update its catalog before the product's behaviour changes, and check the ontology with the validation tooling (graph description, meaning unchanged).
+
+## Where it sits
+
+Catalog stewardship & change control subdomain, Product Ontology domain, Product Team ("The authoritative catalog: approving meaning, updating it before behavior changes, and tracing the impact", Product Team domain map). (A subdomain says where the responsibility lives; it does not act.) The validation tooling comes from the Technical Team's Ontology quality & validation tooling (context-map row "ontology validation tooling", into the Product Team); the team runs it (guide 6). Behaviour changes are made afterwards in Product engineering (graph relation "changes to behavior, only after the catalog").
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Catalog steward (`pt:role/catalog-steward`).
+- Contributing: Product engineer (`pt:role/product-engineer`), "behaviour changes held until the catalog update"; Contract and tool curator (`pt:role/contract-and-tool-curator`), "contract updates that follow the catalog change".
+
+## How it is done
+
+Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: "AI prepares the catalog update and validation tooling checks it by rule; a role holder approves each change before behavior changes."
+
+## Starts when
+
+- A change of meaning has been approved and is to be recorded in the catalog (guide 3, Change control, step 3; `pt:journey/catalog-first-behavior-change`, stage 3).
+- In `pt:journey/feature-delivery`, stage 2 ("Confirmation that the catalog and contracts are ready"): planned work has reached the team and the catalog must describe the behaviour it needs before it is built.
+
+## Ends when
+
+The catalog records the approved change, the ontology has been checked with the validation tooling, and the Catalog steward has approved the update; contracts, tests, code and tool metadata may then follow (guide 3, steps 4 and 5). In `pt:journey/feature-delivery`, the catalog describes the behaviour the planned work needs.
+
+## Exceptions
+
+Settled by a catalog rule:
+
+- An ordinary implementation fix that changes no business meaning needs no catalog change ([catalog updated before behaviour changes](../policies/catalog-updated-before-behavior-changes.md), point 3).
+- Planned work that needs behaviour the approved catalog and contracts do not describe is not built until the catalog is updated (`pt:catalog/contract/feature-implementation`, precondition 2 and its error `pt.not-ready.behaviour-not-in-approved-catalog`).
+- The Catalog steward declines an update: it does not stand (graph mode reason).
+
+Not settled (open questions):
+
+- Who approves the meaning itself: the Catalog steward alone or the team by consensus (gap in `pt:journey/meaning-approval`, stage 4).
+- What follows when the validation tooling finds a fault in an update.
+- Where the line falls between a change of meaning and an ordinary fix.
+
+## Rules it depends on
+
+- [The catalog is updated before the product's behaviour changes](../policies/catalog-updated-before-behavior-changes.md) (Product Team, draft).
+- [Evidence becomes approved knowledge only through the catalog](../policies/evidence-becomes-knowledge-only-through-the-catalog.md) (Product Team, draft).
+- [Consensus, never voting](../invariants/consensus-not-voting.md) (Product Team, draft): guide 3 says substantive changes need approval under the team's decision rights, reached by consensus.
+
+## Used by
+
+- `pt:journey/feature-delivery`, stage 2, "Confirmation that the catalog and contracts are ready" (with Contract definition and API documentation).
+- Also, per the journey maps: `pt:journey/meaning-approval` (stage 3), `pt:journey/catalog-first-behavior-change` (stage 3), `pt:journey/scope-change-remodeling` (stage 6), `pt:journey/shared-asset-change-response` (stage 5), `pt:journey/guideline-change-adoption` (stage 5), the Management Team's `mgmt:journey/product-ontology-guideline-approval` (stage 5) and the Technical Team's `tech:journey/ontology-coaching-engagement` (stage 4), `tech:journey/ontology-quality-tool-release` (stage 5) and `tech:journey/ontology-quality-tool-fault` (stage 4). Written for the first; the others were read for its general behaviour only.
+
+## Specification
+
+[`../specifications/catalog-change-control.feature`](../specifications/catalog-change-control.feature)
+
+## Contract
+
+[`../contracts/catalog-change-control.md`](../contracts/catalog-change-control.md) (draft)
+
+## Open questions
+
+1. Who approves a change of meaning: the Catalog steward alone or the team by consensus (journey gap, `pt:journey/meaning-approval`, stage 4). The graph puts the approval of each catalog update with the Catalog steward; guide 3 says substantive changes need the team's decision rights.
+2. What follows when the validation tooling finds a fault: whether the update cannot stand, or the Catalog steward may approve it with the fault recorded.
+3. Where the line falls between a change of meaning and an ordinary implementation fix, and who decides it for a given piece of planned work.
+4. No context-map row carries planned work that needs uncatalogued behaviour from Product engineering or Project management to Catalog stewardship & change control (`pt:catalog/contract/feature-implementation`, open question 7), nor tells Product engineering that the catalog is ready.
+5. Whether the team must use the Technical Team's validation tooling, or may check with its own (the Technical Team demonstrates rather than polices).

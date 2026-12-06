@@ -10,7 +10,9 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Adoption support](adoption-support.md) | Helping other teams adopt a packaged innovation, driven by demonstrated value and never as an approval gate. | draft |
 | [Advancement and transfer reporting](advancement-and-transfer-reporting.md) | Reports advancement and transfer outcomes to the Management Team, including members who are ready but have remained unselected for a long time, so the team is seen to be neither second-class nor a holding area. | draft |
 | [Advancement criteria definition](advancement-criteria-definition.md) | Defines and publishes clear criteria and paths by which a member advances. | draft |
+| [Agent evaluation tooling](agent-evaluation-tooling.md) | Provides tooling a Product Team can run to evaluate whether its agent's actions are correct, before release and while the agent is in use (graph description). | draft |
 | [Agent framework evaluation](agent-framework-evaluation.md) | Assesses and demonstrates agent frameworks and automation tools that teams could adopt. | draft |
+| [Agent tooling from methods](agent-tooling-from-methods.md) | Turns the domain agent methods into reusable tooling that teams can run themselves (graph description). | draft |
 | [Billing service sourcing](billing-service-sourcing.md) | Sources the one standard billing service for every product, most likely a third party so card data and sales-tax handling stay with the provider. | draft |
 | [Build-or-buy evaluation](build-or-buy-evaluation.md) | Decides, for a technical component, whether to source it or build it. | draft |
 | [Capability assessment](capability-assessment.md) | Assesses what a new hire or developing employee can already do and where they need to grow. | draft |
@@ -22,9 +24,11 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Component maintenance and release](component-maintenance-and-release.md) | Maintains, versions and releases the shared frameworks and components that products embed. | draft |
 | [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.md) | Applying the code of conduct and the conflict-of-interest rule in the Technical Team's own consensus decisions, including a member declaring an interest and standing aside. | draft |
 | [Consensus decision-making](consensus-decision-making.md) | Making the Technical Team's own collective decisions by consensus among its members. | draft |
+| [Cross-context validation](cross-context-validation.md) | Tests that a generalized innovation works beyond the team and product where it started. | draft |
 | [Cross-team migration method](cross-team-migration-method.md) | Supplying the method for a change that every team must make by a fixed date, such as moving off a shared technology or provider. | draft |
 | [Customer off-boarding automation tooling](customer-off-boarding-automation-tooling.md) | Builds the tools that automate the end of a customer subscription, following the process Business Support develops, for each Product Team to run on its own product. | draft |
 | [Dependency watch tooling](dependency-watch-tooling.md) | Pipeline tooling that tells a Product Team when a component its product ships has a known vulnerability, a licence change or has reached end of support, and helps it upgrade. | draft |
+| [Design method guidance](design-method-guidance.md) | Provides design and UX methods that Product Teams can adopt (graph description). | draft |
 | [Development planning](development-planning.md) | Turns an assessment into a development plan that mentoring then works from. | draft |
 | [Emergency referral and response](emergency-referral-and-response.md) | Referring to the Management Team a matter that crosses teams or cannot wait for the Technical Team's consensus, and carrying out the binding decisions the Management Team makes in a declared emergency. | draft |
 | [Escalation to Management](escalation-to-management.md) | Taking issues the Technical Team cannot resolve by consensus to the Management Team for resolution. | draft |
@@ -32,6 +36,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Graduate intake](graduate-intake.md) | Receives graduate hires coming from universities and the research community into onboarding. | draft |
 | [Hiring within corporate procedures](hiring-within-corporate-procedures.md) | Hiring selected members in line with corporate personnel and budget procedures. | draft |
 | [Incident practice guidance](incident-practice-guidance.md) | Offers incident handling and post-incident review practices for the reliability incidents Product Teams manage themselves (graph description, unchanged in meaning). | draft |
+| [Innovation packaging](innovation-packaging.md) | Turns a validated innovation into a packaged, reusable asset that other teams can pick up. | draft |
 | [Learning effectiveness review](learning-effectiveness-review.md) | Checks whether mentoring, experiments and training are producing the skill growth set out in members' development plans, and adjusts the approach where they are not. | draft |
 | [Licence clearance record keeping](licence-clearance-record-keeping.md) | Keeps the record of the licence assessment behind each component the Technical Team recommends, so the basis for the recommendation can be shown later. | draft |
 | [Mandatory change tooling](mandatory-change-tooling.md) | Supplies the pipeline tooling with which each Product Team makes a declared mandatory cross-team change in its own product by its fixed date and shows that it is done. | draft |
@@ -47,9 +52,14 @@ What the business can do. Back to the [catalog index](../index.md).
 | [New-hire onboarding](new-hire-onboarding.md) | Welcomes new hires and developing employees placed in the Technical Team and gets them working in its lab environment. | draft |
 | [Non-production isolation](non-production-isolation.md) | Keeps the Technical Team's tools-development sandboxes separate from any production system and from the Product Teams' own product-development sandboxes. | draft |
 | [Observability pattern adoption](observability-pattern-adoption.md) | Turns the observability patterns in the reference architectures into practices and tooling Product Teams can use (graph description, unchanged in meaning). | draft |
+| [Ontology consistency checking](ontology-consistency-checking.md) | Provides tooling that checks an ontology's layers and entries for contradictions and broken references (graph description). | draft |
+| [Ontology coverage measurement](ontology-coverage-measurement.md) | Provides tooling that measures how much of a product's domain its ontology covers. | draft |
 | [Operating budget planning](operating-budget-planning.md) | Preparing and agreeing the Technical Team's operating budget. | draft |
+| [Pattern catalog curation](pattern-catalog-curation.md) | Collects, describes and keeps current the patterns that have been proven in use, including portability patterns (graph description). | draft |
+| [Pipeline ontology checks](pipeline-ontology-checks.md) | Packages the ontology measurements as checks that Product Teams run in their own pipelines. | draft |
 | [Portability pattern capture](portability-pattern-capture.md) | Recording the lessons of technology transfers as portability patterns that reference architectures can use (graph description). | draft |
 | [Practical experimentation](practical-experimentation.md) | Designing and running hands-on experiments that investigate a new technology, tool or method and record what was learned. | draft |
+| [Practitioner research safeguards](practitioner-research-safeguards.md) | Sets the safeguards that practitioner interviews and observation must follow (graph description). | draft |
 | [Product Team innovation intake](product-team-innovation-intake.md) | Receiving innovations that Product Teams discover locally and investigating them through experiments. | draft |
 | [Profit-share allocation](profit-share-allocation.md) | Allocating the Technical Team's agreed percentage of total company profits among its members. | draft |
 | [Progress tracking](progress-tracking.md) | Tracking the progress of the team's work and making it visible to its members. | draft |
@@ -64,6 +74,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Shared vendor selection](shared-vendor-selection.md) | Selects, and when needed reselects, the vendor for a component every product depends on, and hands the choice over for contracting. | draft |
 | [Staffing needs planning](staffing-needs-planning.md) | Working out which skills and how many members the team needs, including enough experienced mentors. | draft |
 | [Standard billing integration](standard-billing-integration.md) | Provides the integration each product embeds to use the one standard billing service. | draft |
+| [Standards check definition](standards-check-definition.md) | Defines what an approved standard requires, including the approved backup and recovery and AI agent requirements, in a form that pipeline checks and API documentation tooling can test (graph description). | draft |
 | [Standards exception advice](standards-exception-advice.md) | Advises the Management Team's Standards subdomain on the technical effect of a team's request for an exception to an approved standard, before the request is decided in Standards. | draft |
 | [Team decision record keeping](team-decision-record-keeping.md) | Recording the Technical Team's collective decisions so members can find and revisit them, and carrying out the retention schedule and any legal hold on those records. | draft |
 | [Team risk reporting](team-risk-reporting.md) | Identifies the risks to the Technical Team's own work, commitments and budget and reports them to the Management Team. | draft |

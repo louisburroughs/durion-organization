@@ -1,0 +1,147 @@
+# Tool design for the capability "Accessibility design". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/accessibility-design, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: automated checks (the secondary, deterministic mode) inform the
+# review but never stand in for the Product designer's judgement, and nothing
+# here claims that the product conforms to any law or requirement.
+
+id: "pt:tools/operations/accessibility-design"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/accessibility-design"
+contract: "pt:catalog/contract/accessibility-design"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/accessibility-design/check-design-accessibility"
+    purpose: "Run automated accessibility checks on a drafted design or build and return what they found."
+    kind: query
+    when_to_use: >-
+      Use it before the Product designer reviews a design, to find what automated checks can catch.
+    when_not_to_use: >-
+      Its result is never an accessibility review and never a statement of conformance.
+      It records nothing.
+    inputs:
+      - fact: "A drafted design"
+        from: "pt:subdomain/product-design-ux"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The binding accessibility requirements"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Not decided; depends on where the customers are (contract open question 1)."
+    outputs:
+      - fact: "The automated check results"
+        to: "pt:role/product-designer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [4]
+    errors:
+      - "pt.not-found.design-not-found"
+      - "pt.undecided.binding-accessibility-requirements"
+    permission: "pt:permission/accessibility-design/check-design-accessibility"
+    callers:
+      roles:
+        - "pt:role/product-designer"
+        - "pt:role/product-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: what the checks are run against."
+
+  - id: "pt:operation/accessibility-design/record-accessibility-review"
+    purpose: "Record the Product designer's accessibility review of a design, with any barrier found."
+    kind: command
+    when_to_use: >-
+      Use it when the Product designer has judged a design for people with disabilities, with the
+      automated check results at hand. AI may help in a session the designer is driving.
+    when_not_to_use: >-
+      Never with no person present, and never from automated check results alone. It does not
+      decide whether a design with a standing barrier may be built.
+    inputs:
+      - fact: "A drafted design"
+        from: "pt:subdomain/product-design-ux"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The automated check results"
+        from: "pt:role/product-engineer"
+        personal_data: false
+        required: conditional
+        note: "When checks were run."
+      - fact: "The accessibility practice"
+        from: "tech:subdomain/design-systems-ux-practices"
+        personal_data: false
+        required: conditional
+        note: "Where it helps (contract open question 4)."
+    outputs:
+      - fact: "The accessibility review"
+        to: "pt:subdomain/product-design-ux"
+        personal_data: false
+      - fact: "The accessibility review"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "pt.not-found.design-not-found"
+      - "pt.undecided.binding-accessibility-requirements"
+      - "pt.undecided.design-with-standing-accessibility-barrier"
+    permission: "pt:permission/accessibility-design/record-accessibility-review"
+    callers:
+      roles:
+        - "pt:role/product-designer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 and 2: binding requirements, and a design with a standing barrier."
+
+  - id: "pt:operation/accessibility-design/read-accessibility-review"
+    purpose: "Read the accessibility review recorded for a design."
+    kind: query
+    when_to_use: >-
+      Use it to see whether a design has been reviewed and which barriers stand, for example before it is built.
+    when_not_to_use: >-
+      It changes nothing and states no conformance.
+    inputs:
+      - fact: "The design asked about"
+        from: "pt:subdomain/product-design-ux"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The accessibility review"
+        to: "pt:role/product-engineer"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.accessibility-review-not-found"
+      - "pt.not-ready.accessibility-review-not-judged"
+    permission: "pt:permission/accessibility-design/read-accessibility-review"
+    callers:
+      roles:
+        - "pt:role/product-designer"
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "Which accessibility requirements bind the product is undecided; no operation claims conformance (contract open question 1)."
+  - "Whether a design with a standing barrier may be built, and who decides, is undecided (contract open question 2)."
+  - "Help content is asked of this capability by pt:journey/help-content-update and is not covered here (contract open question 3)."

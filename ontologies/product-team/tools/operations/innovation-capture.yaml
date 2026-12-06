@@ -1,0 +1,115 @@
+# Tool design for the capability "Innovation capture". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/innovation-capture, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: capture records an innovation in Local innovation and does nothing
+# else. No operation here hands anything to the Technical Team, passes anything on
+# as a new product idea, or records or assigns intellectual property. The approval
+# block is the review AFTER the record is made; it must not be built as a step the
+# record waits on.
+
+id: "pt:tools/operations/innovation-capture"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/innovation-capture"
+contract: "pt:catalog/contract/innovation-capture"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/innovation-capture/record-innovation"
+    purpose: "Record an innovation discovered in the team in Local innovation, in the team's own terms."
+    kind: command
+    when_to_use: >-
+      Use it when a discovery made while building the product is logged from the team's work, or when a member records an innovation only they noticed.
+      The record takes effect at once; the Innovation liaison reviews it afterwards.
+    when_not_to_use: >-
+      Do not use it to share an innovation with the Technical Team (Innovation sharing) or to pass it on as a new product idea (New product idea referral).
+      It records and assigns no intellectual property, and names no person and no customer.
+    inputs:
+      - fact: "Discoveries"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: conditional
+        note: "Unless a member records the innovation. Whether the discovering member is named is open (contract open question 2); no cross-domain contract carries the row yet."
+      - fact: "What a member noticed"
+        from: "pt:role/innovation-liaison"
+        personal_data: false
+        required: conditional
+        note: "When a member records it; no graph role stands for any member, so the Innovation liaison stands in."
+    outputs:
+      - fact: "The innovation"
+        to: "pt:subdomain/local-innovation"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "pt.not-permitted.innovation-capture-hands-nothing-over"
+      - "pt.not-permitted.innovation-capture-assigns-no-intellectual-property"
+      - "pt.undecided.innovation-record-content-undefined"
+      - "pt.undecided.innovation-ip-notice-route-undefined"
+      - "pt.undecided.innovation-discovery-route-undefined"
+      - "pt.undecided.innovation-record-found-wrong-at-review"
+    permission: "pt:permission/innovation-capture/record-innovation"
+    callers:
+      roles:
+        - "pt:role/innovation-liaison"
+        - "pt:role/product-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/innovation-liaison"
+      moment: after_effect
+      what_is_approved: "That what was recorded is an innovation and is recorded rightly; never a decision to share, refer or record IP."
+    open: true
+    open_note: "Contract open questions 1, 2, 3 and 5: what follows a record found wrong, what a record may hold, whether Intellectual property support is told, and discoveries with no context-map row."
+
+  - id: "pt:operation/innovation-capture/list-innovations"
+    purpose: "List the innovations held in Local innovation, with whether each has been reviewed."
+    kind: query
+    when_to_use: >-
+      Use it to find innovations to trial, share or refer, or to find records the Innovation liaison has not yet reviewed.
+    when_not_to_use: >-
+      It changes nothing. A listed innovation has not been shared or referred because it is listed.
+    inputs:
+      - fact: "The innovation asked about, or all innovations held"
+        from: "pt:subdomain/local-innovation"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The innovation"
+        to: "pt:role/innovation-liaison"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 3]
+    errors:
+      - "pt.not-found.innovation-not-found"
+    permission: "pt:permission/innovation-capture/list-innovations"
+    callers:
+      roles:
+        - "pt:role/innovation-liaison"
+        - "pt:role/product-engineer"
+        - "pt:role/domain-modeler"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: the innovation stays inside Local innovation; it crosses a domain boundary only through Innovation sharing, whose cross-domain contract carries it."
+  - "No operation corrects or withdraws a record found wrong at the review afterwards: what follows is not recorded (contract open question 1)."
+  - "No operation tells Intellectual property support of a possible IP asset: no context-map row carries it (contract open question 3)."
+  - "What AI may read of the team's work to notice innovations is not recorded (contract open question 6); the record operation reads only the discoveries Product engineering exposes."
+  - "The secondary mode (AI-assisted) has no operation of its own: a member records through the same operation."
+  - "The personal-data flags assume a record names no person and no customer; this is a proposal and has not been reviewed by Data Management & Security."

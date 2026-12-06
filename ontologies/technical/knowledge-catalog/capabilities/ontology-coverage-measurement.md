@@ -1,0 +1,94 @@
+---
+id: tech:catalog/capability/ontology-coverage-measurement
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/ontology-coverage-measurement]
+sources:
+  - ontologies/technical/domain-models/domain-map.md (Knowledge Engineering; Ontology quality & validation tooling; purpose)
+  - ontologies/technical/domain-models/context-map.md (Ontology engineering methods to Ontology quality & validation tooling, "quality criteria"; Product Teams, "ontology validation tooling")
+  - ontologies/product-team/domain-models/context-map.md (Catalog stewardship & change control, "ontology validation tooling")
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - tech:catalog/contract/migration-method-development
+  - tech:catalog/contract/technology-transfer-experiments
+---
+
+# Ontology coverage measurement
+
+Provides tooling that measures how much of a product's domain its ontology covers.
+
+## Where it sits
+
+Ontology quality & validation tooling subdomain, Knowledge Engineering domain, Technical Team. (A subdomain says where the responsibility lives; it does not act.) The domain map gives the subdomain "Tooling that measures product ontologies' coverage, freshness and consistency". The graph relates the capability to the Product Team's Product Ontology domain for "running of the tooling on the product's ontology": the ontology measured is the Product Team's, and the team stays accountable for it.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Ontology quality toolsmith (`tech:role/ontology-quality-toolsmith`).
+- Contributing: Ontology methodologist (`tech:role/ontology-methodologist`; "Definition of coverage against the domain model").
+- When a Product Team runs the tooling on its own ontology, the journeys name its Catalog steward (`pt:role/catalog-steward`) (`pt:journey/pre-release-ontology-check`, stage 3; `pt:journey/rule-correctness-review`, stage 1).
+
+## How it is done
+
+Candidate. Mode: AI-autonomous, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: "Estimating how much of a domain is covered needs AI comparison against sources, within set limits; counting entries is plain code." The limits are not recorded (Open questions, 3). *Proposed:* the Ontology quality toolsmith reviews an AI estimate after it is recorded, as the AI-autonomous mode implies; nothing waits on that review.
+
+## Starts when
+
+- An ontology is to be measured: in the Technical Team, while the tooling is developed in a tools-development sandbox (`tech:journey/ontology-quality-tool-release`, stage 2), to check that an application's ontology survived a trial transfer (`tech:journey/migration-method-development`, stage 4), as a first quality baseline for a new product ontology or to diagnose an ontology a team has asked for help with (`tech:journey/new-product-ontology-start`, stage 7; `tech:journey/ontology-coaching-engagement`, stage 2).
+- A Product Team runs the tooling on its own ontology, before a release or to select rules for review (`pt:journey/pre-release-ontology-check`, stage 3; `pt:journey/rule-correctness-review`, stage 1).
+
+## Ends when
+
+A coverage measurement is recorded for the ontology, naming the coverage definition it was measured against (*Proposed:* "the coverage measurement"), or a validated version of the coverage tooling is offered to Product Teams to run themselves (Technical context map, row "ontology validation tooling").
+
+## Exceptions
+
+Settled by recorded decisions:
+
+- Measuring changes nothing in the ontology measured, approves nothing and requires nothing of a team: each Product Team remains accountable for its own ontology, and adoption follows demonstrated value ([policy](../policies/product-teams-stay-accountable-for-their-ontologies.md)).
+- The Technical Team measures only in its tools-development sandboxes and runs nothing in production ([policy](../policies/tools-development-sandboxes-are-non-production.md)).
+
+Not settled; each is an open question:
+
+- In the migration journey, what "without losing its ontology" is measured against is not defined (`tech:journey/migration-method-development`, stage 4, gap). A coverage measurement of a trial transfer is not shown as preserving the ontology (Open questions, 2).
+- No coverage definition exists for what is measured (Open questions, 1).
+- A product's ontology or data is to enter a Technical Team sandbox: which data may enter a sandbox is not stated.
+- A Product Team's results are to be shared with the Technical Team: how is not defined (Open questions, 4).
+
+## Rules it depends on
+
+- [Product Teams stay accountable for their own ontologies; Knowledge Engineering supplies methods and tooling](../policies/product-teams-stay-accountable-for-their-ontologies.md) (Technical Team, draft).
+- [Tools-development sandboxes are non-production and are for the Technical Team's tools development](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft).
+
+## Used by
+
+- `tech:journey/migration-method-development`, stage 4, "Check that the ontology survived the transfer".
+- `tech:journey/ontology-quality-tool-release`, stage 2, "Development in the tools sandbox".
+- `tech:journey/new-product-ontology-start`, stage 7, "First quality baseline".
+- `tech:journey/ontology-coaching-engagement`, stage 2, "Diagnosis with the quality measurements".
+- `tech:journey/ontology-practice-assessment`, stage 1, "Gathering of quality measurements".
+- `pt:journey/pre-release-ontology-check`, stage 3, "Freshness and coverage check".
+- `pt:journey/rule-correctness-review`, stage 1, "Selection of rules to review".
+
+## Specification
+
+[`../specifications/ontology-coverage-measurement.feature`](../specifications/ontology-coverage-measurement.feature)
+
+## Contract
+
+[`../contracts/ontology-coverage-measurement.md`](../contracts/ontology-coverage-measurement.md) (draft). The tooling crosses to Product Teams on [`ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling`](../contracts/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling.md) (draft).
+
+## Open questions
+
+1. What "coverage" means and what it is measured against. The graph says "how much of a product's domain its ontology covers", with the Ontology methodologist defining coverage "against the domain model"; guide 6 of the product-ontology guidelines (Proposed) defines coverage as whether capabilities have specifications, contracts, catalog rules and tests, and API operations documentation and permission entries. Which meaning, or both, the measurement carries is not decided, and no coverage definition exists.
+2. What "without losing its ontology" is measured against in a technology transfer (`tech:journey/migration-method-development`, stage 4, gap). Until it is defined, no measurement here is shown as preserving an ontology.
+3. The "set limits" within which AI compares an ontology against its sources (graph mode reason) are not recorded, nor which sources it compares against.
+4. Whether a Product Team's results reach the Technical Team, and on whose consent (`tech:journey/ontology-practice-assessment`, stage 1, gap).
+5. Two hand-overs in the migration journey have no context-map row: the ontology of a trial transfer from Technology transfer experiments (Experimentation & Innovation) and the measurement back to Technology portability & migration methods. The only rows for this subdomain run from Ontology engineering methods ("quality criteria"), to CI/CD practices & pipeline tooling ("ontology checks") and out to Product Teams.
+6. What follows when the Ontology quality toolsmith finds an AI estimate wrong at the review afterwards is not recorded.
+7. Whether coverage tooling is listed in the one register of recommendations and adoptions (`tech:journey/ontology-quality-tool-release`, stage 6, gap; needs agreement from `tech-architecture-standards`).
+8. Whether a product ontology's RAG may hold personal data (practitioner interview records, for example) that a measurement would read is not recorded.

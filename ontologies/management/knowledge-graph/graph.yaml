@@ -892,6 +892,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI can maintain the list from recorded decisions and publish it by rule; each change needs approval as it alters authority."
+    sources: ["mgmt:catalog/capability/executive-decision-list", "mgmt:catalog/contract/executive-decision-list"]
   - id: mgmt:capability/board-membership-changes
     type: Capability
     label: "Board membership changes"
@@ -13645,6 +13646,29 @@ nodes:
       status: draft
       glossary: mgmt:catalog/glossary
     sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:policy/consensus-unless-on-the-executive-decision-list
+    type: Rule
+    label: "The Management Team decides by consensus unless a decision is on the executive decision list"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/consensus-unless-on-the-executive-decision-list"]
+  - id: mgmt:specification/executive-decision-list
+    type: Document
+    label: "Executive decision list (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/executive-decision-list"]
+  - id: mgmt:contract/executive-decision-list
+    type: Document
+    label: "Executive decision list: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/executive-decision-list"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -34940,3 +34964,21 @@ edges:
     props:
       basis: "ontologies/business-support/domain-models/journey-map.md"
       note: "Stage 5 then stage 6 (journey order only)."
+  - from: mgmt:capability/executive-decision-list
+    to: mgmt:policy/consensus-unless-on-the-executive-decision-list
+    type: governed_by
+  - from: mgmt:subdomain/governance
+    to: mgmt:policy/consensus-unless-on-the-executive-decision-list
+    type: governed_by
+  - from: mgmt:subdomain/consensus-decisions-escalation
+    to: mgmt:policy/consensus-unless-on-the-executive-decision-list
+    type: governed_by
+  - from: mgmt:capability/executive-decision-list
+    to: mgmt:policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
+    type: governed_by
+  - from: mgmt:capability/executive-decision-list
+    to: mgmt:specification/executive-decision-list
+    type: documented_by
+  - from: mgmt:capability/executive-decision-list
+    to: mgmt:contract/executive-decision-list
+    type: documented_by

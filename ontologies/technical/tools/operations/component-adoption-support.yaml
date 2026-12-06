@@ -1,0 +1,208 @@
+# Tool design for the capability "Component adoption support". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/component-adoption-support, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: pt:journey/component-and-dependency-upkeep, stage 3, and the capability contract only.
+# Kept visible: no operation here chooses an upgrade or replacement for a team, approves or requires
+# anything of a team, changes anything in a product, or records an adoption in the register. A team's
+# question is an input fact, never a request to approve. The approval blocks are the Component
+# maintainer's review AFTER the effect (mode ai-autonomous).
+
+id: "tech:tools/operations/component-adoption-support"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/component-adoption-support"
+contract: "tech:catalog/contract/component-adoption-support"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/component-adoption-support/publish-component-documentation"
+    purpose: "Publish documentation for embedding a published release of a shared component and for upgrading to it."
+    kind: command
+    when_to_use: >-
+      Use it once the Component maintainer has approved a release and it is published. It runs without
+      waiting for a person; the Component maintainer reviews the documentation afterwards.
+    when_not_to_use: >-
+      Do not use it for a drafted release or for a component outside the maintained reusable set. The
+      documentation is advice: it requires no team to embed or upgrade and changes nothing in a product.
+    inputs:
+      - fact: "The published release"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: always
+      - fact: "An issued advisory or withdrawal"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: conditional
+        note: "When one was issued for the component."
+    outputs:
+      - fact: "Component documentation"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "tech.not-found.no-component-release-published"
+      - "tech.undecided.component-help-outside-maintained-set"
+      - "tech.declined.recommendation-is-not-a-requirement"
+    permission: "tech:permission/component-adoption-support/publish-component-documentation"
+    callers:
+      roles:
+        - "tech:role/component-maintainer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/component-maintainer"
+      moment: after_effect
+      what_is_approved: "That the published documentation matches the approved release and states no requirement on any team."
+    open: true
+    open_note: "Contract open questions 1 and 3: components outside the maintained set; whether the context-map row carries documentation to the Product Teams."
+
+  - id: "tech:operation/component-adoption-support/read-upgrade-answer"
+    purpose: "Answer a Product Team's question about embedding a shared component, or about choosing or carrying out an upgrade or replacement."
+    kind: query
+    when_to_use: >-
+      Use it when a team asks how to embed, upgrade or replace a shared component, for example after a
+      new release, an advisory or a dependency watch finding. The team then chooses for itself.
+    when_not_to_use: >-
+      Do not answer with no person present while no rule says which questions AI may answer alone; a
+      person holding the Component maintainer role answers. It never chooses for the team, requires an
+      upgrade, or proposes a second billing service.
+    inputs:
+      - fact: "The team's question"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to approve. No context-map row carries it in (contract open question 3)."
+      - fact: "The published release"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: always
+      - fact: "The limits of unattended answers"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Contract open question 2."
+    outputs:
+      - fact: "An answer to a team's question"
+        to: "pt:role/product-engineer"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [3, 4, 6]
+    errors:
+      - "tech.undecided.routine-adoption-questions-not-defined"
+      - "tech.undecided.component-help-outside-maintained-set"
+      - "tech.undecided.component-release-notice-and-uptake"
+      - "tech.declined.choice-of-upgrade-stays-with-the-team"
+      - "tech.declined.components-are-provided-not-run"
+      - "tech.declined.recommendation-is-not-a-requirement"
+      - "tech.declined.register-is-not-the-shipped-component-record"
+      - "tech.declined.one-standard-billing-service-only"
+    permission: "tech:permission/component-adoption-support/read-upgrade-answer"
+    callers:
+      roles:
+        - "tech:role/component-maintainer"
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 2 and 3: components outside the maintained set; which questions AI answers alone; the row a question comes in on."
+
+  - id: "tech:operation/component-adoption-support/record-upgrade-help"
+    purpose: "Record the help given to a Product Team with embedding, upgrading or replacing a shared component."
+    kind: command
+    when_to_use: >-
+      Use it after a team has been helped, so the help is recorded with the component, the release and
+      the team. It runs without waiting for a person; the Component maintainer reviews it afterwards.
+    when_not_to_use: >-
+      It records no adoption in the register and is not the product's record of what it ships. It
+      chooses nothing for the team and changes nothing in any product.
+    inputs:
+      - fact: "The team's question"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to approve."
+      - fact: "An answer to a team's question"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The record of help given"
+        to: "tech:role/component-maintainer"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [4, 5]
+    errors:
+      - "tech.undecided.component-help-outside-maintained-set"
+      - "tech.declined.choice-of-upgrade-stays-with-the-team"
+      - "tech.declined.register-is-not-the-shipped-component-record"
+    permission: "tech:permission/component-adoption-support/record-upgrade-help"
+    callers:
+      roles:
+        - "tech:role/component-maintainer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/component-maintainer"
+      moment: after_effect
+      what_is_approved: "That the record matches the help given and records no adoption or choice for the team."
+    open: true
+    open_note: "Contract open question 6: what the review afterwards covers."
+
+  - id: "tech:operation/component-adoption-support/list-component-documentation"
+    purpose: "List the documentation published and the help given, by shared component, release and team."
+    kind: query
+    when_to_use: >-
+      Use it when a team looks for the documentation of a release, or when the Component maintainer
+      reviews the documentation and help afterwards.
+    when_not_to_use: >-
+      It changes and corrects nothing. It is not the register of adoptions and not a record of what any
+      product ships.
+    inputs:
+      - fact: "Component documentation"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: always
+      - fact: "The record of help given"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: conditional
+        note: "For the Component maintainer's review."
+    outputs:
+      - fact: "Component documentation"
+        to: "pt:role/product-engineer"
+        personal_data: false
+      - fact: "The record of help given"
+        to: "tech:role/component-maintainer"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [1, 5]
+    errors:
+      - "tech.not-found.component-documentation-not-found"
+      - "tech.undecided.component-documentation-found-wrong-at-review"
+    permission: "tech:permission/component-adoption-support/list-component-documentation"
+    callers:
+      roles:
+        - "tech:role/component-maintainer"
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 6: what follows documentation found wrong at review."
+
+open_questions:
+  - "No event is emitted: no cross-domain contract carries documentation or help to Product engineering (contract open question 3)."
+  - "No operation helps with a component outside the maintained reusable set (contract open question 1)."
+  - "The secondary mode, AI-assisted, has no operation of its own: what counts as a hard case for a person is not recorded (contract open question 2)."
+  - "Other journeys use this capability; those uses are outside this design."

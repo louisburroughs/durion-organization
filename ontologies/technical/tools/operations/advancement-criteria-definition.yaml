@@ -1,0 +1,193 @@
+# Tool design for the capability "Advancement criteria definition". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/advancement-criteria-definition, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here judges a member's readiness, decides an advancement or a
+# transfer, or sets a role or a base pay rate.
+
+id: "tech:tools/operations/advancement-criteria-definition"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/advancement-criteria-definition"
+contract: "tech:catalog/contract/advancement-criteria-definition"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/advancement-criteria-definition/propose-criteria"
+    purpose: "Draft or revise the advancement and transfer criteria and paths from the approved skills framework."
+    kind: command
+    when_to_use: >-
+      Use it when criteria are needed for the first time, or when the skills framework, the role
+      frameworks or reporting show they need to change. An AI agent may help draft in a session a
+      person is driving; the draft stands as nothing until the team agrees it and it is published.
+    when_not_to_use: >-
+      Do not use it to judge a member, to set a role or a base pay rate, or to publish; publication
+      is its own operation.
+    inputs:
+      - fact: "The technical skills framework"
+        from: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: false
+        required: always
+      - fact: "Alignment with the skills framework"
+        from: "tech:role/capability-assessor"
+        personal_data: false
+        required: conditional
+        note: "When a draft is made or checked."
+      - fact: "Why criteria are needed or must change"
+        from: "tech:role/talent-pathway-steward"
+        personal_data: false
+        required: always
+        note: "Changes in the role frameworks or reporting come from the Management Team; no context-map row carries them into this subdomain (entry, open question 2)."
+      - fact: "What selecting teams look for"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "No capability or context-map row carries consultation with Product Teams and Business Support (entry, open question 4)."
+    outputs:
+      - fact: "Drafted criteria and paths"
+        to: "tech:role/talent-pathway-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3, 4]
+    errors:
+      - "tech.not-found.technical-skills-framework-not-approved-yet"
+      - "tech.declined.advancement-criteria-set-role-or-pay"
+    permission: "tech:permission/advancement-criteria-definition/propose-criteria"
+    callers:
+      roles:
+        - "tech:role/talent-pathway-steward"
+        - "tech:role/capability-assessor"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Consultation with selecting teams has no carrier (contract open question 3); what the criteria hold is not recorded (entry, open question 7)."
+
+  - id: "tech:operation/advancement-criteria-definition/check-criteria-consistency"
+    purpose: "Show where drafted criteria depart from the approved technical skills framework."
+    kind: query
+    when_to_use: >-
+      Use it before a draft goes to the team, to see whether each criterion is consistent with the
+      approved skills and levels. An AI agent may prepare the check.
+    when_not_to_use: >-
+      It changes nothing and approves nothing; a draft that passes the check is still not the criteria.
+      It is not the check against the Management Team's pay and reward frameworks, which is undefined.
+    inputs:
+      - fact: "Drafted criteria and paths"
+        from: "tech:role/talent-pathway-steward"
+        personal_data: false
+        required: always
+      - fact: "The technical skills framework"
+        from: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A consistency check"
+        to: "tech:role/talent-pathway-steward"
+        personal_data: false
+      - fact: "A consistency check"
+        to: "tech:role/capability-assessor"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "tech.not-found.technical-skills-framework-not-approved-yet"
+    permission: "tech:permission/advancement-criteria-definition/check-criteria-consistency"
+    callers:
+      roles:
+        - "tech:role/talent-pathway-steward"
+        - "tech:role/capability-assessor"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/advancement-criteria-definition/publish-criteria"
+    purpose: "Publish the criteria and paths the Technical Team has agreed, so that they are the criteria readiness is judged against."
+    kind: command
+    when_to_use: >-
+      Use it once the team has agreed the drafted criteria by consensus and the agreement is recorded.
+      The published criteria replace the earlier ones as the criteria a readiness review is judged against.
+    when_not_to_use: >-
+      Never for a draft the team has not agreed, and never by an AI agent. It decides no advancement
+      or transfer, binds no team to select anybody, and sets no role or base pay.
+    inputs:
+      - fact: "Drafted criteria and paths"
+        from: "tech:role/talent-pathway-steward"
+        personal_data: false
+        required: always
+      - fact: "The team's agreement on the draft"
+        from: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The published criteria and paths"
+        to: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: false
+      - fact: "The published criteria and paths"
+        to: "open"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "tech.not-ready.advancement-criteria-not-drafted"
+      - "tech.not-ready.advancement-criteria-not-agreed"
+      - "tech.declined.advancement-criteria-set-role-or-pay"
+      - "tech.undecided.advancement-criteria-approval-not-defined"
+      - "tech.undecided.advancement-criteria-publication-not-defined"
+      - "tech.undecided.advancement-criteria-pay-check-not-defined"
+    permission: "tech:permission/advancement-criteria-definition/publish-criteria"
+    callers:
+      roles:
+        - "tech:role/talent-pathway-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 to 3: whether the Management Team must approve, where the criteria are published and who may read them (Product Teams and Business Support have no context-map row), and what the check against pay and reward frameworks is."
+
+  - id: "tech:operation/advancement-criteria-definition/read-criteria"
+    purpose: "Read the published advancement and transfer criteria and paths."
+    kind: query
+    when_to_use: >-
+      Use it to see what a member must show to advance, to judge readiness against the criteria, or
+      to draft a revision from the current version.
+    when_not_to_use: >-
+      It returns no draft and no finding about any member. It changes nothing.
+    inputs:
+      - fact: "What is asked about"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Who may read the criteria is not decided (entry, open question 2)."
+    outputs:
+      - fact: "The published criteria and paths"
+        to: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [2, 3, 4]
+    errors:
+      - "tech.not-found.advancement-criteria-not-published"
+    permission: "tech:permission/advancement-criteria-definition/read-criteria"
+    callers:
+      roles:
+        - "tech:role/talent-pathway-steward"
+        - "tech:role/capability-assessor"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Whether members, Mentors, Product Teams (pt:role/membership-coordinator) and Business Support (bss:role/bss-membership-coordinator) may read the criteria, and where, is not decided; no context-map row carries them (contract open question 2)."
+
+events: []
+
+open_questions:
+  - "No event is defined: no cross-domain contract and no context-map row carries the published criteria to Product Teams, Business Support or the Management Team (contract open question 2)."
+  - "Consultation with selecting teams (stage 2) and the check against pay and reward frameworks (stage 3) have no carrier, so no operation takes their input or result (contract open question 3)."
+  - "The hand-overs to Readiness review and Transfer candidate availability stay inside Advancement & transfer pathways; the skills framework comes from Onboarding & capability assessment, in the same domain; no cross-domain contract is needed for them."
+  - "Earlier versions of the criteria are not kept or retired by any operation: what happens to findings resting on them is open (contract open question 5)."

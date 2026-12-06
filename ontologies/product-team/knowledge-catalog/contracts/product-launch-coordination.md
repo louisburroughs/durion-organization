@@ -1,0 +1,135 @@
+---
+id: pt:catalog/contract/product-launch-coordination
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/product-launch-coordination
+graph_nodes: [pt:capability/product-launch-coordination]
+sources:
+  - pt:catalog/capability/product-launch-coordination
+  - pt:catalog/specification/product-launch-coordination
+  - pt:catalog/invariant/consensus-not-voting
+  - pt:catalog/contract/roadmap-item-handoff
+  - pt:catalog/contract/product-positioning
+  - pt:catalog/contract/marketing-materials-production
+  - pt:catalog/contract/plan-and-subscription-design
+  - pt:catalog/contract/billing-service-configuration
+  - pt:catalog/contract/release-deployment
+  - pt:catalog/contract/release-planning-and-rollback
+  - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Product launch coordination: capability contract
+
+Promises the team, and those who sell, support and educate customers on a release, that a launch carries what the roadmap scheduled, is recorded as ready only once each area has confirmed its own readiness, is decided by a person and not by AI, and is reviewed afterwards. It sits in **Marketing** (Product Team, Go-to-Market). Written for `pt:journey/product-launch`, stages 1 and 4. The grouping of inputs and outputs and the terms "launch", "launch readiness", "launch decision" and "launch review" are *Proposed*. It states no law.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| What is released and when | A confirmed roadmap item scheduling a new product or major release for customers | Product roadmap & improvement; Roadmap steward (`pt:capability/roadmap-item-handoff`). Open: no context-map row to Marketing (open question 4) | no | always |
+| The team's positioning | The positioning the team agreed | Marketing (`pt:capability/product-positioning`, same subdomain) | no | before readiness is confirmed |
+| Approved marketing material for the release | Material the Product marketer approved | Marketing (`pt:capability/marketing-materials-production`, same subdomain) | no | before readiness is confirmed |
+| The plans and prices for the release | Plans and prices the team agreed, and their setup in billing | Pricing & subscriptions (`pt:capability/plan-and-subscription-design`, `pt:capability/billing-service-configuration`; same domain, shared kernel) | no | before readiness is confirmed; whether the billing setup is a condition is Open (open question 2) |
+| Sales readiness | That sales is ready to sell the release | Sales & customer contracts; Account executive (graph edge; same domain) | no | before readiness is confirmed |
+| Support and education readiness | That support and education are ready for the release | Customer support; Customer onboarding & education (`pt:journey/release-education-readiness`, stage 4). Open: no context-map row (open question 4) | no | before readiness is confirmed |
+| What the release changes | The release plan's account of what is changing | DevOps (`pt:capability/release-planning-and-rollback`). Open: its notice goes to Customer support only; no row to Marketing | no | when available |
+| Post-launch results | Insights on what the launch did | Business analytics; Business analyst (row "Business analytics / Marketing / insights") | no | before the launch review is recorded |
+| The launch decision | The go or no-go judgement | Open: who makes it (open question 1) | no | before the market launch |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The launch | What is released, when, and its state | Marketing; the team | no |
+| The request to prepare for the launch | What the release is and when, for support and education to prepare | Customer support; Customer onboarding & education. Open: no row (open question 4) | no |
+| The launch readiness | Each area's confirmation, and whether every area has confirmed | Marketing; the team | no |
+| The launch decision, recorded | That a person judged the launch to go, or not | Marketing (`pt:capability/campaign-management`, `pt:capability/lead-generation`, stage 5) | no |
+| The launch review | What the launch did, recorded afterwards | Marketing. Open: whether and how it reaches Product roadmap & improvement (open question 4) | no |
+
+## Preconditions
+
+1. A confirmed roadmap item states what is released and when (scenario "What is launched and when comes from the roadmap"; `pt:catalog/contract/roadmap-item-handoff`).
+2. Before readiness is confirmed: the team's positioning is agreed, the material is approved and the plans for the release are agreed (scenario "A launch is ready only when ...", Given; journey outcome, candidate).
+3. Before readiness is confirmed: sales, support and education have each confirmed their own readiness (same scenario, When).
+4. Before the launch review is recorded: the launch has run and post-launch results have reached Marketing (scenario "The launch is reviewed afterwards").
+
+## Guarantees
+
+1. A launch carries the content and timing of the confirmed roadmap item, and launch coordination changes neither ("What is launched and when comes from the roadmap"; `pt:catalog/invariant/consensus-not-voting`).
+2. Launch readiness is recorded as confirmed only when every area has confirmed its own readiness; Marketing never confirms another area's readiness ("A launch is ready only when ..."; "An area that has not confirmed is not recorded as ready").
+3. AI tracks the checklists and drafts the review; no launch goes on AI's judgement, and a drafted review is not the launch review until a person records it ("AI tracks readiness and drafts the review but decides nothing"; graph mode reason, candidate).
+4. Every launch that has run is reviewed and the review recorded in Marketing; the review changes no agreed roadmap ("The launch is reviewed afterwards").
+5. Launch coordination deploys nothing and rolls nothing back; those sit in DevOps (`pt:catalog/contract/release-deployment`; `pt:catalog/contract/release-planning-and-rollback`). No scenario.
+
+It promises nothing about who makes the launch decision, what counts as ready, what follows when an area is not ready, or the order of market launch and deployment (open questions 1, 2 and 5).
+
+## Error behaviour
+
+Codes marked *new* are proposed in the notes for the team's `contracts/errors.md`; the others exist.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A launch is to be taken in and the roadmap item is not confirmed | `pt.not-ready.roadmap-item-not-confirmed` | Nothing is taken in (precondition 1) | Have the Roadmap steward confirm the item |
+| A launch is to be taken in and no handed-on roadmap item exists | `pt.not-found.roadmap-item-not-found` | Nothing is taken in | Have the item handed on |
+| Launch coordination is asked to change what is released or when | `pt.not-permitted.launch-changes-no-release-content` (*new*) | The release's content and timing are unchanged (guarantee 1) | Take the change to Roadmap prioritization and the team's consensus |
+| Readiness is to be confirmed and the positioning is not agreed | `pt.not-ready.positioning-not-agreed` | Readiness is not confirmed (guarantee 2) | Take the positioning to the team's consensus |
+| Readiness is to be confirmed and the material is not approved | `pt.not-ready.marketing-material-not-approved` | Readiness is not confirmed | Have the material approved |
+| Readiness is to be confirmed and the plans or prices are not agreed | `pt.not-ready.prices-and-plans-not-agreed` | Readiness is not confirmed | Take them to the team's consensus |
+| Readiness is to be confirmed and an area has not confirmed its own readiness | `pt.not-ready.launch-area-readiness-not-confirmed` (*new*) | Readiness is not confirmed; no area is confirmed on its behalf (guarantee 2) | Ask that area to confirm |
+| A launch review is to be recorded and the launch has not run | `pt.not-ready.launch-not-run` (*new*) | Nothing is recorded as the review (precondition 4) | Wait for the launch |
+| A drafted launch review is to be relied on before a person has recorded it | `pt.not-ready.launch-review-not-recorded` (*new*) | Nothing is given as the launch review (guarantee 3) | Have the Product marketer record the review |
+| A launch is looked for and none is recorded | `pt.not-found.launch-not-found` (*new*) | Nothing is returned | Check which release is meant |
+| Launch coordination is asked to deploy or roll back the release | `pt.not-permitted.deployment-sits-in-devops` | Nothing is deployed or rolled back (guarantee 5) | Pass it to Release deployment or Release planning and rollback |
+| The launch decision is to be made and no rule says who makes it | `pt.undecided.launch-decision-holder` (*new*) | No launch goes on an assumed authority | Stop and raise the open question (open question 1) |
+| It must be said what counts as ready for an area, or what follows when an area is not ready | `pt.undecided.launch-readiness-criteria` (*new*) | Nothing is recorded as ready, and no launch goes ahead without an area, on an assumption | Stop and raise the open question (open question 2) |
+| What is released and when, a readiness request or confirmation, or the launch review is to cross between Marketing and another domain, and no context-map row carries it | `pt.undecided.launch-handover-not-agreed` (*new*) | Nothing passes on an unrecorded link | Stop and raise the open question (open question 4) |
+| It must be said whether the market launch may come before the release is deployed | `pt.undecided.launch-before-deployment` (*new*) | No market launch is decided on an assumed order | Stop and raise the open question (open question 5) |
+| Launch messages are to leave the company and it is not known whether they pass the disclosure gate | `pt.undecided.product-marketing-disclosure-gate` | Nothing is released as having passed the gate | Stop and raise the open question (open question 6) |
+
+## Rules enforced
+
+- `pt:catalog/invariant/consensus-not-voting`: guarantee 1 (the roadmap is the team's by consensus) and precondition 2 (positioning and plans are the team's only by consensus).
+- Guarantee 3 rests on the graph's mode and mode reason (candidate), not on a catalog rule.
+- Guarantee 5 rests on `pt:catalog/contract/release-deployment` and `pt:catalog/contract/release-planning-and-rollback`.
+- `mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company`: only the undecided row; whether it covers launch messages is open.
+
+## Related capabilities
+
+Edges within `pt:journey/product-launch` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/product-launch-coordination` | requires | `pt:capability/roadmap-item-handoff` | Precondition 1: what is released and when comes only from a confirmed, handed-on roadmap item (stage 1; graph relation "source of what is being released and when") |
+| `pt:capability/product-launch-coordination` | requires | `pt:capability/product-positioning` | Precondition 2: readiness needs the team's agreed positioning (journey outcome, stage 2 before stage 4) |
+| `pt:capability/product-launch-coordination` | requires | `pt:capability/marketing-materials-production` | Precondition 2: readiness needs approved material (journey outcome) |
+| `pt:capability/product-launch-coordination` | requires | `pt:capability/plan-and-subscription-design` | Precondition 2: readiness needs the plans for the release agreed (journey outcome, "plans ... in place") |
+| `pt:capability/billing-service-configuration` | precedes | `pt:capability/product-launch-coordination` | Stage 3 before stage 4. Not `requires`: no source makes the billing setup a condition of readiness |
+| `pt:capability/product-launch-coordination` | parallel_with | `pt:capability/release-planning-and-rollback` | Same stage (4); no source orders them |
+| `pt:capability/product-launch-coordination` | triggers | `pt:capability/user-guide-and-help-content-authoring` | Launch coordination asks Customer Experience to prepare guides for the release (`pt:journey/release-education-readiness`, trigger and stage 2; graph relation "preparation of guides and training for the release") |
+| `pt:capability/product-launch-coordination` | precedes | `pt:capability/campaign-management` | Stage 4 before stage 5, "Market launch" |
+| `pt:capability/product-launch-coordination` | precedes | `pt:capability/lead-generation` | Stage 4 before stage 5 |
+
+## Links
+
+- Capability entry: [`../capabilities/product-launch-coordination.md`](../capabilities/product-launch-coordination.md)
+- Specification: [`../specifications/product-launch-coordination.feature`](../specifications/product-launch-coordination.feature)
+- Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md); [`disclosure-gate-for-what-leaves-the-company`](../../../management/knowledge-catalog/policies/disclosure-gate-for-what-leaves-the-company.md)
+- Decisions: none recorded for this capability. Product Team domain map, authority table ("the marketing approach and product pricing within limits").
+- Cross-domain contracts it relies on: none. No context-map row carries a hand-over between Marketing and Product roadmap & improvement, Customer support or Customer onboarding & education. The row "Business analytics / Marketing / insights" is inside Go-to-Market.
+
+## Open questions
+
+1. Who makes the launch decision (go or no-go): the Product marketer, the team by consensus, or another role.
+2. What counts as ready for each area (including whether the billing setup is a condition), and what follows when an area is not ready.
+3. Whether this capability's launch review belongs on stage 6 of the journey, which lists only Marketing effectiveness analysis and Improvement outcome review.
+4. No context-map rows for: what is released and when (Product roadmap & improvement to Marketing); the readiness request and confirmation (Marketing and Customer support, Marketing and Customer onboarding & education); the launch review (Marketing to Product roadmap & improvement). Needs agreement from `pt-product-evolution` and `pt-customer-experience`.
+5. Whether the market launch may come before the release is deployed. Needs agreement from `pt-product-development`.
+6. Whether launch messages that leave the company pass Governance's disclosure gate. Needs agreement from `mgmt-strategy-governance`.
+7. Which advertising rules govern claims made at a launch (US federal, then the states involved, then Canada); the RAG holds no source.

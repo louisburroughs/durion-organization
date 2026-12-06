@@ -1,0 +1,91 @@
+---
+id: pt:catalog/capability/research-privacy-safeguards
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/research-privacy-safeguards]
+sources:
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - bss:catalog/policy/privacy-requirements-published-once-for-every-team
+  - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - bss:catalog/contract/privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements
+  - guidelines/product-ontology/04-practitioner-research.md
+  - mgmt:rag/organizational-operating-model
+---
+
+# Research privacy safeguards
+
+The team can apply the published privacy requirements to its practitioner research, covering what is collected from practitioners and how it is kept (graph description, meaning unchanged).
+
+## Where it sits
+
+Knowledge acquisition & practitioner research subdomain, Product Ontology domain, Product Team ("RAG sources and AI-assisted interviews and observation of practitioners, with the privacy safeguards", Product Team domain map). (A subdomain says where the responsibility lives; it does not act.) The requirements themselves sit in Business Support's Privacy & data protection; the retention schedule and legal holds sit in Business Support's Records management & retention; the methods and the safeguards practitioner interviews and observation must follow are set in the Technical Team's Practitioner research methods (`tech:capability/practitioner-research-safeguards`).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Practitioner researcher (`pt:role/practitioner-researcher`).
+- Contributing: none recorded in the graph for this capability.
+- In `bss:journey/privacy-requirements-lifecycle`, stage 5, the Product engineer (Product Team) and the Practitioner research methodologist (Technical Team) are also named. In `pt:journey/practitioner-research-round`, the Privacy officer (Business Support Team) at stage 3 and the Records manager (Business Support Team) at stage 7.
+
+## How it is done
+
+Candidate. Mode: AI-assisted, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: "Retention and redaction can be coded, but consent and what to collect need an accountable person; may be required by law (jurisdiction to check)."
+
+## Starts when
+
+- In `bss:journey/privacy-requirements-lifecycle`, stage 5 ("Building of requirements into product practice"): privacy requirements have been published or changed and are to be built into the team's practitioner research.
+- In `pt:journey/practitioner-research-round`: at stage 3, before practitioners are recruited; at stage 7, when research records are to be kept or disposed of.
+
+## Ends when
+
+The team's practitioner research applies the published privacy requirements, as they are, to what is collected from practitioners and how it is kept; and research records are kept or disposed of under the rules set in Records management & retention (journey outcome of `pt:journey/practitioner-research-round`: "the research records are kept or disposed of under the retention rules").
+
+## Exceptions
+
+Settled by a recorded decision or catalog rule:
+
+- A requirement that is a draft, not yet approved, is not applied as a requirement ([privacy requirements cross-domain contract](../../../business-support/knowledge-catalog/contracts/privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements.md), Permitted interactions).
+- Research records under a legal hold are not disposed of; the team, as holder, carries the hold out ([retention schedule and legal holds reach everything](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md), point 2).
+- Asking Privacy & data protection for an explanation or help is not asking for approval: nothing approves or refuses the team's research through that link (same cross-domain contract).
+
+Not settled (open questions):
+
+- How a practitioner's consent is obtained and recorded (gap in `pt:journey/practitioner-research-round`, stage 3).
+- Which US state privacy law applies, which depends on where practitioners are (same gap); whether Canadian law applies.
+- How long research records are kept: no retention period is written anywhere in the repository.
+- A practitioner who withdraws, or asks about the data held about them (`pt:journey/research-participant-data-request` uses this capability; not examined here).
+
+## Rules it depends on
+
+- [Privacy requirements are published once, for every team, with help to meet them](../../../business-support/knowledge-catalog/policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft): the requirements are accepted as they are, with an explanation and help.
+- [The retention schedule and legal holds reach everything Durion holds](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support Team, draft): the period is set in Records management & retention; the team, as holder, carries it out.
+- Product ontology guidelines, guide 4, Safeguards (*Proposed*, not ratified): informed consent and authorization before recording; minimal sensitive data; restricted access to recordings and transcripts; defined retention and deletion; personal details kept out of the catalog and the graph. Drawn from the operating model ("Proposed safeguards"). No catalog entry states them; whether and where one should is an open question (the Technical Team's Practitioner research safeguards sets the safeguards).
+
+## Used by
+
+- `bss:journey/privacy-requirements-lifecycle`, stage 5, "Building of requirements into product practice" (with Secure coding, Product Team, and Practitioner research safeguards, Technical Team).
+- Also, per the journey maps: `pt:journey/practitioner-research-round` (stages 3 and 7), `pt:journey/ontology-records-request` (stage 2), `pt:journey/research-participant-data-request` (stages 2 and 4), and the Technical Team's `tech:journey/agent-interview-method-adaptation` (stage 5), `tech:journey/practitioner-research-method-release` (stage 6) and `tech:journey/practitioner-safeguard-update` (stage 4). Written for the first; the others were not examined.
+
+## Specification
+
+[`../specifications/research-privacy-safeguards.feature`](../specifications/research-privacy-safeguards.feature)
+
+## Contract
+
+[`../contracts/research-privacy-safeguards.md`](../contracts/research-privacy-safeguards.md) (draft)
+
+## Open questions
+
+1. How a practitioner's consent is obtained and recorded (journey gap, `pt:journey/practitioner-research-round`, stage 3). Guide 4 proposes informed consent; it is not ratified, and no law on it is in the RAG.
+2. Which jurisdictions' privacy law applies to practitioner research: the US states where practitioners are, and whether Canada applies, are not recorded. No source on US federal or state, or Canadian, law for research interviews or recordings is in the RAG.
+3. No retention period is set for research records (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, open question 1), so no disposal can be carried out on a period.
+4. Whether the safeguards the Technical Team sets (`tech:capability/practitioner-research-safeguards`) bind the team or are offered for adoption. The Technical Team "demonstrates rather than polices", and guide 4 says the safeguards "follow Business Support's privacy and records policies"; the line between the two is not recorded.
+5. No context-map row carries the retention schedule or a legal hold from Records management & retention to Knowledge acquisition & practitioner research; the graph has the relation ("the retention and legal-hold rules the team carries out for the research records it holds").
+6. The privacy requirements row lands in Knowledge acquisition & practitioner research only, while `bss:journey/privacy-requirements-lifecycle`, stage 5, also names the Product engineer (Business Support cross-domain contract, open question 1).
+7. Whether the capability also covers customer discovery research, which has its own undecided safeguards (`pt.undecided.customer-research-privacy-safeguards`, `pt:catalog/contract/customer-discovery-research`).

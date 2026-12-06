@@ -1,0 +1,220 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/executive-decision-list"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/executive-decision-list"
+contract: "mgmt:catalog/contract/executive-decision-list"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/executive-decision-list/check-matter"
+    purpose: "Say whether a matter is on the executive decision list, and so whether it belongs to a named executive or stays a consensus decision."
+    kind: query
+    when_to_use: >-
+      Use it when a matter is brought to the Management Team, before the facilitated discussion,
+      or when a complaint about a Management Team member is routed or its outcome is to be decided.
+    when_not_to_use: >-
+      It decides nothing about the matter and approves nothing. Do not use it to resolve a
+      deadlock, which goes to own-deadlock handling, or to learn what is reserved to the
+      Management Team as against the other teams; read the reserved-authority definition for that.
+    inputs:
+      - fact: "A matter to check"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "The kind of decision only; also from Governance for a complaint. Open: no context-map row from Consensus decisions & escalation."
+    outputs:
+      - fact: "Whether a matter is on the list"
+        to: "open"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [1, 2, 3, 4, 6]
+    errors:
+      - "mgmt.not-permitted.matter-on-executive-decision-list"
+      - "mgmt.undecided.listed-decision-holder"
+      - "mgmt.undecided.listed-decider-party-to-matter"
+    permission: "mgmt:permission/executive-decision-list/check-matter"
+    callers:
+      roles:
+        - "mgmt:role/management-consensus-facilitator"
+        - "mgmt:role/governance-rules-steward"
+        - "mgmt:role/corporate-secretary"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the one entry belongs to the CEO, the CTO or both, and what happens when the named executive is party to the matter, are open (contract open question 2; entry open question 4)."
+
+  - id: "mgmt:operation/executive-decision-list/read-list"
+    purpose: "Read the executive decision list in force."
+    kind: query
+    when_to_use: >-
+      Use it to learn which kinds of decision belong to the CEO or the CTO.
+    when_not_to_use: >-
+      Never read a proposed change as the list. It does not show deadlock outcomes or any
+      decision the CEO or the CTO has taken.
+    inputs: []
+    outputs:
+      - fact: "The executive decision list in force"
+        to: "open"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [4, 7]
+    errors: []
+    permission: "mgmt:permission/executive-decision-list/read-list"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+        - "mgmt:role/management-consensus-facilitator"
+        - "mgmt:role/governance-rules-steward"
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/board-member"
+        - "mgmt:role/employee-relations-investigator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries the list to Consensus decisions & escalation or to Employment & separation (contract open question 3)."
+
+  - id: "mgmt:operation/executive-decision-list/propose-list-change"
+    purpose: "Draft a change to the executive decision list from a proposal or from the board's decision on a C-level role."
+    kind: command
+    when_to_use: >-
+      Use it when the Management Team or the board proposes that a kind of decision should
+      belong to the CEO or the CTO, or no longer should, or when the board has set, changed or
+      filled a C-level role. The draft goes to the team's consensus for decision.
+    when_not_to_use: >-
+      A draft is never the list in force and decides nothing. Do not use it to change the
+      reserved-authority definition or a delegated limit.
+    inputs:
+      - fact: "A proposed change to the list"
+        from: "mgmt:role/corporate-secretary"
+        personal_data: false
+        required: conditional
+        note: "When the Management Team or the board proposes a change; the CEO and the CTO propose the decisions named for them."
+      - fact: "The board's decision on a C-level role"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: conditional
+        note: "In the C-level role change journey."
+    outputs:
+      - fact: "The drafted change to the list"
+        to: "mgmt:role/corporate-secretary"
+        personal_data: false
+    preconditions: []
+    guarantees: [4, 7]
+    errors:
+      - "mgmt.undecided.executive-decision-list-board-approval"
+    permission: "mgmt:permission/executive-decision-list/propose-list-change"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-secretary"
+      moment: before_effect
+      what_is_approved: "That the drafted change states the proposal as made and may go to the Management Team's consensus for decision."
+    open: true
+    open_note: "Which other decisions belong to the CEO or the CTO is tabled, and what a C-level role change does to the list is not recorded (entry open questions 1 and 7)."
+
+  - id: "mgmt:operation/executive-decision-list/approve-list-change"
+    purpose: "Approve a decided change so that the updated list comes into force and is published."
+    kind: command
+    when_to_use: >-
+      Use it when the change has been decided and a person holding the accountable role confirms
+      that the updated list states the change as it was decided.
+    when_not_to_use: >-
+      Never called by an AI agent, and never for a change nobody has decided. It is not the
+      decision on the change and takes no listed decision.
+    inputs:
+      - fact: "The drafted change to the list"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+      - fact: "The decision on the change"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "Open: whether the board must also approve (contract open question 1)."
+      - fact: "The approval of the updated list"
+        from: "mgmt:role/corporate-secretary"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The executive decision list in force"
+        to: "open"
+        personal_data: false
+      - fact: "The approved change, for the corporate records and for announcement"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [4, 5, 7]
+    errors:
+      - "mgmt.not-ready.executive-decision-list-change-not-decided"
+      - "mgmt.undecided.executive-decision-list-board-approval"
+    permission: "mgmt:permission/executive-decision-list/approve-list-change"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-secretary"
+      moment: before_effect
+      what_is_approved: "That the updated list states the change as decided and comes into force."
+    open: true
+    open_note: "Whether the board must approve a change is not decided (contract open question 1)."
+
+  - id: "mgmt:operation/executive-decision-list/decline-list-change"
+    purpose: "Set aside a drafted change that does not state the change as decided, so the list in force stands."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the accountable role finds that the drafted change does not
+      state the proposal or the decision as it was given.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not record that the team or the board rejected a
+      change; it only sets a draft aside.
+    inputs:
+      - fact: "The drafted change to the list"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That the drafted change does not stand"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "mgmt.declined.executive-decision-list-change-not-approved"
+    permission: "mgmt:permission/executive-decision-list/decline-list-change"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-secretary"
+      moment: before_effect
+      what_is_approved: "That the draft is set aside and the list in force stays unchanged."
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is defined: no context-map row carries the list from Governance to Consensus decisions & escalation or to Employment & separation, so no cross-domain contract exists."
+  - "No operation records the decision on a change: it is taken by the Management Team's consensus (Consensus decisions & escalation), and whether the board must also approve is open."
+  - "The secondary mode is deterministic: checking a matter against the list follows the list by rule; publishing a decided change still waits on the corporate secretary's approval under the primary mode."

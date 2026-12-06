@@ -94,6 +94,30 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/talent-pathway-steward
+- id: tech:access/advancement-criteria-definition
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/advancement-criteria-definition/propose-criteria
+  - tech:permission/advancement-criteria-definition/check-criteria-consistency
+  - tech:permission/advancement-criteria-definition/publish-criteria
+  - tech:permission/advancement-criteria-definition/read-criteria
+  basis: owned_by
+  roles:
+  - tech:role/talent-pathway-steward
+- id: tech:access/agent-evaluation-tooling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/agent-evaluation-tooling/propose-agent-evaluation-tooling
+  - tech:permission/agent-evaluation-tooling/approve-agent-evaluation-tooling
+  - tech:permission/agent-evaluation-tooling/decline-agent-evaluation-tooling
+  - tech:permission/agent-evaluation-tooling/read-agent-evaluation-tooling
+  basis: owned_by
+  roles:
+  - tech:role/agent-tooling-engineer
 - id: tech:access/agent-framework-evaluation-reading
   label: Read framework evaluations
   description: See how candidate agent frameworks were judged, to give the view of their fit with the domain agent methods.
@@ -114,6 +138,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/agent-tooling-engineer
+- id: tech:access/agent-tooling-from-methods
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/agent-tooling-from-methods/record-method-selection
+  - tech:permission/agent-tooling-from-methods/propose-method-tooling
+  - tech:permission/agent-tooling-from-methods/approve-method-tooling
+  - tech:permission/agent-tooling-from-methods/decline-method-tooling
+  - tech:permission/agent-tooling-from-methods/read-method-tooling
+  basis: owned_by
+  roles:
+  - tech:role/agent-methods-engineer
 - id: tech:access/allocate-team-responsibilities
   label: Allocate the team's responsibilities
   description: 'Keep the Technical Team''s allocation of responsibilities: see who holds what, see load, skills and gaps, and record a responsibility a member has agreed to take.'
@@ -256,6 +293,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/work-coordinator
+- id: tech:access/component-adoption-support
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/component-adoption-support/publish-component-documentation
+  - tech:permission/component-adoption-support/read-upgrade-answer
+  - tech:permission/component-adoption-support/record-upgrade-help
+  - tech:permission/component-adoption-support/list-component-documentation
+  basis: owned_by
+  roles:
+  - tech:role/component-maintainer
 - id: tech:access/component-advisory-handling
   label: Handling a faulty shared component
   description: Drafting, approving or declining, and issuing advisories for a faulty shared component, and withdrawing a faulty release.
@@ -366,6 +415,18 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/work-coordinator
+- id: tech:access/cross-context-validation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/cross-context-validation/propose-validation-result
+  - tech:permission/cross-context-validation/approve-validation-result
+  - tech:permission/cross-context-validation/decline-validation-result
+  - tech:permission/cross-context-validation/read-validation-result
+  basis: owned_by
+  roles:
+  - tech:role/innovation-generalizer
 - id: tech:access/cross-team-migration-method-management-reading
   label: Read the method for a declared change
   description: Shared services management reads the method supplied for a change it has declared and tracks.
@@ -416,6 +477,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/pipeline-tooling-engineer
+- id: tech:access/design-method-guidance
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/design-method-guidance/propose-design-method
+  - tech:permission/design-method-guidance/publish-design-method
+  - tech:permission/design-method-guidance/decline-design-method
+  - tech:permission/design-method-guidance/list-design-methods
+  basis: owned_by
+  roles:
+  - tech:role/design-system-steward
 - id: tech:access/draft-and-approve-development-plans
   label: Draft and approve development plans
   description: Draft a person's development plan from the assessment, approve it once the person and a Mentor have agreed, and read it.
@@ -573,6 +646,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/reliability-practice-engineer
+- id: tech:access/innovation-packaging
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/innovation-packaging/propose-package
+  - tech:permission/innovation-packaging/approve-package
+  - tech:permission/innovation-packaging/decline-package
+  - tech:permission/innovation-packaging/read-package
+  basis: owned_by
+  roles:
+  - tech:role/innovation-disseminator
 - id: tech:access/judged-trial-reading
   label: See judged transfer trials
   description: See how a migration method has been tried, for documenting portability patterns for other teams.
@@ -967,6 +1052,53 @@ access_capabilities:
   - pt:role/customer-success-partner
   - pt:role/delivery-engineer
   - pt:role/site-reliability-engineer
+- id: tech:access/ontology-consistency-checking
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/ontology-consistency-checking/publish-consistency-checks
+  - tech:permission/ontology-consistency-checking/read-consistency-checks
+  - tech:permission/ontology-consistency-checking/check-ontology-consistency
+  - tech:permission/ontology-consistency-checking/check-meaning-contradictions
+  basis: owned_by
+  roles:
+  - tech:role/ontology-quality-toolsmith
+- id: tech:access/ontology-coverage-measurement
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/ontology-coverage-measurement/record-coverage-measurement
+  - tech:permission/ontology-coverage-measurement/read-coverage-measurement
+  - tech:permission/ontology-coverage-measurement/publish-coverage-tooling
+  - tech:permission/ontology-coverage-measurement/list-offered-coverage-tooling
+  basis: owned_by
+  roles:
+  - tech:role/ontology-quality-toolsmith
+- id: tech:access/pattern-catalog-curation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/pattern-catalog-curation/propose-catalog-pattern
+  - tech:permission/pattern-catalog-curation/approve-catalog-pattern
+  - tech:permission/pattern-catalog-curation/decline-catalog-pattern
+  - tech:permission/pattern-catalog-curation/list-catalog-patterns
+  basis: owned_by
+  roles:
+  - tech:role/reference-architect
+- id: tech:access/pipeline-ontology-checks
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/pipeline-ontology-checks/publish-pipeline-ontology-checks
+  - tech:permission/pipeline-ontology-checks/check-ontology
+  - tech:permission/pipeline-ontology-checks/list-pipeline-ontology-checks
+  basis: owned_by
+  roles:
+  - tech:role/ontology-quality-toolsmith
 - id: tech:access/plan-work-against-the-allocation
   label: Plan work against the allocation
   description: See which member has taken which responsibility, to plan and coordinate the team's work. No change to the allocation.
@@ -1032,6 +1164,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/technology-researcher
+- id: tech:access/practitioner-research-safeguards
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/practitioner-research-safeguards/check-safeguards-against-requirements
+  - tech:permission/practitioner-research-safeguards/propose-research-safeguards
+  - tech:permission/practitioner-research-safeguards/publish-research-safeguards
+  - tech:permission/practitioner-research-safeguards/read-research-safeguards
+  basis: owned_by
+  roles:
+  - tech:role/practitioner-research-methodologist
 - id: tech:access/profit-share-allocation-consensus-facilitation
   label: Facilitating the team's consensus on the allocation
   description: 'The work of the role that facilitates the team''s consensus on the allocation: seeing where the allocation stands and recording that the members have agreed it.'
@@ -1365,6 +1509,18 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - mgmt:role/billing-operations-specialist
+- id: tech:access/standards-check-definition
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/standards-check-definition/propose-standards-check-definition
+  - tech:permission/standards-check-definition/approve-standards-check-definition
+  - tech:permission/standards-check-definition/decline-standards-check-definition
+  - tech:permission/standards-check-definition/read-standards-check-definition
+  basis: owned_by
+  roles:
+  - tech:role/standards-proposer
 - id: tech:access/standards-exception-advice-reading
   label: Reading the Technical Team's exception advice
   description: Read the Technical Team's advice on a team's requested exception before deciding the request in Standards.
@@ -1739,3 +1895,17 @@ access_capabilities:
   roles:
   - tech:role/component-maintainer
   - tech:role/reference-architect
+- id: tech:access/work-coordination
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/work-coordination/list-dependencies-and-hand-offs
+  - tech:permission/work-coordination/notify-dependency-or-hand-off-due
+  - tech:permission/work-coordination/record-dependency-met
+  - tech:permission/work-coordination/record-priority-clash
+  - tech:permission/work-coordination/record-agreed-priorities
+  - tech:permission/work-coordination/record-decision-dependencies
+  basis: owned_by
+  roles:
+  - tech:role/work-coordinator
