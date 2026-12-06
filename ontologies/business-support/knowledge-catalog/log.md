@@ -2,6 +2,10 @@
 
 Structural changes to this catalog, newest first: entries added, moved, retired or renamed, and changes to the layout. One line per change. Changes of wording inside an entry are in version control, not here.
 
+## 2026-12-06
+
+- The remaining journeys taken through phases 5 to 8 in fourteen more batches (the seventh to the twentieth; `python3 scripts/journey.py next` gives the order), with the sixth batch's second pass completed: every journey now has every capability written. This catalog now holds 145 capability entries, 145 specifications, 184 contracts (counting the cross-domain ones) and 22 policies, and the team has 145 tool designs. All draft. Each journey's questions for the steward are in its review notes in the teams' `domain-models/reviews/`.
+
 ## 2026-12-05
 
 - Thirty-seven further journeys taken through phases 5 to 8 in three more batches (the fourth, fifth and sixth; `python3 scripts/journey.py next` gives the order), and the third batch's second pass completed: entries, specifications, contracts and tool designs added for this team's capabilities in those journeys, all draft. The sixth batch's competency questions and sourcing proposal follow separately. Review notes per journey are in `domain-models/reviews/`.
