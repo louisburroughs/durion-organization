@@ -1,0 +1,206 @@
+# Tool design for the capability "Actor, role and journey modeling" (Product Team). Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/actor-role-and-journey-modeling, to the
+# template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# The mode is AI-led and human-approved: AI drafts actors, roles and journeys
+# and spots missing capabilities; nothing is confirmed until the Domain
+# modeler approves it. Confirming approves no meaning, and no operation here
+# grants access.
+
+id: "pt:tools/operations/actor-role-and-journey-modeling"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/actor-role-and-journey-modeling"
+contract: "pt:catalog/contract/actor-role-and-journey-modeling"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/actor-role-and-journey-modeling/propose-description"
+    purpose: "Drafts the product's actors, personas, roles and journeys from the model and the evidence, with the gaps the journeys show."
+    kind: command
+    when_to_use: >-
+      Use it when a model of the product's domain exists and its actors, roles
+      and journeys are to be described or revised.
+    when_not_to_use: >-
+      It confirms nothing and approves no meaning. Never use a persona or a
+      role it drafts to grant access, and never close a gap by adding a role
+      or capability that would settle an open question.
+    inputs:
+      - fact: "The model of the product's domain"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+      - fact: "Practitioner evidence of how the work is done"
+        from: "pt:role/practitioner-researcher"
+        personal_data: false
+        required: conditional
+        note: "When evidence exists; findings only."
+      - fact: "Personas from design work"
+        from: "pt:subdomain/product-design-ux"
+        personal_data: false
+        required: open
+        note: "No context-map row runs this way (contract open question 2)."
+      - fact: "Customer needs and observed journeys"
+        from: "pt:subdomain/customer-feedback-discovery"
+        personal_data: false
+        required: open
+        note: "No context-map row runs this way (contract open question 2)."
+      - fact: "The glossary"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: conditional
+        note: "When it exists."
+    outputs:
+      - fact: "A drafted description of actors, roles and journeys"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3, 4, 5]
+    errors:
+      - "pt.not-found.domain-model-not-found"
+      - "pt.not-permitted.persona-or-role-grants-no-access"
+      - "pt.not-permitted.open-question-settled-by-filling-a-stage"
+      - "pt.not-permitted.personal-details-in-persona"
+    permission: "pt:permission/actor-role-and-journey-modeling/propose-description"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+        - "pt:role/practitioner-researcher"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/domain-modeler"
+      moment: before_effect
+      what_is_approved: "That the drafted actors, roles and journeys match the real domain."
+    open: true
+    open_note: "Contract open questions 1 and 2: which role holder confirms, and no row brings personas or observed journeys in."
+
+  - id: "pt:operation/actor-role-and-journey-modeling/approve-description"
+    purpose: "Confirms that a drafted description of actors, roles and journeys matches the real domain, and passes it on with its gaps."
+    kind: command
+    when_to_use: >-
+      Use it when the Domain modeler has checked the drafted description
+      against the real domain and confirms it.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves no meaning and records nothing
+      in the catalog; that follows through the team's agreement and meaning
+      approval.
+    inputs:
+      - fact: "A drafted description of actors, roles and journeys"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The confirmed description of actors, roles and journeys"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+      - fact: "Missing capabilities and gaps"
+        to: "pt:role/contract-and-tool-curator"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 4]
+    errors:
+      - "pt.not-found.actor-role-journey-description-not-found"
+      - "pt.not-permitted.catalog-record-outside-change-control"
+    permission: "pt:permission/actor-role-and-journey-modeling/approve-description"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/domain-modeler"
+      moment: before_effect
+      what_is_approved: "That the description matches the real domain."
+    open: true
+    open_note: "Contract open question 1: whether the Domain modeler or another role holder confirms."
+
+  - id: "pt:operation/actor-role-and-journey-modeling/decline-description"
+    purpose: "Declines a drafted description; it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when the Domain modeler finds the draft does not match the real
+      domain.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not change a confirmed description;
+      a revision is drafted again.
+    inputs:
+      - fact: "A drafted description of actors, roles and journeys"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A drafted description of actors, roles and journeys"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "pt.declined.actor-role-journey-description-not-accepted"
+    permission: "pt:permission/actor-role-and-journey-modeling/decline-description"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/domain-modeler"
+      moment: before_effect
+      what_is_approved: "That the drafted description does not stand."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/actor-role-and-journey-modeling/read-description"
+    purpose: "Gives the product's actors, personas, roles and journeys, saying whether each is confirmed or a draft."
+    kind: query
+    when_to_use: >-
+      Use it to write capabilities and specifications, to prepare the team's
+      agreement of the model, or to keep access roles apart from roles.
+    when_not_to_use: >-
+      It changes nothing and never presents a draft as confirmed. Nothing it
+      returns grants access or is approved meaning.
+    inputs:
+      - fact: "The model of the product's domain"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+        note: "Which product is meant."
+    outputs:
+      - fact: "The confirmed description of actors, roles and journeys"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+      - fact: "A drafted description of actors, roles and journeys"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "pt.not-found.actor-role-journey-description-not-found"
+      - "pt.not-ready.actor-role-journey-description-not-confirmed"
+    permission: "pt:permission/actor-role-and-journey-modeling/read-description"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+        - "pt:role/practitioner-researcher"
+        - "pt:role/contract-and-tool-curator"
+        - "pt:role/catalog-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "Which role holder confirms a draft (contract open question 1); the approver is the accountable role until it is decided."
+  - "Personas and observed journeys come from Product design & UX and Customer feedback & discovery on no context-map row (contract open question 2)."
+  - "No event is declared: the confirmed description and the gaps stay inside the Product Ontology domain."

@@ -86,6 +86,46 @@ permissions:
   ai_agent: with_person
   description: See which teams have been shown or helped with which items.
   described: true
+- id: tech:permission/adr-and-ddr-practice/propose-decision-record-practice
+  capability: tech:capability/adr-and-ddr-practice
+  kind: command
+  operations:
+  - tech:operation/adr-and-ddr-practice/propose-decision-record-practice
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/adr-and-ddr-practice/approve-decision-record-practice
+  capability: tech:capability/adr-and-ddr-practice
+  kind: command
+  operations:
+  - tech:operation/adr-and-ddr-practice/approve-decision-record-practice
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/adr-and-ddr-practice/decline-decision-record-practice
+  capability: tech:capability/adr-and-ddr-practice
+  kind: command
+  operations:
+  - tech:operation/adr-and-ddr-practice/decline-decision-record-practice
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/adr-and-ddr-practice/read-decision-record-practice
+  capability: tech:capability/adr-and-ddr-practice
+  kind: query
+  operations:
+  - tech:operation/adr-and-ddr-practice/read-decision-record-practice
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/advancement-and-transfer-reporting/list-outcomes-to-report
   capability: tech:capability/advancement-and-transfer-reporting
   kind: query
@@ -366,6 +406,46 @@ permissions:
   ai_agent: none
   description: Record that a build-or-buy outcome no longer stands; held by a person, never an AI agent.
   described: true
+- id: tech:permission/capability-and-cross-domain-contract-method/propose-contract-method
+  capability: tech:capability/capability-and-cross-domain-contract-method
+  kind: command
+  operations:
+  - tech:operation/capability-and-cross-domain-contract-method/propose-contract-method
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/capability-and-cross-domain-contract-method/approve-contract-method
+  capability: tech:capability/capability-and-cross-domain-contract-method
+  kind: command
+  operations:
+  - tech:operation/capability-and-cross-domain-contract-method/approve-contract-method
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/capability-and-cross-domain-contract-method/decline-contract-method
+  capability: tech:capability/capability-and-cross-domain-contract-method
+  kind: command
+  operations:
+  - tech:operation/capability-and-cross-domain-contract-method/decline-contract-method
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/capability-and-cross-domain-contract-method/read-contract-method
+  capability: tech:capability/capability-and-cross-domain-contract-method
+  kind: query
+  operations:
+  - tech:operation/capability-and-cross-domain-contract-method/read-contract-method
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/capability-assessment/check-assessment-readiness
   capability: tech:capability/capability-assessment
   kind: query
@@ -916,6 +996,36 @@ permissions:
   ai_agent: with_person
   description: Read a person's agreed development plan.
   described: true
+- id: tech:permission/domain-modeling-and-context-mapping-method/propose-method-revision
+  capability: tech:capability/domain-modeling-and-context-mapping-method
+  kind: command
+  operations:
+  - tech:operation/domain-modeling-and-context-mapping-method/propose-method-revision
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/domain-modeling-and-context-mapping-method/publish-method
+  capability: tech:capability/domain-modeling-and-context-mapping-method
+  kind: command
+  operations:
+  - tech:operation/domain-modeling-and-context-mapping-method/publish-method
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/domain-modeling-and-context-mapping-method/read-method
+  capability: tech:capability/domain-modeling-and-context-mapping-method
+  kind: query
+  operations:
+  - tech:operation/domain-modeling-and-context-mapping-method/read-method
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/emergency-referral-and-response/propose-emergency-referral
   capability: tech:capability/emergency-referral-and-response
   kind: command
@@ -1046,6 +1156,46 @@ permissions:
   ai_agent: with_person
   description: See which experiments a member is learning on, with which Mentor, and the evidence of growth recorded.
   described: true
+- id: tech:permission/gherkin-acceptance-criteria-method/propose-gherkin-practice
+  capability: tech:capability/gherkin-acceptance-criteria-method
+  kind: command
+  operations:
+  - tech:operation/gherkin-acceptance-criteria-method/propose-gherkin-practice
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/gherkin-acceptance-criteria-method/approve-gherkin-practice
+  capability: tech:capability/gherkin-acceptance-criteria-method
+  kind: command
+  operations:
+  - tech:operation/gherkin-acceptance-criteria-method/approve-gherkin-practice
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/gherkin-acceptance-criteria-method/decline-gherkin-practice
+  capability: tech:capability/gherkin-acceptance-criteria-method
+  kind: command
+  operations:
+  - tech:operation/gherkin-acceptance-criteria-method/decline-gherkin-practice
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/gherkin-acceptance-criteria-method/read-gherkin-practice
+  capability: tech:capability/gherkin-acceptance-criteria-method
+  kind: query
+  operations:
+  - tech:operation/gherkin-acceptance-criteria-method/read-gherkin-practice
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/graduate-intake/record-graduate-received
   capability: tech:capability/graduate-intake
   kind: command
@@ -1206,6 +1356,46 @@ permissions:
   ai_agent: with_person
   description: See the packaged innovation approved for an item.
   described: true
+- id: tech:permission/knowledge-graph-and-catalog-method/propose-method-revision
+  capability: tech:capability/knowledge-graph-and-catalog-method
+  kind: command
+  operations:
+  - tech:operation/knowledge-graph-and-catalog-method/propose-method-revision
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/knowledge-graph-and-catalog-method/approve-method-revision
+  capability: tech:capability/knowledge-graph-and-catalog-method
+  kind: command
+  operations:
+  - tech:operation/knowledge-graph-and-catalog-method/approve-method-revision
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/knowledge-graph-and-catalog-method/decline-method-revision
+  capability: tech:capability/knowledge-graph-and-catalog-method
+  kind: command
+  operations:
+  - tech:operation/knowledge-graph-and-catalog-method/decline-method-revision
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/knowledge-graph-and-catalog-method/read-method
+  capability: tech:capability/knowledge-graph-and-catalog-method
+  kind: query
+  operations:
+  - tech:operation/knowledge-graph-and-catalog-method/read-method
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: tech:permission/learning-effectiveness-review/check-progress-against-plan
   capability: tech:capability/learning-effectiveness-review
   kind: query
@@ -1396,6 +1586,46 @@ permissions:
   ai_agent: with_person
   description: See the recorded MCP specification changes, their effect assessments and whether each update was approved or declined.
   described: true
+- id: tech:permission/mcp-tool-catalog-generation/propose-generator-version
+  capability: tech:capability/mcp-tool-catalog-generation
+  kind: command
+  operations:
+  - tech:operation/mcp-tool-catalog-generation/propose-generator-version
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/mcp-tool-catalog-generation/approve-generator-release
+  capability: tech:capability/mcp-tool-catalog-generation
+  kind: command
+  operations:
+  - tech:operation/mcp-tool-catalog-generation/approve-generator-release
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/mcp-tool-catalog-generation/decline-generator-release
+  capability: tech:capability/mcp-tool-catalog-generation
+  kind: command
+  operations:
+  - tech:operation/mcp-tool-catalog-generation/decline-generator-release
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/mcp-tool-catalog-generation/read-released-generator
+  capability: tech:capability/mcp-tool-catalog-generation
+  kind: query
+  operations:
+  - tech:operation/mcp-tool-catalog-generation/read-released-generator
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/member-transfer-handover/propose-hand-over-summary
   capability: tech:capability/member-transfer-handover
   kind: command
@@ -1666,6 +1896,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see which provider announcements were detected and which notices were given, for the review afterwards or to check what a team was told.
   described: true
+- id: tech:permission/model-reuse-compatibility-assessment/check-meaning-differences
+  capability: tech:capability/model-reuse-compatibility-assessment
+  kind: query
+  operations:
+  - tech:operation/model-reuse-compatibility-assessment/check-meaning-differences
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/model-reuse-compatibility-assessment/record-compatibility-judgement
+  capability: tech:capability/model-reuse-compatibility-assessment
+  kind: command
+  operations:
+  - tech:operation/model-reuse-compatibility-assessment/record-compatibility-judgement
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/model-reuse-compatibility-assessment/read-compatibility-judgement
+  capability: tech:capability/model-reuse-compatibility-assessment
+  kind: query
+  operations:
+  - tech:operation/model-reuse-compatibility-assessment/read-compatibility-judgement
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/model-reuse-compatibility-assessment/publish-compatibility-method
+  capability: tech:capability/model-reuse-compatibility-assessment
+  kind: command
+  operations:
+  - tech:operation/model-reuse-compatibility-assessment/publish-compatibility-method
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/new-hire-onboarding/record-handover-received
   capability: tech:capability/new-hire-onboarding
   kind: command
@@ -1856,6 +2126,76 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see which coverage tooling versions are offered to Product Teams.
   described: true
+- id: tech:permission/ontology-method-coaching/record-coaching-engagement
+  capability: tech:capability/ontology-method-coaching
+  kind: command
+  operations:
+  - tech:operation/ontology-method-coaching/record-coaching-engagement
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/ontology-method-coaching/read-method-guidance
+  capability: tech:capability/ontology-method-coaching
+  kind: query
+  operations:
+  - tech:operation/ontology-method-coaching/read-method-guidance
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/ontology-method-coaching/record-method-lesson
+  capability: tech:capability/ontology-method-coaching
+  kind: command
+  operations:
+  - tech:operation/ontology-method-coaching/record-method-lesson
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/ontology-method-coaching/read-coaching-engagement
+  capability: tech:capability/ontology-method-coaching
+  kind: query
+  operations:
+  - tech:operation/ontology-method-coaching/read-coaching-engagement
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/openapi-specification-generation/publish-openapi-generation-tooling
+  capability: tech:capability/openapi-specification-generation
+  kind: command
+  operations:
+  - tech:operation/openapi-specification-generation/publish-openapi-generation-tooling
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/openapi-specification-generation/issue-openapi-document
+  capability: tech:capability/openapi-specification-generation
+  kind: command
+  operations:
+  - tech:operation/openapi-specification-generation/issue-openapi-document
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/openapi-specification-generation/list-openapi-generation-tooling
+  capability: tech:capability/openapi-specification-generation
+  kind: query
+  operations:
+  - tech:operation/openapi-specification-generation/list-openapi-generation-tooling
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/pattern-catalog-curation/propose-catalog-pattern
   capability: tech:capability/pattern-catalog-curation
   kind: command
@@ -1896,6 +2236,46 @@ permissions:
   ai_agent: with_person
   description: See the patterns in the pattern catalog and what each draws on.
   described: true
+- id: tech:permission/permissions-file-tooling/publish-permissions-file-tooling
+  capability: tech:capability/permissions-file-tooling
+  kind: command
+  operations:
+  - tech:operation/permissions-file-tooling/publish-permissions-file-tooling
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/permissions-file-tooling/check-permissions-file
+  capability: tech:capability/permissions-file-tooling
+  kind: query
+  operations:
+  - tech:operation/permissions-file-tooling/check-permissions-file
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/permissions-file-tooling/propose-permissions-file-entries
+  capability: tech:capability/permissions-file-tooling
+  kind: command
+  operations:
+  - tech:operation/permissions-file-tooling/propose-permissions-file-entries
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/permissions-file-tooling/list-permissions-file-tooling
+  capability: tech:capability/permissions-file-tooling
+  kind: query
+  operations:
+  - tech:operation/permissions-file-tooling/list-permissions-file-tooling
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/pipeline-ontology-checks/publish-pipeline-ontology-checks
   capability: tech:capability/pipeline-ontology-checks
   kind: command
@@ -2456,6 +2836,96 @@ permissions:
   ai_agent: with_person
   description: Record that no present member can cover a responsibility and pass it to Membership & hiring as a cover gap that needs a new member; this opens no vacancy.
   described: true
+- id: tech:permission/reverse-engineer-existing-product/propose-method-revision
+  capability: tech:capability/reverse-engineer-existing-product
+  kind: command
+  operations:
+  - tech:operation/reverse-engineer-existing-product/propose-method-revision
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/reverse-engineer-existing-product/approve-method-revision
+  capability: tech:capability/reverse-engineer-existing-product
+  kind: command
+  operations:
+  - tech:operation/reverse-engineer-existing-product/approve-method-revision
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/reverse-engineer-existing-product/read-method
+  capability: tech:capability/reverse-engineer-existing-product
+  kind: query
+  operations:
+  - tech:operation/reverse-engineer-existing-product/read-method
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/reverse-engineer-existing-product/propose-ontology-drafts
+  capability: tech:capability/reverse-engineer-existing-product
+  kind: command
+  operations:
+  - tech:operation/reverse-engineer-existing-product/propose-ontology-drafts
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/reverse-engineer-existing-product/approve-ontology-drafts
+  capability: tech:capability/reverse-engineer-existing-product
+  kind: command
+  operations:
+  - tech:operation/reverse-engineer-existing-product/approve-ontology-drafts
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/rule-proposal-for-stewards/propose-rule-proposal-method
+  capability: tech:capability/rule-proposal-for-stewards
+  kind: command
+  operations:
+  - tech:operation/rule-proposal-for-stewards/propose-rule-proposal-method
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/rule-proposal-for-stewards/approve-rule-proposal-method
+  capability: tech:capability/rule-proposal-for-stewards
+  kind: command
+  operations:
+  - tech:operation/rule-proposal-for-stewards/approve-rule-proposal-method
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/rule-proposal-for-stewards/decline-rule-proposal-method
+  capability: tech:capability/rule-proposal-for-stewards
+  kind: command
+  operations:
+  - tech:operation/rule-proposal-for-stewards/decline-rule-proposal-method
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/rule-proposal-for-stewards/read-rule-proposal-method
+  capability: tech:capability/rule-proposal-for-stewards
+  kind: query
+  operations:
+  - tech:operation/rule-proposal-for-stewards/read-rule-proposal-method
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/sandbox-provisioning/issue-sandbox
   capability: tech:capability/sandbox-provisioning
   kind: command
@@ -2486,6 +2956,56 @@ permissions:
   ai_agent: unattended
   description: See whether the sandbox for a stated need, or the lab environment for a person being onboarded, is ready or what it is waiting for; changes nothing.
   described: true
+- id: tech:permission/shared-model-adoption-support/record-candidate-models
+  capability: tech:capability/shared-model-adoption-support
+  kind: command
+  operations:
+  - tech:operation/shared-model-adoption-support/record-candidate-models
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/shared-model-adoption-support/record-adoption-help
+  capability: tech:capability/shared-model-adoption-support
+  kind: command
+  operations:
+  - tech:operation/shared-model-adoption-support/record-adoption-help
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/shared-model-adoption-support/record-governing-team-referral
+  capability: tech:capability/shared-model-adoption-support
+  kind: command
+  operations:
+  - tech:operation/shared-model-adoption-support/record-governing-team-referral
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/shared-model-adoption-support/request-curator-help
+  capability: tech:capability/shared-model-adoption-support
+  kind: command
+  operations:
+  - tech:operation/shared-model-adoption-support/request-curator-help
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/shared-model-adoption-support/list-adoption-help
+  capability: tech:capability/shared-model-adoption-support
+  kind: query
+  operations:
+  - tech:operation/shared-model-adoption-support/list-adoption-help
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/shared-vendor-selection/check-vendor-candidates
   capability: tech:capability/shared-vendor-selection
   kind: query
@@ -2656,6 +3176,46 @@ permissions:
   ai_agent: with_person
   description: Read the advice the Technical Team gave on a team's requested exception to an approved standard.
   described: true
+- id: tech:permission/story-to-capability-decomposition-method/propose-method-revision
+  capability: tech:capability/story-to-capability-decomposition-method
+  kind: command
+  operations:
+  - tech:operation/story-to-capability-decomposition-method/propose-method-revision
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/story-to-capability-decomposition-method/approve-method-revision
+  capability: tech:capability/story-to-capability-decomposition-method
+  kind: command
+  operations:
+  - tech:operation/story-to-capability-decomposition-method/approve-method-revision
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/story-to-capability-decomposition-method/decline-method-revision
+  capability: tech:capability/story-to-capability-decomposition-method
+  kind: command
+  operations:
+  - tech:operation/story-to-capability-decomposition-method/decline-method-revision
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/story-to-capability-decomposition-method/read-approved-method
+  capability: tech:capability/story-to-capability-decomposition-method
+  kind: query
+  operations:
+  - tech:operation/story-to-capability-decomposition-method/read-approved-method
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/team-decision-record-keeping/record-team-decision
   capability: tech:capability/team-decision-record-keeping
   kind: command

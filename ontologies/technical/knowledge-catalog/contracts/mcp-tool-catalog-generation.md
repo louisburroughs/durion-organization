@@ -1,0 +1,111 @@
+---
+id: tech:catalog/contract/mcp-tool-catalog-generation
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/mcp-tool-catalog-generation
+graph_nodes: [tech:capability/mcp-tool-catalog-generation]
+sources:
+  - tech:catalog/capability/mcp-tool-catalog-generation
+  - tech:catalog/specification/mcp-tool-catalog-generation
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - tech:catalog/contract/mcp-specification-tracking
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - guidelines/product-ontology/README.md
+  - guidelines/product-ontology/05-contracts-and-tools.md
+---
+
+# MCP tool catalog generation: capability contract
+
+Promises every Product Team that uses it that a released generator version turns its product's `OpenAPI.yaml` and `permissions.yaml` into its MCP tool catalog without assuming any permission, that a version is released only once the MCP generator maintainer has approved it, and that the team runs the generator and owns the catalog; and promises every team that the Technical Team runs no generator for any product and binds no team. Written for `pt:journey/existing-product-ontology-build`, stage 20. The names "generator version awaiting release" and "released generator version" are *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The input formats | What an `OpenAPI.yaml` and a `permissions.yaml` hold, as the generator reads them | API documentation & contract tooling (context-map row "OpenAPI.yaml, permissions.yaml"; `tech:journey/mcp-generator-release`, stage 1) | no | always |
+| The need for a version | A new generator, a new feature, a revision of the input formats, or a generator update proposed from a change to the MCP specification | `tech:journey/mcp-generator-release` trigger; MCP specification tracking (same subdomain, `tech:catalog/contract/mcp-specification-tracking`) | no | to write a version |
+| A ready sandbox | That a tools-development sandbox is set up for testing the version | Tools-development sandboxes (Sandbox provisioning; `tech:journey/mcp-generator-release`, stage 4). Open: no context-map row from that subdomain to this one | no | to test |
+| The approval or the decline | The MCP generator maintainer's finding that a tested version may be released, or may not | MCP generator maintainer (`tech:role/mcp-generator-maintainer`) | no | always, before release |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| A generator version awaiting release | A version written with AI and tested in a sandbox; it goes nowhere yet | MCP generator maintainer | no |
+| The released generator version | The version Product Teams may run to generate their own MCP tool catalog | Contracts & MCP tool catalog (Product Team), by the "MCP generators" row; CI/CD practices & pipeline tooling, by the "tool-catalog refresh" row | no |
+| That no version is released | That the release was declined | MCP generator maintainer | no |
+
+## Preconditions
+
+1. To write a version: the input formats are given by API documentation & contract tooling (context-map row; `tech:journey/mcp-generator-release`, stage 1 before stage 2).
+2. To test a version: a tools-development sandbox is ready (sandbox policy; same journey, stage 4).
+3. To release: a version exists and has been tested in a tools-development sandbox (specification, first scenario, Given; same journey, stage 4 before stage 5).
+4. To release: Open. Whether the permission mapping must first be checked against Business Support's security policy is not decided (same journey, stage 3, gap).
+
+## Guarantees
+
+1. A released version turns a product's `OpenAPI.yaml` and `permissions.yaml` into the product's MCP tool catalog, each tool described from the API documentation and carrying the permission `permissions.yaml` lists for its operation ("A released generator turns a product's OpenAPI.yaml and permissions.yaml into its MCP tool catalog"; guide 5 and rule 8, Established).
+2. No tool carries a permission the generator assumed; for an operation with no `permissions.yaml` entry, whether the run stops or leaves the operation out is open ("No tool is given an assumed permission"; guide 5, "Enforce authorization at execution time", Established).
+3. A version is released to Product Teams only once the MCP generator maintainer has approved it; a declined version is not released ("A generator version reaches Product Teams only once the MCP generator maintainer approves its release"; graph mode reason).
+4. The Product Team runs the generator and owns the resulting catalog; the Technical Team runs it for no product and in no production environment, decides nothing about which tools a product's agent is given, and requires no team to use the release ("The team, not the Technical Team, runs the generator and owns the catalog"; Technical domain map, purpose and scope decision; graph relation to Contracts & MCP tool catalog; sandbox policy).
+5. A generated catalog is not access control: the product checks authorization when a tool is called ("A generated catalog is not access control"; guide 5, Established).
+
+## Error behaviour
+
+`tech.not-ready.tooling-sandbox-not-ready` exists; the other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A version is to be written and the input formats are not given | `tech.not-ready.generator-input-formats-not-given` | Nothing is written on assumed formats (precondition 1) | Has API documentation & contract tooling give the formats |
+| A version is to be tested and no tools-development sandbox is ready | `tech.not-ready.tooling-sandbox-not-ready` | Nothing is tested anywhere else (precondition 2) | Asks the Sandbox steward for a sandbox and tries again |
+| A version is to be released before it has been tested in a sandbox | `tech.not-ready.generator-version-not-tested` | It is not released (precondition 3) | Tests it first |
+| A version is to be released, or relied on, before the MCP generator maintainer has approved it | `tech.not-ready.generator-release-not-approved` | It goes nowhere (guarantee 3) | Puts the version to the MCP generator maintainer |
+| The MCP generator maintainer declines a version | `tech.declined.generator-release-not-accepted` | It is not released; a version released earlier is unchanged (guarantee 3) | Changes the version and proposes it again |
+| A version is to be released, declined or read and none exists | `tech.not-found.generator-version-not-found` | Nothing is changed or returned | Checks which version is meant |
+| A version is to be released and no rule says whether its permission mapping is first checked against Business Support's security policy | `tech.undecided.generator-security-check-not-defined` | Nothing is described as checked on an assumed rule | Stops and raises the open question (entry, open question 2) |
+| A version is to be released and it is not decided whether MCP tool generation or Component maintenance and release releases it | `tech.undecided.generator-release-route-not-decided` | Nothing is released on an assumed route | Stops and raises the open question (entry, open question 3) |
+| A version is to be written, or run by a team, and it is not decided what it does with an operation that has no `permissions.yaml` entry | `tech.undecided.missing-permission-entry-handling-not-defined` | No permission is assumed (guarantee 2) | Stops and raises the open question (entry, open question 1) |
+| The capability is asked to run a generator for a product, generate, hold or change a product's catalog, decide which tools a product's agent gets, set a permission, require a team to use a release, package the refresh into a pipeline or validate a generator in another language | `tech.declined.outside-mcp-tool-catalog-generation` | None of it is done here (guarantee 4) | The team generates and exposes its own catalog (MCP catalog generation, Agent tool exposure, Permissions catalog maintenance); Tool-catalog refresh in pipelines; Generator validation for other languages |
+
+## Rules enforced
+
+- [`tech:catalog/policy/tools-development-sandboxes-are-non-production`](../policies/tools-development-sandboxes-are-non-production.md): precondition 2 and guarantee 4.
+- Product ontology guidelines, rule 8 and guide 5, "Generate the human and machine interfaces" and "Keep the MCP catalog in sync" (Established): guarantees 1, 2 and 5. No catalog entry.
+- Technical domain map, purpose and scope decision "Production operations": guarantee 4. No catalog entry.
+- Guarantee 3 rests on the graph's candidate mode and its reason; no rule in a catalog states it.
+
+## Related capabilities
+
+Edges to other capabilities of `pt:journey/existing-product-ontology-build` only. Report only; proposed.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| MCP tool catalog generation | requires | OpenAPI specification generation (`tech:capability/openapi-specification-generation`) | Precondition 1: the `OpenAPI.yaml` format the generator reads holds only because that tooling produced it (context-map row; stage 19 before stage 20) |
+| MCP tool catalog generation | requires | Permissions file tooling (`tech:capability/permissions-file-tooling`) | Precondition 1: the `permissions.yaml` the generator reads is kept by that tooling "as input to MCP tool generation" (its graph description) |
+| MCP catalog generation (`pt:capability/mcp-catalog-generation`) | requires | MCP tool catalog generation | The team generates its catalog "using the Technical Team's generators" (its graph description); it needs a released version (guarantee 3). Needs agreement from `pt-product-ontology` |
+| MCP tool catalog generation | parallel_with | Agent tool exposure (`pt:capability/agent-tool-exposure`) | Both in stage 20; which tools the agent gets is the team's decision (guarantee 4); how it reaches the generator is open (entry, open question 4) |
+
+## Links
+
+- Capability entry: [`../capabilities/mcp-tool-catalog-generation.md`](../capabilities/mcp-tool-catalog-generation.md)
+- Specification: [`../specifications/mcp-tool-catalog-generation.feature`](../specifications/mcp-tool-catalog-generation.feature)
+- Rules: [`../policies/tools-development-sandboxes-are-non-production.md`](../policies/tools-development-sandboxes-are-non-production.md); [guidelines, rule 8](../../../../guidelines/product-ontology/README.md#the-rules-on-one-page); [guide 5](../../../../guidelines/product-ontology/05-contracts-and-tools.md)
+- Decisions: Technical domain map, purpose ("Practices and tooling, not execution"; "Demonstrate, don't police"); scope decision "Production operations".
+- Cross-domain contracts it relies on: [`mcp-tool-generation-to-contracts-mcp-tool-catalog-mcp-generators.md`](mcp-tool-generation-to-contracts-mcp-tool-catalog-mcp-generators.md) (written with this contract).
+
+## Open questions
+
+1. What a generator does with an operation that has no `permissions.yaml` entry (entry, open question 1).
+2. Whether the permission mapping is checked against Business Support's security policy before release; precondition 4 is open (entry, open question 2).
+3. Who releases a generator version (entry, open question 3).
+4. How the team's exposure decision reaches the generator (entry, open question 4).
+5. No context-map row from Tools-development sandboxes to MCP tool generation; the third input is partly open.

@@ -1,0 +1,203 @@
+# Tool design for the capability "Knowledge graph and catalog method". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/knowledge-graph-and-catalog-method, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: pt:journey/existing-product-ontology-build, stage 3, and the capability contract only.
+# Kept visible: no operation moves, approves or changes meaning in a team's catalog or graph, and
+# none requires a team to follow the method. A drafted revision stands only once the Ontology
+# methodologist approves it.
+
+id: "tech:tools/operations/knowledge-graph-and-catalog-method"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/knowledge-graph-and-catalog-method"
+contract: "tech:catalog/contract/knowledge-graph-and-catalog-method"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/knowledge-graph-and-catalog-method/propose-method-revision"
+    purpose: "Draft a revision of the method for moving agreed meaning into the knowledge graph and the catalog, and put it forward for approval."
+    kind: command
+    when_to_use: >-
+      Use it when a method gap or a case for revision is named. An AI agent may draft the revision;
+      it stands only once the Ontology methodologist has approved it.
+    when_not_to_use: >-
+      It changes no team's ontology and offers nothing to teams. Do not draft product graph types or
+      quality criteria on an assumption: both are open.
+    inputs:
+      - fact: "A method gap or a case for revision"
+        from: "tech:role/ontology-methodologist"
+        personal_data: false
+        required: always
+      - fact: "The quality criteria"
+        from: "tech:role/ontology-quality-toolsmith"
+        personal_data: false
+        required: open
+        note: "None written (contract open question 2)."
+      - fact: "The product graph's node and edge types"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Not agreed (contract open question 1)."
+    outputs:
+      - fact: "A drafted method revision"
+        to: "tech:role/ontology-methodologist"
+        personal_data: false
+    preconditions: [2, 3, 4]
+    guarantees: [1]
+    errors:
+      - "tech.undecided.product-graph-schema-not-agreed"
+      - "tech.undecided.consistency-criteria-not-defined"
+      - "tech.declined.outside-knowledge-graph-and-catalog-method"
+    permission: "tech:permission/knowledge-graph-and-catalog-method/propose-method-revision"
+    callers:
+      roles:
+        - "tech:role/ontology-methodologist"
+        - "tech:role/ontology-quality-toolsmith"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/ontology-methodologist"
+      moment: before_effect
+      what_is_approved: "That the drafted revision becomes the method."
+    open: true
+    open_note: "Contract open questions 1 and 2: product graph types and quality criteria."
+
+  - id: "tech:operation/knowledge-graph-and-catalog-method/approve-method-revision"
+    purpose: "Approve a drafted revision so that it becomes the method version offered to Product Teams."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Ontology methodologist role has checked the drafted revision
+      and finds it sound.
+    when_not_to_use: >-
+      Never called by an AI agent. Approving offers the method; it requires no team to follow it and
+      makes no rule for every team: that goes through the guidelines.
+    inputs:
+      - fact: "A drafted method revision"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+      - fact: "The Ontology methodologist's approval or decline"
+        from: "tech:role/ontology-methodologist"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved method"
+        to: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+      - fact: "A revision for the guidelines"
+        to: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 3, 4]
+    errors:
+      - "tech.not-found.graph-and-catalog-method-revision-not-found"
+      - "tech.declined.outside-knowledge-graph-and-catalog-method"
+    permission: "tech:permission/knowledge-graph-and-catalog-method/approve-method-revision"
+    callers:
+      roles:
+        - "tech:role/ontology-methodologist"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/ontology-methodologist"
+      moment: before_effect
+      what_is_approved: "That the revision becomes the approved method version."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/knowledge-graph-and-catalog-method/decline-method-revision"
+    purpose: "Decline a drafted revision, so that the last approved version stays the method."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Ontology methodologist role finds a drafted revision unsound.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no approved version.
+    inputs:
+      - fact: "A drafted method revision"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+      - fact: "The Ontology methodologist's approval or decline"
+        from: "tech:role/ontology-methodologist"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That the revision does not stand"
+        to: "tech:role/ontology-methodologist"
+        personal_data: false
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "tech.not-found.graph-and-catalog-method-revision-not-found"
+      - "tech.declined.graph-and-catalog-method-revision-not-accepted"
+    permission: "tech:permission/knowledge-graph-and-catalog-method/decline-method-revision"
+    callers:
+      roles:
+        - "tech:role/ontology-methodologist"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/ontology-methodologist"
+      moment: before_effect
+      what_is_approved: "That the revision does not stand."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/knowledge-graph-and-catalog-method/read-method"
+    purpose: "Read the approved version of the method and what it changed."
+    kind: query
+    when_to_use: >-
+      Use it when a Product Team takes up the method, as at stage 3 of building the ontology of an
+      existing product, or when the quality tooling needs the criteria the method sets.
+    when_not_to_use: >-
+      It never returns a drafted revision as the method, and it changes nothing in any ontology.
+    inputs:
+      - fact: "The approved method"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved method"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 4]
+    errors:
+      - "tech.not-ready.graph-and-catalog-method-not-approved"
+      - "tech.undecided.consistency-criteria-not-defined"
+    permission: "tech:permission/knowledge-graph-and-catalog-method/read-method"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+        - "pt:role/catalog-steward"
+        - "tech:role/ontology-methodologist"
+        - "tech:role/ontology-quality-toolsmith"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "tech:event/knowledge-graph-and-catalog-method/method-version-approved"
+    direction: emits
+    fact: "The approved method"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching"
+    counterpart: "pt:subdomain/domain-modeling-context-mapping"
+    operation: "tech:operation/knowledge-graph-and-catalog-method/approve-method-revision"
+
+open_questions:
+  - "No operation tells a team of a new approved version: no capability covers notice (contract open question 4)."
+  - "The method is related in the graph to Catalog stewardship & change control, which no context-map row reaches (contract open question 3)."

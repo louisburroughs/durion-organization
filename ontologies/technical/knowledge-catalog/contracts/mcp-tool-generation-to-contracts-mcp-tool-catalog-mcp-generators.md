@@ -1,0 +1,84 @@
+---
+id: tech:catalog/contract/mcp-tool-generation-to-contracts-mcp-tool-catalog-mcp-generators
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: tech:subdomain/mcp-tool-generation
+  to: pt:subdomain/contracts-mcp-tool-catalog
+  carries: "MCP generators"
+  maps: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
+graph_nodes: [tech:subdomain/mcp-tool-generation, pt:subdomain/contracts-mcp-tool-catalog]
+sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/technical/domain-models/journey-map.md, ontologies/product-team/knowledge-graph/graph.yaml, guidelines/product-ontology/README.md, guidelines/product-ontology/05-contracts-and-tools.md, tech:catalog/capability/mcp-tool-catalog-generation, tech:catalog/specification/mcp-tool-catalog-generation, tech:catalog/contract/mcp-tool-catalog-generation, tech:catalog/policy/tools-development-sandboxes-are-non-production]
+---
+
+# MCP tool generation to Contracts & MCP tool catalog, MCP generators: cross-domain contract
+
+Promises every Product Team released MCP generator versions it runs itself to turn its own `OpenAPI.yaml` and `permissions.yaml` into its own MCP tool catalog, made available once and used because they help; and promises that nothing on this link generates, holds, changes or approves a team's catalog, decides which tools its agent gets, or requires anything of the team.
+
+## Context-map link realized
+
+- Technical Team context map, section 4, Product Teams: "MCP tool generation | MCP generators | Out to the team" (`ontologies/technical/domain-models/context-map.md`).
+- Product Team context map, Technical Team: "Contracts & MCP tool catalog | MCP generators | Into the Product Team" (`ontologies/product-team/domain-models/context-map.md`).
+
+The two maps word what crosses identically and agree on its direction. The Technical map names no Product Team subdomain; the receiving subdomain is taken from the Product Team map, and agrees with the graph ("destination of the generators; ownership of the resulting catalog").
+
+## Owner
+
+MCP tool generation (Technical Team, AI & Agent Engineering) owns the meaning of the generators: what a version reads and what it produces. Contracts & MCP tool catalog (Product Team, Product Ontology) is its customer and owns its contracts, its `permissions.yaml`, its generated catalog and which tools its agent is given. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+
+Source capability written so far: `tech:capability/mcp-tool-catalog-generation`. Notices of a faulty generator (Generator fault notification, same subdomain) may travel the same row; that capability's contract is not written.
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| A released generator version | A generator a team runs to turn its `OpenAPI.yaml` and `permissions.yaml` into its MCP tool catalog | no | Once the MCP generator maintainer has approved its release (`tech:catalog/contract/mcp-tool-catalog-generation`, guarantee 3); the release route is open (open question 2) |
+| What the version reads and produces | The input formats it reads and what each generated tool carries: its description from the API documentation and its permission from `permissions.yaml` | no | With each released version (same contract, guarantees 1 and 2) |
+
+## Required
+
+Nothing. The link is "Out to the team" in the Technical map and "Into the Product Team" in the Product Team map. A team needs no request to take a version, and nothing of its files or its catalog is required on this link (open question 3).
+
+## Permitted interactions
+
+Kind of interface: a service offered once to every team (an **open host service** under the Technical context map's design principle 2; section 2 names no coupling row for AI & Agent Engineering → Product Teams, open question 4). It is never an approval gate (context-map design rules), and it is not a published constraint: only standards approved by the Management Team's Standards subdomain and Business Support's security and privacy policies bind a team.
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| MCP tool generation | Make released versions available; say what each reads and produces | Run a generator for a product or in production; generate, hold, change or approve a team's catalog; set or assume a permission; decide which tools a product's agent is given; require a team to use a version; pass on an unreleased version |
+| Contracts & MCP tool catalog | Take a version or not; run it in its own pipeline on its own files; decide which tools its agent is given and what each requires | Nothing on this link binds the team; whether using a generator becomes required is a matter for the standards path, not this link |
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| MCP tool catalog | Product Team | In the glossary (candidate term) |
+| MCP generator | none | Named as a related term in the Technical glossary but not defined; proposed in this run's notes |
+| API documentation | Product Team | In the glossary (candidate term) |
+| permissions.yaml | none | The file's own name, from guide 5; no glossary entry. Proposed in this run's notes for the Product Team glossary |
+
+## Error behaviour
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| A team asks for a version and none has been released | `tech.not-found.generator-version-not-found` | Waits for, or asks for, a release |
+| A version would be passed to a team before the MCP generator maintainer has approved its release | `tech.not-ready.generator-release-not-approved` | Nothing reaches the team; nothing changes for it |
+| The Technical Team is asked through this link to run a generator, generate or change the team's catalog, decide its agent's tools, set a permission or require a version | `tech.declined.outside-mcp-tool-catalog-generation` | Generates and exposes its own catalog (MCP catalog generation, Agent tool exposure, Permissions catalog maintenance) |
+| A team's run meets an operation with no `permissions.yaml` entry and it is not decided whether the run stops or leaves it out | `tech.undecided.missing-permission-entry-handling-not-defined` | No permission is assumed; either side raises the open question |
+
+## Links
+
+- Capability contracts on each side: [`mcp-tool-catalog-generation.md`](mcp-tool-catalog-generation.md). Product Team: MCP catalog generation (`pt:capability/mcp-catalog-generation`) runs the generator; Agent tool exposure (`pt:capability/agent-tool-exposure`) decides the tools; their contracts are written in parallel runs (open question 1).
+- Specifications: [`../specifications/mcp-tool-catalog-generation.feature`](../specifications/mcp-tool-catalog-generation.feature)
+- Rules: [`tools-development-sandboxes-are-non-production`](../policies/tools-development-sandboxes-are-non-production.md); guidelines rule 8 and guide 5 (Established).
+- Decisions: Technical domain map, purpose ("Practices and tooling, not execution"; "Demonstrate, don't police"); scope decision "Production operations".
+
+## Open questions
+
+1. Needs agreement from `pt-product-ontology`: the Product Team side is stated only as its context map and graph state it; the receiving capabilities' contracts are being written in parallel.
+2. **Release route.** "Whether generators are released as components in Reusable frameworks & components or by MCP tool generation itself is not decided" (gap, `tech:journey/mcp-generator-release`, stage 5). If they are released as components, this row may not be the route a version takes. Needs agreement from `tech-architecture-standards`.
+3. **What comes back.** The row runs one way; a team that finds a generator wrong starts `tech:journey/generator-fault-correction`, and no row is recorded for the report.
+4. **Coupling pattern.** Section 2 of the Technical context map records "open host service" for Knowledge Engineering, Experimentation & Innovation and Delivery Practices & Tooling to Product Teams, not for AI & Agent Engineering; this contract relies on design principle 2.

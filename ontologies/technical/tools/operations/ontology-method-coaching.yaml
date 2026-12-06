@@ -1,0 +1,182 @@
+# Tool design for the capability "Ontology method coaching". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/ontology-method-coaching, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: pt:journey/existing-product-ontology-build, stage 3, and the capability contract only.
+# Coaching itself is people working with a team; these operations only record that it happened, give
+# what an approved method says, and record lessons about the method. No operation decides, approves,
+# changes or requires anything in a team's ontology. The team's request is an input fact, not a
+# command with an approval.
+
+id: "tech:tools/operations/ontology-method-coaching"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/ontology-method-coaching"
+contract: "tech:catalog/contract/ontology-method-coaching"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/ontology-method-coaching/record-coaching-engagement"
+    purpose: "Record that a Product Team has asked to be coached, on which approved method and which problem."
+    kind: command
+    when_to_use: >-
+      Use it when a team's Domain modeler or Catalog steward asks for coaching, as at stage 3 of
+      building the ontology of an existing product. A person records it; an AI agent may help.
+    when_not_to_use: >-
+      It makes coaching a condition of nothing and promises no service level, since no intake is
+      defined. Do not record coaching on a drafted method revision.
+    inputs:
+      - fact: "A coaching request"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+        note: "No intake is defined (contract open question 1)."
+      - fact: "The approved method"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The coaching engagement record"
+        to: "tech:role/ontology-methodologist"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [3, 5]
+    errors:
+      - "tech.not-ready.ontology-method-not-offered"
+      - "tech.undecided.coaching-request-intake-not-defined"
+      - "tech.declined.outside-ontology-method-coaching"
+    permission: "tech:permission/ontology-method-coaching/record-coaching-engagement"
+    callers:
+      roles:
+        - "tech:role/ontology-methodologist"
+        - "tech:role/specification-practice-coach"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: how a coaching request is taken in."
+
+  - id: "tech:operation/ontology-method-coaching/read-method-guidance"
+    purpose: "Give what an approved method says about a team's method question, for the coach or the team to apply."
+    kind: query
+    when_to_use: >-
+      Use it during coaching, or when a team has a routine question about what an approved method
+      says. Each answer cites the approved method version.
+    when_not_to_use: >-
+      It never decides a choice in the team's ontology and never presents a drafted revision as the
+      method. Do not answer with no person present: no limits for that are set.
+    inputs:
+      - fact: "A coaching request"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+      - fact: "The approved method"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+      - fact: "Pointers to registered models"
+        from: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+        required: conditional
+        note: "When a registered model may bear on the problem."
+    outputs:
+      - fact: "Coaching on the method"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2, 4, 5]
+    errors:
+      - "tech.not-ready.ontology-method-not-offered"
+      - "tech.undecided.unattended-method-answer-limits-not-set"
+      - "tech.declined.outside-ontology-method-coaching"
+    permission: "tech:permission/ontology-method-coaching/read-method-guidance"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+        - "pt:role/catalog-steward"
+        - "tech:role/ontology-methodologist"
+        - "tech:role/specification-practice-coach"
+        - "tech:role/semantic-registry-curator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 3: the limits within which an AI agent may answer unattended (the graph's secondary mode)."
+
+  - id: "tech:operation/ontology-method-coaching/record-method-lesson"
+    purpose: "Record what a coaching engagement showed about the method itself, for method improvement."
+    kind: command
+    when_to_use: >-
+      Use it at the end of an engagement, when the Ontology methodologist has seen where the method
+      helped or fell short. A person records the lesson; an AI agent may help draft it.
+    when_not_to_use: >-
+      A lesson is about the method, not the team: keep the team's ontology content out of it until
+      what a lesson may hold is agreed. It changes no method by itself.
+    inputs:
+      - fact: "The coaching engagement record"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Method lessons"
+        to: "tech:role/ontology-methodologist"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "tech.not-found.coaching-engagement-not-found"
+      - "tech.undecided.coaching-lessons-content-not-agreed"
+    permission: "tech:permission/ontology-method-coaching/record-method-lesson"
+    callers:
+      roles:
+        - "tech:role/ontology-methodologist"
+        - "tech:role/specification-practice-coach"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2: what of a team's ontology a lesson may hold, and on whose consent."
+
+  - id: "tech:operation/ontology-method-coaching/read-coaching-engagement"
+    purpose: "Read a coaching engagement record and its method lessons."
+    kind: query
+    when_to_use: >-
+      Use it to follow an engagement, or when Ontology practice assessment looks at what coaching
+      showed about the methods.
+    when_not_to_use: >-
+      It shows nothing of a team's ontology beyond what the record holds, and changes nothing.
+    inputs:
+      - fact: "The coaching engagement record"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The coaching engagement record"
+        to: "tech:role/ontology-methodologist"
+        personal_data: false
+      - fact: "Method lessons"
+        to: "tech:role/ontology-methodologist"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "tech.not-found.coaching-engagement-not-found"
+    permission: "tech:permission/ontology-method-coaching/read-coaching-engagement"
+    callers:
+      roles:
+        - "tech:role/ontology-methodologist"
+        - "tech:role/specification-practice-coach"
+        - "tech:role/semantic-registry-curator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No event: coaching is given person to person under the cross-domain contract; nothing is announced across the boundary."
+  - "Whether the requesting team may read its own engagement record is not stated; only Technical roles read it here."

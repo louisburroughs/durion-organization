@@ -556,6 +556,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Not legal advice: registering assets and their origin from repositories and contracts is routine capture a role reviews afterwards."
+    sources: ["bss:catalog/capability/ip-recording", "bss:catalog/contract/ip-recording"]
   - id: bss:capability/ip-assignment-preparation
     type: Capability
     label: "IP assignment preparation"
@@ -10605,6 +10606,21 @@ nodes:
       status: draft
       glossary: bss:catalog/glossary
     sources: ["bss:catalog/glossary"]
+  - id: bss:specification/ip-recording
+    type: Document
+    label: "IP recording (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/ip-recording"]
+  - id: bss:contract/ip-recording
+    type: Document
+    label: "IP recording: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/ip-recording"]
 
 edges:
   - from: bss:domain/service-management
@@ -26765,3 +26781,18 @@ edges:
     props:
       basis: "ontologies/business-support/domain-models/journey-map.md; tech:catalog/contract/practitioner-research-safeguards guarantee 4"
       note: "Journey order (stage 3, then stage 5). Not requires: the safeguards stand without a period and leave it to Records management & retention."
+  - from: bss:capability/ip-recording
+    to: mgmt:policy/ip-assignment-reserved-to-the-management-team
+    type: governed_by
+  - from: bss:capability/ip-recording
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: bss:capability/ip-recording
+    to: pt:policy/reference-material-rights-not-assumed
+    type: governed_by
+  - from: bss:capability/ip-recording
+    to: bss:specification/ip-recording
+    type: documented_by
+  - from: bss:capability/ip-recording
+    to: bss:contract/ip-recording
+    type: documented_by

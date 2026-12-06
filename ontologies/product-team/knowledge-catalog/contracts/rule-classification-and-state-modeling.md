@@ -1,0 +1,114 @@
+---
+id: pt:catalog/contract/rule-classification-and-state-modeling
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/rule-classification-and-state-modeling
+graph_nodes: [pt:capability/rule-classification-and-state-modeling]
+sources:
+  - pt:catalog/capability/rule-classification-and-state-modeling
+  - pt:catalog/specification/rule-classification-and-state-modeling
+  - pt:catalog/policy/rules-classified-by-kind
+  - pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog
+  - pt:catalog/policy/catalog-updated-before-behavior-changes
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - guidelines/product-ontology/03-knowledge-authority.md
+  - guidelines/product-ontology/08-how-to-build.md
+---
+
+# Rule classification and state modeling: capability contract
+
+Promises the team that every rule found is classified as one of four kinds, that no external constraint or invariant is drafted without a cited source, that technical choices are kept apart from business meaning, and that the drafts of policies, invariants and state models go forward for approval only once the Catalog steward has accepted them. It promises that it approves no meaning. It sits in **Catalog stewardship & change control** (Product Team, Product Ontology domain). The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| A rule found | A statement of how the business or the product behaves, with where it was found (a document, the code, a story, a specification or a domain agent's candidate rule) | Knowledge acquisition & practitioner research (same domain); Product engineer; Technical Team methods (`tech:capability/reverse-engineer-existing-product`, `tech:capability/rule-proposal-for-stewards`) as method only | no | always |
+| The evidence behind a rule | A source the team holds in its RAG, cited for the rule | Knowledge acquisition & practitioner research (Practitioner researcher) | no | for an external constraint or an invariant |
+| The jurisdiction a constraint applies in | The country, and the US state where it matters, named by the source | Knowledge acquisition & practitioner research (Practitioner researcher) | no | for an external constraint |
+| A lifecycle in the domain model | An important lifecycle of the product's domain | Domain modeling & context mapping (Domain modeler) | no | for a state model |
+| The Catalog steward's acceptance or refusal | Whether a draft may go forward | Catalog steward | no | always |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| A classified rule | The rule with its kind: external constraint, domain invariant, application policy or configurable policy | Catalog stewardship & change control | no |
+| A draft policy, invariant or state model | A draft catalog entry, accepted by the Catalog steward as fit to go forward, not yet approved meaning | Catalog stewardship & change control (Meaning approval, `pt:capability/meaning-approval`), after the team's agreement of the model | no |
+| Rules needing evidence | The rules classified as external constraints or invariants that no held source supports | Practitioner researcher, Knowledge acquisition & practitioner research | no |
+| A technical choice set apart | A rule found that states how the software is built, with the business decision it implements | Open: no context-map row carries it to Product engineering (open question 4) | no |
+
+## Preconditions
+
+1. A rule has been found and put forward (capability entry, Starts when).
+2. To draft an external constraint or a domain invariant: a source the team holds supports it (scenario "An external constraint without a cited source is not drafted as one"; `pt:catalog/policy/rules-classified-by-kind`, point 2).
+3. To draft an external constraint: the jurisdiction it applies in is named (scenario "An external constraint names the jurisdiction it applies in"; the same policy, point 2).
+4. To send a draft forward: the Catalog steward has accepted it (scenario "A rule found is classified by its kind and drafted for approval"; capability entry, How it is done).
+
+## Guarantees
+
+1. Each rule that goes forward is classified as one of the four kinds (scenario "A rule found is classified by its kind and drafted for approval").
+2. No external constraint or invariant is drafted without a cited source; such a rule is listed as needing evidence (scenario "An external constraint without a cited source is not drafted as one").
+3. Every drafted external constraint names the jurisdiction it applies in, and none is presented as applying everywhere (scenario "An external constraint names the jurisdiction it applies in").
+4. A rule that states how the software is built is not drafted as a policy or an invariant; it is set apart as a technical choice, linked to the business decision it implements (scenario "A technical choice is kept apart from business meaning").
+5. Each drafted state model names states, allowed transitions, guards and triggers, in terms of business meaning (scenario "A state model is drafted for an important lifecycle").
+6. Nothing drafted here is approved meaning or a rule of the product, and the capability approves none (scenario "A rule found is classified by its kind and drafted for approval"; `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`).
+
+## Error behaviour
+
+Codes marked (new) are reported in the run's notes for `errors.md`.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| An external constraint or invariant is to be drafted and no source the team holds supports it | `pt.not-ready.rule-source-not-cited` (new) | It is not drafted as one; it is listed as needing evidence (guarantee 2) | Gather evidence (the journey's stage 14), then classify again |
+| An external constraint is to be drafted and its jurisdiction is not named | `pt.not-ready.external-constraint-jurisdiction-not-stated` (new) | Nothing is drafted (guarantee 3) | Find the jurisdiction in the source; if the source does not say, gather evidence |
+| The Catalog steward does not accept a draft | `pt.declined.rule-draft-not-accepted` (new) | The draft does not go forward | Change the classification or the draft, and propose it again |
+| A technical choice is to be drafted as a policy or an invariant | `pt.not-permitted.technical-choice-not-a-catalog-rule` (new) | Nothing is drafted as a catalog rule (guarantee 4) | Set it apart as a technical choice |
+| A draft is to be approved here, or used as a rule of the product | `pt.not-permitted.rule-draft-is-not-approved-meaning` (new) | Nothing is approved (guarantee 6) | Take the draft to Meaning approval |
+| A draft or a classified rule is asked for and none exists | `pt.not-found.rule-draft-not-found` (new) | Nothing is changed | Check which rule is meant |
+| It must be said who approves the drafts | `pt.undecided.approver-of-meaning-not-defined` | Open | Stop and raise the open question (open question 2) |
+| The decision behind a business rule is to be recorded and no rule says whether Model decision record holds it | `pt.undecided.rule-decision-record-scope` (new) | The rule is classified; its decision is not recorded on an assumption | Stop and raise the open question (open question 1) |
+| The product's documents, code or stories state the same rule differently | `pt.undecided.conflicting-rule-sources` (new) | No version of the rule is drafted on an assumption | Stop and raise the open question (open question 3) |
+| A technical choice set apart is to be passed on and no row or record for it exists | `pt.undecided.technical-choice-destination` (new) | It stays set apart, not drafted as a rule | Stop and raise the open question (open question 4) |
+| A rule depends on the US state or the country involved and no rule says how it is drafted | `pt.undecided.location-dependent-rule-drafting` (new) | The location is left as an open question in the draft | Stop and raise the open question (open question 5) |
+
+## Rules enforced
+
+- `pt:catalog/policy/rules-classified-by-kind`: preconditions 2 and 3; guarantees 1 to 4; the errors `pt.not-ready.rule-source-not-cited`, `pt.not-ready.external-constraint-jurisdiction-not-stated` and `pt.not-permitted.technical-choice-not-a-catalog-rule`.
+- `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`: guarantee 6 and the error `pt.not-permitted.rule-draft-is-not-approved-meaning`.
+- `pt:catalog/policy/catalog-updated-before-behavior-changes`, point 3: the line between business meaning and an implementation matter in guarantee 4.
+- Guarantee 5 rests on guide 8, step 16 (how-to guidance); no policy states it.
+
+## Related capabilities
+
+Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/existing-product-ontology-build` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/rule-classification-and-state-modeling` | precedes | `pt:capability/meaning-approval` | The drafts are made "for approval" (graph description); stage 13 comes before stage 16, "Approval of first meaning". Only order is shown: the team's agreement comes between (stage 15) |
+| `pt:capability/rule-classification-and-state-modeling` | triggers | `pt:capability/rag-source-curation` | A rule classified as an external constraint or invariant with no held source is listed as needing evidence; stage 14 is "Gathering of evidence for unsupported rules", and RAG source curation takes "Where evidence is short" from the Domain modeler (its contract) |
+| `pt:capability/rule-classification-and-state-modeling` | parallel_with | `pt:capability/model-decision-record` | Both at stage 13; whether the decisions behind rules go there is the stage's gap (open question 1) |
+| `pt:capability/rule-classification-and-state-modeling` | parallel_with | `tech:capability/rule-proposal-for-stewards` | Both at stage 13; the graph names Domain agent methods as "Source of the method for agents' candidate rules for stewards" |
+
+## Links
+
+- Capability entry: [`../capabilities/rule-classification-and-state-modeling.md`](../capabilities/rule-classification-and-state-modeling.md)
+- Specification: [`../specifications/rule-classification-and-state-modeling.feature`](../specifications/rule-classification-and-state-modeling.feature)
+- Rules: [`rules-classified-by-kind`](../policies/rules-classified-by-kind.md), [`evidence-becomes-knowledge-only-through-the-catalog`](../policies/evidence-becomes-knowledge-only-through-the-catalog.md), [`catalog-updated-before-behavior-changes`](../policies/catalog-updated-before-behavior-changes.md)
+- Decisions: none recorded for this capability.
+- Cross-domain contracts it relies on: none written. No context-map row carries technical choices from Catalog stewardship & change control to Product engineering, and the rows from Specification & contract methods and Domain agent methods do not name the decision-record practice or reach this subdomain (reported in the run's notes).
+
+## Open questions
+
+1. Whether Model decision record holds the decision behind each business rule (gap on stage 13).
+2. Who approves the drafts: the Catalog steward alone or the team by consensus (gap on stage 4 of `pt:journey/meaning-approval`).
+3. What follows when the documents, the code and the stories state a rule differently; guide 8 proposes putting a conflict to the steward only when its answer changes a journey, an owner or an outcome.
+4. Where technical choices are recorded, and by which row they reach Product engineering.
+5. How a rule that depends on the US state or the country involved is drafted (guide 7, *Proposed*).
+6. Whether the row "specification & contract templates" carries the ADR and DDR practice, and how the method for agents' candidate rules reaches this subdomain.
+7. Guarantee 6's "approves none" rests on the graph description; the approval step itself is Meaning approval's.

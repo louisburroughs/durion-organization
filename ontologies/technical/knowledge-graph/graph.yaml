@@ -415,6 +415,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Shaping the strategic modeling method needs a person's judgement about how domains are cut; AI helps draft and compare options."
+    sources: ["tech:catalog/capability/domain-modeling-and-context-mapping-method", "tech:catalog/contract/domain-modeling-and-context-mapping-method"]
   - id: tech:capability/knowledge-graph-and-catalog-method
     type: Capability
     label: "Knowledge graph and catalog method"
@@ -425,6 +426,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "The promotion steps are procedural, so AI can draft method revisions; a role holder approves each change before teams follow it."
+    sources: ["tech:catalog/capability/knowledge-graph-and-catalog-method", "tech:catalog/contract/knowledge-graph-and-catalog-method"]
   - id: tech:capability/ontology-method-coaching
     type: Capability
     label: "Ontology method coaching"
@@ -436,6 +438,7 @@ nodes:
       mode_secondary: [ai-autonomous]
       provider: in-house
       mode_reason: "Coaching rests on trust between people and reading a team's situation; an agent can answer routine method questions unaided."
+    sources: ["tech:catalog/capability/ontology-method-coaching", "tech:catalog/contract/ontology-method-coaching"]
   - id: tech:capability/product-ontology-guideline-drafting
     type: Capability
     label: "Product-ontology guideline drafting"
@@ -480,6 +483,7 @@ nodes:
       mode_reason: "AI produces ontology drafts from code and documents; the method and its outputs need a person's review before a Product Team relies on them."
 
   # Capabilities of Shared semantic model registry
+    sources: ["tech:catalog/capability/reverse-engineer-existing-product", "tech:catalog/contract/reverse-engineer-existing-product"]
   - id: tech:capability/semantic-model-registration
     type: Capability
     label: "Semantic model registration"
@@ -501,6 +505,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Judging whether meanings are compatible between products needs a person's domain judgement; AI can compare definitions and flag differences."
+    sources: ["tech:catalog/capability/model-reuse-compatibility-assessment", "tech:catalog/contract/model-reuse-compatibility-assessment"]
   - id: tech:capability/shared-model-adoption-support
     type: Capability
     label: "Shared model adoption support"
@@ -512,6 +517,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "An agent can help teams find and adopt registered models within the registry's limits; a person steps in for difficult adoptions."
+    sources: ["tech:catalog/capability/shared-model-adoption-support", "tech:catalog/contract/shared-model-adoption-support"]
   - id: tech:capability/registry-and-data-catalog-alignment
     type: Capability
     label: "Registry and data catalog alignment"
@@ -598,6 +604,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft and refine the decomposition method and templates from worked examples; a role holder approves each revision."
+    sources: ["tech:catalog/capability/story-to-capability-decomposition-method", "tech:catalog/contract/story-to-capability-decomposition-method"]
   - id: tech:capability/gherkin-acceptance-criteria-method
     type: Capability
     label: "Gherkin acceptance criteria method"
@@ -608,6 +615,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "Gherkin practice is well documented, so AI can draft the practice and templates; a role holder approves them."
+    sources: ["tech:catalog/capability/gherkin-acceptance-criteria-method", "tech:catalog/contract/gherkin-acceptance-criteria-method"]
   - id: tech:capability/capability-and-cross-domain-contract-method
     type: Capability
     label: "Capability and cross-domain contract method"
@@ -618,6 +626,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft contract methods and templates; a role holder approves them because contracts between domains bind several teams."
+    sources: ["tech:catalog/capability/capability-and-cross-domain-contract-method", "tech:catalog/contract/capability-and-cross-domain-contract-method"]
   - id: tech:capability/adr-and-ddr-practice
     type: Capability
     label: "ADR and DDR practice"
@@ -630,6 +639,7 @@ nodes:
       mode_reason: "The decision-record practice is largely template and convention that AI can maintain; a role holder approves changes to it."
 
   # Capabilities of Ontology quality & validation tooling
+    sources: ["tech:catalog/capability/adr-and-ddr-practice", "tech:catalog/contract/adr-and-ddr-practice"]
   - id: tech:capability/ontology-coverage-measurement
     type: Capability
     label: "Ontology coverage measurement"
@@ -717,6 +727,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI drafts how proposals are written and labelled; a role holder approves, because the method fixes where human stewards decide."
+    sources: ["tech:catalog/capability/rule-proposal-for-stewards", "tech:catalog/contract/rule-proposal-for-stewards"]
   - id: tech:capability/agent-conducted-practitioner-interviews
     type: Capability
     label: "Agent-conducted practitioner interviews"
@@ -740,6 +751,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI writes and maintains the generators and a role holder approves each release; the generators themselves run as code."
+    sources: ["tech:catalog/capability/mcp-tool-catalog-generation", "tech:catalog/contract/mcp-tool-catalog-generation"]
   - id: tech:capability/generator-validation-for-other-languages
     type: Capability
     label: "Generator validation for other languages"
@@ -1435,6 +1447,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "The specification is generated from the API source by code, with no judgement on each run."
+    sources: ["tech:catalog/capability/openapi-specification-generation", "tech:catalog/contract/openapi-specification-generation"]
   - id: tech:capability/contract-compatibility-checking
     type: Capability
     label: "Contract compatibility checking"
@@ -1457,6 +1470,7 @@ nodes:
       mode_reason: "Keeping permissions.yaml in step with the OpenAPI document is a scripted generation and consistency check."
 
   # Capabilities of Onboarding & capability assessment
+    sources: ["tech:catalog/capability/permissions-file-tooling", "tech:catalog/contract/permissions-file-tooling"]
   - id: tech:capability/new-hire-onboarding
     type: Capability
     label: "New-hire onboarding"
@@ -8202,6 +8216,280 @@ nodes:
       status: draft
       glossary: tech:catalog/glossary
     sources: ["tech:catalog/glossary"]
+  - id: tech:policy/shared-semantic-models-are-governed-by-the-team-that-built-them
+    type: Rule
+    label: "Shared semantic models are governed by the team that built them; the Technical Team keeps the registry"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["tech:catalog/policy/shared-semantic-models-are-governed-by-the-team-that-built-them"]
+  - id: tech:specification/knowledge-graph-and-catalog-method
+    type: Document
+    label: "Knowledge graph and catalog method (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/knowledge-graph-and-catalog-method"]
+  - id: tech:specification/openapi-specification-generation
+    type: Document
+    label: "OpenAPI specification generation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/openapi-specification-generation"]
+  - id: tech:specification/permissions-file-tooling
+    type: Document
+    label: "Permissions file tooling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/permissions-file-tooling"]
+  - id: tech:specification/rule-proposal-for-stewards
+    type: Document
+    label: "Rule proposal for stewards (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/rule-proposal-for-stewards"]
+  - id: tech:specification/shared-model-adoption-support
+    type: Document
+    label: "Shared model adoption support (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/shared-model-adoption-support"]
+  - id: tech:contract/knowledge-graph-and-catalog-method
+    type: Document
+    label: "Knowledge graph and catalog method: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/knowledge-graph-and-catalog-method"]
+  - id: tech:contract/openapi-specification-generation
+    type: Document
+    label: "OpenAPI specification generation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/openapi-specification-generation"]
+  - id: tech:contract/shared-model-adoption-support
+    type: Document
+    label: "Shared model adoption support: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/shared-model-adoption-support"]
+  - id: tech:specification/domain-modeling-and-context-mapping-method
+    type: Document
+    label: "Domain modeling and context mapping method (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/domain-modeling-and-context-mapping-method"]
+  - id: tech:contract/api-documentation-contract-tooling-to-mcp-tool-generation-openapi-yaml-permissions-yaml
+    type: Document
+    label: "API documentation & contract tooling to MCP tool generation, OpenAPI.yaml and permissions.yaml: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/api-documentation-contract-tooling-to-mcp-tool-generation-openapi-yaml-permissions-yaml"]
+  - id: tech:contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods
+    type: Document
+    label: "Domain agent methods to Knowledge acquisition & practitioner research, domain agent methods: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods"]
+  - id: tech:contract/domain-modeling-and-context-mapping-method
+    type: Document
+    label: "Domain modeling and context mapping method: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/domain-modeling-and-context-mapping-method"]
+  - id: tech:contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching
+    type: Document
+    label: "Ontology engineering methods to Domain modeling & context mapping, ontology methods and coaching: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching"]
+  - id: tech:contract/permissions-file-tooling
+    type: Document
+    label: "Permissions file tooling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/permissions-file-tooling"]
+  - id: tech:contract/rule-proposal-for-stewards
+    type: Document
+    label: "Rule proposal for stewards: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/rule-proposal-for-stewards"]
+  - id: tech:contract/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry
+    type: Document
+    label: "Shared semantic model registry to Domain modeling & context mapping, shared model registry: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry"]
+  - id: tech:specification/gherkin-acceptance-criteria-method
+    type: Document
+    label: "Gherkin acceptance criteria method (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/gherkin-acceptance-criteria-method"]
+  - id: tech:specification/mcp-tool-catalog-generation
+    type: Document
+    label: "MCP tool catalog generation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/mcp-tool-catalog-generation"]
+  - id: tech:specification/ontology-method-coaching
+    type: Document
+    label: "Ontology method coaching (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/ontology-method-coaching"]
+  - id: tech:specification/story-to-capability-decomposition-method
+    type: Document
+    label: "Story-to-capability decomposition method (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/story-to-capability-decomposition-method"]
+  - id: tech:contract/gherkin-acceptance-criteria-method
+    type: Document
+    label: "Gherkin acceptance criteria method: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/gherkin-acceptance-criteria-method"]
+  - id: tech:contract/mcp-tool-catalog-generation
+    type: Document
+    label: "MCP tool catalog generation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/mcp-tool-catalog-generation"]
+  - id: tech:contract/mcp-tool-generation-to-contracts-mcp-tool-catalog-mcp-generators
+    type: Document
+    label: "MCP tool generation to Contracts & MCP tool catalog, MCP generators: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/mcp-tool-generation-to-contracts-mcp-tool-catalog-mcp-generators"]
+  - id: tech:contract/ontology-method-coaching
+    type: Document
+    label: "Ontology method coaching: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/ontology-method-coaching"]
+  - id: tech:contract/specification-contract-methods-to-catalog-stewardship-change-control-specification-contract-templates
+    type: Document
+    label: "Specification & contract methods to Catalog stewardship & change control, specification and contract templates: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/specification-contract-methods-to-catalog-stewardship-change-control-specification-contract-templates"]
+  - id: tech:contract/story-to-capability-decomposition-method
+    type: Document
+    label: "Story-to-capability decomposition method: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/story-to-capability-decomposition-method"]
+  - id: tech:specification/adr-and-ddr-practice
+    type: Document
+    label: "ADR and DDR practice (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/adr-and-ddr-practice"]
+  - id: tech:specification/model-reuse-compatibility-assessment
+    type: Document
+    label: "Model reuse compatibility assessment (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/model-reuse-compatibility-assessment"]
+  - id: tech:contract/adr-and-ddr-practice
+    type: Document
+    label: "ADR and DDR practice: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/adr-and-ddr-practice"]
+  - id: tech:contract/model-reuse-compatibility-assessment
+    type: Document
+    label: "Model reuse compatibility assessment: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/model-reuse-compatibility-assessment"]
+  - id: tech:specification/capability-and-cross-domain-contract-method
+    type: Document
+    label: "Capability and cross-domain contract method (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/capability-and-cross-domain-contract-method"]
+  - id: tech:specification/reverse-engineer-existing-product
+    type: Document
+    label: "Reverse engineer existing product (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/reverse-engineer-existing-product"]
+  - id: tech:contract/capability-and-cross-domain-contract-method
+    type: Document
+    label: "Capability and cross-domain contract method: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/capability-and-cross-domain-contract-method"]
+  - id: tech:contract/specification-contract-methods-to-api-documentation-contract-tooling-capability-cross-domain-contracts
+    type: Document
+    label: "Specification & contract methods to API documentation & contract tooling, capability and cross-domain contracts: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/specification-contract-methods-to-api-documentation-contract-tooling-capability-cross-domain-contracts"]
+  - id: tech:contract/reverse-engineer-existing-product
+    type: Document
+    label: "Reverse engineer existing product: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/reverse-engineer-existing-product"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -20478,3 +20766,179 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
+  - from: tech:subdomain/shared-semantic-model-registry
+    to: tech:policy/shared-semantic-models-are-governed-by-the-team-that-built-them
+    type: governed_by
+  - from: tech:capability/shared-model-adoption-support
+    to: tech:policy/shared-semantic-models-are-governed-by-the-team-that-built-them
+    type: governed_by
+  - from: tech:capability/knowledge-graph-and-catalog-method
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/knowledge-graph-and-catalog-method
+    to: tech:specification/knowledge-graph-and-catalog-method
+    type: documented_by
+  - from: tech:capability/openapi-specification-generation
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/openapi-specification-generation
+    to: tech:specification/openapi-specification-generation
+    type: documented_by
+  - from: tech:capability/permissions-file-tooling
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/permissions-file-tooling
+    to: tech:specification/permissions-file-tooling
+    type: documented_by
+  - from: tech:capability/rule-proposal-for-stewards
+    to: pt:policy/evidence-becomes-knowledge-only-through-the-catalog
+    type: governed_by
+  - from: tech:capability/rule-proposal-for-stewards
+    to: tech:specification/rule-proposal-for-stewards
+    type: documented_by
+  - from: tech:capability/shared-model-adoption-support
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/shared-model-adoption-support
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/shared-model-adoption-support
+    to: tech:specification/shared-model-adoption-support
+    type: documented_by
+  - from: tech:capability/knowledge-graph-and-catalog-method
+    to: tech:contract/knowledge-graph-and-catalog-method
+    type: documented_by
+  - from: tech:capability/openapi-specification-generation
+    to: tech:contract/openapi-specification-generation
+    type: documented_by
+  - from: tech:capability/shared-model-adoption-support
+    to: tech:contract/shared-model-adoption-support
+    type: documented_by
+  - from: tech:capability/domain-modeling-and-context-mapping-method
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/domain-modeling-and-context-mapping-method
+    to: tech:specification/domain-modeling-and-context-mapping-method
+    type: documented_by
+  - from: tech:subdomain/api-documentation-contract-tooling
+    to: tech:contract/api-documentation-contract-tooling-to-mcp-tool-generation-openapi-yaml-permissions-yaml
+    type: documented_by
+  - from: tech:subdomain/mcp-tool-generation
+    to: tech:contract/api-documentation-contract-tooling-to-mcp-tool-generation-openapi-yaml-permissions-yaml
+    type: documented_by
+  - from: tech:subdomain/domain-agent-methods
+    to: tech:contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods
+    type: documented_by
+  - from: tech:capability/domain-modeling-and-context-mapping-method
+    to: tech:contract/domain-modeling-and-context-mapping-method
+    type: documented_by
+  - from: tech:subdomain/ontology-engineering-methods
+    to: tech:contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching
+    type: documented_by
+  - from: tech:capability/permissions-file-tooling
+    to: tech:contract/permissions-file-tooling
+    type: documented_by
+  - from: tech:capability/rule-proposal-for-stewards
+    to: tech:contract/rule-proposal-for-stewards
+    type: documented_by
+  - from: tech:subdomain/shared-semantic-model-registry
+    to: tech:contract/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry
+    type: documented_by
+  - from: tech:contract/ontology-quality-validation-tooling-to-ci-cd-practices-pipeline-tooling-ontology-checks
+    to: tech:term/ontology-validation-tooling
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/gherkin-acceptance-criteria-method
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/gherkin-acceptance-criteria-method
+    to: tech:specification/gherkin-acceptance-criteria-method
+    type: documented_by
+  - from: tech:capability/mcp-tool-catalog-generation
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/mcp-tool-catalog-generation
+    to: tech:specification/mcp-tool-catalog-generation
+    type: documented_by
+  - from: tech:capability/ontology-method-coaching
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/ontology-method-coaching
+    to: tech:policy/shared-semantic-models-are-governed-by-the-team-that-built-them
+    type: governed_by
+  - from: tech:capability/ontology-method-coaching
+    to: tech:specification/ontology-method-coaching
+    type: documented_by
+  - from: tech:capability/story-to-capability-decomposition-method
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/story-to-capability-decomposition-method
+    to: tech:specification/story-to-capability-decomposition-method
+    type: documented_by
+  - from: tech:capability/gherkin-acceptance-criteria-method
+    to: tech:contract/gherkin-acceptance-criteria-method
+    type: documented_by
+  - from: tech:capability/mcp-tool-catalog-generation
+    to: tech:contract/mcp-tool-catalog-generation
+    type: documented_by
+  - from: tech:subdomain/mcp-tool-generation
+    to: tech:contract/mcp-tool-generation-to-contracts-mcp-tool-catalog-mcp-generators
+    type: documented_by
+  - from: tech:capability/ontology-method-coaching
+    to: tech:contract/ontology-method-coaching
+    type: documented_by
+  - from: tech:subdomain/specification-contract-methods
+    to: tech:contract/specification-contract-methods-to-catalog-stewardship-change-control-specification-contract-templates
+    type: documented_by
+  - from: tech:capability/story-to-capability-decomposition-method
+    to: tech:contract/story-to-capability-decomposition-method
+    type: documented_by
+  - from: tech:capability/adr-and-ddr-practice
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/adr-and-ddr-practice
+    to: tech:specification/adr-and-ddr-practice
+    type: documented_by
+  - from: tech:capability/model-reuse-compatibility-assessment
+    to: tech:policy/shared-semantic-models-are-governed-by-the-team-that-built-them
+    type: governed_by
+  - from: tech:capability/model-reuse-compatibility-assessment
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/model-reuse-compatibility-assessment
+    to: tech:specification/model-reuse-compatibility-assessment
+    type: documented_by
+  - from: tech:capability/adr-and-ddr-practice
+    to: tech:contract/adr-and-ddr-practice
+    type: documented_by
+  - from: tech:capability/model-reuse-compatibility-assessment
+    to: tech:contract/model-reuse-compatibility-assessment
+    type: documented_by
+  - from: tech:capability/capability-and-cross-domain-contract-method
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/capability-and-cross-domain-contract-method
+    to: tech:specification/capability-and-cross-domain-contract-method
+    type: documented_by
+  - from: tech:capability/reverse-engineer-existing-product
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/reverse-engineer-existing-product
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/reverse-engineer-existing-product
+    to: tech:specification/reverse-engineer-existing-product
+    type: documented_by
+  - from: tech:capability/capability-and-cross-domain-contract-method
+    to: tech:contract/capability-and-cross-domain-contract-method
+    type: documented_by
+  - from: tech:subdomain/specification-contract-methods
+    to: tech:contract/specification-contract-methods-to-api-documentation-contract-tooling-capability-cross-domain-contracts
+    type: documented_by
+  - from: tech:subdomain/api-documentation-contract-tooling
+    to: tech:contract/specification-contract-methods-to-api-documentation-contract-tooling-capability-cross-domain-contracts
+    type: documented_by
+  - from: tech:capability/reverse-engineer-existing-product
+    to: tech:contract/reverse-engineer-existing-product
+    type: documented_by

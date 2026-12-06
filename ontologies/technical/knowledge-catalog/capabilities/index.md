@@ -8,6 +8,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | --- | --- | --- |
 | [Adoption documentation](adoption-documentation.md) | Documents packaged innovations so that a team can understand and adopt them without the originators. | draft |
 | [Adoption support](adoption-support.md) | Helping other teams adopt a packaged innovation, driven by demonstrated value and never as an approval gate. | draft |
+| [ADR and DDR practice](adr-and-ddr-practice.md) | Maintains the practice for recording architecture and domain decisions alongside specifications (graph description). | draft |
 | [Advancement and transfer reporting](advancement-and-transfer-reporting.md) | Reports advancement and transfer outcomes to the Management Team, including members who are ready but have remained unselected for a long time, so the team is seen to be neither second-class nor a holding area. | draft |
 | [Advancement criteria definition](advancement-criteria-definition.md) | Defines and publishes clear criteria and paths by which a member advances. | draft |
 | [Agent evaluation tooling](agent-evaluation-tooling.md) | Provides tooling a Product Team can run to evaluate whether its agent's actions are correct, before release and while the agent is in use (graph description). | draft |
@@ -15,6 +16,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Agent tooling from methods](agent-tooling-from-methods.md) | Turns the domain agent methods into reusable tooling that teams can run themselves (graph description). | draft |
 | [Billing service sourcing](billing-service-sourcing.md) | Sources the one standard billing service for every product, most likely a third party so card data and sales-tax handling stay with the provider. | draft |
 | [Build-or-buy evaluation](build-or-buy-evaluation.md) | Decides, for a technical component, whether to source it or build it. | draft |
+| [Capability and cross-domain contract method](capability-and-cross-domain-contract-method.md) | Provides the method and templates for capability contracts and contracts between domains (graph description). | draft |
 | [Capability assessment](capability-assessment.md) | Assesses what a new hire or developing employee can already do and where they need to grow. | draft |
 | [Commitment matching](commitment-matching.md) | Matching planned work to the commitments members have made in their TMLUs. | draft |
 | [Component adoption support](component-adoption-support.md) | Documents the shared components products embed and helps teams embed and upgrade them (graph description: "Documenting components and helping teams embed and upgrade them"). | draft |
@@ -30,17 +32,21 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Dependency watch tooling](dependency-watch-tooling.md) | Pipeline tooling that tells a Product Team when a component its product ships has a known vulnerability, a licence change or has reached end of support, and helps it upgrade. | draft |
 | [Design method guidance](design-method-guidance.md) | Provides design and UX methods that Product Teams can adopt (graph description). | draft |
 | [Development planning](development-planning.md) | Turns an assessment into a development plan that mentoring then works from. | draft |
+| [Domain modeling and context mapping method](domain-modeling-and-context-mapping-method.md) | Maintains the domain-first method for strategic domain modeling, decomposition into subdomains and context mapping that product ontologies follow (graph description). | draft |
 | [Emergency referral and response](emergency-referral-and-response.md) | Referring to the Management Team a matter that crosses teams or cannot wait for the Technical Team's consensus, and carrying out the binding decisions the Management Team makes in a declared emergency. | draft |
 | [Escalation to Management](escalation-to-management.md) | Taking issues the Technical Team cannot resolve by consensus to the Management Team for resolution. | draft |
 | [Experiment-based learning](experiment-based-learning.md) | Develops members' skills by having them work on real experiments alongside mentors. | draft |
+| [Gherkin acceptance criteria method](gherkin-acceptance-criteria-method.md) | Provides the practice and templates for writing acceptance criteria in Gherkin (graph description). | draft |
 | [Graduate intake](graduate-intake.md) | Receives graduate hires coming from universities and the research community into onboarding. | draft |
 | [Hiring within corporate procedures](hiring-within-corporate-procedures.md) | Hiring selected members in line with corporate personnel and budget procedures. | draft |
 | [Incident practice guidance](incident-practice-guidance.md) | Offers incident handling and post-incident review practices for the reliability incidents Product Teams manage themselves (graph description, unchanged in meaning). | draft |
 | [Innovation packaging](innovation-packaging.md) | Turns a validated innovation into a packaged, reusable asset that other teams can pick up. | draft |
+| [Knowledge graph and catalog method](knowledge-graph-and-catalog-method.md) | Defines how agreed meaning moves from a domain model into the knowledge graph and the authoritative catalog (graph description). | draft |
 | [Learning effectiveness review](learning-effectiveness-review.md) | Checks whether mentoring, experiments and training are producing the skill growth set out in members' development plans, and adjusts the approach where they are not. | draft |
 | [Licence clearance record keeping](licence-clearance-record-keeping.md) | Keeps the record of the licence assessment behind each component the Technical Team recommends, so the basis for the recommendation can be shown later. | draft |
 | [Mandatory change tooling](mandatory-change-tooling.md) | Supplies the pipeline tooling with which each Product Team makes a declared mandatory cross-team change in its own product by its fixed date and shows that it is done. | draft |
 | [MCP specification tracking](mcp-specification-tracking.md) | Follows changes to the MCP specification and translates them into generator updates. | draft |
+| [MCP tool catalog generation](mcp-tool-catalog-generation.md) | Provides portable generators that turn OpenAPI and `permissions.yaml` files into a product's MCP tool catalog (graph description). | draft |
 | [Member selection](member-selection.md) | Choosing who joins the Technical Team as one of its own members. | draft |
 | [Member transfer handover](member-transfer-handover.md) | Supports a selected member's move out of the Technical Team by handing over, with the member, what the receiving team needs to know about the member's skills and remaining development needs. | draft |
 | [Membership change handling](membership-change-handling.md) | Receiving a member's resignation and passing it to Employment & separation, and adjusting the Technical Team's membership when a member leaves or is selected by another team. | draft |
@@ -49,13 +55,17 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Migration method development](migration-method-development.md) | Developing ways to transfer an application from one technology to another without losing its ontology (graph description). | draft |
 | [Model integration](model-integration.md) | Connects agent frameworks and automation tools to AI model providers' models and APIs through an anti-corruption layer, so that Product Teams can embed the integration rather than couple to the provider's own model... | draft |
 | [Model provider watch](model-provider-watch.md) | Watches AI model providers for model changes and end of support, and tells the teams when a model they depend on changes or is ending. | draft |
+| [Model reuse compatibility assessment](model-reuse-compatibility-assessment.md) | Provides the method for judging whether a registered model's domain and meanings are compatible with another product before it is reused (graph description). | draft |
 | [New-hire onboarding](new-hire-onboarding.md) | Welcomes new hires and developing employees placed in the Technical Team and gets them working in its lab environment. | draft |
 | [Non-production isolation](non-production-isolation.md) | Keeps the Technical Team's tools-development sandboxes separate from any production system and from the Product Teams' own product-development sandboxes. | draft |
 | [Observability pattern adoption](observability-pattern-adoption.md) | Turns the observability patterns in the reference architectures into practices and tooling Product Teams can use (graph description, unchanged in meaning). | draft |
 | [Ontology consistency checking](ontology-consistency-checking.md) | Provides tooling that checks an ontology's layers and entries for contradictions and broken references (graph description). | draft |
 | [Ontology coverage measurement](ontology-coverage-measurement.md) | Provides tooling that measures how much of a product's domain its ontology covers. | draft |
+| [Ontology method coaching](ontology-method-coaching.md) | Coaches Product Teams in using the ontology engineering methods and templates while each team stays accountable for its own ontology (graph description). | draft |
+| [OpenAPI specification generation](openapi-specification-generation.md) | Provides tooling that generates `OpenAPI.yaml` from a product's API source. | draft |
 | [Operating budget planning](operating-budget-planning.md) | Preparing and agreeing the Technical Team's operating budget. | draft |
 | [Pattern catalog curation](pattern-catalog-curation.md) | Collects, describes and keeps current the patterns that have been proven in use, including portability patterns (graph description). | draft |
+| [Permissions file tooling](permissions-file-tooling.md) | Provides tooling that keeps `permissions.yaml` alongside the OpenAPI document as input to MCP tool generation. | draft |
 | [Pipeline ontology checks](pipeline-ontology-checks.md) | Packages the ontology measurements as checks that Product Teams run in their own pipelines. | draft |
 | [Portability pattern capture](portability-pattern-capture.md) | Recording the lessons of technology transfers as portability patterns that reference architectures can use (graph description). | draft |
 | [Practical experimentation](practical-experimentation.md) | Designing and running hands-on experiments that investigate a new technology, tool or method and record what was learned. | draft |
@@ -70,12 +80,16 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Research partnership coordination](research-partnership-coordination.md) | Working with universities and the research community on shared research questions and experiments. | draft |
 | [Responsibility allocation](responsibility-allocation.md) | Allocating the Technical Team's responsibilities among its members. | draft |
 | [Responsibility cover planning](responsibility-cover-planning.md) | Identifying responsibilities, knowledge and tool or sandbox access held by a single Technical Team member and arranging a second member able to cover each, and reallocating a member's responsibilities and planning cover during a long... | draft |
+| [Reverse engineer existing product](reverse-engineer-existing-product.md) | Maintains the method and tooling for turning an existing product's code, decision records, stories and business-rule documents into ontology drafts that the Product Team reviews and agrees (graph description). | draft |
+| [Rule proposal for stewards](rule-proposal-for-stewards.md) | Defines how domain agents draft candidate rules, labelled as proposals, for human stewards to decide meaning (graph description). | draft |
 | [Sandbox provisioning](sandbox-provisioning.md) | Sets up the non-production environments in which the Technical Team develops and tests its tools. | draft |
+| [Shared model adoption support](shared-model-adoption-support.md) | Helping other teams find, adopt and reuse models registered in the shared semantic model registry. | draft |
 | [Shared vendor selection](shared-vendor-selection.md) | Selects, and when needed reselects, the vendor for a component every product depends on, and hands the choice over for contracting. | draft |
 | [Staffing needs planning](staffing-needs-planning.md) | Working out which skills and how many members the team needs, including enough experienced mentors. | draft |
 | [Standard billing integration](standard-billing-integration.md) | Provides the integration each product embeds to use the one standard billing service. | draft |
 | [Standards check definition](standards-check-definition.md) | Defines what an approved standard requires, including the approved backup and recovery and AI agent requirements, in a form that pipeline checks and API documentation tooling can test (graph description). | draft |
 | [Standards exception advice](standards-exception-advice.md) | Advises the Management Team's Standards subdomain on the technical effect of a team's request for an exception to an approved standard, before the request is decided in Standards. | draft |
+| [Story-to-capability decomposition method](story-to-capability-decomposition-method.md) | Providing the method and templates for turning user stories into capabilities. | draft |
 | [Team decision record keeping](team-decision-record-keeping.md) | Recording the Technical Team's collective decisions so members can find and revisit them, and carrying out the retention schedule and any legal hold on those records. | draft |
 | [Team risk reporting](team-risk-reporting.md) | Identifies the risks to the Technical Team's own work, commitments and budget and reports them to the Management Team. | draft |
 | [Team work planning](team-work-planning.md) | Planning the Technical Team's own work across its experiments, methods and tooling, including the method and tooling it supplies for a mandatory cross-team change in time for its fixed date. | draft |

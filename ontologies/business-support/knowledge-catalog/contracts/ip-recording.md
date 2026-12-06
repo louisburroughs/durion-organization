@@ -1,0 +1,103 @@
+---
+id: bss:catalog/contract/ip-recording
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: bss:capability/ip-recording
+graph_nodes: [bss:capability/ip-recording]
+sources: [bss:catalog/capability/ip-recording, bss:catalog/specification/ip-recording, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, pt:catalog/policy/reference-material-rights-not-assumed, bss:catalog/capability/licence-clearance-recording, mgmt:catalog/contract/ip-ownership-and-assignment-approval, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml]
+---
+
+# IP recording: capability contract
+
+Promises Durion, and Product portfolio management which owns Durion's intellectual property, that an asset that may be Durion IP is recorded with where it came from, reviewed afterwards by the IP recorder; and promises that recording never assigns intellectual property, decides who owns it, files a registration or treats third-party material as Durion's. It sits in Intellectual property support. It states no law.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| Notice of an asset that may be Durion IP | That a team has created or acquired software, content, a brand or another asset (in this journey, the ontology bundle of a product the team already runs) | In `pt:journey/existing-product-ontology-build`: the Product Team's Catalog stewardship & change control, Catalog steward. Open: no rule obliges the notice and no context-map row carries it (entry, open questions 2 and 5) | no | always |
+| The asset's origin | Where the asset came from: the team and the material it was built from (for a bundle, the product's existing code, architecture decisions, stories and business-rule documents) | The team that gave notice. Open: what an origin holds (entry, open question 6) | Open: yes if it names a person who created the asset (entry, open question 6) | always |
+| The IP clauses that decide ownership | The clauses of the contracts under which the asset was made or acquired | Contract support, Contract counsel (context map, section 1, "IP clauses") | no | when a contract decides who owns what |
+| The licence clearance record | The licence advice recorded for a third-party component in the asset | Intellectual property support (`bss:capability/licence-clearance-recording`) | no | when the origin includes a third-party component |
+| The licences of third-party reference material | Each source's licence, as recorded in the product's RAG manifest | The Product Team's Knowledge acquisition & practitioner research (`pt:catalog/policy/reference-material-rights-not-assumed`). Open: no row | no | when the origin includes third-party reference material |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The IP record entry | The asset, its origin, and which of the material in it is of third-party origin | Intellectual property support. Open: where Durion's IP record is kept (`mgmt.undecided.ip-record-holder`; entry, open question 1) | Open (entry, open question 6) |
+| The entries for review | The entries recorded since the last review | IP recorder | Open (entry, open question 6) |
+| The record kept for the IP owner | The recorded assets and their origin, for Product portfolio management (`bss:journey/ip-recording`, outcome) | Product portfolio management. Open: no context-map row carries it (entry, open question 5) | Open |
+
+## Preconditions
+
+1. Intellectual property support has learned of an asset that may be Durion IP (entry, "Starts when"; scenario "A new asset is recorded with its origin"). Open: by what route (entry, open question 2).
+2. The asset's origin is stated (graph description; scenario "A new asset is recorded with its origin").
+3. Where the origin includes third-party material: its licence, or the licence clearance record, is available (`pt:catalog/policy/reference-material-rights-not-assumed`; scenario "Third-party material in an origin is not recorded as Durion's").
+4. Before an entry is relied on as reviewed: the IP recorder has reviewed it (graph mode; scenario "A new asset is recorded with its origin").
+
+## Guarantees
+
+1. The asset and its origin are in Durion's IP record (scenarios "A new asset is recorded with its origin" and "A product's ontology bundle is recorded with the material it was built from").
+2. An entry stands when it is recorded and is reviewed afterwards by the IP recorder (scenario "A new asset is recorded with its origin").
+3. A product's ontology bundle is recorded as proprietary by default, subject to rights, licensing and explicit publication decisions (scenario "A product's ontology bundle is recorded with the material it was built from"; guidelines rule 15).
+4. Third-party material in an origin is shown as of third-party origin and never as Durion's intellectual property (scenario "Third-party material in an origin is not recorded as Durion's").
+5. Recording assigns nothing and decides no ownership: no intellectual property moves, and ownership is held in Product portfolio management (scenario "Recording an asset assigns nothing and decides no ownership"; Management policy, points 1, 3 and 4).
+6. Recording prepares and files no registration (scenario "Recording an asset files no registration").
+7. It gives no legal advice and promises nothing about whether an asset is protected or owned in law (graph mode reason; entry, "Rules it depends on"; no scenario).
+8. Whoever holds the record keeps it under the retention schedule and legal holds (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`; no scenario: no period is recorded).
+
+## Error behaviour
+
+Codes marked *new* are proposed in this run and are not in `errors.md` yet.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| The asset, or its origin, is not stated | `bss.not-ready.ip-asset-or-origin-not-stated` (*new*) | Nothing is recorded for it. *Proposed shape:* no scenario covers it | States the asset and where it came from, then asks again |
+| A notice of a new asset is to come from another team and no agreed message carries it | `bss.undecided.ip-asset-notice-route` (*new*) | Open | Stops and raises the open question (entry, open questions 2 and 5) |
+| The record is to be written or read and no source says where it is kept | `mgmt.undecided.ip-record-holder` | Open | Stops and raises the open question (entry, open question 1) |
+| Third-party material is to be recorded as Durion's intellectual property | `bss.declined.third-party-material-not-durion-ip` (*new*) | It is recorded as of third-party origin, not as Durion's (guarantee 4) | Records it as third-party; raises the rights question with the team that holds the material |
+| Recording is asked to assign intellectual property | `mgmt.not-permitted.ip-assignment-outside-management-team` | No intellectual property is assigned (guarantee 5) | Takes the need to `bss:capability/ip-assignment-preparation` |
+| Recording is asked to decide who owns an asset | `bss.not-permitted.ip-recording-decides-no-ownership` (*new*) | No ownership is decided here (guarantee 5) | Takes the question to Product portfolio management, where ownership is held |
+| The origin would name a person who created the asset | `bss.undecided.ip-asset-origin-names-a-person` (*new*) | Nothing that identifies a person is recorded on an assumption | Stops and raises the open question (entry, open question 6) |
+| The IP recorder's review finds an entry wrong | `bss.undecided.ip-record-entry-found-wrong` (*new*) | Open | Stops and raises the open question (entry, open question 7) |
+| The record is to be passed or reported to Product portfolio management and no agreed message carries it | `bss.undecided.ip-record-report-to-owner` (*new*) | Open | Stops and raises the open question (entry, open question 5) |
+| An entry is asked for that the record does not hold | `bss.not-found.ip-asset-not-in-record` (*new*) | Nothing is returned in its place. *Proposed shape* | Gives notice of the asset so it can be recorded |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team`: guarantee 5 and the two `not-permitted` errors.
+- `pt:catalog/policy/reference-material-rights-not-assumed`: precondition 3, guarantee 4 and `bss.declined.third-party-material-not-durion-ip`.
+- `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: guarantee 8.
+- Product ontology guidelines, rule 15 (Established, not a catalog entry): guarantee 3.
+- No external constraint is enforced: the law on ownership and protection of intellectual property (US federal, Delaware and the states involved; Canada) is not in the RAG.
+
+## Related capabilities
+
+Only edges to capabilities of `pt:journey/existing-product-ontology-build`.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `bss:capability/ip-recording` | precedes | `pt:capability/existing-knowledge-inventory` | Stage 4 before stage 5. Order only, and questioned: the inventory gathers the material that is the bundle's origin (entry, open question 3) |
+
+No edge is reported to `pt:capability/ontology-bundle-setup`, `pt:capability/responsibility-allocation` or `pt:capability/consensus-decision-making`: all are in stage 4 with this capability and no source gives their order. That the bundle must exist before it is recorded is the plain reading, but no source says so.
+
+## Links
+
+- Capability entry: [`../capabilities/ip-recording.md`](../capabilities/ip-recording.md)
+- Specification: [`../specifications/ip-recording.feature`](../specifications/ip-recording.feature)
+- Rules: [`../../../management/knowledge-catalog/policies/ip-assignment-reserved-to-the-management-team.md`](../../../management/knowledge-catalog/policies/ip-assignment-reserved-to-the-management-team.md); [`../../../product-team/knowledge-catalog/policies/reference-material-rights-not-assumed.md`](../../../product-team/knowledge-catalog/policies/reference-material-rights-not-assumed.md); [`../policies/retention-schedule-and-legal-holds-reach-everything.md`](../policies/retention-schedule-and-legal-holds-reach-everything.md); [guidelines, guide 3](../../../../guidelines/product-ontology/03-knowledge-authority.md)
+- Decisions: Management domain map, Decisions from review, "Who approves IP assignments and owns Durion's intellectual property?"
+- Cross-domain contracts it relies on: none. No context-map row carries anything between this capability and a Product Team or Product portfolio management; the row "IP clauses" is inside Legal.
+
+## Open questions
+
+1. Where Durion's IP record is kept (entry, open question 1); a cross-team conflict with the Management Team's capability.
+2. Whether a product's ontology bundle must be recorded, and by what route notice reaches Intellectual property support (entry, open questions 2 and 5).
+3. Recording at stage 4 before the inventory at stage 5 (entry, open question 3).
+4. What an origin holds, and whether it may name a person (entry, open question 6).
+5. What follows an entry the review finds wrong; how often entries are reviewed (entry, open question 7).
+6. Who may read the record, and how it reaches Product portfolio management (entry, open questions 5 and 8).

@@ -1088,6 +1088,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Context boundaries and integration patterns are design trade-offs people must weigh; AI proposes maps and checks them against the design rules."
+    sources: ["pt:catalog/capability/bounded-context-mapping", "pt:catalog/contract/bounded-context-mapping"]
   - id: pt:capability/shared-model-registration
     type: Capability
     label: "Shared model registration"
@@ -1098,6 +1099,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can prepare registry entries and find reusable models; a role holder approves what the team publishes or adopts as shared."
+    sources: ["pt:catalog/capability/shared-model-registration", "pt:catalog/contract/shared-model-registration"]
   - id: pt:capability/scope-change-modeling
     type: Capability
     label: "Scope change modeling"
@@ -1119,6 +1121,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "Recording versions and detecting changes is programmable; deciding how to respond to a withdrawn or faulty asset needs a role holder's approval."
+    sources: ["pt:catalog/capability/shared-asset-dependency-tracking", "pt:catalog/contract/shared-asset-dependency-tracking"]
   - id: pt:capability/model-decision-record
     type: Capability
     label: "Model decision record"
@@ -1129,6 +1132,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can write the record from modeling discussions; the people who decided must confirm it states their reasons correctly."
+    sources: ["pt:catalog/capability/model-decision-record", "pt:catalog/contract/model-decision-record"]
   - id: pt:capability/glossary-drafting
     type: Capability
     label: "Glossary drafting"
@@ -1139,6 +1143,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI drafts terms, definitions and synonyms from evidence well; each draft entry needs a person's review before it goes forward for approval."
+    sources: ["pt:catalog/capability/glossary-drafting", "pt:catalog/contract/glossary-drafting"]
   - id: pt:capability/actor-role-and-journey-modeling
     type: Capability
     label: "Actor, role and journey modeling"
@@ -1149,6 +1154,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft actors, roles and journeys and spot missing capabilities; a role holder confirms they match the real domain."
+    sources: ["pt:catalog/capability/actor-role-and-journey-modeling", "pt:catalog/contract/actor-role-and-journey-modeling"]
   - id: pt:capability/domain-agent-scoping
     type: Capability
     label: "Domain agent scoping"
@@ -1161,6 +1167,7 @@ nodes:
       mode_reason: "Agent scopes follow from the domain map and can be drafted or generated; a role holder approves each agent's contract and escalation limits."
 
   # Capabilities of Knowledge acquisition & practitioner research
+    sources: ["pt:catalog/capability/domain-agent-scoping", "pt:catalog/contract/domain-agent-scoping"]
   - id: pt:capability/rag-source-curation
     type: Capability
     label: "RAG source curation"
@@ -1182,6 +1189,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Practitioners give access and candour to people they trust; AI helps run, transcribe and analyse sessions but a person leads the relationship."
+    sources: ["pt:catalog/capability/practitioner-interviews-and-observation", "pt:catalog/contract/practitioner-interviews-and-observation"]
   - id: pt:capability/research-privacy-safeguards
     type: Capability
     label: "Research privacy safeguards"
@@ -1204,6 +1212,7 @@ nodes:
       mode: ai-autonomous
       provider: in-house
       mode_reason: "Packaging evidence with its provenance is routine preparation within set rules; the catalog's approval step is the human check on it."
+    sources: ["pt:catalog/capability/evidence-handoff", "pt:catalog/contract/evidence-handoff"]
   - id: pt:capability/existing-knowledge-inventory
     type: Capability
     label: "Existing knowledge inventory"
@@ -1216,6 +1225,7 @@ nodes:
       mode_reason: "AI can list and classify every artifact; a role holder must confirm each artifact's authority and currency, which the files alone do not show."
 
   # Capabilities of Catalog stewardship & change control
+    sources: ["pt:catalog/capability/existing-knowledge-inventory", "pt:catalog/contract/existing-knowledge-inventory"]
   - id: pt:capability/meaning-approval
     type: Capability
     label: "Meaning approval"
@@ -1226,6 +1236,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Approval of authoritative meaning is the accountable human decision; AI supports it with consistency checks and evidence summaries but cannot give it."
+    sources: ["pt:catalog/capability/meaning-approval", "pt:catalog/contract/meaning-approval"]
   - id: pt:capability/catalog-change-control
     type: Capability
     label: "Catalog change control"
@@ -1303,6 +1314,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Name, permanent prefix, licence, stewards and decision rights are one-time team decisions; AI and templates produce the bundle files around them."
+    sources: ["pt:catalog/capability/ontology-bundle-setup", "pt:catalog/contract/ontology-bundle-setup"]
   - id: pt:capability/rule-classification-and-state-modeling
     type: Capability
     label: "Rule classification and state modeling"
@@ -1313,6 +1325,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can classify rules and draft policies, invariants and state models; separating business meaning from technical choice needs a person's review of each draft."
+    sources: ["pt:catalog/capability/rule-classification-and-state-modeling", "pt:catalog/contract/rule-classification-and-state-modeling"]
   - id: pt:capability/knowledge-graph-authoring
     type: Capability
     label: "Knowledge graph authoring"
@@ -1324,6 +1337,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Concept nodes derive from the catalog by rule and AI drafts the typed edges; a role holder reviews graph changes before they are merged."
+    sources: ["pt:catalog/capability/knowledge-graph-authoring", "pt:catalog/contract/knowledge-graph-authoring"]
   - id: pt:capability/bundle-indexing-and-competency-testing
     type: Capability
     label: "Bundle indexing and competency testing"
@@ -1337,6 +1351,7 @@ nodes:
       mode_reason: "Index generation and checks run as code on every change; competency questions are AI-drafted and approved by a role holder."
 
   # Capabilities of Contracts & MCP tool catalog
+    sources: ["pt:catalog/capability/bundle-indexing-and-competency-testing", "pt:catalog/contract/bundle-indexing-and-competency-testing"]
   - id: pt:capability/contract-definition
     type: Capability
     label: "Contract definition"
@@ -1370,6 +1385,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can derive required permissions from the contracts; permissions control access, so a role holder approves every change."
+    sources: ["pt:catalog/capability/permissions-catalog-maintenance", "pt:catalog/contract/permissions-catalog-maintenance"]
   - id: pt:capability/mcp-catalog-generation
     type: Capability
     label: "MCP catalog generation"
@@ -1380,6 +1396,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "The catalog is generator output from contracts and permissions; the judgement sits in those inputs, not in generation."
+    sources: ["pt:catalog/capability/mcp-catalog-generation", "pt:catalog/contract/mcp-catalog-generation"]
   - id: pt:capability/agent-tool-exposure
     type: Capability
     label: "Agent tool exposure"
@@ -1390,6 +1407,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "What the product's AI agent may do is a risk and accountability decision for people; AI lists candidates and checks them against the standards."
+    sources: ["pt:catalog/capability/agent-tool-exposure", "pt:catalog/contract/agent-tool-exposure"]
   - id: pt:capability/capability-and-specification-writing
     type: Capability
     label: "Capability and specification writing"
@@ -1402,6 +1420,7 @@ nodes:
       mode_reason: "AI groups stories and writes traceability records and Gherkin specifications well; a role holder approves each specification's acceptance criteria."
 
   # Capabilities of Consensus decisions & escalation
+    sources: ["pt:catalog/capability/capability-and-specification-writing", "pt:catalog/contract/capability-and-specification-writing"]
   - id: pt:capability/consensus-decision-making
     type: Capability
     label: "Consensus decision-making"
@@ -10391,6 +10410,307 @@ nodes:
       status: draft
       glossary: pt:catalog/glossary
     sources: ["pt:catalog/glossary"]
+  - id: pt:policy/rules-classified-by-kind
+    type: Rule
+    label: "Every rule of the product is classified by its kind, and technical choices are kept apart from business meaning"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["pt:catalog/policy/rules-classified-by-kind"]
+  - id: pt:specification/bounded-context-mapping
+    type: Document
+    label: "Bounded context mapping (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/bounded-context-mapping"]
+  - id: pt:specification/existing-knowledge-inventory
+    type: Document
+    label: "Existing knowledge inventory (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/existing-knowledge-inventory"]
+  - id: pt:specification/model-decision-record
+    type: Document
+    label: "Model decision record (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/model-decision-record"]
+  - id: pt:specification/actor-role-and-journey-modeling
+    type: Document
+    label: "Actor, role and journey modeling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/actor-role-and-journey-modeling"]
+  - id: pt:specification/evidence-handoff
+    type: Document
+    label: "Evidence handoff (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/evidence-handoff"]
+  - id: pt:specification/glossary-drafting
+    type: Document
+    label: "Glossary drafting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/glossary-drafting"]
+  - id: pt:specification/ontology-bundle-setup
+    type: Document
+    label: "Ontology bundle setup (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/ontology-bundle-setup"]
+  - id: pt:specification/rule-classification-and-state-modeling
+    type: Document
+    label: "Rule classification and state modeling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/rule-classification-and-state-modeling"]
+  - id: pt:contract/bounded-context-mapping
+    type: Document
+    label: "Bounded context mapping: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/bounded-context-mapping"]
+  - id: pt:contract/evidence-handoff
+    type: Document
+    label: "Evidence handoff: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/evidence-handoff"]
+  - id: pt:contract/existing-knowledge-inventory
+    type: Document
+    label: "Existing knowledge inventory: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/existing-knowledge-inventory"]
+  - id: pt:contract/glossary-drafting
+    type: Document
+    label: "Glossary drafting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/glossary-drafting"]
+  - id: pt:contract/model-decision-record
+    type: Document
+    label: "Model decision record: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/model-decision-record"]
+  - id: pt:contract/rule-classification-and-state-modeling
+    type: Document
+    label: "Rule classification and state modeling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/rule-classification-and-state-modeling"]
+  - id: pt:specification/capability-and-specification-writing
+    type: Document
+    label: "Capability and specification writing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/capability-and-specification-writing"]
+  - id: pt:specification/knowledge-graph-authoring
+    type: Document
+    label: "Knowledge graph authoring (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/knowledge-graph-authoring"]
+  - id: pt:specification/mcp-catalog-generation
+    type: Document
+    label: "MCP catalog generation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/mcp-catalog-generation"]
+  - id: pt:specification/permissions-catalog-maintenance
+    type: Document
+    label: "Permissions catalog maintenance (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/permissions-catalog-maintenance"]
+  - id: pt:specification/shared-model-registration
+    type: Document
+    label: "Shared model registration (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/shared-model-registration"]
+  - id: pt:contract/actor-role-and-journey-modeling
+    type: Document
+    label: "Actor, role and journey modeling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/actor-role-and-journey-modeling"]
+  - id: pt:contract/capability-and-specification-writing
+    type: Document
+    label: "Capability and specification writing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/capability-and-specification-writing"]
+  - id: pt:contract/knowledge-graph-authoring
+    type: Document
+    label: "Knowledge graph authoring: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/knowledge-graph-authoring"]
+  - id: pt:contract/ontology-bundle-setup
+    type: Document
+    label: "Ontology bundle setup: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/ontology-bundle-setup"]
+  - id: pt:contract/shared-model-registration
+    type: Document
+    label: "Shared model registration: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/shared-model-registration"]
+  - id: pt:policy/domain-agents-propose-stewards-decide
+    type: Rule
+    label: "Domain agents propose; human stewards decide meaning"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["pt:catalog/policy/domain-agents-propose-stewards-decide"]
+  - id: pt:specification/agent-tool-exposure
+    type: Document
+    label: "Agent tool exposure (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/agent-tool-exposure"]
+  - id: pt:specification/domain-agent-scoping
+    type: Document
+    label: "Domain agent scoping (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/domain-agent-scoping"]
+  - id: pt:specification/meaning-approval
+    type: Document
+    label: "Meaning approval (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/meaning-approval"]
+  - id: pt:specification/practitioner-interviews-and-observation
+    type: Document
+    label: "Practitioner interviews and observation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/practitioner-interviews-and-observation"]
+  - id: pt:specification/shared-asset-dependency-tracking
+    type: Document
+    label: "Shared asset dependency tracking (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/shared-asset-dependency-tracking"]
+  - id: pt:contract/agent-tool-exposure
+    type: Document
+    label: "Agent tool exposure: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/agent-tool-exposure"]
+  - id: pt:contract/domain-agent-scoping
+    type: Document
+    label: "Domain agent scoping: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/domain-agent-scoping"]
+  - id: pt:contract/mcp-catalog-generation
+    type: Document
+    label: "MCP catalog generation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/mcp-catalog-generation"]
+  - id: pt:contract/meaning-approval
+    type: Document
+    label: "Meaning approval: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/meaning-approval"]
+  - id: pt:contract/permissions-catalog-maintenance
+    type: Document
+    label: "Permissions catalog maintenance: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/permissions-catalog-maintenance"]
+  - id: pt:specification/bundle-indexing-and-competency-testing
+    type: Document
+    label: "Bundle indexing and competency testing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/bundle-indexing-and-competency-testing"]
+  - id: pt:contract/bundle-indexing-and-competency-testing
+    type: Document
+    label: "Bundle indexing and competency testing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/bundle-indexing-and-competency-testing"]
+  - id: pt:contract/practitioner-interviews-and-observation
+    type: Document
+    label: "Practitioner interviews and observation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/practitioner-interviews-and-observation"]
+  - id: pt:contract/shared-asset-dependency-tracking
+    type: Document
+    label: "Shared asset dependency tracking: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/shared-asset-dependency-tracking"]
 
 edges:
   - from: pt:domain/product-development
@@ -27487,3 +27807,231 @@ edges:
     props:
       basis: "ontologies/technical/domain-models/journey-map.md, stage 6"
       note: "Both at stage 6 with no order given."
+  - from: pt:subdomain/catalog-stewardship-change-control
+    to: pt:policy/rules-classified-by-kind
+    type: governed_by
+  - from: pt:capability/rule-classification-and-state-modeling
+    to: pt:policy/rules-classified-by-kind
+    type: governed_by
+  - from: pt:capability/bounded-context-mapping
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/bounded-context-mapping
+    to: pt:specification/bounded-context-mapping
+    type: documented_by
+  - from: pt:capability/existing-knowledge-inventory
+    to: pt:policy/evidence-becomes-knowledge-only-through-the-catalog
+    type: governed_by
+  - from: pt:capability/existing-knowledge-inventory
+    to: pt:specification/existing-knowledge-inventory
+    type: documented_by
+  - from: pt:capability/model-decision-record
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/model-decision-record
+    to: pt:policy/evidence-becomes-knowledge-only-through-the-catalog
+    type: governed_by
+  - from: pt:capability/model-decision-record
+    to: pt:specification/model-decision-record
+    type: documented_by
+  - from: pt:subdomain/knowledge-acquisition-practitioner-research
+    to: tech:contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods
+    type: documented_by
+  - from: pt:subdomain/domain-modeling-context-mapping
+    to: tech:contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching
+    type: documented_by
+  - from: pt:subdomain/domain-modeling-context-mapping
+    to: tech:contract/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry
+    type: documented_by
+  - from: pt:capability/actor-role-and-journey-modeling
+    to: pt:specification/actor-role-and-journey-modeling
+    type: documented_by
+  - from: pt:capability/evidence-handoff
+    to: pt:policy/evidence-becomes-knowledge-only-through-the-catalog
+    type: governed_by
+  - from: pt:capability/evidence-handoff
+    to: pt:specification/evidence-handoff
+    type: documented_by
+  - from: pt:capability/glossary-drafting
+    to: pt:policy/evidence-becomes-knowledge-only-through-the-catalog
+    type: governed_by
+  - from: pt:capability/glossary-drafting
+    to: pt:specification/glossary-drafting
+    type: documented_by
+  - from: pt:capability/ontology-bundle-setup
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/ontology-bundle-setup
+    to: mgmt:policy/ip-assignment-reserved-to-the-management-team
+    type: governed_by
+  - from: pt:capability/ontology-bundle-setup
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: pt:capability/ontology-bundle-setup
+    to: pt:specification/ontology-bundle-setup
+    type: documented_by
+  - from: pt:capability/rule-classification-and-state-modeling
+    to: pt:policy/evidence-becomes-knowledge-only-through-the-catalog
+    type: governed_by
+  - from: pt:capability/rule-classification-and-state-modeling
+    to: pt:policy/catalog-updated-before-behavior-changes
+    type: governed_by
+  - from: pt:capability/rule-classification-and-state-modeling
+    to: pt:specification/rule-classification-and-state-modeling
+    type: documented_by
+  - from: pt:capability/bounded-context-mapping
+    to: pt:contract/bounded-context-mapping
+    type: documented_by
+  - from: pt:capability/evidence-handoff
+    to: pt:contract/evidence-handoff
+    type: documented_by
+  - from: pt:capability/existing-knowledge-inventory
+    to: pt:contract/existing-knowledge-inventory
+    type: documented_by
+  - from: pt:capability/glossary-drafting
+    to: pt:contract/glossary-drafting
+    type: documented_by
+  - from: pt:capability/model-decision-record
+    to: pt:contract/model-decision-record
+    type: documented_by
+  - from: pt:capability/rule-classification-and-state-modeling
+    to: pt:contract/rule-classification-and-state-modeling
+    type: documented_by
+  - from: pt:subdomain/contracts-mcp-tool-catalog
+    to: tech:contract/mcp-tool-generation-to-contracts-mcp-tool-catalog-mcp-generators
+    type: documented_by
+  - from: pt:subdomain/catalog-stewardship-change-control
+    to: tech:contract/specification-contract-methods-to-catalog-stewardship-change-control-specification-contract-templates
+    type: documented_by
+  - from: pt:capability/capability-and-specification-writing
+    to: pt:policy/evidence-becomes-knowledge-only-through-the-catalog
+    type: governed_by
+  - from: pt:capability/capability-and-specification-writing
+    to: pt:policy/catalog-updated-before-behavior-changes
+    type: governed_by
+  - from: pt:capability/capability-and-specification-writing
+    to: pt:specification/capability-and-specification-writing
+    type: documented_by
+  - from: pt:capability/knowledge-graph-authoring
+    to: pt:specification/knowledge-graph-authoring
+    type: documented_by
+  - from: pt:capability/mcp-catalog-generation
+    to: pt:specification/mcp-catalog-generation
+    type: documented_by
+  - from: pt:capability/permissions-catalog-maintenance
+    to: pt:policy/catalog-updated-before-behavior-changes
+    type: governed_by
+  - from: pt:capability/permissions-catalog-maintenance
+    to: bss:policy/access-follows-access-policy
+    type: governed_by
+  - from: pt:capability/permissions-catalog-maintenance
+    to: pt:specification/permissions-catalog-maintenance
+    type: documented_by
+  - from: pt:capability/shared-model-registration
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: pt:capability/shared-model-registration
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: pt:capability/shared-model-registration
+    to: pt:specification/shared-model-registration
+    type: documented_by
+  - from: pt:capability/actor-role-and-journey-modeling
+    to: pt:contract/actor-role-and-journey-modeling
+    type: documented_by
+  - from: pt:capability/capability-and-specification-writing
+    to: pt:contract/capability-and-specification-writing
+    type: documented_by
+  - from: pt:capability/knowledge-graph-authoring
+    to: pt:contract/knowledge-graph-authoring
+    type: documented_by
+  - from: pt:capability/ontology-bundle-setup
+    to: pt:contract/ontology-bundle-setup
+    type: documented_by
+  - from: pt:capability/shared-model-registration
+    to: pt:contract/shared-model-registration
+    type: documented_by
+  - from: pt:capability/domain-agent-scoping
+    to: pt:policy/domain-agents-propose-stewards-decide
+    type: governed_by
+  - from: pt:subdomain/domain-modeling-context-mapping
+    to: pt:policy/domain-agents-propose-stewards-decide
+    type: governed_by
+  - from: pt:subdomain/catalog-stewardship-change-control
+    to: pt:policy/domain-agents-propose-stewards-decide
+    type: governed_by
+  - from: pt:capability/agent-tool-exposure
+    to: pt:policy/team-owns-and-oversees-its-own-ai-agent
+    type: governed_by
+  - from: pt:capability/agent-tool-exposure
+    to: pt:specification/agent-tool-exposure
+    type: documented_by
+  - from: pt:capability/domain-agent-scoping
+    to: pt:policy/team-owns-and-oversees-its-own-ai-agent
+    type: governed_by
+  - from: pt:capability/domain-agent-scoping
+    to: pt:specification/domain-agent-scoping
+    type: documented_by
+  - from: pt:capability/meaning-approval
+    to: pt:policy/evidence-becomes-knowledge-only-through-the-catalog
+    type: governed_by
+  - from: pt:capability/meaning-approval
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/meaning-approval
+    to: pt:specification/meaning-approval
+    type: documented_by
+  - from: pt:capability/practitioner-interviews-and-observation
+    to: pt:policy/evidence-becomes-knowledge-only-through-the-catalog
+    type: governed_by
+  - from: pt:capability/practitioner-interviews-and-observation
+    to: tech:policy/practitioner-research-safeguards-consent-minimal-data-access-retention
+    type: governed_by
+  - from: pt:capability/practitioner-interviews-and-observation
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: pt:capability/practitioner-interviews-and-observation
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: pt:capability/practitioner-interviews-and-observation
+    to: pt:specification/practitioner-interviews-and-observation
+    type: documented_by
+  - from: pt:capability/shared-asset-dependency-tracking
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: pt:capability/shared-asset-dependency-tracking
+    to: pt:policy/team-records-the-components-its-product-ships
+    type: governed_by
+  - from: pt:capability/shared-asset-dependency-tracking
+    to: pt:specification/shared-asset-dependency-tracking
+    type: documented_by
+  - from: pt:capability/agent-tool-exposure
+    to: pt:contract/agent-tool-exposure
+    type: documented_by
+  - from: pt:capability/domain-agent-scoping
+    to: pt:contract/domain-agent-scoping
+    type: documented_by
+  - from: pt:capability/mcp-catalog-generation
+    to: pt:contract/mcp-catalog-generation
+    type: documented_by
+  - from: pt:capability/meaning-approval
+    to: pt:contract/meaning-approval
+    type: documented_by
+  - from: pt:capability/permissions-catalog-maintenance
+    to: pt:contract/permissions-catalog-maintenance
+    type: documented_by
+  - from: pt:capability/bundle-indexing-and-competency-testing
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: pt:capability/bundle-indexing-and-competency-testing
+    to: pt:specification/bundle-indexing-and-competency-testing
+    type: documented_by
+  - from: pt:capability/bundle-indexing-and-competency-testing
+    to: pt:contract/bundle-indexing-and-competency-testing
+    type: documented_by
+  - from: pt:capability/practitioner-interviews-and-observation
+    to: pt:contract/practitioner-interviews-and-observation
+    type: documented_by
+  - from: pt:capability/shared-asset-dependency-tracking
+    to: pt:contract/shared-asset-dependency-tracking
+    type: documented_by

@@ -1,0 +1,102 @@
+---
+id: tech:catalog/contract/openapi-specification-generation
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/openapi-specification-generation
+graph_nodes: [tech:capability/openapi-specification-generation]
+sources:
+  - tech:catalog/capability/openapi-specification-generation
+  - tech:catalog/specification/openapi-specification-generation
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - pt:catalog/contract/api-documentation
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - guidelines/product-ontology/05-contracts-and-tools.md
+---
+
+# OpenAPI specification generation: capability contract
+
+Promises MCP tool generation a release of the OpenAPI generation tooling that says what the generated document holds, and promises every Product Team that runs the tooling on its own API source an `OpenAPI.yaml` generated only from that source, the same each time on the same source, with the Technical Team running nothing in the team's pipeline and approving or blocking nothing. Written for `pt:journey/existing-product-ontology-build`, stage 19. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The API documentation standards | How product APIs are documented; binding only once approved | Technical standards (row "API documentation standards"); approval in the Management Team's Standards subdomain | no | for a release |
+| The OpenAPI specification | The published specification the generated document follows | Specification bodies, through the anti-corruption layer (external-party row "OpenAPI specification") | no | for a release. Open: which version (entry, open question 5) |
+| The MCP generators' requirements on the document | What the generators need from `OpenAPI.yaml` | MCP tool generation (graph: MCP generator maintainer contributes) | no | for a release. Open: not recorded (entry, open question 6) |
+| A tools-development sandbox | An isolated, non-production sandbox to develop and test the tooling | Tools-development sandboxes (`tech:catalog/policy/tools-development-sandboxes-are-non-production`) | no | for a release |
+| The product's API source | The operations the product exposes, as implemented, with their documentation annotations | The Product Team running the generation (Product engineering; Product engineer); it stays with the team | no | when a team runs it |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| A release of the OpenAPI generation tooling | The tooling, with what it generates from and what the generated document holds | MCP tool generation (row "OpenAPI.yaml, permissions.yaml"; cross-domain contract). To Product Teams: open, no row (entry, open question 1) | no |
+| The OpenAPI document | The product's `OpenAPI.yaml`, generated from its API source | The Product Team running it (Contract and tool curator, Product engineer); it stays with the team and feeds its API documentation and MCP catalog generation | no |
+
+## Preconditions
+
+1. For a release: the tooling has been developed and tested in a tools-development sandbox (scenario "The generation tooling is released only after it is tested in a tools-development sandbox"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`).
+2. For a team's run: the team has taken a release into its own pipeline (scenario "A Product Team generates its OpenAPI document in its own pipeline"). Open: by which row (entry, open question 1).
+3. For a team's run: the product's API source, with its documentation annotations, is given (same scenario; guide 5, "Document at the point of implementation", *Established*).
+
+## Guarantees
+
+1. A release says what it generates from and what the OpenAPI document holds, and is available to MCP tool generation as the description of its input (scenario "The generation tooling is released only after it is tested in a tools-development sandbox"; Technical context map, row "OpenAPI.yaml, permissions.yaml").
+2. When a team runs the tooling, the team has its product's OpenAPI document; the Technical Team runs no pipeline and nothing in production (scenario "A Product Team generates its OpenAPI document in its own pipeline"; Technical domain map, scope decisions; guide 5).
+3. The document describes only what the API source and its annotations declare, from the same implementation metadata as the human-readable description; nothing in the team's API source or contracts is changed (scenario "Generation adds nothing the API source does not declare"; guide 5, "Generate the human and machine interfaces", *Established*).
+4. The same release gives the same document on an unchanged API source (scenario "The same API source gives the same OpenAPI document"). Rests on the graph's candidate mode.
+5. The Technical Team approves or blocks nothing in a team's documentation or release, and the team stays accountable for its API documentation (scenario "The Technical Team does not run generation for a team or approve its documentation"; Technical context map, design principle 2).
+
+Not promised, because nothing recorded supports it: that generation stops on incomplete documentation (entry, open question 3); that the document is tied to a catalog version (entry, open question 7); generation for another technology (entry, open question 4).
+
+## Error behaviour
+
+All codes are new and reported in the run's notes.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| The tooling is asked for, or relied on, before a release has been made available | `tech.not-ready.openapi-generation-tooling-not-released` | Nothing changes | Waits for, or asks the API contract steward for, a release |
+| A release is to be made and no tools-development sandbox is ready to test it | `tech.not-ready.api-tooling-sandbox-not-available` | Nothing is released or tested elsewhere | Asks the Sandbox steward for a sandbox |
+| A team runs the generation and no API source is given | `tech.not-found.api-source-not-found` | No document is generated | States which API source is meant |
+| An operation's documentation is incomplete and it is to be decided whether generation stops | `tech.undecided.generation-on-incomplete-documentation` | A document is not given as complete; nothing is rejected on an unratified rule | Stops and raises the open question (entry, open question 3) |
+| Generation is asked for a technology the tooling does not cover | `tech.undecided.generation-for-other-technologies` | Nothing is generated or validated on an assumption | Stops and raises the open question (entry, open question 4) |
+| The tooling is to reach a Product Team and no context-map row carries it | `tech.undecided.api-contract-tooling-route-to-teams` | It stays available to MCP tool generation; nothing crosses on an assumed row | Stops and raises the open question (entry, open question 1) |
+| The Technical Team is asked to run a team's generation or pipeline, edit a team's API source or documentation, approve or block a release, or require a team to adopt the tooling | `tech.declined.outside-api-contract-tooling` | Nothing of it is done (guarantees 2 and 5) | The team runs its own pipeline and decides its own documentation and release |
+
+## Rules enforced
+
+- `tech:catalog/policy/tools-development-sandboxes-are-non-production`: precondition 1, guarantee 2 and `tech.not-ready.api-tooling-sandbox-not-available`.
+- Guide 5, "Generate the human and machine interfaces" (*Established*): guarantee 3. No catalog entry restates it.
+
+## Related capabilities
+
+Edges within `pt:journey/existing-product-ontology-build` only. Report only; proposed.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `tech:capability/openapi-specification-generation` | parallel_with | `pt:capability/api-documentation` | Both in stage 19; the team's API documentation uses the documentation tooling (`pt:catalog/contract/api-documentation`, input "The documentation tooling") |
+| `tech:capability/openapi-specification-generation` | parallel_with | `tech:capability/permissions-file-tooling` | Both in stage 19 and together in four journeys; the permissions file is kept alongside the OpenAPI document |
+| `tech:capability/openapi-specification-generation` | precedes | `pt:capability/mcp-catalog-generation` | Journey order (stage 19, then stage 20); `OpenAPI.yaml` is an input for generating the tool catalog (guide 5). Not `requires`: a team may produce the document another way (guide 5, *Proposed*) |
+
+## Links
+
+- Capability entry: [`../capabilities/openapi-specification-generation.md`](../capabilities/openapi-specification-generation.md)
+- Specification: [`../specifications/openapi-specification-generation.feature`](../specifications/openapi-specification-generation.feature)
+- Rules: [`tools-development-sandboxes-are-non-production`](../policies/tools-development-sandboxes-are-non-production.md); guide 5 (`guidelines/product-ontology/05-contracts-and-tools.md`)
+- Decisions: Technical domain map, purpose; Delivery Practices & Tooling; scope decisions "DevOps, CI/CD & reliability" and "Production operations"; Decisions from review, "Who approves technical standards?"
+- Cross-domain contracts it relies on: [`api-documentation-contract-tooling-to-mcp-tool-generation-openapi-yaml-permissions-yaml`](api-documentation-contract-tooling-to-mcp-tool-generation-openapi-yaml-permissions-yaml.md) (written in this run). To Product Teams: none (entry, open question 1).
+
+## Open questions
+
+1. The route to Product Teams (entry, open question 1).
+2. Who configures the tooling in a team's pipeline (entry, open question 2).
+3. Incomplete documentation (entry, open question 3), and the line with Documentation and permissions checks.
+4. Other technologies, the OpenAPI version and the MCP generators' requirements (entry, open questions 4 to 6).
+5. Guarantee 4 rests on the graph's candidate mode.

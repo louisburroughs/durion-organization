@@ -18,8 +18,8 @@ contract: "pt:catalog/contract/accessibility-design"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product design workspace."
 
 operations:
   - id: "pt:operation/accessibility-design/check-design-accessibility"

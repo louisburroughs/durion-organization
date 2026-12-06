@@ -51,6 +51,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Identity lifecycle management](identity-lifecycle-management.feature) | 5 scenarios. | draft |
 | [Individual management coaching](individual-management-coaching.feature) | 5 scenarios. | draft |
 | [IP assignment preparation](ip-assignment-preparation.feature) | 5 scenarios. | draft |
+| [IP recording](ip-recording.feature) | 5 scenarios. | draft |
 | [Legal awareness training](legal-awareness-training.feature) | 5 scenarios. | draft |
 | [Legal constraint explanation](legal-constraint-explanation.feature) | 5 scenarios. | draft |
 | [Legal hold handling](legal-hold-handling.feature) | 5 scenarios. | draft |

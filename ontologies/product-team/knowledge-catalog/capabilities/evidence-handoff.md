@@ -1,0 +1,95 @@
+---
+id: pt:catalog/capability/evidence-handoff
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/evidence-handoff]
+sources:
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/technical/knowledge-graph/graph.yaml
+  - pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog
+  - pt:catalog/capability/rag-source-curation
+  - pt:catalog/capability/research-privacy-safeguards
+  - guidelines/product-ontology/04-practitioner-research.md
+  - guidelines/product-ontology/06-quality.md
+  - guidelines/product-ontology/README.md
+  - mgmt:rag/organizational-operating-model
+---
+
+# Evidence handoff
+
+The team can prepare gathered evidence, with its provenance, for the catalog to consider as approved knowledge (graph description, meaning unchanged).
+
+## Where it sits
+
+Knowledge acquisition & practitioner research subdomain, Product Ontology domain, Product Team (Product Team domain map). (A subdomain says where the responsibility lives; it does not act.) The evidence goes to Catalog stewardship & change control (graph relation "destination of evidence for approval"; context-map row "Knowledge acquisition & practitioner research | Catalog stewardship & change control | evidence | Evidence becomes approved knowledge only through the catalog"). Both subdomains are in the Product Ontology domain, which shares one model (shared kernel).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Practitioner researcher (`pt:role/practitioner-researcher`).
+- Contributing: Catalog steward (`pt:role/catalog-steward`), "intake of evidence and its provenance for the team's approval".
+- In `pt:journey/existing-product-ontology-build`, stage 14, the Domain modeler is also named.
+
+## How it is done
+
+Candidate. Mode: AI-autonomous. Provider: in-house. Reason given in the graph: "Packaging evidence with its provenance is routine preparation within set rules; the catalog's approval step is the human check on it." The Catalog steward reviews each handoff after it is made; the review is of the package and its provenance, not of the meaning, which only the catalog's approval decides.
+
+## Starts when
+
+- `pt:journey/existing-product-ontology-build`, stage 14 ("Gathering of evidence for unsupported rules"): evidence has been gathered, through RAG source curation or practitioner interviews and observation, for a rule found without support.
+- `pt:journey/practitioner-research-round`, stage 6 ("Preparation of evidence with provenance"), after interviews and observation (stage 5).
+- `pt:journey/meaning-approval`, stage 1 ("Receipt of the proposal"), where practitioner evidence proposes a new term or rule (journey trigger).
+
+## Ends when
+
+The gathered evidence, each piece with its provenance, is handed to Catalog stewardship & change control for the catalog to consider, and stays evidence until the catalog approves the meaning it supports (journey outcome of `pt:journey/practitioner-research-round`: "Evidence with provenance is handed to the catalog").
+
+## Exceptions
+
+Settled by a catalog rule, the graph or the guidelines:
+
+- Handing evidence over approves no meaning and makes no rule: evidence becomes approved knowledge only through the catalog ([policy](../policies/evidence-becomes-knowledge-only-through-the-catalog.md); guidelines rule 2, *Established*).
+- Evidence without its provenance is not handed over (graph description: "with its provenance"; guide 6, Provenance, "where the knowledge came from (RAG source, interview, decision)").
+- What is handed over is the evidence drawn from the research, not the research records themselves (Product Team glossary, "Research records": "distinct from the evidence with provenance drawn from them").
+
+Not settled (open questions):
+
+- Whether the provenance of practitioner evidence names the practitioner. Guide 4 (*Established* part) says interview findings are recorded as "attributed evidence"; its safeguards (*Proposed*) keep personal details out of the catalog and the graph.
+- What happens to evidence already handed over when its source is later withdrawn.
+
+## Rules it depends on
+
+- [Evidence becomes approved knowledge only through the catalog](../policies/evidence-becomes-knowledge-only-through-the-catalog.md) (Product Team, draft).
+- Guidelines rule 5 (*Established*): domain agents propose; human stewards decide meaning. Rule 11 (*Proposed*): recorded provenance. Rule 13 (*Proposed*): practitioner research safeguards.
+- [Research privacy safeguards](research-privacy-safeguards.md) (capability, draft) for the research records the evidence is drawn from.
+
+## Used by
+
+| Journey | Stage |
+| --- | --- |
+| `pt:journey/existing-product-ontology-build` | 14, Gathering of evidence for unsupported rules (with RAG source curation, Practitioner interviews and observation, Research privacy safeguards) |
+| `pt:journey/initial-ontology-establishment` | 14, Approval of first meaning (with Meaning approval, Catalog version history); read for its general behaviour only |
+| `pt:journey/practitioner-research-round` | 6, Preparation of evidence with provenance (with RAG source curation); read for its general behaviour only |
+| `pt:journey/meaning-approval` | 1, Receipt of the proposal (with Rule proposal for stewards, Technical Team); read for its general behaviour only |
+| `tech:journey/practitioner-research-method-release` | 6; not examined |
+
+## Specification
+
+[`../specifications/evidence-handoff.feature`](../specifications/evidence-handoff.feature)
+
+## Contract
+
+[`../contracts/evidence-handoff.md`](../contracts/evidence-handoff.md) (draft)
+
+## Open questions
+
+1. Whether the provenance of practitioner evidence may identify the practitioner, given guide 4's "attributed evidence" and its proposed safeguard that personal details stay out of the catalog and the graph. No rule or law in the RAG settles it; the US state privacy law that applies depends on where practitioners are (gap in `pt:journey/practitioner-research-round`, stage 3).
+2. What happens to evidence already handed over, and to the entries resting on it, when its RAG source is withdrawn (gap in the journey *Bringing a reference source into the RAG and keeping it current*, stage 6).
+3. What the Catalog steward's review after the handoff decides beyond intake, and what follows when it finds a package incomplete: no source says.
+4. Who approves the meaning the evidence supports, the Catalog steward alone or the team by consensus (gap in `pt:journey/meaning-approval`, stage 4); this capability only hands the evidence over.
+5. In `pt:journey/initial-ontology-establishment` the capability sits at the meaning-approval stage (14), while in the existing-product journey it sits at the evidence stage (14) before team agreement (15); whether the handoff happens before or after the team's agreement of the model is not stated.

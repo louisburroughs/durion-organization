@@ -1,0 +1,235 @@
+# Tool design for the capability "Capability and specification writing" (Product Team). Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/capability-and-specification-writing, to the
+# template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# The mode is AI-led and human-approved: AI may group stories and draft
+# traceability records and Gherkin; nothing goes forward until the Contract and
+# tool curator approves it. Approved acceptance criteria are still not approved
+# meaning: that is Catalog stewardship & change control's.
+
+id: "pt:tools/operations/capability-and-specification-writing"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/capability-and-specification-writing"
+contract: "pt:catalog/contract/capability-and-specification-writing"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/capability-and-specification-writing/propose-capability-record"
+    purpose: "Group the product's stories into a capability and draft its traceability record."
+    kind: command
+    when_to_use: >-
+      Use it when stories, or candidate capabilities where stories are thin, are to be organized into
+      capabilities placed in the domain model.
+    when_not_to_use: >-
+      Not for a capability the Domain modeler has not placed in a subdomain. It makes no rule and approves
+      no meaning.
+    inputs:
+      - fact: "The product's user stories"
+        from: "pt:role/product-engineer"
+        personal_data: false
+        required: open
+        note: "No context-map row carries them from Product engineering (contract open question 1)."
+      - fact: "Candidate capabilities"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: conditional
+        note: "When stories are thin."
+      - fact: "The placement"
+        from: "pt:role/domain-modeler"
+        personal_data: false
+        required: always
+      - fact: "Actors, roles and journeys"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The capability's traceability record"
+        to: "pt:role/contract-and-tool-curator"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 6]
+    errors:
+      - "pt.not-ready.capability-not-placed-in-subdomain"
+      - "pt.undecided.stories-and-specifications-link"
+    permission: "pt:permission/capability-and-specification-writing/propose-capability-record"
+    callers:
+      roles:
+        - "pt:role/contract-and-tool-curator"
+        - "pt:role/domain-modeler"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/contract-and-tool-curator"
+      moment: before_effect
+      what_is_approved: "That the capability and its traceability record stand as a draft for approval as meaning."
+    open: true
+    open_note: "How stories arrive from Product engineering is open (contract open question 1)."
+
+  - id: "pt:operation/capability-and-specification-writing/propose-specification"
+    purpose: "Draft a capability's specification: acceptance criteria in Gherkin, each scenario a business outcome, with the rules it depends on named."
+    kind: command
+    when_to_use: >-
+      Use it once a capability has a traceability record, to write or change its acceptance criteria.
+    when_not_to_use: >-
+      It writes no scenario for behaviour no one has decided, and no click path. It makes no rule: a rule a
+      scenario depends on is passed to rule classification.
+    inputs:
+      - fact: "The capability's traceability record"
+        from: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+        required: always
+      - fact: "The product's user stories"
+        from: "pt:role/product-engineer"
+        personal_data: false
+        required: open
+        note: "No context-map row carries them (contract open question 1)."
+    outputs:
+      - fact: "The specification"
+        to: "pt:role/contract-and-tool-curator"
+        personal_data: false
+      - fact: "Rules and terms found"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [3, 5, 6]
+    errors:
+      - "pt.not-found.capability-record-not-found"
+      - "pt.not-permitted.specification-writing-makes-no-rule"
+    permission: "pt:permission/capability-and-specification-writing/propose-specification"
+    callers:
+      roles:
+        - "pt:role/contract-and-tool-curator"
+        - "pt:role/product-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/contract-and-tool-curator"
+      moment: before_effect
+      what_is_approved: "The specification's acceptance criteria, through approve-acceptance-criteria."
+    open: true
+    open_note: "What a specification records for an existing story whose behaviour is undecided is open (contract open question 5)."
+
+  - id: "pt:operation/capability-and-specification-writing/approve-acceptance-criteria"
+    purpose: "Approve a specification's acceptance criteria, so it is prepared for Catalog stewardship & change control to approve as meaning."
+    kind: command
+    when_to_use: >-
+      Use it when the Contract and tool curator accepts that each scenario states a business outcome the
+      capability must deliver.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not approve meaning into the catalog; the specification is not
+      approved knowledge until Catalog stewardship & change control approves it.
+    inputs:
+      - fact: "The specification"
+        from: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The specification"
+        to: "pt:role/catalog-steward"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [3, 4, 6]
+    errors:
+      - "pt.not-ready.acceptance-criteria-not-approved"
+      - "pt.not-ready.specification-meaning-not-approved"
+    permission: "pt:permission/capability-and-specification-writing/approve-acceptance-criteria"
+    callers:
+      roles:
+        - "pt:role/contract-and-tool-curator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/contract-and-tool-curator"
+      moment: before_effect
+      what_is_approved: "That the acceptance criteria stand and the specification goes forward for approval as meaning."
+    open: true
+    open_note: "Whether this approval and the Catalog steward's preparation are one check or two, and who approves meaning, are open (contract open questions 3 and 4)."
+
+  - id: "pt:operation/capability-and-specification-writing/decline-acceptance-criteria"
+    purpose: "Decline a specification's acceptance criteria; it stays a draft."
+    kind: command
+    when_to_use: >-
+      Use it when a scenario states a click path, a rule no one has decided, or an outcome the capability
+      does not deliver.
+    when_not_to_use: >-
+      Never called by an AI agent. It removes no capability.
+    inputs:
+      - fact: "The specification"
+        from: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That the acceptance criteria are declined"
+        to: "pt:role/contract-and-tool-curator"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [3, 6]
+    errors:
+      - "pt.declined.acceptance-criteria-not-accepted"
+    permission: "pt:permission/capability-and-specification-writing/decline-acceptance-criteria"
+    callers:
+      roles:
+        - "pt:role/contract-and-tool-curator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/contract-and-tool-curator"
+      moment: before_effect
+      what_is_approved: "That the specification does not go forward as it stands."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/capability-and-specification-writing/read-capability-record"
+    purpose: "Read a capability's traceability record and specification, and whether its acceptance criteria are approved."
+    kind: query
+    when_to_use: >-
+      Use it to see what a capability is, who is involved, which rules it depends on and how its outcomes
+      are tested.
+    when_not_to_use: >-
+      A record or specification read here is not approved meaning unless the catalog has approved it.
+    inputs:
+      - fact: "Which capability is asked about"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The capability's traceability record"
+        to: "open"
+        personal_data: false
+      - fact: "The specification"
+        to: "open"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2, 4]
+    errors:
+      - "pt.not-found.capability-record-not-found"
+    permission: "pt:permission/capability-and-specification-writing/read-capability-record"
+    callers:
+      roles:
+        - "pt:role/contract-and-tool-curator"
+        - "pt:role/domain-modeler"
+        - "pt:role/product-engineer"
+        - "pt:role/catalog-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event: no context-map row carries stories in from, or specifications out to, Product engineering (contract open question 1); the row to Catalog stewardship is inside the Product Ontology domain."
+  - "Where Gherkin files sit for a product (one file per capability, or under specifications/<slug>/) is not decided (entry open question 6)."

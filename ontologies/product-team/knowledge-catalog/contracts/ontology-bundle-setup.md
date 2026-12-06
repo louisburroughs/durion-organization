@@ -1,0 +1,110 @@
+---
+id: pt:catalog/contract/ontology-bundle-setup
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/ontology-bundle-setup
+graph_nodes: [pt:capability/ontology-bundle-setup]
+sources:
+  - pt:catalog/capability/ontology-bundle-setup
+  - pt:catalog/specification/ontology-bundle-setup
+  - pt:catalog/invariant/consensus-not-voting
+  - mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team
+  - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - guidelines/product-ontology/03-knowledge-authority.md
+  - guidelines/product-ontology/08-how-to-build.md
+---
+
+# Ontology bundle setup: capability contract
+
+Promises the team, and the roles that build on the bundle, that the product's ontology bundle records only what the team has decided by consensus as its name, prefix and decision rights, keeps its prefix permanently, treats the curated catalog as proprietary by default, and assigns no intellectual property. It sits in **Catalog stewardship & change control** (Product Team, Product Ontology). Written for `pt:journey/existing-product-ontology-build`, stage 4. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The team's decision on the bundle | The ontology's name, its prefix and the team's decision rights for substantive changes, as agreed by consensus | Consensus decisions & escalation (Consensus decision-making). Open: no context-map row carries it into Product Ontology (open question 4); the content of the decision rights is undecided (open question 1) | no | always |
+| The stewardship allocation | Which domain's stewardship has been allocated as a responsibility | Responsibilities & TMLUs (Responsibility allocation). Open: no row carries it (open question 4); whether a steward is recorded as a role or a named member (open question 2) | open | always |
+| The domain list | The product's domains, which the stewardship follows | Domain modeler (`pt:role/domain-modeler`), Domain modeling & context mapping | no | always |
+| The layout and identifier conventions | The bundle layout, identifier and front-matter conventions | Ontology engineering methods (Technical Team). Open: which row carries them (open question 5) | no | open |
+| An explicit publication decision | A decision to publish or license some of the curated catalog | Open: where it is made is not recorded | no | when one is made |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The ontology bundle | The bundle with its name, prefix, root index and routing description, licence, record of stewards and decision rights, and the status of each layer | Catalog stewardship & change control; read by the team's members and domain agents | open (the record of stewards; open question 2) |
+| The prefix | The bundle's permanent prefix | Contract and tool curator (`pt:role/contract-and-tool-curator`), Contracts & MCP tool catalog, for contracts, tools and graph ids (inside one domain) | no |
+| The status of each layer | Which layers are empty, drafted or in use | Catalog stewardship & change control | no |
+
+## Preconditions
+
+1. The team has decided by consensus the ontology's name, its prefix and its decision rights (`pt:capability/consensus-decision-making`; `pt:catalog/invariant/consensus-not-voting`; scenarios "The bundle is set up on the team's own decisions" and "Nothing the team has not decided is recorded as the bundle's name, prefix or decision rights").
+2. The stewardship of each domain has been allocated as a responsibility (`pt:capability/responsibility-allocation`; graph relation to Responsibilities & TMLUs; scenario "The bundle is set up on the team's own decisions").
+
+## Guarantees
+
+1. The bundle records its name, prefix, root index with a routing description, licence, each domain's steward, the team's decision rights and the status of each layer (scenario "The bundle is set up on the team's own decisions").
+2. No name, prefix or decision right is recorded that the team has not decided by consensus; a vote or a tie-breaker sets none (scenario "Nothing the team has not decided is recorded as the bundle's name, prefix or decision rights").
+3. Once set, the prefix is not changed, and the bundle's ids keep it (scenario "The prefix is permanent").
+4. Unless an explicit publication decision says otherwise, the licence treats the curated catalog as Durion's proprietary intellectual capital (scenario "The curated catalog is proprietary by default and the licence assigns no intellectual property"; guide 3, *Established*).
+5. Setting up the bundle assigns no intellectual property and licenses nothing to others (same scenario; `mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team`, points 4 and 5).
+6. No AI agent makes the team's decisions: AI and templates produce the bundle files around them (graph mode and mode reason; candidate). No scenario.
+
+## Error behaviour
+
+Codes marked *new* are reported in the run's notes for the team's `errors.md`; the others exist there.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| The bundle is looked for and none is set up for the product | `pt.not-found.ontology-bundle-not-found` (*new*) | Nothing is returned as the bundle | Check which product is meant, or set the bundle up |
+| The name, prefix or decision rights are to be recorded and the team has not agreed them | `pt.not-ready.bundle-decisions-not-agreed` (*new*) | Nothing is recorded for them (guarantee 2) | Put them to the team for its consensus decision |
+| A vote or tie-breaker is offered as the team's decision | `pt.declined.vote-or-tie-breaker` | Nothing is recorded by it (guarantee 2) | Return to seeking consensus |
+| A domain has no steward allocated | `pt.not-ready.domain-stewards-not-allocated` (*new*) | The bundle is not recorded as set up (guarantee 1) | Allocate the stewardship in Responsibility allocation |
+| A change of the prefix is asked for | `pt.not-permitted.ontology-prefix-change` (*new*) | The prefix stays (guarantee 3) | Keep the prefix; rename labels, never ids |
+| The licence is to assign intellectual property or license it to others | `pt.not-permitted.matter-reserved-outside-team` | Nothing is assigned or licensed (guarantee 5) | Take it to Business Support's Intellectual property support, which prepares assignments for the Management Team |
+| The decision rights are to say whether a steward approves meaning alone or the team decides by consensus | `pt.undecided.approver-of-meaning-not-defined` | Nothing is assumed about who approves | Stop and raise the open question (open question 1) |
+| Licence advice or the recording of the ontology as an IP asset is to be sought and no route is recorded | `pt.undecided.bundle-licence-advice` (*new*) | The licence stays proprietary by default (guarantee 4) | Stop and raise the open question (open question 3) |
+
+## Rules enforced
+
+- `pt:catalog/invariant/consensus-not-voting`: precondition 1, guarantee 2 and the error `pt.declined.vote-or-tie-breaker`.
+- `mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team`: guarantee 5.
+- `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`: the layout conventions are an input the team adopts; no guarantee rests on them.
+
+Recorded statements the contract shows, without adding a rule: guidelines rule 15 and guide 3, Intellectual capital (*Established*), guarantee 4; graph description ("permanent prefix") and guide 1 (*Proposed*), guarantee 3.
+
+## Related capabilities
+
+Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in a graph.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/ontology-bundle-setup` | requires | `pt:capability/consensus-decision-making` | Precondition 1: the name, prefix and decision rights are the team's consensus decision (graph relation; stage 4) |
+| `pt:capability/ontology-bundle-setup` | requires | `pt:capability/responsibility-allocation` | Precondition 2: the bundle records the stewardship allocated there (graph relation; stage 4) |
+| `pt:capability/ontology-bundle-setup` | parallel_with | `bss:capability/ip-recording` | Both at stage 4 with no order given; no row links them (open question 3) |
+| `tech:capability/knowledge-graph-and-catalog-method` | precedes | `pt:capability/ontology-bundle-setup` | Stage 3 before stage 4. Order only: whether the conventions are a condition is open (open question 5) |
+| `pt:capability/ontology-bundle-setup` | precedes | `pt:capability/existing-knowledge-inventory` | Stage 4 before stage 5. Order only |
+
+## Links
+
+- Capability entry: [`../capabilities/ontology-bundle-setup.md`](../capabilities/ontology-bundle-setup.md)
+- Specification: [`../specifications/ontology-bundle-setup.feature`](../specifications/ontology-bundle-setup.feature)
+- Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md); [`ip-assignment-reserved-to-the-management-team`](../../../management/knowledge-catalog/policies/ip-assignment-reserved-to-the-management-team.md); [`product-teams-stay-accountable-for-their-ontologies`](../../../technical/knowledge-catalog/policies/product-teams-stay-accountable-for-their-ontologies.md)
+- Decisions: none recorded.
+- Cross-domain contracts it relies on: none exists. No row carries the team's decision, the stewardship allocation, the layout conventions or licence advice to this subdomain.
+
+## Open questions
+
+1. Whether a domain steward approves meaning alone or the team decides by consensus (journey gap, stage 4). Until it is answered, the decision rights cannot be recorded complete.
+2. Whether a steward is recorded as a role or a named member (guide 8, step 2, *Proposed*, names a person); the second would be personal data in the bundle.
+3. No context-map row links this subdomain with Business Support's Intellectual property support; whether licence advice is sought and what is recorded as an IP asset are not recorded.
+4. No row carries the consensus decision or the stewardship allocation from the team's Management domain into Product Ontology.
+5. Which Technical Team row carries the bundle layout, identifier and front-matter conventions.
+6. Whether a prefix must be unique across products, and where prefixes are listed.
+7. Where an explicit publication decision for part of the catalog is made.

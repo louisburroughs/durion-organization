@@ -1,0 +1,48 @@
+# id: tech:catalog/specification/openapi-specification-generation
+# status: draft
+# steward: TBD
+# capability: tech:capability/openapi-specification-generation
+# sources: ontologies/technical/domain-models/domain-map.md (Delivery Practices & Tooling; purpose; scope decisions),
+#          ontologies/technical/domain-models/context-map.md ("OpenAPI.yaml, permissions.yaml"; "API documentation
+#          standards"; external party "Specification bodies OpenAPI · MCP · OKF"), ontologies/technical/domain-models/journey-map.md
+#          (Setting up OpenAPI generation for a product, stages 2 and 3), ontologies/product-team/domain-models/journey-map.md
+#          (Building the ontology of an existing product, stage 19), guidelines/product-ontology/05-contracts-and-tools.md
+#          (Established parts), graph mode and mode reason (candidate)
+# rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
+# Not covered, because undecided: which context-map row carries the tooling to a Product Team; what generation does
+# when an operation's documentation is incomplete; generation for other technologies; the OpenAPI specification version.
+# See Open questions in capabilities/openapi-specification-generation.md.
+Feature: OpenAPI specification generation
+
+  Scenario: The generation tooling is released only after it is tested in a tools-development sandbox
+    Given the API contract steward has revised the OpenAPI generation tooling
+    And it has been developed and tested in a tools-development sandbox
+    When the OpenAPI generation tooling is released
+    Then the release says what it generates from and what the OpenAPI document holds
+    And the release is available to MCP tool generation as the description of its input
+
+  Scenario: A Product Team generates its OpenAPI document in its own pipeline
+    Given a Product Team has taken the OpenAPI generation tooling into its own pipeline
+    And the product's API source carries its documentation annotations
+    When the team runs the generation
+    Then the team has the product's OpenAPI document generated from its API source
+    And the Technical Team runs no pipeline and nothing in production
+
+  Scenario: Generation adds nothing the API source does not declare
+    Given a Product Team runs the OpenAPI generation tooling on its API source
+    When the OpenAPI document is generated
+    Then it describes only what the API source and its annotations declare
+    And the human-readable and machine-readable descriptions come from the same implementation metadata
+    And nothing in the team's API source or contracts is changed by the generation
+
+  Scenario: The same API source gives the same OpenAPI document
+    Given a release of the OpenAPI generation tooling
+    And an API source that has not changed
+    When the generation is run on it again
+    Then the OpenAPI document is the same
+
+  Scenario: The Technical Team does not run generation for a team or approve its documentation
+    Given a Product Team asks the Technical Team to run the generation for it, or to approve its API documentation
+    When the request is considered
+    Then the Technical Team runs nothing in the team's pipeline and approves or blocks nothing
+    And the team remains accountable for its own API documentation

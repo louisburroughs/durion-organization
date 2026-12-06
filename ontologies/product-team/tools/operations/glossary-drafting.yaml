@@ -1,0 +1,189 @@
+# Tool design for the capability "Glossary drafting" (Product Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/glossary-drafting, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# The mode is AI-led and human-approved: AI drafts term entries from the
+# evidence, and none goes forward to Meaning approval until the Domain modeler
+# has reviewed it. No operation approves meaning.
+
+id: "pt:tools/operations/glossary-drafting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/glossary-drafting"
+contract: "pt:catalog/contract/glossary-drafting"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/glossary-drafting/propose-term-entry"
+    purpose: "Draft a term entry from the evidence: definition, what it is not, owner domain and synonyms."
+    kind: command
+    when_to_use: >-
+      Use it when a new term, or a new meaning of a word, comes up in the evidence, the domain model or a
+      specification.
+    when_not_to_use: >-
+      Never to state an identifier format that has not been verified, or terms by language before the
+      product's languages are recorded. The draft does not go forward until the Domain modeler reviews it.
+    inputs:
+      - fact: "The agreed domain model"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+      - fact: "Evidence of usage and synonyms"
+        from: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: false
+        required: conditional
+        note: "When the term rests on evidence."
+      - fact: "Terms as customers meet them in help content"
+        from: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
+        required: open
+        note: "No context-map row carries it (contract open question 3)."
+      - fact: "The glossary method"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The drafted term entry"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+    preconditions: []
+    guarantees: [3, 4, 5]
+    errors:
+      - "pt.not-ready.identifier-format-not-verified"
+      - "pt.undecided.product-languages-not-defined"
+      - "pt.undecided.help-content-terms-handover-not-agreed"
+    permission: "pt:permission/glossary-drafting/propose-term-entry"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+        - "pt:role/practitioner-researcher"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/domain-modeler"
+      moment: before_effect
+      what_is_approved: "That the drafted term entry is fit to put forward to Meaning approval."
+    open: true
+    open_note: "The product's languages and the route for terms from help content are open (contract open questions 1 and 3)."
+
+  - id: "pt:operation/glossary-drafting/approve-term-entry"
+    purpose: "Accept a reviewed term entry and put it forward to Meaning approval."
+    kind: command
+    when_to_use: >-
+      Use it when the Domain modeler has reviewed a drafted entry and it says what the term is, what it is
+      not and which domain owns it.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not approve the term's meaning, which only Meaning approval
+      does, and records nothing in the approved catalog.
+    inputs:
+      - fact: "The drafted term entry"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The term entry put forward"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 5, 6]
+    errors:
+      - "pt.not-ready.domain-model-not-agreed"
+      - "pt.not-ready.term-owner-domain-not-named"
+      - "pt.not-ready.term-entry-not-reviewed"
+      - "pt.not-found.term-entry-not-found"
+    permission: "pt:permission/glossary-drafting/approve-term-entry"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/domain-modeler"
+      moment: before_effect
+      what_is_approved: "That the term entry goes forward to Meaning approval."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/glossary-drafting/decline-term-entry"
+    purpose: "Return a drafted term entry; it does not go forward."
+    kind: command
+    when_to_use: >-
+      Use it when the Domain modeler does not accept a drafted entry as it stands.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not withdraw a term already approved; that is a change of
+      meaning through the catalog.
+    inputs:
+      - fact: "The drafted term entry"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That a draft is returned"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "pt.declined.term-entry-returned"
+      - "pt.not-found.term-entry-not-found"
+    permission: "pt:permission/glossary-drafting/decline-term-entry"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/domain-modeler"
+      moment: before_effect
+      what_is_approved: "That the drafted entry does not go forward."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/glossary-drafting/list-term-entries"
+    purpose: "List drafted and put-forward term entries, with whether each has been reviewed."
+    kind: query
+    when_to_use: >-
+      Use it to see which terms are drafted, returned or waiting for Meaning approval, for example before
+      preparing terms for approval.
+    when_not_to_use: >-
+      It does not give approved meaning; a listed entry is a proposal. Read the approved catalog for that.
+    inputs:
+      - fact: "The drafted term entry"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The drafted term entry"
+        to: "pt:role/catalog-steward"
+        personal_data: false
+    preconditions: []
+    guarantees: [5]
+    errors:
+      - "pt.not-found.term-entry-not-found"
+      - "pt.not-permitted.drafted-term-is-not-approved-meaning"
+    permission: "pt:permission/glossary-drafting/list-term-entries"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+        - "pt:role/catalog-steward"
+        - "pt:role/practitioner-researcher"
+        - "pt:role/education-content-author"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No event: the hand-over to Meaning approval is inside the Product Ontology domain, and no cross-domain contract carries terms from Customer onboarding & education (contract open question 3)."
+  - "Who verifies an identifier format is open (contract open question 2)."

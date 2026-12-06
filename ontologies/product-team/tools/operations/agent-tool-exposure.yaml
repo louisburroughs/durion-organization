@@ -1,0 +1,237 @@
+# Tool design for the capability "Agent tool exposure" (Product Team). Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/agent-tool-exposure, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the mode is AI-assisted. AI lists candidate tools and checks
+# them against the AI standards; people decide what the product's AI agent
+# may do. No AI agent standard is written yet, and who decides (the Contract
+# and tool curator or the team) is open, so the recording operations are open.
+
+id: "pt:tools/operations/agent-tool-exposure"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/agent-tool-exposure"
+contract: "pt:catalog/contract/agent-tool-exposure"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/agent-tool-exposure/list-candidate-tools"
+    purpose: "Lists the contract capabilities that could become tools for the product's AI agent, each with the result of its check against the approved AI standards."
+    kind: query
+    when_to_use: >-
+      Use it when a request for a tool arrives, when the product's tools are
+      first decided, or when a changed contract or a wrong action by the agent
+      calls the exposure into question.
+    when_not_to_use: >-
+      A candidate is not an exposure; it changes nothing. It checks against
+      approved AI standards only, and none is written yet.
+    inputs:
+      - fact: "The request for a tool"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "From a member, or a customer need as the team receives it; no role or row is recorded."
+      - fact: "The approved contract"
+        from: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+        required: always
+      - fact: "The approved AI standards"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: open
+        note: "None is written, and no row carries them to this subdomain (contract open questions 1 and 4)."
+      - fact: "What a wrong action was traced to"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: conditional
+        note: "When the capability starts from a wrong action; no row (contract open question 6)."
+    outputs:
+      - fact: "The candidate list"
+        to: "pt:role/contract-and-tool-curator"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "pt.not-found.contract-not-found"
+      - "pt.not-ready.contract-not-approved"
+      - "pt.undecided.approved-standards-not-written"
+    permission: "pt:permission/agent-tool-exposure/list-candidate-tools"
+    callers:
+      roles:
+        - "pt:role/contract-and-tool-curator"
+        - "pt:role/catalog-steward"
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 and 4: no AI agent standard is written, and none reaches this subdomain on a context-map row."
+
+  - id: "pt:operation/agent-tool-exposure/record-exposure-decision"
+    purpose: "Records that people have decided to expose a capability to the product's AI agent, with the permissions its tool requires."
+    kind: command
+    when_to_use: >-
+      Use it once a capability with an approved contract falls within the
+      approved AI standards (or has an exception), its permissions are
+      defined, and people have decided to expose it.
+    when_not_to_use: >-
+      Never on an AI-listed candidate alone, and never to keep the agent from
+      acting by leaving a tool off the list. It generates no tool and changes
+      no permissions file.
+    inputs:
+      - fact: "The candidate list"
+        from: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+        required: always
+      - fact: "The permissions a tool would require"
+        from: "pt:role/product-engineer"
+        personal_data: false
+        required: always
+      - fact: "Standards' decision on an exception"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: conditional
+        note: "When an exception was asked; no row (contract open question 4)."
+    outputs:
+      - fact: "The exposure decision"
+        to: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+      - fact: "The exposure decision"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 3, 4, 5, 6]
+    errors:
+      - "pt.not-ready.contract-not-approved"
+      - "pt.not-ready.tool-permissions-not-defined"
+      - "pt.not-ready.exposure-not-decided"
+      - "pt.declined.exposure-outside-ai-standards"
+      - "pt.not-ready.standards-exception-not-decided"
+      - "pt.declined.standards-exception-refused"
+      - "pt.not-permitted.tool-list-filtering-is-not-access-control"
+      - "pt.undecided.approved-standards-not-written"
+      - "pt.undecided.exposure-decision-holder"
+      - "pt.undecided.tool-confirmation-not-decided"
+    permission: "pt:permission/agent-tool-exposure/record-exposure-decision"
+    callers:
+      roles:
+        - "pt:role/contract-and-tool-curator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 2, 3 and 5: no AI standard is written, who decides is open, which actions need confirmation is open, and the cross-domain contract does not yet list the decision."
+
+  - id: "pt:operation/agent-tool-exposure/decline-exposure-request"
+    purpose: "Records that a request for a tool is declined, with its reasons."
+    kind: command
+    when_to_use: >-
+      Use it when the people who decide do not accept a request to expose a
+      capability to the product's AI agent.
+    when_not_to_use: >-
+      It removes no tool already exposed or generated, and it halts or
+      restricts no agent in production; that is Production AI agent oversight.
+    inputs:
+      - fact: "The request for a tool"
+        from: "open"
+        personal_data: false
+        required: always
+      - fact: "The candidate list"
+        from: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A declined request"
+        to: "open"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [2]
+    errors:
+      - "pt.declined.exposure-request-not-accepted"
+      - "pt.undecided.exposure-decision-holder"
+    permission: "pt:permission/agent-tool-exposure/decline-exposure-request"
+    callers:
+      roles:
+        - "pt:role/contract-and-tool-curator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2: who decides is open; the member who asked is not a role in a graph."
+
+  - id: "pt:operation/agent-tool-exposure/request-standards-exception"
+    purpose: "Asks Standards for an exception when a wanted exposure falls outside the approved AI standards."
+    kind: command
+    when_to_use: >-
+      Use it when the team still wants a capability exposed after its check
+      found it outside the approved AI standards.
+    when_not_to_use: >-
+      It exposes nothing; the capability is exposed only if Standards grants
+      the exception. It is the team's request to Standards, not a decision.
+    inputs:
+      - fact: "The candidate list"
+        from: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A request for an exception"
+        to: "mgmt:subdomain/standards"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [4]
+    errors:
+      - "pt.not-ready.contract-not-approved"
+      - "pt.undecided.approved-standards-not-written"
+    permission: "pt:permission/agent-tool-exposure/request-standards-exception"
+    callers:
+      roles:
+        - "pt:role/contract-and-tool-curator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 4: no context-map row runs from Contracts & MCP tool catalog to Standards; the exception row runs from Product engineering."
+
+  - id: "pt:operation/agent-tool-exposure/read-exposure-decision"
+    purpose: "Gives whether a capability is exposed to the product's AI agent and the permissions its tool requires."
+    kind: query
+    when_to_use: >-
+      Use it to generate the tool catalog, to enforce a tool's permissions,
+      or to trace a wrong action by the agent to its exposure.
+    when_not_to_use: >-
+      It changes nothing. A capability that is not exposed is not thereby
+      protected: authorization is enforced when a tool runs.
+    inputs:
+      - fact: "The approved contract"
+        from: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+        required: always
+        note: "Which capability is meant."
+    outputs:
+      - fact: "The exposure decision"
+        to: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 5]
+    errors:
+      - "pt.not-found.exposure-decision-not-found"
+    permission: "pt:permission/agent-tool-exposure/read-exposure-decision"
+    callers:
+      roles:
+        - "pt:role/contract-and-tool-curator"
+        - "pt:role/product-engineer"
+        - "pt:role/catalog-steward"
+        - "pt:role/site-reliability-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 6: the Site reliability engineer reads it across a domain boundary no context-map row carries."
+
+open_questions:
+  - "No AI agent standard is approved or written; until one is, every exposure is undecided (contract open question 1)."
+  - "Who decides an exposure (contract open question 2); no approval block is set because the mode is AI-assisted and the decision holder is open."
+  - "No event is declared: the cross-domain contract to Product engineering does not list the exposure decision among what it exposes (contract open question 5)."

@@ -1,0 +1,222 @@
+# Tool design for the capability "Capability and cross-domain contract method". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/capability-and-cross-domain-contract-method, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: pt:journey/existing-product-ontology-build, stage 18, and the capability contract only.
+# Kept visible: an AI agent drafts; nothing is offered until the Specification practice coach approves it.
+# No operation writes, approves or rejects a team's contract, or requires a team to use the template.
+# No personal data.
+
+id: "tech:tools/operations/capability-and-cross-domain-contract-method"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/capability-and-cross-domain-contract-method"
+contract: "tech:catalog/contract/capability-and-cross-domain-contract-method"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/capability-and-cross-domain-contract-method/propose-contract-method"
+    purpose: "Draft a new or revised contract method, template or error scheme for the Specification practice coach to approve or decline."
+    kind: command
+    when_to_use: >-
+      Use it when a need to add or change a contract template is found, or when contract tooling needs
+      the form aligned. An AI agent may draft from guide 5; the Ontology methodologist and the API
+      contract steward may contribute. The draft goes nowhere until the coach approves it.
+    when_not_to_use: >-
+      Never use it to write a product's contract, or to add a cross-domain contract for a link no
+      context map carries.
+    inputs:
+      - fact: "The template need"
+        from: "tech:role/specification-practice-coach"
+        personal_data: false
+        required: conditional
+        note: "For a revision."
+      - fact: "The product-ontology guidelines on contracts"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Published in the organization ontology; no context-map row names the route."
+      - fact: "The context-mapping rules behind contracts between domains"
+        from: "tech:role/ontology-methodologist"
+        personal_data: false
+        required: conditional
+        note: "For the cross-domain part."
+      - fact: "What contract tooling needs to read"
+        from: "tech:role/api-contract-steward"
+        personal_data: false
+        required: open
+        note: "The context-map row runs one way, into the tooling (contract open question 4)."
+    outputs:
+      - fact: "A drafted revision"
+        to: "tech:role/specification-practice-coach"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 3, 4, 6]
+    errors:
+      - "tech.declined.outside-specification-contract-methods"
+    permission: "tech:permission/capability-and-cross-domain-contract-method/propose-contract-method"
+    callers:
+      roles:
+        - "tech:role/specification-practice-coach"
+        - "tech:role/ontology-methodologist"
+        - "tech:role/api-contract-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/specification-practice-coach"
+      moment: before_effect
+      what_is_approved: "That the drafted method, template or error scheme may be offered."
+    open: true
+    open_note: "Contract open question 4: what contract tooling needs back is not carried by any row."
+
+  - id: "tech:operation/capability-and-cross-domain-contract-method/approve-contract-method"
+    purpose: "Approve a drafted contract method or template so that it is offered to every Product Team and to API documentation & contract tooling."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Specification practice coach role finds the draft consistent
+      with guide 5 and the context-mapping rules.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves no team's contract, makes no template binding and sends
+      no notice of the change, because how teams are told is not decided.
+    inputs:
+      - fact: "A drafted revision"
+        from: "tech:subdomain/specification-contract-methods"
+        personal_data: false
+        required: always
+      - fact: "The coach's approval or decline"
+        from: "tech:role/specification-practice-coach"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The contract method and templates"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+      - fact: "The contract method and templates"
+        to: "tech:subdomain/api-documentation-contract-tooling"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5, 6]
+    errors:
+      - "tech.not-found.specification-method-draft-not-found"
+      - "tech.undecided.specification-method-change-notice-not-defined"
+    permission: "tech:permission/capability-and-cross-domain-contract-method/approve-contract-method"
+    callers:
+      roles:
+        - "tech:role/specification-practice-coach"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/specification-practice-coach"
+      moment: before_effect
+      what_is_approved: "That the drafted method or template is offered to every Product Team and to contract tooling."
+    open: true
+    open_note: "Contract open question 3: no notice to teams or contract tooling of a changed method is defined."
+
+  - id: "tech:operation/capability-and-cross-domain-contract-method/decline-contract-method"
+    purpose: "Decline a drafted contract method or template, so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Specification practice coach role finds the draft wrong or
+      inconsistent with guide 5.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no method approved earlier.
+    inputs:
+      - fact: "A drafted revision"
+        from: "tech:subdomain/specification-contract-methods"
+        personal_data: false
+        required: always
+      - fact: "The coach's approval or decline"
+        from: "tech:role/specification-practice-coach"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A drafted revision"
+        to: "tech:role/specification-practice-coach"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [4]
+    errors:
+      - "tech.not-found.specification-method-draft-not-found"
+      - "tech.declined.specification-method-not-accepted"
+    permission: "tech:permission/capability-and-cross-domain-contract-method/decline-contract-method"
+    callers:
+      roles:
+        - "tech:role/specification-practice-coach"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/specification-practice-coach"
+      moment: before_effect
+      what_is_approved: "That the drafted method or template does not stand."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/capability-and-cross-domain-contract-method/read-contract-method"
+    purpose: "Read the approved contract method, templates and error scheme."
+    kind: query
+    when_to_use: >-
+      Use it when a Product Team writes the contracts of its capabilities, or when contract tooling is
+      built to read contracts.
+    when_not_to_use: >-
+      It changes nothing. A draft is never shown as the method, and reading it does not make the
+      template binding.
+    inputs:
+      - fact: "The contract method and templates"
+        from: "tech:subdomain/specification-contract-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The contract method and templates"
+        to: "pt:role/contract-and-tool-curator"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 2, 3, 4, 6]
+    errors:
+      - "tech.not-found.specification-method-not-found"
+      - "tech.not-ready.specification-method-not-approved"
+      - "pt.undecided.contract-template-binding"
+    permission: "tech:permission/capability-and-cross-domain-contract-method/read-contract-method"
+    callers:
+      roles:
+        - "pt:role/contract-and-tool-curator"
+        - "pt:role/catalog-steward"
+        - "pt:role/product-engineer"
+        - "tech:role/api-contract-steward"
+        - "tech:role/specification-practice-coach"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: whether the template binds a team is not decided."
+
+events:
+  - id: "tech:event/capability-and-cross-domain-contract-method/contract-method-approved"
+    direction: emits
+    fact: "The contract method and templates"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/specification-contract-methods-to-catalog-stewardship-change-control-specification-contract-templates"
+    counterpart: "pt:subdomain/catalog-stewardship-change-control"
+    operation: "tech:operation/capability-and-cross-domain-contract-method/approve-contract-method"
+  - id: "tech:event/capability-and-cross-domain-contract-method/contract-method-approved-for-tooling"
+    direction: emits
+    fact: "The contract method and templates"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/specification-contract-methods-to-api-documentation-contract-tooling-capability-cross-domain-contracts"
+    counterpart: "tech:subdomain/api-documentation-contract-tooling"
+    operation: "tech:operation/capability-and-cross-domain-contract-method/approve-contract-method"
+
+open_questions:
+  - "Whether the template binds a team is not decided (contract open question 1)."
+  - "The receiving Product Team subdomain differs between the context maps and the graph (contract open question 2)."
+  - "No operation tells teams or contract tooling that the method changed (contract open question 3)."
+  - "Other journeys use this capability; those uses are outside this design."

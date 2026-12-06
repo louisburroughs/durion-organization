@@ -1189,6 +1189,7 @@ entries:
   operations: []
   documents:
   - tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling
+  - tech:contract/ontology-quality-validation-tooling-to-ci-cd-practices-pipeline-tooling-ontology-checks
   related: []
 - key: tech:term/origin-team
   terms:

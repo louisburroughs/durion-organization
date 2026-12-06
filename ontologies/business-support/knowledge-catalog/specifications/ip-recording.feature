@@ -1,0 +1,50 @@
+# id: bss:catalog/specification/ip-recording
+# status: draft
+# steward: TBD
+# capability: bss:capability/ip-recording
+# sources: ontologies/business-support/knowledge-graph/graph.yaml (description, mode and mode reason),
+#          ontologies/business-support/domain-models/domain-map.md (Intellectual property support),
+#          ontologies/business-support/domain-models/journey-map.md (Recording of a new IP asset),
+#          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stage 4),
+#          guidelines/product-ontology/03-knowledge-authority.md (Intellectual capital, Established)
+# rules: mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team,
+#        pt:catalog/policy/reference-material-rights-not-assumed
+# Roles named here are candidate roles from the graph; none is agreed.
+# Not covered, because undecided: how Intellectual property support learns of a new asset; whether a product's
+# ontology bundle must be recorded; where the IP record is kept; an origin that is unknown or names a person;
+# what follows an entry the review finds wrong; reporting the record to Product portfolio management.
+# See Open questions in capabilities/ip-recording.md.
+Feature: IP recording
+  Durion's intellectual property assets are recorded with where they came from.
+
+  Scenario: A new asset is recorded with its origin
+    Given Intellectual property support has learned of an asset that may be Durion IP
+    And the asset's origin is stated
+    When the asset is recorded
+    Then the asset and its origin are in Durion's IP record
+    And the entry stands without waiting for a person's approval
+    And the IP recorder reviews the entry afterwards
+
+  Scenario: A product's ontology bundle is recorded with the material it was built from
+    Given a Product Team has set up the ontology bundle of a product it already runs
+    And Intellectual property support has learned of the bundle and its origin
+    When the bundle is recorded
+    Then the bundle is in Durion's IP record as proprietary by default
+    And its origin names the product's existing material it was built from
+
+  Scenario: Third-party material in an origin is not recorded as Durion's
+    Given an asset's origin includes third-party reference material
+    When the asset is recorded
+    Then the record shows that material as of third-party origin
+    And the record does not show that material as Durion's intellectual property
+
+  Scenario: Recording an asset assigns nothing and decides no ownership
+    Given an asset is in Durion's IP record
+    When anyone relies on the entry
+    Then no intellectual property has moved into or out of Durion
+    And ownership of the asset is held in Product portfolio management, not in Intellectual property support
+
+  Scenario: Recording an asset files no registration
+    Given an asset is in Durion's IP record
+    When nobody has prepared a registration for it
+    Then no registration has been prepared or filed for the asset

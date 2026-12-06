@@ -1,0 +1,196 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/ip-recording, for the journey
+# Building the ontology of an existing product (pt:journey/existing-product-ontology-build, stage 4).
+#
+# Kept visible: recording assigns nothing, decides no ownership, files no registration
+# and never shows third-party material as Durion's.
+
+id: "bss:tools/operations/ip-recording"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/ip-recording"
+contract: "bss:catalog/contract/ip-recording"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/ip-recording/record-ip-asset"
+    purpose: "Record an asset that may be Durion IP, with its origin and which of its material is of third-party origin."
+    kind: command
+    when_to_use: >-
+      Use it when Intellectual property support has learned of an asset that may be Durion IP,
+      such as a product's ontology bundle, and its origin is stated. The entry stands when it
+      is recorded; the IP recorder reviews it afterwards.
+    when_not_to_use: >-
+      It never assigns intellectual property, decides who owns an asset or prepares a
+      registration. It never shows third-party material as Durion's, and it records nothing
+      that identifies a person until that is decided.
+    inputs:
+      - fact: "Notice of an asset that may be Durion IP"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+        note: "In this journey, from the Product Team's Catalog steward. Open: no rule obliges the notice and no context-map row carries it (contract open question 2)."
+      - fact: "The asset's origin"
+        from: "pt:role/catalog-steward"
+        personal_data: false
+        required: always
+        note: "Open: what an origin holds and whether it may name a person (contract open question 4)."
+      - fact: "The IP clauses that decide ownership"
+        from: "bss:subdomain/contract-support"
+        personal_data: false
+        required: conditional
+        note: "When a contract decides who owns what."
+    outputs:
+      - fact: "The IP record entry"
+        to: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5, 6, 8]
+    errors:
+      - "bss.not-ready.ip-asset-or-origin-not-stated"
+      - "bss.undecided.ip-asset-notice-route"
+      - "mgmt.undecided.ip-record-holder"
+      - "bss.declined.third-party-material-not-durion-ip"
+      - "mgmt.not-permitted.ip-assignment-outside-management-team"
+      - "bss.not-permitted.ip-recording-decides-no-ownership"
+      - "bss.undecided.ip-asset-origin-names-a-person"
+    permission: "bss:permission/ip-recording/record-ip-asset"
+    callers:
+      roles:
+        - "bss:role/ip-recorder"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/ip-recorder"
+      moment: after_effect
+      what_is_approved: "The recorded entry, reviewed after it was recorded."
+    open: true
+    open_note: "Where the IP record is kept, how notice arrives and what an origin holds are open (contract open questions 1, 2 and 4)."
+
+  - id: "bss:operation/ip-recording/check-ip-asset-origin"
+    purpose: "Say which of an asset's origin is of third-party origin, from the IP clauses, the licence clearance records and the licences of the team's reference material."
+    kind: query
+    when_to_use: >-
+      Use it before recording an asset whose origin may include third-party components,
+      third-party reference material or material made under a contract.
+    when_not_to_use: >-
+      It gives no legal advice and decides no ownership or right to use. It changes nothing
+      in the record.
+    inputs:
+      - fact: "The asset's origin"
+        from: "pt:role/catalog-steward"
+        personal_data: false
+        required: always
+      - fact: "The IP clauses that decide ownership"
+        from: "bss:subdomain/contract-support"
+        personal_data: false
+        required: conditional
+        note: "When a contract decides who owns what."
+      - fact: "The licence clearance record"
+        from: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+        required: conditional
+        note: "When the origin includes a third-party component."
+      - fact: "The licences of third-party reference material"
+        from: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: false
+        required: conditional
+        note: "From the product's RAG manifest. Open: no context-map row carries it (contract open question 2)."
+    outputs:
+      - fact: "Which material in the origin is of third-party origin"
+        to: "bss:role/ip-recorder"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [4, 7]
+    errors:
+      - "bss.not-ready.ip-asset-or-origin-not-stated"
+    permission: "bss:permission/ip-recording/check-ip-asset-origin"
+    callers:
+      roles:
+        - "bss:role/ip-recorder"
+        - "bss:role/contract-counsel"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "How the licences of a Product Team's reference material reach Intellectual property support is open (contract open question 2)."
+
+  - id: "bss:operation/ip-recording/read-ip-record-entry"
+    purpose: "Read the entry for one recorded asset: the asset, its origin and its third-party material."
+    kind: query
+    when_to_use: >-
+      Use it when the IP recorder or the Contract counsel needs an asset's entry, for example
+      to identify the IP an assignment must cover.
+    when_not_to_use: >-
+      It does not say who owns the asset in law or whether it may be used. It returns nothing
+      in place of an entry the record does not hold.
+    inputs:
+      - fact: "Notice of an asset that may be Durion IP"
+        from: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The IP record entry"
+        to: "bss:role/ip-recorder"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 5, 7]
+    errors:
+      - "bss.not-found.ip-asset-not-in-record"
+      - "mgmt.undecided.ip-record-holder"
+      - "bss.undecided.ip-record-report-to-owner"
+    permission: "bss:permission/ip-recording/read-ip-record-entry"
+    callers:
+      roles:
+        - "bss:role/ip-recorder"
+        - "bss:role/contract-counsel"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who else may read the record, including Product portfolio management, is open (contract open question 6)."
+
+  - id: "bss:operation/ip-recording/list-ip-record-entries-for-review"
+    purpose: "List the entries recorded since the last review, for the IP recorder's review after the effect."
+    kind: query
+    when_to_use: >-
+      Use it when the IP recorder reviews recorded entries, as the mode requires after the
+      effect.
+    when_not_to_use: >-
+      It changes nothing and is not an approval step anyone waits on. What follows an entry
+      found wrong is not decided.
+    inputs:
+      - fact: "The IP record entry"
+        from: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The entries for review"
+        to: "bss:role/ip-recorder"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [2]
+    errors:
+      - "bss.undecided.ip-record-entry-found-wrong"
+    permission: "bss:permission/ip-recording/list-ip-record-entries-for-review"
+    callers:
+      roles:
+        - "bss:role/ip-recorder"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How often entries are reviewed and what follows a wrong entry are open (contract open question 5)."
+
+events: []
+
+open_questions:
+  - "No event is defined: no cross-domain contract carries a notice of a new asset in, or the record out to Product portfolio management, because no context-map row exists (contract open questions 2 and 6)."
+  - "The secondary mode is deterministic; recording is written as unattended with the IP recorder's review after the effect."
+  - "Facts are marked as holding no personal data on the assumption that an origin names a team and material, not people; whether it may name a person is open and the record operation stops on it. To be reviewed by Data Management & Security."
+  - "Where Durion's IP record is kept is a cross-team question with the Management Team (mgmt.undecided.ip-record-holder)."

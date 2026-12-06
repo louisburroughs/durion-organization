@@ -1,0 +1,179 @@
+# Tool design for the capability "Model reuse compatibility assessment". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/model-reuse-compatibility-assessment, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: pt:journey/existing-product-ontology-build, stage 9, and the capability contract only.
+# Kept visible: an AI agent flags meaning differences; a person records the adopting team's judgement.
+# No operation changes a registered model or a team's ontology, adopts a model or authorizes reuse.
+
+id: "tech:tools/operations/model-reuse-compatibility-assessment"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/model-reuse-compatibility-assessment"
+contract: "tech:catalog/contract/model-reuse-compatibility-assessment"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/model-reuse-compatibility-assessment/check-meaning-differences"
+    purpose: "Compare a registered model's definitions with a product's terms and flag where their meanings differ."
+    kind: query
+    when_to_use: >-
+      Use it when a team considers reusing a registered model, as at stage 9 of building the ontology
+      of an existing product, or when an adopter re-assesses a new version. An AI agent compares and
+      flags; a person reads the flags.
+    when_not_to_use: >-
+      A flag is never the judgement. It changes neither the model nor the team's ontology.
+    inputs:
+      - fact: "The registered model"
+        from: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+        required: always
+      - fact: "The product's terms and domain"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+      - fact: "The compatibility method"
+        from: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+        required: open
+        note: "No compatibility criteria are written (contract open question 1)."
+    outputs:
+      - fact: "Meaning differences"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3]
+    errors:
+      - "tech.not-found.registered-model-not-found"
+      - "tech.not-ready.product-terms-not-drawn"
+      - "tech.undecided.compatibility-criteria-not-defined"
+    permission: "tech:permission/model-reuse-compatibility-assessment/check-meaning-differences"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+        - "tech:role/semantic-registry-curator"
+        - "tech:role/ontology-methodologist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: the compatibility criteria."
+
+  - id: "tech:operation/model-reuse-compatibility-assessment/record-compatibility-judgement"
+    purpose: "Record the adopting team's compatibility judgement for a named registered model and product, with any meaning differences."
+    kind: command
+    when_to_use: >-
+      Use it when the team's Domain modeler has weighed the flagged differences and reached the
+      team's judgement: compatible, not compatible, or compatible except for named differences.
+    when_not_to_use: >-
+      Never recorded by an AI agent alone. It adopts nothing, authorizes no reuse and asks no change
+      of the model, which stays with its governing team.
+    inputs:
+      - fact: "The team's judgement"
+        from: "pt:role/domain-modeler"
+        personal_data: false
+        required: always
+      - fact: "Meaning differences"
+        from: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+        required: conditional
+        note: "When differences were flagged."
+    outputs:
+      - fact: "The compatibility judgement"
+        to: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+      - fact: "The compatibility judgement"
+        to: "tech:role/semantic-registry-curator"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "tech.not-found.registered-model-not-found"
+      - "tech.not-ready.product-terms-not-drawn"
+      - "tech.undecided.compatibility-criteria-not-defined"
+      - "tech.undecided.model-reuse-authorization-not-defined"
+      - "tech.declined.outside-model-reuse-compatibility-assessment"
+    permission: "tech:permission/model-reuse-compatibility-assessment/record-compatibility-judgement"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+        - "tech:role/semantic-registry-curator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 and 3: who authorizes reuse, and where the judgement is kept."
+
+  - id: "tech:operation/model-reuse-compatibility-assessment/read-compatibility-judgement"
+    purpose: "Read the compatibility judgement recorded for a registered model and a product."
+    kind: query
+    when_to_use: >-
+      Use it before help with adoption (Shared model adoption support needs the judgement first), or
+      when the team reviews why it adopted or declined a model.
+    when_not_to_use: >-
+      A judgement of compatible is not authorization to reuse. It changes nothing.
+    inputs:
+      - fact: "The compatibility judgement"
+        from: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The compatibility judgement"
+        to: "tech:role/semantic-registry-curator"
+        personal_data: false
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "tech.not-found.compatibility-judgement-not-found"
+    permission: "tech:permission/model-reuse-compatibility-assessment/read-compatibility-judgement"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+        - "tech:role/semantic-registry-curator"
+        - "tech:role/ontology-methodologist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 3: where the judgement is kept."
+
+  - id: "tech:operation/model-reuse-compatibility-assessment/publish-compatibility-method"
+    purpose: "Make a version of the compatibility method available, with the criteria it uses once they are written."
+    kind: command
+    when_to_use: >-
+      Use it when the Semantic registry curator, with the Ontology methodologist's criteria, has a
+      version of the method ready for teams. An AI agent may help draft it; a person publishes it.
+    when_not_to_use: >-
+      Do not publish criteria that are not written. Publishing requires no team to use the method.
+    inputs:
+      - fact: "The compatibility method"
+        from: "tech:role/ontology-methodologist"
+        personal_data: false
+        required: always
+        note: "The criteria are open (contract open question 1)."
+    outputs:
+      - fact: "The compatibility method"
+        to: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2]
+    errors:
+      - "tech.undecided.compatibility-criteria-not-defined"
+      - "tech.declined.outside-model-reuse-compatibility-assessment"
+    permission: "tech:permission/model-reuse-compatibility-assessment/publish-compatibility-method"
+    callers:
+      roles:
+        - "tech:role/semantic-registry-curator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: the compatibility criteria."
+
+open_questions:
+  - "No event is emitted: the registry cross-domain contract does not yet list this capability or the judgement among what crosses (its open question 4)."
+  - "Who authorizes reuse of a compatible model is not recorded (contract open question 2)."

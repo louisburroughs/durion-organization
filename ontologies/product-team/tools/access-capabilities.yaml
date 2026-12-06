@@ -45,6 +45,31 @@ access_capabilities:
   roles:
   - pt:role/support-specialist
   - pt:role/business-analyst
+- id: pt:access/actor-role-and-journey-modeling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/actor-role-and-journey-modeling/propose-description
+  - pt:permission/actor-role-and-journey-modeling/approve-description
+  - pt:permission/actor-role-and-journey-modeling/decline-description
+  - pt:permission/actor-role-and-journey-modeling/read-description
+  basis: owned_by
+  roles:
+  - pt:role/domain-modeler
+- id: pt:access/agent-tool-exposure
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/agent-tool-exposure/list-candidate-tools
+  - pt:permission/agent-tool-exposure/record-exposure-decision
+  - pt:permission/agent-tool-exposure/decline-exposure-request
+  - pt:permission/agent-tool-exposure/request-standards-exception
+  - pt:permission/agent-tool-exposure/read-exposure-decision
+  basis: owned_by
+  roles:
+  - pt:role/contract-and-tool-curator
 - id: pt:access/analytics-data-preparation
   label: Frame analysis questions and prepare data
   description: Frame the questions the team's analyses must answer, prepare the data they need and report data quality problems found on the way.
@@ -201,6 +226,45 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/profit-participation-steward
+- id: pt:access/bounded-context-mapping
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/bounded-context-mapping/propose-context-map-draft
+  - pt:permission/bounded-context-mapping/check-context-map
+  - pt:permission/bounded-context-mapping/record-context-map-agreed
+  - pt:permission/bounded-context-mapping/read-context-map
+  basis: owned_by
+  roles:
+  - pt:role/domain-modeler
+- id: pt:access/bundle-indexing-and-competency-testing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/bundle-indexing-and-competency-testing/publish-indexes
+  - pt:permission/bundle-indexing-and-competency-testing/check-bundle
+  - pt:permission/bundle-indexing-and-competency-testing/propose-competency-question
+  - pt:permission/bundle-indexing-and-competency-testing/approve-competency-question
+  - pt:permission/bundle-indexing-and-competency-testing/decline-competency-question
+  - pt:permission/bundle-indexing-and-competency-testing/record-competency-test-result
+  basis: owned_by
+  roles:
+  - pt:role/catalog-steward
+- id: pt:access/capability-and-specification-writing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/capability-and-specification-writing/propose-capability-record
+  - pt:permission/capability-and-specification-writing/propose-specification
+  - pt:permission/capability-and-specification-writing/approve-acceptance-criteria
+  - pt:permission/capability-and-specification-writing/decline-acceptance-criteria
+  - pt:permission/capability-and-specification-writing/read-capability-record
+  basis: owned_by
+  roles:
+  - pt:role/contract-and-tool-curator
 - id: pt:access/capacity-cost-forecast-reading
   label: Reading the production cost forecast for the budget
   description: Reading the approved capacity plan and its production and infrastructure cost forecast to gather the planned spend for the budget and the forecast. The Team finance steward has no graph edge to the capability; the basis is the journey stage 'Input to the budget and forecast' (pt:journey/capacity-and-cost-cycle, stage 3), so 'contributes' is the nearest value.
@@ -990,6 +1054,18 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/product-engineer
+- id: pt:access/domain-agent-scoping
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/domain-agent-scoping/propose-agent-contract
+  - pt:permission/domain-agent-scoping/approve-agent-contract
+  - pt:permission/domain-agent-scoping/decline-agent-contract
+  - pt:permission/domain-agent-scoping/read-agent-contract
+  basis: owned_by
+  roles:
+  - pt:role/domain-modeler
 - id: pt:access/domain-model-drafting-and-agreement-recording
   label: Draft the domain model and record the team's agreement
   description: 'The work of modelling the product''s domain: drafting and putting forward a division into subdomains, recording that the team has agreed it by consensus, and reading the model.'
@@ -1053,6 +1129,30 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/incident-coordinator
+- id: pt:access/evidence-handoff
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/evidence-handoff/record-evidence-package
+  - pt:permission/evidence-handoff/hand-over-evidence-package
+  - pt:permission/evidence-handoff/read-evidence-package
+  basis: owned_by
+  roles:
+  - pt:role/practitioner-researcher
+- id: pt:access/existing-knowledge-inventory
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/existing-knowledge-inventory/propose-inventory
+  - pt:permission/existing-knowledge-inventory/record-artifact-judgement
+  - pt:permission/existing-knowledge-inventory/approve-inventory
+  - pt:permission/existing-knowledge-inventory/decline-inventory
+  - pt:permission/existing-knowledge-inventory/read-inventory
+  basis: owned_by
+  roles:
+  - pt:role/practitioner-researcher
 - id: pt:access/facilitating-tmlu-review-decisions
   label: Facilitating the team's review decisions
   description: Sees that a review was held and which result it had, and asks Business Support for facilitation of a review; sees no content of a TMLU.
@@ -1124,6 +1224,18 @@ access_capabilities:
   roles:
   - pt:role/pricing-steward
   - pt:role/delivery-engineer
+- id: pt:access/glossary-drafting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/glossary-drafting/propose-term-entry
+  - pt:permission/glossary-drafting/approve-term-entry
+  - pt:permission/glossary-drafting/decline-term-entry
+  - pt:permission/glossary-drafting/list-term-entries
+  basis: owned_by
+  roles:
+  - pt:role/domain-modeler
 - id: pt:access/help-content-authoring
   label: Writing and approving help content
   description: Draft, check, approve or decline the product's user guides and help content, and tell support when content is published.
@@ -1341,6 +1453,19 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/tmlu-steward
+- id: pt:access/knowledge-graph-authoring
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/knowledge-graph-authoring/propose-graph-change
+  - pt:permission/knowledge-graph-authoring/check-graph-change
+  - pt:permission/knowledge-graph-authoring/approve-graph-change
+  - pt:permission/knowledge-graph-authoring/decline-graph-change
+  - pt:permission/knowledge-graph-authoring/read-knowledge-graph
+  basis: owned_by
+  roles:
+  - pt:role/domain-modeler
 - id: pt:access/launch-readiness-participation
   label: Taking part in a launch readiness check
   description: See where a launch stands area by area and the launch itself, when getting sales, support or education ready; confirms nothing for another area.
@@ -1600,6 +1725,29 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/team-finance-steward
+- id: pt:access/mcp-catalog-generation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/mcp-catalog-generation/publish-mcp-tool-catalog
+  - pt:permission/mcp-catalog-generation/check-mcp-catalog-inputs
+  - pt:permission/mcp-catalog-generation/read-mcp-tool-catalog
+  basis: owned_by
+  roles:
+  - pt:role/contract-and-tool-curator
+- id: pt:access/meaning-approval
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/meaning-approval/list-proposed-entries
+  - pt:permission/meaning-approval/check-proposed-entry
+  - pt:permission/meaning-approval/approve-proposed-entry
+  - pt:permission/meaning-approval/decline-proposed-entry
+  basis: owned_by
+  roles:
+  - pt:role/catalog-steward
 - id: pt:access/member-departure-follow-up
   label: Follow a member's departure to plan the team's side
   description: Seeing where a member's resignation stands in the team, in order to reallocate the member's responsibilities or assess the effect on the product's continuity.
@@ -1683,6 +1831,19 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/consensus-facilitator
+- id: pt:access/model-decision-record
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/model-decision-record/propose-record
+  - pt:permission/model-decision-record/approve-record
+  - pt:permission/model-decision-record/decline-record
+  - pt:permission/model-decision-record/read-record
+  - pt:permission/model-decision-record/list-records
+  basis: owned_by
+  roles:
+  - pt:role/domain-modeler
 - id: pt:access/negotiated-terms-pricing-reference
   label: Following negotiated terms against plans and prices
   description: See how the terms customers ask for and agree relate to the plans and prices the team has set; records nothing.
@@ -1777,6 +1938,18 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/tmlu-steward
+- id: pt:access/ontology-bundle-setup
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/ontology-bundle-setup/check-setup-readiness
+  - pt:permission/ontology-bundle-setup/record-bundle-setup
+  - pt:permission/ontology-bundle-setup/record-layer-status
+  - pt:permission/ontology-bundle-setup/read-bundle
+  basis: owned_by
+  roles:
+  - pt:role/catalog-steward
 - id: pt:access/ordering-for-the-product
   label: Ordering for the product
   description: Checking, drafting, approving or declining the team's orders for goods and outside services, and reading them.
@@ -1790,6 +1963,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/team-purchasing-coordinator
+- id: pt:access/permissions-catalog-maintenance
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/permissions-catalog-maintenance/propose-permissions-change
+  - pt:permission/permissions-catalog-maintenance/approve-permissions-change
+  - pt:permission/permissions-catalog-maintenance/decline-permissions-change
+  - pt:permission/permissions-catalog-maintenance/check-permission-entries
+  - pt:permission/permissions-catalog-maintenance/read-permissions
+  basis: owned_by
+  roles:
+  - pt:role/contract-and-tool-curator
 - id: pt:access/pipeline-test-running
   label: Running tests in the delivery pipeline
   description: Run the product's approved tests on built changes in the pipeline and read the results before release.
@@ -1864,6 +2050,18 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/product-engineer
+- id: pt:access/practitioner-interviews-and-observation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/practitioner-interviews-and-observation/check-research-readiness
+  - pt:permission/practitioner-interviews-and-observation/record-session
+  - pt:permission/practitioner-interviews-and-observation/record-findings
+  - pt:permission/practitioner-interviews-and-observation/list-findings
+  basis: owned_by
+  roles:
+  - pt:role/practitioner-researcher
 - id: pt:access/practitioner-research-planning-view
   label: See the privacy requirements that bear on planned research
   description: Check which published privacy requirements a planned round of practitioner research must meet, while framing research questions.
@@ -2749,6 +2947,20 @@ access_capabilities:
   - pt:role/business-analyst
   - pt:role/profit-participation-steward
   - pt:role/consensus-facilitator
+- id: pt:access/rule-classification-and-state-modeling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/rule-classification-and-state-modeling/propose-rule-classification
+  - pt:permission/rule-classification-and-state-modeling/approve-rule-draft
+  - pt:permission/rule-classification-and-state-modeling/decline-rule-draft
+  - pt:permission/rule-classification-and-state-modeling/record-technical-choice
+  - pt:permission/rule-classification-and-state-modeling/list-rules-needing-evidence
+  - pt:permission/rule-classification-and-state-modeling/read-rule-draft
+  basis: owned_by
+  roles:
+  - pt:role/catalog-steward
 - id: pt:access/runbook-drafting
   label: Draft runbooks and reach whoever is on call
   description: Drafting and updating runbooks for incident coordination, deployment and infrastructure operations, and reading who is on call and the approved runbooks.
@@ -2916,6 +3128,20 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/team-purchasing-coordinator
+- id: pt:access/shared-asset-dependency-tracking
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/shared-asset-dependency-tracking/record-asset-dependency
+  - pt:permission/shared-asset-dependency-tracking/check-asset-notice
+  - pt:permission/shared-asset-dependency-tracking/propose-dependency-response
+  - pt:permission/shared-asset-dependency-tracking/approve-dependency-response
+  - pt:permission/shared-asset-dependency-tracking/decline-dependency-response
+  - pt:permission/shared-asset-dependency-tracking/list-asset-dependencies
+  basis: owned_by
+  roles:
+  - pt:role/domain-modeler
 - id: pt:access/shared-innovation-reading-by-the-technical-team
   label: Reading an innovation a Product Team has shared
   description: Seeing the write-up of an innovation a Product Team has approved and handed over, so the Technical Team's intake can take it in.
@@ -2925,6 +3151,21 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - tech:role/technology-researcher
+- id: pt:access/shared-model-registration
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/shared-model-registration/list-reusable-models
+  - pt:permission/shared-model-registration/propose-model-adoption
+  - pt:permission/shared-model-registration/approve-model-adoption
+  - pt:permission/shared-model-registration/propose-model-offer
+  - pt:permission/shared-model-registration/approve-model-offer
+  - pt:permission/shared-model-registration/decline-shared-model-proposal
+  - pt:permission/shared-model-registration/record-model-change-decision
+  basis: owned_by
+  roles:
+  - pt:role/domain-modeler
 - id: pt:access/shipped-component-inventory
   label: Keep the product's component inventory
   description: Generate the inventory of shipped components at each build, check whether the product ships a component, and read the inventory.

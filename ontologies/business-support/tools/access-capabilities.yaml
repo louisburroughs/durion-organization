@@ -1019,6 +1019,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/ip-recorder
+- id: bss:access/ip-recording
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/ip-recording/record-ip-asset
+  - bss:permission/ip-recording/check-ip-asset-origin
+  - bss:permission/ip-recording/read-ip-record-entry
+  - bss:permission/ip-recording/list-ip-record-entries-for-review
+  basis: owned_by
+  roles:
+  - bss:role/ip-recorder
 - id: bss:access/legal-awareness-training-approval
   label: Approve legal awareness training
   description: Decide which legal awareness training and notices of a change in the law teams are given, and record their delivery.

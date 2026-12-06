@@ -20,8 +20,8 @@ contract: "tech:catalog/contract/pipeline-ontology-checks"
 mode: "deterministic"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: ontology quality tooling Durion builds."
 
 operations:
   - id: "tech:operation/pipeline-ontology-checks/publish-pipeline-ontology-checks"

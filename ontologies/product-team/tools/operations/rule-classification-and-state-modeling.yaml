@@ -1,0 +1,276 @@
+# Tool design for the capability "Rule classification and state modeling" (Product Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/rule-classification-and-state-modeling, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# The mode is AI-led and human-approved: AI may classify rules and draft
+# policies, invariants and state models; nothing goes forward until the
+# Catalog steward accepts it. No operation approves meaning: that is
+# Meaning approval.
+
+id: "pt:tools/operations/rule-classification-and-state-modeling"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/rule-classification-and-state-modeling"
+contract: "pt:catalog/contract/rule-classification-and-state-modeling"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/rule-classification-and-state-modeling/propose-rule-classification"
+    purpose: "Classify a rule found by its kind and propose a draft policy, invariant or state model, or set it apart as a technical choice or as needing evidence."
+    kind: command
+    when_to_use: >-
+      Use it for each rule found in the product's documents, code, stories, specifications or a domain
+      agent's candidate rules, and for each important lifecycle in the domain model.
+    when_not_to_use: >-
+      Nothing it proposes goes forward until the Catalog steward accepts it, and it never approves
+      meaning. It does not draft an external constraint or invariant without a held source.
+    inputs:
+      - fact: "A rule found"
+        from: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: false
+        required: always
+        note: "Also from the Product engineer, and through the Technical Team's methods for reverse engineering and agents' candidate rules."
+      - fact: "The evidence behind a rule"
+        from: "pt:role/practitioner-researcher"
+        personal_data: false
+        required: conditional
+        note: "For an external constraint or a domain invariant."
+      - fact: "The jurisdiction a constraint applies in"
+        from: "pt:role/practitioner-researcher"
+        personal_data: false
+        required: conditional
+        note: "For an external constraint."
+      - fact: "A lifecycle in the domain model"
+        from: "pt:role/domain-modeler"
+        personal_data: false
+        required: conditional
+        note: "For a state model."
+    outputs:
+      - fact: "A classified rule"
+        to: "pt:role/catalog-steward"
+        personal_data: false
+      - fact: "A draft policy, invariant or state model"
+        to: "pt:role/catalog-steward"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "pt.not-ready.rule-source-not-cited"
+      - "pt.not-ready.external-constraint-jurisdiction-not-stated"
+      - "pt.not-permitted.technical-choice-not-a-catalog-rule"
+      - "pt.undecided.conflicting-rule-sources"
+      - "pt.undecided.rule-decision-record-scope"
+      - "pt.undecided.location-dependent-rule-drafting"
+    permission: "pt:permission/rule-classification-and-state-modeling/propose-rule-classification"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+        - "pt:role/domain-modeler"
+        - "pt:role/product-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/catalog-steward"
+      moment: before_effect
+      what_is_approved: "The kind given to the rule and the draft, before either goes forward."
+    open: true
+    open_note: "What follows when sources disagree, whether rule decisions go to Model decision record, and how location-dependent rules are drafted are open (contract open questions 1, 3 and 5)."
+
+  - id: "pt:operation/rule-classification-and-state-modeling/approve-rule-draft"
+    purpose: "Accept a classified rule and its draft as fit to go forward for the team's agreement and approval of meaning."
+    kind: command
+    when_to_use: >-
+      Use it when the Catalog steward has reviewed a proposed classification and draft and finds business
+      meaning separated from technical choice.
+    when_not_to_use: >-
+      Never called by an AI agent. It accepts a draft to go forward; it does not approve the meaning,
+      which is Meaning approval's.
+    inputs:
+      - fact: "A draft policy, invariant or state model"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+      - fact: "The Catalog steward's acceptance or refusal"
+        from: "pt:role/catalog-steward"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A draft policy, invariant or state model"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+    preconditions: [2, 3, 4]
+    guarantees: [1, 2, 3, 5, 6]
+    errors:
+      - "pt.not-found.rule-draft-not-found"
+      - "pt.not-ready.rule-source-not-cited"
+      - "pt.not-ready.external-constraint-jurisdiction-not-stated"
+      - "pt.undecided.approver-of-meaning-not-defined"
+    permission: "pt:permission/rule-classification-and-state-modeling/approve-rule-draft"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/catalog-steward"
+      moment: before_effect
+      what_is_approved: "That the draft goes forward for the team's agreement and approval of meaning."
+    open: true
+    open_note: "Who then approves the meaning, the Catalog steward alone or the team by consensus, is not decided (contract open question 2)."
+
+  - id: "pt:operation/rule-classification-and-state-modeling/decline-rule-draft"
+    purpose: "Decline a proposed classification or draft; it does not go forward."
+    kind: command
+    when_to_use: >-
+      Use it when the Catalog steward does not accept the kind given to a rule or its draft.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not remove the rule found; the rule can be classified again.
+    inputs:
+      - fact: "A draft policy, invariant or state model"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That the draft is declined"
+        to: "pt:role/catalog-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [6]
+    errors:
+      - "pt.declined.rule-draft-not-accepted"
+      - "pt.not-found.rule-draft-not-found"
+    permission: "pt:permission/rule-classification-and-state-modeling/decline-rule-draft"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/catalog-steward"
+      moment: before_effect
+      what_is_approved: "That the draft does not go forward, and why."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/rule-classification-and-state-modeling/record-technical-choice"
+    purpose: "Set apart a rule found that states how the software is built, with the business decision it implements."
+    kind: command
+    when_to_use: >-
+      Use it when a rule found concerns transport, error envelopes, logging, rendering or another way the
+      software is built rather than what the business means.
+    when_not_to_use: >-
+      It writes no architecture decision and drafts no catalog rule. It does not decide whether a matter
+      is business meaning; the Catalog steward does, with the Product engineer.
+    inputs:
+      - fact: "A rule found"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A technical choice set apart"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [4]
+    errors:
+      - "pt.not-found.rule-draft-not-found"
+      - "pt.undecided.technical-choice-destination"
+    permission: "pt:permission/rule-classification-and-state-modeling/record-technical-choice"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/catalog-steward"
+      moment: before_effect
+      what_is_approved: "That the rule is a technical choice, not business meaning."
+    open: true
+    open_note: "Where architecture decisions are recorded and by which row they reach Product engineering is not recorded (contract open question 4)."
+
+  - id: "pt:operation/rule-classification-and-state-modeling/list-rules-needing-evidence"
+    purpose: "List the rules classified as external constraints or invariants that no held source supports."
+    kind: query
+    when_to_use: >-
+      Use it to start the gathering of evidence for unsupported rules, or to see which rules cannot yet be
+      drafted.
+    when_not_to_use: >-
+      It finds no evidence and drafts nothing. A rule on the list is not a rule of the product.
+    inputs:
+      - fact: "A classified rule"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Rules needing evidence"
+        to: "pt:role/practitioner-researcher"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "pt.not-found.rule-draft-not-found"
+    permission: "pt:permission/rule-classification-and-state-modeling/list-rules-needing-evidence"
+    callers:
+      roles:
+        - "pt:role/practitioner-researcher"
+        - "pt:role/catalog-steward"
+        - "pt:role/domain-modeler"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/rule-classification-and-state-modeling/read-rule-draft"
+    purpose: "Read a classified rule or a draft policy, invariant or state model, with its kind, its sources and whether it has been accepted."
+    kind: query
+    when_to_use: >-
+      Use it to review a draft, to prepare the team's agreement of the model, or to see a rule's kind and
+      sources.
+    when_not_to_use: >-
+      What it returns is a draft, never approved meaning; for the product's rules, read the approved
+      catalog.
+    inputs:
+      - fact: "Which rule or draft is asked about"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A draft policy, invariant or state model"
+        to: "open"
+        personal_data: false
+    preconditions: []
+    guarantees: [6]
+    errors:
+      - "pt.not-found.rule-draft-not-found"
+      - "pt.not-permitted.rule-draft-is-not-approved-meaning"
+    permission: "pt:permission/rule-classification-and-state-modeling/read-rule-draft"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+        - "pt:role/domain-modeler"
+        - "pt:role/practitioner-researcher"
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event: drafts pass to Meaning approval inside Catalog stewardship & change control, and no context-map row carries technical choices to Product engineering (contract, Links)."
+  - "Whether decisions behind business rules are recorded by Model decision record is open (contract open question 1)."
+  - "The personal-data flags (none) assume rules found name no person; not reviewed by Data Management & Security."

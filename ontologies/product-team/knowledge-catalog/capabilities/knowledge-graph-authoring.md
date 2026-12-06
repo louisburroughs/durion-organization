@@ -1,0 +1,93 @@
+---
+id: pt:catalog/capability/knowledge-graph-authoring
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/knowledge-graph-authoring]
+sources:
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/_schemas/README.md
+  - guidelines/product-ontology/08-how-to-build.md
+  - guidelines/product-ontology/09-capabilities-and-roles.md
+---
+
+# Knowledge graph authoring
+
+The team can build and keep its product's knowledge graph from its catalog: a node for each concept, graph-only nodes for states, operations, permissions and events, and the typed edges that answer the product's competency questions (graph description, meaning unchanged).
+
+## Where it sits
+
+Catalog stewardship & change control subdomain, Product Ontology domain, Product Team. (A subdomain says where the responsibility lives; it does not act.) Its accountable role is the Domain modeler, whose other capabilities sit in Domain modeling & context mapping; both subdomains are in the Product Ontology domain. It spans, per the graph:
+
+- The Technical Team's Ontology engineering methods, "source of the knowledge graph and catalog method" (context-map row "Domain modeling & context mapping | ontology methods, coaching | Into the Product Team").
+- The Technical Team's Ontology quality & validation tooling, "source of graph validation and consistency checks" (row "Catalog stewardship & change control | ontology validation tooling | Into the Product Team"; the Technical Team's cross-domain contract `tech:catalog/contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling`).
+- Contracts & MCP tool catalog, "source of operations and permissions as graph-only nodes" (same domain).
+- Domain modeling & context mapping, "source of domains, actors, roles and journeys as nodes" (same domain).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Domain modeler (`pt:role/domain-modeler`).
+- Contributing: Catalog steward (`pt:role/catalog-steward`), "consistency between graph edges and catalog links"; Contract and tool curator (`pt:role/contract-and-tool-curator`), "operation and permission nodes".
+
+## How it is done
+
+Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: "Concept nodes derive from the catalog by rule and AI drafts the typed edges; a role holder reviews graph changes before they are merged."
+
+## Starts when
+
+- In `pt:journey/existing-product-ontology-build`, stage 17 ("Building of the knowledge graph"), after first meaning is approved (stage 16).
+- Whenever the catalog gains or changes a concept the graph should hold ("build and keep", graph description; guide 8, step 18).
+
+## Ends when
+
+The graph change has been checked with the validation tooling and the Domain modeler has approved it, so it is merged into the product's knowledge graph (graph mode reason; guide 8, step 18, item 5).
+
+## Exceptions
+
+Settled by a source:
+
+- A graph change the Domain modeler has not approved, or has declined, does not stand (graph mode reason).
+- A concept the catalog does not hold gets no concept node: each concept node's id is its catalog entry's id, "so every node resolves to a file" (guide 8, step 18, item 1).
+- A graph-only node names, in its sources, the concept or asset that defines it (guide 8, step 18, item 2).
+
+Not settled (open questions):
+
+- The node and edge types guide 8 proposes for product graphs (`State`, `Event`, `Operation`, `Permission` and others) are not agreed with the Technical Team or added to the schema (journey gap, stage 17); until they are, whether graph-only nodes can be added at all is open.
+- Whether the graph holds only approved entries or also drafts and candidates.
+- What follows when the validation tooling finds a fault in a graph change.
+
+## Rules it depends on
+
+No catalog policy or invariant governs it yet. It rests on:
+
+- Guidelines rule 11 (*Proposed*): stable identifiers, typed relationships and recorded provenance.
+- Guide 8, step 18 (how-to guide): node per concept, graph-only nodes with sources, edges for competency questions, graph and links consistent, validate. Its node and edge types are *Proposed*.
+- Guide 9 and rule 20 (*Proposed*): candidate capabilities and roles as `Capability` and `Actor` nodes.
+
+## Used by
+
+| Journey | Stage |
+| --- | --- |
+| `pt:journey/existing-product-ontology-build` | 17, Building of the knowledge graph (written for this one) |
+| `pt:journey/initial-ontology-establishment` | 15, Building of the knowledge graph |
+
+## Specification
+
+[`../specifications/knowledge-graph-authoring.feature`](../specifications/knowledge-graph-authoring.feature)
+
+## Contract
+
+[`../contracts/knowledge-graph-authoring.md`](../contracts/knowledge-graph-authoring.md) (draft)
+
+## Open questions
+
+1. The node and edge types for product graphs are not agreed with the Technical Team or in the schema (journey gap on stage 17); graph-only nodes for states, operations, permissions and events wait on that.
+2. Whether the graph holds only entries whose meaning is approved, or also drafts and candidates. The organization's own layer flow puts concepts in the graph once agreed (`CLAUDE.md`), while guide 9 places candidate capabilities and roles in the graph before agreement.
+3. What follows when the validation tooling finds a fault in a graph change: whether it cannot stand, or may be approved with the fault recorded (the same question as Catalog change control's open question 2).
+4. Guide 8 says an edge "should" have a link between the two files and a link "should usually" have an edge; whether a mismatch stops a change or is reported only is not decided.
+5. The capability sits in Catalog stewardship & change control while its accountable role works mainly in Domain modeling & context mapping; whether that placement is intended is not recorded.

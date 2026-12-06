@@ -1,0 +1,196 @@
+# Tool design for the capability "Bounded context mapping" (Product Team). Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/bounded-context-mapping, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the mode is AI-assisted. AI drafts maps and checks them
+# against the design rules; people weigh the trade-offs and the team agrees
+# the map. No operation here makes that consensus, writes a contract or
+# records anything in the catalog.
+
+id: "pt:tools/operations/bounded-context-mapping"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/bounded-context-mapping"
+contract: "pt:catalog/contract/bounded-context-mapping"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/bounded-context-mapping/propose-context-map-draft"
+    purpose: "Puts a drafted context map forward: the product's bounded contexts, the links between them and each link's integration pattern."
+    kind: command
+    when_to_use: >-
+      Use it when the product's bounded contexts are drawn or redrawn from a
+      model of its domain, to put the draft before the Domain modeler.
+    when_not_to_use: >-
+      A draft agrees nothing and is not part of the agreed model. It writes no
+      cross-domain contract and records nothing in the catalog. Do not use it
+      to divide the domain into subdomains; that is Strategic domain modeling.
+    inputs:
+      - fact: "The model of the product's domain"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+      - fact: "Ontology methods and coaching"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: open
+        note: "Adopted by demonstrated value; no source makes them a condition."
+      - fact: "Feasibility of context boundaries in the code"
+        from: "pt:role/product-engineer"
+        personal_data: false
+        required: conditional
+        note: "When the product exists."
+      - fact: "Integration patterns reflected in contracts"
+        from: "pt:role/contract-and-tool-curator"
+        personal_data: false
+        required: conditional
+        note: "When contracts exist."
+    outputs:
+      - fact: "A drafted context map"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 5]
+    errors:
+      - "pt.not-found.domain-model-not-found"
+      - "pt.not-permitted.context-map-writes-no-contract"
+      - "pt.not-permitted.catalog-record-outside-change-control"
+    permission: "pt:permission/bounded-context-mapping/propose-context-map-draft"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/bounded-context-mapping/check-context-map"
+    purpose: "Checks a drafted context map against the context-mapping design rules and gives each departure as a finding, with whether its reason is recorded."
+    kind: query
+    when_to_use: >-
+      Use it on every drafted map before it is put to the team, and again
+      after a link is changed.
+    when_not_to_use: >-
+      It changes nothing and decides nothing: a finding is for the Domain
+      modeler to weigh. The design rules it checks are proposed, not approved
+      standards.
+    inputs:
+      - fact: "A drafted context map"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A drafted context map"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "pt.not-found.context-map-not-found"
+      - "pt.not-ready.design-rule-departure-reason-not-recorded"
+    permission: "pt:permission/bounded-context-mapping/check-context-map"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+        - "pt:role/contract-and-tool-curator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 4: the design rules checked are proposed, not approved standards."
+
+  - id: "pt:operation/bounded-context-mapping/record-context-map-agreed"
+    purpose: "Records that the team has agreed the context map, which makes it part of the agreed model for Catalog stewardship & change control and leaves its links for Contract definition."
+    kind: command
+    when_to_use: >-
+      Use it when the team has reached consensus on a drafted context map
+      whose departures from the design rules all carry a recorded reason.
+    when_not_to_use: >-
+      It does not make the consensus, which is reached in Consensus
+      decision-making; never use it on a vote, a tie-breaker or one member's
+      view. It records nothing in the catalog and writes no contract.
+    inputs:
+      - fact: "A drafted context map"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+      - fact: "The team's agreement"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "No context-map row runs this way (contract open question 3)."
+    outputs:
+      - fact: "The agreed context map"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+      - fact: "Links to be realized"
+        to: "pt:role/contract-and-tool-curator"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 4, 5]
+    errors:
+      - "pt.not-found.context-map-not-found"
+      - "pt.not-ready.design-rule-departure-reason-not-recorded"
+      - "pt.declined.consensus-not-reached"
+      - "pt.declined.vote-or-tie-breaker"
+      - "pt.undecided.context-map-agreement"
+    permission: "pt:permission/bounded-context-mapping/record-context-map-agreed"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 to 3: what agreement the map needs and who gives it, whether it travels on the 'agreed model' row, and no row carries the team's agreement in."
+
+  - id: "pt:operation/bounded-context-mapping/read-context-map"
+    purpose: "Gives the product's context map and says whether it is agreed or a draft."
+    kind: query
+    when_to_use: >-
+      Use it to take the agreed map into change control, to write a
+      cross-domain contract for a link, or to place a term or a scope change
+      in the model.
+    when_not_to_use: >-
+      It changes nothing and never presents a draft as agreed. What it returns
+      is not approved meaning; only the catalog is authoritative.
+    inputs:
+      - fact: "The model of the product's domain"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+        note: "Which product's map is meant."
+    outputs:
+      - fact: "The agreed context map"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+      - fact: "A drafted context map"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "pt.not-found.context-map-not-found"
+      - "pt.not-ready.context-map-not-agreed"
+    permission: "pt:permission/bounded-context-mapping/read-context-map"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+        - "pt:role/catalog-steward"
+        - "pt:role/contract-and-tool-curator"
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "What agreement the map needs and who gives it (contract open question 1); if the Domain modeler's confirmation is enough, record-context-map-agreed changes."
+  - "The team's consensus is not a role's approval, so record-context-map-agreed carries no approval block: it records a decision made in Consensus decision-making."
+  - "No event is declared: the agreed map stays inside the Product Ontology domain, and no cross-domain contract exists for which this capability is the emitting side."

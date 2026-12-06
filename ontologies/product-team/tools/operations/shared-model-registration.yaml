@@ -1,0 +1,297 @@
+# Tool design for the capability "Shared model registration" (Product Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/shared-model-registration, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# The mode is AI-led and human-approved: AI may find reusable models and
+# prepare offers; nothing is adopted, offered or changed until the Domain
+# modeler approves it. The registry itself is the Technical Team's; these
+# operations are the team's side of it.
+
+id: "pt:tools/operations/shared-model-registration"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/shared-model-registration"
+contract: "pt:catalog/contract/shared-model-registration"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/shared-model-registration/list-reusable-models"
+    purpose: "List registered models that may serve part of the product's domain, with their governing team, version and scope of meaning."
+    kind: query
+    when_to_use: >-
+      Use it when the team models part of its domain and wants to know whether a registered model could
+      be reused, or when the scope changes.
+    when_not_to_use: >-
+      A listed model is not judged compatible and is not adopted; it changes nothing in the product's
+      model or in the registry.
+    inputs:
+      - fact: "A registered model"
+        from: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A registered model"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "pt.not-found.registered-model-not-found"
+    permission: "pt:permission/shared-model-registration/list-reusable-models"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+        - "pt:role/catalog-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/shared-model-registration/propose-model-adoption"
+    purpose: "Propose adopting a registered model into the product's model, with the compatibility judgement behind it."
+    kind: command
+    when_to_use: >-
+      Use it when a registered model has been judged compatible with the product's domain and meanings.
+    when_not_to_use: >-
+      Nothing is adopted until the Domain modeler approves. Never for a model judged not compatible or
+      not yet judged.
+    inputs:
+      - fact: "A registered model"
+        from: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+        required: always
+      - fact: "The compatibility judgement"
+        from: "pt:role/domain-modeler"
+        personal_data: false
+        required: always
+        note: "Made with the Technical Team's method (tech:capability/model-reuse-compatibility-assessment)."
+    outputs:
+      - fact: "A proposed adoption, offer or change"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 2, 5]
+    errors:
+      - "pt.not-ready.model-compatibility-not-judged"
+      - "pt.declined.shared-model-not-compatible"
+      - "pt.not-found.registered-model-not-found"
+      - "pt.undecided.shared-model-versioning-convention"
+    permission: "pt:permission/shared-model-registration/propose-model-adoption"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/domain-modeler"
+      moment: before_effect
+      what_is_approved: "That the registered model, in the version named, is adopted into the product's model."
+    open: true
+    open_note: "No versioning convention for registered models is defined (contract open question 5)."
+
+  - id: "pt:operation/shared-model-registration/approve-model-adoption"
+    purpose: "Approve a proposed adoption, so the model becomes part of the product's model and the adoption is passed on for the dependency record."
+    kind: command
+    when_to_use: >-
+      Use it when the Domain modeler accepts a proposed adoption of a model judged compatible.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves no catalog meaning: the adopted model's meaning still goes
+      through Meaning approval.
+    inputs:
+      - fact: "A proposed adoption, offer or change"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "An adopted model"
+        to: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+    preconditions: [3, 4]
+    guarantees: [1, 5]
+    errors:
+      - "pt.not-ready.model-compatibility-not-judged"
+      - "pt.not-ready.shared-model-proposal-not-approved"
+    permission: "pt:permission/shared-model-registration/approve-model-adoption"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/domain-modeler"
+      moment: before_effect
+      what_is_approved: "The adoption of the model into the product's model."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/shared-model-registration/propose-model-offer"
+    purpose: "Prepare the offer of a model the team built to the shared semantic model registry, naming the team as its governing team."
+    kind: command
+    when_to_use: >-
+      Use it when the team sees that a model it built could serve other products, or the Technical Team
+      asks for it.
+    when_not_to_use: >-
+      Nothing is offered until the Domain modeler approves. Never for a model another team built, or one
+      not consistent with the approved catalog.
+    inputs:
+      - fact: "A model the team built"
+        from: "pt:role/domain-modeler"
+        personal_data: false
+        required: always
+      - fact: "Its consistency with the approved catalog"
+        from: "pt:role/catalog-steward"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A proposed adoption, offer or change"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [3, 4, 5]
+    errors:
+      - "pt.not-permitted.model-not-built-by-team"
+      - "pt.not-ready.offered-model-not-in-approved-catalog"
+      - "pt.undecided.shared-model-contribution-ip-step"
+      - "pt.undecided.shared-model-registrability-not-defined"
+    permission: "pt:permission/shared-model-registration/propose-model-offer"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+        - "pt:role/catalog-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/domain-modeler"
+      moment: before_effect
+      what_is_approved: "That the model is offered to the registry with this team as its governing team."
+    open: true
+    open_note: "Whether an IP step is needed and what makes a model registrable are not decided (contract open questions 1 and 3)."
+
+  - id: "pt:operation/shared-model-registration/approve-model-offer"
+    purpose: "Approve the offer of a model the team built, so it is handed to the Technical Team's registry with the team as its governing team."
+    kind: command
+    when_to_use: >-
+      Use it when the Domain modeler accepts a prepared offer.
+    when_not_to_use: >-
+      Never called by an AI agent. It registers nothing itself: registering is the Technical Team's, and
+      it passes no governance to the Technical Team.
+    inputs:
+      - fact: "A proposed adoption, offer or change"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A model offered for registration"
+        to: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+    preconditions: [1, 2, 4]
+    guarantees: [3, 4, 5]
+    errors:
+      - "pt.not-ready.shared-model-proposal-not-approved"
+      - "pt.undecided.shared-model-contribution-ip-step"
+      - "pt.undecided.shared-model-generalization"
+    permission: "pt:permission/shared-model-registration/approve-model-offer"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/domain-modeler"
+      moment: before_effect
+      what_is_approved: "The offer of the model, with this team named as its governing team."
+    open: true
+    open_note: "No cross-domain contract carries the offer to the registry, and whether generalization may change the model is not decided (contract open questions 4 and 6)."
+
+  - id: "pt:operation/shared-model-registration/decline-shared-model-proposal"
+    purpose: "Decline a proposed adoption, offer or change; nothing is adopted, offered or changed."
+    kind: command
+    when_to_use: >-
+      Use it when the Domain modeler does not accept a proposed adoption, offer or change.
+    when_not_to_use: >-
+      Never called by an AI agent. It removes nothing from the registry and ends no earlier adoption.
+    inputs:
+      - fact: "A proposed adoption, offer or change"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That the proposal is declined"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+    preconditions: []
+    guarantees: [5]
+    errors:
+      - "pt.declined.shared-model-proposal-not-approved"
+    permission: "pt:permission/shared-model-registration/decline-shared-model-proposal"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/domain-modeler"
+      moment: before_effect
+      what_is_approved: "That the proposal does not go ahead, and why."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/shared-model-registration/record-model-change-decision"
+    purpose: "Record the team's decision, as governing team, on a change put forward to a model it built, and the new version if it changes."
+    kind: command
+    when_to_use: >-
+      Use it when a change to a model this team governs is put forward by the team, an adopting team or
+      the Technical Team.
+    when_not_to_use: >-
+      Never for a model another team governs: put the change to that team. It does not tell adopting
+      teams of the change; that sits with the Technical Team's registry.
+    inputs:
+      - fact: "A proposed change to a model the team governs"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From the Domain modeler, or from the registry on another team's behalf."
+    outputs:
+      - fact: "The governing team's decision on a change"
+        to: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [4, 5, 6]
+    errors:
+      - "pt.not-permitted.shared-model-changed-only-by-governing-team"
+      - "pt.not-ready.shared-model-proposal-not-approved"
+      - "pt.undecided.reusers-consultation-before-change"
+      - "pt.undecided.shared-model-versioning-convention"
+    permission: "pt:permission/shared-model-registration/record-model-change-decision"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/domain-modeler"
+      moment: before_effect
+      what_is_approved: "Whether the model changes, and its new version."
+    open: true
+    open_note: "How reusing teams are consulted before a change, and the versioning convention, are not defined (contract open questions 2 and 5)."
+
+events: []
+
+open_questions:
+  - "No event: the two-way row 'shared model registry; originating team governs' has no cross-domain contract, and which side owns one is not recorded (contract open question 6)."
+  - "Whether a team building its ontology may offer a model before approval of first meaning is open (contract open question 7)."
+  - "The personal-data flags (none) assume a registered model names no person; not reviewed by Data Management & Security."

@@ -51,6 +51,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Identity lifecycle management](identity-lifecycle-management.md) | Creates, maintains and retires the identities of people, services and agents that access is granted to. | draft |
 | [Individual management coaching](individual-management-coaching.md) | Coaches a colleague on self-management so they build their own sustainable solutions. | draft |
 | [IP assignment preparation](ip-assignment-preparation.md) | Prepares IP assignments for Management Team approval, including those the sale or spin-off of a product needs. | draft |
+| [IP recording](ip-recording.md) | Records Durion's intellectual property assets and where they came from (graph description). | draft |
 | [Legal awareness training](legal-awareness-training.md) | Teaches teams the legal constraints that recur in their work, so they recognise them before asking for advice (graph description, candidate). | draft |
 | [Legal constraint explanation](legal-constraint-explanation.md) | Explains to a team which legal constraints apply to what it wants to do, and why. | draft |
 | [Legal hold handling](legal-hold-handling.md) | Receives legal hold requests, sets what each hold covers across everything Durion holds, tells whoever holds the records to suspend their disposal, and lifts the hold when the matter ends. | draft |
