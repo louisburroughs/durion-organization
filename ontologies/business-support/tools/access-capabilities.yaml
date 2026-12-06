@@ -879,6 +879,17 @@ access_capabilities:
   roles:
   - tech:role/sourcing-analyst
   - pt:role/product-engineer
+- id: bss:access/licence-clearance-recording
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/licence-clearance-recording/record-licence-clearance
+  - bss:permission/licence-clearance-recording/read-licence-clearance
+  - bss:permission/licence-clearance-recording/dispose-licence-clearance-record
+  basis: owned_by
+  roles:
+  - bss:role/ip-recorder
 - id: bss:access/market-research-methods-stewardship
   label: Keeping the market and competitor research methods
   description: Draft, approve and read the market and competitor research methods, and read the goal and measure-setting method to judge its fit with marketing goals.
@@ -1914,6 +1925,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/consensus-facilitator
+- id: bss:access/reporting-standards-definition
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/reporting-standards-definition/propose-reporting-standard
+  - bss:permission/reporting-standards-definition/publish-reporting-standard
+  - bss:permission/reporting-standards-definition/read-published-standard
+  basis: owned_by
+  roles:
+  - bss:role/analytics-methods-steward
 - id: bss:access/request-route-upkeep-review
   label: Checking request routes against routings
   description: See which requests were routed to which domain, to keep the published request routes right.

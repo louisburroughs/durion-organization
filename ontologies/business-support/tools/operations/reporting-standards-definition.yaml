@@ -1,0 +1,157 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/reporting-standards-definition.
+
+id: "bss:tools/operations/reporting-standards-definition"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/reporting-standards-definition"
+contract: "bss:catalog/contract/reporting-standards-definition"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+
+operations:
+  - id: "bss:operation/reporting-standards-definition/propose-reporting-standard"
+    purpose: "Draft a new, changed or clarified reporting standard and its common metric definitions."
+    kind: command
+    when_to_use: >-
+      Use it when a need for a common metric or a change to a standard is raised, when two
+      teams are found to report the same measure differently and the standard is unclear,
+      or at the library's review. A person leads; an AI agent may help in that person's
+      session.
+    when_not_to_use: >-
+      It produces no team's report and judges or corrects no team's numbers. It does not
+      decide how teams agree a standard or whether a standard binds them: both are open, so
+      stop and raise the question.
+    inputs:
+      - fact: "Standard need"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "From a team or Product economics & profit participation; no context-map row carries it from Service request intake to this subdomain (contract open question 7)."
+      - fact: "Report of an inconsistency between teams"
+        from: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+        required: conditional
+        note: "May also come from the Management Team or a team; whether the cause is the standard or a team's data is open (contract open question 3)."
+      - fact: "Feedback from teaching the standards"
+        from: "bss:role/marketing-analytics-trainer"
+        personal_data: false
+        required: conditional
+        note: "When there is any; nothing about an individual."
+    outputs:
+      - fact: "Draft reporting standard"
+        to: "bss:role/analytics-methods-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 4, 5]
+    errors:
+      - "bss.declined.marketing-and-analysis-stay-with-team"
+      - "bss.declined.team-figures-not-judged-or-corrected"
+      - "bss.undecided.reporting-inconsistency-cause"
+      - "bss.undecided.reporting-standard-agreement-route"
+    permission: "bss:permission/reporting-standards-definition/propose-reporting-standard"
+    callers:
+      roles:
+        - "bss:role/analytics-methods-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How a standard is agreed (contract open question 1) and the cause of an inconsistency (open question 3) are open."
+
+  - id: "bss:operation/reporting-standards-definition/publish-reporting-standard"
+    purpose: "Publish a settled reporting standard once for every team and for Product economics & profit participation."
+    kind: command
+    when_to_use: >-
+      Use it when the analytics methods steward has settled a drafted or clarified standard.
+      The last published standard stays in force until a new one is published.
+    when_not_to_use: >-
+      It is not an approval a team needs before using a standard, and it does not make a
+      standard binding on a team. If a standard needs teams' agreement or Management
+      approval first, that is not decided: stop and raise the question.
+    inputs:
+      - fact: "Draft reporting standard"
+        from: "bss:role/analytics-methods-steward"
+        personal_data: false
+        required: always
+        note: "Settled by the steward; whether more agreement is needed is open (contract open question 1)."
+    outputs:
+      - fact: "Published reporting standard"
+        to: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+      - fact: "Published reporting standard"
+        to: "pt:subdomain/business-analytics"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 2, 4]
+    errors:
+      - "bss.not-ready.reporting-standard-not-published"
+      - "bss.undecided.reporting-standard-agreement-route"
+    permission: "bss:permission/reporting-standards-definition/publish-reporting-standard"
+    callers:
+      roles:
+        - "bss:role/analytics-methods-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Agreement route and whether reporting standards are Management-approved standards (contract open question 1); publication through this capability or the Analytics method library (open question 5); no context-map row carries the standards to Product Teams' Business analytics by name (open question 6)."
+
+  - id: "bss:operation/reporting-standards-definition/read-published-standard"
+    purpose: "Pick up the published reporting standards and common metric definitions."
+    kind: query
+    when_to_use: >-
+      Use it whenever a team or Product economics & profit participation wants to know how
+      a measure is reported, for example when a team's product-level P&L is built for a
+      closed period. It needs no request and no approval.
+    when_not_to_use: >-
+      It shows no draft that has not been settled and returns a standard, never a report or
+      a figure.
+    inputs:
+      - fact: "The measure to be reported"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "What the reader wants a definition for; reading needs no request."
+    outputs:
+      - fact: "Published reporting standard"
+        to: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+      - fact: "Published reporting standard"
+        to: "pt:subdomain/business-analytics"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3]
+    errors:
+      - "bss.not-found.no-reporting-standard-published"
+      - "bss.not-ready.reporting-standard-not-published"
+      - "bss.undecided.reporting-standard-binding"
+    permission: "bss:permission/reporting-standards-definition/read-published-standard"
+    callers:
+      roles:
+        - "bss:role/product-economics-analyst"
+        - "pt:role/business-analyst"
+        - "pt:role/team-finance-steward"
+        - "bss:role/analytics-methods-steward"
+        - "bss:role/marketing-analytics-trainer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a team must report to the standard is open (contract open question 1). No context-map row carries the standards to the Management Team, so none of its roles is a caller (open question 6)."
+
+events:
+  - id: "bss:event/reporting-standards-definition/reporting-standard-published"
+    direction: emits
+    fact: "Published reporting standard"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/business-analytics-methods-training-to-product-economics-profit-participation-reporting-standards"
+    counterpart: "bss:subdomain/product-economics-profit-participation"
+    operation: "bss:operation/reporting-standards-definition/publish-reporting-standard"
+
+open_questions:
+  - "No reporting standard has content yet; every read fails with not-found until one is published (contract open question 2)."
+  - "How a standard is agreed and whether it binds a team decide whether publish-reporting-standard needs an approval step (contract open question 1)."
+  - "The standard need from Service request intake has no context-map row (contract open question 7)."

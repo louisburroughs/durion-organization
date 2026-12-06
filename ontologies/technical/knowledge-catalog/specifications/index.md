@@ -25,6 +25,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Mentor matching](mentor-matching.feature) | 5 scenarios. | draft |
 | [Model provider watch](model-provider-watch.feature) | 4 scenarios. | draft |
 | [New-hire onboarding](new-hire-onboarding.feature) | 5 scenarios. | draft |
+| [Non-production isolation](non-production-isolation.feature) | 4 scenarios. | draft |
 | [Observability pattern adoption](observability-pattern-adoption.feature) | 4 scenarios. | draft |
 | [Product Team innovation intake](product-team-innovation-intake.feature) | 5 scenarios. | draft |
 | [Profit-share allocation](profit-share-allocation.feature) | 5 scenarios. | draft |

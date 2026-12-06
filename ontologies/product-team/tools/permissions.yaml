@@ -656,6 +656,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read what customer research found about a problem, without the research material or who took part.
   described: true
+- id: pt:permission/customer-dispute-referral/check-dispute-signals
+  capability: pt:capability/customer-dispute-referral
+  kind: query
+  operations:
+  - pt:operation/customer-dispute-referral/check-dispute-signals
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/customer-dispute-referral/propose-referral
+  capability: pt:capability/customer-dispute-referral
+  kind: command
+  operations:
+  - pt:operation/customer-dispute-referral/propose-referral
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/customer-dispute-referral/hand-over-referral
+  capability: pt:capability/customer-dispute-referral
+  kind: command
+  operations:
+  - pt:operation/customer-dispute-referral/hand-over-referral
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/customer-dispute-referral/read-referral
+  capability: pt:capability/customer-dispute-referral
+  kind: query
+  operations:
+  - pt:operation/customer-dispute-referral/read-referral
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/customer-environment-and-data-migration/propose-migration-result
   capability: pt:capability/customer-environment-and-data-migration
   kind: command

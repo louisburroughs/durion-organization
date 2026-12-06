@@ -32,6 +32,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Deadlock escalation](deadlock-escalation.md) | Taking an issue that stays unresolved after direct discussion, renegotiation, facilitation and conflict coaching to the Management Team. | draft |
 | [Facilitation, coaching and advice requests](facilitation-and-mediation-requests.md) | Asking Business Support for consensus facilitation, coaching or advice when the team cannot reach consensus or settle a disagreement on its own. | draft |
 | [Financial risk reporting](financial-risk-reporting.md) | Identifying the financial risks in the product's budget, forecast and P&L and reporting them to the Management Team's Enterprise risk. | draft |
+| [Improvement outcome review](improvement-outcome-review.md) | Checking, after an improvement or a new release reaches customers, whether it achieved what the roadmap intended, and feeding the result back into the roadmap (graph description, unchanged in meaning). | draft |
 | [Innovation sharing](innovation-sharing.md) | Hands locally discovered innovations to the Technical Team to generalize and reuse. | draft |
 | [Key dependency tracking](key-dependency-tracking.md) | Managing the team's own key-person dependency: identifying where the product's operation, knowledge or critical access rests with a single holder, and reducing those dependencies before they threaten support of the product. | draft |
 | [Lead generation](lead-generation.md) | Turns prospect interest into leads and hands them to sales. | draft |

@@ -41,6 +41,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Control testing](control-testing.feature) | 5 scenarios. | draft |
 | [Corporate capital spending planning](corporate-capital-spending-planning.feature) | 5 scenarios. | draft |
 | [Corporate communications](corporate-communications.feature) | 5 scenarios. | draft |
+| [Corporate continuity planning](corporate-continuity-planning.feature) | 5 scenarios. | draft |
 | [Corporate performance measurement](corporate-performance-measurement.feature) | 4 scenarios. | draft |
 | [Corporate purchasing](corporate-purchasing.feature) | 5 scenarios. | draft |
 | [Corporate records keeping](corporate-records-keeping.feature) | 5 scenarios. | draft |

@@ -1,0 +1,132 @@
+---
+id: bss:catalog/contract/tmlu-review
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: bss:capability/tmlu-review
+graph_nodes: [bss:capability/tmlu-review]
+sources:
+  - bss:catalog/capability/tmlu-review
+  - bss:catalog/specification/tmlu-review
+  - bss:catalog/policy/business-support-team-keeps-its-own-tmlu-records
+  - bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record
+  - bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
+  - bss:catalog/contract/tmlu-negotiation
+  - bss:catalog/contract/tmlu-record-keeping
+  - bss:catalog/contract/tmlu-commitment-mediation
+  - bss:catalog/contract/escalation-process-history
+  - mgmt:catalog/invariant/only-management-ends-employment
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/domain-map.md
+---
+
+# TMLU review: capability contract
+
+Promises a Business Support Team member and the rest of the team that the member's commitments are reviewed by people, that a review ends with a result about the commitments under review (they stand, or one is to be renegotiated), that a flag raised with the help of AI is never that result, and that the review by itself changes no TMLU, escalates nothing, ends nobody's employment and tells nothing of its content outside the team's own TMLU records. It sits in **Responsibilities & TMLUs** (Business Support Team, Team Management). Written for `bss:journey/unfulfilled-commitment-resolution`, stage 1, Direct discussion within the team. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The member's current TMLU | What the member and the rest of the team last recorded as the member's commitments | Responsibilities & TMLUs (the team's own TMLU records; `bss:capability/tmlu-record-keeping`, its first output) | yes; never leaves the team's own TMLU records | always |
+| The occasion for the review | That a member's commitment is said not to be met (journey trigger), that a review falls due under the TMLU procedures or a member or the team asks for one (`bss:journey/tmlu-review-cycle`, trigger), that work and commitments diverge, or that a member returns from a long absence | Responsibilities & TMLUs (Business Support TMLU record keeper). What counts as not met and who may raise it is Open (open question 3); the interval of a scheduled review is Open (open question 2) | yes: it is about a named member | always |
+| Evidence of work delivered against the commitments | What has been delivered, set against the member's commitments | Project management (`bss:journey/tmlu-review-cycle`, stage 2, Progress tracking and Work-to-commitment matching; Business Support work coordinator), same domain | yes | Open: no source says a review cannot be held without it |
+| A flag prepared with the help of AI | That a commitment appears not to fit the work, for the people who review (graph mode reason) | Open: what an AI agent may read is not decided (open question 6) | yes | Open |
+| The review between people | That the member and the rest of the team have held the review (for an unfulfilled commitment, the direct discussion), and what they found | The member concerned and the members who take part. Who takes part is Open (open question 2) | yes; held in the team's own TMLU records | always, for a result |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The result of the review | That the commitments under review stand, or that a commitment is to be renegotiated, with what the people found | Responsibilities & TMLUs only (the team's own TMLU records; Business Support TMLU record keeper). Whether it is part of the TMLU record is Open (open question 7) | yes; never leaves the team's own records |
+| That a commitment is to be renegotiated | A fact about the review, for the renegotiation | Responsibilities & TMLUs (`bss:capability/tmlu-negotiation`; journey stage 2) | yes |
+| A fact about the review | That a member's commitments were reviewed, or that a direct discussion was held, and which result it had; never the content of the TMLU or what was said | Roles of the team that need it (Business Support work coordinator, Business Support consensus steward). How it reaches Escalation process history, Coaching & Advice, is Open (open question 5) | yes |
+
+## Preconditions
+
+1. The person is a member of the Business Support Team and has a current TMLU in the team's own TMLU records (specification, Background; made true by `bss:capability/tmlu-record-keeping`, its contract's guarantee 1).
+2. There is an occasion for the review: a member has raised that a commitment is not being met, a review falls due or is asked for, work and commitments diverge, or a member returns from a long absence ("A direct discussion finds that an unmet commitment is being met again"; "A commitment the direct discussion does not settle goes to renegotiation"; entry, Starts when).
+3. For a result: the review has been held between people ("A flag raised with the help of AI is not a review"; graph mode reason, a candidate). Who takes part is Open (open question 2).
+
+## Guarantees
+
+1. A review ends with a result reached by the people in it: the commitments under review stand, or a commitment is to be renegotiated ("A direct discussion finds that an unmet commitment is being met again"; "A commitment the direct discussion does not settle goes to renegotiation").
+2. A flag or other evidence prepared with the help of AI, or shown by progress tracking, is not a review and gives no result ("A flag raised with the help of AI is not a review"; graph mode reason).
+3. The review by itself changes no TMLU: the current TMLU stands until a renegotiated one replaces it in TMLU record keeping (first three scenarios; `bss:catalog/contract/tmlu-negotiation`, guarantee 1; `bss:catalog/contract/tmlu-record-keeping`, guarantee 1).
+4. Only a fact about the review leaves Responsibilities & TMLUs: that it was held and which result it had, never the content of the TMLU or what was said ("What is said in a review stays in the team's own records"; `bss:catalog/policy/business-support-team-keeps-its-own-tmlu-records`, point 4, *Proposed* there; domain map, Decisions from review, "What is shared on escalation?").
+5. The review escalates nothing and ends nobody's employment: its result is about the commitment only ("A review escalates nothing and ends no employment"; `mgmt:catalog/invariant/only-management-ends-employment`; escalation sits in `bss:capability/escalation-to-management-team`).
+6. No Business Support service holds the TMLU or the review: TMLU facilitation holds no TMLU record, and nothing said in conflict coaching comes back into the review (`bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record`; `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`). No scenario.
+7. The review changes no allocation of responsibilities, no work plan and no pay (entry; those sit in Responsibility allocation, Team work planning and the Management Team). No scenario.
+
+## Error behaviour
+
+Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are new with this contract.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A review is asked for a person who is not a member of the Business Support Team | `bss.not-found.own-tmlu-review-person-not-a-team-member` | No review is opened (precondition 1) | Check which person is meant |
+| A review is asked for and the team keeps no TMLU record for the member | `bss.not-found.own-tmlu-record-not-found` (exists) | No review is opened | A member with no recorded TMLU has none to review: the first TMLU is negotiated and recorded first |
+| A review, or its result, is looked for and none is recorded for the member | `bss.not-found.own-tmlu-review-not-found` | Nothing changes | Check whether a review has been opened |
+| A flag or other evidence is to stand, or to be recorded, as the result of a review, and no review has been held between people | `bss.not-ready.own-tmlu-review-not-held` | There is no result; the current TMLU stands (guarantee 2) | Hold the review, or the direct discussion |
+| A review is opened because a commitment is said not to be met, and it matters what counts as not met or who may raise it | `bss.undecided.own-unfulfilled-commitment-not-defined` | Open; a review may still be held on what a member raises | Stop and raise the open question (open question 3) |
+| A scheduled review is to be found due and no review interval is recorded | `bss.undecided.own-tmlu-review-interval-not-set` | Open; no review is opened as a scheduled one | Stop and raise the open question (open question 2). A review that is raised or asked for does not depend on it |
+| It matters who takes part in a review or how its result is reached; or the member disagrees with the result | `bss.undecided.own-tmlu-review-conduct-not-defined` | Open; a recorded result stands as recorded | Stop and raise the open question (open questions 2 and 8) |
+| It matters what the TMLU procedures require of a review | `bss.undecided.own-tmlu-procedures-not-available` (exists) | Open | Stop and raise the open question with Governance (open question 2) |
+| The content of the TMLU or of the review is asked for outside the team's own TMLU records | `bss.not-permitted.own-tmlu-content-stays-in-team-records` (exists) | Nothing of the content is given (guarantee 4) | Ask for a fact about the review only; on escalation, the Management Team asks Business Support for the steps already taken |
+| Another member asks to see the content of the member's TMLU for the review, and no rule says who in the team may see it | `bss.undecided.own-tmlu-record-access-within-the-team` (exists) | Open; nothing is shown | Stop and raise the open question (open question 6) |
+| An AI agent is to read a member's TMLU to prepare a flag, and no rule says what it may read | `bss.undecided.own-tmlu-read-by-ai-for-review` | Open; nothing is read and no flag is prepared | Stop and raise the open question (open question 6) |
+| The review is asked to change the TMLU itself, to escalate, to end or settle employment, or to change the allocation of responsibilities, the work plan or pay | `bss.declined.outside-own-tmlu-review` | None of these changes (guarantees 3, 5 and 7) | TMLU negotiation for a renegotiation; Escalation to Management Team; the Management Team for employment; Responsibility allocation or Team work planning |
+| The team's own members ask for conflict coaching over the unmet commitment | `bss.undecided.tmlu-commitment-coaching-for-team-without-link` (exists) | Open; the review is not held up | Stop and raise the open question (open question 4) |
+| The fact that a direct discussion was held is to be reported on escalation | `bss.undecided.process-history-source-and-matching` (exists) | Open; nothing said is passed on | Stop and raise the open question (open question 5) |
+| A member has a personal stake in another member's review, or it matters whether the reviewed member takes part in a decision on their own TMLU | `bss.undecided.own-personal-stake-in-decision` (exists) | Open | Stop and raise the open question (open question 9) |
+
+Facilitation or coaching that is not asked for is not an error: the review is the member's and the team's.
+
+## Rules enforced
+
+- `bss:catalog/policy/business-support-team-keeps-its-own-tmlu-records`: guarantees 3 and 4, the Personal data columns and the content error row.
+- `bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record` and `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`: guarantee 6.
+- `mgmt:catalog/invariant/only-management-ends-employment`: guarantee 5.
+- Business Support domain map, Decisions from review, "What is shared on escalation?": guarantee 4.
+- The TMLU procedures sit in Governance (Management domain map, Decisions from review, "Who owns the TMLU procedures?"); not in a catalog. They would show as the review interval, who takes part and how a result is reached; Open until they are.
+
+Guarantees 1 and 2 and precondition 3 rest on the graph's mode reason, which is a candidate.
+
+## Related capabilities
+
+Edges to capabilities of `bss:journey/unfulfilled-commitment-resolution` only. Proposed; not in a graph.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `bss:capability/tmlu-review` | precedes | `bss:capability/tmlu-negotiation` | Stage 1 before stage 2: a commitment the direct discussion does not settle is renegotiated ("A commitment the direct discussion does not settle goes to renegotiation"). Mere order: no precondition of `bss:catalog/contract/tmlu-negotiation` rests on a review's result, and the negotiation is also used without a review |
+| `bss:capability/tmlu-review` | precedes | `bss:capability/tmlu-commitment-mediation` | Stage 1 before stage 3 ("after direct discussion and renegotiation", context map, section 1). Mere order: whether the earlier steps are a condition of conflict coaching is undecided (`bss:catalog/contract/tmlu-commitment-mediation`, precondition 3 and open question 1) |
+
+Not reported, because the sources show no more than the order of the stages: an edge to `bss:capability/escalation-to-management-team`, `bss:capability/unresolved-issue-handover` or `mgmt:capability/escalated-deadlock-resolution` (stage 4; the review escalates nothing, guarantee 5), to `bss:capability/escalation-process-history` (how it learns that a direct discussion was held is open), or to `bss:capability/tmlu-record-keeping` (stage 5; it records the outcome of the journey, not the review's result, and whether the result is part of the record is open).
+
+## Links
+
+- Capability entry: [`../capabilities/tmlu-review.md`](../capabilities/tmlu-review.md)
+- Specification: [`../specifications/tmlu-review.feature`](../specifications/tmlu-review.feature)
+- Rules: [`business-support-team-keeps-its-own-tmlu-records`](../policies/business-support-team-keeps-its-own-tmlu-records.md), [`tmlu-facilitation-holds-no-tmlu-record`](../policies/tmlu-facilitation-holds-no-tmlu-record.md), [`coaching-content-stays-behind-confidentiality-wall`](../policies/coaching-content-stays-behind-confidentiality-wall.md), [`only-management-ends-employment`](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md)
+- Decisions: Business Support domain map, Decisions from review, "Who keeps TMLU records?", "What is shared on escalation?" and "Does Business Support act as a neutral go-between (a mediator) inside a team?"; Management domain map, Decisions from review, "Who owns the TMLU procedures?".
+- Capability contracts it follows or hands to: [`tmlu-record-keeping.md`](tmlu-record-keeping.md), [`tmlu-negotiation.md`](tmlu-negotiation.md), [`tmlu-commitment-mediation.md`](tmlu-commitment-mediation.md), [`escalation-process-history.md`](escalation-process-history.md).
+- Cross-domain contracts it relies on: none exists, and none was written. No context-map row links the team's own Responsibilities & TMLUs with Conflict coaching & advice or with Consensus facilitation & escalation support (Coaching & Advice), or brings the TMLU procedures from Governance. The links to Project management and Consensus decisions & escalation are inside Team Management, where a model may be shared. The Product Team's capability of the same name is [`pt:catalog/contract/tmlu-review`](../../../product-team/knowledge-catalog/contracts/tmlu-review.md), for comparison.
+
+## Open questions
+
+1. Whether the direct discussion of stage 1 is this capability or one of its own (journey gap; entry, open question 1).
+2. What the TMLU procedures (Governance) require: the interval of a scheduled review, who takes part, who may ask for one, how a result is reached. No catalog entry holds them and no context-map row brings them to the team's own Responsibilities & TMLUs.
+3. What counts as an unfulfilled commitment, and who may say so (Business Support glossary, "Unfulfilled TMLU commitment").
+4. Conflict coaching of the team's own members: no context-map row from the team's own Responsibilities & TMLUs to Conflict coaching & advice, and whether a Conflict coach may coach inside the coach's own team is undecided (journey stage 3 gap).
+5. How the fact that a direct discussion was held reaches Escalation process history on escalation (`bss:catalog/contract/escalation-process-history`, open question 1).
+6. What an AI agent may read to prepare a flag, and who in the team may see the content of a member's TMLU (`bss:catalog/contract/tmlu-record-keeping`, open question 3).
+7. Where the result of a review is kept and for how long.
+8. What follows when the member disagrees with the result, or with the finding that a commitment is not met.
+9. Whether the reviewed member takes part in a decision on their own TMLU, and how a personal stake in another member's review is handled.
+10. Guarantees 6 and 7 have no scenario.
+11. No legal point is stated. Law on a review of an employee's commitments as an employment or performance record (US federal and the states involved, which are not listed; Canada by province) has no source in the RAG.

@@ -27,6 +27,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Mentor matching](mentor-matching.md) | Pairs each developing member with an experienced mentor suited to their development plan. | draft |
 | [Model provider watch](model-provider-watch.md) | Watches AI model providers for model changes and end of support, and tells the teams when a model they depend on changes or is ending. | draft |
 | [New-hire onboarding](new-hire-onboarding.md) | Welcomes new hires and developing employees placed in the Technical Team and gets them working in its lab environment. | draft |
+| [Non-production isolation](non-production-isolation.md) | Keeps the Technical Team's tools-development sandboxes separate from any production system and from the Product Teams' own product-development sandboxes. | draft |
 | [Observability pattern adoption](observability-pattern-adoption.md) | Turns the observability patterns in the reference architectures into practices and tooling Product Teams can use (graph description, unchanged in meaning). | draft |
 | [Operating budget planning](operating-budget-planning.md) | Preparing and agreeing the Technical Team's operating budget. | draft |
 | [Product Team innovation intake](product-team-innovation-intake.md) | Receiving innovations that Product Teams discover locally and investigating them through experiments. | draft |

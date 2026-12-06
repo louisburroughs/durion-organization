@@ -1436,6 +1436,36 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read the approved view of the legal obligations that bind Durion; it holds no personal data.
   described: true
+- id: bss:permission/licence-clearance-recording/record-licence-clearance
+  capability: bss:capability/licence-clearance-recording
+  kind: command
+  operations:
+  - bss:operation/licence-clearance-recording/record-licence-clearance
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/licence-clearance-recording/read-licence-clearance
+  capability: bss:capability/licence-clearance-recording
+  kind: query
+  operations:
+  - bss:operation/licence-clearance-recording/read-licence-clearance
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/licence-clearance-recording/dispose-licence-clearance-record
+  capability: bss:capability/licence-clearance-recording
+  kind: command
+  operations:
+  - bss:operation/licence-clearance-recording/dispose-licence-clearance-record
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/market-and-competitor-research-methods/propose-method
   capability: bss:capability/market-and-competitor-research-methods
   kind: command
@@ -2346,6 +2376,36 @@ permissions:
   ai_agent: with_person
   description: Read the approved advice given to a team about a vendor relationship that came up for decision.
   described: true
+- id: bss:permission/reporting-standards-definition/propose-reporting-standard
+  capability: bss:capability/reporting-standards-definition
+  kind: command
+  operations:
+  - bss:operation/reporting-standards-definition/propose-reporting-standard
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/reporting-standards-definition/publish-reporting-standard
+  capability: bss:capability/reporting-standards-definition
+  kind: command
+  operations:
+  - bss:operation/reporting-standards-definition/publish-reporting-standard
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/reporting-standards-definition/read-published-standard
+  capability: bss:capability/reporting-standards-definition
+  kind: query
+  operations:
+  - bss:operation/reporting-standards-definition/read-published-standard
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: bss:permission/resignation-receipt/record-resignation
   capability: bss:capability/resignation-receipt
   kind: command

@@ -1,0 +1,45 @@
+# id: pt:catalog/specification/feedback-collection-and-consolidation
+# status: draft
+# steward: TBD
+# capability: pt:capability/feedback-collection-and-consolidation
+# sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode and mode reason, role edges),
+#          ontologies/product-team/domain-models/context-map.md (rows "questions & complaints",
+#          "renewal & expansion signals", "feedback & needs"),
+#          ontologies/product-team/domain-models/journey-map.md (Off-boarding a customer, stage 6;
+#          Agreeing the product roadmap, stage 2),
+#          pt:catalog/contract/customer-off-boarding (guarantee 7)
+# rules: pt:catalog/invariant/consensus-not-voting
+# Not covered, because undecided: feedback straight from customers; whether feedback may name a person;
+# how long feedback is kept; a customer who asks that what it said not be used; feedback that reveals a
+# support matter; whether a role reviews the consolidated feedback afterwards.
+# See Open questions in capabilities/feedback-collection-and-consolidation.md.
+Feature: Feedback collection and consolidation
+
+  Scenario: Questions, complaints and signals from support and accounts become one body of feedback
+    Given the Support specialist has passed on questions and complaints from support cases
+    And the Customer success partner has passed on renewal and expansion signals from accounts
+    When they reach Customer feedback & discovery
+    Then each is part of one body of feedback, with where it came from kept
+
+  Scenario: The same feedback from several sources is held once
+    Given the same customer problem has reached Customer feedback & discovery from more than one source
+    When the feedback is consolidated
+    Then the problem is held once in the body of feedback
+    And every source it came from is kept with it
+
+  Scenario: The reasons a departing customer gives join the body of feedback
+    Given a customer is being off-boarded
+    And Customer off-boarding has recorded the reasons the customer gave for leaving and passed them on
+    When the reasons reach Customer feedback & discovery
+    Then they are part of the body of feedback, available to Customer need synthesis
+
+  Scenario: Feedback is consolidated without waiting for a person
+    Given an item of feedback has reached Customer feedback & discovery
+    When it is gathered and merged
+    Then it is part of the body of feedback without a person approving it first
+
+  Scenario: Consolidated feedback is not a stated need and decides nothing on the roadmap
+    Given the body of feedback holds feedback on a customer problem
+    When it is asked for as a stated need or as a decision on the roadmap
+    Then it is not given as either
+    And it is taken to Customer need synthesis to be stated as a need, or to the team's consensus for the roadmap

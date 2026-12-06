@@ -484,6 +484,18 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/product-designer
+- id: pt:access/customer-dispute-referral
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/customer-dispute-referral/check-dispute-signals
+  - pt:permission/customer-dispute-referral/propose-referral
+  - pt:permission/customer-dispute-referral/hand-over-referral
+  - pt:permission/customer-dispute-referral/read-referral
+  basis: owned_by
+  roles:
+  - pt:role/account-executive
 - id: pt:access/customer-environment-closing
   label: Closing a departing customer's environment
   description: Preparing, approving or declining, carrying out and confirming the closure of a departing customer's environment and the return or deletion of its data.
