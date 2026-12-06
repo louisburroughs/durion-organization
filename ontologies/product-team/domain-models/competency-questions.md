@@ -2136,3 +2136,65 @@ Result on 6 December 2026: **0 answered, 2 partly, 1 not** (of 3).
 - **How:** Ends when of knowledge-catalog/capabilities/feature-implementation.md; Outputs, guarantee 5 and Error behaviour of knowledge-catalog/contracts/feature-implementation.md; `uses` edges of tech:journey/mandatory-change-method-supply in ontologies/technical/knowledge-graph/graph.yaml and of mgmt:journey/mandatory-cross-team-change in ontologies/management/knowledge-graph/graph.yaml; outputs and errors of read-feature-changes in tools/operations/feature-implementation.yaml.
 - **Answer:** The entry ends the team's part when the change is built and passes deployment to DevOps (guarantee 5), but this journey uses no DevOps capability, while mgmt:journey/mandatory-cross-team-change uses pt:capability/release-deployment at stage 4 for the same kind of change. How far the change has come goes to Project management only through read-feature-changes, which stops on pt.undecided.progress-from-product-engineering-not-agreed; a missed date stops on mgmt.undecided.missed-fixed-date-handling.
 - **Gap:** A stage. The journey can track a change to its date at stage 8 without any stage in which the change reaches production, so 'carried out' is not defined for this journey; progress back and a missed date are already parked.
+
+The questions below are for the journey *Carrying out a mandatory change in the product* (`pt:journey/mandatory-change-implementation`): the Product Team capability written for it, Automated testing at stage 4, "Carrying out the change" (`pt:capability/automated-testing`, in Product engineering), and how it meets the journey's other capabilities (Mandatory change planning at stages 1 and 2, Migration method development and Mandatory change tooling at stage 3, Feature implementation and Live product maintenance at stage 4, Release deployment and Progress tracking at stage 5). They were proposed by the `pt-product-development` domain agent on 6 December 2026 and tested by it against the graphs, the catalog and the tool designs as they stood that day. They are **Proposals**: none is agreed. Each answer was read from the graph, the catalog or the tool designs, not from outside knowledge. Nothing was fixed during this test; the entries record what it found.
+
+Result on 6 December 2026: **0 answered, 2 partly, 1 not** (of 3).
+
+## `pt-mandimpl-01` What must be true before a mandatory change built at stage 4 goes to DevOps as a release at stage 5, which capability makes each of those things true, and do Feature implementation and Automated testing agree on whether the tests or the Product engineer's approval come first?
+
+- **Kind:** dependency
+- **Asked by:** pt:role/delivery-engineer
+- **Answered today:** partly
+- **How:** Preconditions, Guarantees and Related capabilities of knowledge-catalog/contracts/automated-testing.md and knowledge-catalog/contracts/feature-implementation.md; precondition 1 of knowledge-catalog/contracts/release-deployment.md; scenario 'A built change stands only once the Product engineer has approved it' in knowledge-catalog/specifications/feature-implementation.feature; typed edges of pt:capability/automated-testing in ontologies/product-team/knowledge-graph/graph.yaml; outputs of record-test-run and approve-feature-change in tools/operations/.
+- **Answer:** Automated testing `requires` Feature implementation (a built change exists) and `precedes` Release deployment; a change whose tests fail is not passed on (guarantee 2, pt.declined.change-failed-automated-tests), and a release is 'built and verified in the pipeline' (glossary, draft). Release deployment's own precondition is only the release's approval, whose approver is open. But Feature implementation's scenario and approve-feature-change pass the change to DevOps as a release as soon as the Product engineer approves it, with no test result among their inputs, while record-test-run also sends 'A verified change' to DevOps. So two outputs reach DevOps and neither contract says which comes first.
+- **Gap:** A specification outcome. The two contracts give two routes to DevOps; nothing says whether the Product engineer approves before or after the tests pass, or whether DevOps receives a release only once both hold. Release over a failed test is already with the steward.
+
+## `pt-mandimpl-02` If the Management Team's policy 'A mandatory cross-team change is declared and tracked in Shared services management' changed, which capabilities used by this journey would an impact check reach, and which that handle the change would it miss?
+
+- **Kind:** impact
+- **Asked by:** pt:role/work-coordinator
+- **Answered today:** partly
+- **How:** Incoming `governed_by` edges of mgmt:policy/mandatory-cross-team-change-declared-in-shared-services-management in the four graphs; `uses` edges of pt:journey/mandatory-change-implementation in ontologies/product-team/knowledge-graph/graph.yaml; Rules enforced of the contracts of the journey's Product Team capabilities.
+- **Answer:** Of the journey's ten capabilities it reaches six: Mandatory change planning, Feature implementation, Automated testing and Release deployment (Product Team) and Migration method development and Mandatory change tooling (Technical Team). It misses Trade-off reporting and Consensus decision-making at stage 2, Live product maintenance at stage 4 and Progress tracking at stage 5, which reports the change's completion.
+- **Gap:** An edge. Progress tracking, where the journey's outcome 'its completion is reported' is reached, has no `governed_by` edge to the policy and its contract does not mention a mandatory change, so a change in how a mandatory change is tracked would not reach the capability that reports to the tracking.
+
+## `pt-mandimpl-03` Can the report of completion at stage 5 rest on the test results of stage 4, and what crosses from Automated testing and Release deployment to Progress tracking to say the mandatory change is done?
+
+- **Kind:** boundary
+- **Asked by:** mgmt:role/shared-services-agreement-owner
+- **Answered today:** no
+- **How:** Outputs and open question 3 of knowledge-catalog/contracts/automated-testing.md; `outputs` and `events` of tools/operations/automated-testing.yaml; knowledge-catalog/contracts/progress-tracking.md; typed edges of pt:capability/progress-tracking in ontologies/product-team/knowledge-graph/graph.yaml; open question 3 of knowledge-catalog/contracts/release-deployment.md.
+- **Answer:** Nothing is stated. The test result goes to Product engineering and the verified change to DevOps; the tool design declares no event and no output to Project management. Whether results show a mandatory change done stops on tech.undecided.mandatory-change-completion-evidence. The Progress tracking contract does not mention a mandatory change, and no row links DevOps with Project management (already parked).
+- **Gap:** An edge and an input. No typed edge joins Automated testing or Release deployment to Progress tracking, so the journey's outcome cannot be traced from the tested and deployed change to the report of completion.
+
+The questions below are for the journey *Handling a product incident* (`pt:journey/product-incident`): the Product Team capability written for it, Release planning and rollback at stage 4, "Handling and resolution" (`pt:capability/release-planning-and-rollback`, in DevOps), and how it meets the journey's other capabilities (Incident response at stages 3 and 4, Incident practice guidance at stage 4, Emergency referral and response and Emergency declaration and coordination at stage 6, Post-incident review at stage 7, Live product maintenance and Work planning at stage 8). They were proposed by the `pt-product-development` domain agent on 6 December 2026 and tested by it against the graphs, the catalog and the tool designs as they stood that day. They are **Proposals**: none is agreed. Each answer was read from the graph, the catalog or the tool designs, not from outside knowledge. Nothing was fixed during this test; the entries record what it found.
+
+Result on 6 December 2026: **1 answered, 2 partly, 0 not** (of 3).
+
+## `pt-prodincident-01` What must be true before a roll-back takes effect during a product incident at stage 4, which capability makes each of those things true, and does Incident response hand over the call for it?
+
+- **Kind:** dependency
+- **Asked by:** pt:role/incident-coordinator
+- **Answered today:** partly
+- **How:** Inputs, Preconditions and Related capabilities of knowledge-catalog/contracts/release-planning-and-rollback.md; Outputs of knowledge-catalog/contracts/incident-response.md; propose-roll-back and approve-roll-back in tools/operations/release-planning-and-rollback.yaml; typed edges of pt:capability/release-planning-and-rollback in ontologies/product-team/knowledge-graph/graph.yaml; the `uses` edges of pt:journey/product-incident.
+- **Answer:** Two things. A way back was prepared for the release (precondition 3), made true by this capability's own release plan (guarantee 2) when the release was planned, which happens in `pt:journey/production-release`, not in this journey. And the roll-back has been approved (precondition 4); approve-roll-back is never called by an AI agent, and who approves during an incident stops on pt.undecided.roll-back-decision-in-incident. The contract takes 'A call for a roll-back during an incident' from Incident response, and propose-roll-back takes it from pt:subdomain/sre.
+- **Gap:** An output and an edge. Incident response's contract lists no output that calls for a roll-back (its outputs are the handled incident, the security report, the referral, the fixes needed and the status for customers), so the input has no matching sender. The only typed edge between the two is `parallel_with`, so a traversal cannot show that a roll-back starts from the incident, and the drafted roll-back's `to` is open.
+
+## `pt-prodincident-02` If the Management Team's policy 'Emergencies that cross teams are declared and coordinated in Enterprise risk' changed, which capabilities used by this journey would an impact check reach, and what in Release planning and rollback would it touch?
+
+- **Kind:** impact
+- **Asked by:** an agent building the change-impact check for emergencies
+- **Answered today:** yes
+- **How:** Incoming `governed_by` edges of mgmt:policy/cross-team-emergencies-declared-in-enterprise-risk in the four graphs, kept to the capabilities pt:journey/product-incident `uses`; Rules enforced of knowledge-catalog/contracts/release-planning-and-rollback.md; propose-roll-back in tools/operations/release-planning-and-rollback.yaml; searches of the contracts of Reliability monitoring, On-call and operating procedures, Live product maintenance, Work planning and Incident practice guidance for the policy, Enterprise risk or a declared emergency.
+- **Answer:** It reaches six: Incident intake and reporting (stages 1 and 5), Incident response (stages 3 and 4), Release planning and rollback (stage 4), Emergency referral and response and Emergency declaration and coordination (stage 6) and Post-incident review (stage 7). In Release planning and rollback it touches guarantee 4 (a roll-back during an incident is part of the team's own handling and refers nothing to the Management Team) and the when_not_to_use of propose-roll-back. The other five capabilities the journey uses neither have the edge nor mention the policy, Enterprise risk or a declared emergency in their contracts.
+- **Gap:** None found for the reach. Whether a roll-back may be ordered or stopped by a binding decision of a declared emergency is not stated in the contract; no input carries such a decision into Release planning and rollback.
+
+## `pt-prodincident-03` What happens when the incident calls for a roll-back of a release that has no prepared way back, or of a release that has already written customer data?
+
+- **Kind:** exception
+- **Asked by:** pt:role/delivery-engineer
+- **Answered today:** partly
+- **How:** Error behaviour and open question 6 of knowledge-catalog/contracts/release-planning-and-rollback.md; `errors` and when_not_to_use of propose-roll-back in tools/operations/release-planning-and-rollback.yaml; Inputs and Outputs of knowledge-catalog/contracts/incident-response.md; open question 6 of knowledge-catalog/contracts/release-deployment.md.
+- **Answer:** For a release with no way back, the roll-back stops on pt.not-ready.no-way-back-prepared: nothing is rolled back, and the failure is handled through Incident response. For data written by the release, nothing is stated: the contract promises nothing about it (open question 6), and the state production is left in after a failed deployment stops on pt.undecided.failed-deployment-state.
+- **Gap:** An input and a scenario. Incident response's contract has no input for a roll-back that could not be made, so the hand-back named in the error leads nowhere specific. No scenario, error or capability covers customer data written by a release that is rolled back. Whether a roll-back is chosen over a fix is already parked.
