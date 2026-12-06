@@ -15,7 +15,7 @@ These principles are for the whole enterprise and face inward: they guide how we
 4. **Our products must give customers a measurable strategic advantage.** This is the standard we hold every product to: running it should leave a customer measurably ahead in their market, and we judge a product by that result.
 5. **Defend the moat by being better.** What makes us hard to replace is what our ontologies know and how fast they learn, not our code. We keep the lead by improving faster than anyone can copy.
 6. **Bias towards action.** When the choice is between acting and waiting, we lean towards acting. This is a principle, not a rule: it guides individuals, teams and the enterprise, and it does not replace the decision rights each of them holds.
-7. Perform the smallest experiments we can to learn something new.
+7. **Perform the smallest experiments we can.** Each one should teach us something new.
 8. **The ontology is at the core of every team.** What a team knows is kept apart from how it is built, so people can come and go and the knowledge stays. The catalog is updated before business behavior changes.
 9. **Freedom to create value, responsibility to sustain it.** Teams own their product from end to end, with no managers, inside clear guardrails. Decisions are decentralized; corporate responsibility is not.
 10. **Consensus builds a meritocracy of ideas and logic.** The best idea wins because its reasoning holds, not because of who holds it or how many back it. So we decide together by consensus, never by voting, and there are no tie-breakers. When consensus cannot be reached, the matter is escalated, not forced.
