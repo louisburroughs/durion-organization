@@ -156,6 +156,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read an approved people-risk report, and inside Organizational well-being one awaiting approval; it never returns anything about one person.
   described: true
+- id: mgmt:permission/ai-agent-standards-approval/propose-review
+  capability: mgmt:capability/ai-agent-standards-approval
+  kind: command
+  operations:
+  - mgmt:operation/ai-agent-standards-approval/propose-review
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/ai-agent-standards-approval/approve-requirements
+  capability: mgmt:capability/ai-agent-standards-approval
+  kind: command
+  operations:
+  - mgmt:operation/ai-agent-standards-approval/approve-requirements
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/ai-agent-standards-approval/decline-requirements
+  capability: mgmt:capability/ai-agent-standards-approval
+  kind: command
+  operations:
+  - mgmt:operation/ai-agent-standards-approval/decline-requirements
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/ai-agent-standards-approval/check-requirements
+  capability: mgmt:capability/ai-agent-standards-approval
+  kind: query
+  operations:
+  - mgmt:operation/ai-agent-standards-approval/check-requirements
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/benefits-administration/list-plans-on-offer
   capability: mgmt:capability/benefits-administration
   kind: query
@@ -6776,6 +6816,46 @@ permissions:
   ai_agent: unattended
   description: Read the Management Team's current work plan, which shows which member is planned to do which work.
   described: true
+- id: mgmt:permission/technical-standards-approval/propose-decision
+  capability: mgmt:capability/technical-standards-approval
+  kind: command
+  operations:
+  - mgmt:operation/technical-standards-approval/propose-decision
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/technical-standards-approval/approve-standard
+  capability: mgmt:capability/technical-standards-approval
+  kind: command
+  operations:
+  - mgmt:operation/technical-standards-approval/approve-standard
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/technical-standards-approval/decline-proposal
+  capability: mgmt:capability/technical-standards-approval
+  kind: command
+  operations:
+  - mgmt:operation/technical-standards-approval/decline-proposal
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/technical-standards-approval/read-decision
+  capability: mgmt:capability/technical-standards-approval
+  kind: query
+  operations:
+  - mgmt:operation/technical-standards-approval/read-decision
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/technical-team-placement/propose-placement-options
   capability: mgmt:capability/technical-team-placement
   kind: command

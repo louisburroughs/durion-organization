@@ -94,6 +94,18 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/people-and-pay-framework-steward
+- id: mgmt:access/ai-agent-standards-approval
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/ai-agent-standards-approval/propose-review
+  - mgmt:permission/ai-agent-standards-approval/approve-requirements
+  - mgmt:permission/ai-agent-standards-approval/decline-requirements
+  - mgmt:permission/ai-agent-standards-approval/check-requirements
+  basis: owned_by
+  roles:
+  - mgmt:role/standards-steward
 - id: mgmt:access/answer-due-diligence-requests
   label: Answer due diligence requests
   description: Draft answers to prospective investors' due diligence requests, approve or decline their release, and release what was approved.
@@ -4083,6 +4095,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/payables-specialist
+- id: mgmt:access/technical-standards-approval
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/technical-standards-approval/propose-decision
+  - mgmt:permission/technical-standards-approval/approve-standard
+  - mgmt:permission/technical-standards-approval/decline-proposal
+  - mgmt:permission/technical-standards-approval/read-decision
+  basis: owned_by
+  roles:
+  - mgmt:role/standards-steward
 - id: mgmt:access/technical-team-placement-deciding
   label: Placing people in the Technical Team
   description: Have options prepared, record the decision to place a new hire or a developing employee in the Technical Team, and pass the placed person to the Technical Team.

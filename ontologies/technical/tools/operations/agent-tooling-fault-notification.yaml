@@ -1,0 +1,249 @@
+# Tool design for the capability "Agent tooling fault notification". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/agent-tooling-fault-notification, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/agent-incident-learning, stage 4, and the capability contract only.
+# Kept visible: these operations draft, approve or decline a warning and a corrected version of
+# recommended agent tooling, and read who adopted it. No operation applies a correction in a product,
+# judges or halts a team's agent, reviews an incident or tracks a vulnerability.
+
+id: "tech:tools/operations/agent-tooling-fault-notification"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/agent-tooling-fault-notification"
+contract: "tech:catalog/contract/agent-tooling-fault-notification"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/agent-tooling-fault-notification/propose-agent-tooling-fault-notice"
+    purpose: "Draft a warning and a corrected version of faulty recommended agent tooling and put them forward for confirmation and approval."
+    kind: command
+    when_to_use: >-
+      Use it when analysis shows that an agent framework, automation tool or model integration the
+      Technical Team recommended may be faulty and the fault and its evidence are stated. An AI agent may
+      draft the warning and build the corrected version in a tools-development sandbox. Nothing reaches a
+      team until it is approved.
+    when_not_to_use: >-
+      Never for a product's own agent or a shared component. Never build or test outside a
+      tools-development sandbox, and do not use incident data whose entry to a sandbox is not settled.
+    inputs:
+      - fact: "The suspected fault"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+        note: "Post-incident findings from a Product Team come on no context-map row (contract open question 1)."
+      - fact: "A ready sandbox"
+        from: "tech:subdomain/tools-development-sandboxes"
+        personal_data: false
+        required: conditional
+        note: "To build or test the corrected version."
+      - fact: "Incident data to reproduce the fault"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Which data may enter a sandbox is not stated; the flag is false on the footing that no personal data is used (contract open question 9)."
+    outputs:
+      - fact: "The drafted fault notice, awaiting approval"
+        to: "tech:role/agent-tooling-engineer"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 4]
+    errors:
+      - "tech.declined.fault-notice-only-for-recommended-agent-tooling"
+      - "tech.not-ready.agent-tooling-fault-not-stated"
+      - "tech.not-ready.tooling-sandbox-not-ready"
+      - "tech.undecided.sandbox-data-rules-not-stated"
+      - "tech.undecided.agent-incident-findings-route"
+      - "tech.undecided.agent-tooling-notice-without-corrected-version"
+      - "tech.declined.vulnerability-handling-sits-in-security-operations"
+      - "tech.declined.outside-agent-tooling-fault-notification"
+    permission: "tech:permission/agent-tooling-fault-notification/propose-agent-tooling-fault-notice"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/agent-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "That the fault is confirmed and the warning and corrected version may go to the adopting teams."
+    open: true
+    open_note: "Contract open questions 1, 5 and 9: the route of incident findings, a notice before a corrected version exists, and incident data in a sandbox."
+
+  - id: "tech:operation/agent-tooling-fault-notification/approve-agent-tooling-fault-notice"
+    purpose: "Confirm the fault and approve the warning and corrected version, so that they are sent to every adopting team the register shows."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Agent tooling engineer role has confirmed the fault and checked the
+      warning and the corrected version, built and tested in a tools-development sandbox.
+    when_not_to_use: >-
+      Never called by an AI agent. It applies nothing in a product, requires nothing of a team and judges
+      no team's agent.
+    inputs:
+      - fact: "The drafted fault notice, awaiting approval"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+      - fact: "The decision on the draft"
+        from: "tech:role/agent-tooling-engineer"
+        personal_data: false
+        required: always
+      - fact: "The adopting teams"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: always
+        note: "No context-map row between the domains; whether agent tooling is in the register is open (contract open questions 4 and 6)."
+    outputs:
+      - fact: "The agent tooling fault notice"
+        to: "open"
+        personal_data: false
+      - fact: "That the corrected version is available for adoption help"
+        to: "open"
+        personal_data: false
+      - fact: "That a notice was issued, and to which teams"
+        to: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+    preconditions: [4, 5]
+    guarantees: [1, 3, 4, 5, 6]
+    errors:
+      - "tech.not-found.agent-tooling-fault-notice-not-found"
+      - "tech.not-found.recommendation-not-in-register"
+      - "tech.undecided.what-counts-as-a-recommendation"
+      - "tech.undecided.agent-tooling-adopters-beyond-register"
+      - "tech.undecided.agent-tooling-notice-without-corrected-version"
+      - "tech.undecided.agent-tooling-fault-notice-route"
+      - "tech.undecided.agent-tooling-fault-security-referral"
+    permission: "tech:permission/agent-tooling-fault-notification/approve-agent-tooling-fault-notice"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/agent-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "The confirmation of the fault and the warning and corrected version sent to the adopting teams."
+    open: true
+    open_note: "Contract open questions 3, 4, 6 and 8: no row carries the notice to Product engineering or the corrected version to Packaging & dissemination; the register's reach; a security effect."
+
+  - id: "tech:operation/agent-tooling-fault-notification/decline-agent-tooling-fault-notice"
+    purpose: "Record that the fault is not confirmed, or that the drafted warning or corrected version is not accepted, so that nothing is sent."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Agent tooling engineer role does not confirm the fault or does not
+      accept the draft.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no recommendation and changes no notice issued earlier.
+    inputs:
+      - fact: "The drafted fault notice, awaiting approval"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+      - fact: "The decision on the draft"
+        from: "tech:role/agent-tooling-engineer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That nothing is sent"
+        to: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2]
+    errors:
+      - "tech.not-found.agent-tooling-fault-notice-not-found"
+      - "tech.declined.agent-tooling-fault-not-confirmed"
+      - "tech.declined.agent-tooling-fault-notice-not-accepted"
+    permission: "tech:permission/agent-tooling-fault-notification/decline-agent-tooling-fault-notice"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/agent-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "That the fault is not confirmed or the draft is not accepted, and nothing is sent."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/agent-tooling-fault-notification/list-agent-tooling-adopters"
+    purpose: "List the teams the register shows as having adopted the faulty agent tooling."
+    kind: query
+    when_to_use: >-
+      Use it when a fault notice is being drafted or approved and the teams to warn must be known.
+    when_not_to_use: >-
+      It records no adoption and changes nothing in the register. It never names a person.
+    inputs:
+      - fact: "The suspected fault"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The adopting teams"
+        to: "tech:role/agent-tooling-engineer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "tech.not-found.recommendation-not-in-register"
+      - "tech.undecided.what-counts-as-a-recommendation"
+      - "tech.undecided.agent-tooling-adopters-beyond-register"
+      - "tech.undecided.agent-tooling-fault-notice-route"
+    permission: "tech:permission/agent-tooling-fault-notification/list-agent-tooling-adopters"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+        - "tech:role/model-provider-watcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 4 and 6: no row from Reusable frameworks & components, and whether agent tooling is in the register."
+
+  - id: "tech:operation/agent-tooling-fault-notification/read-agent-tooling-fault-notice"
+    purpose: "Read a drafted or issued fault notice, its standing and the teams it went to."
+    kind: query
+    when_to_use: >-
+      Use it when checking whether a fault in agent tooling has been notified, to which teams, and with
+      which corrected version.
+    when_not_to_use: >-
+      It never returns a draft as approved. It returns nothing about a team's own agent or incident.
+    inputs:
+      - fact: "The suspected fault"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That a notice was issued, and to which teams"
+        to: "tech:role/agent-tooling-engineer"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 3]
+    errors:
+      - "tech.not-ready.agent-tooling-fault-notice-not-approved"
+      - "tech.not-found.agent-tooling-fault-notice-not-found"
+    permission: "tech:permission/agent-tooling-fault-notification/read-agent-tooling-fault-notice"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+        - "tech:role/model-provider-watcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No event is emitted: no cross-domain contract carries the fault notice to a Product Team or the corrected version to Packaging & dissemination."
+  - "No operation applies a correction: each adopting team applies it in its own product."
+  - "Whether stage 4 hands the fault to tech:journey/agent-tooling-fault-correction is open (contract open question 2)."
+  - "No review of the personal-data flags by Data Management & Security has been done; incident data is open."

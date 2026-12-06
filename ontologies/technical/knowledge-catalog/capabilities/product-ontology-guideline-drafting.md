@@ -13,7 +13,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md (Approving a product-ontology guideline, trigger, outcome, stage 1 and the gap at stage 2)
   - ontologies/product-team/domain-models/journey-map.md (Bringing the ontology into line with a new or changed guideline, trigger and stage 1)
   - guidelines/product-ontology/README.md (owner Management Team (Standards), proposed by Technical Team (Ontology engineering methods); "Only approved rules are binding"; Established and Proposed tags; rules 5 and 6)
-  - CLAUDE.md (Product ontology guidelines: wording from the operating model, sections 03 to 08, or a recorded decision, with its source cited; never upgrade a Proposed rule to Established without a recorded decision)
+  - "CLAUDE.md (Product ontology guidelines: wording from the operating model, sections 03 to 08, or a recorded decision, with its source cited; never upgrade a Proposed rule to Established without a recorded decision)"
   - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
   - tech:catalog/capability/ontology-practice-assessment
   - mgmt:catalog/capability/standards-publication-and-versioning

@@ -208,6 +208,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can restate a team-specific innovation in general terms; a role holder checks each result keeps the original meaning."
+    sources: ["tech:catalog/capability/innovation-generalization", "tech:catalog/contract/innovation-generalization"]
   - id: tech:capability/cross-context-validation
     type: Capability
     label: "Cross-context validation"
@@ -232,6 +233,7 @@ nodes:
       mode_reason: "Declaring an innovation ready for other teams is an accountable judgement; AI summarizes the validation evidence for the person deciding."
 
   # Capabilities of Packaging & dissemination
+    sources: ["tech:catalog/capability/reuse-readiness-assessment", "tech:catalog/contract/reuse-readiness-assessment"]
   - id: tech:capability/innovation-packaging
     type: Capability
     label: "Innovation packaging"
@@ -450,6 +452,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft and revise guideline text from recorded decisions; a role holder must approve it before it goes forward as a standard."
+    sources: ["tech:catalog/capability/product-ontology-guideline-drafting", "tech:catalog/contract/product-ontology-guideline-drafting"]
   - id: tech:capability/ontology-practice-assessment
     type: Capability
     label: "Ontology practice assessment"
@@ -473,6 +476,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Tracing what was built on an entry is mechanical and AI can draft the method; a role holder approves it."
+    sources: ["tech:catalog/capability/ontology-rule-correction-method", "tech:catalog/contract/ontology-rule-correction-method"]
   - id: tech:capability/reverse-engineer-existing-product
     type: Capability
     label: "Reverse engineer existing product"
@@ -555,6 +559,7 @@ nodes:
       mode_reason: "Once the governing team raises a warning, sending it to every recorded adopter is a rule-driven fan-out from the adoption record."
 
   # Capabilities of Practitioner research methods
+    sources: ["tech:catalog/capability/shared-model-fault-notification", "tech:catalog/contract/shared-model-fault-notification"]
   - id: tech:capability/ai-assisted-interview-method
     type: Capability
     label: "AI-assisted interview method"
@@ -854,6 +859,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI builds the automation and a role holder approves each release; once adopted it runs as code in teams' pipelines."
+    sources: ["tech:catalog/capability/pipeline-automation", "tech:catalog/contract/pipeline-automation"]
   - id: tech:capability/agent-requirements-drafting
     type: Capability
     label: "Agent requirements drafting"
@@ -864,6 +870,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Requirements on agent autonomy and checks set who is accountable, so a person writes them with AI help before proposing."
+    sources: ["tech:catalog/capability/agent-requirements-drafting", "tech:catalog/contract/agent-requirements-drafting"]
   - id: tech:capability/agent-evaluation-tooling
     type: Capability
     label: "Agent evaluation tooling"
@@ -909,6 +916,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI drafts the warning and corrected version; a role holder confirms the fault and approves what is sent to teams."
+    sources: ["tech:catalog/capability/agent-tooling-fault-notification", "tech:catalog/contract/agent-tooling-fault-notification"]
   - id: tech:capability/customer-off-boarding-automation-tooling
     type: Capability
     label: "Customer off-boarding automation tooling"
@@ -989,6 +997,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Choosing how teams record decisions is infrequent judgement about working habits; AI helps draft the templates and guidance."
+    sources: ["tech:catalog/capability/adr-method-and-templates", "tech:catalog/contract/adr-method-and-templates"]
   - id: tech:capability/business-decision-traceability
     type: Capability
     label: "Business decision traceability"
@@ -1023,6 +1032,7 @@ nodes:
       mode_reason: "AI can flag recurring or significant decisions as input; nothing binds until drafting and approval, so review afterwards is enough."
 
   # Capabilities of Technical standards
+    sources: ["tech:catalog/capability/decision-input-to-standards", "tech:catalog/contract/decision-input-to-standards"]
   - id: tech:capability/standards-proposal-drafting
     type: Capability
     label: "Standards proposal drafting"
@@ -1069,6 +1079,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Publishing approved text and marking proposals as advice is rule-driven; AI can answer teams' questions on meeting a standard."
+    sources: ["tech:catalog/capability/standards-publication-and-guidance"]
   - id: tech:capability/ai-agent-standards-proposal
     type: Capability
     label: "AI agent standards proposal"
@@ -1079,6 +1090,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "How much autonomy product agents get and how they are checked is an accountability judgement people must make; AI helps draft."
+    sources: ["tech:catalog/capability/ai-agent-standards-proposal", "tech:catalog/contract/ai-agent-standards-proposal"]
   - id: tech:capability/backup-and-recovery-requirements-proposal
     type: Capability
     label: "Backup and recovery requirements proposal"
@@ -1089,6 +1101,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft testable requirements from established practice; a role owns the proposal since every product must meet it."
+    sources: ["tech:catalog/capability/backup-and-recovery-requirements-proposal", "tech:catalog/contract/backup-and-recovery-requirements-proposal"]
   - id: tech:capability/standards-exception-advice
     type: Capability
     label: "Standards exception advice"
@@ -1309,6 +1322,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "The refresh is a scripted pipeline step that regenerates the catalog from its sources with no judgement on each run."
+    sources: ["tech:catalog/capability/mcp-catalog-refresh", "tech:catalog/contract/mcp-catalog-refresh"]
   - id: tech:capability/ontology-check-integration
     type: Capability
     label: "Ontology check integration"
@@ -1355,6 +1369,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Defining how deployment risk is judged and demonstrating it to teams needs a person's judgement; the roll-back tooling itself is code."
+    sources: ["tech:catalog/capability/release-and-roll-back-practice", "tech:catalog/contract/release-and-roll-back-practice"]
   - id: tech:capability/mandatory-change-tooling
     type: Capability
     label: "Mandatory change tooling"
@@ -1390,6 +1405,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI assembles and maintains the tooling teams install; a role approves each version because teams rely on it in production."
+    sources: ["tech:catalog/capability/monitoring-tooling-provision", "tech:catalog/contract/monitoring-tooling-provision"]
   - id: tech:capability/observability-pattern-adoption
     type: Capability
     label: "Observability pattern adoption"
@@ -9428,6 +9444,238 @@ nodes:
       status: draft
       glossary: tech:catalog/glossary
     sources: ["tech:catalog/glossary"]
+  - id: tech:specification/adr-method-and-templates
+    type: Document
+    label: "ADR method and templates (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/adr-method-and-templates"]
+  - id: tech:specification/agent-requirements-drafting
+    type: Document
+    label: "Agent requirements drafting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/agent-requirements-drafting"]
+  - id: tech:specification/agent-tooling-fault-notification
+    type: Document
+    label: "Agent tooling fault notification (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/agent-tooling-fault-notification"]
+  - id: tech:specification/ai-agent-standards-proposal
+    type: Document
+    label: "AI agent standards proposal (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/ai-agent-standards-proposal"]
+  - id: tech:specification/backup-and-recovery-requirements-proposal
+    type: Document
+    label: "Backup and recovery requirements proposal (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/backup-and-recovery-requirements-proposal"]
+  - id: tech:specification/decision-input-to-standards
+    type: Document
+    label: "Decision input to standards (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/decision-input-to-standards"]
+  - id: tech:specification/innovation-generalization
+    type: Document
+    label: "Innovation generalization (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/innovation-generalization"]
+  - id: tech:specification/mcp-catalog-refresh
+    type: Document
+    label: "MCP catalog refresh (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/mcp-catalog-refresh"]
+  - id: tech:specification/monitoring-tooling-provision
+    type: Document
+    label: "Monitoring tooling provision (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/monitoring-tooling-provision"]
+  - id: tech:specification/ontology-rule-correction-method
+    type: Document
+    label: "Ontology rule correction method (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/ontology-rule-correction-method"]
+  - id: tech:specification/pipeline-automation
+    type: Document
+    label: "Pipeline automation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/pipeline-automation"]
+  - id: tech:specification/product-ontology-guideline-drafting
+    type: Document
+    label: "Product-ontology guideline drafting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/product-ontology-guideline-drafting"]
+  - id: tech:specification/release-and-roll-back-practice
+    type: Document
+    label: "Release and roll-back practice (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/release-and-roll-back-practice"]
+  - id: tech:specification/reuse-readiness-assessment
+    type: Document
+    label: "Reuse readiness assessment (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/reuse-readiness-assessment"]
+  - id: tech:specification/shared-model-fault-notification
+    type: Document
+    label: "Shared model fault notification (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/shared-model-fault-notification"]
+  - id: tech:specification/standards-publication-and-guidance
+    type: Document
+    label: "Standards publication and guidance (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/standards-publication-and-guidance"]
+  - id: tech:contract/adr-method-and-templates
+    type: Document
+    label: "ADR method and templates: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/adr-method-and-templates"]
+  - id: tech:contract/agent-requirements-drafting
+    type: Document
+    label: "Agent requirements drafting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/agent-requirements-drafting"]
+  - id: tech:contract/agent-tooling-fault-notification
+    type: Document
+    label: "Agent tooling fault notification: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/agent-tooling-fault-notification"]
+  - id: tech:contract/ai-agent-standards-proposal
+    type: Document
+    label: "AI agent standards proposal: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/ai-agent-standards-proposal"]
+  - id: tech:contract/backup-and-recovery-requirements-proposal
+    type: Document
+    label: "Backup and recovery requirements proposal: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/backup-and-recovery-requirements-proposal"]
+  - id: tech:contract/decision-input-to-standards
+    type: Document
+    label: "Decision input to standards: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/decision-input-to-standards"]
+  - id: tech:contract/innovation-generalization
+    type: Document
+    label: "Innovation generalization: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/innovation-generalization"]
+  - id: tech:contract/mcp-catalog-refresh
+    type: Document
+    label: "MCP catalog refresh: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/mcp-catalog-refresh"]
+  - id: tech:contract/monitoring-tooling-provision
+    type: Document
+    label: "Monitoring tooling provision: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/monitoring-tooling-provision"]
+  - id: tech:contract/ontology-rule-correction-method
+    type: Document
+    label: "Ontology rule correction method: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/ontology-rule-correction-method"]
+  - id: tech:contract/pipeline-automation
+    type: Document
+    label: "Pipeline automation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/pipeline-automation"]
+  - id: tech:contract/product-ontology-guideline-drafting
+    type: Document
+    label: "Product-ontology guideline drafting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/product-ontology-guideline-drafting"]
+  - id: tech:contract/release-and-roll-back-practice
+    type: Document
+    label: "Release and roll-back practice: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/release-and-roll-back-practice"]
+  - id: tech:contract/reuse-readiness-assessment
+    type: Document
+    label: "Reuse readiness assessment: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/reuse-readiness-assessment"]
+  - id: tech:contract/shared-model-fault-notification
+    type: Document
+    label: "Shared model fault notification: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/shared-model-fault-notification"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -22977,3 +23225,177 @@ edges:
     props:
       basis: "ontologies/business-support/domain-models/journey-map.md; bss:catalog/contract/security-monitoring open question 1"
       note: "Both in stage 5 of bss:journey/agent-and-service-identity-lifecycle; no row carries agent activity from one to the other, so no requires or triggers."
+  - from: tech:capability/adr-method-and-templates
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/adr-method-and-templates
+    to: tech:specification/adr-method-and-templates
+    type: documented_by
+  - from: tech:capability/agent-requirements-drafting
+    to: bss:policy/security-policies-published-once-for-every-team
+    type: governed_by
+  - from: tech:capability/agent-requirements-drafting
+    to: pt:policy/team-owns-and-oversees-its-own-ai-agent
+    type: governed_by
+  - from: tech:capability/agent-requirements-drafting
+    to: tech:specification/agent-requirements-drafting
+    type: documented_by
+  - from: tech:capability/agent-tooling-fault-notification
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/agent-tooling-fault-notification
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/agent-tooling-fault-notification
+    to: tech:specification/agent-tooling-fault-notification
+    type: documented_by
+  - from: tech:capability/ai-agent-standards-proposal
+    to: pt:policy/team-owns-and-oversees-its-own-ai-agent
+    type: governed_by
+  - from: tech:capability/ai-agent-standards-proposal
+    to: bss:policy/security-policies-published-once-for-every-team
+    type: governed_by
+  - from: tech:capability/ai-agent-standards-proposal
+    to: tech:specification/ai-agent-standards-proposal
+    type: documented_by
+  - from: tech:capability/backup-and-recovery-requirements-proposal
+    to: mgmt:policy/corporate-continuity-plan-sits-in-enterprise-risk
+    type: governed_by
+  - from: tech:capability/backup-and-recovery-requirements-proposal
+    to: bss:policy/security-policies-published-once-for-every-team
+    type: governed_by
+  - from: tech:capability/backup-and-recovery-requirements-proposal
+    to: tech:specification/backup-and-recovery-requirements-proposal
+    type: documented_by
+  - from: tech:capability/decision-input-to-standards
+    to: tech:specification/decision-input-to-standards
+    type: documented_by
+  - from: tech:capability/innovation-generalization
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/innovation-generalization
+    to: mgmt:policy/ip-assignment-reserved-to-the-management-team
+    type: governed_by
+  - from: tech:capability/innovation-generalization
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/innovation-generalization
+    to: tech:specification/innovation-generalization
+    type: documented_by
+  - from: tech:capability/mcp-catalog-refresh
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/mcp-catalog-refresh
+    to: tech:specification/mcp-catalog-refresh
+    type: documented_by
+  - from: tech:capability/monitoring-tooling-provision
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/monitoring-tooling-provision
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/monitoring-tooling-provision
+    to: tech:specification/monitoring-tooling-provision
+    type: documented_by
+  - from: tech:capability/ontology-rule-correction-method
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/ontology-rule-correction-method
+    to: pt:policy/catalog-updated-before-behavior-changes
+    type: governed_by
+  - from: tech:capability/ontology-rule-correction-method
+    to: pt:policy/domain-agents-propose-stewards-decide
+    type: governed_by
+  - from: tech:capability/ontology-rule-correction-method
+    to: tech:specification/ontology-rule-correction-method
+    type: documented_by
+  - from: tech:capability/pipeline-automation
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/pipeline-automation
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/pipeline-automation
+    to: tech:specification/pipeline-automation
+    type: documented_by
+  - from: tech:capability/product-ontology-guideline-drafting
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/product-ontology-guideline-drafting
+    to: tech:specification/product-ontology-guideline-drafting
+    type: documented_by
+  - from: tech:capability/release-and-roll-back-practice
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/release-and-roll-back-practice
+    to: tech:specification/release-and-roll-back-practice
+    type: documented_by
+  - from: tech:capability/reuse-readiness-assessment
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/reuse-readiness-assessment
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/reuse-readiness-assessment
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/reuse-readiness-assessment
+    to: tech:specification/reuse-readiness-assessment
+    type: documented_by
+  - from: tech:capability/shared-model-fault-notification
+    to: tech:policy/shared-semantic-models-are-governed-by-the-team-that-built-them
+    type: governed_by
+  - from: tech:capability/shared-model-fault-notification
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/shared-model-fault-notification
+    to: tech:specification/shared-model-fault-notification
+    type: documented_by
+  - from: tech:capability/standards-publication-and-guidance
+    to: tech:specification/standards-publication-and-guidance
+    type: documented_by
+  - from: tech:capability/adr-method-and-templates
+    to: tech:contract/adr-method-and-templates
+    type: documented_by
+  - from: tech:capability/agent-requirements-drafting
+    to: tech:contract/agent-requirements-drafting
+    type: documented_by
+  - from: tech:capability/agent-tooling-fault-notification
+    to: tech:contract/agent-tooling-fault-notification
+    type: documented_by
+  - from: tech:capability/ai-agent-standards-proposal
+    to: tech:contract/ai-agent-standards-proposal
+    type: documented_by
+  - from: tech:capability/backup-and-recovery-requirements-proposal
+    to: tech:contract/backup-and-recovery-requirements-proposal
+    type: documented_by
+  - from: tech:capability/decision-input-to-standards
+    to: tech:contract/decision-input-to-standards
+    type: documented_by
+  - from: tech:capability/innovation-generalization
+    to: tech:contract/innovation-generalization
+    type: documented_by
+  - from: tech:capability/mcp-catalog-refresh
+    to: tech:contract/mcp-catalog-refresh
+    type: documented_by
+  - from: tech:capability/monitoring-tooling-provision
+    to: tech:contract/monitoring-tooling-provision
+    type: documented_by
+  - from: tech:capability/ontology-rule-correction-method
+    to: tech:contract/ontology-rule-correction-method
+    type: documented_by
+  - from: tech:capability/pipeline-automation
+    to: tech:contract/pipeline-automation
+    type: documented_by
+  - from: tech:capability/product-ontology-guideline-drafting
+    to: tech:contract/product-ontology-guideline-drafting
+    type: documented_by
+  - from: tech:capability/release-and-roll-back-practice
+    to: tech:contract/release-and-roll-back-practice
+    type: documented_by
+  - from: tech:capability/reuse-readiness-assessment
+    to: tech:contract/reuse-readiness-assessment
+    type: documented_by
+  - from: tech:capability/shared-model-fault-notification
+    to: tech:contract/shared-model-fault-notification
+    type: documented_by

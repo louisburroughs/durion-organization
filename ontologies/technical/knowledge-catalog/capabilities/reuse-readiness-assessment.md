@@ -14,6 +14,7 @@ sources:
   - tech:catalog/contract/innovation-packaging
   - tech:catalog/capability/innovation-generalization
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - tech:catalog/policy/one-register-of-recommendations-and-adoptions
 ---
 
 # Reuse readiness assessment
@@ -67,6 +68,7 @@ Not settled; each is an open question:
 
 - [Tools-development sandboxes are non-production](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft): the validation evidence comes from runs in the Technical Team's sandboxes, never production.
 - [The retention schedule and legal holds reach everything Durion holds](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support Team, draft): a readiness judgement is a record the team keeps itself.
+- [One register of recommendations and adoptions](../policies/one-register-of-recommendations-and-adoptions.md) (Technical Team, draft), point 1: judging records nothing in the register.
 - "Demonstrate, don't police" (Technical domain map, purpose). Recorded; no catalog entry.
 
 No rule was written for this capability. No rule defines what "ready" means.

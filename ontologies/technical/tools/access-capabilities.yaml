@@ -300,6 +300,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/agent-tooling-engineer
+- id: tech:access/agent-tooling-fault-notification
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/agent-tooling-fault-notification/propose-agent-tooling-fault-notice
+  - tech:permission/agent-tooling-fault-notification/approve-agent-tooling-fault-notice
+  - tech:permission/agent-tooling-fault-notification/decline-agent-tooling-fault-notice
+  - tech:permission/agent-tooling-fault-notification/list-agent-tooling-adopters
+  - tech:permission/agent-tooling-fault-notification/read-agent-tooling-fault-notice
+  basis: owned_by
+  roles:
+  - tech:role/agent-tooling-engineer
 - id: tech:access/agent-trail-observability-fitting
   label: Fit monitoring to the agent action trail
   description: See the approved trail tooling to fit monitoring tooling to it.
@@ -499,6 +512,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/capability-assessor
+- id: tech:access/backup-and-recovery-requirements-proposal
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/backup-and-recovery-requirements-proposal/propose-backup-requirements-draft
+  - tech:permission/backup-and-recovery-requirements-proposal/approve-backup-requirements-proposal
+  - tech:permission/backup-and-recovery-requirements-proposal/decline-backup-requirements-draft
+  - tech:permission/backup-and-recovery-requirements-proposal/read-backup-requirements-proposal
+  basis: owned_by
+  roles:
+  - tech:role/standards-proposer
 - id: tech:access/billing-integration-design-input
   label: Contribute the integration design for the selected billing service
   description: Draft a change to the integration from the design for the selected billing service, and read the current release.
@@ -901,6 +926,17 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/ontology-methodologist
+- id: tech:access/decision-input-to-standards
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/decision-input-to-standards/issue-decision-input
+  - tech:permission/decision-input-to-standards/list-decision-input
+  - tech:permission/decision-input-to-standards/read-decision-input
+  basis: owned_by
+  roles:
+  - tech:role/reference-architect
 - id: tech:access/decomposition-method-consistency-contribution
   label: Contributing domain-decomposition consistency to the story method
   description: Drafting revisions of the story-to-capability method so that capabilities stay consistent with the domain decomposition.
@@ -1430,6 +1466,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/talent-pathway-steward
+- id: tech:access/mcp-catalog-refresh
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/mcp-catalog-refresh/publish-refresh-step
+  - tech:permission/mcp-catalog-refresh/list-refresh-steps
+  - tech:permission/mcp-catalog-refresh/withdraw-refresh-step
+  basis: owned_by
+  roles:
+  - tech:role/pipeline-tooling-engineer
 - id: tech:access/mcp-generator-release
   label: Maintain and release MCP generators
   description: Write and test MCP generator versions, approve or decline their release, and read released versions.
@@ -1993,6 +2040,18 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/agent-methods-engineer
+- id: tech:access/ontology-rule-correction-method
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/ontology-rule-correction-method/propose-method-revision
+  - tech:permission/ontology-rule-correction-method/approve-method-revision
+  - tech:permission/ontology-rule-correction-method/decline-method-revision
+  - tech:permission/ontology-rule-correction-method/read-method
+  basis: owned_by
+  roles:
+  - tech:role/ontology-methodologist
 - id: tech:access/ontology-validation-tooling-browsing
   label: Finding offered ontology validation tooling
   description: See which coverage tooling the Technical Team offers, to run it on the team's own ontology.
@@ -2189,6 +2248,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/practitioner-research-methodologist
+- id: tech:access/product-ontology-guideline-drafting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/product-ontology-guideline-drafting/propose-guideline-change
+  - tech:permission/product-ontology-guideline-drafting/approve-guideline-change
+  - tech:permission/product-ontology-guideline-drafting/decline-guideline-change
+  - tech:permission/product-ontology-guideline-drafting/hand-over-guideline-change
+  - tech:permission/product-ontology-guideline-drafting/read-guideline-change
+  basis: owned_by
+  roles:
+  - tech:role/ontology-methodologist
 - id: tech:access/product-team-ontology-method-use
   label: Use the ontology methods in a Product Team
   description: Read the approved methods and get method guidance while building the team's own ontology.
@@ -2482,6 +2554,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/tmlu-steward
+- id: tech:access/reuse-readiness-assessment
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/reuse-readiness-assessment/check-validation-evidence
+  - tech:permission/reuse-readiness-assessment/record-readiness-judgement
+  - tech:permission/reuse-readiness-assessment/read-readiness-judgement
+  basis: owned_by
+  roles:
+  - tech:role/innovation-generalizer
 - id: tech:access/review-and-work-from-development-plans
   label: Review and work from development plans
   description: Help draft a plan by reviewing its fit with available experiments and mentoring, and read the agreed plan to mentor from it.

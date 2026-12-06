@@ -1,0 +1,246 @@
+# Tool design for the capability "Product-ontology guideline drafting". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/product-ontology-guideline-drafting, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: pt:journey/guideline-change-adoption, stage 1, and the capability contract only.
+# Kept visible: a drafted guideline change goes forward only once the Ontology methodologist
+# approves it; no operation tags a rule Established, publishes a guideline or changes a team's
+# ontology; nothing is handed to Standards while the route is not agreed.
+
+id: "tech:tools/operations/product-ontology-guideline-drafting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/product-ontology-guideline-drafting"
+contract: "tech:catalog/contract/product-ontology-guideline-drafting"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/product-ontology-guideline-drafting/propose-guideline-change"
+    purpose: "Draft a new or changed product-ontology rule, with its source and tag, and put it to the Ontology methodologist."
+    kind: command
+    when_to_use: >-
+      Use it when a case for change exists: a method change, a recorded decision, practice
+      assessment findings or a team's request. An AI agent may draft; the draft goes forward only
+      once the Ontology methodologist has approved it.
+    when_not_to_use: >-
+      Never for a rule whose wording comes from neither the operating model nor a recorded
+      decision, and never to tag a rule Established. Do not draft a guideline's retirement here
+      while that is undecided.
+    inputs:
+      - fact: "The case for change"
+        from: "tech:role/ontology-methodologist"
+        personal_data: false
+        required: always
+        note: "A team's request has no intake or context-map row (contract open question 1)."
+      - fact: "The sources of the wording"
+        from: "tech:role/ontology-methodologist"
+        personal_data: false
+        required: always
+      - fact: "The guidelines in force"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: always
+      - fact: "Section drafts"
+        from: "tech:role/specification-practice-coach"
+        personal_data: false
+        required: conditional
+        note: "When the change touches the sections on specifications, contracts and decision records; likewise from the Practitioner research methodologist and the Agent methods engineer for their sections."
+    outputs:
+      - fact: "A drafted guideline change"
+        to: "tech:role/ontology-methodologist"
+        personal_data: false
+    preconditions: [2, 3, 6]
+    guarantees: [2, 3, 4]
+    errors:
+      - "tech.not-ready.guideline-rule-source-not-cited"
+      - "mgmt.not-ready.guideline-not-approved-in-standards"
+      - "tech.declined.outside-guideline-drafting"
+      - "tech.undecided.guideline-retirement-drafting-not-defined"
+      - "tech.undecided.standard-proposal-resubmission-after-decline"
+    permission: "tech:permission/product-ontology-guideline-drafting/propose-guideline-change"
+    callers:
+      roles:
+        - "tech:role/ontology-methodologist"
+        - "tech:role/specification-practice-coach"
+        - "tech:role/practitioner-research-methodologist"
+        - "tech:role/agent-methods-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/ontology-methodologist"
+      moment: before_effect
+      what_is_approved: "That the drafted guideline change goes forward for approval as a standard."
+    open: true
+    open_note: "Contract open questions 3 and 4: redrafting a change left Proposed; retiring a guideline."
+
+  - id: "tech:operation/product-ontology-guideline-drafting/approve-guideline-change"
+    purpose: "Approve a drafted guideline change so that it can go forward for approval as a standard."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Ontology methodologist role has checked that every rule
+      cites its source and is tagged Proposed.
+    when_not_to_use: >-
+      Never called by an AI agent. Approving here binds no team and makes no rule Established;
+      only Standards approves a guideline.
+    inputs:
+      - fact: "A drafted guideline change"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+      - fact: "The Ontology methodologist's approval or decline"
+        from: "tech:role/ontology-methodologist"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved guideline change"
+        to: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "tech.not-found.guideline-change-not-found"
+      - "tech.not-ready.guideline-rule-source-not-cited"
+      - "tech.declined.standard-proposal-binds-no-team"
+    permission: "tech:permission/product-ontology-guideline-drafting/approve-guideline-change"
+    callers:
+      roles:
+        - "tech:role/ontology-methodologist"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/ontology-methodologist"
+      moment: before_effect
+      what_is_approved: "That the guideline change goes forward for approval as a standard."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/product-ontology-guideline-drafting/decline-guideline-change"
+    purpose: "Decline a drafted guideline change, so that it goes nowhere."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Ontology methodologist role finds a drafted guideline change
+      unsound or unsourced.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no guideline in force and nothing already put forward.
+    inputs:
+      - fact: "A drafted guideline change"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+      - fact: "The Ontology methodologist's approval or decline"
+        from: "tech:role/ontology-methodologist"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That the guideline change does not go forward"
+        to: "tech:role/ontology-methodologist"
+        personal_data: false
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "tech.not-found.guideline-change-not-found"
+      - "tech.declined.guideline-change-draft-not-accepted"
+    permission: "tech:permission/product-ontology-guideline-drafting/decline-guideline-change"
+    callers:
+      roles:
+        - "tech:role/ontology-methodologist"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/ontology-methodologist"
+      moment: before_effect
+      what_is_approved: "That the drafted guideline change does not go forward."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/product-ontology-guideline-drafting/hand-over-guideline-change"
+    purpose: "Put an approved guideline change forward to Standards for approval as a standard."
+    kind: command
+    when_to_use: >-
+      Use it once the Ontology methodologist has approved the guideline change and the route to
+      Standards and any hearing of Product Teams' ontology stewards are decided.
+    when_not_to_use: >-
+      Not while either is undecided: nothing is handed over on an assumed route. It publishes
+      nothing and binds no team; Standards approves and publishes.
+    inputs:
+      - fact: "The approved guideline change"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved guideline change"
+        to: "mgmt:subdomain/standards"
+        personal_data: false
+    preconditions: [1, 4, 5]
+    guarantees: [1, 3]
+    errors:
+      - "tech.not-ready.guideline-change-not-approved"
+      - "tech.not-found.guideline-change-not-found"
+      - "tech.undecided.guideline-route-to-standards-not-agreed"
+      - "tech.undecided.standards-consultation-before-submission"
+      - "tech.declined.standard-proposal-binds-no-team"
+    permission: "tech:permission/product-ontology-guideline-drafting/hand-over-guideline-change"
+    callers:
+      roles:
+        - "tech:role/ontology-methodologist"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/ontology-methodologist"
+      moment: before_effect
+      what_is_approved: "That this approved guideline change is put forward to Standards now."
+    open: true
+    open_note: "Contract open questions 1 and 2: route to Standards; hearing Product Teams' ontology stewards first."
+
+  - id: "tech:operation/product-ontology-guideline-drafting/read-guideline-change"
+    purpose: "Read an approved guideline change, with its case for change and the source of each rule."
+    kind: query
+    when_to_use: >-
+      Use it when Standards reviews a guideline put forward, or when a Product Team brings its
+      ontology into line with an approved change and wants to know what it was drafted from.
+    when_not_to_use: >-
+      It never returns a draft as an approved change, and it is not the published guideline:
+      the guideline in force is what Standards publishes.
+    inputs:
+      - fact: "The approved guideline change"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The case for change and each rule's source"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3]
+    errors:
+      - "tech.not-ready.guideline-change-not-approved"
+      - "tech.not-found.guideline-change-not-found"
+    permission: "tech:permission/product-ontology-guideline-drafting/read-guideline-change"
+    callers:
+      roles:
+        - "tech:role/ontology-methodologist"
+        - "tech:role/specification-practice-coach"
+        - "tech:role/practitioner-research-methodologist"
+        - "tech:role/agent-methods-engineer"
+        - "mgmt:role/standards-steward"
+        - "pt:role/catalog-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 5: whether anything goes to the Product Teams from here, and on which row."
+
+open_questions:
+  - "No context-map row carries a guideline from Ontology engineering methods to Standards; the route (directly or through Technical standards) is undecided (contract open question 1)."
+  - "Whether Product Teams' ontology stewards are heard before a guideline change is put forward is not set (contract open question 2)."

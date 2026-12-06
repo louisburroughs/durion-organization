@@ -3416,6 +3416,56 @@ permissions:
   ai_agent: unattended
   description: 'Read the ontology bundle''s root index: name, prefix, routing description, licence, stewards, decision rights and layer statuses.'
   described: true
+- id: pt:permission/ontology-grounded-answering/check-grounding
+  capability: pt:capability/ontology-grounded-answering
+  kind: query
+  operations:
+  - pt:operation/ontology-grounded-answering/check-grounding
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/ontology-grounded-answering/issue-answer
+  capability: pt:capability/ontology-grounded-answering
+  kind: command
+  operations:
+  - pt:operation/ontology-grounded-answering/issue-answer
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/ontology-grounded-answering/list-answers-on-entry
+  capability: pt:capability/ontology-grounded-answering
+  kind: query
+  operations:
+  - pt:operation/ontology-grounded-answering/list-answers-on-entry
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/ontology-grounded-answering/record-reusable-answer
+  capability: pt:capability/ontology-grounded-answering
+  kind: command
+  operations:
+  - pt:operation/ontology-grounded-answering/record-reusable-answer
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/ontology-grounded-answering/withdraw-reusable-answer
+  capability: pt:capability/ontology-grounded-answering
+  kind: command
+  operations:
+  - pt:operation/ontology-grounded-answering/withdraw-reusable-answer
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/operating-budget-planning/check-hire-budget-fit
   capability: pt:capability/operating-budget-planning
   kind: query
@@ -5156,6 +5206,56 @@ permissions:
   ai_agent: with_person
   description: Read classified rules and rule drafts with their kinds and sources; drafts are not approved meaning.
   described: true
+- id: pt:permission/rule-correctness-review/request-rule-review
+  capability: pt:capability/rule-correctness-review
+  kind: command
+  operations:
+  - pt:operation/rule-correctness-review/request-rule-review
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/rule-correctness-review/check-rule-against-evidence
+  capability: pt:capability/rule-correctness-review
+  kind: query
+  operations:
+  - pt:operation/rule-correctness-review/check-rule-against-evidence
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/rule-correctness-review/record-review-outcome
+  capability: pt:capability/rule-correctness-review
+  kind: command
+  operations:
+  - pt:operation/rule-correctness-review/record-review-outcome
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/rule-correctness-review/hand-over-rule-finding
+  capability: pt:capability/rule-correctness-review
+  kind: command
+  operations:
+  - pt:operation/rule-correctness-review/hand-over-rule-finding
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/rule-correctness-review/read-review-outcome
+  capability: pt:capability/rule-correctness-review
+  kind: query
+  operations:
+  - pt:operation/rule-correctness-review/read-review-outcome
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/sales-target-setting/propose-sales-targets
   capability: pt:capability/sales-target-setting
   kind: command
@@ -5226,6 +5326,56 @@ permissions:
   ai_agent: unattended
   description: See which sandboxes the team has.
   described: true
+- id: pt:permission/scope-change-initiation/propose-scope-change
+  capability: pt:capability/scope-change-initiation
+  kind: command
+  operations:
+  - pt:operation/scope-change-initiation/propose-scope-change
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/scope-change-initiation/approve-scope-change
+  capability: pt:capability/scope-change-initiation
+  kind: command
+  operations:
+  - pt:operation/scope-change-initiation/approve-scope-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/scope-change-initiation/decline-scope-change
+  capability: pt:capability/scope-change-initiation
+  kind: command
+  operations:
+  - pt:operation/scope-change-initiation/decline-scope-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/scope-change-initiation/hand-over-scope-change
+  capability: pt:capability/scope-change-initiation
+  kind: command
+  operations:
+  - pt:operation/scope-change-initiation/hand-over-scope-change
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/scope-change-initiation/list-scope-changes
+  capability: pt:capability/scope-change-initiation
+  kind: query
+  operations:
+  - pt:operation/scope-change-initiation/list-scope-changes
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/scope-change-modeling/propose-reworked-model
   capability: pt:capability/scope-change-modeling
   kind: command

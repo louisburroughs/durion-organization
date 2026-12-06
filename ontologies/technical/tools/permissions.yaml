@@ -556,6 +556,56 @@ permissions:
   ai_agent: with_person
   description: TODO
   described: false
+- id: tech:permission/agent-tooling-fault-notification/propose-agent-tooling-fault-notice
+  capability: tech:capability/agent-tooling-fault-notification
+  kind: command
+  operations:
+  - tech:operation/agent-tooling-fault-notification/propose-agent-tooling-fault-notice
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/agent-tooling-fault-notification/approve-agent-tooling-fault-notice
+  capability: tech:capability/agent-tooling-fault-notification
+  kind: command
+  operations:
+  - tech:operation/agent-tooling-fault-notification/approve-agent-tooling-fault-notice
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/agent-tooling-fault-notification/decline-agent-tooling-fault-notice
+  capability: tech:capability/agent-tooling-fault-notification
+  kind: command
+  operations:
+  - tech:operation/agent-tooling-fault-notification/decline-agent-tooling-fault-notice
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/agent-tooling-fault-notification/list-agent-tooling-adopters
+  capability: tech:capability/agent-tooling-fault-notification
+  kind: query
+  operations:
+  - tech:operation/agent-tooling-fault-notification/list-agent-tooling-adopters
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/agent-tooling-fault-notification/read-agent-tooling-fault-notice
+  capability: tech:capability/agent-tooling-fault-notification
+  kind: query
+  operations:
+  - tech:operation/agent-tooling-fault-notification/read-agent-tooling-fault-notice
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/agent-tooling-from-methods/record-method-selection
   capability: tech:capability/agent-tooling-from-methods
   kind: command
@@ -806,6 +856,46 @@ permissions:
   ai_agent: with_person
   description: See which demonstrations exist for an item, whether each is confirmed or declined, and where a confirmed one can be seen; changes nothing.
   described: true
+- id: tech:permission/backup-and-recovery-requirements-proposal/propose-backup-requirements-draft
+  capability: tech:capability/backup-and-recovery-requirements-proposal
+  kind: command
+  operations:
+  - tech:operation/backup-and-recovery-requirements-proposal/propose-backup-requirements-draft
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/backup-and-recovery-requirements-proposal/approve-backup-requirements-proposal
+  capability: tech:capability/backup-and-recovery-requirements-proposal
+  kind: command
+  operations:
+  - tech:operation/backup-and-recovery-requirements-proposal/approve-backup-requirements-proposal
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/backup-and-recovery-requirements-proposal/decline-backup-requirements-draft
+  capability: tech:capability/backup-and-recovery-requirements-proposal
+  kind: command
+  operations:
+  - tech:operation/backup-and-recovery-requirements-proposal/decline-backup-requirements-draft
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/backup-and-recovery-requirements-proposal/read-backup-requirements-proposal
+  capability: tech:capability/backup-and-recovery-requirements-proposal
+  kind: query
+  operations:
+  - tech:operation/backup-and-recovery-requirements-proposal/read-backup-requirements-proposal
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/billing-service-sourcing/check-billing-service-candidates
   capability: tech:capability/billing-service-sourcing
   kind: query
@@ -1396,6 +1486,36 @@ permissions:
   ai_agent: with_person
   description: Lets the holder find the approved off-boarding tools and the process they were built to; it runs nothing and shows no customer's data.
   described: true
+- id: tech:permission/decision-input-to-standards/issue-decision-input
+  capability: tech:capability/decision-input-to-standards
+  kind: command
+  operations:
+  - tech:operation/decision-input-to-standards/issue-decision-input
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/decision-input-to-standards/list-decision-input
+  capability: tech:capability/decision-input-to-standards
+  kind: query
+  operations:
+  - tech:operation/decision-input-to-standards/list-decision-input
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/decision-input-to-standards/read-decision-input
+  capability: tech:capability/decision-input-to-standards
+  kind: query
+  operations:
+  - tech:operation/decision-input-to-standards/read-decision-input
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/dependency-watch-tooling/publish-watch-tooling
   capability: tech:capability/dependency-watch-tooling
   kind: command
@@ -2156,6 +2276,36 @@ permissions:
   ai_agent: with_person
   description: See the approved tooling for a declared mandatory change and which change it is for.
   described: true
+- id: tech:permission/mcp-catalog-refresh/publish-refresh-step
+  capability: tech:capability/mcp-catalog-refresh
+  kind: command
+  operations:
+  - tech:operation/mcp-catalog-refresh/publish-refresh-step
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/mcp-catalog-refresh/list-refresh-steps
+  capability: tech:capability/mcp-catalog-refresh
+  kind: query
+  operations:
+  - tech:operation/mcp-catalog-refresh/list-refresh-steps
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/mcp-catalog-refresh/withdraw-refresh-step
+  capability: tech:capability/mcp-catalog-refresh
+  kind: command
+  operations:
+  - tech:operation/mcp-catalog-refresh/withdraw-refresh-step
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/mcp-specification-tracking/check-mcp-specification
   capability: tech:capability/mcp-specification-tracking
   kind: query
@@ -2956,6 +3106,46 @@ permissions:
   ai_agent: unattended
   description: Read an approved assessment of the ontology methods and the gaps it names.
   described: true
+- id: tech:permission/ontology-rule-correction-method/propose-method-revision
+  capability: tech:capability/ontology-rule-correction-method
+  kind: command
+  operations:
+  - tech:operation/ontology-rule-correction-method/propose-method-revision
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/ontology-rule-correction-method/approve-method-revision
+  capability: tech:capability/ontology-rule-correction-method
+  kind: command
+  operations:
+  - tech:operation/ontology-rule-correction-method/approve-method-revision
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/ontology-rule-correction-method/decline-method-revision
+  capability: tech:capability/ontology-rule-correction-method
+  kind: command
+  operations:
+  - tech:operation/ontology-rule-correction-method/decline-method-revision
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/ontology-rule-correction-method/read-method
+  capability: tech:capability/ontology-rule-correction-method
+  kind: query
+  operations:
+  - tech:operation/ontology-rule-correction-method/read-method
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: tech:permission/openapi-specification-generation/publish-openapi-generation-tooling
   capability: tech:capability/openapi-specification-generation
   kind: command
@@ -3306,6 +3496,56 @@ permissions:
   ai_agent: with_person
   description: Read the practitioner research safeguards that have been set, before planning or running interviews and observation.
   described: true
+- id: tech:permission/product-ontology-guideline-drafting/propose-guideline-change
+  capability: tech:capability/product-ontology-guideline-drafting
+  kind: command
+  operations:
+  - tech:operation/product-ontology-guideline-drafting/propose-guideline-change
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/product-ontology-guideline-drafting/approve-guideline-change
+  capability: tech:capability/product-ontology-guideline-drafting
+  kind: command
+  operations:
+  - tech:operation/product-ontology-guideline-drafting/approve-guideline-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/product-ontology-guideline-drafting/decline-guideline-change
+  capability: tech:capability/product-ontology-guideline-drafting
+  kind: command
+  operations:
+  - tech:operation/product-ontology-guideline-drafting/decline-guideline-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/product-ontology-guideline-drafting/hand-over-guideline-change
+  capability: tech:capability/product-ontology-guideline-drafting
+  kind: command
+  operations:
+  - tech:operation/product-ontology-guideline-drafting/hand-over-guideline-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/product-ontology-guideline-drafting/read-guideline-change
+  capability: tech:capability/product-ontology-guideline-drafting
+  kind: query
+  operations:
+  - tech:operation/product-ontology-guideline-drafting/read-guideline-change
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: tech:permission/product-team-innovation-intake/record-innovation-received
   capability: tech:capability/product-team-innovation-intake
   kind: command
@@ -3856,6 +4096,36 @@ permissions:
   ai_agent: with_person
   description: Record that no present member can cover a responsibility and pass it to Membership & hiring as a cover gap that needs a new member; this opens no vacancy.
   described: true
+- id: tech:permission/reuse-readiness-assessment/check-validation-evidence
+  capability: tech:capability/reuse-readiness-assessment
+  kind: query
+  operations:
+  - tech:operation/reuse-readiness-assessment/check-validation-evidence
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/reuse-readiness-assessment/record-readiness-judgement
+  capability: tech:capability/reuse-readiness-assessment
+  kind: command
+  operations:
+  - tech:operation/reuse-readiness-assessment/record-readiness-judgement
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/reuse-readiness-assessment/read-readiness-judgement
+  capability: tech:capability/reuse-readiness-assessment
+  kind: query
+  operations:
+  - tech:operation/reuse-readiness-assessment/read-readiness-judgement
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/reverse-engineer-existing-product/propose-method-revision
   capability: tech:capability/reverse-engineer-existing-product
   kind: command

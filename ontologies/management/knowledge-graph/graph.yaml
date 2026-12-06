@@ -1822,6 +1822,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can check a proposed standard for conflicts and impact, but approval binds every team, so a role holder decides each one."
+    sources: ["mgmt:catalog/capability/technical-standards-approval", "mgmt:catalog/contract/technical-standards-approval"]
   - id: mgmt:capability/regulatory-requirements-translation
     type: Capability
     label: "Regulatory requirements translation"
@@ -1854,6 +1855,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can review proposed guidelines against existing rules and decisions; a role holder approves because they bind every product ontology."
+    sources: ["mgmt:catalog/capability/product-ontology-guideline-approval", "mgmt:catalog/contract/product-ontology-guideline-approval"]
   - id: mgmt:capability/certification-and-external-audits
     type: Capability
     label: "Certification and external audits"
@@ -1876,6 +1878,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "Setting how much autonomy product agents have is an accountability judgement a person must make; AI only supports the review."
+    sources: ["mgmt:catalog/capability/ai-agent-standards-approval", "mgmt:catalog/contract/ai-agent-standards-approval"]
   - id: mgmt:capability/backup-and-recovery-requirements-approval
     type: Capability
     label: "Backup and recovery requirements approval"
@@ -1886,6 +1889,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can assess proposed requirements for completeness and cost; a role holder approves each because they bind every Product Team."
+    sources: ["mgmt:catalog/capability/backup-and-recovery-requirements-approval"]
   - id: mgmt:capability/standards-exception-and-non-conformance-handling
     type: Capability
     label: "Standards exception and non-conformance handling"
@@ -13683,6 +13687,58 @@ nodes:
       status: draft
       glossary: mgmt:catalog/glossary
     sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:specification/ai-agent-standards-approval
+    type: Document
+    label: "AI agent standards approval (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/ai-agent-standards-approval"]
+  - id: mgmt:specification/backup-and-recovery-requirements-approval
+    type: Document
+    label: "Backup and recovery requirements approval (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/backup-and-recovery-requirements-approval"]
+  - id: mgmt:specification/product-ontology-guideline-approval
+    type: Document
+    label: "Product-ontology guideline approval (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/product-ontology-guideline-approval"]
+  - id: mgmt:specification/technical-standards-approval
+    type: Document
+    label: "Technical standards approval (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/technical-standards-approval"]
+  - id: mgmt:contract/ai-agent-standards-approval
+    type: Document
+    label: "AI agent standards approval: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/ai-agent-standards-approval"]
+  - id: mgmt:contract/product-ontology-guideline-approval
+    type: Document
+    label: "Product-ontology guideline approval: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/product-ontology-guideline-approval"]
+  - id: mgmt:contract/technical-standards-approval
+    type: Document
+    label: "Technical standards approval: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/technical-standards-approval"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -35004,4 +35060,46 @@ edges:
       note: "Whether the matter is a consensus decision or a named executive decision is checked (stage 1) before the facilitated discussion and consensus (stage 3)."
   - from: mgmt:subdomain/standards
     to: tech:contract/technical-standards-to-standards-proposed-and-approved-standards
+    type: documented_by
+  - from: mgmt:capability/ai-agent-standards-approval
+    to: pt:policy/team-owns-and-oversees-its-own-ai-agent
+    type: governed_by
+  - from: mgmt:capability/ai-agent-standards-approval
+    to: bss:policy/security-policies-published-once-for-every-team
+    type: governed_by
+  - from: mgmt:capability/ai-agent-standards-approval
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/ai-agent-standards-approval
+    to: mgmt:specification/ai-agent-standards-approval
+    type: documented_by
+  - from: mgmt:capability/backup-and-recovery-requirements-approval
+    to: mgmt:policy/corporate-continuity-plan-sits-in-enterprise-risk
+    type: governed_by
+  - from: mgmt:capability/backup-and-recovery-requirements-approval
+    to: bss:policy/security-policies-published-once-for-every-team
+    type: governed_by
+  - from: mgmt:capability/backup-and-recovery-requirements-approval
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/backup-and-recovery-requirements-approval
+    to: mgmt:specification/backup-and-recovery-requirements-approval
+    type: documented_by
+  - from: mgmt:capability/product-ontology-guideline-approval
+    to: mgmt:specification/product-ontology-guideline-approval
+    type: documented_by
+  - from: mgmt:capability/technical-standards-approval
+    to: bss:policy/security-policies-published-once-for-every-team
+    type: governed_by
+  - from: mgmt:capability/technical-standards-approval
+    to: mgmt:specification/technical-standards-approval
+    type: documented_by
+  - from: mgmt:capability/ai-agent-standards-approval
+    to: mgmt:contract/ai-agent-standards-approval
+    type: documented_by
+  - from: mgmt:capability/product-ontology-guideline-approval
+    to: mgmt:contract/product-ontology-guideline-approval
+    type: documented_by
+  - from: mgmt:capability/technical-standards-approval
+    to: mgmt:contract/technical-standards-approval
     type: documented_by

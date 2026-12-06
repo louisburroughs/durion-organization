@@ -831,6 +831,7 @@ nodes:
       mode: ai-autonomous
       provider: in-house
       mode_reason: "Composing answers from the approved catalog is retrieval and wording that AI does well; a role samples answers afterwards."
+    sources: ["pt:catalog/capability/ontology-grounded-answering", "pt:catalog/contract/ontology-grounded-answering"]
   - id: pt:capability/incident-intake-and-reporting
     type: Capability
     label: "Incident intake and reporting"
@@ -1112,6 +1113,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Reworking the model for a scope change needs the same human judgement as the original modeling, with AI drafting the revised model."
+    sources: ["pt:catalog/capability/scope-change-modeling", "pt:catalog/contract/scope-change-modeling"]
   - id: pt:capability/shared-asset-dependency-tracking
     type: Capability
     label: "Shared asset dependency tracking"
@@ -1284,6 +1286,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Judging whether a rule is right in practice needs a person weighing real cases and practitioners' views; AI gathers and compares the evidence."
+    sources: ["pt:catalog/capability/rule-correctness-review", "pt:catalog/contract/rule-correctness-review"]
   - id: pt:capability/catalog-error-correction
     type: Capability
     label: "Catalog error correction"
@@ -1913,6 +1916,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can compare an improvement with the domain model and flag a scope change; a role holder confirms before the change starts."
+    sources: ["pt:catalog/capability/scope-change-initiation", "pt:catalog/contract/scope-change-initiation"]
   - id: pt:capability/product-results-reporting
     type: Capability
     label: "Product results reporting"
@@ -11207,6 +11211,74 @@ nodes:
       status: draft
       glossary: pt:catalog/glossary
     sources: ["pt:catalog/glossary"]
+  - id: pt:specification/ontology-grounded-answering
+    type: Document
+    label: "Ontology-grounded answering (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/ontology-grounded-answering"]
+  - id: pt:specification/rule-correctness-review
+    type: Document
+    label: "Rule correctness review (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/rule-correctness-review"]
+  - id: pt:specification/scope-change-initiation
+    type: Document
+    label: "Scope change initiation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/scope-change-initiation"]
+  - id: pt:specification/scope-change-modeling
+    type: Document
+    label: "Scope change modeling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/scope-change-modeling"]
+  - id: pt:contract/ontology-grounded-answering
+    type: Document
+    label: "Ontology-grounded answering: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/ontology-grounded-answering"]
+  - id: pt:contract/product-roadmap-improvement-to-domain-modeling-context-mapping-scope-changes
+    type: Document
+    label: "Product roadmap & improvement to Domain modeling & context mapping, scope changes: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/product-roadmap-improvement-to-domain-modeling-context-mapping-scope-changes"]
+  - id: pt:contract/rule-correctness-review
+    type: Document
+    label: "Rule correctness review: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/rule-correctness-review"]
+  - id: pt:contract/scope-change-initiation
+    type: Document
+    label: "Scope change initiation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/scope-change-initiation"]
+  - id: pt:contract/scope-change-modeling
+    type: Document
+    label: "Scope change modeling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/scope-change-modeling"]
 
 edges:
   - from: pt:domain/product-development
@@ -28990,3 +29062,54 @@ edges:
     props:
       basis: "ontologies/technical/domain-models/journey-map.md (Releasing ontology quality and validation tooling, stages 5 and 6)"
       note: "Order only: teams adopt and record the tooling at stage 5 before adopters are reported at stage 6."
+  - from: pt:capability/ontology-grounded-answering
+    to: pt:policy/evidence-becomes-knowledge-only-through-the-catalog
+    type: governed_by
+  - from: pt:capability/ontology-grounded-answering
+    to: pt:policy/catalog-updated-before-behavior-changes
+    type: governed_by
+  - from: pt:capability/ontology-grounded-answering
+    to: pt:specification/ontology-grounded-answering
+    type: documented_by
+  - from: pt:capability/rule-correctness-review
+    to: pt:policy/evidence-becomes-knowledge-only-through-the-catalog
+    type: governed_by
+  - from: pt:capability/rule-correctness-review
+    to: pt:policy/domain-agents-propose-stewards-decide
+    type: governed_by
+  - from: pt:capability/rule-correctness-review
+    to: pt:specification/rule-correctness-review
+    type: documented_by
+  - from: pt:capability/scope-change-initiation
+    to: mgmt:policy/venture-authorization-reserved-to-the-management-team
+    type: governed_by
+  - from: pt:capability/scope-change-initiation
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/scope-change-initiation
+    to: pt:specification/scope-change-initiation
+    type: documented_by
+  - from: pt:capability/scope-change-modeling
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/scope-change-modeling
+    to: pt:specification/scope-change-modeling
+    type: documented_by
+  - from: pt:capability/ontology-grounded-answering
+    to: pt:contract/ontology-grounded-answering
+    type: documented_by
+  - from: pt:subdomain/product-roadmap-improvement
+    to: pt:contract/product-roadmap-improvement-to-domain-modeling-context-mapping-scope-changes
+    type: documented_by
+  - from: pt:subdomain/domain-modeling-context-mapping
+    to: pt:contract/product-roadmap-improvement-to-domain-modeling-context-mapping-scope-changes
+    type: documented_by
+  - from: pt:capability/rule-correctness-review
+    to: pt:contract/rule-correctness-review
+    type: documented_by
+  - from: pt:capability/scope-change-initiation
+    to: pt:contract/scope-change-initiation
+    type: documented_by
+  - from: pt:capability/scope-change-modeling
+    to: pt:contract/scope-change-modeling
+    type: documented_by

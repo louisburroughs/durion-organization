@@ -2172,6 +2172,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/catalog-steward
+- id: pt:access/ontology-grounded-answering
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/ontology-grounded-answering/check-grounding
+  - pt:permission/ontology-grounded-answering/issue-answer
+  - pt:permission/ontology-grounded-answering/list-answers-on-entry
+  - pt:permission/ontology-grounded-answering/record-reusable-answer
+  - pt:permission/ontology-grounded-answering/withdraw-reusable-answer
+  basis: owned_by
+  roles:
+  - pt:role/support-specialist
 - id: pt:access/ordering-for-the-product
   label: Ordering for the product
   description: Checking, drafting, approving or declining the team's orders for goods and outside services, and reading them.
@@ -3240,6 +3253,19 @@ access_capabilities:
   - pt:role/business-analyst
   - pt:role/profit-participation-steward
   - pt:role/consensus-facilitator
+- id: pt:access/rule-correctness-review
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/rule-correctness-review/request-rule-review
+  - pt:permission/rule-correctness-review/check-rule-against-evidence
+  - pt:permission/rule-correctness-review/record-review-outcome
+  - pt:permission/rule-correctness-review/hand-over-rule-finding
+  - pt:permission/rule-correctness-review/read-review-outcome
+  basis: owned_by
+  roles:
+  - pt:role/catalog-steward
 - id: pt:access/rule-draft-acceptance
   label: Accepting rule drafts
   description: Accept or decline classified rules and their drafts before they go forward for the team's agreement and approval of meaning.
@@ -3370,6 +3396,19 @@ access_capabilities:
   - pt:role/product-engineer
   - pt:role/innovation-liaison
   - pt:role/delivery-engineer
+- id: pt:access/scope-change-initiation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/scope-change-initiation/propose-scope-change
+  - pt:permission/scope-change-initiation/approve-scope-change
+  - pt:permission/scope-change-initiation/decline-scope-change
+  - pt:permission/scope-change-initiation/hand-over-scope-change
+  - pt:permission/scope-change-initiation/list-scope-changes
+  basis: owned_by
+  roles:
+  - pt:role/roadmap-steward
 - id: pt:access/scope-change-modeling
   label: TODO
   description: TODO

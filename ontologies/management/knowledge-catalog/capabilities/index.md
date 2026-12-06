@@ -11,6 +11,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Advancement outcome intake](advancement-outcome-intake.md) | Takes the Technical Team's advancement and transfer outcomes into pay and reward decisions. | draft |
 | [Aggregate people-risk reporting](aggregate-people-risk-reporting.md) | Reports aggregate people-risk signals, such as burnout or attrition trends, to enterprise risk without any individual data. | draft |
 | [AI agent standards approval](ai-agent-standards-approval.md) | Reviews and approves the requirements the Technical Team proposes for how product AI agents behave, how much autonomy they have and how they are checked, as standards each Product Team's agent works within. | draft |
+| [Backup and recovery requirements approval](backup-and-recovery-requirements-approval.md) | Reviews and approves the product backup and recovery requirements the Technical Team proposes, as standards each Product Team meets. | draft |
 | [Benefits administration](benefits-administration.md) | Administers the benefit plans on offer, including enrolment and employees' claims, with the benefits providers. | draft |
 | [Benefits programme design](benefits-programme-design.md) | Chooses and shapes the benefits programmes offered to employees, with benefits providers. | draft |
 | [Billing operations](billing-operations.md) | Runs invoicing and payment collection for every product through the one standard billing service. | draft |

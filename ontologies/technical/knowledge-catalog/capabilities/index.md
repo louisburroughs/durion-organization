@@ -27,6 +27,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Ambiguity detection](ambiguity-detection.md) | Defines how domain agents find ambiguous or conflicting terms and rules and raise them as open questions (graph description). | draft |
 | [API documentation standards](api-documentation-standards.md) | The Technical Team can maintain the Swagger/OpenAPI documentation standards that say how product APIs are documented (graph description, meaning unchanged). | draft |
 | [Architecture demonstration](architecture-demonstration.md) | Builds working demonstrations of an architecture so that teams can judge it on demonstrated value rather than instruction (graph description, meaning unchanged). | draft |
+| [Backup and recovery requirements proposal](backup-and-recovery-requirements-proposal.md) | Drafts and proposes for approval the backup and recovery requirements every product must meet, in a form each Product Team can test against (graph description). | draft |
 | [Billing service sourcing](billing-service-sourcing.md) | Sources the one standard billing service for every product, most likely a third party so card data and sales-tax handling stay with the provider. | draft |
 | [Build-or-buy evaluation](build-or-buy-evaluation.md) | Decides, for a technical component, whether to source it or build it. | draft |
 | [Capability and cross-domain contract method](capability-and-cross-domain-contract-method.md) | Provides the method and templates for capability contracts and contracts between domains (graph description). | draft |
@@ -90,6 +91,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Operating budget planning](operating-budget-planning.md) | Preparing and agreeing the Technical Team's operating budget. | draft |
 | [Pattern catalog curation](pattern-catalog-curation.md) | Collects, describes and keeps current the patterns that have been proven in use, including portability patterns (graph description). | draft |
 | [Permissions file tooling](permissions-file-tooling.md) | Provides tooling that keeps `permissions.yaml` alongside the OpenAPI document as input to MCP tool generation. | draft |
+| [Pipeline automation](pipeline-automation.md) | Provides automation that runs in the delivery pipelines Product Teams operate (graph description). | draft |
 | [Pipeline ontology checks](pipeline-ontology-checks.md) | Packages the ontology measurements as checks that Product Teams run in their own pipelines. | draft |
 | [Pipeline tooling provision](pipeline-tooling-provision.md) | Providing pipeline tooling, templates and practices that Product Teams adopt and run in their own pipelines (graph description). | draft |
 | [Portability pattern capture](portability-pattern-capture.md) | Recording the lessons of technology transfers as portability patterns that reference architectures can use (graph description). | draft |
@@ -110,6 +112,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Research partnership coordination](research-partnership-coordination.md) | Working with universities and the research community on shared research questions and experiments. | draft |
 | [Responsibility allocation](responsibility-allocation.md) | Allocating the Technical Team's responsibilities among its members. | draft |
 | [Responsibility cover planning](responsibility-cover-planning.md) | Identifying responsibilities, knowledge and tool or sandbox access held by a single Technical Team member and arranging a second member able to cover each, and reallocating a member's responsibilities and planning cover during a long... | draft |
+| [Reuse readiness assessment](reuse-readiness-assessment.md) | Judges, from the validation evidence, whether an innovation is ready to be packaged for other teams. | draft |
 | [Reverse engineer existing product](reverse-engineer-existing-product.md) | Maintains the method and tooling for turning an existing product's code, decision records, stories and business-rule documents into ontology drafts that the Product Team reviews and agrees (graph description). | draft |
 | [Rule proposal for stewards](rule-proposal-for-stewards.md) | Defines how domain agents draft candidate rules, labelled as proposals, for human stewards to decide meaning (graph description). | draft |
 | [Sandbox provisioning](sandbox-provisioning.md) | Sets up the non-production environments in which the Technical Team develops and tests its tools. | draft |
@@ -123,6 +126,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Standards check definition](standards-check-definition.md) | Defines what an approved standard requires, including the approved backup and recovery and AI agent requirements, in a form that pipeline checks and API documentation tooling can test (graph description). | draft |
 | [Standards exception advice](standards-exception-advice.md) | Advises the Management Team's Standards subdomain on the technical effect of a team's request for an exception to an approved standard, before the request is decided in Standards. | draft |
 | [Standards proposal drafting](standards-proposal-drafting.md) | Drafts architectural and coding standards, revisions to approved ones and proposals to retire one, which any team may ask for, and submits them for approval; only approved standards bind teams (graph description). | draft |
+| [Standards publication and guidance](standards-publication-and-guidance.md) | Publishes approved standards to teams with help to meet them, and keeps unapproved proposals clearly marked as advice (graph description). | draft |
 | [Story-to-capability decomposition method](story-to-capability-decomposition-method.md) | Providing the method and templates for turning user stories into capabilities. | draft |
 | [Team decision record keeping](team-decision-record-keeping.md) | Recording the Technical Team's collective decisions so members can find and revisit them, and carrying out the retention schedule and any legal hold on those records. | draft |
 | [Team risk reporting](team-risk-reporting.md) | Identifies the risks to the Technical Team's own work, commitments and budget and reports them to the Management Team. | draft |

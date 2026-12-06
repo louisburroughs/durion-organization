@@ -27,6 +27,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Ambiguity detection](ambiguity-detection.feature) | 5 scenarios. | draft |
 | [API documentation standards](api-documentation-standards.feature) | 4 scenarios. | draft |
 | [Architecture demonstration](architecture-demonstration.feature) | 5 scenarios. | draft |
+| [Backup and recovery requirements proposal](backup-and-recovery-requirements-proposal.feature) | 5 scenarios. | draft |
 | [Billing service sourcing](billing-service-sourcing.feature) | 5 scenarios. | draft |
 | [Build-or-buy evaluation](build-or-buy-evaluation.feature) | 4 scenarios. | draft |
 | [Capability and cross-domain contract method](capability-and-cross-domain-contract-method.feature) | 4 scenarios. | draft |
@@ -87,6 +88,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [OpenAPI specification generation](openapi-specification-generation.feature) | 5 scenarios. | draft |
 | [Pattern catalog curation](pattern-catalog-curation.feature) | 5 scenarios. | draft |
 | [Permissions file tooling](permissions-file-tooling.feature) | 5 scenarios. | draft |
+| [Pipeline automation](pipeline-automation.feature) | 5 scenarios. | draft |
 | [Pipeline ontology checks](pipeline-ontology-checks.feature) | 5 scenarios. | draft |
 | [Pipeline tooling provision](pipeline-tooling-provision.feature) | 5 scenarios. | draft |
 | [Portability pattern capture](portability-pattern-capture.feature) | 5 scenarios. | draft |
@@ -107,6 +109,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Research partnership coordination](research-partnership-coordination.feature) | 5 scenarios. | draft |
 | [Responsibility allocation](responsibility-allocation.feature) | 4 scenarios. | draft |
 | [Responsibility cover planning](responsibility-cover-planning.feature) | 4 scenarios. | draft |
+| [Reuse readiness assessment](reuse-readiness-assessment.feature) | 4 scenarios. | draft |
 | [Reverse engineer existing product](reverse-engineer-existing-product.feature) | 5 scenarios. | draft |
 | [Rule proposal for stewards](rule-proposal-for-stewards.feature) | 5 scenarios. | draft |
 | [Sandbox provisioning](sandbox-provisioning.feature) | 4 scenarios. | draft |
@@ -119,6 +122,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Standards check definition](standards-check-definition.feature) | 4 scenarios. | draft |
 | [Standards exception advice](standards-exception-advice.feature) | 4 scenarios. | draft |
 | [Standards proposal drafting](standards-proposal-drafting.feature) | 5 scenarios. | draft |
+| [Standards publication and guidance](standards-publication-and-guidance.feature) | 5 scenarios. | draft |
 | [Story-to-capability decomposition method](story-to-capability-decomposition-method.feature) | 4 scenarios. | draft |
 | [Team decision record keeping](team-decision-record-keeping.feature) | 4 scenarios. | draft |
 | [Team risk reporting](team-risk-reporting.feature) | 5 scenarios. | draft |
