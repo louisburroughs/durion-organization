@@ -1540,19 +1540,51 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/corporate-secretary
-- id: mgmt:access/executive-decision-list
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/executive-decision-list-application
+  label: Apply the executive decision list when framing a decision
+  description: Check whether a matter brought to the Management Team is a consensus decision or belongs to a named executive, and read the list.
+  described: true
   permissions:
   - mgmt:permission/executive-decision-list/check-matter
   - mgmt:permission/executive-decision-list/read-list
+  basis: contributes
+  roles:
+  - mgmt:role/management-consensus-facilitator
+  - mgmt:role/governance-rules-steward
+- id: mgmt:access/executive-decision-list-keeping
+  label: Keep the executive decision list
+  description: Draft changes to the list of decisions that belong to the CEO or the CTO, approve or set aside the updated list once a change is decided, and answer whether a matter is on it.
+  described: true
+  permissions:
   - mgmt:permission/executive-decision-list/propose-list-change
   - mgmt:permission/executive-decision-list/approve-list-change
   - mgmt:permission/executive-decision-list/decline-list-change
+  - mgmt:permission/executive-decision-list/read-list
+  - mgmt:permission/executive-decision-list/check-matter
   basis: owned_by
   roles:
   - mgmt:role/corporate-secretary
+- id: mgmt:access/executive-decision-list-proposal
+  label: Propose decisions for the CEO or the CTO
+  description: Propose that a kind of decision should belong to the CEO or the CTO, or no longer should, and read the list in force.
+  described: true
+  permissions:
+  - mgmt:permission/executive-decision-list/propose-list-change
+  - mgmt:permission/executive-decision-list/read-list
+  basis: contributes
+  roles:
+  - mgmt:role/chief-executive-officer
+  - mgmt:role/chief-technology-officer
+- id: mgmt:access/executive-decision-list-reading
+  label: Read the executive decision list
+  description: Read which kinds of decision belong to the CEO or the CTO, for example when a complaint's outcome is to be decided.
+  described: true
+  permissions:
+  - mgmt:permission/executive-decision-list/read-list
+  basis: contributes
+  roles:
+  - mgmt:role/board-member
+  - mgmt:role/employee-relations-investigator
 - id: mgmt:access/executive-rule-reading
   label: Executive rule reading
   description: Reads the code of conduct and the reserved and delegated decision rights that the executives agree.

@@ -134,8 +134,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft or revise the Technical Team's advancement and transfer criteria from the approved skills framework; a draft stands as nothing until the team agrees and it is published.
+  described: true
 - id: tech:permission/advancement-criteria-definition/check-criteria-consistency
   capability: tech:capability/advancement-criteria-definition
   kind: query
@@ -144,8 +144,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See where drafted advancement criteria depart from the approved technical skills framework; changes nothing.
+  described: true
 - id: tech:permission/advancement-criteria-definition/publish-criteria
   capability: tech:capability/advancement-criteria-definition
   kind: command
@@ -154,8 +154,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Publish advancement and transfer criteria the Technical Team has agreed by consensus, making them the criteria readiness is judged against.
+  described: true
 - id: tech:permission/advancement-criteria-definition/read-criteria
   capability: tech:capability/advancement-criteria-definition
   kind: query
@@ -164,8 +164,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the published advancement and transfer criteria and paths; no draft and nothing about any member.
+  described: true
 - id: tech:permission/agent-evaluation-tooling/propose-agent-evaluation-tooling
   capability: tech:capability/agent-evaluation-tooling
   kind: command
@@ -174,8 +174,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Build tooling that evaluates a product agent's actions against stated criteria, in a tools-development sandbox, and put it forward for the Agent tooling engineer to approve.
+  described: true
 - id: tech:permission/agent-evaluation-tooling/approve-agent-evaluation-tooling
   capability: tech:capability/agent-evaluation-tooling
   kind: command
@@ -184,8 +184,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve built evaluation tooling so that Product Teams can rely on it; a person only.
+  described: true
 - id: tech:permission/agent-evaluation-tooling/decline-agent-evaluation-tooling
   capability: tech:capability/agent-evaluation-tooling
   kind: command
@@ -194,8 +194,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline built evaluation tooling so that it does not stand; a person only.
+  described: true
 - id: tech:permission/agent-evaluation-tooling/read-agent-evaluation-tooling
   capability: tech:capability/agent-evaluation-tooling
   kind: query
@@ -204,8 +204,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the approved evaluation tooling and the criteria it evaluates against; no team's evaluation results.
+  described: true
 - id: tech:permission/agent-framework-evaluation/record-framework-trial-results
   capability: tech:capability/agent-framework-evaluation
   kind: command
@@ -244,8 +244,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record which published domain agent method is to be turned into tooling, once the Agent methods engineer approves the selection.
+  described: true
 - id: tech:permission/agent-tooling-from-methods/propose-method-tooling
   capability: tech:capability/agent-tooling-from-methods
   kind: command
@@ -254,8 +254,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Build tooling from a selected method in a tools-development sandbox and put it forward for the Agent methods engineer to check against the method.
+  described: true
 - id: tech:permission/agent-tooling-from-methods/approve-method-tooling
   capability: tech:capability/agent-tooling-from-methods
   kind: command
@@ -264,8 +264,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve built tooling as still matching its method, so that it may go on to validation; a person only.
+  described: true
 - id: tech:permission/agent-tooling-from-methods/decline-method-tooling
   capability: tech:capability/agent-tooling-from-methods
   kind: command
@@ -274,8 +274,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline built tooling that departs from its method, so that it does not stand; a person only.
+  described: true
 - id: tech:permission/agent-tooling-from-methods/read-method-tooling
   capability: tech:capability/agent-tooling-from-methods
   kind: query
@@ -284,8 +284,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the approved tooling for a method and which method it implements.
+  described: true
 - id: tech:permission/billing-service-sourcing/check-billing-service-candidates
   capability: tech:capability/billing-service-sourcing
   kind: query
@@ -444,8 +444,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Publish, without waiting for a person, the documentation for embedding and upgrading to a release of a shared component that the Component maintainer has approved; reviewed afterwards.
+  described: true
 - id: tech:permission/component-adoption-support/read-upgrade-answer
   capability: tech:capability/component-adoption-support
   kind: query
@@ -454,8 +454,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Answer a Product Team's question about embedding, upgrading or replacing a shared component, as advice only, with a person present.
+  described: true
 - id: tech:permission/component-adoption-support/record-upgrade-help
   capability: tech:capability/component-adoption-support
   kind: command
@@ -464,8 +464,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record the help given to a Product Team with a shared component; records no adoption and no choice for the team.
+  described: true
 - id: tech:permission/component-adoption-support/list-component-documentation
   capability: tech:capability/component-adoption-support
   kind: query
@@ -474,8 +474,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the documentation published and the help given, by shared component, release and team.
+  described: true
 - id: tech:permission/component-advisory-and-withdrawal/propose-component-advisory
   capability: tech:capability/component-advisory-and-withdrawal
   kind: command
@@ -584,8 +584,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Make a new release of the component inventory tooling available for Product Teams to take into their own pipelines; it runs nothing for a team and holds no product's records.
+  described: true
 - id: tech:permission/component-inventory-tooling/list-shipped-components
   capability: tech:capability/component-inventory-tooling
   kind: query
@@ -594,8 +594,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Run the component inventory tooling in a Product Team's own build pipeline to list the third-party and open-source components and versions a release ships, for the team to record as its own inventory.
+  described: true
 - id: tech:permission/component-inventory-tooling/check-inventory-tooling-release
   capability: tech:capability/component-inventory-tooling
   kind: query
@@ -604,8 +604,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See whether a release of the component inventory tooling is available to take into a team's pipeline; it shows nothing about any product's components.
+  described: true
 - id: tech:permission/component-maintenance-and-release/propose-component-release
   capability: tech:capability/component-maintenance-and-release
   kind: command
@@ -704,8 +704,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Run trials of built tooling or a generalized innovation in an isolated Technical Team sandbox and put the validation result to the Innovation generalizer; nothing stands until approved.
+  described: true
 - id: tech:permission/cross-context-validation/approve-validation-result
   capability: tech:capability/cross-context-validation
   kind: command
@@ -714,8 +714,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a validation result, so that an item shown to work beyond its origin passes to Packaging & dissemination as a validated innovation.
+  described: true
 - id: tech:permission/cross-context-validation/decline-validation-result
   capability: tech:capability/cross-context-validation
   kind: command
@@ -724,8 +724,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a prepared validation result, so that it stands for nothing.
+  described: true
 - id: tech:permission/cross-context-validation/read-validation-result
   capability: tech:capability/cross-context-validation
   kind: query
@@ -734,8 +734,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: 'See the approved validation result for an item: where it was shown to work beyond its origin and where it was not.'
+  described: true
 - id: tech:permission/cross-team-migration-method/propose-migration-method
   capability: tech:capability/cross-team-migration-method
   kind: command
@@ -854,8 +854,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft a design or UX method, with AI help, for the Design system steward to accept or decline; nothing is offered to teams by it.
+  described: true
 - id: tech:permission/design-method-guidance/publish-design-method
   capability: tech:capability/design-method-guidance
   kind: command
@@ -864,8 +864,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Accept a drafted design method and offer it to every Product Team; it requires no team to use it.
+  described: true
 - id: tech:permission/design-method-guidance/decline-design-method
   capability: tech:capability/design-method-guidance
   kind: command
@@ -874,8 +874,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted design method so that no team is offered it.
+  described: true
 - id: tech:permission/design-method-guidance/list-design-methods
   capability: tech:capability/design-method-guidance
   kind: query
@@ -884,8 +884,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the design methods currently offered to Product Teams.
+  described: true
 - id: tech:permission/development-planning/propose-development-plan
   capability: tech:capability/development-planning
   kind: command
@@ -1174,8 +1174,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Assemble a package from a validated innovation and put it to the Innovation disseminator for approval; nothing is released until approved.
+  described: true
 - id: tech:permission/innovation-packaging/approve-package
   capability: tech:capability/innovation-packaging
   kind: command
@@ -1184,8 +1184,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve an assembled package, so that it becomes a packaged innovation passed to Adoption documentation and Reusable frameworks & components.
+  described: true
 - id: tech:permission/innovation-packaging/decline-package
   capability: tech:capability/innovation-packaging
   kind: command
@@ -1194,8 +1194,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline an assembled package, so that it is not released.
+  described: true
 - id: tech:permission/innovation-packaging/read-package
   capability: tech:capability/innovation-packaging
   kind: query
@@ -1204,8 +1204,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the packaged innovation approved for an item.
+  described: true
 - id: tech:permission/learning-effectiveness-review/check-progress-against-plan
   capability: tech:capability/learning-effectiveness-review
   kind: query
@@ -1784,8 +1784,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Make a validated release of the ontology consistency checks available to Product Teams; it runs nothing on any team's ontology.
+  described: true
 - id: tech:permission/ontology-consistency-checking/read-consistency-checks
   capability: tech:capability/ontology-consistency-checking
   kind: query
@@ -1794,8 +1794,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See which release of the consistency checks is available and what each check tests.
+  described: true
 - id: tech:permission/ontology-consistency-checking/check-ontology-consistency
   capability: tech:capability/ontology-consistency-checking
   kind: query
@@ -1804,8 +1804,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Run the consistency checks by rule on your own team's product ontology and see the report of broken references and schema faults; it changes nothing.
+  described: true
 - id: tech:permission/ontology-consistency-checking/check-meaning-contradictions
   capability: tech:capability/ontology-consistency-checking
   kind: query
@@ -1814,8 +1814,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Have an AI agent flag possible contradictions in meaning in your own team's product ontology, as flags for the Catalog steward; it changes nothing and decides no meaning.
+  described: true
 - id: tech:permission/ontology-coverage-measurement/record-coverage-measurement
   capability: tech:capability/ontology-coverage-measurement
   kind: command
@@ -1824,8 +1824,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder (or an AI agent acting unattended for them) measure how much of a domain an ontology covers in a Technical Team sandbox and record the result; it cannot change the ontology.
+  described: true
 - id: tech:permission/ontology-coverage-measurement/read-coverage-measurement
   capability: tech:capability/ontology-coverage-measurement
   kind: query
@@ -1834,8 +1834,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder read recorded coverage measurements of the Technical Team's own runs, with the definition used and whether AI estimated them.
+  described: true
 - id: tech:permission/ontology-coverage-measurement/publish-coverage-tooling
   capability: tech:capability/ontology-coverage-measurement
   kind: command
@@ -1844,8 +1844,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder offer a validated version of the coverage tooling to every Product Team; it installs nothing in a product and requires nothing of a team.
+  described: true
 - id: tech:permission/ontology-coverage-measurement/list-offered-coverage-tooling
   capability: tech:capability/ontology-coverage-measurement
   kind: query
@@ -1854,8 +1854,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder see which coverage tooling versions are offered to Product Teams.
+  described: true
 - id: tech:permission/pattern-catalog-curation/propose-catalog-pattern
   capability: tech:capability/pattern-catalog-curation
   kind: command
@@ -1864,8 +1864,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Describe, with AI, a pattern or a revision for the pattern catalog and put it to the Reference architect; nothing enters the catalog by this alone.
+  described: true
 - id: tech:permission/pattern-catalog-curation/approve-catalog-pattern
   capability: tech:capability/pattern-catalog-curation
   kind: command
@@ -1874,8 +1874,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Confirm, as the Reference architect, that a described pattern was proven in use so that it enters the pattern catalog.
+  described: true
 - id: tech:permission/pattern-catalog-curation/decline-catalog-pattern
   capability: tech:capability/pattern-catalog-curation
   kind: command
@@ -1884,8 +1884,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline, as the Reference architect, a described pattern so that it does not enter the pattern catalog.
+  described: true
 - id: tech:permission/pattern-catalog-curation/list-catalog-patterns
   capability: tech:capability/pattern-catalog-curation
   kind: query
@@ -1894,8 +1894,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the patterns in the pattern catalog and what each draws on.
+  described: true
 - id: tech:permission/pipeline-ontology-checks/publish-pipeline-ontology-checks
   capability: tech:capability/pipeline-ontology-checks
   kind: command
@@ -1904,8 +1904,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder make a release of ontology checks, built from validated measurements, available to the Technical Team's pipeline tooling; it runs nothing in any team's pipeline.
+  described: true
 - id: tech:permission/pipeline-ontology-checks/check-ontology
   capability: tech:capability/pipeline-ontology-checks
   kind: query
@@ -1914,8 +1914,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder (or the team's pipeline acting for them) run the released ontology checks on their own team's ontology and see the findings; it changes nothing.
+  described: true
 - id: tech:permission/pipeline-ontology-checks/list-pipeline-ontology-checks
   capability: tech:capability/pipeline-ontology-checks
   kind: query
@@ -1924,8 +1924,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder see which ontology checks are released and what each tests.
+  described: true
 - id: tech:permission/portability-pattern-capture/propose-portability-pattern
   capability: tech:capability/portability-pattern-capture
   kind: command
@@ -2014,8 +2014,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Compare the practitioner research safeguards with Business Support's published privacy requirements and retention rules, to see what needs to change; it changes nothing.
+  described: true
 - id: tech:permission/practitioner-research-safeguards/propose-research-safeguards
   capability: tech:capability/practitioner-research-safeguards
   kind: command
@@ -2024,8 +2024,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft new or revised practitioner research safeguards, with AI help in a session you drive; a draft is offered to no team.
+  described: true
 - id: tech:permission/practitioner-research-safeguards/publish-research-safeguards
   capability: tech:capability/practitioner-research-safeguards
   kind: command
@@ -2034,8 +2034,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Set drafted safeguards as the practitioner research safeguards and offer them to Product Teams with the research methods.
+  described: true
 - id: tech:permission/practitioner-research-safeguards/read-research-safeguards
   capability: tech:capability/practitioner-research-safeguards
   kind: query
@@ -2044,8 +2044,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the practitioner research safeguards that have been set, before planning or running interviews and observation.
+  described: true
 - id: tech:permission/product-team-innovation-intake/record-innovation-received
   capability: tech:capability/product-team-innovation-intake
   kind: command
@@ -2594,8 +2594,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft, from an approved standard, the rules a pipeline check can test, for the Standards proposer to confirm; nothing reaches pipeline tooling by it.
+  described: true
 - id: tech:permission/standards-check-definition/approve-standards-check-definition
   capability: tech:capability/standards-check-definition
   kind: command
@@ -2604,8 +2604,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Confirm that drafted check rules mean what Standards approved, making them available to pipeline tooling; it makes no check mandatory and changes no standard.
+  described: true
 - id: tech:permission/standards-check-definition/decline-standards-check-definition
   capability: tech:capability/standards-check-definition
   kind: command
@@ -2614,8 +2614,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline drafted check rules that do not mean what Standards approved, so that no tooling relies on them.
+  described: true
 - id: tech:permission/standards-check-definition/read-standards-check-definition
   capability: tech:capability/standards-check-definition
   kind: query
@@ -2624,8 +2624,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the confirmed check definition for an approved standard.
+  described: true
 - id: tech:permission/standards-exception-advice/check-exception-effect
   capability: tech:capability/standards-exception-advice
   kind: query
@@ -3204,8 +3204,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which pieces of the Technical Team's planned work wait on which, across its domains, and whether each dependency or hand-off was met.
+  described: true
 - id: tech:permission/work-coordination/notify-dependency-or-hand-off-due
   capability: tech:capability/work-coordination
   kind: event
@@ -3214,8 +3214,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Let an AI agent, unattended, prompt the Work coordinator that a dependency of the team's planned work is due or at risk, or a hand-off is ready or late; it changes nothing.
+  described: true
 - id: tech:permission/work-coordination/record-dependency-met
   capability: tech:capability/work-coordination
   kind: command
@@ -3224,8 +3224,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that a dependency or hand-off between pieces of the team's planned work was met, or was not met.
+  described: true
 - id: tech:permission/work-coordination/record-priority-clash
   capability: tech:capability/work-coordination
   kind: command
@@ -3234,8 +3234,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a clash between pieces of planned work in different domains of the team and put it to the members, with any options an AI agent drafted.
+  described: true
 - id: tech:permission/work-coordination/record-agreed-priorities
   capability: tech:capability/work-coordination
   kind: command
@@ -3244,8 +3244,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the priorities the members agreed for a clash between the team's domains, once they have agreed them.
+  described: true
 - id: tech:permission/work-coordination/record-decision-dependencies
   capability: tech:capability/work-coordination
   kind: command
@@ -3254,5 +3254,5 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the dependencies and hand-offs that a recorded team decision or a binding emergency decision creates across the team's domains, without changing the decision.
+  described: true

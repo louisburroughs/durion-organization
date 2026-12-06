@@ -10153,6 +10153,244 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["pt:catalog/contract/api-documentation"]
+  - id: pt:term/committed-marketing-fund
+    type: Concept
+    label: "Committed marketing fund"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/named-marketing-work
+    type: Concept
+    label: "Named marketing work"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/recorded-design
+    type: Concept
+    label: "Recorded design"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/feasibility-input
+    type: Concept
+    label: "Feasibility input"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/accessibility-review
+    type: Concept
+    label: "Accessibility review"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/accessibility-barrier
+    type: Concept
+    label: "Accessibility barrier"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/usability-findings
+    type: Concept
+    label: "Usability findings"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/sandbox
+    type: Concept
+    label: "Sandbox"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/sandbox-template
+    type: Concept
+    label: "Sandbox template"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/catalog-update
+    type: Concept
+    label: "Catalog update"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/validation-tooling
+    type: Concept
+    label: "Validation tooling"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/capability-contract
+    type: Concept
+    label: "Capability contract"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/cross-domain-contract
+    type: Concept
+    label: "Cross-domain contract"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/approved-contract
+    type: Concept
+    label: "Approved contract"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/mcp-tool-catalog
+    type: Concept
+    label: "MCP tool catalog"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/api-documentation
+    type: Concept
+    label: "API documentation"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/pipeline-result
+    type: Concept
+    label: "Pipeline result"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/pipeline-change
+    type: Concept
+    label: "Pipeline change"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/help-content
+    type: Concept
+    label: "Help content"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/help-content-need
+    type: Concept
+    label: "Help content need"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/launch
+    type: Concept
+    label: "Launch"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/launch-readiness
+    type: Concept
+    label: "Launch readiness"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/launch-decision
+    type: Concept
+    label: "Launch decision"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/launch-review
+    type: Concept
+    label: "Launch review"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/product-brand-the-team-s-product-brand
+    type: Concept
+    label: "Product brand (the team's product brand)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/draft-product-brand
+    type: Concept
+    label: "Draft product brand"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/research-records
+    type: Concept
+    label: "Research records"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/practitioner
+    type: Concept
+    label: "Practitioner"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/safeguards-applied-to-the-research
+    type: Concept
+    label: "Safeguards applied to the research"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/local-innovation-trial
+    type: Concept
+    label: "Local innovation trial"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/trial-result
+    type: Concept
+    label: "Trial result"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/rag-source
+    type: Concept
+    label: "RAG source"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/evidence
+    type: Concept
+    label: "Evidence"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/withdrawn-source
+    type: Concept
+    label: "Withdrawn source"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
 
 edges:
   - from: pt:domain/product-development
@@ -26939,3 +27177,313 @@ edges:
   - from: pt:capability/api-documentation
     to: pt:contract/api-documentation
     type: documented_by
+  - from: pt:capability/marketing-fund-allocation
+    to: pt:capability/profit-share-allocation
+    type: requires
+    props:
+      basis: "pt:catalog/contract/marketing-fund-allocation; pt:catalog/contract/profit-share-allocation"
+      note: "Precondition 1 (the agreed marketing portion) holds only because Profit share allocation produced it (its guarantee 1); both in stage 1 of pt:journey/marketing-campaign"
+  - from: pt:capability/marketing-fund-allocation
+    to: pt:capability/campaign-management
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/campaign-management, input table and open question 1"
+      note: "Stage 1 before stage 2; not requires because Campaign management's input 'The marketing fund committed' is open (it may be funded otherwise)"
+  - from: pt:contract/profit-participation-allocation-to-marketing-marketing-fund
+    to: pt:term/marketing-portion-marketing-fund
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/profit-participation-allocation-to-marketing-marketing-fund
+    to: pt:term/split-of-the-profit-share
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/profit-participation-allocation-to-marketing-marketing-fund
+    to: pt:term/campaign-plan
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/profit-participation-allocation-to-marketing-marketing-fund
+    to: pt:term/committed-marketing-fund
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:capability/user-experience-design
+    to: pt:capability/work-planning
+    type: requires
+    props:
+      basis: "pt:catalog/contract/user-experience-design"
+      note: "Design starts from planned work (precondition 1); stage 1 before stage 3."
+  - from: pt:capability/user-experience-design
+    to: pt:capability/usability-testing
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/user-experience-design; journey map"
+      note: "Stage 3 before stage 4; usability testing tries the design."
+  - from: pt:capability/user-experience-design
+    to: pt:capability/feature-implementation
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/user-experience-design; context map"
+      note: "Row 'designs'; stage 3 before 5. Mere order: designs are needed only when a change has a user experience."
+  - from: pt:capability/accessibility-design
+    to: pt:capability/user-experience-design
+    type: requires
+    props:
+      basis: "pt:catalog/contract/accessibility-design"
+      note: "The accessibility review needs a drafted design (precondition 1)."
+  - from: pt:capability/accessibility-design
+    to: pt:capability/usability-testing
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/accessibility-design; journey map"
+      note: "Stage 3 before stage 4."
+  - from: pt:capability/accessibility-design
+    to: pt:capability/feature-implementation
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/accessibility-design; graph contributing role"
+      note: "Stage 3 before stage 5; the Product engineer implements accessibly."
+  - from: pt:capability/usability-testing
+    to: pt:capability/feature-implementation
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/usability-testing; journey map"
+      note: "Stage 4 before stage 5. Mere order: testing before build is undecided."
+  - from: pt:capability/sandbox-environment-provisioning
+    to: pt:capability/feature-implementation
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/sandbox-environment-provisioning; context map row 'fixes, sandbox environments'"
+      note: "SRE provides the sandboxes where changes are tried first; sandbox-lifecycle provision (stage 2) before use (stage 3)."
+  - from: pt:capability/sandbox-environment-provisioning
+    to: pt:capability/automated-testing
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/sandbox-environment-provisioning; journey map"
+      note: "pt:journey/sandbox-lifecycle stage 2 before stage 3."
+  - from: pt:capability/work-planning
+    to: pt:capability/catalog-change-control
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md, Delivering a product feature"
+      note: "Stage 1 before stage 2; order only, as no row carries planned work to Catalog stewardship & change control."
+  - from: pt:capability/roadmap-item-handoff
+    to: pt:capability/catalog-change-control
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md, Delivering a product feature"
+      note: "Stage 1 before stage 2; order only."
+  - from: pt:capability/catalog-change-control
+    to: pt:capability/contract-definition
+    type: precedes
+    props:
+      basis: "guidelines/product-ontology/03-knowledge-authority.md, Change control; pt:catalog/policy/catalog-updated-before-behavior-changes"
+      note: "Guide 3 orders the catalog update before the contracts; not requires, as a contract may enforce rules already in the catalog."
+  - from: pt:capability/feature-implementation
+    to: pt:capability/contract-definition
+    type: requires
+    props:
+      basis: "pt:catalog/contract/feature-implementation (precondition 2); pt:catalog/contract/contract-definition"
+      note: "Feature implementation's precondition 2: behaviour is built only once the approved contracts describe it; approved contracts come only from Contract definition."
+  - from: pt:capability/api-documentation
+    to: pt:capability/contract-definition
+    type: requires
+    props:
+      basis: "pt:catalog/contract/api-documentation; graph description 'in step with its contracts'"
+      note: "The documentation is kept in step with approved contracts (precondition 1)."
+  - from: pt:capability/feature-implementation
+    to: tech:capability/pipeline-ontology-checks
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/pipeline-ontology-checks.md"
+      note: "Journey order, stage 5 then stage 6; not requires: the checks run on the ontology, not on what Feature implementation produces"
+  - from: pt:contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog
+    to: pt:term/approved-catalog
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog
+    to: pt:term/capability-contract
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog
+    to: pt:term/cross-domain-contract
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog
+    to: pt:term/mcp-tool-catalog
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:capability/delivery-pipeline-operation
+    to: pt:capability/mandatory-change-planning
+    type: requires
+    props:
+      basis: "pt:catalog/contract/delivery-pipeline-operation"
+      note: "A mandatory change is run only once it is the team's approved planned work (precondition 3; its guarantee 1); stage 4 before stage 5."
+  - from: pt:capability/feature-implementation
+    to: pt:capability/delivery-pipeline-operation
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/delivery-pipeline-operation; Product Team context map"
+      note: "Both on stage 5; the pipeline runs on the change the team has built (row 'Product engineering | DevOps | releases')."
+  - from: pt:capability/delivery-pipeline-operation
+    to: mgmt:capability/mandatory-cross-team-change-coordination
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/delivery-pipeline-operation; Technical journey map"
+      note: "Stage 5 before stage 7 (tracking to the fixed date). Mere order: how evidence reaches Shared services management is undecided."
+  - from: pt:capability/product-launch-coordination
+    to: pt:capability/user-guide-and-help-content-authoring
+    type: triggers
+    props:
+      basis: "journey-map.md, 'Preparing customers and support for a release' (trigger, stage 2); 'Launching a product or major release to market' stages 1 and 4"
+      note: "Launch coordination asks Customer Experience to prepare for a launch; that request starts the writing of release help content."
+  - from: pt:capability/change-impact-tracing
+    to: pt:capability/user-guide-and-help-content-authoring
+    type: precedes
+    props:
+      basis: "journey-map.md, 'Launching a product or major release to market'; graph role edge from change impact tracing to the Education content author"
+      note: "Order only: stage 2 before stage 4 of pt:journey/product-launch; the impact report is not a condition of writing content."
+  - from: pt:capability/user-guide-and-help-content-authoring
+    to: pt:capability/release-planning-and-rollback
+    type: parallel_with
+    props:
+      basis: "journey-map.md, 'Launching a product or major release to market', stage 4"
+      note: "Both at stage 4 with no order stated."
+  - from: pt:capability/user-guide-and-help-content-authoring
+    to: pt:capability/campaign-management
+    type: precedes
+    props:
+      basis: "journey-map.md, 'Launching a product or major release to market', stages 4 and 5"
+      note: "Order only: stage 4 before stage 5; approved help content is not a condition of the campaign."
+  - from: pt:capability/product-launch-coordination
+    to: pt:capability/roadmap-item-handoff
+    type: requires
+    props:
+      basis: "pt:catalog/contract/product-launch-coordination; graph relation to pt:subdomain/product-roadmap-improvement; journey stage 1"
+      note: "Precondition 1: what is released and when comes only from a confirmed, handed-on roadmap item."
+  - from: pt:capability/product-launch-coordination
+    to: pt:capability/product-positioning
+    type: requires
+    props:
+      basis: "pt:journey/product-launch outcome; pt:catalog/contract/product-launch-coordination"
+      note: "Precondition 2: readiness needs the team's agreed positioning."
+  - from: pt:capability/product-launch-coordination
+    to: pt:capability/marketing-materials-production
+    type: requires
+    props:
+      basis: "pt:journey/product-launch outcome; pt:catalog/contract/product-launch-coordination"
+      note: "Precondition 2: readiness needs approved material."
+  - from: pt:capability/product-launch-coordination
+    to: pt:capability/plan-and-subscription-design
+    type: requires
+    props:
+      basis: "pt:journey/product-launch outcome ('plans ... in place'); pt:catalog/contract/product-launch-coordination"
+      note: "Precondition 2: readiness needs the plans for the release agreed."
+  - from: pt:capability/billing-service-configuration
+    to: pt:capability/product-launch-coordination
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Launching a product or major release to market)"
+      note: "Stage 3 before stage 4; no source makes the billing setup a condition of readiness."
+  - from: pt:capability/product-launch-coordination
+    to: pt:capability/release-planning-and-rollback
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Same stage (4); no source orders them."
+  - from: pt:capability/product-launch-coordination
+    to: pt:capability/campaign-management
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 4 (readiness) before stage 5 (market launch)."
+  - from: pt:capability/product-launch-coordination
+    to: pt:capability/lead-generation
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 4 before stage 5."
+  - from: pt:capability/product-positioning
+    to: pt:capability/product-brand-management
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Positioning the product)"
+      note: "Stage 3 (drafting of the positioning) before stage 4; no source makes the positioning a condition of shaping the brand."
+  - from: pt:capability/product-brand-management
+    to: mgmt:capability/corporate-brand-stewardship
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; Management domain map, Decisions from review (corporate brand)"
+      note: "Same stage (4); the product brand is shaped beside the corporate brand."
+  - from: pt:capability/product-brand-management
+    to: mgmt:capability/brand-usage-rules
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Same stage (4); how far the usage rules bind the product brand is open."
+  - from: pt:capability/product-brand-management
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "pt:journey/product-positioning outcome and stage 5; pt:catalog/invariant/consensus-not-voting"
+      note: "Precondition 2: the product brand stands only on the team's consensus."
+  - from: pt:capability/product-brand-management
+    to: pt:capability/team-decision-record
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 4 before stage 5, where the team's agreement is recorded."
+  - from: pt:capability/research-privacy-safeguards
+    to: bss:capability/privacy-requirements-publication
+    type: requires
+    props:
+      basis: "pt:catalog/contract/research-privacy-safeguards; graph description 'Apply the privacy requirements'"
+      note: "Only published, approved privacy requirements are applied (contract precondition 1)."
+  - from: pt:capability/research-privacy-safeguards
+    to: tech:capability/practitioner-research-safeguards
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, stage 5"
+      note: "Both at stage 5 with no order given."
+  - from: pt:capability/research-privacy-safeguards
+    to: pt:capability/secure-coding
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, stage 5"
+      note: "Both at stage 5 with no order given."
+  - from: pt:capability/local-innovation-trials
+    to: pt:capability/innovation-capture
+    type: requires
+    props:
+      basis: "pt:catalog/contract/local-innovation-trials; pt:journey/local-innovation-sharing stages 1 and 3"
+      note: "A trial is of an innovation held in Local innovation (trials precondition 1), which capture produced (capture guarantee 1)."
+  - from: pt:capability/innovation-sharing
+    to: pt:capability/innovation-capture
+    type: requires
+    props:
+      basis: "pt:catalog/contract/innovation-sharing (precondition 1); pt:catalog/contract/innovation-capture (guarantee 1)"
+      note: "Sharing's precondition 1 (an innovation held in Local innovation) holds because capture produced it."
+  - from: pt:capability/local-innovation-trials
+    to: pt:capability/innovation-sharing
+    type: precedes
+    props:
+      basis: "pt:journey/local-innovation-sharing stage 3 before stage 5; graph description of pt:capability/local-innovation-trials; tech:journey/innovation-intake-and-experiment trigger"
+      note: "Mere order: trial before sharing; no rule makes a trial a condition of sharing."
+  - from: pt:capability/shipped-component-inventory
+    to: tech:capability/component-inventory-tooling
+    type: requires
+    props:
+      basis: "pt:catalog/contract/shipped-component-inventory precondition 1; pt:catalog/policy/team-records-the-components-its-product-ships point 2"
+      note: "The inventory's precondition 1 holds only because the team builds with the Technical Team's inventory tooling."
+  - from: pt:capability/rag-source-curation
+    to: tech:capability/adoption-support
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md, stage 6"
+      note: "Both at stage 6 with no order given."

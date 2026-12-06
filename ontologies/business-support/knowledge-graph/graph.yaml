@@ -26753,3 +26753,15 @@ edges:
     props:
       basis: "ontologies/business-support/domain-models/journey-map.md"
       note: "Stage 4 then stage 5 (journey order; whether the check needs the service level is open)."
+  - from: bss:capability/retention-schedule-management
+    to: pt:capability/research-privacy-safeguards
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, Setting and maintaining privacy requirements"
+      note: "Stage 3 before stage 5; not requires, as no period is set and no row carries the schedule to the team."
+  - from: bss:capability/retention-schedule-management
+    to: tech:capability/practitioner-research-safeguards
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md; tech:catalog/contract/practitioner-research-safeguards guarantee 4"
+      note: "Journey order (stage 3, then stage 5). Not requires: the safeguards stand without a period and leave it to Records management & retention."

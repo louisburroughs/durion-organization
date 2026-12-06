@@ -94,10 +94,21 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/talent-pathway-steward
-- id: tech:access/advancement-criteria-definition
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/advancement-criteria-alignment
+  label: Align advancement criteria with the skills framework
+  description: Help draft the advancement criteria and check them against the technical skills framework, and read the published criteria.
+  described: true
+  permissions:
+  - tech:permission/advancement-criteria-definition/propose-criteria
+  - tech:permission/advancement-criteria-definition/check-criteria-consistency
+  - tech:permission/advancement-criteria-definition/read-criteria
+  basis: contributes
+  roles:
+  - tech:role/capability-assessor
+- id: tech:access/advancement-criteria-stewardship
+  label: Steward the advancement and transfer criteria
+  description: Draft, check and publish the criteria and paths by which a Technical Team member advances, once the team has agreed them.
+  described: true
   permissions:
   - tech:permission/advancement-criteria-definition/propose-criteria
   - tech:permission/advancement-criteria-definition/check-criteria-consistency
@@ -106,18 +117,27 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/talent-pathway-steward
-- id: tech:access/agent-evaluation-tooling
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/agent-evaluation-tooling-approval
+  label: Approving agent evaluation tooling
+  description: Approve or decline built evaluation tooling before any team relies on it.
+  described: true
   permissions:
-  - tech:permission/agent-evaluation-tooling/propose-agent-evaluation-tooling
   - tech:permission/agent-evaluation-tooling/approve-agent-evaluation-tooling
   - tech:permission/agent-evaluation-tooling/decline-agent-evaluation-tooling
+  basis: owned_by
+  roles:
+  - tech:role/agent-tooling-engineer
+- id: tech:access/agent-evaluation-tooling-building
+  label: Building agent evaluation tooling
+  description: Build evaluation tooling against stated criteria in a sandbox and look up the approved tooling.
+  described: true
+  permissions:
+  - tech:permission/agent-evaluation-tooling/propose-agent-evaluation-tooling
   - tech:permission/agent-evaluation-tooling/read-agent-evaluation-tooling
   basis: owned_by
   roles:
   - tech:role/agent-tooling-engineer
+  - tech:role/agent-methods-engineer
 - id: tech:access/agent-framework-evaluation-reading
   label: Read framework evaluations
   description: See how candidate agent frameworks were judged, to give the view of their fit with the domain agent methods.
@@ -138,17 +158,25 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/agent-tooling-engineer
-- id: tech:access/agent-tooling-from-methods
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/agent-requirement-check-drafting
+  label: Help define testable AI agent requirements
+  description: Contribute the testable form of approved AI agent requirements to a drafted definition, and see confirmed definitions.
+  described: true
   permissions:
-  - tech:permission/agent-tooling-from-methods/record-method-selection
-  - tech:permission/agent-tooling-from-methods/propose-method-tooling
-  - tech:permission/agent-tooling-from-methods/approve-method-tooling
-  - tech:permission/agent-tooling-from-methods/decline-method-tooling
-  - tech:permission/agent-tooling-from-methods/read-method-tooling
-  basis: owned_by
+  - tech:permission/standards-check-definition/propose-standards-check-definition
+  - tech:permission/standards-check-definition/read-standards-check-definition
+  basis: contributes
+  roles:
+  - tech:role/agent-tooling-engineer
+- id: tech:access/agent-safeguard-drafting
+  label: Drafting safeguards for interview and observation agents
+  description: Comparing and drafting the parts of the safeguards that apply to AI agents taking part in practitioner interviews and observation.
+  described: true
+  permissions:
+  - tech:permission/practitioner-research-safeguards/check-safeguards-against-requirements
+  - tech:permission/practitioner-research-safeguards/propose-research-safeguards
+  - tech:permission/practitioner-research-safeguards/read-research-safeguards
+  basis: contributes
   roles:
   - tech:role/agent-methods-engineer
 - id: tech:access/allocate-team-responsibilities
@@ -273,6 +301,15 @@ access_capabilities:
   - tech:role/work-coordinator
   - tech:role/consensus-facilitator
   - tech:role/membership-coordinator
+- id: tech:access/clash-agreement-recording
+  label: Recording what the members agreed on a clash
+  description: Recording the priorities the members agreed for a clash between the team's domains, where the clash went to the team's consensus.
+  described: true
+  permissions:
+  - tech:permission/work-coordination/record-agreed-priorities
+  basis: contributes
+  roles:
+  - tech:role/consensus-facilitator
 - id: tech:access/commitment-match-reading
   label: See how planned work matches members' commitments
   description: Read which planned work is matched to which member's commitment and which is unmatched, as the source of members' current TMLU commitments.
@@ -293,10 +330,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/work-coordinator
-- id: tech:access/component-adoption-support
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/component-adoption-support-maintainer
+  label: Document shared components and help teams upgrade them
+  description: Publish and review the documentation of shared component releases, answer teams' embedding and upgrade questions, and keep the record of help given.
+  described: true
   permissions:
   - tech:permission/component-adoption-support/publish-component-documentation
   - tech:permission/component-adoption-support/read-upgrade-answer
@@ -305,6 +342,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/component-maintainer
+- id: tech:access/component-adoption-support-product-engineer
+  label: Get documentation and upgrade help for a shared component
+  description: Read the documentation of a shared component release and ask how to embed, upgrade or replace it, before the team chooses for itself.
+  described: true
+  permissions:
+  - tech:permission/component-adoption-support/read-upgrade-answer
+  - tech:permission/component-adoption-support/list-component-documentation
+  basis: cross-team-caller
+  roles:
+  - pt:role/product-engineer
 - id: tech:access/component-advisory-handling
   label: Handling a faulty shared component
   description: Drafting, approving or declining, and issuing advisories for a faulty shared component, and withdrawing a faulty release.
@@ -361,17 +408,27 @@ access_capabilities:
   roles:
   - tech:role/sourcing-analyst
   - tech:role/innovation-disseminator
-- id: tech:access/component-inventory-tooling
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/component-inventory-tooling-release
+  label: Release the component inventory tooling
+  description: Make releases of the component inventory tooling available to the Product Teams and check what release is available.
+  described: true
   permissions:
   - tech:permission/component-inventory-tooling/publish-inventory-tooling
-  - tech:permission/component-inventory-tooling/list-shipped-components
   - tech:permission/component-inventory-tooling/check-inventory-tooling-release
   basis: owned_by
   roles:
   - tech:role/pipeline-tooling-engineer
+- id: tech:access/component-inventory-tooling-use
+  label: Use the component inventory tooling in a team's pipeline
+  description: Run the tooling in a Product Team's own builds to list what each release ships, and check which release of the tooling is available.
+  described: true
+  permissions:
+  - tech:permission/component-inventory-tooling/list-shipped-components
+  - tech:permission/component-inventory-tooling/check-inventory-tooling-release
+  basis: cross-team-caller
+  roles:
+  - pt:role/delivery-engineer
+  - pt:role/product-engineer
 - id: tech:access/conduct-and-conflict-of-interest-recording
   label: Record declared interests in a team decision
   description: Read the code and the rule Governance sets, record that a member has declared an interest or stood aside in a matter the Technical Team is deciding, and see the declarations for that matter. Touches personal data about members and, in hiring, may bear on a candidate. No AI agent may hold it.
@@ -384,6 +441,25 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/consensus-facilitator
+- id: tech:access/consistency-check-release
+  label: Releasing ontology consistency checks
+  description: Preparing and making available releases of the consistency checks that Product Teams run on their own ontologies.
+  described: true
+  permissions:
+  - tech:permission/ontology-consistency-checking/publish-consistency-checks
+  - tech:permission/ontology-consistency-checking/read-consistency-checks
+  basis: owned_by
+  roles:
+  - tech:role/ontology-quality-toolsmith
+- id: tech:access/consistency-criteria-reading
+  label: Reading what the consistency checks test
+  description: Seeing what a release of the consistency checks tests, to keep it in line with the ontology engineering method's quality criteria.
+  described: true
+  permissions:
+  - tech:permission/ontology-consistency-checking/read-consistency-checks
+  basis: contributes
+  roles:
+  - tech:role/ontology-methodologist
 - id: tech:access/contribute-observations-to-an-assessment
   label: Contribute observations to an assessment
   description: Record what a Mentor has observed of a person's work, for the Capability assessor to judge.
@@ -415,18 +491,6 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/work-coordinator
-- id: tech:access/cross-context-validation
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - tech:permission/cross-context-validation/propose-validation-result
-  - tech:permission/cross-context-validation/approve-validation-result
-  - tech:permission/cross-context-validation/decline-validation-result
-  - tech:permission/cross-context-validation/read-validation-result
-  basis: owned_by
-  roles:
-  - tech:role/innovation-generalizer
 - id: tech:access/cross-team-migration-method-management-reading
   label: Read the method for a declared change
   description: Shared services management reads the method supplied for a change it has declared and tracks.
@@ -477,10 +541,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/pipeline-tooling-engineer
-- id: tech:access/design-method-guidance
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/design-method-stewardship
+  label: Keep the offered design methods
+  description: Draft design methods with AI help, accept or decline them, and see what is offered to Product Teams.
+  described: true
   permissions:
   - tech:permission/design-method-guidance/propose-design-method
   - tech:permission/design-method-guidance/publish-design-method
@@ -489,6 +553,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/design-system-steward
+- id: tech:access/design-method-use
+  label: Look up design methods for a product's design
+  description: See the design methods the Technical Team offers while designing a product's user experience.
+  described: true
+  permissions:
+  - tech:permission/design-method-guidance/list-design-methods
+  basis: cross-team-caller
+  roles:
+  - pt:role/product-designer
+  - pt:role/product-engineer
 - id: tech:access/draft-and-approve-development-plans
   label: Draft and approve development plans
   description: Draft a person's development plan from the assessment, approve it once the person and a Mentor have agreed, and read it.
@@ -601,6 +675,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/onboarding-guide
+- id: tech:access/hand-validated-innovations-to-packaging
+  label: Hand validated innovations to packaging
+  description: Help assemble a package from an innovation one has validated and follow what was released.
+  described: true
+  permissions:
+  - tech:permission/innovation-packaging/propose-package
+  - tech:permission/innovation-packaging/read-package
+  basis: contributes
+  roles:
+  - tech:role/innovation-generalizer
 - id: tech:access/hire-coordination
   label: Coordinating a Technical Team hire
   description: 'Carry a hire the Technical Team has selected through the team''s side of the corporate procedures: check what it lacks, prepare and approve the hand-over, and hand the selected hire to the Management Team.'
@@ -646,18 +730,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/reliability-practice-engineer
-- id: tech:access/innovation-packaging
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - tech:permission/innovation-packaging/propose-package
-  - tech:permission/innovation-packaging/approve-package
-  - tech:permission/innovation-packaging/decline-package
-  - tech:permission/innovation-packaging/read-package
-  basis: owned_by
-  roles:
-  - tech:role/innovation-disseminator
 - id: tech:access/judged-trial-reading
   label: See judged transfer trials
   description: See how a migration method has been tried, for documenting portability patterns for other teams.
@@ -881,6 +953,28 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/mentor
+- id: tech:access/method-tooling-approval
+  label: Checking method tooling against its method
+  description: Approve or decline built tooling after checking that it still matches its method.
+  described: true
+  permissions:
+  - tech:permission/agent-tooling-from-methods/approve-method-tooling
+  - tech:permission/agent-tooling-from-methods/decline-method-tooling
+  basis: owned_by
+  roles:
+  - tech:role/agent-methods-engineer
+- id: tech:access/method-tooling-building
+  label: Building tooling from domain agent methods
+  description: Select a published method, build tooling from it in a sandbox and look up the approved tooling.
+  described: true
+  permissions:
+  - tech:permission/agent-tooling-from-methods/record-method-selection
+  - tech:permission/agent-tooling-from-methods/propose-method-tooling
+  - tech:permission/agent-tooling-from-methods/read-method-tooling
+  basis: owned_by
+  roles:
+  - tech:role/agent-methods-engineer
+  - tech:role/agent-tooling-engineer
 - id: tech:access/migration-method-reading
   label: Reading migration methods
   description: Reading recorded migration methods to check ontology survival or to apply a method in a product.
@@ -1052,22 +1146,31 @@ access_capabilities:
   - pt:role/customer-success-partner
   - pt:role/delivery-engineer
   - pt:role/site-reliability-engineer
-- id: tech:access/ontology-consistency-checking
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/ontology-checks-in-own-pipeline
+  label: Running ontology checks in the team's own pipeline
+  description: Run the released ontology checks on the team's own ontology during delivery and read the findings.
+  described: true
   permissions:
-  - tech:permission/ontology-consistency-checking/publish-consistency-checks
-  - tech:permission/ontology-consistency-checking/read-consistency-checks
-  - tech:permission/ontology-consistency-checking/check-ontology-consistency
-  - tech:permission/ontology-consistency-checking/check-meaning-contradictions
-  basis: owned_by
+  - tech:permission/pipeline-ontology-checks/check-ontology
+  - tech:permission/pipeline-ontology-checks/list-pipeline-ontology-checks
+  basis: cross-team-caller
   roles:
-  - tech:role/ontology-quality-toolsmith
-- id: tech:access/ontology-coverage-measurement
-  label: TODO
-  description: TODO
-  described: false
+  - pt:role/delivery-engineer
+  - pt:role/product-engineer
+  - pt:role/catalog-steward
+- id: tech:access/ontology-coverage-definition-review
+  label: Reviewing coverage results against the method
+  description: Read coverage measurements to see how the coverage definition from Ontology engineering methods works in practice.
+  described: true
+  permissions:
+  - tech:permission/ontology-coverage-measurement/read-coverage-measurement
+  basis: contributes
+  roles:
+  - tech:role/ontology-methodologist
+- id: tech:access/ontology-coverage-measuring
+  label: Measuring ontology coverage
+  description: Run and review coverage measurements in the Technical Team's tools-development sandboxes, and offer validated coverage tooling to Product Teams.
+  described: true
   permissions:
   - tech:permission/ontology-coverage-measurement/record-coverage-measurement
   - tech:permission/ontology-coverage-measurement/read-coverage-measurement
@@ -1076,10 +1179,54 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/ontology-quality-toolsmith
-- id: tech:access/pattern-catalog-curation
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/ontology-validation-tooling-browsing
+  label: Finding offered ontology validation tooling
+  description: See which coverage tooling the Technical Team offers, to run it on the team's own ontology.
+  described: true
+  permissions:
+  - tech:permission/ontology-coverage-measurement/list-offered-coverage-tooling
+  basis: cross-team-caller
+  roles:
+  - pt:role/catalog-steward
+- id: tech:access/own-ontology-consistency-checking
+  label: Checking our own ontology for consistency
+  description: Running the consistency checks and contradiction flagging on the team's own product ontology, in catalog work or the team's pipeline, and reading the report.
+  described: true
+  permissions:
+  - tech:permission/ontology-consistency-checking/read-consistency-checks
+  - tech:permission/ontology-consistency-checking/check-ontology-consistency
+  - tech:permission/ontology-consistency-checking/check-meaning-contradictions
+  basis: cross-team-caller
+  roles:
+  - pt:role/catalog-steward
+  - pt:role/delivery-engineer
+- id: tech:access/package-validated-innovations
+  label: Package validated innovations
+  description: Assemble packages from validated innovations and approve or decline them for release.
+  described: true
+  permissions:
+  - tech:permission/innovation-packaging/propose-package
+  - tech:permission/innovation-packaging/approve-package
+  - tech:permission/innovation-packaging/decline-package
+  - tech:permission/innovation-packaging/read-package
+  - tech:permission/cross-context-validation/read-validation-result
+  basis: owned_by
+  roles:
+  - tech:role/innovation-disseminator
+- id: tech:access/pattern-catalog-curation-reader
+  label: Read the pattern catalog
+  description: Look up catalogued patterns, for example to find proven patterns as candidates for standards or to see how a portability pattern was taken in.
+  described: true
+  permissions:
+  - tech:permission/pattern-catalog-curation/list-catalog-patterns
+  basis: contributes
+  roles:
+  - tech:role/standards-proposer
+  - tech:role/portability-method-steward
+- id: tech:access/pattern-catalog-curation-reference-architect
+  label: Curate the pattern catalog
+  description: Have patterns described for the catalog, confirm or decline them as proven in use, and read the catalog.
+  described: true
   permissions:
   - tech:permission/pattern-catalog-curation/propose-catalog-pattern
   - tech:permission/pattern-catalog-curation/approve-catalog-pattern
@@ -1088,13 +1235,21 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/reference-architect
-- id: tech:access/pipeline-ontology-checks
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/pipeline-ontology-check-packaging
+  label: Packaging ontology checks as pipeline steps
+  description: See which ontology checks are released, to turn them into pipeline steps for Product Teams.
+  described: true
+  permissions:
+  - tech:permission/pipeline-ontology-checks/list-pipeline-ontology-checks
+  basis: cross-team-caller
+  roles:
+  - tech:role/pipeline-tooling-engineer
+- id: tech:access/pipeline-ontology-check-releasing
+  label: Releasing pipeline ontology checks
+  description: Package validated ontology measurements as checks and make releases available to pipeline tooling.
+  described: true
   permissions:
   - tech:permission/pipeline-ontology-checks/publish-pipeline-ontology-checks
-  - tech:permission/pipeline-ontology-checks/check-ontology
   - tech:permission/pipeline-ontology-checks/list-pipeline-ontology-checks
   basis: owned_by
   roles:
@@ -1164,10 +1319,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/technology-researcher
-- id: tech:access/practitioner-research-safeguards
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/practitioner-research-safeguard-reading
+  label: Reading the safeguards for our practitioner research
+  description: Reading the safeguards a Product Team's practitioner research follows.
+  described: true
+  permissions:
+  - tech:permission/practitioner-research-safeguards/read-research-safeguards
+  basis: cross-team-caller
+  roles:
+  - pt:role/practitioner-researcher
+- id: tech:access/practitioner-research-safeguard-setting
+  label: Setting practitioner research safeguards
+  description: Keeping the safeguards for practitioner interviews and observation in line with Business Support's published privacy requirements and retention rules, and setting new or revised safeguards.
+  described: true
   permissions:
   - tech:permission/practitioner-research-safeguards/check-safeguards-against-requirements
   - tech:permission/practitioner-research-safeguards/propose-research-safeguards
@@ -1198,6 +1362,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/team-budget-steward
+- id: tech:access/read-packaged-innovations
+  label: Read packaged innovations and their validation
+  description: See approved packages and the validation results they rest on, to take them in, register them or check how built tooling fared.
+  described: true
+  permissions:
+  - tech:permission/innovation-packaging/read-package
+  - tech:permission/cross-context-validation/read-validation-result
+  basis: contributes
+  roles:
+  - tech:role/component-maintainer
+  - tech:role/agent-tooling-engineer
+  - tech:role/sandbox-steward
 - id: tech:access/readiness-evidence-giving
   label: Giving evidence of a member's growth
   description: A Mentor's work of giving the evidence of growth a readiness review rests on, seeing it against the criteria and reading the finding.
@@ -1373,6 +1549,16 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/mentor
+- id: tech:access/run-validation-trials
+  label: Run validation trials of built tooling
+  description: Run trials of tooling one has built in other contexts and follow the approved result, without approving it.
+  described: true
+  permissions:
+  - tech:permission/cross-context-validation/propose-validation-result
+  - tech:permission/cross-context-validation/read-validation-result
+  basis: contributes
+  roles:
+  - tech:role/agent-tooling-engineer
 - id: tech:access/sandbox-isolation-lookup
   label: Checking a sandbox is isolated before testing
   description: Check that the sandbox one builds or tests tools in is kept separate from production and from Product Teams' sandboxes.
@@ -1509,10 +1695,10 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - mgmt:role/billing-operations-specialist
-- id: tech:access/standards-check-definition
-  label: TODO
-  description: TODO
-  described: false
+- id: tech:access/standards-check-definition-stewardship
+  label: Define the testable form of approved standards
+  description: Draft testable rules from approved standards, confirm or decline them, and see the confirmed definitions.
+  described: true
   permissions:
   - tech:permission/standards-check-definition/propose-standards-check-definition
   - tech:permission/standards-check-definition/approve-standards-check-definition
@@ -1521,6 +1707,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/standards-proposer
+- id: tech:access/standards-check-implementation-lookup
+  label: Look up check definitions to implement
+  description: See the confirmed check definitions that pipeline and API documentation tooling implement as checks.
+  described: true
+  permissions:
+  - tech:permission/standards-check-definition/read-standards-check-definition
+  basis: cross-team-caller
+  roles:
+  - tech:role/pipeline-tooling-engineer
+  - tech:role/api-contract-steward
 - id: tech:access/standards-exception-advice-reading
   label: Reading the Technical Team's exception advice
   description: Read the Technical Team's advice on a team's requested exception before deciding the request in Standards.
@@ -1873,6 +2069,18 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/technology-researcher
+- id: tech:access/validate-innovations-beyond-origin
+  label: Validate innovations beyond their origin
+  description: Run validation trials of built tooling or generalized innovations in isolated Technical Team sandboxes, and approve or decline the results.
+  described: true
+  permissions:
+  - tech:permission/cross-context-validation/propose-validation-result
+  - tech:permission/cross-context-validation/approve-validation-result
+  - tech:permission/cross-context-validation/decline-validation-result
+  - tech:permission/cross-context-validation/read-validation-result
+  basis: owned_by
+  roles:
+  - tech:role/innovation-generalizer
 - id: tech:access/vendor-and-licence-assessment
   label: Assess vendors, open-source components and licences
   description: Draft an assessment of technical fit, approve or decline it, and read the approved assessment.
@@ -1896,9 +2104,9 @@ access_capabilities:
   - tech:role/component-maintainer
   - tech:role/reference-architect
 - id: tech:access/work-coordination
-  label: TODO
-  description: TODO
-  described: false
+  label: Coordinating the team's work across its domains
+  description: Watching and recording the dependencies and hand-offs of the Technical Team's planned work, putting clashes between domains to the members and carrying decisions into the coordination of the work.
+  described: true
   permissions:
   - tech:permission/work-coordination/list-dependencies-and-hand-offs
   - tech:permission/work-coordination/notify-dependency-or-hand-off-due

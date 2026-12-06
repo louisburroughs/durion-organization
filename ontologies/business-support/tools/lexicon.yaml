@@ -1978,6 +1978,7 @@ entries:
   documents:
   - bss:contract/privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements
   - bss:contract/regulatory-compliance-advisory-to-privacy-data-protection-legal-requirements
+  - tech:contract/practitioner-research-methods-to-knowledge-acquisition-practitioner-research-practitioner-research-methods
   related: []
 - key: bss:term/privileged-access
   terms:

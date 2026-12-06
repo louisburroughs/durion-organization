@@ -7950,6 +7950,258 @@ nodes:
       kind: contract
       contract_kind: cross-domain
     sources: ["tech:catalog/contract/practitioner-research-methods-to-knowledge-acquisition-practitioner-research-practitioner-research-methods"]
+  - id: tech:term/design-method
+    type: Concept
+    label: "Design method"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/design-system
+    type: Concept
+    label: "Design system"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/pipeline-ontology-checks
+    type: Concept
+    label: "Pipeline ontology checks"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/ontology-check-findings
+    type: Concept
+    label: "Ontology check findings"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/drafted-criteria-and-paths
+    type: Concept
+    label: "Drafted criteria and paths"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/work-dependency
+    type: Concept
+    label: "Work dependency"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/hand-off-work
+    type: Concept
+    label: "Hand-off (work)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/coordination-prompt
+    type: Concept
+    label: "Coordination prompt"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/priority-clash
+    type: Concept
+    label: "Priority clash"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/agent-evaluation-tooling
+    type: Concept
+    label: "Agent evaluation tooling"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/evaluation-criteria
+    type: Concept
+    label: "Evaluation criteria"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/standards-check-definition
+    type: Concept
+    label: "Standards check definition"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/ontology-validation-tooling
+    type: Concept
+    label: "Ontology validation tooling"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/consistency-report
+    type: Concept
+    label: "Consistency report"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/contradiction-flag
+    type: Concept
+    label: "Contradiction flag"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/finding-consistency
+    type: Concept
+    label: "Finding (consistency)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/release-of-the-consistency-checks
+    type: Concept
+    label: "Release of the consistency checks"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/quality-criteria
+    type: Concept
+    label: "Quality criteria"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/practitioner-research-methods
+    type: Concept
+    label: "Practitioner research methods"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/practitioner-research-safeguards
+    type: Concept
+    label: "Practitioner research safeguards"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/research-records
+    type: Concept
+    label: "Research records"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/component-documentation
+    type: Concept
+    label: "Component documentation"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/upgrade-help
+    type: Concept
+    label: "Upgrade help"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/component-inventory-tooling
+    type: Concept
+    label: "Component inventory tooling"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/pattern-catalog
+    type: Concept
+    label: "Pattern catalog"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/described-pattern-awaiting-confirmation
+    type: Concept
+    label: "Described pattern (awaiting confirmation)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/proven-in-use
+    type: Concept
+    label: "Proven in use"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/coverage-measurement
+    type: Concept
+    label: "Coverage measurement"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/coverage-definition
+    type: Concept
+    label: "Coverage definition"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/product-ontology
+    type: Concept
+    label: "Product ontology"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/domain-agent-method
+    type: Concept
+    label: "Domain agent method"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/method-tooling
+    type: Concept
+    label: "Method tooling"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/validated-innovation
+    type: Concept
+    label: "Validated innovation"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/validation-result
+    type: Concept
+    label: "Validation result"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/assembled-package
+    type: Concept
+    label: "Assembled package"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/reusable-component
+    type: Concept
+    label: "Reusable component"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -19884,3 +20136,345 @@ edges:
   - from: tech:subdomain/practitioner-research-methods
     to: tech:contract/practitioner-research-methods-to-knowledge-acquisition-practitioner-research-practitioner-research-methods
     type: documented_by
+  - from: tech:capability/design-method-guidance
+    to: pt:capability/user-experience-design
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md stage 3; ontologies/product-team/knowledge-graph/graph.yaml (pt:capability/user-experience-design relates_to tech:subdomain/design-systems-ux-practices, 'source of design methods')"
+      note: "Both in stage 3 of pt:journey/feature-delivery; User experience design takes design methods from Design systems & UX practices by choice, so no requires."
+  - from: tech:capability/pipeline-ontology-checks
+    to: pt:capability/automated-testing
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; ontologies/technical/knowledge-catalog/contracts/pipeline-ontology-checks.md"
+      note: "Both in stage 6, 'Testing against contracts and catalog rules'"
+  - from: tech:capability/pipeline-ontology-checks
+    to: pt:capability/release-deployment
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/pipeline-ontology-checks.md"
+      note: "Journey order, stage 6 then stage 7; not requires: how a failed check bears on the release is not decided"
+  - from: tech:contract/design-systems-ux-practices-to-product-design-ux-design-methods-systems
+    to: tech:term/design-method
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/design-systems-ux-practices-to-product-design-ux-design-methods-systems
+    to: tech:term/design-system
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/ontology-quality-validation-tooling-to-ci-cd-practices-pipeline-tooling-ontology-checks
+    to: tech:term/pipeline-ontology-checks
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/ontology-quality-validation-tooling-to-ci-cd-practices-pipeline-tooling-ontology-checks
+    to: tech:term/ontology-check-findings
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/mandatory-change-tooling
+    to: pt:capability/delivery-pipeline-operation
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/delivery-pipeline-operation; Technical journey map"
+      note: "Stage 3 before stage 5. Mere order: whether the team must use the tooling is undecided."
+  - from: tech:capability/advancement-criteria-definition
+    to: tech:capability/technical-skills-framework
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/advancement-criteria-definition.md; tech:catalog/contract/technical-skills-framework guarantee 2; journey stage 1"
+      note: "Criteria are drafted from the approved skills framework (precondition 1)."
+  - from: tech:capability/advancement-criteria-definition
+    to: tech:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/advancement-criteria-definition.md; journey stages 4 and 5 (candidate); pt:catalog/invariant/consensus-not-voting"
+      note: "Publication holds only on the Technical Team's consensus on the draft (precondition 3)."
+  - from: tech:capability/team-decision-record-keeping
+    to: tech:capability/advancement-criteria-definition
+    type: precedes
+    props:
+      basis: "tech:journey/advancement-criteria-setting stage order (candidate)"
+      note: "The team's agreement is recorded (stage 4) before the criteria are published (stage 5)."
+  - from: tech:capability/work-coordination
+    to: tech:capability/team-work-planning
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/work-coordination.md"
+      note: "Precondition 1: coordination works only on the dependencies in the team's work plan, which Team work planning produces (stages 1 and 2)."
+  - from: tech:capability/consensus-decision-making
+    to: tech:capability/work-coordination
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (team-work-planning-cycle); tech.undecided.work-plan-agreement-not-defined"
+      note: "Stage 4 ('Team agreement of the plan') before stage 5; order only, because whether a plan needs consensus is undecided."
+  - from: tech:capability/work-coordination
+    to: tech:capability/progress-tracking
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (team-work-planning-cycle)"
+      note: "Stage 5 before stage 6; order only, since tracking rests on the plan, not on coordination."
+  - from: tech:capability/agent-evaluation-tooling
+    to: tech:capability/model-integration
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/agent-evaluation-tooling.md"
+      note: "Both in stage 3; no source shows either using the other's output."
+  - from: tech:capability/agent-evaluation-tooling
+    to: pt:capability/architecture-and-framework-selection
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/agent-evaluation-tooling.md"
+      note: "Both in stage 3; the team chooses its replacement model, the tooling lets it evaluate its agent."
+  - from: tech:capability/agent-evaluation-tooling
+    to: pt:capability/automated-testing
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/agent-evaluation-tooling.md"
+      note: "Stage 3 before stage 4; not requires, as no row carries the tooling to the team."
+  - from: tech:capability/standards-check-definition
+    to: mgmt:capability/standards-exception-and-non-conformance-handling
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Handling a shortfall against an approved standard, stages 1 and 2); mgmt:catalog/contract/standards-exception-and-non-conformance-handling (Inputs, shortfall report)"
+      note: "Stage 1 before stage 2 of mgmt:journey/standard-non-conformance: a shortfall found by a check against a confirmed definition comes before its assessment. Not requires: the report has no agreed link and shortfalls also come from audits, reviews and teams."
+  - from: tech:contract/technical-standards-to-ci-cd-practices-pipeline-tooling-standards-checks
+    to: tech:term/standards-check-definition
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/technical-standards-to-ci-cd-practices-pipeline-tooling-standards-checks
+    to: pt:term/approved-standard
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/technology-transfer-support
+    to: tech:capability/ontology-consistency-checking
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Supporting a Product Team's technology transfer); tech:catalog/contract/ontology-consistency-checking"
+      note: "Journey order: stage 4 (support during the transfer), then stage 5 (check of the product ontology). No precondition of the check holds because support was given, and no context-map row links the two subdomains."
+  - from: tech:capability/ontology-consistency-checking
+    to: pt:capability/change-impact-tracing
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md"
+      note: "Both used at stage 5, 'Check of the product ontology after the transfer', with no order given."
+  - from: tech:capability/ontology-consistency-checking
+    to: tech:capability/portability-pattern-capture
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md; tech:catalog/capability/portability-pattern-capture open question 4"
+      note: "Journey order: stage 5, then stage 6. Not requires: no context-map row carries check results to Technology portability & migration methods."
+  - from: tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling
+    to: tech:term/ontology-validation-tooling
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling
+    to: tech:term/consistency-report
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling
+    to: tech:term/contradiction-flag
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling
+    to: pt:term/approved-catalog
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/practitioner-research-safeguards
+    to: bss:capability/privacy-requirements-publication
+    type: requires
+    props:
+      basis: "tech:catalog/contract/practitioner-research-safeguards; bss:catalog/contract/privacy-requirements-publication"
+      note: "Precondition 1 (privacy requirements bearing on practitioner research are published) holds only because Privacy requirements publication published them, for every team including the Technical Team (its guarantee 1). Stage 4, then stage 5. No context-map row carries them to the Technical Team."
+  - from: tech:capability/practitioner-research-safeguards
+    to: pt:capability/research-privacy-safeguards
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Both at stage 5, 'Building of requirements into product practice', with no order given."
+  - from: tech:capability/practitioner-research-safeguards
+    to: pt:capability/secure-coding
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Both at stage 5, with no order given."
+  - from: tech:contract/practitioner-research-methods-to-knowledge-acquisition-practitioner-research-practitioner-research-methods
+    to: tech:term/practitioner-research-methods
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/practitioner-research-methods-to-knowledge-acquisition-practitioner-research-practitioner-research-methods
+    to: tech:term/practitioner-research-safeguards
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/practitioner-research-methods-to-knowledge-acquisition-practitioner-research-practitioner-research-methods
+    to: tech:term/research-records
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/practitioner-research-methods-to-knowledge-acquisition-practitioner-research-practitioner-research-methods
+    to: bss:term/privacy-requirements
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/component-advisory-and-withdrawal
+    to: tech:capability/component-adoption-support
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Keeping shipped components and dependencies current, trigger and stages 2-3); tech:catalog/contract/component-adoption-support"
+      note: "Stage 2 before stage 3; an issued advisory or withdrawal is an input when one exists, but a release or the team's own review also starts the help, so not requires."
+  - from: tech:capability/component-adoption-support
+    to: pt:capability/architecture-and-framework-selection
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md stage 3; tech:catalog/contract/component-adoption-support"
+      note: "Same stage 3, Choice of upgrade or replacement: the team chooses there and the help informs the choice; no source says either waits for the other."
+  - from: tech:capability/component-inventory-tooling
+    to: tech:capability/dependency-watch-tooling
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Keeping shipped components and dependencies current)"
+      note: "Stage 1 before stage 2; mere order, the watch requires the team's inventory rather than the tooling."
+  - from: tech:capability/pattern-catalog-curation
+    to: tech:capability/portability-pattern-capture
+    type: requires
+    props:
+      basis: "tech:catalog/contract/pattern-catalog-curation; tech:catalog/contract/portability-pattern-capture guarantee 1; cross-domain contract technology-portability-migration-methods-to-reference-architectures-patterns-portability-patterns"
+      note: "Precondition 1 (an approved portability pattern with its transfer records) holds only because Portability pattern capture approved it and made it available; same stage 5."
+  - from: tech:capability/pattern-catalog-curation
+    to: tech:capability/adoption-documentation
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Developing a technology migration method, stages 5 and 6)"
+      note: "Order only: stage 5 before stage 6; no source shows documentation for adopters taking anything from the catalog."
+  - from: tech:capability/technology-transfer-experiments
+    to: tech:capability/ontology-coverage-measurement
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/ontology-coverage-measurement.md"
+      note: "Journey order, stage 3 then stage 4; not requires: no context-map row carries a trial's ontology here and preservation is not defined"
+  - from: tech:capability/ontology-coverage-measurement
+    to: tech:capability/sandbox-provisioning
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/ontology-coverage-measurement.md; tech:catalog/policy/tools-development-sandboxes-are-non-production"
+      note: "Precondition 3 (the Technical Team's own measurement runs in a ready tools-development sandbox) holds only because Sandbox provisioning made it ready"
+  - from: tech:capability/ontology-coverage-measurement
+    to: tech:capability/ontology-consistency-checking
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md"
+      note: "Both in stage 4, 'Check that the ontology survived the transfer'"
+  - from: tech:capability/ontology-coverage-measurement
+    to: tech:capability/portability-pattern-capture
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/ontology-coverage-measurement.md"
+      note: "Journey order, stage 4 then stage 5; not requires: no row carries the measurement to Technology portability & migration methods"
+  - from: tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling
+    to: tech:term/coverage-measurement
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/innovation-packaging
+    to: pt:capability/rag-source-curation
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md, Turning agent methods into reusable tooling"
+      note: "Stage 5 before stage 6; order only, as no source says what curation receives from the package."
+  - from: tech:capability/agent-tooling-from-methods
+    to: tech:capability/tooling-needs-gathering
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/agent-tooling-from-methods.md"
+      note: "Both in stage 1; no context-map row carries a stated need into Automation & agent tooling."
+  - from: tech:capability/agent-framework-evaluation
+    to: tech:capability/agent-tooling-from-methods
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/agent-tooling-from-methods.md"
+      note: "Stage 2 before the build in stage 3; an evaluation is not itself a choice."
+  - from: tech:capability/model-integration
+    to: tech:capability/agent-tooling-from-methods
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/agent-tooling-from-methods.md"
+      note: "Stage 2 before stage 3; precondition 4 holds only for tooling that uses a model."
+  - from: tech:capability/agent-tooling-from-methods
+    to: tech:capability/sandbox-provisioning
+    type: requires
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/agent-tooling-from-methods.md"
+      note: "Precondition 3: a ready tools-development sandbox holds only because Sandbox provisioning set it up."
+  - from: tech:capability/agent-tooling-from-methods
+    to: tech:capability/non-production-isolation
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/agent-tooling-from-methods.md"
+      note: "Both in stage 3; isolation keeps the sandbox apart from production while the tooling is built."
+  - from: tech:capability/agent-tooling-from-methods
+    to: tech:capability/cross-context-validation
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/agent-tooling-from-methods.md"
+      note: "Stage 3 before stage 4; no context-map row carries the tooling there."
+  - from: tech:capability/cross-context-validation
+    to: tech:capability/sandbox-provisioning
+    type: requires
+    props:
+      basis: "tech:catalog/contract/cross-context-validation; tech:catalog/contract/sandbox-provisioning"
+      note: "Precondition 2 (a sandbox provisioned for the validation) holds only because Sandbox provisioning set it up (its guarantee 1; its precondition 1 names a validation as a need)."
+  - from: tech:capability/cross-context-validation
+    to: tech:capability/non-production-isolation
+    type: requires
+    props:
+      basis: "tech:catalog/contract/cross-context-validation; tech:catalog/contract/non-production-isolation"
+      note: "Precondition 3 (the sandbox kept separate from production and Product Teams' sandboxes) holds only because Non-production isolation keeps it so (its guarantees 1 and 2)."
+  - from: tech:capability/innovation-packaging
+    to: tech:capability/cross-context-validation
+    type: requires
+    props:
+      basis: "tech:catalog/contract/innovation-packaging; Technical context map, row 'validated innovations'"
+      note: "Precondition 1 (an approved validation result showing the item works beyond its origin) holds only because Cross-context validation produced it (its guarantees 1 and 4)."
+  - from: tech:capability/adoption-documentation
+    to: tech:capability/innovation-packaging
+    type: requires
+    props:
+      basis: "tech:catalog/contract/innovation-packaging; tech:catalog/contract/adoption-documentation precondition 1"
+      note: "Adoption documentation's precondition 1 (a packaged innovation exists) holds only because Innovation packaging's guarantee 1 made it true; both in stage 5."
+  - from: tech:capability/innovation-packaging
+    to: tech:capability/recommendation-and-adoption-register
+    type: precedes
+    props:
+      basis: "tech:catalog/contract/innovation-packaging; tech:catalog/contract/recommendation-and-adoption-register precondition 1"
+      note: "Both in stage 5; a packaged innovation is one of the items the register holds. Not requires: whether the Technical Team's own tooling is a recommendation is undecided."
+  - from: tech:capability/innovation-packaging
+    to: tech:capability/adoption-support
+    type: precedes
+    props:
+      basis: "tech:catalog/contract/innovation-packaging; tech:catalog/contract/adoption-support precondition 1"
+      note: "Order only: stage 5 before stage 6. Not requires: Adoption support also starts from an item the register shows."
+  - from: tech:contract/packaging-dissemination-to-reusable-frameworks-components-reusable-components
+    to: tech:term/packaged-innovation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/packaging-dissemination-to-reusable-frameworks-components-reusable-components
+    to: tech:term/reusable-component
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/packaging-dissemination-to-reusable-frameworks-components-reusable-components
+    to: tech:term/recommendation-technical-team
+    type: relates_to
+    props:
+      role: "shared-meaning"

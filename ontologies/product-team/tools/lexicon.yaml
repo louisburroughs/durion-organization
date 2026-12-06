@@ -14,6 +14,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/accessibility-barrier
+  terms:
+    en:
+    - Accessibility barrier
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/accessibility-review
+  terms:
+    en:
+    - Accessibility review
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/account-health
   terms:
     en:
@@ -125,6 +143,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/api-documentation
+  terms:
+    en:
+    - API documentation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/approved-backup-and-recovery-requirements
   terms:
     en:
@@ -145,6 +172,17 @@ entries:
   - pt:contract/catalog-stewardship-change-control-to-customer-onboarding-education-approved-knowledge
   - pt:contract/catalog-stewardship-change-control-to-customer-support-grounded-answers
   - pt:contract/catalog-stewardship-change-control-to-marketing-accurate-positioning
+  - pt:contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog
+  - tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling
+  related: []
+- key: pt:term/approved-contract
+  terms:
+    en:
+    - Approved contract
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: pt:term/approved-standard
   terms:
@@ -156,6 +194,7 @@ entries:
   documents:
   - mgmt:contract/standards-to-product-engineering-approved-standards
   - mgmt:contract/standards-to-product-engineering-exception-requests-and-decisions
+  - tech:contract/technical-standards-to-ci-cd-practices-pipeline-tooling-standards-checks
   related: []
 - key: pt:term/architecture-decision
   terms:
@@ -322,7 +361,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - pt:contract/profit-participation-allocation-to-marketing-marketing-fund
   related: []
 - key: pt:term/campaign-review
   terms:
@@ -343,6 +383,16 @@ entries:
   documents:
   - bss:contract/candidate-screening-support-to-membership-hiring-screened-candidates
   related: []
+- key: pt:term/capability-contract
+  terms:
+    en:
+    - Capability contract
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog
+  related: []
 - key: pt:term/capacity-plan
   terms:
     en:
@@ -356,6 +406,15 @@ entries:
   terms:
     en:
     - Card on file
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/catalog-update
+  terms:
+    en:
+    - Catalog update
   capabilities: []
   rules: []
   operations: []
@@ -460,6 +519,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/committed-marketing-fund
+  terms:
+    en:
+    - Committed marketing fund
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/profit-participation-allocation-to-marketing-marketing-fund
+  related: []
 - key: pt:term/committed-r-d-fund
   terms:
     en:
@@ -562,6 +631,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: pt:term/cross-domain-contract
+  terms:
+    en:
+    - Cross-domain contract
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog
   related: []
 - key: pt:term/current-tmlu
   terms:
@@ -842,6 +921,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/draft-product-brand
+  terms:
+    en:
+    - Draft product brand
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/drafted-assessment
   terms:
     en:
@@ -941,6 +1029,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/evidence
+  terms:
+    en:
+    - Evidence
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/exception-to-an-approved-standard
   terms:
     en:
@@ -1010,6 +1107,15 @@ entries:
   terms:
     en:
     - Fact about a TMLU record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/feasibility-input
+  terms:
+    en:
+    - Feasibility input
   capabilities: []
   rules: []
   operations: []
@@ -1143,6 +1249,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/help-content
+  terms:
+    en:
+    - Help content
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/help-content-need
+  terms:
+    en:
+    - Help content need
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/help-request
   terms:
     en:
@@ -1245,6 +1369,42 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/launch
+  terms:
+    en:
+    - Launch
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/launch-decision
+  terms:
+    en:
+    - Launch decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/launch-readiness
+  terms:
+    en:
+    - Launch readiness
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/launch-review
+  terms:
+    en:
+    - Launch review
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/lead
   terms:
     en:
@@ -1268,6 +1428,15 @@ entries:
   terms:
     en:
     - Load forecast
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/local-innovation-trial
+  terms:
+    en:
+    - Local innovation trial
   capabilities: []
   rules: []
   operations: []
@@ -1343,7 +1512,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - pt:contract/profit-participation-allocation-to-marketing-marketing-fund
   related: []
 - key: pt:term/material-need
   terms:
@@ -1362,6 +1532,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: pt:term/mcp-tool-catalog
+  terms:
+    en:
+    - MCP tool catalog
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog
   related: []
 - key: pt:term/member-available-for-selection
   terms:
@@ -1404,6 +1584,15 @@ entries:
   terms:
     en:
     - Migration result
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/named-marketing-work
+  terms:
+    en:
+    - Named marketing work
   capabilities: []
   rules: []
   operations: []
@@ -1636,6 +1825,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/pipeline-change
+  terms:
+    en:
+    - Pipeline change
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/pipeline-result
+  terms:
+    en:
+    - Pipeline result
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/plan
   terms:
     en:
@@ -1728,6 +1935,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/practitioner
+  terms:
+    en:
+    - Practitioner
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/prepared-closure
   terms:
     en:
@@ -1786,6 +2002,15 @@ entries:
   terms:
     en:
     - Prioritization proposal
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/product-brand-the-team-s-product-brand
+  terms:
+    en:
+    - Product brand (the team's product brand)
   capabilities: []
   rules: []
   operations: []
@@ -2047,6 +2272,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/rag-source
+  terms:
+    en:
+    - RAG source
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/reading-of-the-product-p-l
   terms:
     en:
@@ -2079,6 +2313,15 @@ entries:
   terms:
     en:
     - Receivers (of a product)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/recorded-design
+  terms:
+    en:
+    - Recorded design
   capabilities: []
   rules: []
   operations: []
@@ -2306,6 +2549,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/research-records
+  terms:
+    en:
+    - Research records
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/resignation-of-a-team-member
   terms:
     en:
@@ -2463,6 +2715,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/safeguards-applied-to-the-research
+  terms:
+    en:
+    - Safeguards applied to the research
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/sales-opportunity
   terms:
     en:
@@ -2476,6 +2737,24 @@ entries:
   terms:
     en:
     - Sales targets
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/sandbox
+  terms:
+    en:
+    - Sandbox
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/sandbox-template
+  terms:
+    en:
+    - Sandbox template
   capabilities: []
   rules: []
   operations: []
@@ -2614,6 +2893,7 @@ entries:
   rules: []
   operations: []
   documents:
+  - pt:contract/profit-participation-allocation-to-marketing-marketing-fund
   - pt:contract/profit-participation-allocation-to-product-roadmap-improvement-r-d-fund
   related: []
 - key: pt:term/standard-billing-service
@@ -2868,6 +3148,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/trial-result
+  terms:
+    en:
+    - Trial result
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/uncovered-responsibility
   terms:
     en:
@@ -2904,6 +3193,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/usability-findings
+  terms:
+    en:
+    - Usability findings
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/usage-insights
   terms:
     en:
@@ -2913,6 +3211,15 @@ entries:
   operations: []
   documents:
   - pt:contract/business-analytics-to-product-roadmap-improvement-usage-insights
+  related: []
+- key: pt:term/validation-tooling
+  terms:
+    en:
+    - Validation tooling
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: pt:term/variance
   terms:
@@ -2991,6 +3298,15 @@ entries:
   terms:
     en:
     - Who does what
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/withdrawn-source
+  terms:
+    en:
+    - Withdrawn source
   capabilities: []
   rules: []
   operations: []

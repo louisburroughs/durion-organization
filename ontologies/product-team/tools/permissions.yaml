@@ -14,8 +14,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Run automated accessibility checks on a design or build and see what they found.
+  described: true
 - id: pt:permission/accessibility-design/record-accessibility-review
   capability: pt:capability/accessibility-design
   kind: command
@@ -24,8 +24,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the Product designer's accessibility review of a design, including any barrier found.
+  described: true
 - id: pt:permission/accessibility-design/read-accessibility-review
   capability: pt:capability/accessibility-design
   kind: query
@@ -34,8 +34,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the accessibility review recorded for a design and which barriers stand.
+  described: true
 - id: pt:permission/account-expansion/record-expansion-opportunity
   capability: pt:capability/account-expansion
   kind: command
@@ -154,8 +154,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Generate and publish the product's API documentation from its implementation metadata and contracts.
+  described: true
 - id: pt:permission/api-documentation/check-api-documentation
   capability: pt:capability/api-documentation
   kind: query
@@ -164,8 +164,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Check that every API operation is documented completely and in step with its contract.
+  described: true
 - id: pt:permission/api-documentation/record-explanatory-text
   capability: pt:capability/api-documentation
   kind: command
@@ -174,8 +174,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Write an operation's explanatory text with AI, for the curator's review afterwards.
+  described: true
 - id: pt:permission/approved-knowledge-publishing/publish-approved-catalog
   capability: pt:capability/approved-knowledge-publishing
   kind: command
@@ -684,8 +684,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Prepare the change to the product's catalog that records an approved change of meaning.
+  described: true
 - id: pt:permission/catalog-change-control/check-ontology
   capability: pt:capability/catalog-change-control
   kind: query
@@ -694,8 +694,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Run the ontology validation checks on a prepared catalog update and see the result.
+  described: true
 - id: pt:permission/catalog-change-control/approve-catalog-update
   capability: pt:capability/catalog-change-control
   kind: command
@@ -704,8 +704,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a prepared catalog update so the change is recorded in the catalog.
+  described: true
 - id: pt:permission/catalog-change-control/decline-catalog-update
   capability: pt:capability/catalog-change-control
   kind: command
@@ -714,8 +714,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a prepared catalog update so the catalog stays unchanged.
+  described: true
 - id: pt:permission/catalog-change-control/check-catalog-readiness
   capability: pt:capability/catalog-change-control
   kind: query
@@ -724,8 +724,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See whether the approved catalog describes the behaviour a piece of planned work needs.
+  described: true
 - id: pt:permission/catalog-version-history/record-approved-version
   capability: pt:capability/catalog-version-history
   kind: command
@@ -964,8 +964,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a new or updated capability or cross-domain contract from approved catalog rules.
+  described: true
 - id: pt:permission/contract-definition/approve-contract
   capability: pt:capability/contract-definition
   kind: command
@@ -974,8 +974,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted contract so it stands and the product may be built to it.
+  described: true
 - id: pt:permission/contract-definition/decline-contract
   capability: pt:capability/contract-definition
   kind: command
@@ -984,8 +984,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted contract so it does not stand.
+  described: true
 - id: pt:permission/contract-definition/read-contract
   capability: pt:capability/contract-definition
   kind: query
@@ -994,8 +994,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read an approved contract with its capability, scenarios and rules.
+  described: true
 - id: pt:permission/contract-signature-routing/check-contract-against-signature-limit
   capability: pt:capability/contract-signature-routing
   kind: query
@@ -1554,8 +1554,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Run the team's pipeline on a built change and record whether it built and passed its checks.
+  described: true
 - id: pt:permission/delivery-pipeline-operation/propose-pipeline-change
   capability: pt:capability/delivery-pipeline-operation
   kind: command
@@ -1564,8 +1564,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a change to the team's pipeline, including taking in tooling from the Technical Team, for the Delivery engineer's approval.
+  described: true
 - id: pt:permission/delivery-pipeline-operation/approve-pipeline-change
   capability: pt:capability/delivery-pipeline-operation
   kind: command
@@ -1574,8 +1574,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted change to the team's pipeline so that it takes effect.
+  described: true
 - id: pt:permission/delivery-pipeline-operation/decline-pipeline-change
   capability: pt:capability/delivery-pipeline-operation
   kind: command
@@ -1584,8 +1584,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted change to the team's pipeline so that the pipeline stays as it is.
+  described: true
 - id: pt:permission/delivery-pipeline-operation/read-pipeline-runs
   capability: pt:capability/delivery-pipeline-operation
   kind: query
@@ -1594,8 +1594,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See the recorded pipeline results for a change or for the product.
+  described: true
 - id: pt:permission/emergency-referral-and-response/propose-referral
   capability: pt:capability/emergency-referral-and-response
   kind: command
@@ -1974,8 +1974,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record an innovation discovered in the team in Local innovation, as an AI agent logging from the team's work or as a member; it shares, refers and assigns nothing.
+  described: true
 - id: pt:permission/innovation-capture/list-innovations
   capability: pt:capability/innovation-capture
   kind: query
@@ -1984,8 +1984,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See the innovations held in Local innovation and whether each has been reviewed.
+  described: true
 - id: pt:permission/innovation-sharing/propose-innovation-write-up
   capability: pt:capability/innovation-sharing
   kind: command
@@ -2144,8 +2144,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that the Innovation liaison has chosen to try an innovation on a small scale, and what is tried.
+  described: true
 - id: pt:permission/local-innovation-trials/record-trial-result
   capability: pt:capability/local-innovation-trials
   kind: command
@@ -2154,8 +2154,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the Innovation liaison's judgement of whether a trial showed an innovation has value.
+  described: true
 - id: pt:permission/local-innovation-trials/list-local-innovation-trials
   capability: pt:capability/local-innovation-trials
   kind: query
@@ -2164,8 +2164,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which innovations are being or have been tried, and the judged trial results.
+  described: true
 - id: pt:permission/long-absence-cover/read-cover-plan
   capability: pt:capability/long-absence-cover
   kind: query
@@ -2324,8 +2324,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft, with AI-modelled options, a proposal to commit part of the team's agreed marketing portion of its profit share to named marketing work, for the team to decide; commits nothing.
+  described: true
 - id: pt:permission/marketing-fund-allocation/record-marketing-commitment
   capability: pt:capability/marketing-fund-allocation
   kind: command
@@ -2334,8 +2334,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a commitment of the marketing fund that the team has agreed by consensus, which makes the fund available to Marketing; approves no campaign and spends nothing.
+  described: true
 - id: pt:permission/marketing-fund-allocation/read-marketing-fund
   capability: pt:capability/marketing-fund-allocation
   kind: query
@@ -2344,8 +2344,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See the marketing fund the team has committed for a period and what it is committed to, or that none has been; changes nothing.
+  described: true
 - id: pt:permission/marketing-goal-setting/propose-marketing-goals
   capability: pt:capability/marketing-goal-setting
   kind: command
@@ -3024,8 +3024,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Shape a draft product brand beside the corporate brand, with options AI produces, for the team to agree.
+  described: true
 - id: pt:permission/product-brand-management/record-product-brand
   capability: pt:capability/product-brand-management
   kind: command
@@ -3034,8 +3034,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record the product brand the team agreed by consensus as the team's product brand.
+  described: true
 - id: pt:permission/product-brand-management/request-corporate-brand-change
   capability: pt:capability/product-brand-management
   kind: command
@@ -3044,8 +3044,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Ask the Management Team's Brand & corporate communications for a change or new element in the corporate brand that the product brand needs.
+  described: true
 - id: pt:permission/product-brand-management/read-product-brand
   capability: pt:capability/product-brand-management
   kind: query
@@ -3054,8 +3054,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See the team's product brand, or the current draft, and whether the team has agreed it; changes nothing.
+  described: true
 - id: pt:permission/product-business-model-outline/propose-business-model-outline
   capability: pt:capability/product-business-model-outline
   kind: command
@@ -3214,8 +3214,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Take in a launch of a new product or major release, with what is released and when as the confirmed roadmap item states it.
+  described: true
 - id: pt:permission/product-launch-coordination/request-launch-readiness
   capability: pt:capability/product-launch-coordination
   kind: command
@@ -3224,8 +3224,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Ask sales, support and education to prepare for a launch and confirm their own readiness.
+  described: true
 - id: pt:permission/product-launch-coordination/check-launch-readiness
   capability: pt:capability/product-launch-coordination
   kind: query
@@ -3234,8 +3234,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: 'See, area by area, whether a launch is ready: positioning, material, plans and each area''s confirmation; changes nothing.'
+  described: true
 - id: pt:permission/product-launch-coordination/record-launch-decision
   capability: pt:capability/product-launch-coordination
   kind: command
@@ -3244,8 +3244,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record a person's go or no-go judgement on a launch once every area has confirmed readiness.
+  described: true
 - id: pt:permission/product-launch-coordination/record-launch-review
   capability: pt:capability/product-launch-coordination
   kind: command
@@ -3254,8 +3254,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record the review of a launch after it has run, from post-launch results and any draft AI prepared.
+  described: true
 - id: pt:permission/product-launch-coordination/read-launch
   capability: pt:capability/product-launch-coordination
   kind: query
@@ -3264,8 +3264,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See a launch, its readiness, the launch decision and the launch review; changes nothing.
+  described: true
 - id: pt:permission/product-p-l-review/read-explained-p-l
   capability: pt:capability/product-p-l-review
   kind: query
@@ -3764,8 +3764,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Propose a reference source for the product's RAG, with its summary, provenance and what is known of its licence.
+  described: true
 - id: pt:permission/rag-source-curation/approve-source
   capability: pt:capability/rag-source-curation
   kind: command
@@ -3774,8 +3774,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Confirm a source's licence and accept it as evidence in the product's RAG.
+  described: true
 - id: pt:permission/rag-source-curation/decline-source
   capability: pt:capability/rag-source-curation
   kind: command
@@ -3784,8 +3784,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a proposed reference source so it is not held.
+  described: true
 - id: pt:permission/rag-source-curation/record-source-review
   capability: pt:capability/rag-source-curation
   kind: command
@@ -3794,8 +3794,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that a held source was reviewed for currency, and when.
+  described: true
 - id: pt:permission/rag-source-curation/withdraw-source
   capability: pt:capability/rag-source-curation
   kind: command
@@ -3804,8 +3804,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Remove a superseded or unlicensed source from the product's RAG.
+  described: true
 - id: pt:permission/rag-source-curation/read-source
   capability: pt:capability/rag-source-curation
   kind: query
@@ -3814,8 +3814,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read a source held in the product's RAG, with its provenance, licence and last review date.
+  described: true
 - id: pt:permission/recovery-exercising/propose-recovery-result
   capability: pt:capability/recovery-exercising
   kind: command
@@ -4064,8 +4064,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which published privacy requirements bear on a planned round of practitioner research.
+  described: true
 - id: pt:permission/research-privacy-safeguards/record-safeguards-applied
   capability: pt:capability/research-privacy-safeguards
   kind: command
@@ -4074,8 +4074,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record how a round of practitioner research meets the published privacy requirements (what is collected and how it is kept).
+  described: true
 - id: pt:permission/research-privacy-safeguards/request-requirement-explanation
   capability: pt:capability/research-privacy-safeguards
   kind: command
@@ -4084,8 +4084,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Ask Business Support's Privacy & data protection what a requirement means for the team's research, or for help to meet it.
+  described: true
 - id: pt:permission/research-privacy-safeguards/list-research-records
   capability: pt:capability/research-privacy-safeguards
   kind: query
@@ -4094,8 +4094,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which practitioner research records the team holds and whether each may be kept or disposed of (touches personal data).
+  described: true
 - id: pt:permission/research-privacy-safeguards/dispose-research-records
   capability: pt:capability/research-privacy-safeguards
   kind: command
@@ -4104,8 +4104,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Dispose of practitioner research records whose retention period has passed and which no legal hold covers (touches personal data).
+  described: true
 - id: pt:permission/responsibility-allocation/read-allocation
   capability: pt:capability/responsibility-allocation
   kind: query
@@ -4344,8 +4344,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Set or change the template and limits from which the team's sandboxes are created.
+  described: true
 - id: pt:permission/sandbox-environment-provisioning/issue-sandbox
   capability: pt:capability/sandbox-environment-provisioning
   kind: command
@@ -4354,8 +4354,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Create a non-production sandbox for development and testing from the team's template.
+  described: true
 - id: pt:permission/sandbox-environment-provisioning/dispose-sandbox
   capability: pt:capability/sandbox-environment-provisioning
   kind: command
@@ -4364,8 +4364,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Remove a sandbox that is no longer needed.
+  described: true
 - id: pt:permission/sandbox-environment-provisioning/list-sandboxes
   capability: pt:capability/sandbox-environment-provisioning
   kind: query
@@ -4374,8 +4374,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See which sandboxes the team has.
+  described: true
 - id: pt:permission/secure-coding/propose-security-change
   capability: pt:capability/secure-coding
   kind: command
@@ -5044,8 +5044,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft the plan for usability sessions on a design, prototype or feature.
+  described: true
 - id: pt:permission/usability-testing/record-usability-findings
   capability: pt:capability/usability-testing
   kind: command
@@ -5054,8 +5054,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record usability problems found in observed sessions with users; works with session material that is personal data.
+  described: true
 - id: pt:permission/usability-testing/read-usability-findings
   capability: pt:capability/usability-testing
   kind: query
@@ -5064,8 +5064,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the usability findings recorded against a design, prototype or feature, without session material.
+  described: true
 - id: pt:permission/usage-analysis/record-usage-insights
   capability: pt:capability/usage-analysis
   kind: command
@@ -5094,8 +5094,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft user flows, interactions and interface for planned work, with AI help, as a draft that nobody builds yet.
+  described: true
 - id: pt:permission/user-experience-design/record-feasibility-input
   capability: pt:capability/user-experience-design
   kind: command
@@ -5104,8 +5104,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Add the Product engineer's view on whether a drafted design can be built.
+  described: true
 - id: pt:permission/user-experience-design/record-design
   capability: pt:capability/user-experience-design
   kind: command
@@ -5114,8 +5114,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record a drafted design as the one Product engineering is to build.
+  described: true
 - id: pt:permission/user-experience-design/read-design
   capability: pt:capability/user-experience-design
   kind: query
@@ -5124,8 +5124,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the recorded design, or a draft and its feasibility input, for a piece of planned work.
+  described: true
 - id: pt:permission/user-guide-and-help-content-authoring/propose-content
   capability: pt:capability/user-guide-and-help-content-authoring
   kind: command
@@ -5134,8 +5134,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft or revise a user guide or piece of help content from the product's approved catalog, for the Education content author to check; nothing is published by this.
+  described: true
 - id: pt:permission/user-guide-and-help-content-authoring/approve-content
   capability: pt:capability/user-guide-and-help-content-authoring
   kind: command
@@ -5144,8 +5144,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve or decline a drafted user guide or piece of help content, deciding whether it may be published to customers.
+  described: true
 - id: pt:permission/user-guide-and-help-content-authoring/notify-content-published
   capability: pt:capability/user-guide-and-help-content-authoring
   kind: event
@@ -5154,8 +5154,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Tell Customer support that approved help content has been published and what it now says.
+  described: true
 - id: pt:permission/user-guide-and-help-content-authoring/read-content
   capability: pt:capability/user-guide-and-help-content-authoring
   kind: query
@@ -5164,8 +5164,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the product's user guides and help content, drafts included, and see whether each is approved.
+  described: true
 - id: pt:permission/user-guide-and-help-content-authoring/check-release-content-readiness
   capability: pt:capability/user-guide-and-help-content-authoring
   kind: query
@@ -5174,8 +5174,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See whether the help content asked for a release being launched has been approved, for the launch readiness check.
+  described: true
 - id: pt:permission/work-planning/read-planned-work
   capability: pt:capability/work-planning
   kind: query

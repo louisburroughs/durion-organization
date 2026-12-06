@@ -15,17 +15,6 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/team-governance-liaison
-- id: pt:access/accessibility-design
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/accessibility-design/check-design-accessibility
-  - pt:permission/accessibility-design/record-accessibility-review
-  - pt:permission/accessibility-design/read-accessibility-review
-  basis: owned_by
-  roles:
-  - pt:role/product-designer
 - id: pt:access/account-health-for-product-review
   label: Collecting account health for the product health review
   description: Reading account health across the product's customers as a signal for the product health and continuity review.
@@ -68,17 +57,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/business-analyst
-- id: pt:access/api-documentation
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/api-documentation-generation
+  label: Generate the API documentation from the build
+  description: Generate the product's API documentation from its implementation metadata as part of building.
+  described: true
   permissions:
   - pt:permission/api-documentation/publish-api-documentation
-  - pt:permission/api-documentation/check-api-documentation
-  - pt:permission/api-documentation/record-explanatory-text
-  basis: owned_by
+  basis: contributes
   roles:
-  - pt:role/contract-and-tool-curator
+  - pt:role/product-engineer
 - id: pt:access/architecture-decision-contribution
   label: Contribute operability and reliability to architecture choices
   description: Draft considerations into an architecture choice and look up the recorded decisions the product is deployed and run to.
@@ -271,10 +258,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/customer-success-partner
-- id: pt:access/catalog-change-control
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/catalog-change-stewardship
+  label: Change the catalog before behaviour changes
+  description: Prepare, check and approve or decline the catalog updates that record approved changes of meaning, and confirm the catalog is ready for planned work.
+  described: true
   permissions:
   - pt:permission/catalog-change-control/propose-catalog-update
   - pt:permission/catalog-change-control/check-ontology
@@ -309,6 +296,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/catalog-steward
+- id: pt:access/catalog-readiness-for-building
+  label: Check the catalog is ready before building
+  description: Before building, see whether the approved catalog describes the behaviour planned work needs, and run the ontology checks.
+  described: true
+  permissions:
+  - pt:permission/catalog-change-control/check-catalog-readiness
+  - pt:permission/catalog-change-control/check-ontology
+  - pt:permission/contract-definition/read-contract
+  - pt:permission/api-documentation/check-api-documentation
+  basis: contributes
+  roles:
+  - pt:role/product-engineer
 - id: pt:access/catalog-version-tie
   label: Tie contracts and tools to the catalog version
   description: Recording which catalog version the contracts, API documentation, permissions and MCP catalog were generated from, and reading the version in force.
@@ -528,15 +527,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/team-purchasing-coordinator
-- id: pt:access/contract-definition
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/contract-curation
+  label: Write and approve the product's contracts and API documentation
+  description: Draft, approve or decline the product's capability and cross-domain contracts, and keep its API documentation complete and in step with them.
+  described: true
   permissions:
   - pt:permission/contract-definition/propose-contract
   - pt:permission/contract-definition/approve-contract
   - pt:permission/contract-definition/decline-contract
   - pt:permission/contract-definition/read-contract
+  - pt:permission/api-documentation/publish-api-documentation
+  - pt:permission/api-documentation/check-api-documentation
+  - pt:permission/api-documentation/record-explanatory-text
+  - pt:permission/catalog-change-control/check-catalog-readiness
   basis: owned_by
   roles:
   - pt:role/contract-and-tool-curator
@@ -550,6 +553,16 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/retirement-coordinator
+- id: pt:access/contract-rules-input
+  label: Bring approved rules to the contracts
+  description: Start contract drafts from approved catalog rules and read the contracts that enforce them.
+  described: true
+  permissions:
+  - pt:permission/contract-definition/propose-contract
+  - pt:permission/contract-definition/read-contract
+  basis: contributes
+  roles:
+  - pt:role/catalog-steward
 - id: pt:access/contribute-to-the-profit-share-split
   label: Contribute to the profit share split
   description: Add budget and P&L context or marketing proposals to a proposed split, and read the split.
@@ -932,10 +945,10 @@ access_capabilities:
   roles:
   - pt:role/team-governance-liaison
   - pt:role/consensus-facilitator
-- id: pt:access/delivery-pipeline-operation
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/delivery-pipeline-stewardship
+  label: Running and changing the team's pipelines
+  description: Run the pipeline on built changes, draft, approve or decline changes to the pipeline, and read its results.
+  described: true
   permissions:
   - pt:permission/delivery-pipeline-operation/record-pipeline-run
   - pt:permission/delivery-pipeline-operation/propose-pipeline-change
@@ -945,6 +958,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/delivery-engineer
+- id: pt:access/delivery-pipeline-use
+  label: Building and checking changes in the pipeline
+  description: Run the pipeline on a change the engineer has built and read the results.
+  described: true
+  permissions:
+  - pt:permission/delivery-pipeline-operation/record-pipeline-run
+  - pt:permission/delivery-pipeline-operation/read-pipeline-runs
+  basis: contributes
+  roles:
+  - pt:role/product-engineer
 - id: pt:access/deployment-watch
   label: Watch deployments
   description: See what was deployed and when, to watch production health during and after a deployment.
@@ -954,6 +977,19 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/site-reliability-engineer
+- id: pt:access/design-input-from-engineering
+  label: Giving engineering input on designs
+  description: Give feasibility input on drafted designs, run automated accessibility checks, and read designs, accessibility reviews and usability findings to build from them.
+  described: true
+  permissions:
+  - pt:permission/user-experience-design/record-feasibility-input
+  - pt:permission/user-experience-design/read-design
+  - pt:permission/accessibility-design/check-design-accessibility
+  - pt:permission/accessibility-design/read-accessibility-review
+  - pt:permission/usability-testing/read-usability-findings
+  basis: contributes
+  roles:
+  - pt:role/product-engineer
 - id: pt:access/domain-model-drafting-and-agreement-recording
   label: Draft the domain model and record the team's agreement
   description: 'The work of modelling the product''s domain: drafting and putting forward a division into subdomains, recording that the team has agreed it by consensus, and reading the model.'
@@ -1088,6 +1124,37 @@ access_capabilities:
   roles:
   - pt:role/pricing-steward
   - pt:role/delivery-engineer
+- id: pt:access/help-content-authoring
+  label: Writing and approving help content
+  description: Draft, check, approve or decline the product's user guides and help content, and tell support when content is published.
+  described: true
+  permissions:
+  - pt:permission/user-guide-and-help-content-authoring/propose-content
+  - pt:permission/user-guide-and-help-content-authoring/approve-content
+  - pt:permission/user-guide-and-help-content-authoring/notify-content-published
+  - pt:permission/user-guide-and-help-content-authoring/read-content
+  - pt:permission/user-guide-and-help-content-authoring/check-release-content-readiness
+  basis: owned_by
+  roles:
+  - pt:role/education-content-author
+- id: pt:access/help-content-launch-readiness
+  label: Checking help content readiness for a launch
+  description: See whether the help content for a release being launched has been approved, as part of the launch readiness check. A caller from the Go-to-Market domain of the same team; no graph edge links the role to this capability.
+  described: true
+  permissions:
+  - pt:permission/user-guide-and-help-content-authoring/check-release-content-readiness
+  basis: cross-team-caller
+  roles:
+  - pt:role/product-marketer
+- id: pt:access/help-content-reading-for-support
+  label: Reading help content for support
+  description: Read the current user guides and help content so support answers match what customers are told.
+  described: true
+  permissions:
+  - pt:permission/user-guide-and-help-content-authoring/read-content
+  basis: contributes
+  roles:
+  - pt:role/support-specialist
 - id: pt:access/hire-budget-check
   label: Checking a planned hire against the team budget
   description: Asking whether the cost of a planned position fits the team's operating budget, before the vacancy is opened.
@@ -1197,16 +1264,17 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/support-specialist
-- id: pt:access/innovation-capture
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/innovation-noting-while-building
+  label: Noting innovations while building
+  description: Record an innovation noticed while building the product, and see the innovations and trials already held.
+  described: true
   permissions:
   - pt:permission/innovation-capture/record-innovation
   - pt:permission/innovation-capture/list-innovations
-  basis: owned_by
+  - pt:permission/local-innovation-trials/list-local-innovation-trials
+  basis: contributes
   roles:
-  - pt:role/innovation-liaison
+  - pt:role/product-engineer
 - id: pt:access/innovation-sharing-with-the-technical-team
   label: Sharing the team's innovations with the Technical Team
   description: Drafting the write-up of an innovation the team discovered, deciding whether it is handed to the Technical Team, and seeing what has been shared.
@@ -1218,6 +1286,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/innovation-liaison
+- id: pt:access/innovation-trial-support
+  label: Supporting innovation trials
+  description: See which innovations are being tried, to provide a sandbox or funding for a trial.
+  described: true
+  permissions:
+  - pt:permission/local-innovation-trials/list-local-innovation-trials
+  basis: contributes
+  roles:
+  - pt:role/site-reliability-engineer
+  - pt:role/profit-participation-steward
 - id: pt:access/keep-the-team-vendor-record
   label: Keep the team vendor record
   description: File signed vendor contracts, approve or decline drafted entries, read the team's vendors and dispose of records under the retention rules.
@@ -1263,6 +1341,37 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/tmlu-steward
+- id: pt:access/launch-readiness-participation
+  label: Taking part in a launch readiness check
+  description: See where a launch stands area by area and the launch itself, when getting sales, support or education ready; confirms nothing for another area.
+  described: true
+  permissions:
+  - pt:permission/product-launch-coordination/check-launch-readiness
+  - pt:permission/product-launch-coordination/read-launch
+  basis: contributes
+  roles:
+  - pt:role/account-executive
+  - pt:role/support-specialist
+  - pt:role/education-content-author
+- id: pt:access/launch-results-reading
+  label: Reading launches for analysis
+  description: See launches, their decisions and reviews when preparing post-launch results; changes nothing.
+  described: true
+  permissions:
+  - pt:permission/product-launch-coordination/read-launch
+  basis: contributes
+  roles:
+  - pt:role/business-analyst
+- id: pt:access/launch-scheduling-from-roadmap
+  label: Passing a scheduled release to launch
+  description: Take in a launch from a confirmed roadmap item and follow it through to its review; changes nothing in the launch's readiness or decision.
+  described: true
+  permissions:
+  - pt:permission/product-launch-coordination/record-launch
+  - pt:permission/product-launch-coordination/read-launch
+  basis: contributes
+  roles:
+  - pt:role/roadmap-steward
 - id: pt:access/lead-capture-and-handover
   label: Capture leads and hand them to sales
   description: Record prospects' interest as leads, hand them to sales and review their quality afterwards.
@@ -1316,11 +1425,13 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/delivery-engineer
-- id: pt:access/local-innovation-trials
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/local-innovation-keeping
+  label: Keeping the team's innovations and their trials
+  description: Record and review the innovations discovered in the team, choose which to try, and record what each trial showed.
+  described: true
   permissions:
+  - pt:permission/innovation-capture/record-innovation
+  - pt:permission/innovation-capture/list-innovations
   - pt:permission/local-innovation-trials/record-local-innovation-trial
   - pt:permission/local-innovation-trials/record-trial-result
   - pt:permission/local-innovation-trials/list-local-innovation-trials
@@ -1417,10 +1528,10 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/business-analyst
-- id: pt:access/marketing-fund-allocation
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/marketing-fund-commitment
+  label: Preparing and recording the team's marketing fund
+  description: Prepare the team's decision on committing its marketing portion to named marketing work, record the commitment once the team has agreed it, and see the committed fund.
+  described: true
   permissions:
   - pt:permission/marketing-fund-allocation/propose-marketing-commitment
   - pt:permission/marketing-fund-allocation/record-marketing-commitment
@@ -1437,6 +1548,25 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/profit-participation-steward
+- id: pt:access/marketing-fund-proposals
+  label: Proposing uses of the marketing fund
+  description: Put forward uses of the team's marketing portion for the team to agree, and see what has been committed, for campaign planning and marketing goals.
+  described: true
+  permissions:
+  - pt:permission/marketing-fund-allocation/propose-marketing-commitment
+  - pt:permission/marketing-fund-allocation/read-marketing-fund
+  basis: contributes
+  roles:
+  - pt:role/product-marketer
+- id: pt:access/marketing-fund-view-for-budget
+  label: Seeing the committed marketing fund for budget tracking
+  description: See the marketing fund the team has committed so it can be included in budget tracking; changes nothing.
+  described: true
+  permissions:
+  - pt:permission/marketing-fund-allocation/read-marketing-fund
+  basis: cross-team-caller
+  roles:
+  - pt:role/team-finance-steward
 - id: pt:access/marketing-goal-drafting
   label: Draft and record the team's marketing goals
   description: Prepare marketing goals and measures for the team, and record them as the team's once the team has agreed them by consensus.
@@ -1734,6 +1864,26 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/product-engineer
+- id: pt:access/practitioner-research-planning-view
+  label: See the privacy requirements that bear on planned research
+  description: Check which published privacy requirements a planned round of practitioner research must meet, while framing research questions.
+  described: true
+  permissions:
+  - pt:permission/research-privacy-safeguards/check-research-against-requirements
+  basis: contributes
+  roles:
+  - pt:role/domain-modeler
+- id: pt:access/practitioner-research-privacy
+  label: Apply privacy requirements to practitioner research
+  description: Plan practitioner research within the published privacy requirements, record how the team meets them and ask Business Support for help.
+  described: true
+  permissions:
+  - pt:permission/research-privacy-safeguards/check-research-against-requirements
+  - pt:permission/research-privacy-safeguards/record-safeguards-applied
+  - pt:permission/research-privacy-safeguards/request-requirement-explanation
+  basis: owned_by
+  roles:
+  - pt:role/practitioner-researcher
 - id: pt:access/preparing-tmlu-review-evidence
   label: Preparing evidence for a TMLU review
   description: Sets delivered work against a member's commitments for the people who review, and sees whether a review is open or held.
@@ -1771,10 +1921,29 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/pricing-steward
-- id: pt:access/product-brand-management
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/product-brand-agreement-recording
+  label: Recording the team's agreed product brand
+  description: Record the product brand once the team has reached consensus on it.
+  described: true
+  permissions:
+  - pt:permission/product-brand-management/record-product-brand
+  basis: contributes
+  roles:
+  - pt:role/consensus-facilitator
+- id: pt:access/product-brand-reading
+  label: Using the product brand
+  description: See the team's product brand when writing material, planning campaigns or preparing a sale; changes nothing.
+  described: true
+  permissions:
+  - pt:permission/product-brand-management/read-product-brand
+  basis: contributes
+  roles:
+  - pt:role/account-executive
+  - pt:role/business-analyst
+- id: pt:access/product-brand-stewardship
+  label: Looking after the product brand
+  description: Shape the product's own brand beside the corporate brand, record it once the team has agreed it, and ask for corporate brand changes the product brand needs.
+  described: true
   permissions:
   - pt:permission/product-brand-management/propose-product-brand
   - pt:permission/product-brand-management/record-product-brand
@@ -1783,6 +1952,23 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/product-marketer
+- id: pt:access/product-design-work
+  label: Designing the product
+  description: Draft and record designs, review them for accessibility, and run usability sessions and record their findings.
+  described: true
+  permissions:
+  - pt:permission/user-experience-design/propose-design
+  - pt:permission/user-experience-design/record-design
+  - pt:permission/user-experience-design/read-design
+  - pt:permission/accessibility-design/check-design-accessibility
+  - pt:permission/accessibility-design/record-accessibility-review
+  - pt:permission/accessibility-design/read-accessibility-review
+  - pt:permission/usability-testing/propose-usability-session-plan
+  - pt:permission/usability-testing/record-usability-findings
+  - pt:permission/usability-testing/read-usability-findings
+  basis: owned_by
+  roles:
+  - pt:role/product-designer
 - id: pt:access/product-handover-contribution
   label: Contribute knowledge to a product handover
   description: Add operational knowledge and running procedures, or the domain model and context map, to what is handed over and take part in passing it on.
@@ -1858,9 +2044,9 @@ access_capabilities:
   roles:
   - pt:role/roadmap-steward
 - id: pt:access/product-launch-coordination
-  label: TODO
-  description: TODO
-  described: false
+  label: Coordinating a product launch
+  description: Take in a launch from the roadmap, ask sales, support and education to get ready, track readiness, record the go or no-go judgement and review the launch afterwards.
+  described: true
   permissions:
   - pt:permission/product-launch-coordination/record-launch
   - pt:permission/product-launch-coordination/request-launch-readiness
@@ -2193,10 +2379,29 @@ access_capabilities:
   - pt:role/roadmap-steward
   - pt:role/work-coordinator
   - pt:role/innovation-liaison
+- id: pt:access/rag-evidence-for-modeling
+  label: Suggest and read evidence for the model
+  description: Point to areas of the model short of evidence, suggest sources and read the evidence the RAG holds.
+  described: true
+  permissions:
+  - pt:permission/rag-source-curation/propose-source
+  - pt:permission/rag-source-curation/read-source
+  basis: contributes
+  roles:
+  - pt:role/domain-modeler
+- id: pt:access/rag-evidence-reading
+  label: Read the product's RAG evidence
+  description: Read the evidence behind proposed and approved meaning, with its provenance and licence.
+  described: true
+  permissions:
+  - pt:permission/rag-source-curation/read-source
+  basis: contributes
+  roles:
+  - pt:role/catalog-steward
 - id: pt:access/rag-source-curation
-  label: TODO
-  description: TODO
-  described: false
+  label: Curate the product's RAG
+  description: Bring reference sources into the product's RAG under a confirmed licence, keep them current and remove those superseded or no longer licensed.
+  described: true
   permissions:
   - pt:permission/rag-source-curation/propose-source
   - pt:permission/rag-source-curation/approve-source
@@ -2374,14 +2579,11 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/team-finance-steward
-- id: pt:access/research-privacy-safeguards
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/research-records-keeping
+  label: Keep and dispose of research records
+  description: 'Look after the practitioner research records the team holds: keep them for their period, respect legal holds and dispose of them when their period has passed.'
+  described: true
   permissions:
-  - pt:permission/research-privacy-safeguards/check-research-against-requirements
-  - pt:permission/research-privacy-safeguards/record-safeguards-applied
-  - pt:permission/research-privacy-safeguards/request-requirement-explanation
   - pt:permission/research-privacy-safeguards/list-research-records
   - pt:permission/research-privacy-safeguards/dispose-research-records
   basis: owned_by
@@ -2439,6 +2641,15 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/retirement-coordinator
+- id: pt:access/reusable-model-identification
+  label: Identifying a reusable model as an innovation
+  description: See the innovations held in Local innovation when identifying a model the team originated that others could reuse.
+  described: true
+  permissions:
+  - pt:permission/innovation-capture/list-innovations
+  basis: contributes
+  roles:
+  - pt:role/domain-modeler
 - id: pt:access/revenue-and-cost-forecast-approval
   label: Approving the product's forecast
   description: Preparing the product's forecast of revenue and costs and deciding whether a draft and its assumptions stand as the forecast.
@@ -2618,10 +2829,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/account-executive
-- id: pt:access/sandbox-environment-provisioning
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/sandbox-stewardship
+  label: Running the team's sandboxes
+  description: Set the sandbox template and limits, and create, list and remove the team's sandboxes.
+  described: true
   permissions:
   - pt:permission/sandbox-environment-provisioning/publish-sandbox-template
   - pt:permission/sandbox-environment-provisioning/issue-sandbox
@@ -2630,6 +2841,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/site-reliability-engineer
+- id: pt:access/sandbox-use
+  label: Using a sandbox
+  description: Ask for a sandbox to develop or test the product, see the team's sandboxes, and remove one no longer needed.
+  described: true
+  permissions:
+  - pt:permission/sandbox-environment-provisioning/issue-sandbox
+  - pt:permission/sandbox-environment-provisioning/dispose-sandbox
+  - pt:permission/sandbox-environment-provisioning/list-sandboxes
+  basis: contributes
+  roles:
+  - pt:role/product-engineer
+  - pt:role/innovation-liaison
+  - pt:role/delivery-engineer
 - id: pt:access/screening-status-before-activation
   label: Check screening status before activating a subscription
   description: See whether a prospect's trade screening result has come back.
@@ -3128,17 +3352,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/work-coordinator
-- id: pt:access/usability-testing
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/usability-testing/propose-usability-session-plan
-  - pt:permission/usability-testing/record-usability-findings
-  - pt:permission/usability-testing/read-usability-findings
-  basis: owned_by
-  roles:
-  - pt:role/product-designer
 - id: pt:access/usage-insights-reading
   label: Use usage insights
   description: See usage insights as evidence for the roadmap, pricing, feedback, capacity and account work.
@@ -3152,31 +3365,6 @@ access_capabilities:
   - pt:role/pricing-steward
   - pt:role/site-reliability-engineer
   - pt:role/customer-success-partner
-- id: pt:access/user-experience-design
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/user-experience-design/propose-design
-  - pt:permission/user-experience-design/record-feasibility-input
-  - pt:permission/user-experience-design/record-design
-  - pt:permission/user-experience-design/read-design
-  basis: owned_by
-  roles:
-  - pt:role/product-designer
-- id: pt:access/user-guide-and-help-content-authoring
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/user-guide-and-help-content-authoring/propose-content
-  - pt:permission/user-guide-and-help-content-authoring/approve-content
-  - pt:permission/user-guide-and-help-content-authoring/notify-content-published
-  - pt:permission/user-guide-and-help-content-authoring/read-content
-  - pt:permission/user-guide-and-help-content-authoring/check-release-content-readiness
-  basis: owned_by
-  roles:
-  - pt:role/education-content-author
 - id: pt:access/vendor-exit-plan-costing
   label: Cost a second source or replacement vendor
   description: Supplies the cost of a second source or a replacement to a drafted exit plan and reads the approved plan; approves nothing.

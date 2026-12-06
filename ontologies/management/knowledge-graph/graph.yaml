@@ -13669,6 +13669,20 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["mgmt:catalog/contract/executive-decision-list"]
+  - id: mgmt:term/c-level-executive
+    type: Concept
+    label: "C-level executive"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/named-executive-decision
+    type: Concept
+    label: "Named executive decision"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -34982,3 +34996,9 @@ edges:
   - from: mgmt:capability/executive-decision-list
     to: mgmt:contract/executive-decision-list
     type: documented_by
+  - from: mgmt:capability/executive-decision-list
+    to: mgmt:capability/consensus-decision-making
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Making a Management Team decision by consensus"
+      note: "Whether the matter is a consensus decision or a named executive decision is checked (stage 1) before the facilitated discussion and consensus (stage 3)."

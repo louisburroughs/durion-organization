@@ -538,6 +538,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/c-level-executive
+  terms:
+    en:
+    - C-level executive
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/call-for-an-audit
   terms:
     en:
@@ -2551,6 +2560,15 @@ entries:
   terms:
     en:
     - Mismatched invoice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/named-executive-decision
+  terms:
+    en:
+    - Named executive decision
   capabilities: []
   rules: []
   operations: []
