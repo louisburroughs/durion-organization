@@ -57,6 +57,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Mandatory change planning](mandatory-change-planning.md) | Planning a change the Management Team has declared mandatory into the team's own work, fitting it against other commitments and reporting progress toward the fixed date (graph description, candidate). | draft |
 | [Market and competitor analysis](market-and-competitor-analysis.md) | Studies the product's market, its size and competing or substitute products to inform positioning and pricing. | draft |
 | [Marketing effectiveness analysis](marketing-effectiveness-analysis.md) | Measures which positioning, materials and campaigns work and feeds the insights back to marketing. | draft |
+| [Marketing fund allocation](marketing-fund-allocation.md) | Committing part of the team's profit share to the team's own marketing. | draft |
 | [Marketing goal setting](marketing-goal-setting.md) | Sets the product's marketing goals and the measures they are judged by, per segment and channel, for the team to agree. | draft |
 | [Marketing materials production](marketing-materials-production.md) | Produces the team's own marketing content and collateral for the product. | draft |
 | [Member departure handling](member-departure-handling.md) | Receiving a member's resignation and passing it to Employment & separation, and handling the team's side of the departure. | draft |
@@ -121,5 +122,6 @@ What the business can do. Back to the [catalog index](../index.md).
 | [TMLU review](tmlu-review.md) | Reviewing each member's TMLU against what was committed and revising it when responsibilities change. | draft |
 | [Trade-off reporting](trade-off-reporting.md) | Setting out progress and trade-offs in scope, time and capacity for the team to decide on by consensus. | draft |
 | [Usage analysis](usage-analysis.md) | Analyzes how customers use the product and reports usage insights for the roadmap. | draft |
+| [User guide and help content authoring](user-guide-and-help-content-authoring.md) | Writing and maintaining user guides and help content from the product's approved catalog. | draft |
 | [Vacancy definition](vacancy-definition.md) | Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |
 | [Work planning](work-planning.md) | Turning roadmap items into planned work for the team. | draft |

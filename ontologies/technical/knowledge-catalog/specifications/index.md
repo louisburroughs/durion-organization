@@ -9,6 +9,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Adoption documentation](adoption-documentation.feature) | 4 scenarios. | draft |
 | [Adoption support](adoption-support.feature) | 4 scenarios. | draft |
 | [Advancement and transfer reporting](advancement-and-transfer-reporting.feature) | 5 scenarios. | draft |
+| [Advancement criteria definition](advancement-criteria-definition.feature) | 5 scenarios. | draft |
 | [Agent framework evaluation](agent-framework-evaluation.feature) | 5 scenarios. | draft |
 | [Billing service sourcing](billing-service-sourcing.feature) | 5 scenarios. | draft |
 | [Build-or-buy evaluation](build-or-buy-evaluation.feature) | 4 scenarios. | draft |
@@ -16,6 +17,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Commitment matching](commitment-matching.feature) | 4 scenarios. | draft |
 | [Component advisory and withdrawal](component-advisory-and-withdrawal.feature) | 5 scenarios. | draft |
 | [Component intake](component-intake.feature) | 5 scenarios. | draft |
+| [Component inventory tooling](component-inventory-tooling.feature) | 5 scenarios. | draft |
 | [Component maintenance and release](component-maintenance-and-release.feature) | 5 scenarios. | draft |
 | [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.feature) | 5 scenarios. | draft |
 | [Cross-team migration method](cross-team-migration-method.feature) | 4 scenarios. | draft |

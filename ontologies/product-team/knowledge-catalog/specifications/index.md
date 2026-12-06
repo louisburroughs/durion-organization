@@ -57,6 +57,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Mandatory change planning](mandatory-change-planning.feature) | 5 scenarios. | draft |
 | [Market and competitor analysis](market-and-competitor-analysis.feature) | 4 scenarios. | draft |
 | [Marketing effectiveness analysis](marketing-effectiveness-analysis.feature) | 5 scenarios. | draft |
+| [Marketing fund allocation](marketing-fund-allocation.feature) | 5 scenarios. | draft |
 | [Marketing goal setting](marketing-goal-setting.feature) | 5 scenarios. | draft |
 | [Marketing materials production](marketing-materials-production.feature) | 5 scenarios. | draft |
 | [Member departure handling](member-departure-handling.feature) | 4 scenarios. | draft |
