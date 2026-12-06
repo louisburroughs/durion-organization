@@ -1,0 +1,191 @@
+# Tool design for the capability "Domain agent scoping" (Product Team). Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/domain-agent-scoping, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# The mode is AI-led and human-approved: agent scopes and contracts may be
+# drafted or generated from the domain map; none stands until the Domain
+# modeler approves it, with its escalation limits.
+
+id: "pt:tools/operations/domain-agent-scoping"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/domain-agent-scoping"
+contract: "pt:catalog/contract/domain-agent-scoping"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product ontology repository Durion builds."
+
+operations:
+  - id: "pt:operation/domain-agent-scoping/propose-agent-contract"
+    purpose: "Draft, from the agreed domain map, one domain agent's scope and its contract: inputs, drafts, what it reads as rules, how it asks the steward and when it escalates."
+    kind: command
+    when_to_use: >-
+      Use it when the domain map has been agreed, or has changed a domain's subdomains, and an agent's scope
+      and contract are to be drafted or redrafted.
+    when_not_to_use: >-
+      Not before the domain map is agreed. It never drafts a contract that lets an agent approve its own
+      drafts or the product's meaning.
+    inputs:
+      - fact: "The agreed domain map"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+      - fact: "The domain agent methods"
+        from: "tech:subdomain/domain-agent-methods"
+        personal_data: false
+        required: conditional
+        note: "When the team adopts them; the row lands in Knowledge acquisition & practitioner research (contract open question 2)."
+      - fact: "The existing agents, for an existing product"
+        from: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: false
+        required: conditional
+        note: "From the inventory, in pt:journey/existing-product-ontology-build only."
+      - fact: "The steward decision points"
+        from: "pt:role/catalog-steward"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The agent's scope"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+      - fact: "The agent's contract"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 4, 5]
+    errors:
+      - "pt.not-ready.domain-model-not-agreed"
+      - "pt.not-permitted.domain-agent-decides-no-meaning"
+      - "pt.undecided.ai-agent-standards-for-ontology-agents"
+    permission: "pt:permission/domain-agent-scoping/propose-agent-contract"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+        - "pt:role/catalog-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/domain-modeler"
+      moment: before_effect
+      what_is_approved: "The agent's scope and contract, with its escalation limits, through approve-agent-contract."
+    open: true
+    open_note: "Whether the approved AI agent standards apply, and whether an agent may conduct practitioner interviews, are open (contract open questions 1 and 3)."
+
+  - id: "pt:operation/domain-agent-scoping/approve-agent-contract"
+    purpose: "Approve one domain agent's scope and contract, with its escalation limits, so the agent may be set to work under it."
+    kind: command
+    when_to_use: >-
+      Use it when the Domain modeler accepts that the scope matches the domain map and the contract sends
+      every decision of meaning to the steward.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves no draft the agent will later produce.
+    inputs:
+      - fact: "The agent's contract"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The agent's contract"
+        to: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [3, 4]
+    errors:
+      - "pt.not-found.domain-agent-contract-not-found"
+      - "pt.not-permitted.domain-agent-decides-no-meaning"
+    permission: "pt:permission/domain-agent-scoping/approve-agent-contract"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/domain-modeler"
+      moment: before_effect
+      what_is_approved: "That the agent's scope, contract and escalation limits stand."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/domain-agent-scoping/decline-agent-contract"
+    purpose: "Decline a drafted agent scope or contract; it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when a scope does not match the domain map, or a contract leaves a decision of meaning to the
+      agent or sets no escalation.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not stop an agent already working under an approved contract.
+    inputs:
+      - fact: "The agent's contract"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That the agent's contract is declined"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "pt.declined.domain-agent-contract-not-accepted"
+    permission: "pt:permission/domain-agent-scoping/decline-agent-contract"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/domain-modeler"
+      moment: before_effect
+      what_is_approved: "That the drafted scope or contract does not stand."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/domain-agent-scoping/read-agent-contract"
+    purpose: "Read a domain agent's scope and contract, and whether it is approved."
+    kind: query
+    when_to_use: >-
+      Use it to see what a domain agent covers, what it reads as rules and when it must ask the steward or
+      escalate.
+    when_not_to_use: >-
+      An unapproved contract is a draft; no agent works under it.
+    inputs:
+      - fact: "Which domain or agent is asked about"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The agent's contract"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "pt.not-found.domain-agent-contract-not-found"
+      - "pt.not-ready.domain-agent-contract-not-approved"
+    permission: "pt:permission/domain-agent-scoping/read-agent-contract"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+        - "pt:role/catalog-steward"
+        - "pt:role/practitioner-researcher"
+        - "tech:role/agent-methods-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event: agents' drafts go to Catalog stewardship & change control inside the Product Ontology domain; no row carries domain agent methods or agent tooling to Domain modeling & context mapping."
+  - "Whether the approved AI agent standards apply to these agents is open (contract open question 1); if they do, a check against them would be needed before approve-agent-contract."
+  - "The Agent methods engineer (Technical Team) reads across a team boundary; no row carries the agents' contracts to Domain agent methods."

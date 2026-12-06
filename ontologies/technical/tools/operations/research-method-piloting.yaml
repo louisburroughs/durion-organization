@@ -1,0 +1,214 @@
+# Tool design for the capability "Research method piloting". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/research-method-piloting, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/practitioner-research-method-release, stage 4, and the capability contract only.
+# Kept visible: an AI agent may help prepare and draft only in a session a person is driving; the pilot
+# result is the Practitioner research methodologist's judgement. No operation holds or disposes of a
+# pilot's research records (who holds them is open), offers the method to Product Teams, or runs,
+# approves or stops a team's research. No operation's output carries personal data.
+
+id: "tech:tools/operations/research-method-piloting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/research-method-piloting"
+contract: "tech:catalog/contract/research-method-piloting"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: manual
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: not grouped."
+
+operations:
+  - id: "tech:operation/research-method-piloting/check-pilot-readiness"
+    purpose: "Check that a designed method exists to pilot and that the practitioner research safeguards have been set."
+    kind: query
+    when_to_use: >-
+      Use it before planning a pilot with domain practitioners. An AI agent may run it in a session the
+      Practitioner research methodologist or the Agent methods engineer is driving.
+    when_not_to_use: >-
+      It changes nothing and approaches no practitioner. It does not judge whether the method is good,
+      and does not treat a drafted safeguard as set.
+    inputs:
+      - fact: "The method to pilot"
+        from: "tech:subdomain/practitioner-research-methods"
+        personal_data: false
+        required: always
+        note: "For agent-run sessions, with the adaptation from Domain agent methods."
+      - fact: "The practitioner research safeguards"
+        from: "tech:subdomain/practitioner-research-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Whether a pilot may be planned"
+        to: "tech:role/practitioner-research-methodologist"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1]
+    errors:
+      - "tech.not-found.research-method-to-pilot-not-found"
+      - "tech.not-ready.research-safeguards-not-set"
+    permission: "tech:permission/research-method-piloting/check-pilot-readiness"
+    callers:
+      roles:
+        - "tech:role/practitioner-research-methodologist"
+        - "tech:role/agent-methods-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/research-method-piloting/record-pilot-observations"
+    purpose: "Record what was seen of the method in use during a pilot with domain practitioners, without their personal details."
+    kind: command
+    when_to_use: >-
+      Use it during or after a pilot session the Practitioner research methodologist attends, or the
+      Agent methods engineer for the agent side of an agent-run session.
+    when_not_to_use: >-
+      Never before the safeguards are set or before the practitioners have consented. It records no
+      recording, transcript or consent, and no practitioner's personal details: where those are held is
+      not decided.
+    inputs:
+      - fact: "Practitioners' agreement and consent"
+        from: "external party: domain practitioners"
+        personal_data: true
+        required: open
+        note: "How consent is obtained and recorded, and where it is held, are open (contract open questions 1 and 3)."
+      - fact: "Observations on how the method worked"
+        from: "tech:role/practitioner-research-methodologist"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Observations on how the method worked"
+        to: "tech:subdomain/practitioner-research-methods"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 3, 4]
+    errors:
+      - "tech.not-ready.research-safeguards-not-set"
+      - "tech.undecided.consent-recording-not-defined"
+      - "tech.undecided.pilot-records-holder-not-defined"
+      - "bss.not-found.no-retention-period-published"
+      - "bss.undecided.privacy-jurisdictions-in-scope"
+      - "tech.undecided.pilot-practitioner-recruitment-not-defined"
+      - "tech.undecided.pilot-participation-shortfall-or-withdrawal"
+      - "tech.not-permitted.practitioner-details-in-pilot-report"
+    permission: "tech:permission/research-method-piloting/record-pilot-observations"
+    callers:
+      roles:
+        - "tech:role/practitioner-research-methodologist"
+        - "tech:role/agent-methods-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Consent, the holder of the pilot's research records, recruitment and withdrawal are open (contract open questions 1, 3 and 7)."
+
+  - id: "tech:operation/research-method-piloting/propose-pilot-assessment"
+    purpose: "Draft an assessment of how a piloted method worked, from the recorded observations, for the methodologist to judge."
+    kind: command
+    when_to_use: >-
+      Use it after the pilot sessions, when the observations are recorded. An AI agent may draft in a
+      session the Practitioner research methodologist is driving.
+    when_not_to_use: >-
+      A draft is not a pilot result and is given to nobody as one. It names no practitioner.
+    inputs:
+      - fact: "Observations on how the method worked"
+        from: "tech:subdomain/practitioner-research-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A drafted assessment"
+        to: "tech:role/practitioner-research-methodologist"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 3]
+    errors:
+      - "tech.not-permitted.practitioner-details-in-pilot-report"
+    permission: "tech:permission/research-method-piloting/propose-pilot-assessment"
+    callers:
+      roles:
+        - "tech:role/practitioner-research-methodologist"
+        - "tech:role/agent-methods-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/research-method-piloting/record-pilot-result"
+    purpose: "Record the Practitioner research methodologist's judgement of how the piloted method worked."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Practitioner research methodologist role has judged the pilot,
+      with or without a drafted assessment.
+    when_not_to_use: >-
+      Never on an AI agent's own initiative, and never to record a draft as the result. It offers the
+      method to no team and passes nothing to Adoption documentation: no row carries the result there.
+    inputs:
+      - fact: "A drafted assessment"
+        from: "tech:role/practitioner-research-methodologist"
+        personal_data: false
+        required: conditional
+      - fact: "The methodologist's judgement"
+        from: "tech:role/practitioner-research-methodologist"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The pilot result"
+        to: "tech:subdomain/practitioner-research-methods"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [2, 3, 4, 5]
+    errors:
+      - "tech.not-ready.pilot-assessment-not-made"
+      - "tech.undecided.pilot-success-criteria-not-defined"
+      - "tech.not-permitted.practitioner-details-in-pilot-report"
+      - "tech.undecided.pilot-results-handover-not-agreed"
+      - "tech.declined.outside-research-method-piloting"
+    permission: "tech:permission/research-method-piloting/record-pilot-result"
+    callers:
+      roles:
+        - "tech:role/practitioner-research-methodologist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What a pilot must show, and how the result reaches Adoption documentation, are open (contract open questions 2 and 5)."
+
+  - id: "tech:operation/research-method-piloting/read-pilot-result"
+    purpose: "Read the recorded pilot result of a method."
+    kind: query
+    when_to_use: >-
+      Use it when revising the method or preparing its documentation and offer.
+    when_not_to_use: >-
+      It changes nothing. A drafted assessment is never shown as the result.
+    inputs:
+      - fact: "The pilot result"
+        from: "tech:subdomain/practitioner-research-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The pilot result"
+        to: "tech:role/practitioner-research-methodologist"
+        personal_data: false
+    preconditions: [5]
+    guarantees: [2, 3]
+    errors:
+      - "tech.not-found.pilot-result-not-found"
+    permission: "tech:permission/research-method-piloting/read-pilot-result"
+    callers:
+      roles:
+        - "tech:role/practitioner-research-methodologist"
+        - "tech:role/agent-methods-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No operation holds, restricts or disposes of a pilot's recordings, transcripts or consent: who holds them is not decided (contract open question 1)."
+  - "No operation passes the pilot result to Adoption documentation: no context-map row carries it (contract open question 5)."
+  - "No operation finds practitioners for a pilot: no route is defined (contract open question 3)."
+  - "Other journeys use this capability; those uses are outside this design."

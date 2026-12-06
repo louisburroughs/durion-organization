@@ -1,0 +1,285 @@
+# Tool design for the capability "Incident intake and reporting". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/incident-intake-and-reporting, to the
+# template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: AI spots incident patterns and drafts notices; the Support
+# specialist confirms each reported incident before it reaches SRE and approves
+# each notice before customers receive it. Customer support never classifies or
+# handles the incident and never decides whether a breach is notified.
+
+id: "pt:tools/operations/incident-intake-and-reporting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/incident-intake-and-reporting"
+contract: "pt:catalog/contract/incident-intake-and-reporting"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer support desk."
+
+operations:
+  - id: "pt:operation/incident-intake-and-reporting/propose-incident-report"
+    purpose: "Recognize that customer support requests point to a possible product incident and draft a reported incident for the Support specialist to confirm."
+    kind: command
+    when_to_use: >-
+      Use it when several support requests, or one serious one, suggest the product is failing, degraded, behaving wrongly or compromised.
+    when_not_to_use: >-
+      What it drafts passes nothing to SRE and classifies nothing: SRE classifies and handles the incident.
+      Do not use it to close reports as "no incident" while no recognition criteria are recorded.
+    inputs:
+      - fact: "Customer support requests that point to a possible incident"
+        from: "pt:subdomain/customer-support"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The reported incident"
+        to: "pt:role/support-specialist"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "pt.undecided.incident-recognition-criteria"
+      - "pt.not-permitted.incident-handling-sits-in-sre"
+      - "pt.not-found.reported-incident-not-found"
+    permission: "pt:permission/incident-intake-and-reporting/propose-incident-report"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/support-specialist"
+      moment: before_effect
+      what_is_approved: "That the reports point to an incident to be passed to SRE."
+    open: true
+    open_note: "What makes reports point to an incident is not recorded (contract open question 2)."
+
+  - id: "pt:operation/incident-intake-and-reporting/approve-incident-report"
+    purpose: "Confirm a drafted reported incident, which then passes to SRE."
+    kind: command
+    when_to_use: >-
+      Use it when the Support specialist has looked at the reports and confirms they point to an incident.
+      If the reports suggest a security cause, confirm it all the same: SRE engages Security operations & incident response.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      If the reports do not point to an incident, do not approve: they stay ordinary support requests.
+      It does not classify or rate the incident and does not decide anything about a breach.
+    inputs:
+      - fact: "The reported incident"
+        from: "pt:subdomain/customer-support"
+        personal_data: true
+        required: always
+      - fact: "The Support specialist's confirmation"
+        from: "pt:role/support-specialist"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The reported incident"
+        to: "pt:subdomain/sre"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "pt.not-ready.incident-report-not-confirmed"
+      - "pt.not-found.reported-incident-not-found"
+      - "pt.not-permitted.incident-handling-sits-in-sre"
+      - "pt.not-permitted.breach-notification-decision-sits-in-privacy"
+    permission: "pt:permission/incident-intake-and-reporting/approve-incident-report"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/support-specialist"
+      moment: before_effect
+      what_is_approved: "That this reported incident is passed to SRE."
+    open: true
+    open_note: "Whether a suspected security incident also goes straight to Security operations & incident response, and how reports reach SRE out of hours, are open (contract open questions 1 and 7)."
+
+  - id: "pt:operation/incident-intake-and-reporting/propose-customer-incident-notice"
+    purpose: "Draft a notice to the customers an incident or a non-breach data loss affects: what happened, what was done and what it means for them, while it runs or at its close."
+    kind: command
+    when_to_use: >-
+      Use it to draft updates and the closing notice for affected customers of a product incident or a customer data loss without a security breach.
+    when_not_to_use: >-
+      What it drafts reaches no customer until approved.
+      Never use it for a breach notice before the Privacy officer has decided to notify, or while the route to customers is undecided.
+      In a declared emergency use the emergency message operation instead.
+    inputs:
+      - fact: "Status of the incident"
+        from: "pt:role/incident-coordinator"
+        personal_data: false
+        required: open
+        note: "No context-map row carries it from SRE (contract open question 3)."
+      - fact: "Which customers are affected"
+        from: "pt:subdomain/sre"
+        personal_data: true
+        required: open
+        note: "No context-map row carries it from SRE (contract open question 3)."
+      - fact: "The notification decision and any notice for customers"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: true
+        required: open
+        note: "Only for a breach; no context-map row (contract open question 5)."
+    outputs:
+      - fact: "A customer incident notice"
+        to: "pt:role/support-specialist"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [4, 5, 6]
+    errors:
+      - "pt.undecided.incident-updates-from-sre-not-agreed"
+      - "pt.not-permitted.breach-notification-decision-sits-in-privacy"
+      - "bss.not-ready.notification-decision-not-recorded"
+      - "pt.undecided.breach-notice-route-to-customers"
+    permission: "pt:permission/incident-intake-and-reporting/propose-customer-incident-notice"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+        - "pt:role/customer-success-partner"
+        - "pt:role/incident-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/support-specialist"
+      moment: before_effect
+      what_is_approved: "That the drafted notice is what the affected customers are to be told."
+    open: true
+    open_note: "How status and affected customers reach Customer support, and how customers are told of a breach, are open (contract open questions 3 and 5)."
+
+  - id: "pt:operation/incident-intake-and-reporting/approve-customer-incident-notice"
+    purpose: "Approve a drafted customer incident notice, which then goes to the affected customers."
+    kind: command
+    when_to_use: >-
+      Use it when the Support specialist has checked the draft against what SRE has said and the affected customers it names.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It never sends a breach notice without the Privacy officer's recorded decision, and never sends an unapproved text as the emergency message.
+    inputs:
+      - fact: "A customer incident notice"
+        from: "pt:subdomain/customer-support"
+        personal_data: true
+        required: always
+      - fact: "The Support specialist's approval of a notice"
+        from: "pt:role/support-specialist"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A customer incident notice"
+        to: "external party: customers"
+        personal_data: true
+      - fact: "The record of reports and notices"
+        to: "pt:subdomain/customer-support"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [4, 5, 6]
+    errors:
+      - "pt.not-ready.customer-incident-notice-not-approved"
+      - "pt.not-found.reported-incident-not-found"
+      - "pt.undecided.breach-notice-route-to-customers"
+    permission: "pt:permission/incident-intake-and-reporting/approve-customer-incident-notice"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/support-specialist"
+      moment: before_effect
+      what_is_approved: "That this notice goes to these affected customers."
+    open: true
+    open_note: "Whether the Customer success partner contacts affected accounts directly as part of this capability is open (contract open question 6)."
+
+  - id: "pt:operation/incident-intake-and-reporting/issue-emergency-message"
+    purpose: "Deliver to the team's own customers the outside message Brand & corporate communications approved in a declared emergency."
+    kind: command
+    when_to_use: >-
+      Use it only in a declared emergency, once the approved outside message for the team's customers has reached Customer support.
+    when_not_to_use: >-
+      Outside a declared emergency, use the customer incident notice operations.
+      It never delivers an unapproved or adapted text as the emergency message.
+    inputs:
+      - fact: "The approved outside message"
+        from: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved outside message, delivered"
+        to: "external party: customers"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [7]
+    errors:
+      - "mgmt.not-ready.emergency-not-declared"
+      - "mgmt.not-ready.communication-not-approved"
+      - "mgmt.undecided.emergency-message-adaptation"
+    permission: "pt:permission/incident-intake-and-reporting/issue-emergency-message"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/support-specialist"
+      moment: before_effect
+      what_is_approved: "That the message about to be delivered is the approved one, unchanged, and goes to the team's own customers."
+    open: true
+    open_note: "Support request handling carries the same delivery; which capability holds it, and whether the team may adapt the message, are open (contract open question 4; Management cross-domain contract, open question 3)."
+
+  - id: "pt:operation/incident-intake-and-reporting/list-reported-incidents"
+    purpose: "List reported incidents passed to SRE and the notices sent to affected customers, by incident, customer or period."
+    kind: query
+    when_to_use: >-
+      Use it to see which reports were passed on and which customers have been told what.
+    when_not_to_use: >-
+      It changes nothing and says nothing about how SRE is handling the incident.
+    inputs:
+      - fact: "The record of reports and notices"
+        from: "pt:subdomain/customer-support"
+        personal_data: true
+        required: always
+        note: "Which incident, customer or period is asked about."
+    outputs:
+      - fact: "The record of reports and notices"
+        to: "pt:role/support-specialist"
+        personal_data: true
+    preconditions: []
+    guarantees: [1, 5]
+    errors:
+      - "pt.not-found.reported-incident-not-found"
+    permission: "pt:permission/incident-intake-and-reporting/list-reported-incidents"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+        - "pt:role/customer-success-partner"
+        - "pt:role/incident-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who may read the record and how long it is kept are open (contract open question 8)."
+
+events:
+  - id: "pt:event/incident-intake-and-reporting/reported-incident"
+    direction: emits
+    fact: "The reported incident"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/customer-support-to-sre-reported-incidents"
+    counterpart: "pt:subdomain/sre"
+    operation: "pt:operation/incident-intake-and-reporting/approve-incident-report"
+
+open_questions:
+  - "No operation receives status or affected customers from SRE: no context-map row carries them (contract open question 3)."
+  - "The emergency message operation duplicates one in Support request handling; one of the two should go once it is decided which capability holds the delivery (contract open question 4)."
+  - "No operation routes a customer's report of a suspected security incident straight to Security operations & incident response; the only recorded route is through SRE (contract open question 1)."
+  - "The personal-data flags have not been reviewed by Data Management & Security."

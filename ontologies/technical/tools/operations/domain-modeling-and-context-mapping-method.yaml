@@ -1,0 +1,163 @@
+# Tool design for the capability "Domain modeling and context mapping method". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/domain-modeling-and-context-mapping-method, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: pt:journey/existing-product-ontology-build, stage 7, and the capability contract only.
+# Kept visible: an AI agent may draft and compare only in a session a person is driving; the method
+# stands only once the Ontology methodologist has set it. No operation models a team's domain,
+# approves or changes a team's maps, or requires a team to adopt the method. No personal data.
+
+id: "tech:tools/operations/domain-modeling-and-context-mapping-method"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/domain-modeling-and-context-mapping-method"
+contract: "tech:catalog/contract/domain-modeling-and-context-mapping-method"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+
+operations:
+  - id: "tech:operation/domain-modeling-and-context-mapping-method/propose-method-revision"
+    purpose: "Draft a new or revised domain modeling and context mapping method, with a comparison of options against the method in use."
+    kind: command
+    when_to_use: >-
+      Use it when a gap in the method has been found and candidate practices tried. An AI agent may
+      draft and compare options in a session the Ontology methodologist or the Agent methods engineer
+      is driving.
+    when_not_to_use: >-
+      A draft is not the method and is offered to no team. It never models a product's domain or
+      changes a team's maps.
+    inputs:
+      - fact: "The product-ontology guidelines' lifecycle"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Published in the organization ontology; no context-map row names the route (contract, first input)."
+      - fact: "The method gap and the practices tried"
+        from: "tech:role/ontology-methodologist"
+        personal_data: false
+        required: conditional
+        note: "For a revision."
+      - fact: "The agent side of the method"
+        from: "tech:role/agent-methods-engineer"
+        personal_data: false
+        required: conditional
+        note: "When domain agents follow the method; no hand-off step is defined (contract open question 2)."
+    outputs:
+      - fact: "A drafted revision, with a comparison of options"
+        to: "tech:role/ontology-methodologist"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 5, 6]
+    errors:
+      - "tech.declined.outside-domain-modeling-method"
+      - "tech.undecided.ontology-method-to-agent-methods-handoff-not-defined"
+    permission: "tech:permission/domain-modeling-and-context-mapping-method/propose-method-revision"
+    callers:
+      roles:
+        - "tech:role/ontology-methodologist"
+        - "tech:role/agent-methods-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2: how a change of method reaches Domain agent methods."
+
+  - id: "tech:operation/domain-modeling-and-context-mapping-method/publish-method"
+    purpose: "Set a drafted revision as the domain modeling and context mapping method and make it available to Product Teams and Domain agent methods."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Ontology methodologist role sets a drafted revision. Teams can
+      then take the method up without asking.
+    when_not_to_use: >-
+      Never on an AI agent's own initiative, and never for a draft nobody has reviewed. It sends no
+      notice of the change, because how teams are told is not decided, and it requires nothing of any team.
+    inputs:
+      - fact: "A drafted revision, with a comparison of options"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+      - fact: "The methodologist's setting"
+        from: "tech:role/ontology-methodologist"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The domain modeling and context mapping method"
+        to: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+      - fact: "The domain modeling and context mapping method"
+        to: "tech:subdomain/domain-agent-methods"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3, 4, 5, 6]
+    errors:
+      - "tech.not-ready.ontology-method-not-set"
+      - "tech.undecided.ontology-method-change-notice-not-defined"
+      - "tech.undecided.ontology-method-to-agent-methods-handoff-not-defined"
+    permission: "tech:permission/domain-modeling-and-context-mapping-method/publish-method"
+    callers:
+      roles:
+        - "tech:role/ontology-methodologist"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/ontology-methodologist"
+      moment: before_effect
+      what_is_approved: "That the drafted revision becomes the method offered to every Product Team."
+    open: true
+    open_note: "Contract open questions 1 and 2: no notice to teams and no hand-off step to Domain agent methods are defined."
+
+  - id: "tech:operation/domain-modeling-and-context-mapping-method/read-method"
+    purpose: "Read the domain modeling and context mapping method that has been set."
+    kind: query
+    when_to_use: >-
+      Use it when a Product Team draws or revises its domain map or context map, or when domain agents
+      are aligned with the lifecycle.
+    when_not_to_use: >-
+      It changes nothing. A draft is never shown as the method, and the method decides nothing in a
+      team's model.
+    inputs:
+      - fact: "The domain modeling and context mapping method"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The domain modeling and context mapping method"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 2, 6]
+    errors:
+      - "tech.not-found.ontology-method-not-found"
+    permission: "tech:permission/domain-modeling-and-context-mapping-method/read-method"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+        - "pt:role/catalog-steward"
+        - "pt:role/product-engineer"
+        - "tech:role/ontology-methodologist"
+        - "tech:role/agent-methods-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "tech:event/domain-modeling-and-context-mapping-method/ontology-method-set"
+    direction: emits
+    fact: "The domain modeling and context mapping method"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching"
+    counterpart: "pt:subdomain/domain-modeling-context-mapping"
+    operation: "tech:operation/domain-modeling-and-context-mapping-method/publish-method"
+
+open_questions:
+  - "No operation tells teams that the method was revised or retired: no capability covers it (contract open question 1)."
+  - "No event to Domain agent methods: no cross-domain contract is written for the row 'knowledge-engineering method' and no hand-off step is defined (contract open question 2)."
+  - "Other journeys use this capability; those uses are outside this design."

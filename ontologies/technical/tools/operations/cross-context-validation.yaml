@@ -1,0 +1,204 @@
+# Tool design for the capability "Cross-context validation". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/cross-context-validation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/domain-agent-tooling-release, stage 4, and the capability contract only.
+id: "tech:tools/operations/cross-context-validation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/cross-context-validation"
+contract: "tech:catalog/contract/cross-context-validation"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: tools-development sandboxes Durion provisions."
+
+operations:
+  - id: "tech:operation/cross-context-validation/propose-validation-result"
+    purpose: "Run trials of an item in other contexts in an isolated tools-development sandbox and put the validation result to the Innovation generalizer."
+    kind: command
+    when_to_use: >-
+      Use it when built and tested agent tooling, or a generalized innovation, is to be shown to work
+      beyond the team and product where it started, and an isolated tools-development sandbox is ready.
+      The result stands for nothing until the Innovation generalizer approves it.
+    when_not_to_use: >-
+      Never run trials in production, in a product's environment or, while it is undecided, in a Product
+      Team's own sandbox. It does not judge readiness for packaging and obliges no team to adopt anything.
+    inputs:
+      - fact: "The item to validate"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+        note: "In this journey, the built agent tooling; no context-map row carries it here (contract open question 1). Otherwise from Innovation generalization in this subdomain."
+      - fact: "The origin of the item"
+        from: "tech:role/innovation-generalizer"
+        personal_data: false
+        required: always
+        note: "What counts as the origin for tooling built from a published method is open (contract open question 2)."
+      - fact: "A validation sandbox"
+        from: "tech:subdomain/tools-development-sandboxes"
+        personal_data: false
+        required: always
+      - fact: "Ontology validation tooling"
+        from: "tech:subdomain/ontology-quality-validation-tooling"
+        personal_data: false
+        required: conditional
+        note: "When the item touches product ontologies. No context-map row (contract open question 7)."
+    outputs:
+      - fact: "The validation result, awaiting approval"
+        to: "tech:role/innovation-generalizer"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [2, 3, 5]
+    errors:
+      - "tech.not-ready.nothing-to-validate"
+      - "tech.not-ready.validation-sandbox-not-ready"
+      - "tech.declined.validation-in-production"
+      - "tech.undecided.validation-in-product-team-sandbox"
+      - "tech.undecided.validation-contexts-not-defined"
+      - "tech.undecided.agent-tooling-to-validation-route"
+      - "tech.undecided.sandbox-data-rules-not-stated"
+    permission: "tech:permission/cross-context-validation/propose-validation-result"
+    callers:
+      roles:
+        - "tech:role/innovation-generalizer"
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/innovation-generalizer"
+      moment: before_effect
+      what_is_approved: "That the validation result is a true account of the trials, before it stands."
+    open: true
+    open_note: "Contract open questions 1, 2 and 5: the route the tooling takes here, which contexts count as beyond the origin, and which data a run may use."
+
+  - id: "tech:operation/cross-context-validation/approve-validation-result"
+    purpose: "Approve a validation result, so that an item shown to work beyond its origin passes to Packaging & dissemination as a validated innovation."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Innovation generalizer role has checked the prepared result against
+      the trials and agrees it shows where the item works beyond its origin and where it does not.
+    when_not_to_use: >-
+      Never called by an AI agent. An approved result that does not show the item working beyond its
+      origin hands nothing on; approving packages, releases or recommends nothing.
+    inputs:
+      - fact: "The validation result, awaiting approval"
+        from: "tech:subdomain/generalization-validation"
+        personal_data: false
+        required: always
+      - fact: "The approval"
+        from: "tech:role/innovation-generalizer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved validation result"
+        to: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+    preconditions: [4, 5]
+    guarantees: [1, 2, 4, 5]
+    errors:
+      - "tech.not-ready.validation-result-not-prepared"
+      - "tech.undecided.validation-contexts-not-defined"
+    permission: "tech:permission/cross-context-validation/approve-validation-result"
+    callers:
+      roles:
+        - "tech:role/innovation-generalizer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/innovation-generalizer"
+      moment: before_effect
+      what_is_approved: "That the validation result stands and, where it shows the item working beyond its origin, that the item passes on as a validated innovation."
+    open: true
+    open_note: "Contract open questions 2, 4 and 6: no criterion for the contexts, no route for an item that does not hold up, and no readiness judgement before packaging in this journey."
+
+  - id: "tech:operation/cross-context-validation/decline-validation-result"
+    purpose: "Decline a prepared validation result, so that it stands for nothing."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Innovation generalizer role finds the prepared result does not
+      truly account for the trials or the contexts tried.
+    when_not_to_use: >-
+      Never called by an AI agent. Declining says nothing about whether the item works; use approve for a
+      true result that shows the item failing beyond its origin.
+    inputs:
+      - fact: "The validation result, awaiting approval"
+        from: "tech:subdomain/generalization-validation"
+        personal_data: false
+        required: always
+      - fact: "The approval"
+        from: "tech:role/innovation-generalizer"
+        personal_data: false
+        required: always
+        note: "Here: declined."
+    outputs:
+      - fact: "That the validation result was declined"
+        to: "tech:role/innovation-generalizer"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [2]
+    errors:
+      - "tech.not-ready.validation-result-not-prepared"
+      - "tech.declined.validation-result-not-accepted"
+    permission: "tech:permission/cross-context-validation/decline-validation-result"
+    callers:
+      roles:
+        - "tech:role/innovation-generalizer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/innovation-generalizer"
+      moment: before_effect
+      what_is_approved: "That the prepared result is declined and stands for nothing."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/cross-context-validation/read-validation-result"
+    purpose: "Find the approved validation result for an item."
+    kind: query
+    when_to_use: >-
+      Use it when packaging, documenting or demonstrating an item and the evidence of where it works and
+      where it does not is needed, or when the Agent tooling engineer checks how built tooling fared.
+    when_not_to_use: >-
+      It never returns a prepared result that has not been approved, and it changes nothing.
+    inputs:
+      - fact: "The item to validate"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "The item asked about; an input fact, not a request to validate."
+    outputs:
+      - fact: "The approved validation result"
+        to: "tech:role/innovation-disseminator"
+        personal_data: false
+    preconditions: [5]
+    guarantees: [1, 2]
+    errors:
+      - "tech.not-found.validation-result-not-found"
+    permission: "tech:permission/cross-context-validation/read-validation-result"
+    callers:
+      roles:
+        - "tech:role/innovation-generalizer"
+        - "tech:role/innovation-disseminator"
+        - "tech:role/agent-tooling-engineer"
+        - "tech:role/sandbox-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 4: whether the Agent tooling engineer is told of the result, rather than reading it, is not recorded."
+
+events: []
+
+open_questions:
+  - "No event is defined: the validated innovation passes to Packaging & dissemination inside the same domain, and no cross-domain contract carries anything from this capability."
+  - "No operation takes in the built tooling from Automation & agent tooling as a command: it is an input fact, and no row carries it here (contract open question 1)."
+  - "No operation handles an item that does not hold up beyond recording the approved result (contract open question 4)."
+  - "No review of the personal-data flags by Data Management & Security has been done."

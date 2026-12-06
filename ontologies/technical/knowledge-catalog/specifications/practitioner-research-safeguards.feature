@@ -1,0 +1,51 @@
+# id: tech:catalog/specification/practitioner-research-safeguards
+# status: draft
+# steward: TBD
+# capability: tech:capability/practitioner-research-safeguards
+# sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
+#          ontologies/business-support/domain-models/journey-map.md (Setting and maintaining privacy requirements, stage 5),
+#          ontologies/technical/domain-models/journey-map.md (Updating practitioner research safeguards after an outside change),
+#          ontologies/technical/domain-models/context-map.md (design principles 1 and 2; row "practitioner research methods"),
+#          guidelines/product-ontology/04-practitioner-research.md (Safeguards, Proposed)
+# rules: tech:catalog/policy/practitioner-research-safeguards-consent-minimal-data-access-retention (points 1 to 7; Proposed safeguards);
+#        bss:catalog/policy/privacy-requirements-published-once-for-every-team;
+#        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything (points 1 and 2)
+# Not covered, because undecided: how consent is obtained and recorded; which US states' or Canadian law applies;
+# the retention period for research records; how the Technical Team learns of a changed privacy or retention rule;
+# how teams learn of a changed safeguard. See Open questions in capabilities/practitioner-research-safeguards.md.
+Feature: Practitioner research safeguards
+
+  Scenario: Safeguards set by the Practitioner research methodologist come with the practitioner research methods
+    Given privacy requirements that bear on practitioner research have been published
+    And the Practitioner research methodologist has set safeguards that follow them
+    When a Product Team takes up the practitioner research methods
+    Then the safeguards come with the methods
+    And each states the published privacy requirements and retention rules it follows
+
+  Scenario: A safeguard drafted with AI help is not a safeguard until the methodologist sets it
+    Given an AI agent has drafted a revised safeguard after a privacy requirement changed
+    And the Practitioner research methodologist has not set it
+    When a Product Team reads the safeguards
+    Then the drafted revision is not among them
+    And the safeguards set before still stand
+
+  Scenario: The safeguards ask for consent, minimal data, restricted access and defined retention
+    Given a Product Team plans interviews of domain practitioners under the safeguards
+    When the Practitioner researcher reads them
+    Then they ask for informed consent and authorization before recording
+    And they ask that only the sensitive data the knowledge needs is recorded
+    And they ask that access to recordings and transcripts is restricted
+    And they ask that recordings and transcripts are kept for the period Records management & retention sets and deleted when it ends
+    And they ask that personal details are kept out of the knowledge catalog and the knowledge graph
+
+  Scenario: The safeguards set no retention period of their own
+    Given no retention period is published for practitioner research recordings
+    When the Practitioner research methodologist sets the safeguards
+    Then the safeguards state no period of their own
+    And the period is left to Records management & retention
+
+  Scenario: The safeguards approve no team's research and hold no research records
+    Given a Product Team runs practitioner research under the safeguards
+    When the research ends
+    Then the Technical Team has approved or stopped nothing of the team's research
+    And the team holds the research records and carries out the retention rule for them

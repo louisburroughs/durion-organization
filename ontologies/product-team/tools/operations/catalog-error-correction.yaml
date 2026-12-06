@@ -1,0 +1,261 @@
+# Tool design for the capability "Catalog error correction" (Product Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/catalog-error-correction, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# The mode is AI-led and human-approved: AI drafts the correction and the
+# notice; nothing stands and nobody is told until the Catalog steward approves.
+# No operation regenerates a contract or tool, corrects an answer, help content
+# or code, or halts or restores the product's AI agent. No event is emitted: the
+# cross-domain contracts on the published-language rows do not expose the
+# correction notice (contract open question 4).
+
+id: "pt:tools/operations/catalog-error-correction"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/catalog-error-correction"
+contract: "pt:catalog/contract/catalog-error-correction"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product ontology repository Durion builds."
+
+operations:
+  - id: "pt:operation/catalog-error-correction/propose-entry-correction"
+    purpose: "Draft the correction of an approved catalog entry found wrong, with the notice of what was wrong and since when."
+    kind: command
+    when_to_use: >-
+      Use it when an approved entry has been found wrong, for example when the cause of the product's AI
+      agent's wrong action is found to be the rule.
+    when_not_to_use: >-
+      Never for a draft, a proposal or evidence, and never for an entry not yet found wrong. The draft does
+      not stand and nobody is told until the Catalog steward approves it; it changes nothing that relies
+      on the entry.
+    inputs:
+      - fact: "The entry found wrong"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+      - fact: "That the entry is wrong, and the evidence"
+        from: "pt:role/catalog-steward"
+        personal_data: true
+        required: always
+        note: "An agent's action trail or a customer's question may hold personal data; flagged until decided (contract open question 6). No row carries it in from SRE, Incident response or Customer support (open question 5)."
+      - fact: "What relies on the entry"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+        note: "From Change impact tracing (Proposed)."
+    outputs:
+      - fact: "The drafted correction"
+        to: "pt:role/catalog-steward"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 5]
+    errors:
+      - "pt.not-permitted.correction-only-of-approved-entries"
+      - "pt.not-ready.catalog-error-not-confirmed"
+      - "pt.not-permitted.correction-changes-nothing-relying"
+    permission: "pt:permission/catalog-error-correction/propose-entry-correction"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/catalog-steward"
+      moment: before_effect
+      what_is_approved: "That the drafted correction and notice may be put for approval as the correction of the entry."
+    open: true
+    open_note: "What counts as the finding that the rule, not the tool exposure or the model, is the cause is not recorded (contract open question 7)."
+
+  - id: "pt:operation/catalog-error-correction/approve-entry-correction"
+    purpose: "Approve a drafted correction and its notice, so the corrected entry stands as a new version."
+    kind: command
+    when_to_use: >-
+      Use it when the Catalog steward has read the drafted correction, the evidence and the notice and
+      accepts them.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not remove or rewrite the wrong version, which stays in the
+      history, and it changes no contract, tool or code.
+    inputs:
+      - fact: "The drafted correction"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+      - fact: "The approval or decline"
+        from: "pt:role/catalog-steward"
+        personal_data: true
+        required: always
+        note: "Whether the approver recorded is a role or a person is not decided; flagged until it is."
+    outputs:
+      - fact: "The corrected entry"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+      - fact: "The corrected entry"
+        to: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 4]
+    errors:
+      - "pt.not-ready.entry-correction-not-approved"
+      - "pt.not-found.entry-correction-not-found"
+      - "pt.not-permitted.catalog-history-not-rewritten"
+      - "pt.undecided.approver-of-meaning-not-defined"
+    permission: "pt:permission/catalog-error-correction/approve-entry-correction"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/catalog-steward"
+      moment: before_effect
+      what_is_approved: "The corrected meaning of the entry and the notice of what was wrong and since when."
+    open: true
+    open_note: "Whether Meaning approval must also approve the corrected meaning, and who gives it, is not decided (contract open question 1)."
+
+  - id: "pt:operation/catalog-error-correction/decline-entry-correction"
+    purpose: "Decline a drafted correction; the approved catalog is unchanged."
+    kind: command
+    when_to_use: >-
+      Use it when the Catalog steward does not accept a drafted correction or its notice.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not settle that the entry is right; a new finding can bring a
+      new draft.
+    inputs:
+      - fact: "The drafted correction"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That the correction is declined"
+        to: "pt:role/catalog-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "pt.declined.entry-correction-not-accepted"
+      - "pt.not-found.entry-correction-not-found"
+    permission: "pt:permission/catalog-error-correction/decline-entry-correction"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/catalog-steward"
+      moment: before_effect
+      what_is_approved: "That the drafted correction does not stand."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/catalog-error-correction/issue-correction-notice"
+    purpose: "Tell what relies on the corrected entry what was wrong and since when."
+    kind: command
+    when_to_use: >-
+      Use it once the Catalog steward has approved the correction and the notice, and it has been
+      established when the wrong version was in force.
+    when_not_to_use: >-
+      Never before approval. The notice asks others to act; it regenerates no contract or tool, corrects no
+      answer, help content or code, and does not halt or restore the agent.
+    inputs:
+      - fact: "The corrected entry"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+      - fact: "When the wrong version was in force"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+        note: "From Catalog version history; which moment counts as in force is not decided (contract open question 2)."
+      - fact: "What relies on the entry"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The correction notice"
+        to: "pt:role/contract-and-tool-curator"
+        personal_data: false
+      - fact: "The correction notice"
+        to: "pt:subdomain/customer-support"
+        personal_data: false
+      - fact: "The correction notice"
+        to: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
+      - fact: "The correction notice"
+        to: "pt:role/product-engineer"
+        personal_data: false
+      - fact: "The correction notice"
+        to: "pt:role/site-reliability-engineer"
+        personal_data: false
+    preconditions: [3, 4]
+    guarantees: [3, 5]
+    errors:
+      - "pt.not-ready.entry-correction-not-approved"
+      - "pt.not-ready.error-period-not-established"
+      - "pt.undecided.version-in-force-not-defined"
+    permission: "pt:permission/catalog-error-correction/issue-correction-notice"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/catalog-steward"
+      moment: before_effect
+      what_is_approved: "That the notice, as approved with the correction, goes to what relies on the entry."
+    open: true
+    open_note: "No row carries the notice to SRE or Product engineering, and the published-language contracts do not expose it (contract open questions 4 and 5)."
+
+  - id: "pt:operation/catalog-error-correction/read-correction-notice"
+    purpose: "Read what was wrong in a corrected entry and since when."
+    kind: query
+    when_to_use: >-
+      Use it to find what a correction changed, before regenerating contracts or tools, correcting answers
+      or help content, changing code, or deciding whether the agent may return to service.
+    when_not_to_use: >-
+      It does not say who was given a wrong answer, and it does not say whether the agent may return to
+      service; that sits in Production AI agent oversight.
+    inputs:
+      - fact: "The entry found wrong"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Any of the calling roles."
+    outputs:
+      - fact: "The correction notice"
+        to: "open"
+        personal_data: false
+    preconditions: []
+    guarantees: [3]
+    errors:
+      - "pt.not-found.entry-correction-not-found"
+    permission: "pt:permission/catalog-error-correction/read-correction-notice"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+        - "pt:role/contract-and-tool-curator"
+        - "pt:role/product-engineer"
+        - "pt:role/education-content-author"
+        - "pt:role/support-specialist"
+        - "pt:role/site-reliability-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event: no cross-domain contract exposes the correction notice; the rows to Customer support, Customer onboarding & education and Marketing carry only that the published language has changed (contract open question 4)."
+  - "Whether the corrected meaning also needs Meaning approval, and who gives it, is not decided (contract open question 1)."
+  - "The evidence and the approver are flagged as personal data until decided; the flags have not been reviewed by Data Management & Security."

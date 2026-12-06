@@ -1,0 +1,140 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/security-monitoring, for one journey only:
+# responding to a security incident (bss:journey/security-incident-response, stage 1).
+#
+# AI-autonomous: detection and triage run unattended and the Security incident responder reviews
+# the outcomes afterwards. Setting the limits is the responder's; it is not designed here as an
+# operation (see open_questions). Nothing here decides an incident or sets a policy.
+
+id: "bss:tools/operations/security-monitoring"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/security-monitoring"
+contract: "bss:catalog/contract/security-monitoring"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a security monitoring and vulnerability tracking application."
+
+operations:
+  - id: "bss:operation/security-monitoring/record-security-alert"
+    purpose: "Triage a security event against the policies and limits, and raise an alert when it needs action."
+    kind: command
+    when_to_use: >-
+      Use it for every security event that reaches monitoring. It runs without a person; the
+      Security incident responder reviews the triage outcomes afterwards.
+    when_not_to_use: >-
+      It does not decide that an event is a security incident or how severe it is, and declares
+      nothing. Do not take events from a source no row carries.
+    inputs:
+      - fact: "Security events"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Where events come from is open (contract open question 1); they may tie activity to a person's account."
+      - fact: "The published security policies"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+        note: "None is written yet."
+      - fact: "The monitoring limits"
+        from: "bss:role/security-incident-responder"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The security alert"
+        to: "bss:role/security-incident-responder"
+        personal_data: true
+      - fact: "The triage outcomes"
+        to: "bss:subdomain/security-operations-incident-response"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 4]
+    errors:
+      - "bss.undecided.security-incident-classification"
+      - "bss.undecided.security-monitoring-scope"
+      - "bss.undecided.personal-data-in-security-monitoring"
+    permission: "bss:permission/security-monitoring/record-security-alert"
+    callers:
+      roles:
+        - "bss:role/security-incident-responder"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/security-incident-responder"
+      moment: after_effect
+      what_is_approved: "The triage outcome: that an alert was, or was not, raised for the event."
+    open: true
+    open_note: "What is watched, what needs action and what may be kept about people are open (contract open questions 1, 2 and 4)."
+
+  - id: "bss:operation/security-monitoring/notify-security-alert"
+    purpose: "Announce a raised alert to the Security incident responder, or out of working hours to Out-of-hours security response."
+    kind: event
+    when_to_use: >-
+      It follows every alert raised. Outside working hours the alert goes to Out-of-hours security
+      response, where a person can start the incident response.
+    when_not_to_use: >-
+      It starts no incident response itself and tells no other team anything; teams are brought in
+      through Security incident response.
+    inputs:
+      - fact: "The security alert"
+        from: "bss:subdomain/security-operations-incident-response"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The security alert"
+        to: "bss:role/security-incident-responder"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [1, 3]
+    errors:
+      - "bss.not-found.no-security-alert-recorded"
+    permission: "bss:permission/security-monitoring/notify-security-alert"
+    callers:
+      roles:
+        - "bss:role/security-incident-responder"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Working hours and who is reachable out of hours are not recorded (Out-of-hours security response, open)."
+
+  - id: "bss:operation/security-monitoring/list-triage-outcomes"
+    purpose: "List triaged events and whether each raised an alert, for review."
+    kind: query
+    when_to_use: >-
+      Use it when the Security incident responder reviews what triage did, or tunes the limits.
+    when_not_to_use: >-
+      It changes nothing and is not the incident record, which Security incident response keeps.
+    inputs:
+      - fact: "The triage outcomes"
+        from: "bss:subdomain/security-operations-incident-response"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The triage outcomes"
+        to: "bss:role/security-incident-responder"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [2]
+    errors:
+      - "bss.not-found.no-security-alert-recorded"
+    permission: "bss:permission/security-monitoring/list-triage-outcomes"
+    callers:
+      roles:
+        - "bss:role/security-incident-responder"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How long triage outcomes are kept and who else may read them are open (contract open question 4)."
+
+events: []
+
+open_questions:
+  - "No row carries security events from Product Teams, Workplace technology & support or the Technical Team, so no event is consumed by agreed message (contract open question 1)."
+  - "Tuning the limits is a person's work (mode reason); the AI-autonomous mode allows only unattended commands, so no operation for it is designed. The Technical Team should say whether limits are configuration outside the tool design."
+  - "Facts are marked as personal data where events and alerts may tie activity to a person's account; to be reviewed against a privacy requirement, none of which is written."

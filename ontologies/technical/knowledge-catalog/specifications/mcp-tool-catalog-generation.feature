@@ -1,0 +1,44 @@
+# id: tech:catalog/specification/mcp-tool-catalog-generation
+# status: draft
+# steward: TBD
+# capability: tech:capability/mcp-tool-catalog-generation
+# sources: ontologies/technical/domain-models/domain-map.md (MCP tool generation; purpose rules; scope decision
+#          "Production operations"), ontologies/technical/domain-models/context-map.md (sections 1 and 4),
+#          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stage 20),
+#          ontologies/technical/domain-models/journey-map.md (Releasing an MCP tool catalog generator),
+#          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason),
+#          guidelines/product-ontology/README.md (rule 8), guidelines/product-ontology/05-contracts-and-tools.md
+# rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
+# Not covered, because undecided: whether a generator stops the run or leaves out an operation with no permissions
+# entry; a security-policy check of the permission mapping before release; who releases a generator version. See Open
+# questions in capabilities/mcp-tool-catalog-generation.md.
+Feature: MCP tool catalog generation
+
+  Scenario: A generator version reaches Product Teams only once the MCP generator maintainer approves its release
+    Given a generator version has been written with AI and tested in a tools-development sandbox
+    When the MCP generator maintainer has not approved its release, or has declined it
+    Then it is not released to any Product Team
+
+  Scenario: A released generator turns a product's OpenAPI.yaml and permissions.yaml into its MCP tool catalog
+    Given a Product Team has a released generator version
+    And the product's OpenAPI.yaml and permissions.yaml are complete
+    When the team runs the generator in its own pipeline
+    Then the team has its product's MCP tool catalog, each tool described from the API documentation
+    And each tool carries the permission permissions.yaml lists for its operation
+
+  Scenario: No tool is given an assumed permission
+    Given an operation in a product's OpenAPI.yaml has no entry in permissions.yaml
+    When a released generator is run on the product's files
+    Then no tool for that operation carries a permission the generator assumed
+
+  Scenario: The team, not the Technical Team, runs the generator and owns the catalog
+    Given a generator version has been released to Product Teams
+    When a team generates its MCP tool catalog
+    Then the team runs the generator itself and the catalog belongs to the team
+    And the Technical Team runs it for no product and decides nothing about which tools the product's agent is given
+    And no team is required by the release to use it
+
+  Scenario: A generated catalog is not access control
+    Given a team has generated its MCP tool catalog
+    When the product's AI agent calls a tool from it
+    Then the product still checks the caller's authorization when the call is made

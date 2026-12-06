@@ -1,0 +1,198 @@
+# Tool design for the capability "Contract definition" (Product Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/contract-definition, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# The mode is AI-led and human-approved: AI drafts contracts from approved
+# catalog rules; nothing stands until the Contract and tool curator approves it.
+
+id: "pt:tools/operations/contract-definition"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/contract-definition"
+contract: "pt:catalog/contract/contract-definition"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product ontology repository Durion builds."
+
+operations:
+  - id: "pt:operation/contract-definition/propose-contract"
+    purpose: "Draft a new or updated capability or cross-domain contract from approved catalog rules."
+    kind: command
+    when_to_use: >-
+      Use it when an approved catalog change reaches a capability or a link, or when planned work needs a
+      contract that describes its behaviour.
+    when_not_to_use: >-
+      Never from a draft or proposed rule, never ahead of the catalog, and never for a cross-domain link no
+      context map carries. A drafted contract does not stand and is not built to.
+    inputs:
+      - fact: "The approved rules to enforce"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+      - fact: "That approved meaning has changed"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: conditional
+        note: "When an existing contract is maintained."
+      - fact: "The context-map link"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: conditional
+        note: "For a cross-domain contract."
+      - fact: "The contract template"
+        from: "tech:subdomain/specification-contract-methods"
+        personal_data: false
+        required: open
+        note: "Whether it binds is open (contract open question 1)."
+    outputs:
+      - fact: "A drafted contract"
+        to: "pt:role/contract-and-tool-curator"
+        personal_data: false
+      - fact: "A missing link"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 3, 4, 5, 6]
+    errors:
+      - "pt.not-ready.contract-rule-not-approved"
+      - "pt.not-permitted.contract-adds-no-rule"
+      - "pt.undecided.cross-domain-link-not-in-context-map"
+      - "pt.undecided.contract-template-binding"
+    permission: "pt:permission/contract-definition/propose-contract"
+    callers:
+      roles:
+        - "pt:role/contract-and-tool-curator"
+        - "pt:role/catalog-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/contract-and-tool-curator"
+      moment: before_effect
+      what_is_approved: "That the drafted contract enforces only approved catalog rules and may stand."
+    open: true
+    open_note: "Whether the Technical Team's template binds is open (contract open questions 1 and 2)."
+
+  - id: "pt:operation/contract-definition/approve-contract"
+    purpose: "Approve a drafted contract, so it stands and Product engineering may build to it."
+    kind: command
+    when_to_use: >-
+      Use it when the Contract and tool curator has checked that each obligation points to an approved
+      rule or scenario.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves no catalog meaning and builds nothing.
+    inputs:
+      - fact: "A drafted contract"
+        from: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved contract"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+      - fact: "The approved contract"
+        to: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 4]
+    errors:
+      - "pt.not-ready.contract-not-approved"
+      - "pt.undecided.incompatible-contract-change"
+    permission: "pt:permission/contract-definition/approve-contract"
+    callers:
+      roles:
+        - "pt:role/contract-and-tool-curator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/contract-and-tool-curator"
+      moment: before_effect
+      what_is_approved: "That the contract stands and may be built to."
+    open: true
+    open_note: "Whether a contract binding another domain needs more than this approval, and what follows an incompatible change, are open (contract open questions 3 and 4)."
+
+  - id: "pt:operation/contract-definition/decline-contract"
+    purpose: "Decline a drafted contract; it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when the Contract and tool curator does not accept a drafted contract.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not retire an approved contract.
+    inputs:
+      - fact: "A drafted contract"
+        from: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That the drafted contract is declined"
+        to: "pt:role/contract-and-tool-curator"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "pt.declined.contract-not-accepted"
+    permission: "pt:permission/contract-definition/decline-contract"
+    callers:
+      roles:
+        - "pt:role/contract-and-tool-curator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/contract-and-tool-curator"
+      moment: before_effect
+      what_is_approved: "That the drafted contract does not stand."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/contract-definition/read-contract"
+    purpose: "Read an approved contract with its capability, scenarios and rules."
+    kind: query
+    when_to_use: >-
+      Use it to build to a contract, test against it or generate documentation and tools from it.
+    when_not_to_use: >-
+      It returns no draft as a contract to build to. It states no rule beyond the catalog's.
+    inputs:
+      - fact: "Which capability or link is asked about"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved contract"
+        to: "open"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.contract-not-found"
+      - "pt.not-ready.contract-not-approved"
+    permission: "pt:permission/contract-definition/read-contract"
+    callers:
+      roles:
+        - "pt:role/contract-and-tool-curator"
+        - "pt:role/product-engineer"
+        - "pt:role/catalog-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "pt:event/contract-definition/contract-approved"
+    direction: emits
+    fact: "The approved contract, and that a contract has changed"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog"
+    counterpart: "pt:subdomain/product-engineering"
+    operation: "pt:operation/contract-definition/approve-contract"
+
+open_questions:
+  - "The MCP catalog also crosses on the same row and is generated by MCP catalog generation, which has no tool design (cross-domain contract open question 1)."
+  - "The context-map link input is shown as coming from Domain modeling & context mapping, where the context maps are kept; that is an assumption of shape, not a recorded rule."

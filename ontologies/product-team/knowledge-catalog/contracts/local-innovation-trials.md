@@ -1,0 +1,108 @@
+---
+id: pt:catalog/contract/local-innovation-trials
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/local-innovation-trials
+graph_nodes: [pt:capability/local-innovation-trials]
+sources:
+  - pt:catalog/capability/local-innovation-trials
+  - pt:catalog/specification/local-innovation-trials
+  - pt:catalog/contract/innovation-capture
+  - pt:catalog/contract/innovation-sharing
+  - pt:catalog/contract/new-product-idea-referral
+  - mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team
+  - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/journey-map.md
+---
+
+# Local innovation trials: capability contract
+
+Promises the rest of Local innovation that a trial of an innovation ends in a person's judgement of its value, recorded with the innovation; and promises the team that a trial does nothing else: it shares nothing, passes nothing on and assigns no intellectual property. It sits in **Local innovation** (Product Team, Product Evolution). `tech:journey/innovation-intake-and-experiment` uses it at stage 1; the capability's other journeys are listed in the entry. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The innovation | An innovation held in Local innovation | Local innovation (same subdomain; `pt:capability/innovation-capture`) | no, as *Proposed* | always |
+| The choice to try it | That the innovation is to be tried, what is tried and at what scale | Innovation liaison (candidate role; graph mode reason). Open: whether the team decides instead (open question 4) | no | always, before a trial is recorded |
+| A sandbox for the trial | A non-production environment to try the innovation in | SRE (Product Development; graph contributing role "Provision of the non-production sandbox for a trial"). No context-map row into Local innovation | no | Open: whether a trial runs in a sandbox or on the live product (open question 1) |
+| Funding for the trial | What the team has committed to pay for the trial | Open: Profit participation allocation (graph contributing role, "committed R&D fund") or the operating budget; no context-map row into Local innovation | no | Open (open question 2) |
+| The judgement of value | Whether the trial showed the innovation has value, as the Innovation liaison judges it | Innovation liaison (candidate role) | no | always, before a trial result is recorded |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The trial result | *Proposed term.* The Innovation liaison's judgement of whether a trial showed the innovation has value, recorded with the innovation | Local innovation (same subdomain): Innovation sharing, New product idea referral | no, as *Proposed* (open question 6) |
+| A trial under way | That a trial of the innovation has been chosen and is being run | Local innovation (same subdomain) | no |
+
+No input or output is personal data as the sources describe them. That a trial result names no person and no customer is *Proposed* and has not been reviewed by Data Management & Security.
+
+## Preconditions
+
+1. The innovation is held in Local innovation (scenario "There is nothing to try until the innovation is captured"; `pt:journey/local-innovation-sharing`, stage 1 before stage 3; `pt:catalog/contract/innovation-capture`, guarantee 1).
+2. Before a trial is recorded: the Innovation liaison has chosen to try the innovation on a small scale (scenario "A trial ends with the Innovation liaison's judgement of the innovation's value", second Given; graph mode reason, "Choosing what to try ... needs a person").
+3. Before a trial result is recorded: the Innovation liaison has judged whether the trial showed value (same scenario, When; scenario "An assessment drafted by AI is not a trial result"; graph mode reason, "judging its value needs a person").
+
+## Guarantees
+
+1. A judged trial puts its trial result with the innovation in Local innovation, where Innovation sharing and New product idea referral can take it into account ("A trial ends with the Innovation liaison's judgement of the innovation's value"; graph description, "before sharing or proposing it").
+2. No trial result is recorded until the Innovation liaison has judged the trial; an AI-drafted assessment is not one ("An assessment drafted by AI is not a trial result"; graph mode, AI-assisted, and its reason).
+3. A trial hands nothing to the Technical Team, passes nothing on as a new product idea, and records or assigns no intellectual property ("A trial shares and passes on nothing"; `pt:catalog/contract/innovation-sharing`, guarantee 2; `pt:catalog/contract/new-product-idea-referral`, guarantee 2; `mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team`, points 3 and 4).
+
+It promises nothing about where a trial runs, what it costs or who pays, nor that a trial must come before sharing or referral (open questions 1, 2 and 5).
+
+## Error behaviour
+
+New codes are proposed in the notes for the team's `contracts/errors.md`. No scenario covers the `undecided` rows; they stop and raise the open question.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A trial is asked for and no innovation is held in Local innovation for it | `pt.not-found.innovation-not-found` (existing) | No trial is recorded (precondition 1) | Have the innovation captured first (Innovation capture) |
+| A trial or its result is looked for and none exists for the innovation | `pt.not-found.local-innovation-trial-not-found` | Nothing is returned | Have a trial chosen first |
+| A trial is to be recorded and the Innovation liaison has not chosen to try the innovation | `pt.not-ready.local-innovation-trial-not-chosen` | No trial is recorded (precondition 2) | Take the innovation to the Innovation liaison |
+| A trial result is asked for, or is to be recorded, and the Innovation liaison has not judged the trial | `pt.not-ready.local-innovation-trial-result-not-judged` | No trial result is recorded or returned (guarantee 2) | Take the trial to the Innovation liaison for judgement |
+| A trial is asked to hand the innovation to the Technical Team, pass it on as a new product idea, or record or assign intellectual property | `pt.not-permitted.local-innovation-trial-hands-nothing-over` | Nothing is handed over, passed on, recorded as IP or assigned (guarantee 3) | Use Innovation sharing or New product idea referral; take IP to Intellectual property support (Business Support Team) |
+| It must be said whether a trial runs on the live product or in a non-production sandbox, or whether it may use customer data, and no rule says | `pt.undecided.local-innovation-trial-environment-undefined` | Open: no trial is run on an assumed environment | Stop and raise the open question (open question 1) |
+| A trial is to be funded and it is not decided whether from the R&D share or the operating budget | `pt.undecided.innovation-trial-funding-source` (existing) | Open: nothing is committed to the trial on an assumption | Stop and raise the open question (open question 2) |
+| It must be said whether the team decides what is tried, or what "small scale" bounds, and no rule says | `pt.undecided.local-innovation-trial-decision-undefined` | Open: no trial is recorded on an assumed rule | Stop and raise the open question (open question 4) |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team`: the IP part of guarantee 3 and its `not-permitted` error.
+- `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: trial records are kept by Local innovation under the retention schedule; no period is set, so no guarantee states one.
+- Guarantees 1 and 2 and preconditions 2 and 3 rest on the graph's candidate description, mode and reason; no catalog rule states them.
+
+## Related capabilities
+
+Report only; proposed, not in a graph. Edges to capabilities of `tech:journey/innovation-intake-and-experiment` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Local innovation trials | requires | Innovation capture (`pt:capability/innovation-capture`) | Precondition 1 holds because capture produced the innovation (its guarantee 1) |
+| Local innovation trials | precedes | Innovation sharing (`pt:capability/innovation-sharing`) | Mere order: `pt:journey/local-innovation-sharing` stage 3 before stage 5, and the graph description "before sharing or proposing it". Not a requirement: no rule makes a trial a condition of sharing (open question 5) |
+
+## Links
+
+- Capability entry: [`../capabilities/local-innovation-trials.md`](../capabilities/local-innovation-trials.md)
+- Specification: [`../specifications/local-innovation-trials.feature`](../specifications/local-innovation-trials.feature)
+- Rules: [`ip-assignment-reserved-to-the-management-team`](../../../management/knowledge-catalog/policies/ip-assignment-reserved-to-the-management-team.md); [`retention-schedule-and-legal-holds-reach-everything`](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)
+- Decisions: none recorded for this capability. Product Team domain map, Product Evolution row "Local innovation"; Product Development row "SRE" (sandboxes).
+- Cross-domain contracts it relies on: none written. No context-map row carries a sandbox from SRE, or funding from Profit participation allocation, into Local innovation.
+
+## Open questions
+
+1. Whether a trial runs on the live product (graph mode reason) or in a non-production sandbox (SRE's contribution; journey stage 3), and whether it may touch customers or customer data.
+2. Whether a trial is funded from the R&D share or the operating budget.
+3. Which rows carry a sandbox from SRE and funding from Profit participation allocation into Local innovation: none exists.
+4. Whether the Innovation liaison or the team by consensus chooses what is tried, and what "small scale" bounds.
+5. Whether a trial must come before sharing or referral.
+6. What a trial result holds, and whether it may name members or hold customer information. *Proposed:* it names no person and no customer.
+7. What happens to an innovation whose trial shows no value.

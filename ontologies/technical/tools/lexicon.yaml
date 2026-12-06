@@ -5,6 +5,42 @@ id: tech:tools/lexicon
 status: draft
 language_default: en
 entries:
+- key: tech:term/accessibility-practice
+  terms:
+    en:
+    - Accessibility practice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/accessibility-requirement-for-the-standards-path
+  terms:
+    en:
+    - Accessibility requirement for the standards path
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/adjustment-to-the-learning-approach
+  terms:
+    en:
+    - Adjustment (to the learning approach)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/adopter-fault-warning
+  terms:
+    en:
+    - Adopter fault warning
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/adopting-team
   terms:
     en:
@@ -12,7 +48,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry
   related: []
 - key: tech:term/adoption
   terms:
@@ -21,12 +58,51 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/packaging-dissemination-to-product-engineering-packaged-reusable-assets
+  - tech:contract/reference-architectures-patterns-to-product-engineering-reference-architectures
   related: []
 - key: tech:term/adoption-documentation
   terms:
     en:
     - Adoption documentation
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/packaging-dissemination-to-product-engineering-packaged-reusable-assets
+  related: []
+- key: tech:term/adoption-help
+  terms:
+    en:
+    - Adoption help
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/adoption-record-entry-of-a-shared-model
+  terms:
+    en:
+    - Adoption record entry (of a shared model)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/adoption-report
+  terms:
+    en:
+    - Adoption report
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/adr-method
+  terms:
+    en:
+    - ADR method
   capabilities: []
   rules: []
   operations: []
@@ -41,10 +117,74 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/agenda-draft
+  terms:
+    en:
+    - Agenda draft
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/agent-action-trail-tooling
+  terms:
+    en:
+    - Agent action trail tooling
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/agent-conducted-interview-method
+  terms:
+    en:
+    - Agent-conducted interview method
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/agent-evaluation-tooling
+  terms:
+    en:
+    - Agent evaluation tooling
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/automation-agent-tooling-to-ci-cd-practices-pipeline-tooling-automation
+  related: []
+- key: tech:term/agent-observability-tooling
+  terms:
+    en:
+    - Agent observability tooling
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/agent-tooling-fault-notice
+  terms:
+    en:
+    - Agent tooling fault notice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/agreed-allocation-of-the-profit-share
   terms:
     en:
     - Agreed allocation (of the profit share)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/agreed-research-agenda
+  terms:
+    en:
+    - Agreed research agenda
   capabilities: []
   rules: []
   operations: []
@@ -58,6 +198,26 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: tech:term/ai-agent-requirements
+  terms:
+    en:
+    - AI agent requirements
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements
+  related: []
+- key: tech:term/ai-assisted-interview-method
+  terms:
+    en:
+    - AI-assisted interview method
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/practitioner-research-methods-to-domain-agent-methods-interview-observation-agents
   related: []
 - key: tech:term/ai-model-provider
   terms:
@@ -96,10 +256,73 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/allow-list-of-sources
+  terms:
+    en:
+    - Allow-list of sources
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/ambiguity
+  terms:
+    en:
+    - Ambiguity
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/ambiguity-detection-method
+  terms:
+    en:
+    - Ambiguity-detection method
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/analysis-of-an-exception-s-effect
+  terms:
+    en:
+    - Analysis of an exception's effect
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/analysis-of-candidate-vendors
   terms:
     en:
     - Analysis of candidate vendors
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/anti-corruption-layer-model-integration
+  terms:
+    en:
+    - Anti-corruption layer (model integration)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/api-documentation-standards
+  terms:
+    en:
+    - API documentation standards
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/api-source
+  terms:
+    en:
+    - API source
   capabilities: []
   rules: []
   operations: []
@@ -123,11 +346,39 @@ entries:
   operations: []
   documents:
   - tech:contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk
+  - tech:contract/specification-contract-methods-to-catalog-stewardship-change-control-specification-contract-templates
+  related: []
+- key: tech:term/architecture-demonstration
+  terms:
+    en:
+    - Architecture demonstration
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/assembled-package
+  terms:
+    en:
+    - Assembled package
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: tech:term/assessment-of-a-person
   terms:
     en:
     - Assessment (of a person)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/autonomy-level
+  terms:
+    en:
+    - Autonomy level
   capabilities: []
   rules: []
   operations: []
@@ -143,6 +394,15 @@ entries:
   documents:
   - tech:contract/advancement-transfer-pathways-to-membership-hiring-members-available-for-selection
   related: []
+- key: tech:term/backup-and-recovery-practice
+  terms:
+    en:
+    - Backup and recovery practice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/billing-sourcing-result
   terms:
     en:
@@ -152,6 +412,24 @@ entries:
   operations: []
   documents:
   - tech:contract/component-sourcing-build-or-buy-to-revenue-collection-billing-operations-standard-billing-service
+  related: []
+- key: tech:term/binding-emergency-decision
+  terms:
+    en:
+    - Binding emergency decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/budget-position-technical-team
+  terms:
+    en:
+    - Budget position (Technical Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: tech:term/build-or-buy-outcome
   terms:
@@ -166,6 +444,24 @@ entries:
   terms:
     en:
     - Built off-boarding tools (awaiting approval)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/business-decision
+  terms:
+    en:
+    - Business decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/candidate-agent-framework-or-automation-tool
+  terms:
+    en:
+    - Candidate (agent framework or automation tool)
   capabilities: []
   rules: []
   operations: []
@@ -189,6 +485,34 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/capacity-planning-practice
+  terms:
+    en:
+    - Capacity planning practice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/case-for-change-guidelines
+  terms:
+    en:
+    - Case for change (guidelines)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/catalog-refresh-step
+  terms:
+    en:
+    - Catalog refresh step
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/mcp-tool-generation-to-ci-cd-practices-pipeline-tooling-tool-catalog-refresh
+  related: []
 - key: tech:term/closed-tmlu-record
   terms:
     en:
@@ -198,10 +522,38 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/coaching-engagement-ontology-methods
+  terms:
+    en:
+    - Coaching engagement (ontology methods)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/coaching-request
+  terms:
+    en:
+    - Coaching request
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching
+  related: []
 - key: tech:term/commitment-match
   terms:
     en:
     - Commitment match
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/compatibility-judgement
+  terms:
+    en:
+    - Compatibility judgement
   capabilities: []
   rules: []
   operations: []
@@ -216,10 +568,167 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/completion-evidence-of-a-mandatory-change
+  terms:
+    en:
+    - Completion evidence (of a mandatory change)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-tooling-for-a-mandatory-change
+  related: []
+- key: tech:term/completion-of-the-training
+  terms:
+    en:
+    - Completion of the training
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/component-advisory
+  terms:
+    en:
+    - Component advisory
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/component-documentation
+  terms:
+    en:
+    - Component documentation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/component-inventory-tooling
+  terms:
+    en:
+    - Component inventory tooling
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/confirmation-before-action
+  terms:
+    en:
+    - Confirmation before action
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/confirmation-of-budget-for-the-hire
   terms:
     en:
     - Confirmation of budget for the hire
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/confirmed-demonstration
+  terms:
+    en:
+    - Confirmed demonstration
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/confirmed-fault-in-a-packaged-innovation
+  terms:
+    en:
+    - Confirmed fault (in a packaged innovation)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/confirmed-incorporation
+  terms:
+    en:
+    - Confirmed incorporation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/consistency-report
+  terms:
+    en:
+    - Consistency report
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling
+  related: []
+- key: tech:term/contract-compatibility-check
+  terms:
+    en:
+    - Contract compatibility check
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/contract-compatibility-findings
+  terms:
+    en:
+    - Contract compatibility findings
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/contract-method
+  terms:
+    en:
+    - Contract method
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/specification-contract-methods-to-api-documentation-contract-tooling-capability-cross-domain-contracts
+  related: []
+- key: tech:term/contradiction-flag
+  terms:
+    en:
+    - Contradiction flag
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling
+  related: []
+- key: tech:term/coordination-prompt
+  terms:
+    en:
+    - Coordination prompt
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/corrected-release
+  terms:
+    en:
+    - Corrected release
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/corrected-version-of-agent-tooling
+  terms:
+    en:
+    - Corrected version (of agent tooling)
   capabilities: []
   rules: []
   operations: []
@@ -243,10 +752,74 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/coverage-definition
+  terms:
+    en:
+    - Coverage definition
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/coverage-measurement
+  terms:
+    en:
+    - Coverage measurement
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling
+  related: []
+- key: tech:term/cross-team-conflict
+  terms:
+    en:
+    - Cross-team conflict
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/current-tmlu
   terms:
     en:
     - Current TMLU
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/current-view-of-stated-needs
+  terms:
+    en:
+    - Current view of stated needs
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/decision-entry-technical-team
+  terms:
+    en:
+    - Decision entry (Technical Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/decision-link
+  terms:
+    en:
+    - Decision link
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/decision-record-practice
+  terms:
+    en:
+    - Decision record practice
   capabilities: []
   rules: []
   operations: []
@@ -261,10 +834,207 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/declared-emergency
+  terms:
+    en:
+    - Declared emergency
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/demonstration-aim
+  terms:
+    en:
+    - Demonstration aim
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/dependency-watch-finding
+  terms:
+    en:
+    - Dependency watch finding
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
+  related: []
+- key: tech:term/dependency-watch-tooling
+  terms:
+    en:
+    - Dependency watch tooling
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
+  related: []
+- key: tech:term/described-pattern-awaiting-confirmation
+  terms:
+    en:
+    - Described pattern (awaiting confirmation)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/design-method
+  terms:
+    en:
+    - Design method
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/design-systems-ux-practices-to-product-design-ux-design-methods-systems
+  related: []
+- key: tech:term/design-system
+  terms:
+    en:
+    - Design system
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/design-systems-ux-practices-to-product-design-ux-design-methods-systems
+  related: []
 - key: tech:term/development-plan
   terms:
     en:
     - Development plan
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/mentoring-skill-growth-to-technology-research-experiments-learning-through-experiments
+  related: []
+- key: tech:term/difference-report
+  terms:
+    en:
+    - Difference report
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/documentation-and-permissions-check-result
+  terms:
+    en:
+    - Documentation and permissions check result
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/documentation-and-permissions-checks
+  terms:
+    en:
+    - Documentation and permissions checks
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/domain-agent-method
+  terms:
+    en:
+    - Domain agent method
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods
+  related: []
+- key: tech:term/domain-decision-record
+  terms:
+    en:
+    - Domain decision record
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/specification-contract-methods-to-catalog-stewardship-change-control-specification-contract-templates
+  related: []
+- key: tech:term/domain-modeling-and-context-mapping-method
+  terms:
+    en:
+    - Domain modeling and context mapping method
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching
+  related: []
+- key: tech:term/draft-awaiting-the-standards-proposer
+  terms:
+    en:
+    - Draft awaiting the Standards proposer
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/draft-generalization
+  terms:
+    en:
+    - Draft generalization
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/drafted-agent-conducted-method-version
+  terms:
+    en:
+    - Drafted agent-conducted method version
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/drafted-ai-agent-requirements
+  terms:
+    en:
+    - Drafted AI agent requirements
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/drafted-criteria-and-paths
+  terms:
+    en:
+    - Drafted criteria and paths
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/drafted-design-system-change
+  terms:
+    en:
+    - Drafted design system change
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/drafted-need
+  terms:
+    en:
+    - Drafted need
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/drafted-offering-description
+  terms:
+    en:
+    - Drafted offering description
   capabilities: []
   rules: []
   operations: []
@@ -274,6 +1044,15 @@ entries:
   terms:
     en:
     - Drafted plan
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/drafted-upgrade-of-a-shipped-component
+  terms:
+    en:
+    - Drafted upgrade (of a shipped component)
   capabilities: []
   rules: []
   operations: []
@@ -297,6 +1076,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/effect-assessment
+  terms:
+    en:
+    - Effect assessment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/emergency-referral
+  terms:
+    en:
+    - Emergency referral
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/end-of-support-of-a-model
   terms:
     en:
@@ -307,6 +1104,15 @@ entries:
   documents:
   - tech:contract/automation-agent-tooling-to-product-engineering-model-change-notice
   related: []
+- key: tech:term/equivalence-finding
+  terms:
+    en:
+    - Equivalence finding
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/escalation-to-the-management-team
   terms:
     en:
@@ -316,6 +1122,15 @@ entries:
   operations: []
   documents:
   - tech:contract/consensus-decisions-escalation-to-governance-hiring-decisions-escalated
+  related: []
+- key: tech:term/evaluation-criteria
+  terms:
+    en:
+    - Evaluation criteria
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: tech:term/evidence-of-delivered-work
   terms:
@@ -333,6 +1148,26 @@ entries:
   capabilities: []
   rules: []
   operations: []
+  documents:
+  - tech:contract/mentoring-skill-growth-to-technology-research-experiments-learning-through-experiments
+  related: []
+- key: tech:term/exception-advice
+  terms:
+    en:
+    - Exception advice
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/technical-standards-to-standards-retirement-proposals-and-exception-advice
+  related: []
+- key: tech:term/existing-product-artifacts
+  terms:
+    en:
+    - Existing product artifacts
+  capabilities: []
+  rules: []
+  operations: []
   documents: []
   related: []
 - key: tech:term/experienced-mentor
@@ -343,6 +1178,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: tech:term/experiment-findings
+  terms:
+    en:
+    - Experiment findings
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/mentoring-skill-growth-to-technology-research-experiments-learning-through-experiments
   related: []
 - key: tech:term/fact-about-a-review
   terms:
@@ -357,6 +1202,15 @@ entries:
   terms:
     en:
     - Fact about a TMLU record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/finding-consistency
+  terms:
+    en:
+    - Finding (consistency)
   capabilities: []
   rules: []
   operations: []
@@ -380,6 +1234,100 @@ entries:
   operations: []
   documents:
   - mgmt:contract/shared-services-management-to-project-management-mandatory-cross-team-changes-and-their-dates
+  - tech:contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-tooling-for-a-mandatory-change
+  related: []
+- key: tech:term/framework-evaluation
+  terms:
+    en:
+    - Framework evaluation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/freshness-report
+  terms:
+    en:
+    - Freshness report
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling
+  related: []
+- key: tech:term/gap-in-the-api-documentation-standards
+  terms:
+    en:
+    - Gap (in the API documentation standards)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/generalized-innovation
+  terms:
+    en:
+    - Generalized innovation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/generator-fault-warning
+  terms:
+    en:
+    - Generator fault warning
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/generator-in-another-language
+  terms:
+    en:
+    - Generator in another language
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/generator-update
+  terms:
+    en:
+    - Generator update
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/generator-version
+  terms:
+    en:
+    - Generator version
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/mcp-tool-generation-to-ci-cd-practices-pipeline-tooling-tool-catalog-refresh
+  related: []
+- key: tech:term/gherkin-acceptance-criteria-practice
+  terms:
+    en:
+    - Gherkin acceptance criteria practice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/governing-team
+  terms:
+    en:
+    - Governing team
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry
   related: []
 - key: tech:term/graduate-hire
   terms:
@@ -394,6 +1342,33 @@ entries:
   terms:
     en:
     - Graduate intake
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/guideline-change
+  terms:
+    en:
+    - Guideline change
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/halt-control
+  terms:
+    en:
+    - Halt control
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/hand-off-work
+  terms:
+    en:
+    - Hand-off (work)
   capabilities: []
   rules: []
   operations: []
@@ -417,10 +1392,46 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/improvement-shown-technical-team
+  terms:
+    en:
+    - Improvement shown (Technical Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/incident-practice
+  terms:
+    en:
+    - Incident practice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/incompatible-contract-change
+  terms:
+    en:
+    - Incompatible contract change
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/initial-assessment
   terms:
     en:
     - Initial assessment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/input-to-standards
+  terms:
+    en:
+    - Input to standards
   capabilities: []
   rules: []
   operations: []
@@ -434,6 +1445,25 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: tech:term/interview-guide
+  terms:
+    en:
+    - Interview guide
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/interview-observation-agents
+  terms:
+    en:
+    - Interview & observation agents
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/practitioner-research-methods-to-domain-agent-methods-interview-observation-agents
   related: []
 - key: tech:term/isolated-sandbox
   terms:
@@ -471,6 +1501,42 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/judged-trial
+  terms:
+    en:
+    - Judged trial
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/kept-sandbox
+  terms:
+    en:
+    - Kept sandbox
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/knowledge-format
+  terms:
+    en:
+    - Knowledge format
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/knowledge-graph-and-catalog-method
+  terms:
+    en:
+    - Knowledge graph and catalog method
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/lab-environment
   terms:
     en:
@@ -482,12 +1548,59 @@ entries:
   - tech:operation/sandbox-provisioning/issue-sandbox
   - tech:operation/sandbox-provisioning/record-lab-environment-ready
   - tech:operation/sandbox-provisioning/check-sandbox-ready
+  documents:
+  - tech:contract/mentoring-skill-growth-to-technology-research-experiments-learning-through-experiments
+  related: []
+- key: tech:term/learning-experiment
+  terms:
+    en:
+    - Learning experiment
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/mentoring-skill-growth-to-technology-research-experiments-learning-through-experiments
+  related: []
+- key: tech:term/learning-through-experiments
+  terms:
+    en:
+    - Learning through experiments
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/lesson-from-another-team-s-walk
+  terms:
+    en:
+    - Lesson from another team's walk
+  capabilities: []
+  rules: []
+  operations: []
   documents: []
   related: []
 - key: tech:term/licence-record
   terms:
     en:
     - Licence record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/limits-of-unattended-upkeep
+  terms:
+    en:
+    - Limits of unattended upkeep
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/listed-difference
+  terms:
+    en:
+    - Listed difference
   capabilities: []
   rules: []
   operations: []
@@ -530,6 +1643,16 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/mandatory-change-tooling
+  terms:
+    en:
+    - Mandatory change tooling
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-tooling-for-a-mandatory-change
+  related: []
 - key: tech:term/mandatory-cross-team-change
   terms:
     en:
@@ -539,11 +1662,51 @@ entries:
   operations: []
   documents:
   - mgmt:contract/shared-services-management-to-project-management-mandatory-cross-team-changes-and-their-dates
+  - tech:contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-tooling-for-a-mandatory-change
+  - tech:contract/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change
+  related: []
+- key: tech:term/mapped-draft
+  terms:
+    en:
+    - Mapped draft
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: tech:term/matter-under-decision
   terms:
     en:
     - Matter under decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/mcp-generator
+  terms:
+    en:
+    - MCP generator
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/mcp-tool-generation-to-ci-cd-practices-pipeline-tooling-tool-catalog-refresh
+  - tech:contract/mcp-tool-generation-to-contracts-mcp-tool-catalog-mcp-generators
+  related: []
+- key: tech:term/mcp-specification
+  terms:
+    en:
+    - MCP specification
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/meaning-difference
+  terms:
+    en:
+    - Meaning difference
   capabilities: []
   rules: []
   operations: []
@@ -587,6 +1750,65 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/method-for-a-mandatory-change
+  terms:
+    en:
+    - Method for a mandatory change
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/technology-portability-migration-methods-to-product-engineering-technology-transfer-support
+  - tech:contract/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change
+  related: []
+- key: tech:term/method-gap
+  terms:
+    en:
+    - Method gap
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/method-lesson
+  terms:
+    en:
+    - Method lesson
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/method-revision
+  terms:
+    en:
+    - Method revision
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching
+  related: []
+- key: tech:term/method-tooling
+  terms:
+    en:
+    - Method tooling
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/migration-method
+  terms:
+    en:
+    - Migration method
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/technology-portability-migration-methods-to-product-engineering-technology-transfer-support
+  - tech:contract/technology-portability-migration-methods-to-reference-architectures-patterns-portability-patterns
+  related: []
 - key: tech:term/model-change-notice
   terms:
     en:
@@ -596,6 +1818,33 @@ entries:
   operations: []
   documents:
   - tech:contract/automation-agent-tooling-to-product-engineering-model-change-notice
+  related: []
+- key: tech:term/model-integration
+  terms:
+    en:
+    - Model integration
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/model-need
+  terms:
+    en:
+    - Model need
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/monitoring-tooling
+  terms:
+    en:
+    - Monitoring tooling
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: tech:term/move-date
   terms:
@@ -638,6 +1887,24 @@ entries:
   - tech:operation/new-hire-onboarding/hand-over-to-assessment
   documents: []
   related: []
+- key: tech:term/not-linked-report
+  terms:
+    en:
+    - Not-linked report
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/notice-that-a-sandbox-is-no-longer-needed
+  terms:
+    en:
+    - Notice that a sandbox is no longer needed
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/observability-pattern
   terms:
     en:
@@ -646,6 +1913,8 @@ entries:
   rules: []
   operations: []
   documents:
+  - tech:contract/reference-architectures-patterns-to-product-engineering-reference-architectures
+  - tech:contract/reference-architectures-patterns-to-reliability-observability-practices-observability-patterns
   - tech:contract/reliability-observability-practices-to-sre-observability-practices-tooling
   related: []
 - key: tech:term/observability-practice
@@ -656,7 +1925,17 @@ entries:
   rules: []
   operations: []
   documents:
+  - tech:contract/reference-architectures-patterns-to-reliability-observability-practices-observability-patterns
   - tech:contract/reliability-observability-practices-to-sre-observability-practices-tooling
+  related: []
+- key: tech:term/observation-method-revision
+  terms:
+    en:
+    - Observation method revision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: tech:term/off-boarding-tools
   terms:
@@ -668,6 +1947,15 @@ entries:
   documents:
   - tech:contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
   related: []
+- key: tech:term/offered-catalog-refresh-step
+  terms:
+    en:
+    - Offered catalog refresh step
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/onboarded-person
   terms:
     en:
@@ -678,6 +1966,56 @@ entries:
   documents: []
   related:
   - tech:journey/new-hire-onboarding-and-assessment
+- key: tech:term/ontology-check-findings
+  terms:
+    en:
+    - Ontology check findings
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/ontology-quality-validation-tooling-to-ci-cd-practices-pipeline-tooling-ontology-checks
+  related: []
+- key: tech:term/ontology-draft
+  terms:
+    en:
+    - Ontology draft
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching
+  related: []
+- key: tech:term/ontology-rule-correction-method
+  terms:
+    en:
+    - Ontology rule correction method
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/ontology-validation-tooling
+  terms:
+    en:
+    - Ontology validation tooling
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling
+  - tech:contract/ontology-quality-validation-tooling-to-ci-cd-practices-pipeline-tooling-ontology-checks
+  related: []
+- key: tech:term/openapi-document
+  terms:
+    en:
+    - OpenAPI document
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/api-documentation-contract-tooling-to-mcp-tool-generation-openapi-yaml-permissions-yaml
+  related: []
 - key: tech:term/origin-team
   terms:
     en:
@@ -696,6 +2034,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/outside-change-to-a-recommended-component
+  terms:
+    en:
+    - Outside change (to a recommended component)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/packaged-innovation
   terms:
     en:
@@ -703,7 +2050,28 @@ entries:
   capabilities: []
   rules: []
   operations: []
+  documents:
+  - tech:contract/packaging-dissemination-to-product-engineering-packaged-reusable-assets
+  - tech:contract/packaging-dissemination-to-reusable-frameworks-components-reusable-components
+  related: []
+- key: tech:term/packaged-pipeline-steps
+  terms:
+    en:
+    - Packaged pipeline steps
+  capabilities: []
+  rules: []
+  operations: []
   documents: []
+  related: []
+- key: tech:term/packaged-reusable-asset
+  terms:
+    en:
+    - Packaged reusable asset
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/packaging-dissemination-to-product-engineering-packaged-reusable-assets
   related: []
 - key: tech:term/pairing-mentor
   terms:
@@ -723,6 +2091,43 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/pattern-catalog
+  terms:
+    en:
+    - Pattern catalog
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/permission-mapping
+  terms:
+    en:
+    - Permission mapping
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/permissions-file
+  terms:
+    en:
+    - Permissions file
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/api-documentation-contract-tooling-to-mcp-tool-generation-openapi-yaml-permissions-yaml
+  related: []
+- key: tech:term/permissions-file-findings
+  terms:
+    en:
+    - Permissions file findings
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/person-in-development
   terms:
     en:
@@ -731,6 +2136,35 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: tech:term/pilot-result
+  terms:
+    en:
+    - Pilot result
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/pipeline-automation
+  terms:
+    en:
+    - Pipeline automation
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/automation-agent-tooling-to-ci-cd-practices-pipeline-tooling-automation
+  related: []
+- key: tech:term/pipeline-ontology-checks
+  terms:
+    en:
+    - Pipeline ontology checks
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/ontology-quality-validation-tooling-to-ci-cd-practices-pipeline-tooling-ontology-checks
   related: []
 - key: tech:term/planned-work
   terms:
@@ -741,6 +2175,66 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/portability-need
+  terms:
+    en:
+    - Portability need
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/portability-pattern
+  terms:
+    en:
+    - Portability pattern
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/technology-portability-migration-methods-to-reference-architectures-patterns-portability-patterns
+  related: []
+- key: tech:term/practice-assessment
+  terms:
+    en:
+    - Practice assessment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/practitioner-observation-method
+  terms:
+    en:
+    - Practitioner observation method
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/practitioner-research-methods-to-domain-agent-methods-interview-observation-agents
+  related: []
+- key: tech:term/practitioner-research-methods
+  terms:
+    en:
+    - Practitioner research methods
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/practitioner-research-methods-to-domain-agent-methods-interview-observation-agents
+  - tech:contract/practitioner-research-methods-to-knowledge-acquisition-practitioner-research-practitioner-research-methods
+  related: []
+- key: tech:term/practitioner-research-safeguards
+  terms:
+    en:
+    - Practitioner research safeguards
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/practitioner-research-methods-to-domain-agent-methods-interview-observation-agents
+  - tech:contract/practitioner-research-methods-to-knowledge-acquisition-practitioner-research-practitioner-research-methods
+  related: []
 - key: tech:term/prepared-evidence
   terms:
     en:
@@ -750,10 +2244,56 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/priority-clash
+  terms:
+    en:
+    - Priority clash
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/process-change-technical-team
+  terms:
+    en:
+    - Process change (Technical Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/process-measure
+  terms:
+    en:
+    - Process measure
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/product-ontology
+  terms:
+    en:
+    - Product ontology
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching
+  related: []
 - key: tech:term/profit-share-technical-team
   terms:
     en:
     - Profit share (Technical Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/progress-finding
+  terms:
+    en:
+    - Progress finding
   capabilities: []
   rules: []
   operations: []
@@ -777,10 +2317,96 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/proposal-marked-as-advice
+  terms:
+    en:
+    - Proposal marked as advice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/proposal-to-retire-a-standard
+  terms:
+    en:
+    - Proposal to retire a standard
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/technical-standards-to-standards-retirement-proposals-and-exception-advice
+  related: []
+- key: tech:term/proposed-adjustment-of-plans
+  terms:
+    en:
+    - Proposed adjustment of plans
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/proposed-ai-agent-requirements
+  terms:
+    en:
+    - Proposed AI agent requirements
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/proposed-alignment
+  terms:
+    en:
+    - Proposed alignment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/proposed-backup-and-recovery-requirements
+  terms:
+    en:
+    - Proposed backup and recovery requirements
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements
+  related: []
 - key: tech:term/proposed-match
   terms:
     en:
     - Proposed match
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/proposed-permission-entry
+  terms:
+    en:
+    - Proposed permission entry
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/proposed-standard
+  terms:
+    en:
+    - Proposed standard
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/technical-standards-to-product-engineering-technical-standards
+  - tech:contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements
+  - tech:contract/technical-standards-to-standards-proposed-and-approved-standards
+  related: []
+- key: tech:term/proven-in-use
+  terms:
+    en:
+    - Proven in use
   capabilities: []
   rules: []
   operations: []
@@ -804,10 +2430,37 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/published-reference-architecture
+  terms:
+    en:
+    - Published reference architecture
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/quality-criteria
+  terms:
+    en:
+    - Quality criteria
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/readiness-finding
   terms:
     en:
     - Readiness finding
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/readiness-judgement-innovation
+  terms:
+    en:
+    - Readiness judgement (innovation)
   capabilities: []
   rules: []
   operations: []
@@ -878,10 +2531,56 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/recommendation-report
+  terms:
+    en:
+    - Recommendation report
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/recommendation-review
+  terms:
+    en:
+    - Recommendation review
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/recommendation-technical-team
   terms:
     en:
     - Recommendation (Technical Team)
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/packaging-dissemination-to-reusable-frameworks-components-reusable-components
+  related: []
+- key: tech:term/record-of-support-technology-transfer
+  terms:
+    en:
+    - Record of support (technology transfer)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/record-of-upkeep
+  terms:
+    en:
+    - Record of upkeep
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/recorded-adopter-of-a-shared-model
+  terms:
+    en:
+    - Recorded adopter (of a shared model)
   capabilities: []
   rules: []
   operations: []
@@ -896,10 +2595,84 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/recovery-demonstration
+  terms:
+    en:
+    - Recovery demonstration
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/reference-architecture
+  terms:
+    en:
+    - Reference architecture
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/reference-architectures-patterns-to-product-engineering-reference-architectures
+  - tech:contract/reference-architectures-patterns-to-reliability-observability-practices-observability-patterns
+  related: []
+- key: tech:term/reference-generator-version
+  terms:
+    en:
+    - Reference generator version
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/reference-inputs
+  terms:
+    en:
+    - Reference inputs
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/referral-of-an-unresolved-issue
   terms:
     en:
     - Referral (of an unresolved issue)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/registry-entry
+  terms:
+    en:
+    - Registry entry
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/release-and-roll-back-practice
+  terms:
+    en:
+    - Release and roll-back practice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/release-and-roll-back-tooling
+  terms:
+    en:
+    - Release and roll-back tooling
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/release-of-a-design-system
+  terms:
+    en:
+    - Release (of a design system)
   capabilities: []
   rules: []
   operations: []
@@ -914,6 +2687,33 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/release-of-pipeline-tooling
+  terms:
+    en:
+    - Release of pipeline tooling
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/release-of-the-consistency-checks
+  terms:
+    en:
+    - Release of the consistency checks
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/release-of-the-documentation-and-permissions-checks
+  terms:
+    en:
+    - Release of the documentation and permissions checks
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/release-of-the-standard-billing-integration
   terms:
     en:
@@ -923,6 +2723,15 @@ entries:
   operations: []
   documents:
   - tech:contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
+  related: []
+- key: tech:term/reliability-practice
+  terms:
+    en:
+    - Reliability practice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: tech:term/remaining-development-needs
   terms:
@@ -951,6 +2760,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/research-method-domain-agents
+  terms:
+    en:
+    - Research method (domain agents)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/research-method-pilot
+  terms:
+    en:
+    - Research method pilot
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/research-partner
   terms:
     en:
@@ -968,6 +2795,17 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: tech:term/research-records
+  terms:
+    en:
+    - Research records
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/practitioner-research-methods-to-domain-agent-methods-interview-observation-agents
+  - tech:contract/practitioner-research-methods-to-knowledge-acquisition-practitioner-research-practitioner-research-methods
   related: []
 - key: tech:term/reselection
   terms:
@@ -1000,6 +2838,25 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/retired-sandbox
+  terms:
+    en:
+    - Retired sandbox
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/reusable-component
+  terms:
+    en:
+    - Reusable component
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/packaging-dissemination-to-reusable-frameworks-components-reusable-components
+  related: []
 - key: tech:term/review-conversation
   terms:
     en:
@@ -1009,10 +2866,57 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/review-date
+  terms:
+    en:
+    - Review date
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/revision-of-the-api-documentation-standards
+  terms:
+    en:
+    - Revision of the API documentation standards
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/revision-of-the-skills-framework
   terms:
     en:
     - Revision of the skills framework
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/rule-correctness-review-method
+  terms:
+    en:
+    - Rule correctness review method
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-method-for-checking-that-a-rule-is-right
+  related: []
+- key: tech:term/rule-proposal
+  terms:
+    en:
+    - Rule proposal
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods
+  related: []
+- key: tech:term/rule-proposal-method
+  terms:
+    en:
+    - Rule-proposal method
   capabilities: []
   rules: []
   operations: []
@@ -1036,6 +2940,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/scouting-scope
+  terms:
+    en:
+    - Scouting scope
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/selected-member
   terms:
     en:
@@ -1045,10 +2958,46 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/service-performance-review-finding
+  terms:
+    en:
+    - Service performance review finding
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/shared-component
   terms:
     en:
     - Shared component
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/shared-correction-case
+  terms:
+    en:
+    - Shared correction case
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/shared-model-adoption-help
+  terms:
+    en:
+    - Shared model adoption help
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/shared-model-fault-warning
+  terms:
+    en:
+    - Shared model fault warning
   capabilities: []
   rules: []
   operations: []
@@ -1071,6 +3020,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: tech:term/shared-semantic-model
+  terms:
+    en:
+    - Shared semantic model
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry
   related: []
 - key: tech:term/shared-vendor
   terms:
@@ -1110,10 +3069,38 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/specification-change-record
+  terms:
+    en:
+    - Specification change record
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/specification-contract-templates
+  terms:
+    en:
+    - Specification & contract templates
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/specification-contract-methods-to-catalog-stewardship-change-control-specification-contract-templates
+  related: []
 - key: tech:term/staffing-need
   terms:
     en:
     - Staffing need
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/stale-entry
+  terms:
+    en:
+    - Stale entry
   capabilities: []
   rules: []
   operations: []
@@ -1129,6 +3116,26 @@ entries:
   documents:
   - tech:contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
   related: []
+- key: tech:term/standards-check-definition
+  terms:
+    en:
+    - Standards check definition
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/technical-standards-to-ci-cd-practices-pipeline-tooling-standards-checks
+  related: []
+- key: tech:term/standards-guidance
+  terms:
+    en:
+    - Standards guidance
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/technical-standards-to-product-engineering-technical-standards
+  related: []
 - key: tech:term/standing-aside
   terms:
     en:
@@ -1138,10 +3145,64 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/stated-tooling-need
+  terms:
+    en:
+    - Stated tooling need
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/steps-already-taken
   terms:
     en:
     - Steps already taken
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/story-to-capability-decomposition-method
+  terms:
+    en:
+    - Story-to-capability decomposition method
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/summary-of-the-validation-evidence
+  terms:
+    en:
+    - Summary of the validation evidence
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/suspected-fault-in-agent-tooling
+  terms:
+    en:
+    - Suspected fault (in agent tooling)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/suspected-generator-fault
+  terms:
+    en:
+    - Suspected generator fault
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/team-decision-record-technical-team
+  terms:
+    en:
+    - Team decision record (Technical Team)
   capabilities: []
   rules: []
   operations: []
@@ -1204,6 +3265,15 @@ entries:
   documents:
   - tech:contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk
   related: []
+- key: tech:term/technical-service-offering-description
+  terms:
+    en:
+    - Technical service offering description
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/technical-skills-framework
   terms:
     en:
@@ -1212,6 +3282,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: tech:term/technology-transfer
+  terms:
+    en:
+    - Technology transfer
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/technology-portability-migration-methods-to-product-engineering-technology-transfer-support
   related: []
 - key: tech:term/tmlu-negotiation
   terms:
@@ -1248,12 +3328,87 @@ entries:
   rules: []
   operations: []
   documents:
+  - tech:contract/automation-agent-tooling-to-ci-cd-practices-pipeline-tooling-automation
   - tech:contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
+  related: []
+- key: tech:term/training-arrangement
+  terms:
+    en:
+    - Training arrangement
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/training-provider
+  terms:
+    en:
+    - Training provider
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/transfer-guidance
+  terms:
+    en:
+    - Transfer guidance
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/technology-portability-migration-methods-to-product-engineering-technology-transfer-support
   related: []
 - key: tech:term/transfer-hand-over
   terms:
     en:
     - Transfer hand-over
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/transfer-record
+  terms:
+    en:
+    - Transfer record
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/technology-portability-migration-methods-to-reference-architectures-patterns-portability-patterns
+  related: []
+- key: tech:term/trial-results
+  terms:
+    en:
+    - Trial results
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/trial-transfer
+  terms:
+    en:
+    - Trial transfer
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/trial-transfer-result
+  terms:
+    en:
+    - Trial transfer result
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/uncovered-skill
+  terms:
+    en:
+    - Uncovered skill
   capabilities: []
   rules: []
   operations: []
@@ -1278,6 +3433,51 @@ entries:
   documents:
   - pt:contract/consensus-decisions-escalation-to-governance-escalations
   related: []
+- key: tech:term/upgrade-help
+  terms:
+    en:
+    - Upgrade help
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/usage-signals
+  terms:
+    en:
+    - Usage signals
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/validated-innovation
+  terms:
+    en:
+    - Validated innovation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/validation-result
+  terms:
+    en:
+    - Validation result
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/variance-of-the-technical-team-s-spending
+  terms:
+    en:
+    - Variance (of the Technical Team's spending)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/vendor-and-licence-assessment
   terms:
     en:
@@ -1291,6 +3491,42 @@ entries:
   terms:
     en:
     - Version (of a release)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/version-of-the-monitoring-tooling
+  terms:
+    en:
+    - Version of the monitoring tooling
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/watch-list
+  terms:
+    en:
+    - Watch list
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/withdrawal-of-a-release
+  terms:
+    en:
+    - Withdrawal (of a release)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/work-dependency
+  terms:
+    en:
+    - Work dependency
   capabilities: []
   rules: []
   operations: []

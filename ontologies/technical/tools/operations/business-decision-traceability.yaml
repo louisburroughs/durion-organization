@@ -1,0 +1,147 @@
+# Tool design for the capability "Business decision traceability" (Technical Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/business-decision-traceability, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/architecture-decision-recording, stage 3, and the capability contract only.
+# Kept visible: the mode is ai-autonomous (secondary: deterministic), so links are made unattended,
+# checked in code, and a sample is reviewed by the Reference architect AFTER the effect; the review
+# must not be built as a step a link waits on. No operation changes, approves or rejects a decision.
+
+id: "tech:tools/operations/business-decision-traceability"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/business-decision-traceability"
+contract: "tech:catalog/contract/business-decision-traceability"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: ontology quality tooling Durion builds."
+
+operations:
+  - id: "tech:operation/business-decision-traceability/record-decision-link"
+    purpose: "Link a recorded architecture decision to the recorded business decision it implements."
+    kind: command
+    when_to_use: >-
+      Use it once an architecture decision is in an architecture decision record held in Architecture
+      decision practice (ADRs) and the business decision it implements can be found. An AI agent may make
+      the link with no person present; the Reference architect reviews a sample afterwards.
+    when_not_to_use: >-
+      Never for a decision that is not recorded, for a business decision that cannot be found, or for a
+      Product Team's records. A link changes, approves or rejects neither decision and binds no team.
+    inputs:
+      - fact: "A recorded architecture decision"
+        from: "tech:subdomain/architecture-decision-practice-adrs"
+        personal_data: false
+        required: always
+        note: "The Technical Team's own records. A Product Team's records: contract open question 1."
+      - fact: "The recorded business decision"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Contract open question 2: what counts as the record of a business decision is not defined."
+    outputs:
+      - fact: "Decision link"
+        to: "tech:subdomain/architecture-decision-practice-adrs"
+        personal_data: false
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 4, 5]
+    errors:
+      - "tech.not-found.architecture-decision-record-not-found"
+      - "tech.not-found.business-decision-not-found"
+      - "tech.declined.decision-link-changes-no-decision"
+      - "tech.undecided.product-team-decision-records-route"
+      - "tech.undecided.business-decision-record-not-defined"
+      - "tech.undecided.adr-without-business-decision"
+    permission: "tech:permission/business-decision-traceability/record-decision-link"
+    callers:
+      roles:
+        - "tech:role/reference-architect"
+        - "tech:role/specification-practice-coach"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/reference-architect"
+      moment: after_effect
+      what_is_approved: "That a sample of the links made since the last review resolves to the business decision each architecture decision implements; never either decision."
+    open: true
+    open_note: "Contract open questions 1 to 4: Product Teams' records, what counts as a business decision record, an architecture decision with no business decision, the sample size and what follows a wrong link."
+
+  - id: "tech:operation/business-decision-traceability/check-decision-links"
+    purpose: "Check which architecture decision records carry a link that resolves, and report those that are not linked."
+    kind: query
+    when_to_use: >-
+      Use it after links are made, and for the Reference architect's sampled review. It is the link check
+      in code that the mode names; it may run with no person present.
+    when_not_to_use: >-
+      It changes nothing: it makes, withdraws or corrects no link and changes no decision.
+    inputs:
+      - fact: "Decision link"
+        from: "tech:subdomain/architecture-decision-practice-adrs"
+        personal_data: false
+        required: always
+      - fact: "A recorded architecture decision"
+        from: "tech:subdomain/architecture-decision-practice-adrs"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Not-linked report"
+        to: "tech:role/reference-architect"
+        personal_data: false
+    preconditions: [5]
+    guarantees: [3, 4]
+    errors:
+      - "tech.undecided.decision-link-found-wrong-at-review"
+    permission: "tech:permission/business-decision-traceability/check-decision-links"
+    callers:
+      roles:
+        - "tech:role/reference-architect"
+        - "tech:role/specification-practice-coach"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 4: the sample size and what follows a review that finds a link wrong."
+
+  - id: "tech:operation/business-decision-traceability/read-decision-link"
+    purpose: "Read the link of one architecture decision record and the business decision it resolves to."
+    kind: query
+    when_to_use: >-
+      Use it to follow an architecture decision to the business decision it implements, or the other way,
+      during the review or when weighing a decision as input to standards.
+    when_not_to_use: >-
+      It changes nothing and never returns a link as approval of either decision.
+    inputs:
+      - fact: "Decision link"
+        from: "tech:subdomain/architecture-decision-practice-adrs"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Decision link"
+        to: "tech:role/reference-architect"
+        personal_data: false
+    preconditions: [5]
+    guarantees: [1, 2]
+    errors:
+      - "tech.not-found.decision-link-not-found"
+    permission: "tech:permission/business-decision-traceability/read-decision-link"
+    callers:
+      roles:
+        - "tech:role/reference-architect"
+        - "tech:role/specification-practice-coach"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event: no context-map row carries decision records or links across a domain boundary; Technical standards reads links inside the domain's shared kernel."
+  - "No operation reads a Product Team's architecture decision records: no row carries them into the Technical Team (contract open question 1)."
+  - "No operation withdraws or corrects a link the review finds wrong (contract open question 4)."
+  - "No review of the personal-data flags by Data Management & Security has been done."

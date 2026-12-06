@@ -1,0 +1,238 @@
+# Tool design for the capability "Emergency communications coordination". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/emergency-communications-coordination, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+# Mode ai-assisted: an AI agent may draft and track messages in a session a person drives;
+# no command runs unattended, and no AI agent approves or withholds a message.
+
+id: "mgmt:tools/operations/emergency-communications-coordination"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/emergency-communications-coordination"
+contract: "mgmt:catalog/contract/emergency-communications-coordination"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+
+operations:
+  - id: "mgmt:operation/emergency-communications-coordination/propose-emergency-messages"
+    purpose: "Draft, with AI help, the messages each outside audience needs during a declared emergency, from the facts and any prepared breach notice."
+    kind: command
+    when_to_use: >-
+      Use it once Enterprise risk has declared an emergency and the facts, or a breach notice prepared
+      after the Privacy officer's decision, are to become messages for the audiences that need them.
+    when_not_to_use: >-
+      A draft is never a release. Do not use it outside a declared emergency, to decide whether a
+      breach must be notified, or to draft a Product Team's own customer messages.
+    inputs:
+      - fact: "That an emergency is declared"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+      - fact: "The facts of the emergency"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+        note: "Also from bss:subdomain/security-operations-incident-response in the graph; no row carries them (contract open question 3)."
+      - fact: "A prepared breach notice"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: conditional
+        note: "When a breach is part of the emergency. Open: no row carries it."
+      - fact: "The Privacy officer's decision to notify"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: conditional
+        note: "Before a breach notice is drafted for approval."
+    outputs:
+      - fact: "The drafted messages per audience"
+        to: "mgmt:role/brand-communications-steward"
+        personal_data: false
+    preconditions: [1, 4]
+    guarantees: [3, 6]
+    errors:
+      - "mgmt.not-ready.emergency-not-declared"
+      - "bss.undecided.breach-notice-approval-and-delivery"
+      - "bss.not-ready.notification-decision-not-recorded"
+      - "mgmt.not-permitted.notification-duty-decided-in-communications"
+      - "mgmt.undecided.emergency-message-inputs-link-not-agreed"
+    permission: "mgmt:permission/emergency-communications-coordination/propose-emergency-messages"
+    callers:
+      roles:
+        - "mgmt:role/brand-communications-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No row brings the facts or the prepared notices into Brand & corporate communications (contract open question 3)."
+
+  - id: "mgmt:operation/emergency-communications-coordination/approve-emergency-message"
+    purpose: "Record a role holder's approval of one emergency message for one audience, once it has passed the disclosure gate."
+    kind: command
+    when_to_use: >-
+      Use it when the holder of the approving role has approved a drafted message and the message
+      has passed the disclosure gate.
+    when_not_to_use: >-
+      Never called by an AI agent. Do not use it for a message the gate has not cleared, for a breach
+      notice the Privacy officer has not decided to send, or outside a declared emergency.
+    inputs:
+      - fact: "The drafted messages per audience"
+        from: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+        required: always
+      - fact: "That the message has passed the disclosure gate"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+        note: "With the Governance half, the check against the disclosure policy. Open: how the halves combine; no row to Compliance."
+      - fact: "The approval, or the decision to withhold"
+        from: "mgmt:role/brand-communications-steward"
+        personal_data: false
+        required: always
+        note: "Open: whether the Brand and communications steward or the Chief executive officer approves (contract open question 2)."
+    outputs:
+      - fact: "The approved outside message"
+        to: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 3, 6]
+    errors:
+      - "mgmt.not-ready.emergency-not-declared"
+      - "mgmt.not-ready.communication-not-cleared-at-disclosure-gate"
+      - "mgmt.undecided.communication-approver-by-kind"
+      - "bss.not-ready.notification-decision-not-recorded"
+      - "mgmt.undecided.authority-notice-in-emergency"
+    permission: "mgmt:permission/emergency-communications-coordination/approve-emergency-message"
+    callers:
+      roles:
+        - "mgmt:role/brand-communications-steward"
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who approves which message, and whether a notice to an authority is approved here, are open (contract open questions 1 and 2)."
+
+  - id: "mgmt:operation/emergency-communications-coordination/decline-emergency-message"
+    purpose: "Record that a role holder withholds an emergency message, with the reasons."
+    kind: command
+    when_to_use: >-
+      Use it when the approving role holder decides a drafted message is not to be released.
+    when_not_to_use: >-
+      Never called by an AI agent. Withholding a message does not change the decision to notify a breach.
+    inputs:
+      - fact: "The approval, or the decision to withhold"
+        from: "mgmt:role/brand-communications-steward"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The withholding with reasons"
+        to: open
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "mgmt.declined.communication-withheld"
+      - "mgmt.undecided.communication-approver-by-kind"
+    permission: "mgmt:permission/emergency-communications-coordination/decline-emergency-message"
+    callers:
+      roles:
+        - "mgmt:role/brand-communications-steward"
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who is told of a withholding (the role or subdomain that brought the message) is not recorded on any row."
+
+  - id: "mgmt:operation/emergency-communications-coordination/publish-emergency-message"
+    purpose: "Release an approved emergency message to its outside audience, or pass it to the Product Team that delivers it to its own customers, and record what was said."
+    kind: command
+    when_to_use: >-
+      Use it once a message is approved and cleared, to send it on and keep the record for the review
+      of the emergency.
+    when_not_to_use: >-
+      Never use it for a message that is not approved or not cleared, and never to deliver to a Product
+      Team's customers in the team's place. It conducts no dealing with a regulator.
+    inputs:
+      - fact: "The approved outside message"
+        from: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved outside message"
+        to: "pt:subdomain/customer-support"
+        personal_data: false
+      - fact: "The approved breach notice"
+        to: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+      - fact: "The record of what was said"
+        to: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [2, 3, 4, 7]
+    errors:
+      - "mgmt.not-ready.communication-not-approved"
+      - "mgmt.not-ready.communication-not-cleared-at-disclosure-gate"
+      - "mgmt.not-permitted.emergency-delivery-in-team-place"
+      - "mgmt.undecided.authority-notice-in-emergency"
+      - "mgmt.undecided.emergency-message-adaptation"
+      - "mgmt.undecided.communication-correction-or-withdrawal"
+    permission: "mgmt:permission/emergency-communications-coordination/publish-emergency-message"
+    callers:
+      roles:
+        - "mgmt:role/brand-communications-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which other outside audiences and channels, and the hand-back of an approved breach notice to Privacy & data protection, have no row (contract open question 3)."
+
+  - id: "mgmt:operation/emergency-communications-coordination/read-emergency-message-record"
+    purpose: "Read which messages were approved and sent to which audience during a declared emergency."
+    kind: query
+    when_to_use: >-
+      Use it to follow what has been said while the emergency runs, and for the review once it is closed.
+    when_not_to_use: >-
+      Do not read the absence of a record as a finding that nothing was said by a team to its own
+      customers. It changes nothing.
+    inputs:
+      - fact: "That an emergency is declared"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The record of what was said"
+        to: open
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "mgmt.not-found.emergency-message-record-not-found"
+    permission: "mgmt:permission/emergency-communications-coordination/read-emergency-message-record"
+    callers:
+      roles:
+        - "mgmt:role/brand-communications-steward"
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/continuity-and-emergency-coordinator"
+        - "mgmt:role/compliance-officer"
+        - "bss:role/privacy-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the record holds, who reads it and how long it is kept are open (entry, open question 8)."
+
+events:
+  - id: "mgmt:event/emergency-communications-coordination/emergency-message-approved"
+    direction: emits
+    fact: "The approved outside message"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/brand-corporate-communications-to-customer-support-emergency-messages"
+    counterpart: "pt:subdomain/customer-support"
+    operation: "mgmt:operation/emergency-communications-coordination/publish-emergency-message"
+
+open_questions:
+  - "Corporate communications already emits the same fact on the same cross-domain contract (mgmt:event/corporate-communications/emergency-message-approved); which capability carries emergency messages is open (contract open question 4)."
+  - "No event carries an approved breach notice back to Privacy & data protection, or messages to and from Compliance's check: no context-map row."
+  - "No operation receives the declaration as an event: the row from Enterprise risk is owned on that side and has no contract yet."

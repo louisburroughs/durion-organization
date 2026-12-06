@@ -13,7 +13,8 @@ contract: "mgmt:catalog/contract/corporate-continuity-planning"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: not_decided
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an enterprise risk register application."
 
 operations:
   - id: "mgmt:operation/corporate-continuity-planning/propose-continuity-plan"

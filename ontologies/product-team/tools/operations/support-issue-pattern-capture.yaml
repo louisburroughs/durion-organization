@@ -1,0 +1,146 @@
+# Tool design for the capability "Support issue pattern capture". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/support-issue-pattern-capture, to the
+# template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: patterns are recorded unattended and reviewed afterwards; a
+# pattern is evidence, never a need, a decision or a rule; nothing crosses to
+# Catalog stewardship & change control while no context-map row carries it.
+
+id: "pt:tools/operations/support-issue-pattern-capture"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/support-issue-pattern-capture"
+contract: "pt:catalog/contract/support-issue-pattern-capture"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer support desk."
+
+operations:
+  - id: "pt:operation/support-issue-pattern-capture/record-pattern"
+    purpose: "Record a question or complaint that recurs across customer support requests as a support issue pattern, marking a question support could not answer from the approved catalog."
+    kind: command
+    when_to_use: >-
+      Use it when the same question or complaint recurs across customer support requests held in Customer support, including before a release.
+    when_not_to_use: >-
+      Do not use it to pass on a single request; that is Support request handling.
+      It answers no customer, changes no catalog entry, states no need and decides nothing on the roadmap.
+      It records nothing in an assumed form and adds nothing that names a person while those rules are open.
+    inputs:
+      - fact: "Customer support requests and their recorded resolutions"
+        from: "pt:subdomain/customer-support"
+        personal_data: true
+        required: always
+        note: "A recorded resolution may name the customer contact."
+      - fact: "Whether a request was answered from the approved catalog"
+        from: "pt:subdomain/customer-support"
+        personal_data: false
+        required: conditional
+        note: "When a question was asked."
+      - fact: "The form of recorded patterns"
+        from: "pt:role/customer-insight-steward"
+        personal_data: false
+        required: open
+        note: "No form is recorded (contract open question 4)."
+    outputs:
+      - fact: "Support issue patterns"
+        to: "pt:subdomain/customer-feedback-discovery"
+        personal_data: true
+      - fact: "Recurring questions not answered from the approved catalog"
+        to: "pt:subdomain/customer-feedback-discovery"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "pt.undecided.pattern-form-not-agreed"
+      - "pt.undecided.customer-feedback-personal-data"
+    permission: "pt:permission/support-issue-pattern-capture/record-pattern"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/customer-insight-steward"
+      moment: after_effect
+      what_is_approved: "The recorded patterns, reviewed afterwards in Customer feedback & discovery; which role reviews is open."
+    open: true
+    open_note: "The form of patterns, whether they may name a person, what counts as recurring and the reviewing role are open (contract open questions 2 to 5)."
+
+  - id: "pt:operation/support-issue-pattern-capture/list-patterns"
+    purpose: "List the recorded support issue patterns, by question, complaint or period."
+    kind: query
+    when_to_use: >-
+      Use it to gather recurring questions and complaints for feedback analysis, help content, training or a review of an improvement.
+    when_not_to_use: >-
+      It changes nothing.
+      What it returns is evidence, not a stated need, a decision on the roadmap or a rule of the product.
+    inputs:
+      - fact: "Support issue patterns"
+        from: "pt:subdomain/customer-support"
+        personal_data: true
+        required: always
+        note: "Which question, complaint or period is asked about."
+    outputs:
+      - fact: "Support issue patterns"
+        to: "pt:role/customer-insight-steward"
+        personal_data: true
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "pt.not-found.support-issue-pattern-not-found"
+      - "pt.declined.feedback-is-not-a-stated-need"
+      - "pt.declined.analysis-findings-are-not-a-decision"
+    permission: "pt:permission/support-issue-pattern-capture/list-patterns"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+        - "pt:role/customer-insight-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a pattern may name a person is open (contract open question 2)."
+
+  - id: "pt:operation/support-issue-pattern-capture/list-unanswered-questions"
+    purpose: "List the recurring questions support could not answer from the approved catalog, for competency testing before a release."
+    kind: query
+    when_to_use: >-
+      Use it in stage 5 of the pre-release check to find recurring customer questions the approved catalog did not answer.
+    when_not_to_use: >-
+      It does not make a question a competency question; approving one sits in Bundle indexing and competency testing.
+      Nothing passes to Catalog stewardship & change control while no context-map row carries it.
+    inputs:
+      - fact: "Recurring questions not answered from the approved catalog"
+        from: "pt:subdomain/customer-support"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "Recurring questions not answered from the approved catalog"
+        to: "open"
+    preconditions: [2]
+    guarantees: [3, 4]
+    errors:
+      - "pt.not-found.support-issue-pattern-not-found"
+      - "pt.undecided.support-patterns-to-catalog-handover-not-agreed"
+      - "pt.undecided.customer-details-in-competency-questions"
+    permission: "pt:permission/support-issue-pattern-capture/list-unanswered-questions"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+        - "pt:role/catalog-steward"
+        - "pt:role/domain-modeler"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row runs from Customer support to Catalog stewardship & change control, and whether a question may carry a customer's details is open (contract open questions 1 and 2)."
+
+open_questions:
+  - "The mode's rule puts a review after the effect on recording; the graph's mode reason names no reviewing role, so the Customer insight steward is a Proposed reviewer."
+  - "The Catalog steward and Domain modeler read unanswered questions on the journey's evidence (stage 5); no context-map row carries them and the graph gives those roles no edge to this capability."
+  - "The personal-data flags are set to true because recorded resolutions may name a customer contact; not reviewed by Data Management & Security."

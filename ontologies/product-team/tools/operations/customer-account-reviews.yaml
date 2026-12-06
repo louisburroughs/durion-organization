@@ -1,0 +1,205 @@
+# Tool design for the capability "Customer account reviews". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/customer-account-reviews, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: AI prepares the evidence and records the outcome, but the
+# review or diagnosis is a conversation the Customer success partner holds
+# with the customer. A review decides nothing that sits in another capability.
+
+id: "pt:tools/operations/customer-account-reviews"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/customer-account-reviews"
+contract: "pt:catalog/contract/customer-account-reviews"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer sales and contract application."
+
+operations:
+  - id: "pt:operation/customer-account-reviews/check-review-evidence"
+    purpose: "Gather the account's health, usage evidence, any at-risk flag and support history, to prepare a review or a diagnosis."
+    kind: query
+    when_to_use: >-
+      Use it before a review falls due or before diagnosing an account flagged at risk, to prepare the evidence the Customer success partner takes into the conversation.
+    when_not_to_use: >-
+      It changes nothing and records no outcome; prepared evidence is never a review's outcome or a risk's cause.
+    inputs:
+      - fact: "The account"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: always
+      - fact: "Account health and usage evidence"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: always
+        note: "Usage and customer analysis come from Business analytics on no context-map row (contract open question 4)."
+      - fact: "The at-risk flag"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: conditional
+        note: "For a diagnosis."
+      - fact: "The account's support history"
+        from: "pt:subdomain/customer-support"
+        personal_data: true
+        required: conditional
+        note: "For a diagnosis, when there is any."
+      - fact: "What a contract obliges"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: conditional
+        note: "When the review touches the terms; no context-map row (contract open question 4)."
+    outputs:
+      - fact: "Account health and usage evidence"
+        to: "pt:role/customer-success-partner"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1]
+    errors:
+      - "pt.not-ready.account-not-with-customer-success"
+      - "pt.not-found.customer-contract-not-in-register"
+      - "pt.undecided.account-review-frequency"
+      - "pt.undecided.account-review-handover-not-agreed"
+      - "pt.undecided.customer-data-use-in-analysis"
+    permission: "pt:permission/customer-account-reviews/check-review-evidence"
+    callers:
+      roles:
+        - "pt:role/customer-success-partner"
+        - "pt:role/business-analyst"
+        - "pt:role/support-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "When a review falls due, which data may be used, and how evidence arrives from Business analytics and the register are open (contract open questions 1, 4 and 5)."
+
+  - id: "pt:operation/customer-account-reviews/record-review-outcome"
+    purpose: "Record the outcome of a review held with the customer and the follow-up actions agreed, and pass its signals to Customer feedback & discovery."
+    kind: command
+    when_to_use: >-
+      Use it after the Customer success partner has held a review with the customer.
+      Signals it records reach Customer feedback & discovery; an expansion opportunity or a renewal matter it shows is passed to the capability where that decision sits.
+    when_not_to_use: >-
+      Never use it to record an outcome from prepared evidence alone, and never with no person present.
+      It agrees no terms, renews or expands nothing, grants no credit or refund and changes no subscription.
+    inputs:
+      - fact: "What the customer says"
+        from: "external party: customers"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The review outcome"
+        to: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+      - fact: "The follow-up actions"
+        to: "pt:role/customer-success-partner"
+        personal_data: true
+      - fact: "Review signals"
+        to: "pt:subdomain/customer-feedback-discovery"
+        personal_data: true
+    preconditions: [1, 2, 4]
+    guarantees: [1, 2, 4, 5]
+    errors:
+      - "pt.not-ready.account-not-with-customer-success"
+      - "pt.not-ready.account-review-not-held"
+      - "pt.not-permitted.account-review-outcome-without-conversation"
+      - "pt.not-permitted.account-review-agrees-no-terms"
+      - "pt.declined.customer-declined-account-review"
+      - "pt.undecided.customer-feedback-personal-data"
+    permission: "pt:permission/customer-account-reviews/record-review-outcome"
+    callers:
+      roles:
+        - "pt:role/customer-success-partner"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What follows when a customer declines a review, and whether signals may name a person, are open (contract open questions 3 and 5)."
+
+  - id: "pt:operation/customer-account-reviews/record-diagnosed-cause"
+    purpose: "Record the cause of an at-risk account as diagnosed with the customer, for the recovery actions and as a customer signal."
+    kind: command
+    when_to_use: >-
+      Use it after the Customer success partner, with the Support specialist, has diagnosed with the customer why a flagged account is at risk.
+      The cause is passed to Customer feedback & discovery as a customer signal.
+    when_not_to_use: >-
+      Never record the at-risk flag as the cause, and never with no person present.
+      It agrees no recovery plan: where recovery actions are agreed is open.
+    inputs:
+      - fact: "The at-risk flag"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: always
+      - fact: "What the customer says"
+        from: "external party: customers"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The diagnosed cause"
+        to: "pt:role/customer-success-partner"
+        personal_data: true
+      - fact: "Review signals"
+        to: "pt:subdomain/customer-feedback-discovery"
+        personal_data: true
+    preconditions: [1, 3]
+    guarantees: [3, 4, 5]
+    errors:
+      - "pt.not-ready.account-not-with-customer-success"
+      - "pt.not-ready.account-review-not-held"
+      - "pt.declined.account-health-flag-is-not-a-decision"
+      - "pt.declined.customer-declined-account-review"
+      - "pt.undecided.at-risk-recovery-plan"
+      - "pt.undecided.customer-feedback-personal-data"
+    permission: "pt:permission/customer-account-reviews/record-diagnosed-cause"
+    callers:
+      roles:
+        - "pt:role/customer-success-partner"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether recovery actions are agreed here, and what follows when a customer declines the diagnosis, are open (contract open questions 2 and 3)."
+
+  - id: "pt:operation/customer-account-reviews/read-account-review"
+    purpose: "Read a review's outcome and follow-up actions, or a diagnosed cause, for an account."
+    kind: query
+    when_to_use: >-
+      Use it to follow up agreed actions, to prepare a renewal, an expansion or recovery actions, or to check the result of a recovery.
+    when_not_to_use: >-
+      It changes nothing; what it returns is not agreed terms and not a decision on the account.
+    inputs:
+      - fact: "The account"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: always
+        note: "Which account's reviews are asked about."
+    outputs:
+      - fact: "The review outcome"
+        to: "pt:role/customer-success-partner"
+        personal_data: true
+      - fact: "The diagnosed cause"
+        to: "pt:role/customer-insight-steward"
+        personal_data: true
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "pt.not-found.account-review-not-found"
+    permission: "pt:permission/customer-account-reviews/read-account-review"
+    callers:
+      roles:
+        - "pt:role/customer-success-partner"
+        - "pt:role/customer-insight-steward"
+        - "pt:role/support-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: the signals stay inside the Customer Experience domain, and evidence from Business analytics and the register comes on no context-map row."
+  - "The Support specialist works on the diagnosis on the journey's evidence (Recovering an at-risk account, stage 2); the graph gives that role no edge to this capability."
+  - "The personal-data flags assume a review may name a customer contact; not reviewed by Data Management & Security."

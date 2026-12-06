@@ -1,0 +1,226 @@
+# Tool design for the capability "Team decision record keeping" (Technical Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/team-decision-record-keeping, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/research-agenda-cycle, stage 4, and the capability contract only.
+# Kept visible: the mode is ai-autonomous, so commands may run unattended and the
+# Consensus facilitator reviews AFTER the effect; the review must not be built as a step
+# an entry waits on. Whether an entry stands before review is open (contract open question 1).
+# No operation decides anything, records a vote or a member's position, or sets a
+# retention period or a legal hold.
+
+id: "tech:tools/operations/team-decision-record-keeping"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/team-decision-record-keeping"
+contract: "tech:catalog/contract/team-decision-record-keeping"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+
+operations:
+  - id: "tech:operation/team-decision-record-keeping/record-team-decision"
+    purpose: "Record a decision the Technical Team reached by consensus in the team's decision record."
+    kind: command
+    when_to_use: >-
+      Use it when the Technical Team has reached consensus on a matter, for example its agreement of the
+      research agenda, so that members can find and revisit the decision. An AI agent may record it with
+      no person present; the Consensus facilitator reviews the entry afterwards.
+    when_not_to_use: >-
+      Never for a matter without consensus, an escalation's outcome or a binding emergency decision. It
+      does not change or replace a recorded decision, and it records no vote or member's position.
+    inputs:
+      - fact: "What the Technical Team decided by consensus, and on which matter"
+        from: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "Personal data depends on the decision; none for a research agenda. From Consensus decision-making."
+    outputs:
+      - fact: "A decision of the team, on which matter, as recorded"
+        to: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3, 7]
+    errors:
+      - "tech.not-ready.no-consensus-decision-to-record"
+      - "tech.undecided.non-team-outcome-in-decision-record"
+      - "tech.undecided.decision-revisiting"
+    permission: "tech:permission/team-decision-record-keeping/record-team-decision"
+    callers:
+      roles:
+        - "tech:role/consensus-facilitator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/consensus-facilitator"
+      moment: after_effect
+      what_is_approved: "That each entry recorded since the last review states a decision the team reached by consensus; never the content of the decision."
+    open: true
+    open_note: "Whether an entry stands before review, what the review does with a wrong entry, and whether an entry carries a status are open (contract open questions 1, 2 and 4)."
+
+  - id: "tech:operation/team-decision-record-keeping/list-team-decisions"
+    purpose: "List the decisions in the team's decision record, with those recorded since the last review."
+    kind: query
+    when_to_use: >-
+      Use it for the Consensus facilitator's review afterwards, for a member looking for a decision, or to
+      identify the records a legal hold or the retention schedule affects.
+    when_not_to_use: >-
+      It changes nothing and decides nothing. Who may read the record is not decided.
+    inputs:
+      - fact: "A decision of the team, on which matter, as recorded"
+        from: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "A decision of the team, on which matter, as recorded"
+        to: "tech:role/consensus-facilitator"
+        personal_data: false
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "tech.undecided.decision-record-access"
+    permission: "tech:permission/team-decision-record-keeping/list-team-decisions"
+    callers:
+      roles:
+        - "tech:role/consensus-facilitator"
+        - "tech:role/tmlu-steward"
+        - "tech:role/work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who in the team and outside it may read the record is open (contract open question 7); the graph has no role id for a team member as such."
+
+  - id: "tech:operation/team-decision-record-keeping/read-team-decision"
+    purpose: "Read one decision in the team's decision record."
+    kind: query
+    when_to_use: >-
+      Use it when a member needs to find or revisit a decision of the team, for example before planning the
+      work of the agreed research agenda.
+    when_not_to_use: >-
+      It changes nothing. It is not the agreed research agenda itself, which is held in Technology research
+      & experiments.
+    inputs:
+      - fact: "A decision of the team, on which matter, as recorded"
+        from: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "A decision of the team, on which matter, as recorded"
+        to: "tech:role/consensus-facilitator"
+        personal_data: false
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "tech.not-found.team-decision-not-recorded"
+      - "tech.undecided.decision-record-access"
+    permission: "tech:permission/team-decision-record-keeping/read-team-decision"
+    callers:
+      roles:
+        - "tech:role/consensus-facilitator"
+        - "tech:role/work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who may read the record is open (contract open question 7)."
+
+  - id: "tech:operation/team-decision-record-keeping/record-legal-hold"
+    purpose: "Record that a legal hold is applied to, or lifted from, the team's decision record."
+    kind: command
+    when_to_use: >-
+      Use it when Records management & retention tells the team that a legal hold covers its decision
+      record, or that the hold is lifted, so that disposal is suspended or returns to the retention schedule.
+    when_not_to_use: >-
+      The team sets no hold of its own and lifts none by itself. It produces no record for whoever asked
+      for the hold.
+    inputs:
+      - fact: "That a hold covers the decision record, or no longer does"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+        note: "No context-map row carries it to the Technical Team (contract open question 5). Whether a hold names whose records it covers is open."
+    outputs:
+      - fact: "That a legal hold is applied or lifted on the decision record"
+        to: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: []
+    guarantees: [4, 6]
+    errors:
+      - "tech.not-found.team-decision-not-recorded"
+    permission: "tech:permission/team-decision-record-keeping/record-legal-hold"
+    callers:
+      roles:
+        - "tech:role/consensus-facilitator"
+        - "tech:role/tmlu-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/consensus-facilitator"
+      moment: after_effect
+      what_is_approved: "That the hold recorded, or its lifting, matches what Records management & retention issued."
+    open: true
+    open_note: "How the hold reaches the team and how the team confirms it back are not described (contract open question 5)."
+
+  - id: "tech:operation/team-decision-record-keeping/dispose-decision-record"
+    purpose: "Dispose of a decision record when the retention schedule allows it and no legal hold covers it."
+    kind: command
+    when_to_use: >-
+      Use it when the period the retention schedule sets for the decision record has passed and no legal
+      hold covers it.
+    when_not_to_use: >-
+      Never while a legal hold applies, before the period has passed, or while the schedule sets no period:
+      the record is kept. It is not a way to change or replace a decision.
+    inputs:
+      - fact: "How long the decision record is kept and when it may be disposed of"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+        note: "No period is set, and no context-map row carries the schedule to the Technical Team (contract open question 5)."
+      - fact: "That a legal hold is applied or lifted on the decision record"
+        from: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "As recorded by record-legal-hold."
+    outputs:
+      - fact: "That a record has been disposed of"
+        to: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [4, 5, 6]
+    errors:
+      - "tech.not-found.team-decision-not-recorded"
+      - "tech.declined.decision-record-under-legal-hold"
+      - "tech.not-ready.decision-record-retention-period-not-passed"
+      - "tech.undecided.decision-record-retention-period"
+    permission: "tech:permission/team-decision-record-keeping/dispose-decision-record"
+    callers:
+      roles:
+        - "tech:role/consensus-facilitator"
+        - "tech:role/tmlu-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/consensus-facilitator"
+      moment: after_effect
+      what_is_approved: "That each disposal since the last review was allowed by the retention schedule and covered by no hold."
+    open: true
+    open_note: "No retention period is set, so every call stops on tech.undecided.decision-record-retention-period until one is (contract open question 5); confirmation to Records management & retention is open."
+
+events: []
+
+open_questions:
+  - "No event: no context-map row or cross-domain contract links Consensus decisions & escalation with Records management & retention or with Technology research & experiments (contract open questions 5 and 6)."
+  - "No operation changes, replaces or corrects a recorded decision: revisiting is undecided (contract open questions 2 and 4); record-team-decision stops on tech.undecided.decision-revisiting."
+  - "No operation records an outcome the team did not reach itself, or a declared interest: both are open (contract open questions 3 and 7)."
+  - "Entries may hold personal data in other journeys (declarations, TMLU or allocation decisions); the flags are written for the research agenda only, and no review by Data Management & Security has been done."
+  - "Other journeys use this capability; those uses are outside this design."

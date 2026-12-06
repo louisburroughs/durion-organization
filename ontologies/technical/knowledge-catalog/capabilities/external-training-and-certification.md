@@ -1,0 +1,123 @@
+---
+id: tech:catalog/capability/external-training-and-certification
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/external-training-and-certification]
+sources:
+  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, roles and journey; none agreed)
+  - ontologies/technical/domain-models/domain-map.md (Talent Development, Mentoring & skill growth)
+  - ontologies/technical/domain-models/context-map.md (section 3, Training providers to Mentoring & skill growth, "courses, certifications"; section 4, Business Support, Mentoring & skill growth, "coaching")
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/management/domain-models/domain-map.md (Payables, Procurement, Governance; Decisions from review, "Who runs workplace technology and buys for the corporation?")
+  - tech:catalog/capability/development-planning
+  - tech:catalog/capability/experiment-based-learning
+  - tech:catalog/capability/learning-effectiveness-review
+  - tech:catalog/capability/budget-tracking
+  - bss:catalog/capability/external-training-programme-sourcing
+  - bss:catalog/capability/vendor-selection-guidance
+  - mgmt:catalog/capability/team-purchase-payment
+  - mgmt:catalog/policy/corporate-buying-sits-in-procurement
+  - mgmt:catalog/policy/published-roles-and-base-pay
+  - mgmt:catalog/invariant/only-management-ends-employment
+---
+
+# External training and certification
+
+Arranges courses and certifications from training providers where mentoring and experiments do not cover a skill.
+
+The capability is a proposal in the graph (`basis: proposal`). The Technical context map names the outside party ("Training providers", with "courses, certifications" flowing two ways to Mentoring & skill growth); no domain map names a training capability.
+
+## Where it sits
+
+Mentoring & skill growth subdomain, Talent Development domain, Technical Team: "Mentoring and learning, much of it through real experiments" (Technical domain map). (A subdomain says where the responsibility lives; it does not act.)
+
+- Training providers are an external party and connect through an anti-corruption layer (context-map design rules): a provider's course descriptions, terms and certificates are translated at the edge and never become the Technical Team's model.
+- The member's development plan comes from Onboarding & capability assessment, in the same domain ([Development planning](development-planning.md); context-map row "development plans"); the two subdomains may share a model.
+- The graph relates the capability to Business Support's Team & individual coaching ("source of coaching to members"), which the context map carries as "coaching", into Mentoring & skill growth. Coaching is not training and is not arranged here.
+- Spending the team's budget sits in Team budget & profit-share allocation (Team Management domain), and paying a supplier in the Management Team's Payables. No context-map row links Mentoring & skill growth to either (Open questions, 3).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Mentor (`tech:role/mentor`).
+- Contributing: Capability assessor (`tech:role/capability-assessor`), "Identification of skills not covered by mentoring or experiments".
+- Named in the journey's stages, in other capabilities: People-practice trainer (`bss:role/people-practice-trainer`, stage 2), Sourcing advisor (`bss:role/sourcing-advisor`, stage 3), Team budget steward (`tech:role/team-budget-steward`) and Payables specialist (`mgmt:role/payables-specialist`, stage 4).
+- The member being trained takes part, but no role for a person in development is in any graph (Open questions, 8).
+
+## How it is done
+
+Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: "AI can find and arrange suitable courses; a role approves each one because it spends budget and the member's time."
+
+*Proposed:* what is approved is a **training arrangement**: one course or certification, from one training provider, for one member, for a skill in the member's development plan. The name is shape only.
+
+## Starts when
+
+A member or a Mentor finds a skill in the member's development plan that mentoring and experiments do not cover (`tech:journey/external-training-and-certification`, trigger; stage 1, "Identification of the uncovered skill", which uses Development planning and Learning effectiveness review). Experiment-based learning's contract points the case "no experiment fits the plan" here (`tech.not-found.no-experiment-fits-plan`); whether it passes the gap on, and how, is not recorded.
+
+## Ends when
+
+The member has completed the training or certification and applies it in experiments (journey outcome; stage 6 uses [Experiment-based learning](experiment-based-learning.md); the journey hands to the mentoring cycle in this domain). This capability's own part ends at stage 5, "Completion and recording of the certification", when the completion is noted for the Mentor. Where it is recorded is not decided (journey gap, stage 5).
+
+## Exceptions
+
+Settled by the graph's candidate mode (no recorded decision settles them):
+
+- A proposed arrangement is not approved: it takes no effect, and neither budget nor the member's time is committed.
+
+Settled by the catalog:
+
+- Training or a certification changes nothing about the member's employment, placement, published role or base pay ([Only the Management Team ends employment](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md); [Published roles and base pay](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md), point 1).
+- The capability pays nothing. Paying suppliers sits in Payables (Management domain map, Payables row; stage 4 uses `mgmt:capability/team-purchase-payment`).
+
+Not settled; each is an open question:
+
+- Whether a training purchase needs the Management Team's Procurement, and under what limit (journey gap, stage 3).
+- Who may commit the team's budget to a course (Open questions, 1).
+- Where a completion or certification is recorded (journey gap, stage 5).
+- The member does not complete the course or does not obtain the certification.
+- The training provider cannot deliver.
+- The member leaves or transfers while an arrangement is open.
+
+## Rules it depends on
+
+- [Only the Management Team ends employment](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md) (Management Team, draft): training decides nothing about employment.
+- [Published roles and base pay](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md) (Management Team, draft): point 1; a certification sets no role and no base pay.
+- [Buying for the corporation sits in Procurement](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md) (Management Team, draft): names Product Teams only as buying for themselves; its open question "What the Business Support and Technical Teams buy for themselves, and where, is not stated" is this capability's question too.
+- External parties connect through an anti-corruption layer (context-map design rule; no catalog entry).
+- No rule on training, certifications or training spend is stated in a domain map, a "Decisions from review" row or the operating model, so no policy or invariant was written. That each arrangement is approved rests on the candidate mode only.
+
+## Used by
+
+- `tech:journey/external-training-and-certification`, stage 3, "Choice of training provider and course" (with `bss:capability/vendor-selection-guidance`).
+- `tech:journey/external-training-and-certification`, stage 5, "Completion and recording of the certification".
+
+## Specification
+
+[`../specifications/external-training-and-certification.feature`](../specifications/external-training-and-certification.feature)
+
+## Contract
+
+[`../contracts/external-training-and-certification.md`](../contracts/external-training-and-certification.md) (draft). No cross-domain contract was written: the only context-map row is with an external party (Training providers), and no row carries anything from Mentoring & skill growth to Business Support, to Team budget & profit-share allocation or to Payables.
+
+## Personal data
+
+A training arrangement for a member, the member's uncovered skill, and the member's completion or certification are facts about an identifiable employee. They are held where the work sits (Mentoring & skill growth) until it is decided where a certification is recorded, and never in this repository. What, if anything, passes to a training provider about the member is not recorded.
+
+## Evidence
+
+Nothing in the RAG covers employer-arranged training or certification in any jurisdiction. This entry states no law; the points are listed as evidence needed in the run's notes (United States: federal and the states involved, which are not listed; then Canada).
+
+## Open questions
+
+1. **Who commits the team's budget.** The mode reason says a role approves each arrangement "because it spends budget and the member's time"; the graph makes the Mentor accountable. The Technical Team's budget, and any change to it, is agreed by the team's consensus (Management domain map, Decisions from review, 5 December 2026), and stage 4 names the Team budget steward with Budget tracking, which approves no spending ([Budget tracking](budget-tracking.md)). Whether the Mentor's approval commits the spend, or the Team budget steward or the team by consensus must, is not recorded.
+2. **The purchase route and limit.** Whether a training purchase by the Technical Team goes through Procurement (Management Team) or the team buys for itself within a limit, and what limit (journey gap, stage 3; the values of the limits for outside buying are not yet defined).
+3. **Hand-overs with no context-map row:** to Team budget & profit-share allocation (another domain of the same team), to Payables, to People-practice training & materials (stage 2) and to Vendor management advice (stage 3). Payables' own entry pays purchases of Product Teams only (`mgmt:catalog/capability/team-purchase-payment`, open question 1).
+4. **Where a completion or certification is recorded**: a team record in Mentoring & skill growth, or the Management Team's employee record (journey gap, stage 5).
+5. What follows when the member does not complete the course or obtain the certification, or when the training provider cannot deliver.
+6. What happens when the member leaves or transfers while an arrangement is open (`tech:journey/departure-during-development`).
+7. Whether evidence from the training reaches Learning effectiveness review (its open question 8) and Readiness review.
+8. Role question, parked: no role exists for the member being trained, so the member's agreement to an arrangement cannot be tied to a role.
+9. What, if anything, about the member is passed to a training provider, and under which privacy policy (Business Support's Data Management & Security).
+10. Whether Business Support's people-practice programmes are offered to the Technical Team at all (stage 2; `bss.undecided.programmes-offered-to-technical-team`), and whether Business Support's vendor selection guidance serves the Technical Team (`bss:catalog/capability/vendor-selection-guidance`, open question 6).

@@ -1,0 +1,103 @@
+---
+id: pt:catalog/contract/shipped-component-inventory
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/shipped-component-inventory
+graph_nodes: [pt:capability/shipped-component-inventory]
+sources:
+  - pt:catalog/capability/shipped-component-inventory
+  - pt:catalog/specification/shipped-component-inventory
+  - pt:catalog/policy/team-records-the-components-its-product-ships
+  - tech:catalog/policy/one-register-of-recommendations-and-adoptions
+  - bss:catalog/contract/open-source-licence-advice
+  - bss:catalog/contract/licence-clearance-recording
+  - tech:catalog/contract/licence-clearance-record-keeping
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Shipped component inventory: capability contract
+
+Promises the Product Team, and whoever needs to know what a product ships, that the team's own inventory records the third-party and open-source components and versions in the product as of its last build, generated from the code, and that no other record is used in its place. Written for `bss:journey/open-source-licence-clearance`, stages 1 and 4; the capability's other journeys were read for inputs and triggers only. It sits in **Product engineering** (`pt:subdomain/product-engineering`). Draft of a candidate capability; all roles are candidates and the grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The product's code at a build | The code from which the components and versions are read | Product engineering; the build pipeline run in DevOps (Delivery engineer, graph contributing edge) | no | always |
+| The inventory tooling | The tooling that generates the list, and its configuration | Technical Team (decision: "using tooling from the Technical Team"). Open: on which row (open question 3); the configuration is owned by a role (graph mode reason) | no | always |
+| The question asked of the inventory | Which component or version is asked about | The team; Product engineer. Security operations & incident response: Open, no row (open question 2) | no | when the inventory is read |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The shipped component inventory | The third-party and open-source components and versions the product ships, as of its last build | Product engineering; the team | no |
+| Whether the product ships a component | That the product ships a named component or version, or does not | The team. Security operations & incident response and the Technical Team's register: Open, no row (open question 2) | no |
+
+## Preconditions
+
+1. To generate the inventory: the product is built with the Technical Team's inventory tooling (scenario "The inventory is generated from the product's code when it is built"; `pt:catalog/policy/team-records-the-components-its-product-ships`, point 2).
+
+## Guarantees
+
+1. After each build the inventory records the third-party and open-source components and versions the product ships, generated from the code with no judgement (scenario "The inventory is generated from the product's code when it is built"; graph mode reason).
+2. A component added, upgraded or removed is shown as changed once the product is next built (scenario "The inventory shows a component once the product is built with it").
+3. What the product ships is answered from the team's own inventory; neither the Technical Team's register of recommendations and adoptions nor a licence clearance record is used in its place (scenario "No other record stands in for the team's inventory"; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`, point 3).
+4. It gives no licence advice, records no licence clearance and decides nothing about whether a component may be used (`bss:catalog/contract/open-source-licence-advice`; capability entry, Exceptions; no scenario).
+
+It promises nothing about whether licence advice must be on record before a component ships, or about who outside the team may read the inventory (open questions 1 and 2).
+
+## Error behaviour
+
+New codes are proposed in the run's notes; those marked existing are defined.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| The inventory is asked for and none has been generated for the product | `pt.not-ready.shipped-component-inventory-not-generated` | Nothing is stated about what the product ships | Build the product with the inventory tooling |
+| The inventory tooling is not available to the team (precondition 1) | `pt.not-ready.component-inventory-tooling-not-available` | No inventory is generated; the last one stands | Ask the Technical Team for the tooling |
+| A component or version asked about is not in the inventory | `pt.not-found.shipped-component-not-found` | It is stated that the product, as last built, does not ship it | Check the name and version, or build the product again |
+| The inventory, or an answer from it, is to cross to Security operations & incident response or the Technical Team's register and no context-map row carries it | `pt.undecided.shipped-component-inventory-handover-not-agreed` | Nothing crosses on an unrecorded link | Stop and raise the open question (open question 2) |
+| A request for licence advice, or the advice, is to pass between the team and Intellectual property support and no agreed message carries it | `bss.undecided.licence-advice-handover-message` (existing) | Nothing crosses | Stop and raise the open question (open question 2) |
+| It must be said whether a component may be shipped before licence advice is on record | `pt.undecided.licence-advice-before-shipping` | The inventory still records what the build contains (guarantee 1) | Stop and raise the open question (open question 1) |
+| The inventory is to be disposed of and the retention schedule sets no period for it | `pt.undecided.product-records-retention-period` | Nothing is disposed of | Stop and raise the open question with Records management & retention |
+
+## Rules enforced
+
+- `pt:catalog/policy/team-records-the-components-its-product-ships`: precondition 1 and guarantees 1 and 3.
+- `tech:catalog/policy/one-register-of-recommendations-and-adoptions`: guarantee 3 (point 3: the register is not the record of what a product ships).
+
+## Related capabilities
+
+Edges within `bss:journey/open-source-licence-clearance` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/shipped-component-inventory` | parallel_with | `tech:capability/component-intake` | Both at stage 1, Request for licence advice; no source orders them |
+| `pt:capability/shipped-component-inventory` | parallel_with | `tech:capability/build-or-buy-evaluation` | Both at stage 1; no source orders them |
+| `pt:capability/shipped-component-inventory` | precedes | `bss:capability/open-source-licence-advice` | Stage 1 before stage 2. Mere order: no row carries the request, so not `triggers` |
+| `bss:capability/licence-clearance-recording` | precedes | `pt:capability/shipped-component-inventory` | Stage 3 before stage 4 (the update after adoption). Mere order: the inventory does not rest on the clearance record |
+| `pt:capability/shipped-component-inventory` | parallel_with | `tech:capability/recommendation-and-adoption-register` | Both at stage 4; they are separate records and no source orders them |
+
+## Links
+
+- Capability entry: [`../capabilities/shipped-component-inventory.md`](../capabilities/shipped-component-inventory.md)
+- Specification: [`../specifications/shipped-component-inventory.feature`](../specifications/shipped-component-inventory.feature)
+- Rules: [`team-records-the-components-its-product-ships`](../policies/team-records-the-components-its-product-ships.md), [`one-register-of-recommendations-and-adoptions`](../../../technical/knowledge-catalog/policies/one-register-of-recommendations-and-adoptions.md)
+- Decisions: Product Team, Management and Technical domain maps, Decisions from review, "Who records the third-party and open-source components the product ships?".
+- Cross-domain contracts it relies on: none. No context-map row links Product engineering with Intellectual property support, Security operations & incident response for the inventory, or Reusable frameworks & components for adoptions.
+
+## Open questions
+
+Question 1 is for the steward; the rest are parked.
+
+1. Whether a component may be shipped before licence advice is on record. Would add a scenario and a precondition, and could change the order of stages 1 and 4.
+2. No context-map row carries the inventory to Security operations & incident response or the Technical Team's register, nor a request for licence advice to Intellectual property support.
+3. Which Technical Team tooling generates the inventory, and on which row it reaches the team.
+4. What an entry holds beyond component and version (for instance licence or clearance status).
+5. How long the inventory is kept: the retention schedule sets no period.

@@ -1,0 +1,243 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/policy-non-conformance-handling, for
+# bss:journey/security-risk-assessment-cycle, stage 4.
+#
+# Kept visible: a team's report of a shortfall is an input fact, not a command it makes
+# here; no operation grants an exception, sets a policy aside or carries out the team's path.
+
+id: "bss:tools/operations/policy-non-conformance-handling"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/policy-non-conformance-handling"
+contract: "bss:catalog/contract/policy-non-conformance-handling"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an enterprise risk register application."
+
+operations:
+  - id: "bss:operation/policy-non-conformance-handling/record-shortfall"
+    purpose: "Record a team's shortfall against a published security or privacy policy."
+    kind: command
+    when_to_use: >-
+      Use it when a team has reported, or monitoring or testing has found, that a team cannot
+      yet meet a published security policy or privacy requirement, and the shortfall is
+      described. An AI agent may draft the record in a session a person drives.
+    when_not_to_use: >-
+      Do not use it for a gap against a draft policy, or where no published policy covers the
+      matter. Recording a shortfall is not an exception and sets no policy aside.
+    inputs:
+      - fact: "The report of the shortfall"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From the team, or from Security operations & incident response or Security testing; no context-map row carries a team's report in (contract open question 1). Whether it can hold personal data is open (7)."
+      - fact: "The published policy concerned"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+        note: "From Privacy & data protection for a privacy requirement."
+    outputs:
+      - fact: "The record of the shortfall"
+        to: "bss:subdomain/security-policy-risk"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 3]
+    errors:
+      - "bss.not-ready.policy-shortfall-not-described"
+      - "bss.not-ready.security-policy-not-approved"
+      - "bss.not-found.no-security-policy-covers-question"
+      - "bss.not-found.no-privacy-requirement-published"
+      - "bss.undecided.policy-non-conformance-handover-message"
+      - "bss.undecided.non-conformance-standards-referral"
+      - "bss.undecided.vendor-non-conformance-handling"
+    permission: "bss:permission/policy-non-conformance-handling/record-shortfall"
+    callers:
+      roles:
+        - "bss:role/security-risk-architect"
+        - "bss:role/privacy-officer"
+        - "bss:role/security-incident-responder"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How a team's report reaches Security policy & risk is open (contract open question 1); what follows a vendor's non-conformance is open (3)."
+
+  - id: "bss:operation/policy-non-conformance-handling/propose-path"
+    purpose: "Draft, with the team, a path to meeting the policy, from the approved assessment of the risk the shortfall leaves open."
+    kind: command
+    when_to_use: >-
+      Use it when a shortfall is recorded and the assessment of the risk it leaves open is
+      approved; for a privacy requirement, with the Privacy officer. An AI agent may draft the
+      path in a session the Security risk architect drives.
+    when_not_to_use: >-
+      Do not use it to grant an interim exception, which is undecided, or to impose a path on
+      the team. It carries out nothing in the team's product or system.
+    inputs:
+      - fact: "The record of the shortfall"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+      - fact: "The approved assessment of the risk left open"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+        note: "From Security risk assessment; the rating scale is not defined."
+      - fact: "The Privacy officer's assessment"
+        from: "bss:role/privacy-officer"
+        personal_data: false
+        required: conditional
+        note: "For a shortfall against a privacy requirement."
+    outputs:
+      - fact: "The proposed path, to be worked out with the team"
+        to: "bss:role/security-risk-architect"
+        personal_data: false
+    preconditions: [1, 2, 3, 4]
+    guarantees: [2, 5]
+    errors:
+      - "bss.not-ready.security-risk-assessment-not-approved"
+      - "bss.undecided.security-risk-rating-scale"
+      - "bss.undecided.security-policy-exception-route"
+      - "bss.undecided.privacy-requirement-exception"
+      - "bss.declined.non-conformance-path-carried-out-by-team"
+    permission: "bss:permission/policy-non-conformance-handling/propose-path"
+    callers:
+      roles:
+        - "bss:role/security-risk-architect"
+        - "bss:role/privacy-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether an interim exception exists is open (contract open question 2); no rating scale is defined, so precondition 3 cannot hold today."
+
+  - id: "bss:operation/policy-non-conformance-handling/record-agreed-path"
+    purpose: "Record the path agreed with the team and pass the open risk to Enterprise risk."
+    kind: command
+    when_to_use: >-
+      Use it when the Security risk architect and the team have agreed a path to meeting the
+      policy. A person records the agreement; the open risk passes only from an approved
+      assessment.
+    when_not_to_use: >-
+      An AI agent never calls it. It does not accept the open risk, grant an exception or make
+      the path a gate on the team's other work.
+    inputs:
+      - fact: "The proposed path, to be worked out with the team"
+        from: "bss:role/security-risk-architect"
+        personal_data: false
+        required: always
+      - fact: "The approved assessment of the risk left open"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The agreed path"
+        to: "open"
+        personal_data: false
+      - fact: "The open risk"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+      - fact: "The record of the shortfall"
+        to: "bss:subdomain/security-policy-risk"
+        personal_data: false
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 4, 5]
+    errors:
+      - "bss.not-ready.security-risk-assessment-not-approved"
+      - "bss.undecided.security-risk-treatment-and-acceptance"
+      - "bss.undecided.policy-non-conformance-handover-message"
+    permission: "bss:permission/policy-non-conformance-handling/record-agreed-path"
+    callers:
+      roles:
+        - "bss:role/security-risk-architect"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    open: true
+    open_note: "No context-map row carries the agreed path back to the team (contract open question 1); whether every open risk goes to Enterprise risk is open (guarantee 4)."
+
+  - id: "bss:operation/policy-non-conformance-handling/record-policy-met"
+    purpose: "Record, at follow-up, that the team now meets the policy and the shortfall is closed."
+    kind: command
+    when_to_use: >-
+      Use it when follow-up shows the team meets the published policy the shortfall was
+      recorded against. An AI agent may prepare the record in a session a person drives.
+    when_not_to_use: >-
+      Do not use it to close a shortfall the team has not met, or to record what follows when
+      the agreed path is not followed, which is undecided.
+    inputs:
+      - fact: "The record of the shortfall"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The record of the shortfall"
+        to: "bss:subdomain/security-policy-risk"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "bss.not-found.no-policy-non-conformance-recorded"
+      - "bss.undecided.non-conformance-path-not-followed"
+    permission: "bss:permission/policy-non-conformance-handling/record-policy-met"
+    callers:
+      roles:
+        - "bss:role/security-risk-architect"
+        - "bss:role/privacy-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What follows when the agreed path is not followed is open (contract open question 5); whether Enterprise risk is told when a shortfall closes is not recorded."
+
+  - id: "bss:operation/policy-non-conformance-handling/read-non-conformance"
+    purpose: "Read a recorded shortfall: the policy concerned, the risk left open, the agreed path and whether it is open or met."
+    kind: query
+    when_to_use: >-
+      Use it when the Security risk architect, the Privacy officer or the team concerned needs
+      the state of a recorded shortfall.
+    when_not_to_use: >-
+      It is not a statement that the team is excused from the policy, and it returns no
+      rating that has not been approved.
+    inputs:
+      - fact: "The report of the shortfall"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Which shortfall is meant."
+    outputs:
+      - fact: "The record of the shortfall"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "bss.not-found.no-policy-non-conformance-recorded"
+      - "bss.undecided.policy-non-conformance-handover-message"
+    permission: "bss:permission/policy-non-conformance-handling/read-non-conformance"
+    callers:
+      roles:
+        - "bss:role/security-risk-architect"
+        - "bss:role/privacy-officer"
+        - "bss:role/security-incident-responder"
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The Product engineer is listed from the graph's Product Development link, though no context-map row carries the record to a team (contract open question 1); which team role is meant is parked (6)."
+
+events:
+  - id: "bss:event/policy-non-conformance-handling/open-risk-reported"
+    direction: emits
+    fact: "The risk a team's shortfall against a security or privacy policy leaves open, as rated in an approved assessment"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/security-policy-risk-to-enterprise-risk-security-risk"
+    counterpart: "mgmt:subdomain/enterprise-risk"
+    operation: "bss:operation/policy-non-conformance-handling/record-agreed-path"
+
+open_questions:
+  - "No context-map row carries a team's report of a shortfall in, or the agreed path back (contract open question 1), so no event is defined for either and the team side is 'open'."
+  - "Whether an interim exception exists, and who grants it, is open (contract open question 2); no exception operation is designed."
+  - "What follows when the agreed path is not followed is open (contract open question 5); no escalation operation is designed."
+  - "The rating scale is not defined, so the risk left open cannot be rated today."
+  - "Where a shortfall also concerns an approved technical standard, no row links Security policy & risk to Standards; no referral operation is designed."

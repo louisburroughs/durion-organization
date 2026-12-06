@@ -1,0 +1,244 @@
+# Tool design for the capability "Ontology-grounded answering". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/ontology-grounded-answering, to the
+# template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: answers are given unattended and sampled afterwards (the
+# sampling role is open); only the published language is stated as what the
+# product does; a correction changes answers only once the Catalog steward has
+# approved it; telling customers given a wrong answer is not designed here.
+
+id: "pt:tools/operations/ontology-grounded-answering"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/ontology-grounded-answering"
+contract: "pt:catalog/contract/ontology-grounded-answering"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer support desk."
+
+operations:
+  - id: "pt:operation/ontology-grounded-answering/check-grounding"
+    purpose: "Check whether the published language answers a customer's question, and which approved entries it would rest on."
+    kind: query
+    when_to_use: >-
+      Use it before composing an answer, to find the approved entries that answer a customer's question.
+    when_not_to_use: >-
+      It changes nothing and answers no customer.
+      It never treats evidence, a proposal or a draft entry as a rule of the product.
+    inputs:
+      - fact: "The customer's question"
+        from: "pt:subdomain/customer-support"
+        personal_data: true
+        required: always
+        note: "The request may carry the customer contact's details."
+      - fact: "The published language"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A question not answered from the approved catalog"
+        to: "pt:role/support-specialist"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 6]
+    errors:
+      - "pt.not-found.support-request-not-found"
+      - "pt.not-found.published-language-entry-not-found"
+      - "pt.not-ready.entry-not-approved-for-publishing"
+      - "pt.undecided.privacy-request-routing-from-support"
+    permission: "pt:permission/ontology-grounded-answering/check-grounding"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+
+  - id: "pt:operation/ontology-grounded-answering/issue-answer"
+    purpose: "Compose and give an answer to a customer's question from the published language, recording the entries and versions it rests on."
+    kind: command
+    when_to_use: >-
+      Use it when the published language answers a customer's question held in a customer support request.
+    when_not_to_use: >-
+      Do not use it when the published language does not answer the question; that question is left to the Support specialist.
+      It changes the meaning of no catalog entry and describes no behaviour the catalog does not yet state.
+      It does not tell customers that an earlier answer was wrong.
+    inputs:
+      - fact: "The customer's question"
+        from: "pt:subdomain/customer-support"
+        personal_data: true
+        required: always
+      - fact: "The published language"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+      - fact: "Reusable answers held"
+        from: "pt:subdomain/customer-support"
+        personal_data: false
+        required: conditional
+        note: "When a reusable answer fits the question."
+    outputs:
+      - fact: "The answer"
+        to: "pt:subdomain/customer-support"
+        personal_data: true
+      - fact: "Answers open to sampling"
+        to: "open"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 6]
+    errors:
+      - "pt.not-found.published-language-entry-not-found"
+      - "pt.not-ready.entry-not-approved-for-publishing"
+      - "pt.not-permitted.answering-changes-no-meaning"
+      - "pt.undecided.support-patterns-to-catalog-handover-not-agreed"
+      - "pt.undecided.privacy-request-routing-from-support"
+      - "pt.undecided.answer-sampling-not-defined"
+    permission: "pt:permission/ontology-grounded-answering/issue-answer"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/support-specialist"
+      moment: after_effect
+      what_is_approved: "Answers given, sampled afterwards; the sampling role and frequency are open."
+    open: true
+    open_note: "Which role samples answers, how often and what follows a wrong sample are open (contract open question 3); whether an answer record may name a person is open (open question 7)."
+
+  - id: "pt:operation/ontology-grounded-answering/list-answers-on-entry"
+    purpose: "List the reusable answers that rest on a given approved catalog entry, for following a correction."
+    kind: query
+    when_to_use: >-
+      Use it at stage 7 of correcting a wrong catalog entry, once the correction is approved, to find the reusable answers to recompose or withdraw.
+    when_not_to_use: >-
+      It changes nothing.
+      It does not find which customers received an answer resting on the entry, and tells no customer.
+    inputs:
+      - fact: "The correction notice"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: open
+        note: "The grounded-answers contract exposes only that the published language has changed (contract open question 2)."
+      - fact: "That the published language has changed"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+      - fact: "Reusable answers held"
+        from: "pt:subdomain/customer-support"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Reusable answers held"
+        to: "pt:role/support-specialist"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [4]
+    errors:
+      - "pt.not-found.reusable-answer-not-found"
+      - "pt.undecided.correction-notice-on-grounded-answers-row"
+      - "pt.undecided.answers-traced-to-customers"
+      - "pt.undecided.customers-told-of-wrong-answers"
+    permission: "pt:permission/ontology-grounded-answering/list-answers-on-entry"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+        - "pt:role/education-content-author"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "What crosses with a correction, and how customers given a wrong answer are found and told, are open (contract open questions 1 and 2)."
+
+  - id: "pt:operation/ontology-grounded-answering/record-reusable-answer"
+    purpose: "Record a reusable answer composed from the published language, or recompose one from the corrected version of an entry it rested on."
+    kind: command
+    when_to_use: >-
+      Use it to keep an answer for reuse, or, after an approved correction, to bring a reusable answer in step with the corrected entry.
+    when_not_to_use: >-
+      Do not use it on a drafted correction that the Catalog steward has not approved.
+      It writes no help content; that sits in Customer onboarding & education.
+    inputs:
+      - fact: "The published language"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+      - fact: "Reusable answers held"
+        from: "pt:subdomain/customer-support"
+        personal_data: false
+        required: conditional
+        note: "When an existing reusable answer is recomposed."
+    outputs:
+      - fact: "Recomposed or withdrawn reusable answers"
+        to: "pt:subdomain/customer-support"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [1, 4, 5, 6]
+    errors:
+      - "pt.not-ready.entry-correction-not-approved"
+      - "pt.not-found.reusable-answer-not-found"
+      - "pt.not-found.published-language-entry-not-found"
+      - "pt.not-ready.entry-not-approved-for-publishing"
+    permission: "pt:permission/ontology-grounded-answering/record-reusable-answer"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+        - "pt:role/education-content-author"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/support-specialist"
+      moment: after_effect
+      what_is_approved: "The recorded or recomposed reusable answer, sampled afterwards."
+    open: true
+    open_note: "Whether reusable answers are kept in Customer support or are help content is open (contract open question 5)."
+
+  - id: "pt:operation/ontology-grounded-answering/withdraw-reusable-answer"
+    purpose: "Withdraw a reusable answer that rested on a corrected entry and that the corrected version no longer supports."
+    kind: command
+    when_to_use: >-
+      Use it after an approved correction when a reusable answer cannot be recomposed from the corrected version.
+    when_not_to_use: >-
+      Do not use it on a drafted correction that is not approved.
+      It does not withdraw anything said to a customer, and tells no customer.
+    inputs:
+      - fact: "Reusable answers held"
+        from: "pt:subdomain/customer-support"
+        personal_data: false
+        required: always
+      - fact: "That the published language has changed"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Recomposed or withdrawn reusable answers"
+        to: "pt:role/education-content-author"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [4, 5]
+    errors:
+      - "pt.not-ready.entry-correction-not-approved"
+      - "pt.not-found.reusable-answer-not-found"
+    permission: "pt:permission/ontology-grounded-answering/withdraw-reusable-answer"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/support-specialist"
+      moment: after_effect
+      what_is_approved: "The withdrawal, reviewed afterwards."
+
+open_questions:
+  - "The mode reason says a role samples answers afterwards and names none; the Support specialist (owner) is a Proposed reviewer."
+  - "No event is emitted: this capability is the receiving side of the grounded-answers contract and owns no cross-domain contract."
+  - "Personal-data flags on questions and answers are true because a request may name the customer contact; not reviewed by Data Management & Security."
+  - "Telling customers given a wrong answer, and finding them, has no operation: undecided (gap on stage 7)."

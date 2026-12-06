@@ -1,0 +1,161 @@
+# Tool design for the capability "Progress tracking". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/progress-tracking, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: pt:journey/work-planning-cycle, stage 4, and the capability contract only.
+# Kept visible: no operation here chooses an option in a trade-off, decides anything
+# about a member, or changes planned work, a match, an allocation or a TMLU. The
+# approval blocks are the review AFTER the effect; they must not be built as a step
+# the progress waits on.
+
+id: "pt:tools/operations/progress-tracking"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/progress-tracking"
+contract: "pt:catalog/contract/progress-tracking"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team work planning application."
+
+operations:
+  - id: "pt:operation/progress-tracking/record-work-status"
+    purpose: "Record how each piece of the team's planned work stands, from status gathered from work systems."
+    kind: command
+    when_to_use: >-
+      Use it whenever status is gathered for the team's planned work; it runs without anyone acting
+      on each item. Work whose status cannot be read is recorded as not known.
+    when_not_to_use: >-
+      Do not use it without planned work, and never record a status on a guess. It changes no
+      planned work, match, allocation or TMLU.
+    inputs:
+      - fact: "The planned work"
+        from: "pt:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The status of planned work"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Which work systems, what may be read about a member's work, and which link carries status from Product engineering are not recorded (contract open question 1)."
+    outputs:
+      - fact: "The record for the review afterwards"
+        to: "pt:role/work-coordinator"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 3, 5]
+    errors:
+      - "pt.not-found.planned-work-not-found"
+      - "pt.provider-unavailable.work-status-not-readable"
+      - "pt.undecided.work-systems-for-tracking-not-defined"
+      - "pt.undecided.tracked-status-found-wrong-at-review"
+      - "pt.declined.outside-progress-tracking"
+    permission: "pt:permission/progress-tracking/record-work-status"
+    callers:
+      roles:
+        - "pt:role/work-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/work-coordinator"
+      moment: after_effect
+      what_is_approved: "That the recorded status is accurate; never anything about a member's commitments."
+    open: true
+    open_note: "Contract open questions 1, 4 and 5: which work systems, what follows when the review finds status wrong, and who reviews."
+
+  - id: "pt:operation/progress-tracking/publish-team-progress"
+    purpose: "Make the progress of the planned work visible to the team's members."
+    kind: command
+    when_to_use: >-
+      Use it after status is recorded, so the members see how the planned work stands without
+      waiting for the review afterwards.
+    when_not_to_use: >-
+      Do not use it to name who carries or delivered which work while that is undecided. It is not
+      a finding about any member, and it chooses no option in a trade-off.
+    inputs:
+      - fact: "The record for the review afterwards"
+        from: "pt:subdomain/project-management"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "The matches"
+        from: "pt:subdomain/project-management"
+        personal_data: true
+        required: open
+        note: "Only if progress is shown by member (contract open question 3)."
+    outputs:
+      - fact: "The progress of the planned work"
+        to: "pt:role/work-coordinator"
+        personal_data: false
+        # Also to the team's members; no role in the graph stands for a member.
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "pt.not-found.planned-work-not-found"
+      - "pt.undecided.member-progress-visibility-not-defined"
+      - "pt.not-permitted.tmlu-content-stays-in-team"
+      - "pt.declined.outside-progress-tracking"
+    permission: "pt:permission/progress-tracking/publish-team-progress"
+    callers:
+      roles:
+        - "pt:role/work-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/work-coordinator"
+      moment: after_effect
+      what_is_approved: "That what the members were shown matches what was recorded."
+    open: true
+    open_note: "Contract open questions 2 and 3: what coordinating across members covers, and whether the progress names members."
+
+  - id: "pt:operation/progress-tracking/list-team-progress"
+    purpose: "List how the team's planned work stands, including work shown as not known."
+    kind: query
+    when_to_use: >-
+      Use it when a member, the Work coordinator or Trade-off reporting needs the current progress of
+      the planned work, for example when a trade-off touches work under way.
+    when_not_to_use: >-
+      It changes nothing and chooses no option. A trade-off is set out in Trade-off reporting and
+      decided by the team's consensus.
+    inputs:
+      - fact: "The progress of the planned work"
+        from: "pt:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The progress of the planned work"
+        to: "pt:role/work-coordinator"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 4]
+    errors:
+      - "pt.not-found.planned-work-not-found"
+      - "pt.undecided.member-progress-visibility-not-defined"
+      - "pt.not-permitted.tmlu-content-stays-in-team"
+    permission: "pt:permission/progress-tracking/list-team-progress"
+    callers:
+      roles:
+        - "pt:role/work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: the progress goes to Trade-off reporting and Consensus decisions & escalation inside the Management domain, where no cross-domain contract is needed."
+  - "No operation gathers status from Product engineering: no context-map row carries it back (contract open question 1)."
+  - "No operation corrects a status found wrong at the review afterwards: what follows is not recorded (contract open question 4)."
+  - "The graph has no role id for a team member as such, so 'the members see and review the picture' cannot be expressed in callers.roles or approver_role; the Work coordinator stands in, as a proposal (contract open question 5)."
+  - "The secondary mode (deterministic) has no operation of its own: which part of tracking is plain code is not recorded."
+  - "Other journeys use this capability (mandatory change delivery and implementation, TMLU review); those uses are outside this design."

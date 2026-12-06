@@ -1,0 +1,203 @@
+# Tool design for the capability "Key-person dependency management" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/key-person-dependency-management, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here names a deputy, reallocates a responsibility, opens a
+# vacancy, holds or grants access, or assembles a view of another team's dependencies.
+
+id: "mgmt:tools/operations/key-person-dependency-management"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/key-person-dependency-management"
+contract: "mgmt:catalog/contract/key-person-dependency-management"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
+
+operations:
+  - id: "mgmt:operation/key-person-dependency-management/check-key-person-dependency"
+    purpose: "Check where the Management Team's work depends on a single member's knowledge, access or relationships, from the team's records."
+    kind: query
+    when_to_use: >-
+      Use it when the team reviews its key-person dependency, when membership or responsibilities
+      change, or when inputs on critical people are gathered for the corporate continuity plan.
+    when_not_to_use: >-
+      It changes nothing and records no finding.
+      It does not call an account critical: no rule defines that.
+      It looks at the Management Team only, never at another team.
+    inputs:
+      - fact: "Which member holds which responsibility"
+        from: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "From Responsibility allocation."
+      - fact: "For each responsibility a member holds, the named deputy or the lack of one"
+        from: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "From Responsibility deputy cover."
+      - fact: "That a piece of knowledge, an account or a relationship the team's work relies on rests with one member; never credentials"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From the team's own records and the members concerned; the graph has no role for a member as such."
+      - fact: "Subdomains with no responsible member, from the latest coverage review"
+        from: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: false
+        required: conditional
+        note: "When a coverage review has been held."
+    outputs:
+      - fact: "Each place where the team's work depends on a single member, with the responsibility it bears on"
+        to: "mgmt:role/management-responsibilities-steward"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 4]
+    errors:
+      - "mgmt.not-ready.allocation-of-responsibilities-missing"
+      - "mgmt.not-permitted.company-wide-key-person-view"
+      - "mgmt.undecided.critical-account-not-defined"
+      - "mgmt.undecided.key-person-review-schedule-not-defined"
+    permission: "mgmt:permission/key-person-dependency-management/check-key-person-dependency"
+    callers:
+      roles:
+        - "mgmt:role/management-responsibilities-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 4 and 7: how often the review is held, and what counts as a key-person dependency or a critical account."
+
+  - id: "mgmt:operation/key-person-dependency-management/record-key-person-dependency"
+    purpose: "Record the team's key-person dependency findings in Responsibilities & TMLUs."
+    kind: command
+    when_to_use: >-
+      Use it when the responsibilities steward has gone through the dependencies the check listed
+      and the findings are to be kept as the team's own record.
+    when_not_to_use: >-
+      It names no deputy and reallocates no responsibility.
+      Who confirms a finding is not decided, so it records findings as the steward gives them.
+      Never called by an AI agent with no person present.
+    inputs:
+      - fact: "Each place where the team's work depends on a single member, with the responsibility it bears on"
+        from: "mgmt:role/management-responsibilities-steward"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "Each place where the team's work depends on a single member, with the responsibility it bears on"
+        to: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "mgmt.not-ready.allocation-of-responsibilities-missing"
+      - "mgmt.not-permitted.company-wide-key-person-view"
+    permission: "mgmt:permission/key-person-dependency-management/record-key-person-dependency"
+    callers:
+      roles:
+        - "mgmt:role/management-responsibilities-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 6: who confirms a listed dependency."
+
+  - id: "mgmt:operation/key-person-dependency-management/hand-over-dependency"
+    purpose: "Pass an identified dependency to the capability that can reduce it: deputy cover, reallocation, or Membership & hiring."
+    kind: command
+    when_to_use: >-
+      Use it when a recorded dependency is to be covered by a named deputy, needs a responsibility
+      moved, or has been found to need a new member.
+    when_not_to_use: >-
+      It does not name the deputy, decide the reallocation or open a vacancy; those sit in
+      Responsibility deputy cover, Responsibility allocation and Membership & hiring.
+      What it passes names a responsibility, not a person.
+      Never called by an AI agent with no person present.
+    inputs:
+      - fact: "Each place where the team's work depends on a single member, with the responsibility it bears on"
+        from: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "That neither a named deputy nor a reallocation within the team can relieve the dependency"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "Only when passing to Membership & hiring; who finds so is open (contract open question 5)."
+    outputs:
+      - fact: "Which responsibility needs a named deputy"
+        to: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: false
+      - fact: "Which responsibility the team is asked to reallocate"
+        to: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: false
+      - fact: "Which responsibility or capacity the team cannot cover from its present members; names no person"
+        to: "mgmt:role/management-membership-steward"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [2, 3, 5]
+    errors:
+      - "mgmt.not-found.key-person-dependency-not-found"
+      - "mgmt.not-permitted.reduction-outside-key-person-dependency-management"
+      - "mgmt.undecided.new-member-only-dependency-not-judged"
+    permission: "mgmt:permission/key-person-dependency-management/hand-over-dependency"
+    callers:
+      roles:
+        - "mgmt:role/management-responsibilities-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 5: who finds that only a new member can relieve a dependency."
+
+  - id: "mgmt:operation/key-person-dependency-management/issue-continuity-input"
+    purpose: "Give Corporate continuity planning which of the Management Team's responsibilities depend on a single member."
+    kind: command
+    when_to_use: >-
+      Use it at stage 1 of keeping the corporate continuity plan ready, when inputs on critical
+      people are gathered for preparing or revising the plan.
+    when_not_to_use: >-
+      It gives the input by responsibility only; whether it may name members is not decided.
+      It passes no people-risk signal and assembles no company-wide view.
+      Never called by an AI agent with no person present.
+    inputs:
+      - fact: "That the corporate continuity plan is being prepared or revised and inputs on critical people are gathered"
+        from: "mgmt:role/continuity-and-emergency-coordinator"
+        personal_data: false
+        required: always
+        note: "No context-map row carries it (contract open question 1)."
+      - fact: "Each place where the team's work depends on a single member, with the responsibility it bears on"
+        from: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "Which of the Management Team's responsibilities depend on a single member"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+    preconditions: [1, 4]
+    guarantees: [4, 6]
+    errors:
+      - "mgmt.not-found.key-person-dependency-not-found"
+      - "mgmt.not-permitted.company-wide-key-person-view"
+      - "mgmt.undecided.key-person-input-names-members"
+      - "mgmt.undecided.team-people-risk-signal-route"
+    permission: "mgmt:permission/key-person-dependency-management/issue-continuity-input"
+    callers:
+      roles:
+        - "mgmt:role/management-responsibilities-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 2 and 3: no context-map row to Enterprise risk; whether the input names members; the route for the team's aggregate people-risk signal."
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row, and so no cross-domain contract, links Responsibilities & TMLUs with Enterprise risk or with Workplace technology & support (contract open question 1)."
+  - "No operation passes accounts only one member holds to Workplace technology & support, and none passes the team's aggregate people-risk signal to Enterprise risk: what and how are undecided."
+  - "The input to the continuity plan is marked as not personal data because it is given by responsibility only; if members may be named, this changes (contract open question 2)."
+  - "mgmt.not-ready.allocation-of-responsibilities-missing is reused; its meaning in errors.md is worded for the coverage review and would need widening."

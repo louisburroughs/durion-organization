@@ -1,0 +1,103 @@
+---
+id: tech:catalog/contract/cross-team-migration-method
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/cross-team-migration-method
+graph_nodes: [tech:capability/cross-team-migration-method]
+sources:
+  - tech:catalog/capability/cross-team-migration-method
+  - tech:catalog/specification/cross-team-migration-method
+  - tech:catalog/contract/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change
+  - mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management
+  - mgmt:catalog/contract/mandatory-cross-team-change-coordination
+  - tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+---
+
+# Cross-team migration method: capability contract
+
+Promises the Management Team's Shared services management, and through it the teams that must make a declared change, that the method for the change is supplied only for a declared change and only once a person has decided it; and promises every team that supplying it runs, tracks, selects and dates nothing. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The declared mandatory change and its fixed date | That a change is mandatory, what it is and by when | Shared services management, Management Team (`mgmt:capability/mandatory-cross-team-change-coordination`, output "The declared mandatory change and its fixed date"). Open: no context-map row carries it to the Technical Team (entry, open question 3) | no | always, for the method to be supplied |
+| The replacement vendor or component | Which vendor or component the teams are to move to | Component sourcing (build or buy) (`tech:capability/shared-vendor-selection`, stage 2; graph relation). Open: no context-map row, and whether the method waits for it (entry, open question 5) | no | when the change replaces a vendor or component |
+| Early notice of a provider change | That a provider change may lead to a fixed-date change | Model provider watcher (`tech:role/model-provider-watcher`), contributing role in the graph | no | when given |
+| The tooling for the change | The pipeline tooling with which teams make and show the change | CI/CD practices & pipeline tooling (`tech:capability/mandatory-change-tooling`). Open: no row links the two subdomains (entry, open question 7) | no | Open |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The method for the change | How each team makes the declared change in its own product, as decided by the Portability method steward | Shared services management, Management Team (cross-domain contract) | no |
+| The method to the teams | The same method, for the teams that must make the change | Open: whether Shared services management passes it on or the Technical Team publishes it (entry, open question 4) | no |
+
+## Preconditions
+
+1. The change has been declared mandatory, with its fixed date, in Shared services management ("The method for a declared mandatory change is supplied to Shared services management", Given; "No method is supplied for a change that has not been declared mandatory"; Management contract, guarantee 1).
+2. For the method to be supplied: a person holding the Portability method steward role has decided it ("A method drafted with AI help is not supplied until a person has decided it"; graph mode reason).
+3. For the method to be read: it has been supplied (guarantee 1).
+
+## Guarantees
+
+1. The method for a declared mandatory change is supplied to Shared services management for that change and its fixed date ("The method for a declared mandatory change is supplied to Shared services management"; Management policy, point 2; context-map row).
+2. Nothing is supplied as the method for a mandatory change before the change is declared ("No method is supplied for a change that has not been declared mandatory").
+3. No method is supplied until the Portability method steward has decided it; a draft prepared with AI help is not a method ("A method drafted with AI help is not supplied until a person has decided it"). Rests on the graph's candidate mode.
+4. Supplying the method does no work of the change in any product, runs nothing in production, tracks nothing, selects no vendor and sets no date ("Supplying the method runs and tracks nothing"; Technical domain map, Decisions from review; Management policy, points 1 to 3; `tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement`).
+
+Not promised, because nothing recorded supports it: that teams must follow the method (entry, open question 1); that the method reaches each team, or by which route (entry, open question 4); that the method has been tried before it is supplied (entry, open question 6); that it is matched with the tooling (entry, open question 7).
+
+## Error behaviour
+
+Codes marked (existing) are in a team's `contracts/errors.md`; the others are new and are reported in the run notes.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A method is to be supplied as the method for a mandatory change that Shared services management has not declared or dated | `tech.not-ready.mandatory-change-not-declared` (existing) | Nothing is supplied as a method for a mandatory change (guarantee 2) | Waits for the declaration and the date from Shared services management |
+| A method is to be supplied and the Portability method steward has not decided it | `tech.not-ready.migration-method-not-decided` | Nothing is supplied (guarantee 3) | Puts the draft to the Portability method steward |
+| A method is asked for a change and none has been supplied | `tech.not-found.migration-method-not-found` | Nothing changes | Asks which change is meant, or waits for the method |
+| The Technical Team is asked to run the change in a team, to do its work in a product, or to track it to the date | `tech.declined.running-or-tracking-a-mandatory-change` (existing) | Nothing is run or tracked here (guarantee 4) | Each team makes its own change; Shared services management tracks it |
+| The method is asked to select the replacement vendor, to set or move the fixed date, or to supply the tooling | `tech.declined.outside-cross-team-migration-method` | Nothing is selected, dated or supplied as tooling here (guarantee 4) | Goes to Component sourcing for the vendor, to Shared services management for the date, to CI/CD practices & pipeline tooling for the tooling |
+| A team is to be told it must follow the method, or a team makes the change its own way, and no rule says whether the method binds | `tech.undecided.migration-method-binding-on-teams` | The method stands as supplied; nothing is required of a team on its own authority | Stops and raises the open question (entry, open question 1) |
+| It is needed whether the change, and so the method, reaches Business Support or the Technical Team | `mgmt.undecided.mandatory-change-team-scope` (existing, Management) | The method is supplied for the teams the declaration names | Stops and raises the open question (entry, open question 2) |
+| The declaration is to reach the Technical Team, the method is to reach the teams, the replacement vendor is to come from Component sourcing, or the tooling is to be matched, by a link no context-map row carries | `tech.undecided.migration-method-route-not-agreed` | Nothing crosses on an assumed link; the method supplied to Shared services management stands | Stops and raises the open question (entry, open questions 3, 4, 5 and 7) |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management`: point 1 in precondition 1 and guarantee 2; point 2 in guarantee 1; points 2 and 3 in guarantee 4 and the existing declined error.
+- `tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement`: guarantee 4 and `tech.declined.outside-cross-team-migration-method`.
+- "Practices and tooling, not execution" (Technical domain map, purpose; no catalog entry): guarantee 4.
+
+## Related capabilities
+
+Edges to other capabilities of `tech:journey/shared-vendor-reselection` only. Report only; proposed.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `tech:capability/cross-team-migration-method` | requires | `mgmt:capability/mandatory-cross-team-change-coordination` | Precondition 1 holds only because Mandatory cross-team change coordination declared the change and its date (Management contract, guarantees 1 and 2); both in stage 5 |
+| `tech:capability/shared-vendor-selection` | precedes | `tech:capability/cross-team-migration-method` | Journey order (stage 2, then stage 5); also `tech:journey/mandatory-change-method-supply` (stage 2, then stage 3). Not `requires`: whether the method waits for the selection is open (entry, open question 5) |
+| `tech:capability/cross-team-migration-method` | precedes | `tech:capability/mandatory-change-tooling` | Both in stage 5; method before tooling in `tech:journey/mandatory-change-tooling-supply` (stages 2 and 3) and `tech:journey/mandatory-change-method-supply` (stages 3 and 4). Not `requires`: whether the tooling waits for the method is open (entry, open question 7) |
+| `tech:capability/cross-team-migration-method` | precedes | `pt:capability/release-deployment` | Journey order (stage 5, then stage 6, switch-over in each product). Order only: how the method reaches the teams is open (entry, open question 4) |
+
+## Links
+
+- Capability entry: [`../capabilities/cross-team-migration-method.md`](../capabilities/cross-team-migration-method.md)
+- Specification: [`../specifications/cross-team-migration-method.feature`](../specifications/cross-team-migration-method.feature)
+- Rules: [`mandatory-cross-team-change-declared-in-shared-services-management`](../../../management/knowledge-catalog/policies/mandatory-cross-team-change-declared-in-shared-services-management.md); [`shared-vendor-selected-in-component-sourcing-contract-held-in-procurement`](../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md)
+- Decisions: Technical domain map, Decisions from review, "Does the Technical Team run a mandatory cross-team change ...?" and "Which Technical Team subdomain supplies the method and tooling ...?"; Management domain map, Decisions from review, "Who runs a change that every Product Team must make by a fixed date?"
+- Cross-domain contracts it relies on: [`technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change`](technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change.md) (draft, written in this run). The Management Team's [`mandatory-cross-team-change-coordination`](../../../management/knowledge-catalog/contracts/mandatory-cross-team-change-coordination.md) contract names this method as its input.
+
+## Open questions
+
+1. Whether teams must follow the method (entry, open question 1).
+2. How the declaration reaches the Technical Team and how the method reaches the teams (entry, open questions 3 and 4): the first input's route and the second output are open.
+3. Whether the method waits for the replacement vendor, must be tried first, and is matched with the tooling (entry, open questions 5 to 7): the second and fourth inputs are open.
+4. Guarantee 3 rests on the graph's candidate mode; guarantees 1, 2 and 4 on recorded decisions and draft catalog entries.

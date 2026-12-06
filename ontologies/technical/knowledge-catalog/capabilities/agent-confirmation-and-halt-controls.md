@@ -1,0 +1,108 @@
+---
+id: tech:catalog/capability/agent-confirmation-and-halt-controls
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/agent-confirmation-and-halt-controls]
+sources:
+  - ontologies/technical/domain-models/domain-map.md (AI & Agent Engineering, Automation & agent tooling; purpose rules "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decision "Production operations"; Decisions from review, "Who owns AI governance for product AI agents?")
+  - ontologies/technical/domain-models/context-map.md (section 4, Product Teams; Business Support Team)
+  - ontologies/business-support/domain-models/journey-map.md (Giving an AI agent or service an identity and access)
+  - ontologies/technical/domain-models/journey-map.md (Providing agent confirmation and halt controls; Drafting the requirements for product AI agents)
+  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, roles and relations; basis "proposal"; none agreed)
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - tech:catalog/policy/one-register-of-recommendations-and-adoptions
+  - pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent
+  - pt:catalog/capability/production-ai-agent-oversight
+  - pt:catalog/capability/agent-tool-exposure
+---
+
+# Agent confirmation and halt controls
+
+Provides reusable mechanisms that let a Product Team set its agent's autonomy level, require human confirmation before an action and halt the agent (graph description). It builds the controls and has them verified; the Product Team applies them to the tools its agent may call and operates them itself.
+
+## Where it sits
+
+Subdomain **Automation & agent tooling**, in the Technical Team's **AI & Agent Engineering** domain ("Agent frameworks, automation tools and their integration with models"). The subdomain says where the responsibility sits; it does not act.
+
+The graph relates it to two Product Team subdomains:
+
+- **SRE**: "operation of the controls on its own product's agent".
+- **Contracts & MCP tool catalog**: "application of the controls to the tools its agent may call".
+
+No context-map row in the Technical or the Product Team map carries agent controls from Automation & agent tooling to a Product Team (Technical context map, section 4, lists only the off-boarding tools and the model-change notice from this subdomain; Open questions 1).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Agent tooling engineer (`tech:role/agent-tooling-engineer`).
+- **Contributing:** MCP generator maintainer (`tech:role/mcp-generator-maintainer`): "Mapping of the controls onto the generated tool catalog".
+- **Named in the journey beside it:** Site reliability engineer (`pt:role/site-reliability-engineer`, Product Team) in stage 3 of `bss:journey/agent-and-service-identity-lifecycle`.
+
+## How it is done
+
+Candidate, from the graph: mode **AI-assisted**, with deterministic as the secondary mode; provider **in-house**. Reason given there: "These are the safeguards over agents, so a person designs and verifies them with AI help; the controls run as code." This entry takes the accountable role, the Agent tooling engineer, as the person who verifies them (Open questions 6).
+
+## Starts when
+
+In `bss:journey/agent-and-service-identity-lifecycle` ("Giving an AI agent or service an identity and access"), at stage 3, "Controls on agent actions", after a team has asked for an identity for an agent or service (stage 1) and its access has been scoped against the permissions catalog (stage 2). The capability's own journey starts when "AI agent requirements or a Product Team's need call for controls on an agent's autonomy" (`tech:journey/agent-control-tooling-release`, trigger).
+
+## Ends when
+
+The Agent tooling engineer has verified the controls, and they are available for a Product Team to apply to the tools its agent may call and operate itself; or has declined them, and they do not stand. In the identity journey, privileged access is then recorded (stage 4), the agent's activity is monitored (stage 5) and, when the agent is withdrawn, its identity is retired (stage 6). The outcome of the controls' own journey, "A Product Team has applied confirmation and halt controls to the tools its agent may call and operates them itself", is the Product Team's.
+
+## Exceptions
+
+Settled by a recorded decision, a domain or context map, the graph (candidate) or a catalog rule:
+
+- **Controls that are not verified are not relied on.** A person designs and verifies them with AI help (graph mode reason); no team relies on them before that.
+- **The Product Team applies and operates them.** "Each Product Team owns and oversees its own agent" (Technical domain map, Decisions from review; [Product Team policy](../../../product-team/knowledge-catalog/policies/team-owns-and-oversees-its-own-ai-agent.md)). Setting the autonomy level, confirming an action, halting the agent and restricting or restoring it are the team's ([Production AI agent oversight](../../../product-team/knowledge-catalog/capabilities/production-ai-agent-oversight.md); [Agent tool exposure](../../../product-team/knowledge-catalog/capabilities/agent-tool-exposure.md)).
+- **Built and tested only in the Technical Team's tools-development sandboxes; operated by the Technical Team on no product** ([policy](../policies/tools-development-sandboxes-are-non-production.md); Technical domain map, scope decision "Production operations").
+- **The controls carry no rule of their own.** What autonomy an agent may have and which checks apply follow the standards path: the Technical Team proposes the requirements and the Management Team's Standards subdomain approves them (Technical domain map, Decisions from review). The controls fix no autonomy level, no confirmation requirement and no automatic halt on a team's behalf.
+- **Halting an agent is not retiring its identity.** The agent's identity and access are created, scoped and revoked in Business Support's Identity & access management (journey stages 1, 2 and 6). The controls grant or revoke no identity or access.
+- **They bind no team.** Only standards approved by the Standards subdomain are binding (Technical domain map, purpose); controls the Technical Team offers are a candidate recommendation, recorded in the one register ([policy](../policies/one-register-of-recommendations-and-adoptions.md)).
+
+Not settled; each is an open question:
+
+- How the controls reach a Product Team (Open questions 1).
+- How a tool's confirmation requirement is declared (Open questions 2).
+- Which wrong actions halt an agent automatically (Open questions 3).
+- What autonomy levels exist while no AI agent requirement is approved (Open questions 4).
+- Whether the controls also serve agents and services in corporate systems (Open questions 5).
+
+## Rules it depends on
+
+- [Tools-development sandboxes are non-production and are for the Technical Team's tools development](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft).
+- [The Technical Team keeps one register of what it has recommended and who adopted it](../policies/one-register-of-recommendations-and-adoptions.md) (Technical Team, draft).
+- [The team owns and oversees its own AI agent](../../../product-team/knowledge-catalog/policies/team-owns-and-oversees-its-own-ai-agent.md) (Product Team, draft).
+- Technical domain map, Decisions from review, "Who owns AI governance for product AI agents?": recorded decision; no Technical catalog entry.
+- No law is stated here. Whether human oversight of, or a means to halt, an AI agent is required by law in the US (federal or a state) or Canada has no source in the RAG (see the notes' evidence needed).
+
+## Used by
+
+- `bss:journey/agent-and-service-identity-lifecycle`, "Giving an AI agent or service an identity and access", stage 3, "Controls on agent actions". The specification and contract are written for this journey.
+- Also, in the graphs, not taken through phase 5 here: `tech:journey/agent-control-tooling-release` (stages 2 and 3), `tech:journey/ai-agent-requirements-proposal` (stage 4), `pt:journey/ai-agent-misbehaviour` (stage 2) and `pt:journey/agent-tool-exposure-request` (stage 4).
+
+## Specification
+
+[`../specifications/agent-confirmation-and-halt-controls.feature`](../specifications/agent-confirmation-and-halt-controls.feature)
+
+## Contract
+
+[`../contracts/agent-confirmation-and-halt-controls.md`](../contracts/agent-confirmation-and-halt-controls.md) (draft). No cross-domain contract is written: no context-map row carries the controls to a Product Team.
+
+## Personal data
+
+None is needed to build the controls. A confirmation recorded in a product may name the person who confirmed; that stays in the team's product, never here. Which data may be used to test the controls in a sandbox is not stated (sandbox policy, Not settled).
+
+## Open questions
+
+1. **Route to the Product Team.** The graph relates the capability to the Product Team's SRE and Contracts & MCP tool catalog, but no context-map row in either team carries the controls to a Product Team, nor a team's need into Automation & agent tooling. Needs agreement from `pt-product-development` and `pt-product-ontology`.
+2. **Declaring a tool's confirmation requirement.** "How a tool's confirmation requirement is declared (in permissions.yaml or elsewhere) is not decided" (gap, `tech:journey/agent-control-tooling-release`, stage 3). Which tool actions need confirmation is also open on the Product Team's side ([Agent tool exposure](../../../product-team/knowledge-catalog/capabilities/agent-tool-exposure.md), open question 3). Touches MCP tool generation (this domain) and Permissions file tooling (`tech-delivery-practices-tooling`).
+3. **Automatic halts.** Which wrong actions halt an agent with no person's approval is not written; the Product Team's oversight asks this domain for a proposal ([Production AI agent oversight](../../../product-team/knowledge-catalog/capabilities/production-ai-agent-oversight.md), open question 2). It is a standards-path matter (`tech-architecture-standards`, `mgmt-shared-operations`).
+4. **Autonomy levels.** No AI agent requirement is approved, so no set of autonomy levels is defined; whether controls may be offered against proposed requirements is not recorded.
+5. **Agents in corporate systems.** The journey covers agents and services "in a product or in corporate systems"; the graph describes the controls for "a Product Team". Whether they also serve agents the Management or Business Support Team runs is not recorded.
+6. **Verifier.** The mode reason says "a person"; this entry takes the accountable role.
+7. **Emergency stop across teams.** Whether, in a security incident, an agent is stopped by its team's halt control or by revoking its access in Identity & access management is not recorded. Needs agreement from `bss-data-management-security`.
+8. **Role question, parked:** who holds the Agent tooling engineer role is a role question for the Management domain map's open questions.

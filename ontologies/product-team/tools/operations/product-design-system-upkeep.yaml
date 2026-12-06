@@ -1,0 +1,249 @@
+# Tool design for the capability "Product design system upkeep". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/product-design-system-upkeep, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: AI drafts changes and finds inconsistencies but approves none;
+# nobody outside the team changes the product's design system; nothing here
+# implements or deploys a change, or claims accessibility conformance.
+
+id: "pt:tools/operations/product-design-system-upkeep"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/product-design-system-upkeep"
+contract: "pt:catalog/contract/product-design-system-upkeep"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product design workspace."
+
+operations:
+  - id: "pt:operation/product-design-system-upkeep/check-design-system-consistency"
+    purpose: "Find where the product's interface or design system departs from the product's design system, or from a shared release being taken in."
+    kind: query
+    when_to_use: >-
+      Use it when the interface may have drifted, or when a shared design system release
+      or accessibility practice is being taken in, to find what a change would need to address.
+    when_not_to_use: >-
+      Its findings change nothing and are never an approved change or an accessibility review.
+    inputs:
+      - fact: "The product's design system"
+        from: "pt:subdomain/product-design-ux"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "A released shared design system version"
+        from: "tech:subdomain/design-systems-ux-practices"
+        personal_data: false
+        required: conditional
+        note: "When a shared release is taken in; the cross-domain contract's design system row is open (contract open question 1)."
+    outputs:
+      - fact: "The design system inconsistencies found"
+        to: "pt:role/product-designer"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 5]
+    errors:
+      - "pt.not-found.product-design-system-not-found"
+    permission: "pt:permission/product-design-system-upkeep/check-design-system-consistency"
+    callers:
+      roles:
+        - "pt:role/product-designer"
+        - "pt:role/product-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/product-design-system-upkeep/propose-design-system-change"
+    purpose: "Draft a change to the product's design system, with AI help, for the Product designer's approval."
+    kind: command
+    when_to_use: >-
+      Use it to prepare a change from a shared release or accessibility practice taken in,
+      or from inconsistencies found. The change is not current until the Product designer approves it.
+    when_not_to_use: >-
+      It does not make the change current, implement it or deploy it, and it never takes a
+      change made or approved outside the team.
+    inputs:
+      - fact: "The product's design system"
+        from: "pt:subdomain/product-design-ux"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "A released shared design system version"
+        from: "tech:subdomain/design-systems-ux-practices"
+        personal_data: false
+        required: conditional
+        note: "When a shared release is taken in."
+      - fact: "The accessibility practice"
+        from: "tech:subdomain/design-systems-ux-practices"
+        personal_data: false
+        required: conditional
+        note: "When accessibility guidance changes."
+      - fact: "The design system inconsistencies found"
+        from: "pt:subdomain/product-design-ux"
+        personal_data: false
+        required: conditional
+        note: "When the interface has drifted."
+      - fact: "Implementation input"
+        from: "pt:role/product-engineer"
+        personal_data: false
+        required: conditional
+        note: "When the change touches components."
+      - fact: "The binding accessibility requirements"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Not decided; depends on where the customers are (contract open question 3)."
+    outputs:
+      - fact: "A drafted design system change"
+        to: "pt:role/product-designer"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [1, 3, 5]
+    errors:
+      - "pt.not-found.product-design-system-not-found"
+      - "pt.not-permitted.product-design-system-changed-outside-team"
+      - "pt.undecided.binding-accessibility-requirements"
+    permission: "pt:permission/product-design-system-upkeep/propose-design-system-change"
+    callers:
+      roles:
+        - "pt:role/product-designer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-designer"
+      moment: before_effect
+      what_is_approved: "The drafted design system change, before it becomes current."
+    open: true
+    open_note: "Contract open question 3: which accessibility requirements bind the product."
+
+  - id: "pt:operation/product-design-system-upkeep/approve-design-system-change"
+    purpose: "Approve a drafted change, so that it is current in the product's design system and available to Product engineering to implement."
+    kind: command
+    when_to_use: >-
+      Use it when the Product designer has reviewed the drafted change and accepts it.
+    when_not_to_use: >-
+      Never called by an AI agent and never by anyone outside the team. Approving does not
+      implement or deploy the change and claims no accessibility conformance.
+    inputs:
+      - fact: "A drafted design system change"
+        from: "pt:subdomain/product-design-ux"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The Product designer's decision"
+        from: "pt:role/product-designer"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The product's updated design system"
+        to: "pt:subdomain/product-design-ux"
+        personal_data: false
+      - fact: "The product's updated design system"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 3, 4]
+    errors:
+      - "pt.not-found.design-system-change-not-found"
+      - "pt.not-permitted.product-design-system-changed-outside-team"
+      - "pt.undecided.design-system-change-approver"
+    permission: "pt:permission/product-design-system-upkeep/approve-design-system-change"
+    callers:
+      roles:
+        - "pt:role/product-designer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-designer"
+      moment: before_effect
+      what_is_approved: "The drafted design system change."
+    open: true
+    open_note: "Contract open question 2: whether anyone besides the Product designer must also approve."
+
+  - id: "pt:operation/product-design-system-upkeep/decline-design-system-change"
+    purpose: "Decline a drafted change, so that the product's design system stays as it was."
+    kind: command
+    when_to_use: >-
+      Use it when the Product designer does not accept the drafted change.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not undo a change already current.
+    inputs:
+      - fact: "A drafted design system change"
+        from: "pt:subdomain/product-design-ux"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the change is not made"
+        to: "pt:subdomain/product-design-ux"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "pt.not-found.design-system-change-not-found"
+      - "pt.declined.design-system-change-not-accepted"
+    permission: "pt:permission/product-design-system-upkeep/decline-design-system-change"
+    callers:
+      roles:
+        - "pt:role/product-designer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-designer"
+      moment: before_effect
+      what_is_approved: "That the change is declined."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/product-design-system-upkeep/read-product-design-system"
+    purpose: "Read the product's current design system and the drafted changes awaiting the Product designer."
+    kind: query
+    when_to_use: >-
+      Use it to see which components, patterns and styles are current, for example before
+      implementing them in the product, and which drafted changes are not yet approved.
+    when_not_to_use: >-
+      It changes nothing. A drafted change it shows is never a design to implement.
+    inputs:
+      - fact: "The product asked about"
+        from: "pt:subdomain/product-design-ux"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The product's design system"
+        to: "pt:role/product-engineer"
+        personal_data: false
+      - fact: "A drafted design system change"
+        to: "pt:role/product-designer"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.product-design-system-not-found"
+      - "pt.not-ready.design-system-change-not-approved"
+    permission: "pt:permission/product-design-system-upkeep/read-product-design-system"
+    callers:
+      roles:
+        - "pt:role/product-designer"
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: the row 'designs' to Product engineering is inside the domain, and no context-map row joins Product design & UX to Customer success & accounts or carries proven patterns back to Design systems & UX practices (contract open question 4)."
+  - "Whether anyone besides the Product designer must approve a change is undecided (contract open question 2)."
+  - "Which accessibility requirements bind the product is undecided; no operation claims conformance (contract open question 3)."

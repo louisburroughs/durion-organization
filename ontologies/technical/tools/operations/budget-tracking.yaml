@@ -1,0 +1,185 @@
+# Tool design for the capability "Budget tracking" (Technical Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/budget-tracking, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: this capability follows the Technical Team's OWN spending only.
+# It approves or refuses no spending and changes no budget, no plan and no books.
+# An adjustment of plans is only proposed here; the team agrees it by consensus.
+# What counts as a variance is not set; no operation applies an assumed measure.
+
+id: "tech:tools/operations/budget-tracking"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/budget-tracking"
+contract: "tech:catalog/contract/budget-tracking"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
+
+operations:
+  - id: "tech:operation/budget-tracking/record-spend-against-budget"
+    purpose: "Set the Technical Team's reported spend for a period against its operating budget and keep the resulting budget position."
+    kind: command
+    when_to_use: >-
+      Use it when Payables has issued the Technical Team's spend report for a period.
+    when_not_to_use: >-
+      Never for another team's spend. It approves or refuses no spending, changes neither
+      the budget nor the books, and shows only spend that was reported and a budget the team has set.
+    inputs:
+      - fact: "The Technical Team's operating budget"
+        from: "tech:subdomain/team-budget-profit-share-allocation"
+        personal_data: false
+        required: always
+      - fact: "The Technical Team's spend report"
+        from: "mgmt:subdomain/payables"
+        personal_data: true
+        required: always
+        note: "Flagged until decided: whether the report shows which person claimed or spent. No cross-domain contract carries the row yet (contract open question 3)."
+      - fact: "The period the report covers"
+        from: "mgmt:subdomain/payables"
+        personal_data: false
+        required: open
+        note: "Open: schedule and period, and whether the period must be closed (contract open question 2)."
+    outputs:
+      - fact: "The budget position"
+        to: "tech:subdomain/team-budget-profit-share-allocation"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 4, 5, 6]
+    errors:
+      - "tech.not-ready.operating-budget-missing"
+      - "mgmt.not-found.spend-report-not-issued"
+      - "mgmt.undecided.spend-reporting-period"
+      - "tech.not-permitted.not-technical-team-spend"
+      - "tech.not-permitted.tracking-changes-no-budget"
+    permission: "tech:permission/budget-tracking/record-spend-against-budget"
+    callers:
+      roles:
+        - "tech:role/team-budget-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2, 3 and 5: the period, the missing cross-domain contract, and what the report holds."
+
+  - id: "tech:operation/budget-tracking/read-budget-position"
+    purpose: "Read the Technical Team's spending for a period compared with its operating budget, and what is left."
+    kind: query
+    when_to_use: >-
+      Use it to see how the Technical Team's spending stands against its own budget,
+      for example before the team weighs a spending item or reports its budget risks.
+    when_not_to_use: >-
+      It says nothing about another team's budget or a funding envelope.
+      It is not the spend report itself; that is read in Payables.
+    inputs:
+      - fact: "The Technical Team's operating budget"
+        from: "tech:subdomain/team-budget-profit-share-allocation"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The budget position"
+        to: "tech:role/team-budget-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 6]
+    errors:
+      - "tech.not-ready.operating-budget-missing"
+      - "mgmt.not-found.spend-report-not-issued"
+      - "tech.not-permitted.not-technical-team-spend"
+    permission: "tech:permission/budget-tracking/read-budget-position"
+    callers:
+      roles:
+        - "tech:role/team-budget-steward"
+        - "tech:role/work-coordinator"
+        - "tech:role/consensus-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/budget-tracking/check-budget-variance"
+    purpose: "Check whether the Technical Team's spending shows a variance from its operating budget."
+    kind: query
+    when_to_use: >-
+      Use it after spend has been set against the budget, to learn whether there is a variance
+      for which an adjustment of plans should be put to the team.
+    when_not_to_use: >-
+      It adjusts no plan and changes no budget. While no measure of a variance is set,
+      it gives the budget position and raises the open question instead of a verdict.
+    inputs:
+      - fact: "What counts as a variance"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Not set (contract open question 1)."
+    outputs:
+      - fact: "The variance"
+        to: "tech:role/team-budget-steward"
+        personal_data: false
+      - fact: "The variance"
+        to: "tech:subdomain/project-management"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 4]
+    errors:
+      - "tech.not-ready.operating-budget-missing"
+      - "mgmt.not-found.spend-report-not-issued"
+      - "tech.undecided.budget-variance-not-defined"
+    permission: "tech:permission/budget-tracking/check-budget-variance"
+    callers:
+      roles:
+        - "tech:role/team-budget-steward"
+        - "tech:role/work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: what counts as a variance, who is told and when, is not set."
+
+  - id: "tech:operation/budget-tracking/propose-plan-adjustment"
+    purpose: "Put an adjustment of the team's plans, prepared after a variance, to the team's members for agreement by consensus."
+    kind: command
+    when_to_use: >-
+      Use it when a variance has been found and the Team budget steward and the Work coordinator
+      have prepared an adjustment of plans for the team to weigh.
+    when_not_to_use: >-
+      It puts forward a proposal only: no plan and no budget changes until the team agrees it
+      by consensus in Consensus decision-making. Never used to approve or refuse spending.
+    inputs:
+      - fact: "The variance"
+        from: "tech:subdomain/team-budget-profit-share-allocation"
+        personal_data: false
+        required: always
+      - fact: "The team's planned work"
+        from: "tech:subdomain/project-management"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A proposed adjustment of plans"
+        to: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [3, 4, 5]
+    errors:
+      - "tech.undecided.budget-variance-not-defined"
+      - "tech.not-permitted.tracking-changes-no-budget"
+    permission: "tech:permission/budget-tracking/propose-plan-adjustment"
+    callers:
+      roles:
+        - "tech:role/team-budget-steward"
+        - "tech:role/work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract precondition 3 and open question 1: a variance is not defined, so when a proposal is due cannot be stated."
+
+events: []
+
+open_questions:
+  - "No event is written: the spend report crosses from Payables on a context-map row that has no cross-domain contract yet; Payables is the side that exposes it."
+  - "The variance and the proposed adjustment stay inside Team Management (Team budget & profit-share allocation to Project management and Consensus decisions & escalation), where subdomains may share a model."
+  - "The secondary mode (AI-led and human-approved) covers the adjustment of plans; the approval it speaks of is the members' consensus, held in Consensus decision-making, so no approval block is put on the proposal here."

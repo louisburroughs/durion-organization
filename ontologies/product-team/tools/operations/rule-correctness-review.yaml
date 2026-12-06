@@ -1,0 +1,244 @@
+# Tool design for the capability "Rule correctness review" (Product Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/rule-correctness-review, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# The mode is AI-assisted: AI gathers the evidence and cases and compares them
+# with the rule; the Catalog steward judges the outcome. No AI agent records an
+# outcome. No operation corrects, approves or removes an entry or changes the
+# domain model. No event is emitted: what the review passes on stays inside the
+# Product Ontology domain.
+
+id: "pt:tools/operations/rule-correctness-review"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/rule-correctness-review"
+contract: "pt:catalog/contract/rule-correctness-review"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product ontology repository Durion builds."
+
+operations:
+  - id: "pt:operation/rule-correctness-review/request-rule-review"
+    purpose: "Open the review of an approved rule, with the reason it is reviewed."
+    kind: command
+    when_to_use: >-
+      Use it when a rule review, incident, support question or customer dispute suggests an approved entry
+      is wrong, when a rule is flagged by coverage or freshness measures, or when a defect may lie in the catalog.
+    when_not_to_use: >-
+      Never for a draft or proposal, which goes to Meaning approval. Opening a review judges nothing and
+      changes nothing in the catalog.
+    inputs:
+      - fact: "The rule under review"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+      - fact: "Why the rule is reviewed"
+        from: "pt:role/catalog-steward"
+        personal_data: true
+        required: always
+        note: "A support question or incident report may hold a customer's details; flagged until decided (contract open question 5). No row carries it in from Customer support or Product engineering (open question 4)."
+    outputs:
+      - fact: "The rule under review"
+        to: "pt:role/catalog-steward"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [4]
+    errors:
+      - "pt.not-permitted.correctness-review-only-of-approved-rules"
+      - "pt.not-ready.rule-review-reason-not-stated"
+      - "pt.undecided.rule-review-selection-not-defined"
+      - "pt.undecided.support-patterns-to-catalog-handover-not-agreed"
+    permission: "pt:permission/rule-correctness-review/request-rule-review"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What selects a rule for a due review, and how a suspected error reaches the review from Customer support, are not decided (contract open questions 2 and 4)."
+
+  - id: "pt:operation/rule-correctness-review/check-rule-against-evidence"
+    purpose: "Gather the practitioner evidence and real cases and compare them with the rule, using the Technical Team's method, for the person judging."
+    kind: query
+    when_to_use: >-
+      Use it on every rule under review, before the Catalog steward judges it; it also brings in the
+      consistency checks and the rule's fit with the domain model.
+    when_not_to_use: >-
+      Its result is a comparison, not an outcome, and it is never a rule of the product. A clean consistency
+      check does not confirm a rule.
+    inputs:
+      - fact: "The rule under review"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+      - fact: "Practitioner evidence and real cases"
+        from: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: true
+        required: always
+        note: "Flagged until it is decided whether review evidence may hold personal data (contract open question 5)."
+      - fact: "The method for checking that a rule is right"
+        from: "tech:subdomain/ontology-quality-validation-tooling"
+        personal_data: false
+        required: always
+        note: "Which Technical Team method applies at stage 2 of Correcting a wrong catalog entry is open (contract open question 1)."
+      - fact: "Consistency checks"
+        from: "tech:subdomain/ontology-quality-validation-tooling"
+        personal_data: false
+        required: conditional
+        note: "When available; never enough on its own."
+      - fact: "The rule's fit with the domain model"
+        from: "pt:role/domain-modeler"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The comparison of evidence with the rule"
+        to: "pt:role/catalog-steward"
+        personal_data: true
+    preconditions: [1, 3, 4]
+    guarantees: [2, 3, 6]
+    errors:
+      - "pt.not-ready.rule-review-evidence-not-held"
+      - "pt.provider-unavailable.rule-correctness-method-unavailable"
+      - "pt.undecided.rule-correctness-method-for-correction-not-defined"
+      - "pt.undecided.personal-data-in-rule-review-evidence"
+      - "pt.not-found.rule-review-not-found"
+    permission: "pt:permission/rule-correctness-review/check-rule-against-evidence"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+        - "pt:role/practitioner-researcher"
+        - "pt:role/domain-modeler"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which method applies, and whether the evidence may hold personal data, are open (contract open questions 1 and 5)."
+
+  - id: "pt:operation/rule-correctness-review/record-review-outcome"
+    purpose: "Record the Catalog steward's judgement on a reviewed rule: confirmed, found wrong, or to be remodeled."
+    kind: command
+    when_to_use: >-
+      Use it when the Catalog steward has weighed the comparison, the evidence and the rule's fit with the
+      domain model and reached a judgement.
+    when_not_to_use: >-
+      Never called by an AI agent, and never on consistency checks alone. It corrects, approves and removes
+      nothing; a confirmed rule leaves the catalog unchanged.
+    inputs:
+      - fact: "The comparison of evidence with the rule"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: true
+        required: always
+        note: "Flagged as its evidence is (contract open question 5)."
+      - fact: "The Catalog steward's judgement"
+        from: "pt:role/catalog-steward"
+        personal_data: true
+        required: always
+        note: "Whether the role or the person judging is recorded is not decided; flagged until it is."
+    outputs:
+      - fact: "The review outcome"
+        to: "pt:role/catalog-steward"
+        personal_data: false
+    preconditions: [1, 3, 4]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "pt.not-permitted.consistency-is-not-correctness"
+      - "pt.not-ready.rule-review-outcome-not-judged"
+      - "pt.not-permitted.rule-review-changes-no-meaning"
+      - "pt.undecided.rule-review-outcome-record-not-defined"
+      - "pt.not-found.rule-review-not-found"
+    permission: "pt:permission/rule-correctness-review/record-review-outcome"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Where an outcome, and especially a confirmation, is recorded, and whether the Catalog steward judges alone, are open (contract open questions 3 and 7)."
+
+  - id: "pt:operation/rule-correctness-review/hand-over-rule-finding"
+    purpose: "Pass a rule found wrong to Catalog error correction, or a rule to be remodeled to Domain modeling & context mapping, with the evidence that shows it."
+    kind: command
+    when_to_use: >-
+      Use it once the Catalog steward has recorded that the rule is found wrong or cannot be put right
+      without remodeling the domain.
+    when_not_to_use: >-
+      Never before the outcome is judged, and never for a confirmed rule. It drafts no correction and
+      changes no model; those are done where they sit.
+    inputs:
+      - fact: "The review outcome"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+      - fact: "Practitioner evidence and real cases"
+        from: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: true
+        required: always
+        note: "Flagged until decided (contract open question 5)."
+    outputs:
+      - fact: "The rule found wrong, with the evidence"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: true
+      - fact: "The rule to be remodeled, with the evidence"
+        to: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: true
+    preconditions: [1, 3]
+    guarantees: [4, 5, 6]
+    errors:
+      - "pt.not-ready.rule-review-outcome-not-judged"
+      - "pt.not-permitted.rule-review-changes-no-meaning"
+      - "pt.not-permitted.research-finding-is-not-a-rule"
+      - "pt.not-found.rule-review-not-found"
+    permission: "pt:permission/rule-correctness-review/hand-over-rule-finding"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How a rule passed to remodeling enters the remodeling journey, and whether the finding goes to Product engineering in a defect, are open (contract open questions 4 and 6)."
+
+  - id: "pt:operation/rule-correctness-review/read-review-outcome"
+    purpose: "Read the outcome of a rule's review and the evidence behind it."
+    kind: query
+    when_to_use: >-
+      Use it before drafting a correction of a rule found wrong, or to see whether a rule has been confirmed
+      against practitioner evidence.
+    when_not_to_use: >-
+      A confirmation is not approval of new meaning, and the outcome is not a rule of the product. It
+      changes nothing.
+    inputs:
+      - fact: "The rule under review"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Any of the calling roles."
+    outputs:
+      - fact: "The review outcome"
+        to: "open"
+        personal_data: false
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "pt.not-found.rule-review-not-found"
+    permission: "pt:permission/rule-correctness-review/read-review-outcome"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+        - "pt:role/practitioner-researcher"
+        - "pt:role/domain-modeler"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event: the finding passes to Catalog error correction and Domain modeling & context mapping, both in the Product Ontology domain; no row carries it to Product engineering (contract open question 4)."
+  - "The row 'The method for checking that a rule is right' has no cross-domain contract yet; the Technical Team owns what it exposes."
+  - "The evidence, the comparison and the judgement are flagged as personal data until decided; the flags have not been reviewed by Data Management & Security."

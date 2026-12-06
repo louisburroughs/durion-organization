@@ -1,0 +1,116 @@
+---
+id: tech:catalog/contract/backup-and-recovery-requirements-proposal
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/backup-and-recovery-requirements-proposal
+graph_nodes: [tech:capability/backup-and-recovery-requirements-proposal]
+sources:
+  - tech:catalog/capability/backup-and-recovery-requirements-proposal
+  - tech:catalog/specification/backup-and-recovery-requirements-proposal
+  - tech:catalog/contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements
+  - mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk
+  - bss:catalog/policy/security-policies-published-once-for-every-team
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+---
+
+# Backup and recovery requirements proposal: capability contract
+
+Promises the Management Team's Standards subdomain that every set of proposed backup and recovery requirements it receives from the Technical Team has been approved by the Standards proposer, and promises every Product Team and Enterprise risk that a proposal binds nobody, runs no product's backups and sets nothing in the corporate continuity plan. Written for `mgmt:journey/technical-standard-approval`, stage 1; the grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| Backup and recovery patterns | Patterns in the reference architectures | Reference architectures & patterns, same domain (row "proven patterns"; Reference architect) | no | when a pattern applies |
+| The corporate continuity plan the requirements sit beside | What the corporation's own plan relies on from products | Enterprise risk (graph edge). Open: no context-map row (entry, open question 2) | no | Open |
+| Reliability practices | Practices that help teams meet the requirements | Reliability & observability practices (graph edge). Open: no context-map row (entry, open question 3) | no | Open |
+| Security and privacy policies built into the draft | The policies the requirements must meet | Technical standards (`tech:capability/security-policy-incorporation`) | no | when a policy applies |
+| The approved backup and recovery requirements in force | The requirements and version in force | Standards (`mgmt:capability/standards-publication-and-versioning`) | no | for a revision |
+| The Standards proposer's decision | Approval of the draft as the Technical Team's proposal, or a decline | Standards proposer (`tech:role/standards-proposer`) | no | always, before anything is submitted |
+| Standards' decision on the proposal | Approved, or returned with reasons | Standards (`mgmt:role/standards-steward`) | no | after submission |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| Drafted backup and recovery requirements | Requirements drafted with AI, awaiting the Standards proposer | Standards proposer | no |
+| Proposed backup and recovery requirements | The Technical Team's proposal, as the Standards proposer approved it | Standards (`tech:catalog/contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements`) | no |
+| The proposal with Standards' decision | A submitted proposal and the decision returned on it | Technical standards (Standards proposer; Reference architect) | no |
+
+## Preconditions
+
+1. For drafted requirements to be approved, declined or read: they exist, awaiting the Standards proposer (scenarios "Requirements the Standards proposer has not approved are not submitted", "Declined requirements are not submitted").
+2. For a submission: the Standards proposer has approved the draft (scenario "Approved backup and recovery requirements are submitted to Standards"; graph mode reason).
+3. For a revision: the requirements concerned are approved and published (`mgmt:catalog/contract/standards-publication-and-versioning`, preconditions 2 and 3).
+4. For a draft drawn on the corporate continuity plan or reliability practice: Open (entry, open questions 2 and 3).
+5. For a submitted proposal to be read: it has been submitted (guarantee 1).
+
+## Guarantees
+
+1. Requirements the Standards proposer has approved are submitted to Standards as proposed backup and recovery requirements, and the Standards steward has them for a decision ("Approved backup and recovery requirements are submitted to Standards").
+2. Nothing is submitted before the Standards proposer approves it ("Requirements the Standards proposer has not approved are not submitted").
+3. Declined requirements are not submitted, and the approved requirements in force are unchanged ("Declined requirements are not submitted").
+4. Proposed requirements bind no team and stay advice until Standards approves them ("Proposed requirements bind no team and run no product's backups"; Technical domain map, Decisions from review).
+5. This capability runs, checks or rehearses no product's backups or recovery; each Product Team meets the approved requirements in its own product ("Proposed requirements bind no team and run no product's backups"; `mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk`, point 2).
+6. Nothing in the corporate continuity plan is set or changed here ("The proposal does not set the corporate continuity plan"; same policy, points 1 and 2).
+
+Not promised, because nothing recorded supports it: what a testable form requires (entry, open question 1); what the requirements hold (open question 4); that the teams are consulted first (open question 5).
+
+## Error behaviour
+
+New codes are reported in the run notes; the others exist in `contracts/errors.md`.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| Drafted requirements are approved, declined or read and none exist | `tech.not-found.standard-proposal-draft-not-found` | Nothing changes | Has the draft prepared first |
+| Requirements are to be submitted and the Standards proposer has not approved them | `tech.not-ready.standard-proposal-not-approved` | Nothing is submitted (guarantee 2) | Puts the draft to the Standards proposer |
+| The Standards proposer declines the draft | `tech.declined.standard-proposal-draft-not-accepted` | Nothing is submitted (guarantee 3) | Redrafts, or leaves it |
+| A revision names requirements that are not approved and published | `mgmt.not-found.standard-not-published` | Nothing is submitted | Checks which standard is meant |
+| Proposed requirements are treated as binding or published before Standards approves them | `tech.declined.standard-proposal-binds-no-team` | Nothing binds (guarantee 4) | Waits for Standards' decision |
+| The proposal is asked to run, check or rehearse a product's backups or recovery | `tech.declined.product-backup-and-recovery-stays-with-team` | Nothing is done in any product (guarantee 5) | Takes it to the Product Team that owns the product |
+| The proposal is asked to set or change the corporate continuity plan | `tech.declined.continuity-plan-not-set-here` | The plan is unchanged (guarantee 6) | Takes it to Enterprise risk (Corporate continuity planning) |
+| The draft is to draw on the corporate continuity plan or reliability practice and no route is agreed | `tech.undecided.backup-requirements-input-route` | Nothing is drawn on an assumed route | Stops and raises the open question (entry, open questions 2 and 3) |
+| It is needed what a testable form requires | `tech.undecided.backup-requirements-testability-not-defined` | Nothing is submitted on an assumed form | Stops and raises the open question (entry, open question 1) |
+| It is needed what the requirements must hold | `tech.undecided.standard-proposal-content-not-defined` | Nothing is submitted on an assumed content | Stops and raises the open question (entry, open question 4) |
+| Requirements are to be submitted and it is needed whether the teams must be consulted first | `tech.undecided.standards-consultation-before-submission` | Nothing is submitted on an assumed rule | Stops and raises the open question (entry, open question 5) |
+| A submitted proposal is asked for and none exists | `tech.not-found.standard-proposal-not-found` | Nothing is returned | Checks which proposal is meant |
+| Returned requirements are to be submitted again | `tech.undecided.standard-proposal-resubmission-after-decline` | The returned proposal stays as returned | Stops and raises the open question |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk` (points 1 and 2): guarantees 5 and 6, `tech.declined.product-backup-and-recovery-stays-with-team`, `tech.declined.continuity-plan-not-set-here`.
+- `bss:catalog/policy/security-policies-published-once-for-every-team`: the input "Security and privacy policies built into the draft"; taken as given.
+- "Only approved standards are binding" (Technical domain map; no catalog entry): guarantee 4.
+
+## Related capabilities
+
+Edges to other capabilities of `mgmt:journey/technical-standard-approval`. Report only; proposed.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Backup and recovery requirements approval (`mgmt:capability/backup-and-recovery-requirements-approval`) | requires | Backup and recovery requirements proposal | Standards decides only on requirements the Technical Team proposed (domain maps, Decisions from review; row "AI agent and backup-and-recovery requirements proposed for approval") |
+| Security policy incorporation (`tech:capability/security-policy-incorporation`) | precedes | Backup and recovery requirements proposal | The policies are built into the draft before the Standards proposer approves it. Not `requires`: only when a policy applies |
+
+## Links
+
+- Capability entry: [`../capabilities/backup-and-recovery-requirements-proposal.md`](../capabilities/backup-and-recovery-requirements-proposal.md)
+- Specification: [`../specifications/backup-and-recovery-requirements-proposal.feature`](../specifications/backup-and-recovery-requirements-proposal.feature)
+- Rules: [`corporate-continuity-plan-sits-in-enterprise-risk`](../../../management/knowledge-catalog/policies/corporate-continuity-plan-sits-in-enterprise-risk.md); [`security-policies-published-once-for-every-team`](../../../business-support/knowledge-catalog/policies/security-policies-published-once-for-every-team.md)
+- Decisions: Technical domain map, "Who sets the backup and recovery requirements every product must meet?"; Management domain map, "Who owns business continuity?"
+- Cross-domain contracts it relies on: [`technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements`](technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements.md)
+
+## Open questions
+
+1. What a testable form requires (entry, open question 1).
+2. No row from Enterprise risk for the corporate continuity plan (entry, open question 2): precondition 4.
+3. No row from Reliability & observability practices (entry, open question 3): precondition 4.
+4. What the requirements hold (entry, open question 4).
+5. Consultation before submission (entry, open question 5).
+6. Which Management capability decides (entry, open question 6).
+7. Guarantees 1 to 3 rest on the graph's candidate mode; guarantees 4 to 6 on draft domain maps and a draft Management policy.

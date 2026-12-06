@@ -1,0 +1,151 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/continuity-plan-exercising.
+# Scope: preparing an exercise of the corporate continuity plan, and recording what an exercise or a
+# declared emergency showed (journey mgmt:journey/cross-team-emergency, stage 7).
+id: "mgmt:tools/operations/continuity-plan-exercising"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/continuity-plan-exercising"
+contract: "mgmt:catalog/contract/continuity-plan-exercising"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an enterprise risk register application."
+
+operations:
+  - id: "mgmt:operation/continuity-plan-exercising/propose-exercise"
+    purpose: "Prepare an exercise of the corporate continuity plan: the disruption to rehearse, drawn from the plan last approved."
+    kind: command
+    when_to_use: >-
+      Use it when an exercise of the corporate plan is scheduled and a scenario is to be prepared for
+      the people who would act in that disruption.
+    when_not_to_use: >-
+      Do not use it to rehearse a product's own recovery, to declare an emergency or to use emergency
+      access. Preparing a scenario holds no exercise and changes no plan.
+    inputs:
+      - fact: "The corporate continuity plan"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "An exercise scenario"
+        to: "mgmt:role/continuity-and-emergency-coordinator"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3, 4, 6, 7]
+    errors:
+      - "mgmt.not-ready.continuity-plan-not-approved"
+      - "mgmt.undecided.exercise-schedule-and-scope-not-defined"
+      - "mgmt.not-permitted.exercise-decides-nothing"
+      - "mgmt.not-permitted.product-recovery-not-exercised-here"
+    permission: "mgmt:permission/continuity-plan-exercising/propose-exercise"
+    callers:
+      roles:
+        - "mgmt:role/continuity-and-emergency-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How often the plan is exercised and on which scenarios is not recorded (contract open question 3)."
+
+  - id: "mgmt:operation/continuity-plan-exercising/record-findings"
+    purpose: "Record what an exercise, or a declared emergency, showed about the plan, and pass it to continuity planning and risk reporting."
+    kind: command
+    when_to_use: >-
+      Use it after the people who would act have rehearsed a scenario, or at the review stage of a
+      declared emergency, to record the findings against the plan last approved. The findings go to
+      Corporate continuity planning as an input and to the Enterprise risk officer for risk reporting.
+    when_not_to_use: >-
+      Recording findings does not revise the plan, and never holds, changes or approves a team's own
+      post-incident review. An AI agent may write up findings only in a session a person drives.
+    inputs:
+      - fact: "The corporate continuity plan"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+      - fact: "What the people who took part observed"
+        from: "mgmt:role/continuity-and-emergency-coordinator"
+        personal_data: false
+        required: conditional
+        note: "For an exercise. Workplace technology & support's part crosses no context-map row; whether findings may name people is open (contract open questions 4 and 5)."
+      - fact: "The record of a declared emergency and its binding decisions"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: conditional
+        note: "In mgmt:journey/cross-team-emergency, stage 7. Whether the review sits here and whether it waits for closure are open (contract open questions 1 and 2)."
+      - fact: "A team's post-incident review findings"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "From Product Team SRE or Business Support Security operations & incident response; no context-map row (contract open question 4)."
+      - fact: "A Product Team's recovery results"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "When reported (pt:journey/backup-and-recovery-assurance, stage 8). No context-map row."
+    outputs:
+      - fact: "Exercise findings"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+      - fact: "Findings for risk reporting"
+        to: "mgmt:role/enterprise-risk-officer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5, 7]
+    errors:
+      - "mgmt.not-ready.continuity-plan-not-approved"
+      - "mgmt.not-found.declared-emergency-not-found"
+      - "mgmt.not-permitted.exercise-only-by-the-people-who-would-act"
+      - "mgmt.not-permitted.exercise-decides-nothing"
+      - "mgmt.not-permitted.team-post-incident-review-not-taken-over"
+      - "mgmt.undecided.corporate-emergency-review-not-assigned"
+      - "mgmt.undecided.emergency-closure"
+      - "mgmt.undecided.continuity-input-link-not-agreed"
+      - "mgmt.undecided.personal-data-in-exercise-findings"
+    permission: "mgmt:permission/continuity-plan-exercising/record-findings"
+    callers:
+      roles:
+        - "mgmt:role/continuity-and-emergency-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the corporate review of a declared emergency sits here, whether it waits for closure, inputs with no context-map row and personal data in findings are open (contract open questions 1, 2, 4 and 5)."
+
+  - id: "mgmt:operation/continuity-plan-exercising/read-findings"
+    purpose: "Read what exercises of the plan, and declared emergencies, have shown."
+    kind: query
+    when_to_use: >-
+      Use it when the plan is being revised, or when exercise results are to be taken into risk
+      reporting.
+    when_not_to_use: >-
+      Do not read findings as a revision of the plan or as a team's own review. It changes nothing.
+    inputs:
+      - fact: "The wish to read the findings"
+        from: "mgmt:role/enterprise-risk-officer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Exercise findings"
+        to: "mgmt:role/enterprise-risk-officer"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-found.exercise-findings-not-found"
+    permission: "mgmt:permission/continuity-plan-exercising/read-findings"
+    callers:
+      roles:
+        - "mgmt:role/continuity-and-emergency-coordinator"
+        - "mgmt:role/enterprise-risk-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No events are defined: the findings stay in Enterprise risk and reach Governance only through risk appetite reporting, whose cross-domain contract belongs to that capability."
+  - "Whether the corporate review of a declared emergency sits in this capability is a recorded gap (cross-team-emergency, stage 7)."
+  - "The teams' post-incident findings, a Product Team's recovery results and Workplace technology & support's part in an exercise cross no context-map row."

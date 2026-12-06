@@ -1,0 +1,87 @@
+---
+id: tech:catalog/contract/technical-standards-to-product-engineering-technical-standards
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: tech:subdomain/technical-standards
+  to: pt:subdomain/product-engineering
+  carries: "technical standards"
+  maps: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
+graph_nodes: [tech:subdomain/technical-standards, pt:subdomain/product-engineering, tech:capability/standards-publication-and-guidance]
+sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/technical/domain-models/journey-map.md, tech:catalog/capability/standards-publication-and-guidance, tech:catalog/specification/standards-publication-and-guidance, tech:catalog/contract/standards-publication-and-guidance, mgmt:catalog/contract/standards-to-product-engineering-approved-standards, pt:catalog/contract/architecture-and-framework-selection]
+---
+
+# Technical standards to Product engineering, technical standards: cross-domain contract
+
+Promises each Product Team help to meet the approved standards, and proposals shown only as advice; it is help with a published constraint, never an approval gate. The approved standard itself reaches the team from Standards on its own row.
+
+## Context-map link realized
+
+- Technical Team context map, Product Teams: "Technical standards | technical standards | Out to the team" (`ontologies/technical/domain-models/context-map.md`).
+- Product Team context map, Technical Team: "Product engineering | technical standards | Into the Product Team" (`ontologies/product-team/domain-models/context-map.md`).
+
+The two maps agree on the wording and the direction. What the row carries is read differently (Open questions 1): the graph has the Technical Team "publishing approved standards to teams with help to meet them, and keeping unapproved proposals clearly marked as advice" (`tech:capability/standards-publication-and-guidance`); the Product Team reads the row as "technical standards proposed", offered as advice (`pt:catalog/contract/architecture-and-framework-selection`, Inputs). The approved standard reaches the team on a separate row, from Standards ("approved standards"; `mgmt:catalog/contract/standards-to-product-engineering-approved-standards`).
+
+## Owner
+
+Technical standards (Technical Team, Architecture & Standards) owns the meaning of the guidance and of the advice marking. Product engineering (Product Team) is its customer. What an approved standard says, and which version is in force, is owned by Standards (Management Team), not here. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+
+Source capability: `tech:capability/standards-publication-and-guidance`. Receiving capability: `pt:capability/architecture-and-framework-selection` (in `tech:journey/technical-standard-proposal`, stage 8).
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| Guidance to meet an approved standard | Help to meet the standard, naming the approved standard and version it helps with | no | Once Standards has approved and published the standard (capability contract, precondition 1 and guarantee 1) |
+| A proposal marked as advice | A proposed standard Standards has not decided, shown as advice that binds nobody | no | When a proposal is shown to teams. Open: when (capability contract, precondition 2) |
+| The approved standard | The approved text | no | Open: whether it is exposed here or only on Standards' row (Open questions 2) |
+
+## Required
+
+Nothing for guidance or advice: the team does not need to ask to receive them. A team's question on meeting a standard has no row into Technical standards (Open questions 3).
+
+## Permitted interactions
+
+Kind of interface: help with a published constraint, open to every Product Team (Technical context map, section 2, Management Team to Product Teams, conformist, "approved standards only"; Product Team context map, design principle 3). It is never an approval gate.
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| Technical standards | Publish guidance to meet an approved standard; show a proposal marked as advice | Show a proposal as binding; add a requirement the approved standard does not hold; approve, refuse or gate a team's choice; decide an exception |
+| Product engineering | Use the guidance and the advice as it chooses; work within the approved standards; ask Standards for an exception on the separate link | Treat a proposal or guidance as binding beyond the approved standard (Technical context map, "Proposals that aren't approved stay advice") |
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| Approved standard | Management and Product Team glossaries | Used as defined there |
+| Proposed standard | Technical Team glossary | Used as defined there |
+| Advice (as opposed to approval) | Business Support glossary | Defined for Business Support's advice; used here in the same sense. Whether the Technical Team's advice should have its own entry is reported in the run notes |
+| Standards guidance | Not in a glossary | Proposed term, reported in the run notes |
+
+## Error behaviour
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| Guidance is asked for a standard Standards has not approved | `mgmt.not-ready.standard-not-approved` | Treats what it has as advice until Standards approves it |
+| A proposal is presented as binding | `tech.declined.standard-proposal-binds-no-team` | Treats it as advice |
+| Guidance is taken as adding a requirement or as approving a choice | `tech.declined.standard-guidance-adds-no-requirement` | Decides within the approved standard; asks Standards for an exception if needed |
+| Guidance is asked for and none exists | `tech.not-found.standard-guidance-not-found` | Checks which standard is meant, or works from the approved standard |
+| A team's question is to be sent and no row carries it | `tech.undecided.standards-question-route-not-defined` | Either side stops and raises the open question |
+| Which side publishes the approved text is needed | `mgmt.undecided.standards-publication-boundary-with-technical-team` | Either side stops and raises the open question |
+
+## Links
+
+- Capability contracts on each side: Technical Team: [`standards-publication-and-guidance.md`](standards-publication-and-guidance.md). Product Team: [`architecture-and-framework-selection`](../../../product-team/knowledge-catalog/contracts/architecture-and-framework-selection.md).
+- Specifications: [`../specifications/standards-publication-and-guidance.feature`](../specifications/standards-publication-and-guidance.feature)
+- Rules: none in a catalog.
+- Decisions: Technical domain map, Decisions from review, "Who approves technical standards?"
+
+## Open questions
+
+1. **What the row carries.** Approved standards with help to meet them (graph description), or proposed standards offered as advice (Product Team contract), or both. Needs agreement from `pt-product-development`.
+2. **The boundary with Standards' row.** Whether the approved text crosses here as well as on "approved standards" (`mgmt.undecided.standards-publication-boundary-with-technical-team`; `mgmt:catalog/contract/standards-to-product-engineering-approved-standards`, open question 3). Needs agreement from `mgmt-shared-operations`.
+3. **Questions from teams.** The row is one-way; the graph's mode reason has AI answering teams' questions. No row carries a question into Technical standards.
+4. **New versions.** How long a team has to move to a new version (`mgmt.undecided.standard-version-and-transition-rules`).

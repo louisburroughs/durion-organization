@@ -1,0 +1,46 @@
+# id: tech:catalog/specification/product-ontology-guideline-drafting
+# status: draft
+# steward: TBD
+# capability: tech:capability/product-ontology-guideline-drafting
+# sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
+#          ontologies/technical/domain-models/journey-map.md (Revising the product-ontology guidelines, trigger and stage 2),
+#          ontologies/technical/domain-models/domain-map.md (purpose; Decisions from review on standards),
+#          guidelines/product-ontology/README.md (Standards approves; Established and Proposed tags; rules 5 and 6),
+#          CLAUDE.md (Product ontology guidelines: source of wording; no upgrade to Established without a recorded decision)
+# rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies (points 1 to 3)
+# "Guideline change" is a proposed name.
+# Not covered, because undecided: how a draft reaches Standards; whether Product Teams' ontology stewards are heard
+# first; what happens to a draft left Proposed; whether a guideline's retirement is drafted here. See Open questions
+# in capabilities/product-ontology-guideline-drafting.md.
+Feature: Product-ontology guideline drafting
+
+  Scenario: An approved guideline change goes forward for approval as a standard
+    Given a recorded decision, a method change, practice assessment findings or a team's request calls for a new or changed product-ontology rule
+    And an AI agent has drafted a guideline change in which every rule cites the operating model or a recorded decision as its source
+    When the Ontology methodologist approves the guideline change
+    Then it is put forward for approval as a standard
+    And every rule in it is tagged Proposed
+
+  Scenario: A drafted guideline change that is not approved goes nowhere
+    Given an AI agent has drafted a guideline change
+    When the Ontology methodologist declines it, or has not yet approved it
+    Then it is not put forward for approval as a standard
+    And the guidelines in force are unchanged
+
+  Scenario: A rule with no source is not put forward
+    Given a drafted guideline change holds a rule whose wording comes from neither the operating model nor a recorded decision
+    When the guideline change is put to the Ontology methodologist
+    Then that rule is not put forward
+    And it is raised as an open question
+
+  Scenario: Drafting makes no rule Established or binding
+    Given a guideline change has been put forward for approval as a standard
+    When Standards has not approved it and no decision is recorded
+    Then no rule in it is tagged Established
+    And no Product Team is bound by it
+
+  Scenario: Drafting changes nothing in a team's ontology
+    Given an approved guideline change would require a Product Team to change its ontology
+    When the change is drafted and put forward
+    Then nothing in that team's ontology is changed by the Technical Team
+    And the team stays accountable for bringing its own ontology into line or asking Standards for an exception

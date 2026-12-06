@@ -1,0 +1,233 @@
+# Tool design for the capability "Product cover arrangement". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/product-cover-arrangement, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+# Mode ai-assisted: an AI agent may help find who is available, in a session a person drives;
+# no command runs unattended, and no operation asks a person or agrees terms on its own.
+
+id: "mgmt:tools/operations/product-cover-arrangement"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/product-cover-arrangement"
+contract: "mgmt:catalog/contract/product-cover-arrangement"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a portfolio and workforce planning workspace Durion builds."
+
+operations:
+  - id: "mgmt:operation/product-cover-arrangement/list-available-people"
+    purpose: "Find, with AI help, people who are available and able to keep a product running, for the person arranging cover."
+    kind: query
+    when_to_use: >-
+      Use it when a Product Team cannot run its product and the holder of the accountable role needs
+      to know who could step in, against the product's continuity plan and the skills it needs.
+    when_not_to_use: >-
+      It arranges nothing and asks nobody. Do not use it to list the Technical Team as an operator,
+      or while no agreed message carries named people to Product portfolio management.
+    inputs:
+      - fact: "The product's continuity plan"
+        from: "pt:subdomain/product-succession-continuity"
+        personal_data: false
+        required: always
+      - fact: "The skills and roles needed to keep the product running"
+        from: "mgmt:role/chief-technology-officer"
+        personal_data: false
+        required: always
+      - fact: "The people available and able to step in"
+        from: open
+        personal_data: true
+        required: always
+        note: "Open: no row carries named people from Talent acquisition or the Technical Team (contract open question 3)."
+    outputs:
+      - fact: "People found who are available and able"
+        to: "mgmt:role/portfolio-steward"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 3, 4]
+    errors:
+      - "mgmt.undecided.team-cannot-run-product-not-defined"
+      - "mgmt.undecided.cover-people-source-not-agreed"
+      - "mgmt.undecided.technical-team-member-as-cover"
+      - "mgmt.not-found.no-person-available-for-cover"
+    permission: "mgmt:permission/product-cover-arrangement/list-available-people"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+        - "mgmt:role/chief-technology-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Where named people come from and whether Technical Team members may cover as individuals are open (contract open questions 3 and 4)."
+
+  - id: "mgmt:operation/product-cover-arrangement/record-cover-arrangement"
+    purpose: "Record the cover a person has arranged: who keeps the product running, from when, on the terms agreed."
+    kind: command
+    when_to_use: >-
+      Use it once each person has been asked by the holder of a role and has agreed, and the terms
+      have been agreed by the holder of a role.
+    when_not_to_use: >-
+      Never use it to ask a person or to agree terms, and never for a product whose team can run it
+      unless a rule allows it. It decides no succession, transfer, retirement or rebuild and ends
+      nobody's employment.
+    inputs:
+      - fact: "That a Product Team cannot run its product"
+        from: open
+        personal_data: false
+        required: always
+        note: "Open: what 'cannot run' means and who reports it (contract open question 2)."
+      - fact: "The response chosen for a failing team"
+        from: open
+        personal_data: false
+        required: conditional
+        note: "In mgmt:journey/failing-team-response. Open: no capability makes the choice (contract open question 1)."
+      - fact: "Each person's agreement and the terms of cover"
+        from: "mgmt:role/portfolio-steward"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The cover arranged"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 3, 4, 6]
+    errors:
+      - "mgmt.undecided.team-cannot-run-product-not-defined"
+      - "mgmt.undecided.cover-as-response-to-failing-team"
+      - "mgmt.not-permitted.technical-team-runs-product-in-production"
+      - "mgmt.not-ready.cover-not-agreed"
+      - "mgmt.withdrawn.cover-person-declined"
+      - "mgmt.undecided.cover-terms-not-defined"
+      - "mgmt.undecided.emergency-access-request-and-authorisation"
+      - "mgmt.not-permitted.cover-decides-no-product-future"
+    permission: "mgmt:permission/product-cover-arrangement/record-cover-arrangement"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The terms of cover, where the record of who covers is held, and whether cover may be given to a failing team that can still run its product are open (contract open questions 1, 3 and 5)."
+
+  - id: "mgmt:operation/product-cover-arrangement/notify-cover-arranged"
+    purpose: "Tell the Product Team the cover arranged for its product, and later that cover has ended and which team runs the product again."
+    kind: event
+    when_to_use: >-
+      Use it when an arrangement is recorded, and again when the product's return to a team is recorded.
+    when_not_to_use: >-
+      It is not an approval the team must give or obtain. It tells the team nothing about the people
+      who cover beyond what the team needs to hand the product over.
+    inputs:
+      - fact: "The cover arranged"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The cover arranged"
+        to: "pt:subdomain/product-succession-continuity"
+        personal_data: true
+      - fact: "The return of the product to a team"
+        to: "pt:subdomain/product-succession-continuity"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2, 5]
+    errors:
+      - "mgmt.not-found.cover-arrangement-not-found"
+    permission: "mgmt:permission/product-cover-arrangement/notify-cover-arranged"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which facts about the people who cover the team receives is open (cross-domain contract, open question 3)."
+
+  - id: "mgmt:operation/product-cover-arrangement/record-product-return"
+    purpose: "Record that the product's team, a rebuilt team or a successor team has taken the product back, so the cover ends."
+    kind: command
+    when_to_use: >-
+      Use it when a team takes the product back from cover.
+    when_not_to_use: >-
+      Do not use it to decide which team runs the product next: a rebuild or a succession is decided
+      in its own capability. Do not use it while nothing shows that the team can take the product back.
+    inputs:
+      - fact: "That a team takes the product back"
+        from: open
+        personal_data: false
+        required: always
+        note: "Open: what shows it, and who says so (contract open question 5)."
+    outputs:
+      - fact: "The return of the product to a team"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [5, 6]
+    errors:
+      - "mgmt.undecided.product-return-readiness-not-defined"
+      - "mgmt.not-found.cover-arrangement-not-found"
+    permission: "mgmt:permission/product-cover-arrangement/record-product-return"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What shows that a team can take the product back is not defined (gap at mgmt:journey/product-cover-arrangement stage 6; contract open question 5)."
+
+  - id: "mgmt:operation/product-cover-arrangement/read-cover"
+    purpose: "Read whether a product is run under cover, since when, and whether it has been returned to a team."
+    kind: query
+    when_to_use: >-
+      Use it to learn whether cover is in place for a product before choosing a response, handing
+      the product over or assessing the risk.
+    when_not_to_use: >-
+      Do not read the absence of a record as a finding that the product is running. It changes nothing.
+    inputs:
+      - fact: "Which product"
+        from: open
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The cover arranged"
+        to: open
+        personal_data: true
+    preconditions: []
+    guarantees: [5]
+    errors:
+      - "mgmt.not-found.cover-arrangement-not-found"
+    permission: "mgmt:permission/product-cover-arrangement/read-cover"
+    callers:
+      roles:
+        - "mgmt:role/portfolio-steward"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/continuity-and-emergency-coordinator"
+        - "pt:role/continuity-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which roles may see who covers (personal data) and which only that cover is in place is open."
+
+events:
+  - id: "mgmt:event/product-cover-arrangement/cover-arranged"
+    direction: emits
+    fact: "The cover arranged"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/product-portfolio-management-to-product-succession-continuity-cover-for-a-product-whose-team-cannot-run-it"
+    counterpart: "pt:subdomain/product-succession-continuity"
+    operation: "mgmt:operation/product-cover-arrangement/notify-cover-arranged"
+  - id: "mgmt:event/product-cover-arrangement/product-returned-to-team"
+    direction: emits
+    fact: "The return of the product to a team"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/product-portfolio-management-to-product-succession-continuity-cover-for-a-product-whose-team-cannot-run-it"
+    counterpart: "pt:subdomain/product-succession-continuity"
+    operation: "mgmt:operation/product-cover-arrangement/notify-cover-arranged"
+
+open_questions:
+  - "No operation receives the report that a team cannot run its product: no context-map row carries it into Product portfolio management."
+  - "No operation asks Workplace technology & support for emergency access: no row links them, and who may ask is not set."
+  - "No event passes the cover situation to Enterprise risk: the row 'Product and delivery risk' has a contract for the failure determination only."

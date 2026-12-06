@@ -1,0 +1,44 @@
+# id: tech:catalog/specification/external-training-and-certification
+# status: draft
+# steward: TBD
+# capability: tech:capability/external-training-and-certification
+# sources: graph description, mode and mode reason of tech:capability/external-training-and-certification (candidate),
+#          ontologies/technical/domain-models/journey-map.md (Arranging external training or certification for a
+#          member, trigger, stages 1, 3, 5 and 6, outcome), tech:catalog/contract/development-planning (guarantee 3)
+# rules: mgmt:catalog/invariant/only-management-ends-employment, mgmt:catalog/policy/published-roles-and-base-pay
+# Not covered, because undecided: who commits the team's budget to a course; whether a training purchase goes
+# through Procurement and under what limit; where a completion or certification is recorded; what follows when the
+# member does not complete or the training provider cannot deliver; the member leaving while an arrangement is open.
+# See Open questions in capabilities/external-training-and-certification.md.
+Feature: External training and certification
+
+  Scenario: A training arrangement is proposed for a skill mentoring and experiments do not cover
+    Given a member has an agreed development plan
+    And the Mentor or the Capability assessor has found a skill in the plan that mentoring and experiments do not cover
+    When a course or certification from a training provider is sought for that skill
+    Then a training arrangement is proposed for the member, naming the training provider and the course or certification
+    And the proposed arrangement is not yet in effect
+
+  Scenario: A proposed arrangement takes no effect until the Mentor approves it
+    Given a training arrangement has been proposed for a member
+    And the Mentor has not approved it
+    When the member's training is asked for
+    Then the proposal is not given as the member's training arrangement
+    And neither the team's budget nor the member's time is committed to it
+
+  Scenario: No arrangement is proposed for a skill outside the member's development plan
+    Given a member has no agreed development plan, or the skill sought is not in the member's plan
+    When a training arrangement is asked for the member
+    Then no training arrangement is proposed
+
+  Scenario: A completed course passes to application in experiments
+    Given a training arrangement for a member has been approved
+    And the member has completed the course or obtained the certification
+    When the completion is noted
+    Then the Mentor has the completion for the member's application of the new skill in experiments
+
+  Scenario: Training leaves employment, role and base pay as the Management Team set them
+    Given a member has completed a course or obtained a certification
+    When the completion is noted
+    Then the member's employment and placement remain as the Management Team set them
+    And the member's published role and base pay are unchanged

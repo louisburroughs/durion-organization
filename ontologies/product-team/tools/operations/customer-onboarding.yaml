@@ -1,0 +1,272 @@
+# Tool design for the capability "Customer onboarding". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/customer-onboarding, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a person leads the customer-specific setup; the environment
+# and data migration are done in DevOps and the integrations in Product
+# engineering; nothing is put to the customer for acceptance until every part
+# is handed back; onboarding agrees no terms.
+
+id: "pt:tools/operations/customer-onboarding"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/customer-onboarding"
+contract: "pt:catalog/contract/customer-onboarding"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer sales and contract application."
+
+operations:
+  - id: "pt:operation/customer-onboarding/record-onboarding-plan"
+    purpose: "Record the onboarding plan and the setup requirements a customer's agreed terms call for, and pass on the training need."
+    kind: command
+    when_to_use: >-
+      Use it when a new account or a subscription expanded on agreed terms calls for customer-specific setup.
+      AI may draft the plan from the agreed terms; the Onboarding specialist records it.
+    when_not_to_use: >-
+      Never with no person present.
+      It agrees no terms and does not set up anything the agreed terms do not cover: bring that to the Customer success partner.
+    inputs:
+      - fact: "The agreed terms the setup is for"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: always
+        note: "No context-map row from Sales & customer contracts or Pricing & subscriptions (contract open question 4)."
+      - fact: "What the customer needs set up"
+        from: "external party: customers"
+        personal_data: true
+        required: always
+        note: "No context-map row from customers to this subdomain (contract open question 9)."
+    outputs:
+      - fact: "The onboarding plan and setup requirements"
+        to: "pt:role/onboarding-specialist"
+        personal_data: true
+      - fact: "The training need"
+        to: "pt:role/education-content-author"
+        personal_data: false
+      - fact: "A request beyond the agreed terms"
+        to: "pt:role/customer-success-partner"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 4, 5]
+    errors:
+      - "pt.not-ready.agreed-terms-not-received"
+      - "pt.not-permitted.onboarding-agrees-no-terms"
+      - "pt.undecided.handover-to-onboarding-not-agreed"
+      - "pt.undecided.expansion-setup-need-not-defined"
+    permission: "pt:permission/customer-onboarding/record-onboarding-plan"
+    callers:
+      roles:
+        - "pt:role/onboarding-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 and 4: whether an expansion calls for setup and who decides, and how the agreed terms arrive."
+
+  - id: "pt:operation/customer-onboarding/request-setup-work"
+    purpose: "Ask DevOps for the environment and data migration, and Product engineering for the integrations, that the recorded setup calls for."
+    kind: command
+    when_to_use: >-
+      Use it once the onboarding plan is recorded and the setup calls for an environment, a data migration or an integration.
+    when_not_to_use: >-
+      Never with no person present.
+      It does not set up the environment, migrate data or build an integration here, and it grants no access to the environment.
+    inputs:
+      - fact: "The onboarding plan and setup requirements"
+        from: "pt:subdomain/customer-onboarding-education"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "The setup request"
+        to: "pt:subdomain/devops"
+        personal_data: true
+      - fact: "The integration request"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 2, 6]
+    errors:
+      - "pt.not-ready.onboarding-plan-not-recorded"
+      - "pt.not-permitted.setup-part-done-in-devops-or-product-engineering"
+      - "pt.not-permitted.production-access-granted-in-identity-access-management"
+      - "pt.undecided.migrated-customer-data-handling-rules"
+      - "pt.undecided.customer-access-on-environment-setup"
+    permission: "pt:permission/customer-onboarding/request-setup-work"
+    callers:
+      roles:
+        - "pt:role/onboarding-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 5 and 8: handling rules for the customer's data on its way to migration, and the customer's users' access."
+
+  - id: "pt:operation/customer-onboarding/record-configuration"
+    purpose: "Record that the product has been configured for the customer as the setup requirements state."
+    kind: command
+    when_to_use: >-
+      Use it when the configuration of the product for the customer, which is done in Customer onboarding & education, is complete.
+    when_not_to_use: >-
+      Never with no person present.
+      It does not cover the environment, the data migration or the integrations, which are handed back from DevOps and Product engineering.
+    inputs:
+      - fact: "The onboarding plan and setup requirements"
+        from: "pt:subdomain/customer-onboarding-education"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "The configured product"
+        to: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2]
+    errors:
+      - "pt.not-ready.onboarding-plan-not-recorded"
+      - "pt.not-found.customer-onboarding-not-found"
+    permission: "pt:permission/customer-onboarding/record-configuration"
+    callers:
+      roles:
+        - "pt:role/onboarding-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/customer-onboarding/record-customer-acceptance"
+    purpose: "Record that the setup was put to the customer for acceptance, and the customer's answer."
+    kind: command
+    when_to_use: >-
+      Use it when the product is configured and every part asked of DevOps and Product engineering has been handed back, the migration result approved.
+      The Onboarding specialist puts the setup to the customer and records its answer.
+    when_not_to_use: >-
+      Never with no person present, and never before every part has been handed back.
+      It does not define what acceptance requires or what follows when the customer does not accept.
+    inputs:
+      - fact: "The migration result"
+        from: "pt:subdomain/devops"
+        personal_data: true
+        required: conditional
+        note: "When the setup called for a migration; approved by the Delivery engineer."
+      - fact: "The integrations built"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: conditional
+        note: "When the setup called for integrations; whether approved before hand-back is open (contract open question 7)."
+      - fact: "The customer's answer"
+        from: "external party: customers"
+        personal_data: true
+        required: always
+        note: "On no recorded context-map link (contract open question 9)."
+    outputs:
+      - fact: "The setup put for acceptance, and the customer's answer"
+        to: "pt:role/account-executive"
+        personal_data: true
+    preconditions: [2, 3]
+    guarantees: [3]
+    errors:
+      - "pt.not-ready.onboarding-plan-not-recorded"
+      - "pt.not-ready.setup-not-handed-back"
+      - "pt.not-ready.migration-result-not-approved"
+      - "pt.undecided.customer-acceptance-criteria"
+      - "pt.undecided.failed-migration-or-unaccepted-setup"
+    permission: "pt:permission/customer-onboarding/record-customer-acceptance"
+    callers:
+      roles:
+        - "pt:role/onboarding-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: what acceptance requires and what follows a customer that does not accept."
+
+  - id: "pt:operation/customer-onboarding/hand-over-to-customer-success"
+    purpose: "Record that onboarding has ended and pass the customer's ongoing relationship to Customer success & accounts."
+    kind: command
+    when_to_use: >-
+      Use it when the customer has accepted its setup and onboarding is to end.
+    when_not_to_use: >-
+      Never with no person present.
+      When onboarding ends is not defined, so it records nothing as ended on an assumption.
+    inputs:
+      - fact: "The setup put for acceptance, and the customer's answer"
+        from: "pt:subdomain/customer-onboarding-education"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "That onboarding has ended"
+        to: "pt:subdomain/customer-success-accounts"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [3]
+    errors:
+      - "pt.undecided.customer-onboarding-end-not-defined"
+      - "pt.not-found.customer-onboarding-not-found"
+    permission: "pt:permission/customer-onboarding/hand-over-to-customer-success"
+    callers:
+      roles:
+        - "pt:role/onboarding-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 3: when onboarding ends and passes to Customer success & accounts."
+
+  - id: "pt:operation/customer-onboarding/read-onboarding"
+    purpose: "Read a customer's onboarding: the plan, what was asked of DevOps and Product engineering, what has been handed back and the customer's answer."
+    kind: query
+    when_to_use: >-
+      Use it to see where a customer's setup stands, for the Customer success partner, the Account executive or the training that follows.
+    when_not_to_use: >-
+      It changes nothing. What it returns is not agreed terms.
+    inputs:
+      - fact: "The customer whose onboarding is asked about"
+        from: "pt:subdomain/customer-onboarding-education"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "The onboarding plan and setup requirements"
+        to: "pt:subdomain/customer-onboarding-education"
+        personal_data: true
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "pt.not-found.customer-onboarding-not-found"
+    permission: "pt:permission/customer-onboarding/read-onboarding"
+    callers:
+      roles:
+        - "pt:role/onboarding-specialist"
+        - "pt:role/customer-success-partner"
+        - "pt:role/account-executive"
+        - "pt:role/education-content-author"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "pt:event/customer-onboarding/setup-request"
+    direction: emits
+    fact: "The setup request"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/customer-onboarding-education-to-devops-data-migration-and-environment"
+    counterpart: "pt:subdomain/devops"
+    operation: "pt:operation/customer-onboarding/request-setup-work"
+  - id: "pt:event/customer-onboarding/integration-request"
+    direction: emits
+    fact: "The integration request"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/customer-onboarding-education-to-product-engineering-integration-work"
+    counterpart: "pt:subdomain/product-engineering"
+    operation: "pt:operation/customer-onboarding/request-setup-work"
+
+open_questions:
+  - "No operation hands the customer's data to DevOps: how it arrives and which rules govern it are open (contract open question 5)."
+  - "The training need is passed to Customer training delivery inside the same subdomain; no event is written for it."
+  - "The personal-data flags assume the customer may be a person or name a contact; they have not been reviewed by Data Management & Security."

@@ -1,0 +1,114 @@
+---
+id: tech:catalog/contract/agent-evaluation-tooling
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/agent-evaluation-tooling
+graph_nodes: [tech:capability/agent-evaluation-tooling]
+sources:
+  - tech:catalog/capability/agent-evaluation-tooling
+  - tech:catalog/specification/agent-evaluation-tooling
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - tech:catalog/policy/one-register-of-recommendations-and-adoptions
+  - tech:catalog/contract/model-integration
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/knowledge-graph/graph.yaml
+---
+
+# Agent evaluation tooling: capability contract
+
+Promises a Product Team that the evaluation tooling it is offered was built and tested only in the Technical Team's tools-development sandboxes, evaluates against stated criteria only, and was approved by the Agent tooling engineer before any team could rely on it; and promises every team that the Technical Team runs it on no product, judges no team's agent and binds no team. Written for `pt:journey/ai-model-change`, stage 3. The grouping of inputs and outputs, and the names "evaluation criteria", "built evaluation tooling" and "approved evaluation tooling", are *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The call for evaluation | That approved or proposed AI agent requirements, or a Product Team's request, call for a way to evaluate an agent's actions; in this journey, a team choosing a replacement model | Open: no context-map row carries a Product Team's request into Automation & agent tooling (entry, open question 1) | no | always |
+| The evaluation criteria | What counts as a correct action: the ontology rules agents act on and the AI agent requirements | Agent methods engineer (`tech:role/agent-methods-engineer`; graph, contributing role); Agent requirements drafting (same subdomain). Open: whether proposed requirements may serve (entry, open question 3) | no | always |
+| The ontology consistency checks | The checks the evaluation builds on | Ontology quality & validation tooling (graph relation). Open: no context-map row (entry, open question 5) | no | always |
+| A ready sandbox | That a tools-development sandbox is set up for building and testing | Tools-development sandboxes (Sandbox provisioning). Open: no context-map row from that subdomain to this one | no | to build and test |
+| Test data | Data used to test the tooling | Open: which data may enter a sandbox is not stated (sandbox policy, Not settled) | Open | Open |
+| The approval or the decline | The Agent tooling engineer's decision on the built tooling | Agent tooling engineer (`tech:role/agent-tooling-engineer`) | no | always, before any team relies on the tooling |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| Built evaluation tooling, awaiting approval | The tooling as built with AI and tested in a sandbox; available to no team | Agent tooling engineer | no |
+| The approved evaluation tooling | Tooling a Product Team can run on its own agent, before release and in use | Automation & agent tooling. Open: to the Product Team (Product engineering, SRE), no context-map row (entry, open question 1) | no |
+| That no tooling stands | That the build was declined or is not approved | Whoever asked | no |
+
+## Preconditions
+
+1. Evaluation has been called for: by approved or proposed AI agent requirements, or by a Product Team's request (`tech:journey/agent-evaluation-tooling-release`, trigger; `pt:journey/ai-model-change`, stage 3).
+2. To build: the criteria the tooling evaluates against are stated (specification, "The tooling evaluates only against stated criteria"; graph, contributing role).
+3. To build: a tools-development sandbox is ready (sandbox policy, statement 1; specification, first scenario, Given).
+4. To approve or decline: built tooling exists (first and second scenarios, Given).
+
+## Guarantees
+
+1. No team can rely on evaluation tooling until the Agent tooling engineer has approved it; declined tooling does not stand, and tooling approved earlier is unchanged ("Evaluation tooling is not relied on until the Agent tooling engineer approves it"; "Tooling the Agent tooling engineer declines does not stand"; graph mode reason).
+2. The tooling is built and tested only in the Technical Team's tools-development sandboxes; the Technical Team runs it on no product, in no team's pipeline and on no agent in production (sandbox policy, statement 1; Technical domain map, scope decision "Production operations"; "The Product Team runs approved tooling and judges its own agent").
+3. The Product Team judges its own agent with the tooling's result; the tooling approves no release, chooses no model, halts no agent and decides nothing about the team's agent (same scenario; Technical domain map, Decisions from review, "Who owns AI governance for product AI agents?").
+4. The tooling evaluates only against stated criteria and adds no criterion of correctness of its own ("The tooling evaluates only against stated criteria").
+5. Approved tooling obliges no Product Team to adopt it; it becomes a recommendation only once entered in the register ("Approved tooling binds no team"; one-register policy; "Demonstrate, don't police").
+
+## Error behaviour
+
+`tech.undecided.sandbox-data-rules-not-stated` exists. `tech.not-ready.tooling-sandbox-not-ready` is proposed in the same batch by `tech:catalog/contract/agent-tooling-from-methods`; this contract also raises it. The other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| Tooling is to be built and nothing calls for evaluation | `tech.not-ready.no-evaluation-call-stated` | Nothing is built | States the requirement or the team's request |
+| Tooling is to be built and no ontology rule or AI agent requirement states what a correct action is | `tech.not-ready.evaluation-criteria-not-stated` | Nothing is built on an invented criterion (guarantee 4) | Has the criteria stated, with the Agent methods engineer |
+| Only proposed, not approved, AI agent requirements are available as criteria, and it is needed whether a team may rely on them | `tech.undecided.proposed-requirements-as-evaluation-criteria` | The tooling is not offered as evaluating against approved requirements | Stops and raises the open question (entry, open question 3) |
+| Tooling is to be built or tested and no tools-development sandbox is ready | `tech.not-ready.tooling-sandbox-not-ready` | Nothing is built or tested anywhere else (guarantee 2) | Asks the Sandbox steward for a sandbox and tries again |
+| Data is to be used to test the tooling and the rules for which data may enter a sandbox are not stated | `tech.undecided.sandbox-data-rules-not-stated` | No data is used on an assumption | Stops and raises the open question |
+| Tooling is asked for, or is to be relied on, and the Agent tooling engineer has not approved it | `tech.not-ready.agent-evaluation-tooling-not-approved` | It is available to no team (guarantee 1) | Puts the built tooling to the Agent tooling engineer |
+| The Agent tooling engineer declines the built tooling | `tech.declined.agent-evaluation-tooling-not-accepted` | The build does not stand; tooling approved earlier is unchanged (guarantee 1) | Changes the build and proposes it again |
+| Built or approved tooling is asked about, approved or declined and none exists | `tech.not-found.agent-evaluation-tooling-not-found` | Nothing is changed or returned; built tooling is not returned as approved | Checks what is meant, or has tooling built |
+| The capability is asked to run the evaluation on a product or in a team's pipeline, judge a team's agent, approve a release, choose or connect a model, halt an agent, or require a team to adopt the tooling | `tech.declined.outside-agent-evaluation-tooling` | None of it is done here (guarantees 2, 3 and 5) | The Product Team runs and judges; Model integration connects a model; the team chooses its model and oversees its agent |
+| Approved tooling is to go to a Product Team, or a team's request is to come in, and no context-map row carries it | `tech.undecided.agent-evaluation-tooling-route-to-teams` | Nothing crosses on an assumed link; the approved tooling stays recorded here | Stops and raises the open question (entry, open question 1) |
+| A replacement model is to be evaluated and it is needed whether existing tooling serves it or must be revised and approved again | `tech.undecided.evaluation-tooling-for-replacement-model` | Existing tooling is not declared fit for the new model on an assumption | Stops and raises the open question (entry, open question 2) |
+
+## Rules enforced
+
+- [`tech:catalog/policy/tools-development-sandboxes-are-non-production`](../policies/tools-development-sandboxes-are-non-production.md), statement 1: precondition 3 and guarantee 2.
+- [`tech:catalog/policy/one-register-of-recommendations-and-adoptions`](../policies/one-register-of-recommendations-and-adoptions.md) and Technical domain map, "Demonstrate, don't police": guarantee 5.
+- Technical domain map, Decisions from review, "Who owns AI governance for product AI agents?" ("Each Product Team owns and oversees its own agent"): guarantee 3. No catalog entry.
+- Guarantees 1 and 4 rest on the graph's candidate mode, its reason and its contributing-role relation; no rule in a catalog states them.
+
+## Related capabilities
+
+Edges to other capabilities of `pt:journey/ai-model-change` only. Report only; proposed.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Agent evaluation tooling | parallel_with | Model integration (`tech:capability/model-integration`) | Both in stage 3; no source shows either using the other's output |
+| Agent evaluation tooling | parallel_with | Architecture and framework selection (`pt:capability/architecture-and-framework-selection`) | Both in stage 3; the team chooses its replacement model, the tooling lets it evaluate its agent; no source shows one requiring the other |
+| Agent evaluation tooling | precedes | Automated testing (`pt:capability/automated-testing`) | Stage 3 before stage 4, testing against contracts and catalog rules. Not `requires`: no row carries the tooling to the team (entry, open question 1) |
+
+Not reported: an edge with Model provider watch (stage 1), whose notice starts the journey but reaches the tooling only through the team; and with Production AI agent oversight (stages 2 and 5), which the graph relates to the tooling's use "while the agent is in use" but no source shows handing anything.
+
+## Links
+
+- Capability entry: [`../capabilities/agent-evaluation-tooling.md`](../capabilities/agent-evaluation-tooling.md)
+- Specification: [`../specifications/agent-evaluation-tooling.feature`](../specifications/agent-evaluation-tooling.feature)
+- Rules: [`../policies/tools-development-sandboxes-are-non-production.md`](../policies/tools-development-sandboxes-are-non-production.md); [`../policies/one-register-of-recommendations-and-adoptions.md`](../policies/one-register-of-recommendations-and-adoptions.md)
+- Decisions: Technical domain map, purpose ("Practices and tooling, not execution"; "Demonstrate, don't police"); Decisions from review, "Who owns AI governance for product AI agents?"
+- Cross-domain contracts it relies on: none exists. No row carries the tooling to a Product Team.
+
+## Open questions
+
+1. How the tooling reaches a Product Team, and a team's request reaches this subdomain (entry, open question 1); the first input and the second output are open.
+2. Whether tooling must be revised or re-approved for a replacement model (entry, open question 2).
+3. Whether proposed AI agent requirements may serve as criteria (entry, open question 3).
+4. Whether the Agent methods engineer also approves the criteria (entry, open question 4).
+5. The ontology consistency checks have no context-map row into this subdomain (entry, open question 5).
+6. Which data may be used to test the tooling; the fifth input is open.

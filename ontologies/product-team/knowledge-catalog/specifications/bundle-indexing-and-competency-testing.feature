@@ -1,0 +1,49 @@
+# id: pt:catalog/specification/bundle-indexing-and-competency-testing
+# status: draft
+# steward: TBD
+# capability: pt:capability/bundle-indexing-and-competency-testing
+# sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode, secondary mode and mode reason;
+#          roles; relations; pt:journey/pre-release-ontology-check stages 1, 2, 5 and 6;
+#          pt:journey/existing-product-ontology-build stage 22); guidelines/product-ontology/06-quality.md;
+#          guidelines/product-ontology/08-how-to-build.md (steps 20 and 21); guidelines/product-ontology/README.md
+#          (rule 22, Proposed); tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies;
+#          Product Team glossary ("Validation tooling")
+# Roles are candidates from the Product Team graph. The mode (deterministic, secondary AI-led and human-approved) is
+#          a candidate.
+# Not specified because undecided: how a failed check bears on the team's release decision; the schedule of the
+#          scheduled checks; whether an unanswered support question may carry a customer's details.
+# See Open questions in capabilities/bundle-indexing-and-competency-testing.md.
+Feature: Bundle indexing and competency testing
+  Generating the bundle's indexes, running its format and ontology checks on every change and on a schedule, and
+  writing and testing each domain's competency questions before a release.
+
+  # Basis: graph description and mode reason; guide 8, step 20 point 1; guidelines rule 22 (Proposed)
+  Scenario: The bundle's indexes are generated from its entries on every change
+    Given an entry of the product's bundle has changed
+    When the bundle is indexed
+    Then every index is generated from the entries
+    And no index is edited by hand
+
+  # Basis: graph description; guide 6, Checks to run; pt:journey/pre-release-ontology-check stages 2 and 6;
+  #        Product Team glossary, "Validation tooling"; tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
+  Scenario: Checks that find faults report them and correct nothing
+    Given the bundle has changed, or a scheduled check is due
+    When its format and ontology checks run and find faults
+    Then the findings are recorded and available to the Catalog steward and to the team
+    And the bundle is not reported as passing
+    And nothing in the bundle is approved or corrected by the checks
+
+  # Basis: graph mode reason ("competency questions are AI-drafted and approved by a role holder")
+  Scenario: A drafted competency question counts only once it is approved
+    Given a competency question for a domain has been drafted
+    When the Catalog steward approves it
+    Then it is one of that domain's competency questions
+    And a drafted question that is declined, or not yet approved, is not tested as one
+
+  # Basis: graph description ("test each domain's competency questions before a release"); guide 6, Competency
+  #        questions; guide 8, step 21 point 6; pt:journey/pre-release-ontology-check stage 5
+  Scenario: Competency questions are tested before a release and an unanswered one becomes a gap
+    Given a release of the product is being prepared
+    When each approved competency question is tested against the bundle
+    Then each has a recorded result
+    And a question the bundle cannot answer is added to its domain's open questions as a gap

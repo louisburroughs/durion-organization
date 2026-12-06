@@ -1,0 +1,144 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/service-agreement-management"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/service-agreement-management"
+contract: "mgmt:catalog/contract/service-agreement-management"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+
+operations:
+  - id: "mgmt:operation/service-agreement-management/propose-agreement-change"
+    purpose: "Draft the changed or withdrawn service agreement for a Business Support service from the change Business Support has decided."
+    kind: command
+    when_to_use: >-
+      Use it when Business Support has decided by consensus, and recorded, a change to a service's scope,
+      request route or service level, or the end of the service.
+    when_not_to_use: >-
+      Do not use it for a change Business Support has not decided. A draft is never the agreement in force,
+      and it never sets or publishes service levels or the catalog.
+    inputs:
+      - fact: "The decided service change"
+        from: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+        required: always
+      - fact: "The service agreement in force"
+        from: "mgmt:subdomain/shared-services-management"
+        personal_data: false
+        required: always
+      - fact: "The case for the change"
+        from: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+        required: open
+        note: "Whether the agreement needs it is open (entry, open question 6)."
+    outputs:
+      - fact: "The drafted changed or withdrawn service agreement"
+        to: "mgmt:role/shared-services-agreement-owner"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [3, 4, 5]
+    errors:
+      - "mgmt.not-found.service-agreement-not-found"
+      - "mgmt.not-ready.service-change-not-decided"
+      - "mgmt.undecided.service-withdrawal-moves-responsibility"
+      - "mgmt.undecided.service-standards-check-on-change"
+    permission: "mgmt:permission/service-agreement-management/propose-agreement-change"
+    callers:
+      roles:
+        - "mgmt:role/shared-services-agreement-owner"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "A withdrawal that moves a responsibility, and a check against service standards, are open (contract open questions 1 and 3)."
+
+  - id: "mgmt:operation/service-agreement-management/record-agreed-change"
+    purpose: "Record a changed or withdrawn service agreement once both sides have agreed it, making it the agreement in force."
+    kind: command
+    when_to_use: >-
+      Use it when the Shared services agreement owner and the Service catalog owner have both agreed the drafted change or withdrawal.
+    when_not_to_use: >-
+      Do not use it while only one side has agreed. It does not decide Business Support's services
+      and does not handle open requests.
+    inputs:
+      - fact: "The drafted changed or withdrawn service agreement"
+        from: "mgmt:subdomain/shared-services-management"
+        personal_data: false
+        required: always
+      - fact: "Service catalog owner's agreement"
+        from: "bss:role/service-catalog-owner"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The changed service agreement"
+        to: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+      - fact: "The withdrawn service agreement"
+        to: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 4, 5]
+    errors:
+      - "mgmt.not-found.service-agreement-not-found"
+      - "mgmt.not-ready.service-agreement-not-agreed-by-both-sides"
+      - "mgmt.undecided.service-withdrawal-moves-responsibility"
+      - "mgmt.undecided.service-agreement-disagreement"
+    permission: "mgmt:permission/service-agreement-management/record-agreed-change"
+    callers:
+      roles:
+        - "mgmt:role/shared-services-agreement-owner"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What follows when the agreement owner does not agree to a decided change is open (contract open question 2)."
+
+  - id: "mgmt:operation/service-agreement-management/read-agreement-in-force"
+    purpose: "Read the service agreement in force for a service, or that it has been withdrawn."
+    kind: query
+    when_to_use: >-
+      Use it to find what is agreed for a Business Support service, for example to keep its service levels in step.
+    when_not_to_use: >-
+      It never shows a draft or a one-sided change as the agreement in force.
+    inputs:
+      - fact: "The service"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The service agreement in force"
+        to: "open"
+        personal_data: false
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "mgmt.not-found.service-agreement-not-found"
+    permission: "mgmt:permission/service-agreement-management/read-agreement-in-force"
+    callers:
+      roles:
+        - "mgmt:role/shared-services-agreement-owner"
+        - "bss:role/service-catalog-owner"
+        - "bss:role/service-request-coordinator"
+        - "bss:role/service-demand-analyst"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "mgmt:event/service-agreement-management/service-agreement-changed"
+    direction: emits
+    fact: "The changed or withdrawn service agreement"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/shared-services-management-to-service-catalog-service-levels-service-agreements"
+    counterpart: "bss:subdomain/service-catalog-service-levels"
+    operation: "mgmt:operation/service-agreement-management/record-agreed-change"
+
+open_questions:
+  - "Written for bss:journey/service-change-or-retirement only; first agreements and renewals (mgmt:journey/service-agreement-lifecycle) have no operation yet."
+  - "The decided service change is an input fact from Business Support, not a command Business Support calls here."
+  - "The Technical Team row (Service agreements for research, tools and methods) has no cross-domain contract, so no event to the Technical Team is defined."

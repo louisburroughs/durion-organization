@@ -1,0 +1,143 @@
+# Tool design for the capability "Reuse readiness assessment". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/reuse-readiness-assessment, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: pt:journey/local-innovation-sharing, stage 6, and the capability contract only.
+id: "tech:tools/operations/reuse-readiness-assessment"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/reuse-readiness-assessment"
+contract: "tech:catalog/contract/reuse-readiness-assessment"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Technical Team lab register Durion builds."
+
+operations:
+  - id: "tech:operation/reuse-readiness-assessment/check-validation-evidence"
+    purpose: "Gather the approved validation result and the packaging and adoption view of a generalized innovation into a summary for the person deciding."
+    kind: query
+    when_to_use: >-
+      Use it when the Innovation generalizer is about to judge whether a generalized, validated innovation
+      is ready to be packaged for other teams and needs the evidence in one place.
+    when_not_to_use: >-
+      The summary is not a judgement and makes nothing available to Packaging & dissemination. It records
+      nothing and does not say what counts as ready.
+    inputs:
+      - fact: "The generalized innovation"
+        from: "tech:subdomain/generalization-validation"
+        personal_data: false
+        required: always
+      - fact: "The approved validation result"
+        from: "tech:subdomain/generalization-validation"
+        personal_data: false
+        required: always
+        note: "From Cross-context validation; no validation stage in this journey (contract open question 1)."
+      - fact: "The packaging and adoption view"
+        from: "tech:role/innovation-disseminator"
+        personal_data: false
+        required: conditional
+        note: "When the Innovation disseminator gives one."
+    outputs:
+      - fact: "The summary of the validation evidence"
+        to: "tech:role/innovation-generalizer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 3]
+    errors:
+      - "tech.not-found.generalized-innovation-not-found"
+      - "tech.not-ready.validation-evidence-missing"
+    permission: "tech:permission/reuse-readiness-assessment/check-validation-evidence"
+    callers:
+      roles:
+        - "tech:role/innovation-generalizer"
+        - "tech:role/innovation-disseminator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: in this journey no validation stage produces the approved validation result."
+
+  - id: "tech:operation/reuse-readiness-assessment/record-readiness-judgement"
+    purpose: "Record the Innovation generalizer's judgement that a generalized, validated innovation is ready, or not ready, to be packaged for other teams."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Innovation generalizer role has weighed the validation evidence and
+      judges the innovation ready or not ready. A judgement of ready makes the innovation available to
+      Packaging & dissemination.
+    when_not_to_use: >-
+      Never recorded by an AI agent, and never from a summary alone. It packages, releases and registers
+      nothing and requires no team to adopt anything.
+    inputs:
+      - fact: "The summary of the validation evidence"
+        from: "tech:subdomain/generalization-validation"
+        personal_data: false
+        required: always
+      - fact: "The judgement"
+        from: "tech:role/innovation-generalizer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The readiness judgement"
+        to: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "tech.not-ready.validation-evidence-missing"
+      - "tech.undecided.readiness-evidence-not-defined"
+      - "tech.undecided.not-ready-innovation-outcome-not-defined"
+      - "tech.undecided.readiness-outcome-to-origin-team-not-defined"
+      - "tech.undecided.reuse-readiness-before-packaging"
+      - "tech.declined.outside-reuse-readiness-assessment"
+    permission: "tech:permission/reuse-readiness-assessment/record-readiness-judgement"
+    callers:
+      roles:
+        - "tech:role/innovation-generalizer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2, 3 and 4: no criterion for ready, nothing recorded about what follows not ready, and no route to tell the origin team."
+
+  - id: "tech:operation/reuse-readiness-assessment/read-readiness-judgement"
+    purpose: "Find the recorded readiness judgement for a generalized innovation."
+    kind: query
+    when_to_use: >-
+      Use it when packaging, documenting or demonstrating an innovation and it is needed whether it was
+      judged ready, and on what evidence.
+    when_not_to_use: >-
+      It never returns a summary in place of a judgement and changes nothing.
+    inputs:
+      - fact: "The generalized innovation"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "The innovation asked about; an input fact, not a request to judge."
+    outputs:
+      - fact: "The readiness judgement"
+        to: "tech:role/innovation-disseminator"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 2, 4]
+    errors:
+      - "tech.not-found.readiness-judgement-not-found"
+    permission: "tech:permission/reuse-readiness-assessment/read-readiness-judgement"
+    callers:
+      roles:
+        - "tech:role/innovation-generalizer"
+        - "tech:role/innovation-disseminator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is defined: the judgement goes to Packaging & dissemination inside the same domain, and no cross-domain contract carries anything from this capability."
+  - "No operation tells the origin team the outcome: no capability and no context-map row carry it (contract open question 4)."
+  - "No operation handles an innovation judged not ready beyond recording the judgement (contract open question 3)."

@@ -1,0 +1,110 @@
+---
+id: tech:catalog/contract/architecture-demonstration
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/architecture-demonstration
+graph_nodes: [tech:capability/architecture-demonstration]
+sources:
+  - tech:catalog/capability/architecture-demonstration
+  - tech:catalog/specification/architecture-demonstration
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - tech:catalog/policy/one-register-of-recommendations-and-adoptions
+  - tech:catalog/contract/adoption-support
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/knowledge-graph/graph.yaml
+---
+
+# Architecture demonstration: capability contract
+
+Promises that a working demonstration is built only to an aim the Reference architect has set, only in a tools-development sandbox, and is shown to no team until the Reference architect confirms it honestly demonstrates the value; and promises that a demonstration asks and gives no approval, requires nothing of a team and records no adoption. Written for `tech:journey/innovation-adoption-by-a-team`, stage 1. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The item to demonstrate | The architecture to be shown working; in this journey, the packaged innovation a team asked to see | Packaging & dissemination (Innovation packaging). Open: no context-map row carries it to this subdomain (entry, open question 3); whether an item that is not an architecture is demonstrated here (entry, open question 1) | no | always |
+| The team's request to see it | That a team asks to see the item working | A Product Team, through Adoption support (Packaging & dissemination). An input fact, not a request to approve. Open: the division with Adoption support (entry, open question 2) | no | in this journey |
+| The demonstration aim | What the demonstration must show | Reference architect (`tech:role/reference-architect`) (graph mode reason) | no | always |
+| A ready tools-development sandbox | A non-production environment in which the demonstration can run | Tools-development sandboxes (Sandbox provisioning). Open: no context-map row carries it to this subdomain (entry, open question 3) | no | always |
+| Working builds of shared components | Builds of the shared components the demonstration uses | Component maintainer (`tech:role/component-maintainer`), Reusable frameworks & components (same domain, shared kernel) | no | when the demonstration uses shared components |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| A built demonstration | That a demonstration has been built to the aim and awaits the Reference architect's confirmation | Reference architect | no |
+| The confirmed demonstration | That the demonstration honestly shows the value it was set to show, and where in a tools-development sandbox it can be seen | Packaging & dissemination (Adoption support), to show to the asking team. Open: no row carries it (entry, open question 3) | no |
+| The declined demonstration | That the Reference architect found a demonstration does not honestly show the value; it is shown to no team | Reference architect; recorded in Reference architectures & patterns | no |
+
+## Preconditions
+
+1. There is an item to demonstrate; in this journey, a packaged innovation a team has asked to see (journey trigger and stage 1; first scenario). Open: an item that is not an architecture (entry, open question 1).
+2. The Reference architect has set the demonstration aim ("Nothing is built before the demonstration aim is set"; graph mode reason).
+3. A tools-development sandbox is ready for the demonstration (first scenario; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1; `tech:journey/reference-architecture-lifecycle`, stage 2).
+4. For a demonstration to be shown or read as confirmed: the Reference architect has confirmed it (first and third scenarios).
+
+## Guarantees
+
+1. A demonstration is built only to the aim the Reference architect set ("Nothing is built before the demonstration aim is set").
+2. A demonstration runs only in a tools-development sandbox: never in production, in a team's product or in a Product Team's own sandbox ("A demonstration runs only in a tools-development sandbox"; sandbox policy, points 1 and 2).
+3. A demonstration is shown to no team until the Reference architect confirms it honestly demonstrates the value; a declined one is shown to no team ("A demonstration is built to the aim ... confirmed before any team sees it"; "A demonstration the Reference architect declines is shown to no team"; graph mode reason).
+4. A demonstration asks the team for no approval, gives none and requires nothing; the team decides by its own consensus whether to adopt ("A demonstration leaves the decision with the team"; Technical domain map, "Demonstrate, don't police"; repository context-map design rules).
+5. A demonstration records no recommendation and no adoption in the recommendation and adoption register (same scenario; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`, point 1).
+
+Not promised, because nothing recorded supports it: that teams are told a demonstration exists (entry, open question 3); how long a confirmed demonstration stays available (entry, open question 6); a demonstration of an item that is not an architecture (entry, open question 1).
+
+## Error behaviour
+
+`tech.not-found.packaged-innovation-not-found` and `tech.undecided.sandbox-data-rules-not-stated` are existing (Technical `errors.md`); every other code is new and is reported in the run notes.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A demonstration is asked for an item that has no approved package | `tech.not-found.packaged-innovation-not-found` (existing) | Nothing is built | Checks whether the item has been packaged |
+| A demonstration is asked for before the Reference architect has set the aim | `tech.not-ready.demonstration-aim-not-set` | Nothing is built (guarantee 1) | The Reference architect sets the aim, then the demonstration is asked for again |
+| A demonstration is to be built and no tools-development sandbox is ready | `tech.not-ready.demonstration-sandbox-not-ready` | Nothing is built anywhere else (guarantee 2) | Asks the Sandbox steward for a sandbox, then tries again |
+| A demonstration is asked to run in production, in a team's product or in a Product Team's own sandbox | `tech.declined.demonstration-outside-tools-development-sandbox` | Nothing runs there (guarantee 2) | Asks for a tools-development sandbox |
+| A demonstration is to be shown, or read as confirmed, before the Reference architect has confirmed it, or after it was declined | `tech.not-ready.demonstration-not-confirmed` | It is shown to no team (guarantee 3) | Waits for the Reference architect's confirmation, or asks for a new demonstration |
+| A demonstration is asked about and none is recorded for that item | `tech.not-found.demonstration-not-found` | Nothing changes | Checks which item is meant, or asks for a demonstration |
+| A demonstration is asked to approve, require or stop a team's adoption, or to record an adoption in the register | `tech.declined.demonstration-is-not-an-approval-or-requirement` | Nothing is approved, required, stopped or recorded (guarantees 4 and 5) | The team decides by its own consensus; adoptions go to the Recommendation and adoption register; a requirement on every team goes to the standards path |
+| An item that is not an architecture is to be demonstrated, and no rule says whether it is demonstrated here | `tech.undecided.demonstration-scope-beyond-architectures` | Nothing is built on an assumption | Stops and raises the open question (entry, open question 1) |
+| Data is to be placed in the sandbox for a demonstration and the rules for which data may enter a sandbox are not stated | `tech.undecided.sandbox-data-rules-not-stated` (existing) | No such data is placed | Stops and raises the open question (entry, open question 5) |
+
+## Rules enforced
+
+- `tech:catalog/policy/tools-development-sandboxes-are-non-production` (points 1 and 2): guarantee 2 and its declined error.
+- `tech:catalog/policy/one-register-of-recommendations-and-adoptions` (point 1): guarantee 5.
+- "Demonstrate, don't police" (Technical domain map, purpose; no catalog entry) and "Product Teams are customers ... never routine approval gates" (repository context-map design rules; no catalog entry): guarantee 4 and its declined error.
+
+## Related capabilities
+
+Edges to other capabilities of `tech:journey/innovation-adoption-by-a-team`. Report only; proposed.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Architecture demonstration | parallel_with | Adoption support (`tech:capability/adoption-support`) | Same stage (1), "Demonstration of the innovation". The *Proposed* division (build here, show there) is not recorded, so no `precedes` or `requires` is reported |
+| Architecture demonstration | precedes | Consensus decision-making (`pt:capability/consensus-decision-making`) | Order only: stage 1 before stage 2, and the trigger has a team that "sees it demonstrated and wants it". Not `requires`: a team may ask to adopt without a demonstration (journey trigger) |
+
+No edge to Roadmap prioritization, Component adoption support, Feature implementation, Shipped component inventory, Shared asset dependency tracking, Innovation adoption reporting or the Recommendation and adoption register is reported: no source shows this capability giving them anything directly.
+
+## Links
+
+- Capability entry: [`../capabilities/architecture-demonstration.md`](../capabilities/architecture-demonstration.md)
+- Specification: [`../specifications/architecture-demonstration.feature`](../specifications/architecture-demonstration.feature)
+- Rules: [`tools-development-sandboxes-are-non-production`](../policies/tools-development-sandboxes-are-non-production.md); [`one-register-of-recommendations-and-adoptions`](../policies/one-register-of-recommendations-and-adoptions.md)
+- Decisions: Technical domain map, purpose ("Practices and tooling, not execution"; "Demonstrate, don't police"), scope decision "Production operations", Decisions from review "Lab environments"
+- Cross-domain contracts it relies on: none. The row "reference architectures" out to Product engineering carries reference architectures, not demonstrations, and has no cross-domain contract yet; none is written here (entry, open question 3).
+
+## Open questions
+
+1. Whether an item that is not an architecture is demonstrated here (entry, open question 1): precondition 1.
+2. The division with Adoption support (entry, open question 2): the second output.
+3. The rows that would carry the item in, the sandbox in, and the confirmed demonstration out (entry, open question 3).
+4. What the Reference architect checks "honestly demonstrates the value" against (entry, open question 4): guarantee 3.
+5. Which data may enter the sandbox (entry, open question 5).
+6. How long a confirmed demonstration stays available, and what happens to it when the item is withdrawn (entry, open question 6).
+7. No law is stated. Licence terms for third-party or open-source software run in a demonstration (US: federal copyright law and the contract law of the states involved, not listed; Canada differs federally and by province) have no source in the RAG.

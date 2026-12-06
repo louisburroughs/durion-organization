@@ -1,0 +1,53 @@
+# id: tech:catalog/specification/mandatory-change-tooling
+# status: draft
+# steward: TBD
+# capability: tech:capability/mandatory-change-tooling
+# sources: ontologies/technical/domain-models/domain-map.md (CI/CD practices & pipeline tooling; Scope decisions,
+#          "Production operations"; Decisions from review, "Does the Technical Team run a mandatory cross-team
+#          change ...?" and "Which Technical Team subdomain supplies the method and tooling ...?"),
+#          ontologies/technical/domain-models/context-map.md (Management Team, "The tooling for a mandatory change
+#          every team must make by a fixed date"),
+#          ontologies/technical/domain-models/journey-map.md (Supplying tooling for a mandatory cross-team change;
+#          Reselecting the vendor for a shared component, stage 5),
+#          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and its reason)
+# rules: mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management,
+#        tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+# Not covered, because undecided: what counts as evidence that a team is done and how it reaches Shared
+# services management; whether a team must use the tooling; which role approves it; how the declared change
+# and the method reach this subdomain; whether every team or every Product Team receives it; what help a stuck
+# team receives; what follows when the tooling cannot be ready by the fixed date.
+# See Open questions in capabilities/mandatory-change-tooling.md.
+Feature: Mandatory change tooling
+
+  Scenario: Tooling is supplied for a declared mandatory change
+    Given Shared services management has declared a mandatory cross-team change with its fixed date
+    And the Pipeline tooling engineer has approved the tooling for that change
+    When the tooling is made available
+    Then every affected Product Team can take the tooling into the pipeline it runs itself
+    And Shared services management receives the tooling for the change
+    And the tooling is for that declared change only
+
+  Scenario: Tooling drafted with AI help reaches no team until it is approved
+    Given tooling for a declared mandatory cross-team change has been drafted with AI help
+    When the Pipeline tooling engineer has not approved it
+    Then the tooling is available to no team
+    And no team is told to use it
+
+  Scenario: No tooling is supplied for a change that has not been declared mandatory
+    Given a change has been prepared but Shared services management has not declared it mandatory
+    When tooling for it is asked of CI/CD practices & pipeline tooling
+    Then no tooling for a mandatory change is made available
+    And no team is bound to anything by the request
+
+  Scenario: Supplying the tooling makes, runs and tracks no change
+    Given the tooling for a declared mandatory cross-team change has been made available
+    When the change is to be made in a product and tracked to the fixed date
+    Then each Product Team makes the change in its own product with its own pipeline
+    And Shared services management tracks every team to the fixed date
+    And the Technical Team makes the change in no product, runs nothing in production and tracks no team
+
+  Scenario: A team that cannot do the work is not covered by the Technical Team
+    Given a Product Team cannot make a declared mandatory change in its own product
+    When cover for the work is needed
+    Then the Management Team arranges the cover
+    And the Technical Team does not operate the product or make the change in it

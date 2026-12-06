@@ -1,0 +1,112 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/complaint-route-signposting, for
+# mgmt:journey/management-member-complaint, stage 1. The capability is a proposal in the graph.
+# Kept visible: the mode is deterministic (looking up the published route) with human-only as a
+# secondary mode (the coach tells the person in a confidential session). Both operations are
+# queries; nothing is recorded, and nothing is reported to Human Resources or Governance.
+
+id: "bss:tools/operations/complaint-route-signposting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/complaint-route-signposting"
+contract: "bss:catalog/contract/complaint-route-signposting"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: manual
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+
+operations:
+  - id: "bss:operation/complaint-route-signposting/read-complaint-routes"
+    purpose: "Show the complaint routes the Management Team has decided, so a coach states them consistently."
+    kind: query
+    when_to_use: >-
+      Use it when a coach or Conflict coach needs the current wording of where conduct and wage
+      complaints are received, before or during a session.
+    when_not_to_use: >-
+      It takes nothing about any person or concern and returns only the published routes. It
+      never reports a complaint and never says whether one was raised.
+    inputs:
+      - fact: "Where complaints are received"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+        note: "Recorded only in the Management domain map; no context-map row carries the routes (contract open question 3)."
+    outputs:
+      - fact: "Where complaints are received"
+        to: "bss:role/self-management-coach"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [6]
+    errors:
+      - "bss.undecided.complaint-route-governance-member"
+    permission: "bss:permission/complaint-route-signposting/read-complaint-routes"
+    callers:
+      roles:
+        - "bss:role/self-management-coach"
+        - "bss:role/mediator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Where the routes are published is open (contract open question 3), and so is the route for a complaint about a Management Team member whose responsibilities are in Governance (open question 1)."
+
+  - id: "bss:operation/complaint-route-signposting/check-complaint-route"
+    purpose: "Find which complaint route applies to a conduct or wage concern raised in coaching."
+    kind: query
+    when_to_use: >-
+      Use it when a conduct or wage concern has been raised in coaching, or the Conflict coach has
+      judged a matter to be a complaint, and the coach is to tell the person the route. It needs
+      only whether the concern is about a Management Team member.
+    when_not_to_use: >-
+      Do not use it to record what was said, who raised the concern or whom it is about, or to
+      pass a complaint on: the person decides whether to report. It does not receive,
+      investigate or decide a complaint, and it is not for a disagreement.
+    inputs:
+      - fact: "The concern raised in coaching"
+        from: "bss:subdomain/team-individual-coaching"
+        personal_data: true
+        required: always
+        note: "Only whether it is a conduct or wage concern and whether it is about a Management Team member; nothing said."
+      - fact: "That the person is to be told the complaint route"
+        from: "bss:role/mediator"
+        personal_data: true
+        required: conditional
+        note: "When the concern came up in conflict coaching."
+      - fact: "Where complaints are received"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The complaint route that applies"
+        to: "bss:role/self-management-coach"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5, 6]
+    errors:
+      - "bss.not-ready.concern-not-raised-in-coaching"
+      - "bss.declined.complaint-not-received-in-coaching"
+      - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
+      - "bss.undecided.complaint-route-governance-member"
+      - "bss.undecided.complaint-heard-in-coaching-not-reported"
+      - "bss.undecided.complaint-passed-on-at-persons-wish"
+      - "bss.undecided.signposting-record"
+    permission: "bss:permission/complaint-route-signposting/check-complaint-route"
+    callers:
+      roles:
+        - "bss:role/self-management-coach"
+        - "bss:role/mediator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "The route for a Management Team member whose responsibilities are in Governance, what follows when the person does not report, passing a complaint on at the person's wish and whether anything is kept are open (contract open questions 1, 2, 4 and 7)."
+
+events: []
+
+open_questions:
+  - "Nothing is kept of a signposting until it is decided whether anything may be (contract open question 7); if nothing is, the check may be done by hand from the published routes."
+  - "No event is defined: no context-map row links Team & individual coaching with Governance, Employment & separation or Organizational well-being, and nothing crosses (contract open question 3)."
+  - "No law is stated: what must be done with a concern heard in coaching, in the US (federal and the states involved) and in Canada, has no source in the RAG (contract open question 2)."
+  - "check-complaint-route takes no AI agent because what it is given comes from a confidential session (secondary mode human-only; policy coaching-content-stays-behind-confidentiality-wall, open question 4)."

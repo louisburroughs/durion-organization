@@ -1,0 +1,99 @@
+---
+id: mgmt:catalog/contract/service-agreement-management
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/service-agreement-management
+graph_nodes: [mgmt:capability/service-agreement-management]
+sources:
+  - mgmt:catalog/capability/service-agreement-management
+  - mgmt:catalog/specification/service-agreement-management
+  - bss:catalog/contract/service-level-definition
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/management/domain-models/journey-map.md
+---
+
+# Service agreement management: capability contract
+
+Promises Business Support's Service catalog & service levels that when Business Support has decided to change or end one of its services, the service agreement for it is changed or withdrawn by agreement of both sides, and that the agreement in force is always the last one both sides agreed. Limited to `bss:journey/service-change-or-retirement`, stage 3.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The decided service change | That Business Support has decided by consensus to change a service's scope, request route or service level, or to end it, and what the change is | Business Support (Service catalog & service levels; decision recorded in Team Management, Team decision log) over the "Service agreements" row | no | always |
+| The case for the change | Usage, performance and satisfaction behind the change | Business Support (Service Management; journey stage 1) | no | Open: whether the agreement needs it (entry, open question 6) |
+| The service agreement in force | What is currently agreed for the service | Shared services management (held here) | no | always |
+| Service catalog owner's agreement | That the providing side agrees the changed or withdrawn agreement | Service catalog owner (Business Support) | no | always |
+
+No fact about a person is an input or an output.
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The changed service agreement | The agreement for the service as both sides agreed it after the change | Service catalog & service levels (Business Support), over the "Service agreements" row | no |
+| The withdrawn service agreement | That the agreement for the service has ended, by agreement | Service catalog & service levels (Business Support), over the same row | no |
+| The service agreement in force | The last agreement both sides agreed for a service | Anyone who asks (for example Service level definition, which keeps levels in step with it) | no |
+
+## Preconditions
+
+1. A service agreement is in force for the service (scenarios "A decided change to a service is reflected in its service agreement", "A decided withdrawal ends the service agreement", Given).
+2. Business Support has decided the change or the ending by consensus and recorded it (journey stage 2; scenario "An agreement is not changed on a change Business Support has not decided").
+3. For a withdrawal: it moves no responsibility a decision from review assigned to Business Support (journey gap, stage 2; scenario "A decided withdrawal ends the service agreement", Given). Otherwise open (entry, open question 1).
+4. For recording a change or a withdrawal: both the Shared services agreement owner and the Service catalog owner have agreed it (graph description "Agreeing"; mode reason; two-way row; scenario "A draft is not an agreement").
+
+## Guarantees
+
+1. A changed service agreement agreed by both sides is in force and available to Service catalog & service levels ("A decided change to a service is reflected in its service agreement").
+2. A withdrawal agreed by both sides is shown as withdrawn and passed to Service catalog & service levels ("A decided withdrawal ends the service agreement").
+3. The agreement in force is never changed on a change Business Support has not decided ("An agreement is not changed on a change Business Support has not decided").
+4. A draft, or a change only one side has agreed, is never the agreement in force; the last agreed agreement stands ("A draft is not an agreement"; mode: AI drafts, people agree).
+5. The capability does not set or publish service levels or the catalog, and does not handle open requests: those sit in Business Support (entry, Where it sits; journey stages 4 and 5).
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A change or withdrawal is asked for a service with no agreement recorded | `mgmt.not-found.service-agreement-not-found` (new) | Nothing is changed | Check which service is meant; a first agreement is open (entry, open question 7) |
+| A change is put forward that Business Support has not decided and recorded | `mgmt.not-ready.service-change-not-decided` (new) | The agreement in force stays as it was (guarantee 3) | Take the change through Business Support's consensus first |
+| A change or withdrawal is to be recorded and only one side has agreed it | `mgmt.not-ready.service-agreement-not-agreed-by-both-sides` (new) | The last agreed agreement stands (guarantee 4) | Continue the agreement between the two sides |
+| The withdrawal or change would move a responsibility a decision from review assigned to Business Support | `mgmt.undecided.service-withdrawal-moves-responsibility` (new) | Nothing is withdrawn or changed on it | Stop and raise the question for the user's decision (entry, open question 1) |
+| The Shared services agreement owner does not agree to a change Business Support has decided | `mgmt.undecided.service-agreement-disagreement` (new) | The last agreed agreement stands. Open: what follows | Stop and raise the open question (entry, open question 2) |
+| It is needed whether the changed agreement must first meet the service standards | `mgmt.undecided.service-standards-check-on-change` (new) | Open | Stop and raise the open question (entry, open question 3) |
+
+## Rules enforced
+
+No catalog rule yet. From the Management context map, section 2 (open host service, ACL at the team boundary): the outputs are published in Shared services management's terms and Business Support translates them. From the journey gap, stage 2, and `CLAUDE.md` (a change that shifts responsibility between teams needs the user's decision): precondition 3.
+
+## Related capabilities
+
+Only capabilities of `bss:journey/service-change-or-retirement`, and only what the sources show.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Consensus decision-making (`bss:capability/consensus-decision-making`) | precedes | Service agreement management | Stage 2 then stage 3; precondition 2 needs Business Support's decision. Not reported as `requires`, because the recorded decision is the input, not the consensus capability's own output to this one |
+| Team decision log (`bss:capability/team-decision-log`) | precedes | Service agreement management | Stage 2 then stage 3; precondition 2 needs the decision recorded |
+| Service agreement management | precedes | Service request intake (`bss:capability/service-request-intake`) | Stage 3 then stage 4 (journey order only) |
+| Service level definition (`bss:capability/service-level-definition`) | requires | Service agreement management | Its precondition 3 ("A service agreement is in force for the service") and guarantee 2 (levels in step with the agreement in force) hold only because this capability produced the agreement (`bss:catalog/contract/service-level-definition`) |
+| Service agreement management | precedes | Service catalog publication (`bss:capability/service-catalog-publication`) | Stage 3 then stage 5; whether a listing change needs the agreement first is Business Support's open question (`bss:catalog/capability/service-catalog-publication`, open question 9) |
+
+## Links
+
+- Capability entry: [`../capabilities/service-agreement-management.md`](../capabilities/service-agreement-management.md)
+- Specification: [`../specifications/service-agreement-management.feature`](../specifications/service-agreement-management.feature)
+- Rules: none in the catalog yet.
+- Decisions: none specific to this capability.
+- Cross-domain contracts it relies on: [`shared-services-management-to-service-catalog-service-levels-service-agreements`](shared-services-management-to-service-catalog-service-levels-service-agreements.md) (draft). The Technical Team row has none yet.
+
+## Open questions
+
+1. A withdrawal or change that moves a responsibility a decision from review assigned (entry, open question 1). For the steward: it decides whether stage 2 of the journey can end in a withdrawal without a further stage.
+2. What follows when the agreement owner does not agree to a decided change (entry, open question 2). For the steward: it changes this specification's outcome.
+3. Whether a changed agreement is checked against service standards (entry, open question 3). For the steward: it would add a stage (Service standards alignment) to the journey.
+4. Open requests (entry, open question 4), what an agreement contains (open question 6), first agreements and renewals (open question 7).

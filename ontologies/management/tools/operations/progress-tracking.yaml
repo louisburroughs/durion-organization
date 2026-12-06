@@ -1,0 +1,151 @@
+# Tool design for the capability "Progress tracking" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/progress-tracking, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: mgmt:journey/mgmt-own-deadlock, stage 6, and the capability contract only.
+# Kept visible: no operation here changes the plan or a decision of the team. The approval blocks are
+# the members' review AFTER the effect; they must not be built as a step the progress waits on.
+
+id: "mgmt:tools/operations/progress-tracking"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/progress-tracking"
+contract: "mgmt:catalog/contract/progress-tracking"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team work planning application."
+
+operations:
+  - id: "mgmt:operation/progress-tracking/record-work-status"
+    purpose: "Record how each of the Management Team's planned work items stands against the plan, from the status gathered."
+    kind: command
+    when_to_use: >-
+      Use it whenever status is gathered for the team's planned work items, including the work that carries out the
+      recorded outcome of a deadlock; it runs without anyone acting on each item.
+    when_not_to_use: >-
+      Do not use it without a current approved work plan. It changes no plan and no decision of the team.
+    inputs:
+      - fact: "Which work the team plans, when, and which member is planned to do it"
+        from: "mgmt:subdomain/project-management"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "How each planned work item stands"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "No source says where status is gathered from or what may be read about a member's work (contract open question 1)."
+    outputs:
+      - fact: "What was gathered and recorded, for the members' review of its accuracy"
+        to: "mgmt:role/management-work-coordinator"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 3, 4]
+    errors:
+      - "mgmt.not-found.team-work-plan-not-found"
+      - "mgmt.provider-unavailable.team-work-status-not-readable"
+      - "mgmt.undecided.team-work-status-sources-not-defined"
+      - "mgmt.declined.outside-team-progress-tracking"
+    permission: "mgmt:permission/progress-tracking/record-work-status"
+    callers:
+      roles:
+        - "mgmt:role/management-work-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/management-work-coordinator"
+      moment: after_effect
+      what_is_approved: "That the recorded status is accurate."
+    open: true
+    open_note: "Contract open questions 1 and 2: where status comes from, and how the members review."
+
+  - id: "mgmt:operation/progress-tracking/publish-team-progress"
+    purpose: "Make the progress of the team's work against the plan visible to the members and the work coordinator, including whether a recorded outcome has been carried out."
+    kind: command
+    when_to_use: >-
+      Use it after status is recorded, so the members and the work coordinator see how the planned work stands and
+      whether the outcome of a deadlock has been carried out, without waiting for the review afterwards.
+    when_not_to_use: >-
+      Do not use it to name who carries or did which work while that is undecided, or to pass slipped work on to
+      replanning. It is not a finding about any member.
+    inputs:
+      - fact: "What was gathered and recorded, for the members' review of its accuracy"
+        from: "mgmt:subdomain/project-management"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "How the planned work stands against the plan, including whether the work that carries an outcome out is done"
+        to: "mgmt:role/management-work-coordinator"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "mgmt.not-found.team-work-plan-not-found"
+      - "mgmt.undecided.member-progress-visibility-not-defined"
+      - "mgmt.undecided.team-work-slippage-not-defined"
+      - "mgmt.undecided.team-progress-review-not-defined"
+      - "mgmt.declined.outside-team-progress-tracking"
+    permission: "mgmt:permission/progress-tracking/publish-team-progress"
+    callers:
+      roles:
+        - "mgmt:role/management-work-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/management-work-coordinator"
+      moment: after_effect
+      what_is_approved: "That what the members were shown matches what was recorded."
+    open: true
+    open_note: "Contract open questions 2, 3 and 4: how the members review, what counts as slipping, and whether the progress names members. Open question 5: whether the CEO or the CTO who decided is told."
+
+  - id: "mgmt:operation/progress-tracking/list-team-progress"
+    purpose: "List how the Management Team's planned work items stand against the plan."
+    kind: query
+    when_to_use: >-
+      Use it when the work coordinator replans, or when a member wants to see whether the team's work, or the work that
+      carries an outcome out, has been done.
+    when_not_to_use: >-
+      It changes nothing and is not a finding about any member.
+    inputs:
+      - fact: "How the planned work stands against the plan, including whether the work that carries an outcome out is done"
+        from: "mgmt:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "How the planned work stands against the plan, including whether the work that carries an outcome out is done"
+        to: "mgmt:role/management-work-coordinator"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-found.team-work-plan-not-found"
+      - "mgmt.undecided.member-progress-visibility-not-defined"
+    permission: "mgmt:permission/progress-tracking/list-team-progress"
+    callers:
+      roles:
+        - "mgmt:role/management-work-coordinator"
+        - "mgmt:role/management-consensus-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No operation passes slipped work to replanning: what counts as slipping and whether tracking passes it on is undecided (contract open question 3)."
+  - "No operation tells the CEO or the CTO who decided a deadlock that its outcome has been carried out (contract open question 5)."
+  - "Where status is gathered from is not recorded, so no input source can be named (contract open question 1)."
+  - "The secondary mode (deterministic) has no operation of its own: which part of tracking is plain code is not recorded."
+  - "No event is written: everything tracking hands over stays inside the Team Management domain."
+  - "Other journeys use this capability (mgmt-work-planning-cycle, mgmt-sudden-unavailability-cover); those uses are outside this design."

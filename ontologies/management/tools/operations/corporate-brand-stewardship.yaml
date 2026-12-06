@@ -1,0 +1,209 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/corporate-brand-stewardship"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/corporate-brand-stewardship"
+contract: "mgmt:catalog/contract/corporate-brand-stewardship"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+
+operations:
+  - id: "mgmt:operation/corporate-brand-stewardship/propose-brand-change"
+    purpose: "Draft a change to the corporate logos, design system or style guide from a change need."
+    kind: command
+    when_to_use: >-
+      Use it when a brand refresh is decided or a team asks for a change or a new element in the
+      corporate brand. Published marketing methods may be used; nothing becomes current on a draft.
+    when_not_to_use: >-
+      Do not use it for a product brand, which stays with its Product Team, or to change the rules for
+      using the corporate brand, which is a separate capability.
+    inputs:
+      - fact: "The change need"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From Brand & corporate communications, or from a team on no context-map row (entry open question 3)."
+      - fact: "The current corporate brand"
+        from: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+        required: always
+      - fact: "Published marketing methods and approved marketing training"
+        from: "bss:subdomain/marketing-methods-training"
+        personal_data: false
+        required: conditional
+        note: "When used; never a condition."
+    outputs:
+      - fact: "The drafted change"
+        to: "mgmt:role/brand-communications-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3, 4]
+    errors:
+      - "mgmt.not-permitted.product-brand-change"
+      - "mgmt.undecided.corporate-and-technical-design-system-relation"
+      - "bss.not-ready.marketing-method-not-approved"
+      - "bss.undecided.corporate-brand-in-marketing-methods"
+    permission: "mgmt:permission/corporate-brand-stewardship/propose-brand-change"
+    callers:
+      roles:
+        - "mgmt:role/brand-communications-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/brand-communications-steward"
+      moment: before_effect
+      what_is_approved: "That the draft goes forward for a decision; never that it becomes current."
+    open: true
+    open_note: "No row carries a team's change request in, and the relation to the Technical Team's design systems is open (entry open questions 2 and 3)."
+
+  - id: "mgmt:operation/corporate-brand-stewardship/approve-brand-change"
+    purpose: "Approve a drafted change as the corporate brand."
+    kind: command
+    when_to_use: >-
+      Use it when the change has been decided in favour, so that it can be published as current.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not publish the change, and it decides nothing about a
+      product brand.
+    inputs:
+      - fact: "The drafted change"
+        from: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approval, or the decision not to change"
+        to: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.undecided.brand-change-approver"
+    permission: "mgmt:permission/corporate-brand-stewardship/approve-brand-change"
+    callers:
+      roles:
+        - "mgmt:role/brand-communications-steward"
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/brand-communications-steward"
+      moment: before_effect
+      what_is_approved: "That the drafted change is the corporate brand from now on."
+    open: true
+    open_note: "Whether a role holder approves, or the Management Team decides by consensus, is open (entry open question 1)."
+
+  - id: "mgmt:operation/corporate-brand-stewardship/decline-brand-change"
+    purpose: "Decide not to make a drafted change to the corporate brand, with reasons."
+    kind: command
+    when_to_use: >-
+      Use it when the change is decided against.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not withdraw an element already current.
+    inputs:
+      - fact: "The drafted change"
+        from: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The decision not to change, with reasons"
+        to: "open"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 5]
+    errors:
+      - "mgmt.declined.brand-change-declined"
+      - "mgmt.undecided.brand-change-approver"
+    permission: "mgmt:permission/corporate-brand-stewardship/decline-brand-change"
+    callers:
+      roles:
+        - "mgmt:role/brand-communications-steward"
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/brand-communications-steward"
+      moment: before_effect
+      what_is_approved: "That the change is not made, and the reasons given."
+    open: true
+    open_note: "Who decides is open, and the decision goes back to whoever asked, on no row (entry open questions 1 and 3)."
+
+  - id: "mgmt:operation/corporate-brand-stewardship/publish-brand"
+    purpose: "Publish an approved change as the current corporate logos, design system or style guide."
+    kind: command
+    when_to_use: >-
+      Use it when a change has been approved, so that it replaces the element it changes as the current
+      corporate brand.
+    when_not_to_use: >-
+      Do not use it for a draft or for a change not approved. It does not announce the change to the
+      teams; that is done through Internal corporate announcements.
+    inputs:
+      - fact: "The drafted change"
+        from: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+        required: always
+      - fact: "The approval, or the decision not to change"
+        from: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The current corporate brand"
+        to: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-ready.brand-change-not-approved"
+    permission: "mgmt:permission/corporate-brand-stewardship/publish-brand"
+    callers:
+      roles:
+        - "mgmt:role/brand-communications-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/brand-communications-steward"
+      moment: before_effect
+      what_is_approved: "That this approved change becomes current now."
+    open: true
+    open_note: "No context-map row carries the current corporate brand out to the other teams (entry open question 3)."
+
+  - id: "mgmt:operation/corporate-brand-stewardship/read-corporate-brand"
+    purpose: "Read the current corporate logos, design system and style guide."
+    kind: query
+    when_to_use: >-
+      Use it to use the corporate brand as it now stands, for example when a Product Team shapes its
+      product brand beside it.
+    when_not_to_use: >-
+      Do not use it to read a draft as current, or to read a product brand.
+    inputs: []
+    outputs:
+      - fact: "The current corporate brand"
+        to: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "mgmt.not-found.corporate-brand-element-not-found"
+    permission: "mgmt:permission/corporate-brand-stewardship/read-corporate-brand"
+    callers:
+      roles:
+        - "mgmt:role/brand-communications-steward"
+        - "mgmt:role/chief-executive-officer"
+        - "pt:role/product-marketer"
+        - "bss:role/marketing-methods-steward"
+      ai_agent: unattended
+      on_behalf_of: not_applicable
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No event is emitted: no cross-domain contract carries the corporate brand out to the teams, or a registration proposal to Business Support's IP work."
+  - "The mode's rule puts an approval block on propose-brand-change and publish-brand as well as on the decision itself."

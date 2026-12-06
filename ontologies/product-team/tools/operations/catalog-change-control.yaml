@@ -1,0 +1,217 @@
+# Tool design for the capability "Catalog change control" (Product Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/catalog-change-control, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# The mode is AI-led and human-approved (deterministic secondary): AI prepares
+# the update, the validation tooling checks it by rule, and nothing stands until
+# the Catalog steward approves it. No operation changes a contract, a test,
+# code or tool metadata.
+
+id: "pt:tools/operations/catalog-change-control"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/catalog-change-control"
+contract: "pt:catalog/contract/catalog-change-control"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product ontology repository Durion builds."
+
+operations:
+  - id: "pt:operation/catalog-change-control/propose-catalog-update"
+    purpose: "Prepare the update to the catalog that records an approved change of meaning."
+    kind: command
+    when_to_use: >-
+      Use it when a change of meaning has been approved and must be recorded in the catalog before
+      contracts, tests, code or tool metadata follow it.
+    when_not_to_use: >-
+      Never for a change of meaning that has not been approved, and not for an ordinary implementation fix.
+      The prepared update does not stand until the Catalog steward approves it.
+    inputs:
+      - fact: "The approved change of meaning"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+        note: "From Meaning approval; who approves is open (contract open question 1)."
+    outputs:
+      - fact: "The catalog update, prepared"
+        to: "pt:role/catalog-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 6]
+    errors:
+      - "pt.not-ready.change-of-meaning-not-approved"
+      - "pt.undecided.approver-of-meaning-not-defined"
+      - "pt.undecided.change-of-meaning-or-fix"
+    permission: "pt:permission/catalog-change-control/propose-catalog-update"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/catalog-steward"
+      moment: before_effect
+      what_is_approved: "That the prepared update records the approved change of meaning in the catalog."
+    open: true
+    open_note: "Who approves the change of meaning itself is open (contract open question 1)."
+
+  - id: "pt:operation/catalog-change-control/check-ontology"
+    purpose: "Run the validation tooling on the ontology with a prepared update, and give the result."
+    kind: query
+    when_to_use: >-
+      Use it on every prepared update, before it is put to the Catalog steward.
+    when_not_to_use: >-
+      It approves nothing and does not say whether a rule is right in practice; that is Rule correctness
+      review. It changes no entry.
+    inputs:
+      - fact: "The catalog update, prepared"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+      - fact: "The validation tooling"
+        from: "tech:subdomain/ontology-quality-validation-tooling"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The catalog update, prepared"
+        to: "pt:role/catalog-steward"
+        personal_data: false
+    preconditions: []
+    guarantees: [3]
+    errors:
+      - "pt.not-found.catalog-update-not-found"
+      - "pt.provider-unavailable.validation-tooling-unavailable"
+      - "pt.undecided.validation-fault-handling"
+    permission: "pt:permission/catalog-change-control/check-ontology"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+        - "pt:role/product-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "What follows a fault found by the checks is open (contract open question 2)."
+
+  - id: "pt:operation/catalog-change-control/approve-catalog-update"
+    purpose: "Approve a prepared catalog update, so the change is recorded in the catalog."
+    kind: command
+    when_to_use: >-
+      Use it when the Catalog steward has read the prepared update and the result of the checks and
+      accepts it.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not approve the meaning itself, which is Meaning approval, and
+      it changes no contract, test or code.
+    inputs:
+      - fact: "The catalog update, prepared"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The updated catalog"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+      - fact: "The updated catalog"
+        to: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 6]
+    errors:
+      - "pt.not-ready.catalog-update-not-approved"
+      - "pt.undecided.validation-fault-handling"
+    permission: "pt:permission/catalog-change-control/approve-catalog-update"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/catalog-steward"
+      moment: before_effect
+      what_is_approved: "That the catalog records the change, after the checks."
+    open: true
+    open_note: "Whether an update with a fault found by the checks may be approved is open (contract open question 2)."
+
+  - id: "pt:operation/catalog-change-control/decline-catalog-update"
+    purpose: "Decline a prepared catalog update; the catalog is unchanged."
+    kind: command
+    when_to_use: >-
+      Use it when the Catalog steward does not accept a prepared update.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not reverse an update already recorded; a wrong approved entry
+      goes to Catalog error correction.
+    inputs:
+      - fact: "The catalog update, prepared"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That the update is declined"
+        to: "pt:role/catalog-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "pt.declined.catalog-update-not-accepted"
+    permission: "pt:permission/catalog-change-control/decline-catalog-update"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/catalog-steward"
+      moment: before_effect
+      what_is_approved: "That the prepared update does not stand."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/catalog-change-control/check-catalog-readiness"
+    purpose: "Tell whether the approved catalog describes the behaviour a piece of planned work needs."
+    kind: query
+    when_to_use: >-
+      Use it when planned work reaches the team, before it is built, to confirm the catalog and contracts
+      are ready for it.
+    when_not_to_use: >-
+      It does not update the catalog or decide whether a change is an ordinary fix. It does not check
+      the contracts themselves; that is for Contract definition.
+    inputs:
+      - fact: "The planned work, in this journey"
+        from: "pt:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: "No context-map row carries it here (contract open question 4)."
+    outputs:
+      - fact: "Whether the catalog is ready for the planned work"
+        to: "pt:role/product-engineer"
+        personal_data: false
+      - fact: "Whether the catalog is ready for the planned work"
+        to: "pt:role/contract-and-tool-curator"
+        personal_data: false
+    preconditions: []
+    guarantees: [4, 5]
+    errors:
+      - "pt.not-ready.behaviour-not-in-approved-catalog"
+      - "pt.undecided.change-of-meaning-or-fix"
+    permission: "pt:permission/catalog-change-control/check-catalog-readiness"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+        - "pt:role/product-engineer"
+        - "pt:role/contract-and-tool-curator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No row carries planned work in or readiness out (contract open question 4); where the line between a change of meaning and a fix falls is open (open question 3)."
+
+open_questions:
+  - "No event: no cross-domain contract carries anything from Catalog stewardship & change control to Product engineering or Project management; the updated catalog reaches Contracts & MCP tool catalog inside the Product Ontology domain."
+  - "Whether the team must use the Technical Team's validation tooling is open (contract open question 5)."

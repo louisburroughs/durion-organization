@@ -45,6 +45,31 @@ access_capabilities:
   roles:
   - pt:role/support-specialist
   - pt:role/business-analyst
+- id: pt:access/agent-tool-exposure-decisions
+  label: Decide what the product's AI agent may call
+  description: List candidate tools, record or decline an exposure with the permissions its tool requires, and ask Standards for an exception.
+  described: true
+  permissions:
+  - pt:permission/agent-tool-exposure/list-candidate-tools
+  - pt:permission/agent-tool-exposure/record-exposure-decision
+  - pt:permission/agent-tool-exposure/decline-exposure-request
+  - pt:permission/agent-tool-exposure/request-standards-exception
+  - pt:permission/agent-tool-exposure/read-exposure-decision
+  basis: owned_by
+  roles:
+  - pt:role/contract-and-tool-curator
+- id: pt:access/agent-tool-exposure-reading
+  label: See what the product's AI agent may call
+  description: See candidate tools and exposure decisions, to enforce a tool's permissions, keep tools consistent with approved meaning, or trace a wrong action by the agent.
+  described: true
+  permissions:
+  - pt:permission/agent-tool-exposure/list-candidate-tools
+  - pt:permission/agent-tool-exposure/read-exposure-decision
+  basis: contributes
+  roles:
+  - pt:role/product-engineer
+  - pt:role/catalog-steward
+  - pt:role/site-reliability-engineer
 - id: pt:access/analytics-data-preparation
   label: Frame analysis questions and prepare data
   description: Frame the questions the team's analyses must answer, prepare the data they need and report data quality problems found on the way.
@@ -57,6 +82,25 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/business-analyst
+- id: pt:access/answering-customers-from-the-catalog
+  label: Answering customers from the catalog
+  description: Interpret customers' questions against the product's approved catalog and give answers grounded in it.
+  described: true
+  permissions:
+  - pt:permission/ontology-grounded-answering/check-grounding
+  - pt:permission/ontology-grounded-answering/issue-answer
+  basis: owned_by
+  roles:
+  - pt:role/support-specialist
+- id: pt:access/api-documentation-generation
+  label: Generate the API documentation from the build
+  description: Generate the product's API documentation from its implementation metadata as part of building.
+  described: true
+  permissions:
+  - pt:permission/api-documentation/publish-api-documentation
+  basis: contributes
+  roles:
+  - pt:role/product-engineer
 - id: pt:access/architecture-decision-contribution
   label: Contribute operability and reliability to architecture choices
   description: Draft considerations into an architecture choice and look up the recorded decisions the product is deployed and run to.
@@ -192,6 +236,53 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/profit-participation-steward
+- id: pt:access/bundle-indexing-and-checks
+  label: Index and check the ontology bundle
+  description: Regenerate the bundle's indexes and run its format and ontology checks on a change, on a schedule or before a release.
+  described: true
+  permissions:
+  - pt:permission/bundle-indexing-and-competency-testing/publish-indexes
+  - pt:permission/bundle-indexing-and-competency-testing/check-bundle
+  basis: owned_by
+  roles:
+  - pt:role/catalog-steward
+  - pt:role/product-engineer
+  - pt:role/delivery-engineer
+  - pt:role/contract-and-tool-curator
+- id: pt:access/capability-and-specification-contribution
+  label: Contribute capabilities and specifications
+  description: Place capabilities in their subdomains or supply the stories and draft scenarios they come from.
+  described: true
+  permissions:
+  - pt:permission/capability-and-specification-writing/propose-capability-record
+  - pt:permission/capability-and-specification-writing/propose-specification
+  - pt:permission/capability-and-specification-writing/read-capability-record
+  basis: contributes
+  roles:
+  - pt:role/domain-modeler
+  - pt:role/product-engineer
+- id: pt:access/capability-and-specification-curation
+  label: Curate capabilities and specifications
+  description: Organize stories into capabilities, write traceability records and specifications, and approve or decline acceptance criteria.
+  described: true
+  permissions:
+  - pt:permission/capability-and-specification-writing/propose-capability-record
+  - pt:permission/capability-and-specification-writing/propose-specification
+  - pt:permission/capability-and-specification-writing/approve-acceptance-criteria
+  - pt:permission/capability-and-specification-writing/decline-acceptance-criteria
+  - pt:permission/capability-and-specification-writing/read-capability-record
+  basis: owned_by
+  roles:
+  - pt:role/contract-and-tool-curator
+- id: pt:access/capability-record-reading
+  label: Read capabilities and specifications for approval
+  description: Read traceability records and specifications to prepare them for approval as meaning.
+  described: true
+  permissions:
+  - pt:permission/capability-and-specification-writing/read-capability-record
+  basis: contributes
+  roles:
+  - pt:role/catalog-steward
 - id: pt:access/capacity-cost-forecast-reading
   label: Reading the production cost forecast for the budget
   description: Reading the approved capacity plan and its production and infrastructure cost forecast to gather the planned spend for the budget and the forecast. The Team finance steward has no graph edge to the capability; the basis is the journey stage 'Input to the budget and forecast' (pt:journey/capacity-and-cost-cycle, stage 3), so 'contributes' is the nearest value.
@@ -249,6 +340,45 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/customer-success-partner
+- id: pt:access/catalog-change-stewardship
+  label: Change the catalog before behaviour changes
+  description: Prepare, check and approve or decline the catalog updates that record approved changes of meaning, and confirm the catalog is ready for planned work.
+  described: true
+  permissions:
+  - pt:permission/catalog-change-control/propose-catalog-update
+  - pt:permission/catalog-change-control/check-ontology
+  - pt:permission/catalog-change-control/approve-catalog-update
+  - pt:permission/catalog-change-control/decline-catalog-update
+  - pt:permission/catalog-change-control/check-catalog-readiness
+  basis: owned_by
+  roles:
+  - pt:role/catalog-steward
+- id: pt:access/catalog-error-correction-following
+  label: Following a catalog correction
+  description: Read what a correction changed, so contracts, tools, code, support answers and help content can be brought in line and the agent's return to service considered.
+  described: true
+  permissions:
+  - pt:permission/catalog-error-correction/read-correction-notice
+  basis: contributes
+  roles:
+  - pt:role/contract-and-tool-curator
+  - pt:role/product-engineer
+  - pt:role/education-content-author
+  - pt:role/support-specialist
+  - pt:role/site-reliability-engineer
+- id: pt:access/catalog-error-correction-stewarding
+  label: Correcting wrong catalog entries
+  description: Draft, approve or decline the correction of an approved catalog entry found wrong, and send the approved notice of what was wrong and since when.
+  described: true
+  permissions:
+  - pt:permission/catalog-error-correction/propose-entry-correction
+  - pt:permission/catalog-error-correction/approve-entry-correction
+  - pt:permission/catalog-error-correction/decline-entry-correction
+  - pt:permission/catalog-error-correction/issue-correction-notice
+  - pt:permission/catalog-error-correction/read-correction-notice
+  basis: owned_by
+  roles:
+  - pt:role/catalog-steward
 - id: pt:access/catalog-history-for-handover
   label: Check the catalog's history for a handover
   description: Checking that the catalog's history is complete before the ontology passes to successors or a receiving team, and reading the version in force and the state of the published language.
@@ -274,6 +404,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/catalog-steward
+- id: pt:access/catalog-readiness-for-building
+  label: Check the catalog is ready before building
+  description: Before building, see whether the approved catalog describes the behaviour planned work needs, and run the ontology checks.
+  described: true
+  permissions:
+  - pt:permission/catalog-change-control/check-catalog-readiness
+  - pt:permission/catalog-change-control/check-ontology
+  - pt:permission/contract-definition/read-contract
+  - pt:permission/api-documentation/check-api-documentation
+  basis: contributes
+  roles:
+  - pt:role/product-engineer
 - id: pt:access/catalog-version-tie
   label: Tie contracts and tools to the catalog version
   description: Recording which catalog version the contracts, API documentation, permissions and MCP catalog were generated from, and reading the version in force.
@@ -284,6 +426,37 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/contract-and-tool-curator
+- id: pt:access/change-impact-report-for-roadmap
+  label: Read impact reports for re-prioritization
+  description: See what an imposed change reaches in the product when preparing the roadmap's re-prioritization for the team's consensus.
+  described: true
+  permissions:
+  - pt:permission/change-impact-tracing/read-impact-report
+  basis: cross-team-caller
+  roles:
+  - pt:role/roadmap-steward
+- id: pt:access/change-impact-report-reading
+  label: Read change impact reports
+  description: See what a change of meaning reaches in the contracts, help content or positioning one keeps, before updating them.
+  described: true
+  permissions:
+  - pt:permission/change-impact-tracing/read-impact-report
+  basis: contributes
+  roles:
+  - pt:role/contract-and-tool-curator
+  - pt:role/education-content-author
+  - pt:role/product-marketer
+- id: pt:access/change-impact-tracing-run
+  label: Run and review change impact tracing
+  description: Trace a change of meaning to what it reaches, make the report available to the roles concerned, and review it and any missed links afterwards.
+  described: true
+  permissions:
+  - pt:permission/change-impact-tracing/record-impact-report
+  - pt:permission/change-impact-tracing/publish-impact-report
+  - pt:permission/change-impact-tracing/read-impact-report
+  basis: owned_by
+  roles:
+  - pt:role/catalog-steward
 - id: pt:access/check-a-planned-hire-against-the-remaining-budget
   label: Check a planned hire against the remaining budget
   description: Read the budget comparison and check a need against what remains of the budget.
@@ -312,6 +485,42 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/customer-success-partner
+- id: pt:access/commercial-goal-budget-input
+  label: Bring budget views to sales targets and read the team's commercial goals
+  description: Help draft sales targets with their effect on the budget, and read the agreed sales targets and marketing goals when planning the budget and forecast.
+  described: true
+  permissions:
+  - pt:permission/marketing-goal-setting/read-marketing-goals
+  - pt:permission/sales-target-setting/read-sales-targets
+  - pt:permission/sales-target-setting/propose-sales-targets
+  basis: contributes
+  roles:
+  - pt:role/team-finance-steward
+- id: pt:access/commercial-goal-contribution
+  label: Contribute to and use the team's commercial goals
+  description: Help draft sales targets and marketing goals with baselines and measures, and read the agreed goals for analysis, forecasting and the budget.
+  described: true
+  permissions:
+  - pt:permission/marketing-goal-setting/propose-marketing-goals
+  - pt:permission/marketing-goal-setting/read-marketing-goals
+  - pt:permission/sales-target-setting/propose-sales-targets
+  - pt:permission/sales-target-setting/read-sales-targets
+  basis: contributes
+  roles:
+  - pt:role/business-analyst
+- id: pt:access/commercial-goal-viewing
+  label: View the team's commercial goals
+  description: Read the team's sales targets and marketing goals for pricing, selling and facilitating the team's agreement.
+  described: true
+  permissions:
+  - pt:permission/marketing-goal-setting/read-marketing-goals
+  - pt:permission/sales-target-setting/read-sales-targets
+  basis: contributes
+  roles:
+  - pt:role/pricing-steward
+  - pt:role/consensus-facilitator
+  - pt:role/account-executive
+  - pt:role/product-marketer
 - id: pt:access/commercial-results-reading
   label: Read the product's commercial results
   description: 'Read the team''s commercial results report as evidence: alongside the product P&L, for sales targets, marketing goals and prices.'
@@ -343,6 +552,28 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/tmlu-steward
+- id: pt:access/competency-question-drafting
+  label: Write a domain's competency questions
+  description: Draft the questions a domain's ontology must answer and record test results for the Catalog steward's approval.
+  described: true
+  permissions:
+  - pt:permission/bundle-indexing-and-competency-testing/propose-competency-question
+  - pt:permission/bundle-indexing-and-competency-testing/record-competency-test-result
+  basis: contributes
+  roles:
+  - pt:role/domain-modeler
+- id: pt:access/competency-question-stewardship
+  label: Steward the competency questions
+  description: Approve or decline drafted competency questions and record how the bundle answered them before a release.
+  described: true
+  permissions:
+  - pt:permission/bundle-indexing-and-competency-testing/propose-competency-question
+  - pt:permission/bundle-indexing-and-competency-testing/approve-competency-question
+  - pt:permission/bundle-indexing-and-competency-testing/decline-competency-question
+  - pt:permission/bundle-indexing-and-competency-testing/record-competency-test-result
+  basis: owned_by
+  roles:
+  - pt:role/catalog-steward
 - id: pt:access/conflict-of-interest-handling
   label: Handling conflicts of interest in a team decision
   description: Checking a matter for members' stakes, recording what members declare and how Governance's rule was applied, before the team decides.
@@ -426,6 +657,22 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/team-purchasing-coordinator
+- id: pt:access/contract-curation
+  label: Write and approve the product's contracts and API documentation
+  description: Draft, approve or decline the product's capability and cross-domain contracts, and keep its API documentation complete and in step with them.
+  described: true
+  permissions:
+  - pt:permission/contract-definition/propose-contract
+  - pt:permission/contract-definition/approve-contract
+  - pt:permission/contract-definition/decline-contract
+  - pt:permission/contract-definition/read-contract
+  - pt:permission/api-documentation/publish-api-documentation
+  - pt:permission/api-documentation/check-api-documentation
+  - pt:permission/api-documentation/record-explanatory-text
+  - pt:permission/catalog-change-control/check-catalog-readiness
+  basis: owned_by
+  roles:
+  - pt:role/contract-and-tool-curator
 - id: pt:access/contract-endings-on-retirement
   label: Marking contracts ended on product retirement
   description: Read the signed contracts of a product being retired and prepare their marking as ended, for the Account executive to confirm.
@@ -436,6 +683,16 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/retirement-coordinator
+- id: pt:access/contract-rules-input
+  label: Bring approved rules to the contracts
+  description: Start contract drafts from approved catalog rules and read the contracts that enforce them.
+  described: true
+  permissions:
+  - pt:permission/contract-definition/propose-contract
+  - pt:permission/contract-definition/read-contract
+  basis: contributes
+  roles:
+  - pt:role/catalog-steward
 - id: pt:access/contribute-to-the-profit-share-split
   label: Contribute to the profit share split
   description: Add budget and P&L context or marketing proposals to a proposed split, and read the split.
@@ -498,6 +755,46 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/customer-success-partner
+- id: pt:access/customer-account-review-evidence-preparation
+  label: Preparing evidence for account reviews
+  description: Gather usage and customer evidence for an account review; journey evidence only, no graph edge.
+  described: true
+  permissions:
+  - pt:permission/customer-account-reviews/check-review-evidence
+  basis: cross-team-caller
+  roles:
+  - pt:role/business-analyst
+- id: pt:access/customer-account-review-holding
+  label: Holding account reviews and diagnoses
+  description: Prepare, hold and record reviews with customers and the diagnosis of accounts at risk.
+  described: true
+  permissions:
+  - pt:permission/customer-account-reviews/check-review-evidence
+  - pt:permission/customer-account-reviews/record-review-outcome
+  - pt:permission/customer-account-reviews/record-diagnosed-cause
+  - pt:permission/customer-account-reviews/read-account-review
+  basis: owned_by
+  roles:
+  - pt:role/customer-success-partner
+- id: pt:access/customer-account-review-signal-intake
+  label: Taking in signals from account reviews
+  description: Read review outcomes and diagnosed causes to take their signals into the body of feedback.
+  described: true
+  permissions:
+  - pt:permission/customer-account-reviews/read-account-review
+  basis: contributes
+  roles:
+  - pt:role/customer-insight-steward
+- id: pt:access/customer-account-review-support
+  label: Supporting the diagnosis of an at-risk account
+  description: Bring support history to a diagnosis and read its recorded cause; journey evidence only, no graph edge.
+  described: true
+  permissions:
+  - pt:permission/customer-account-reviews/check-review-evidence
+  - pt:permission/customer-account-reviews/read-account-review
+  basis: cross-team-caller
+  roles:
+  - pt:role/support-specialist
 - id: pt:access/customer-base-analysis
   label: Analyse the customer base
   description: Run customer analysis on prepared data, record the findings and review them afterwards.
@@ -534,6 +831,41 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/account-executive
+- id: pt:access/customer-data-loss-coordination
+  label: Coordinating and reporting a loss of customer data
+  description: Record the loss, prepare the drafts and send the accepted report; does not include accepting the findings.
+  described: true
+  permissions:
+  - pt:permission/customer-data-loss-handling/record-data-loss
+  - pt:permission/customer-data-loss-handling/propose-data-loss-findings
+  - pt:permission/customer-data-loss-handling/issue-data-loss-report
+  - pt:permission/customer-data-loss-handling/read-data-losses
+  basis: contributes
+  roles:
+  - pt:role/incident-coordinator
+- id: pt:access/customer-data-loss-handling
+  label: Handling a loss of customer data
+  description: Record a loss of customer data without a breach, establish what it affected with Business Support's help, accept or decline the findings, and send the report of actions taken to Enterprise risk.
+  described: true
+  permissions:
+  - pt:permission/customer-data-loss-handling/record-data-loss
+  - pt:permission/customer-data-loss-handling/propose-data-loss-findings
+  - pt:permission/customer-data-loss-handling/approve-data-loss-findings
+  - pt:permission/customer-data-loss-handling/decline-data-loss-draft
+  - pt:permission/customer-data-loss-handling/issue-data-loss-report
+  - pt:permission/customer-data-loss-handling/read-data-losses
+  basis: owned_by
+  roles:
+  - pt:role/site-reliability-engineer
+- id: pt:access/customer-data-loss-reading
+  label: Following a loss of customer data for restoration
+  description: See what a loss affected so the data can be restored from backup; changes nothing.
+  described: true
+  permissions:
+  - pt:permission/customer-data-loss-handling/read-data-losses
+  basis: contributes
+  roles:
+  - pt:role/delivery-engineer
 - id: pt:access/customer-discovery-research-conduct
   label: Carry out customer discovery research
   description: Frame a research question, record what research with customers found, and read the findings. Involves research material that is personal data.
@@ -612,6 +944,48 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/delivery-engineer
+- id: pt:access/customer-experience-alignment
+  label: Align the product's interface with the customer experience
+  description: Record, with the Customer success partner, whether an interface change fits the agreed customer experience, and read the design.
+  described: true
+  permissions:
+  - pt:permission/customer-experience-design/record-alignment
+  - pt:permission/customer-experience-design/read-design
+  basis: contributes
+  roles:
+  - pt:role/product-designer
+- id: pt:access/customer-experience-design-contribution
+  label: Contribute to the customer experience design
+  description: Help draft the customer experience design from customer needs or the onboarding experience, and read it.
+  described: true
+  permissions:
+  - pt:permission/customer-experience-design/propose-design
+  - pt:permission/customer-experience-design/read-design
+  basis: contributes
+  roles:
+  - pt:role/customer-insight-steward
+  - pt:role/onboarding-specialist
+- id: pt:access/customer-experience-design-lead
+  label: Lead the customer experience design
+  description: Draft the customer experience design and improvement plan, record them once the team agrees them, align interface changes with them and read them.
+  described: true
+  permissions:
+  - pt:permission/customer-experience-design/propose-design
+  - pt:permission/customer-experience-design/record-agreed-design
+  - pt:permission/customer-experience-design/record-alignment
+  - pt:permission/customer-experience-design/read-design
+  basis: owned_by
+  roles:
+  - pt:role/customer-success-partner
+- id: pt:access/customer-experience-design-reading
+  label: Deliver the agreed customer experience in support
+  description: Read the agreed customer experience design and improvement plan to deliver the support part of it.
+  described: true
+  permissions:
+  - pt:permission/customer-experience-design/read-design
+  basis: contributes
+  roles:
+  - pt:role/support-specialist
 - id: pt:access/customer-feedback-contributing
   label: Passing customer feedback on
   description: Passing questions, complaints and account signals into the team's body of customer feedback.
@@ -676,6 +1050,28 @@ access_capabilities:
   - pt:role/product-marketer
   - pt:role/customer-insight-steward
   - pt:role/customer-success-partner
+- id: pt:access/customer-integration-building
+  label: Building a new customer's integrations
+  description: Build the integrations a new customer's setup needs and approve or decline them before they are handed back for the customer's acceptance.
+  described: true
+  permissions:
+  - pt:permission/customer-integration-building/propose-customer-integration
+  - pt:permission/customer-integration-building/approve-customer-integration
+  - pt:permission/customer-integration-building/decline-customer-integration
+  - pt:permission/customer-integration-building/read-customer-integrations
+  basis: owned_by
+  roles:
+  - pt:role/product-engineer
+- id: pt:access/customer-integration-following
+  label: Following a new customer's integrations
+  description: Follow how far a new customer's integrations have come, to coordinate the setup or the environment they run in.
+  described: true
+  permissions:
+  - pt:permission/customer-integration-building/read-customer-integrations
+  basis: contributes
+  roles:
+  - pt:role/onboarding-specialist
+  - pt:role/delivery-engineer
 - id: pt:access/customer-migration-preparation
   label: Preparing a customer's migration
   description: Supplying the migration tooling and preparing a migration result for the Delivery engineer's approval, and following its progress.
@@ -708,6 +1104,41 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/customer-insight-steward
+- id: pt:access/customer-notice-delivery
+  label: Deliver notices to the team's customers
+  description: Deliver an approved emergency message, or a breach notice once decided, to the team's own customers.
+  described: true
+  permissions:
+  - pt:permission/support-request-handling/issue-emergency-message
+  - pt:permission/support-request-handling/issue-breach-notice
+  basis: owned_by
+  roles:
+  - pt:role/support-specialist
+- id: pt:access/customer-onboarding-follow
+  label: Follow a customer's onboarding
+  description: See where a customer's onboarding stands, to take over the relationship, answer for the agreed terms or prepare training.
+  described: true
+  permissions:
+  - pt:permission/customer-onboarding/read-onboarding
+  basis: contributes
+  roles:
+  - pt:role/customer-success-partner
+  - pt:role/account-executive
+  - pt:role/education-content-author
+- id: pt:access/customer-onboarding-lead
+  label: Lead a customer's onboarding
+  description: Plan a customer's setup, ask DevOps and Product engineering for their parts, configure the product, put the setup to the customer and hand the customer over to customer success.
+  described: true
+  permissions:
+  - pt:permission/customer-onboarding/record-onboarding-plan
+  - pt:permission/customer-onboarding/request-setup-work
+  - pt:permission/customer-onboarding/record-configuration
+  - pt:permission/customer-onboarding/record-customer-acceptance
+  - pt:permission/customer-onboarding/hand-over-to-customer-success
+  - pt:permission/customer-onboarding/read-onboarding
+  basis: owned_by
+  roles:
+  - pt:role/onboarding-specialist
 - id: pt:access/customer-setup-progress-reading
   label: Following a customer's setup
   description: Seeing whether a customer's environment and migrated data are ready, while coordinating the customer-specific setup and its acceptance.
@@ -717,6 +1148,28 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/onboarding-specialist
+- id: pt:access/customer-support-record-reading
+  label: Read the customer support record
+  description: Look up customers' support requests and how they were resolved, for account work and help content.
+  described: true
+  permissions:
+  - pt:permission/support-request-handling/list-requests
+  basis: contributes
+  roles:
+  - pt:role/education-content-author
+  - pt:role/customer-success-partner
+- id: pt:access/customer-support-request-handling
+  label: Handle customer support requests
+  description: Take in, triage, answer and resolve customers' support requests, hand difficult cases to a person, and read the support record.
+  described: true
+  permissions:
+  - pt:permission/support-request-handling/record-request
+  - pt:permission/support-request-handling/record-resolution
+  - pt:permission/support-request-handling/hand-over-case
+  - pt:permission/support-request-handling/list-requests
+  basis: owned_by
+  roles:
+  - pt:role/support-specialist
 - id: pt:access/customer-terms-agreement
   label: Agreeing terms with customers
   description: Check proposed terms against the team's plans and prices, record the terms agreed with a customer or that a negotiation ended without agreement, and read agreed terms.
@@ -729,6 +1182,28 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/account-executive
+- id: pt:access/customer-training-authoring
+  label: Design and approve customer training
+  description: Draft, check and approve the course material customers are trained from, record training delivered and see the training held.
+  described: true
+  permissions:
+  - pt:permission/customer-training-delivery/propose-course-material
+  - pt:permission/customer-training-delivery/approve-course-material
+  - pt:permission/customer-training-delivery/record-training-delivered
+  - pt:permission/customer-training-delivery/read-training
+  basis: owned_by
+  roles:
+  - pt:role/education-content-author
+- id: pt:access/customer-training-leading
+  label: Lead customer training
+  description: Use approved course material to train a customer's users and record that the training was delivered.
+  described: true
+  permissions:
+  - pt:permission/customer-training-delivery/record-training-delivered
+  - pt:permission/customer-training-delivery/read-training
+  basis: contributes
+  roles:
+  - pt:role/onboarding-specialist
 - id: pt:access/deadlock-escalation-preparation
   label: Preparing an escalation
   description: 'Preparing the team''s case when consensus has failed: drafting the escalation and the record of steps already taken, and following where it stands.'
@@ -751,6 +1226,91 @@ access_capabilities:
   roles:
   - pt:role/team-governance-liaison
   - pt:role/consensus-facilitator
+- id: pt:access/delivery-pipeline-stewardship
+  label: Running and changing the team's pipelines
+  description: Run the pipeline on built changes, draft, approve or decline changes to the pipeline, and read its results.
+  described: true
+  permissions:
+  - pt:permission/delivery-pipeline-operation/record-pipeline-run
+  - pt:permission/delivery-pipeline-operation/propose-pipeline-change
+  - pt:permission/delivery-pipeline-operation/approve-pipeline-change
+  - pt:permission/delivery-pipeline-operation/decline-pipeline-change
+  - pt:permission/delivery-pipeline-operation/read-pipeline-runs
+  basis: owned_by
+  roles:
+  - pt:role/delivery-engineer
+- id: pt:access/delivery-pipeline-use
+  label: Building and checking changes in the pipeline
+  description: Run the pipeline on a change the engineer has built and read the results.
+  described: true
+  permissions:
+  - pt:permission/delivery-pipeline-operation/record-pipeline-run
+  - pt:permission/delivery-pipeline-operation/read-pipeline-runs
+  basis: contributes
+  roles:
+  - pt:role/product-engineer
+- id: pt:access/deployment-watch
+  label: Watch deployments
+  description: See what was deployed and when, to watch production health during and after a deployment.
+  described: true
+  permissions:
+  - pt:permission/release-deployment/read-deployment-record
+  basis: contributes
+  roles:
+  - pt:role/site-reliability-engineer
+- id: pt:access/design-input-from-engineering
+  label: Giving engineering input on designs
+  description: Give feasibility input on drafted designs, run automated accessibility checks, and read designs, accessibility reviews and usability findings to build from them.
+  described: true
+  permissions:
+  - pt:permission/user-experience-design/record-feasibility-input
+  - pt:permission/user-experience-design/read-design
+  - pt:permission/accessibility-design/check-design-accessibility
+  - pt:permission/accessibility-design/read-accessibility-review
+  - pt:permission/usability-testing/read-usability-findings
+  basis: contributes
+  roles:
+  - pt:role/product-engineer
+- id: pt:access/domain-agent-contract-reading
+  label: Read domain agents' contracts
+  description: See what each domain agent covers and when it must ask the steward or escalate.
+  described: true
+  permissions:
+  - pt:permission/domain-agent-scoping/read-agent-contract
+  basis: contributes
+  roles:
+  - pt:role/practitioner-researcher
+- id: pt:access/domain-agent-contract-reading-technical
+  label: Read domain agents' contracts (Technical Team)
+  description: See how a Product Team has scoped its domain agents, to support its use of the domain agent methods.
+  described: true
+  permissions:
+  - pt:permission/domain-agent-scoping/read-agent-contract
+  basis: cross-team-caller
+  roles:
+  - tech:role/agent-methods-engineer
+- id: pt:access/domain-agent-scoping
+  label: Scope the product's domain agents
+  description: Draft, approve or decline each domain agent's scope and contract from the agreed domain map.
+  described: true
+  permissions:
+  - pt:permission/domain-agent-scoping/propose-agent-contract
+  - pt:permission/domain-agent-scoping/approve-agent-contract
+  - pt:permission/domain-agent-scoping/decline-agent-contract
+  - pt:permission/domain-agent-scoping/read-agent-contract
+  basis: owned_by
+  roles:
+  - pt:role/domain-modeler
+- id: pt:access/domain-agent-scoping-contribution
+  label: Set the steward's decision points for domain agents
+  description: Propose where each domain agent asks the steward and how its drafts are approved.
+  described: true
+  permissions:
+  - pt:permission/domain-agent-scoping/propose-agent-contract
+  - pt:permission/domain-agent-scoping/read-agent-contract
+  basis: contributes
+  roles:
+  - pt:role/catalog-steward
 - id: pt:access/domain-model-drafting-and-agreement-recording
   label: Draft the domain model and record the team's agreement
   description: 'The work of modelling the product''s domain: drafting and putting forward a division into subdomains, recording that the team has agreed it by consensus, and reading the model.'
@@ -773,6 +1333,121 @@ access_capabilities:
   - pt:role/catalog-steward
   - pt:role/practitioner-researcher
   - pt:role/venture-proposer
+- id: pt:access/drafting-reusable-answers
+  label: Drafting reusable answers
+  description: Draft reusable support answers from the approved catalog and find those resting on an entry.
+  described: true
+  permissions:
+  - pt:permission/ontology-grounded-answering/list-answers-on-entry
+  - pt:permission/ontology-grounded-answering/record-reusable-answer
+  basis: contributes
+  roles:
+  - pt:role/education-content-author
+- id: pt:access/emergency-answer-recording
+  label: Record the Management Team's answer and binding decisions
+  description: Keep the team's record of whether its referral was declared and of the binding decisions received, as decisions received and not as the team's own.
+  described: true
+  permissions:
+  - pt:permission/emergency-referral-and-response/record-management-answer
+  - pt:permission/emergency-referral-and-response/read-referral
+  basis: contributes
+  roles:
+  - pt:role/consensus-facilitator
+  - pt:role/team-governance-liaison
+- id: pt:access/emergency-binding-decision-planning
+  label: See binding emergency decisions for work planning
+  description: Read the binding decisions the team has received so they can be fitted into the team's planned work.
+  described: true
+  permissions:
+  - pt:permission/emergency-referral-and-response/read-referral
+  basis: contributes
+  roles:
+  - pt:role/work-coordinator
+- id: pt:access/emergency-referral
+  label: Refer an emergency for the team
+  description: Draft and make the team's referral to the Management Team of a situation that crosses teams or cannot wait for consensus, and follow where it stands.
+  described: true
+  permissions:
+  - pt:permission/emergency-referral-and-response/propose-referral
+  - pt:permission/emergency-referral-and-response/hand-over-referral
+  - pt:permission/emergency-referral-and-response/read-referral
+  basis: owned_by
+  roles:
+  - pt:role/team-governance-liaison
+- id: pt:access/emergency-referral-drafting
+  label: Flag and draft an emergency referral from an incident
+  description: While coordinating a product incident, draft a referral for the team to judge and see where it stands.
+  described: true
+  permissions:
+  - pt:permission/emergency-referral-and-response/propose-referral
+  - pt:permission/emergency-referral-and-response/read-referral
+  basis: contributes
+  roles:
+  - pt:role/incident-coordinator
+- id: pt:access/evidence-handoff-intake
+  label: Receive and review handed-over evidence
+  description: Read evidence packages handed to the catalog and their provenance, for intake and the review afterwards.
+  described: true
+  permissions:
+  - pt:permission/evidence-handoff/read-evidence-package
+  basis: contributes
+  roles:
+  - pt:role/catalog-steward
+  - pt:role/domain-modeler
+- id: pt:access/evidence-handoff-preparation
+  label: Prepare and hand over evidence
+  description: Package gathered evidence with its provenance and hand it to the catalog.
+  described: true
+  permissions:
+  - pt:permission/evidence-handoff/record-evidence-package
+  - pt:permission/evidence-handoff/hand-over-evidence-package
+  - pt:permission/evidence-handoff/read-evidence-package
+  basis: owned_by
+  roles:
+  - pt:role/practitioner-researcher
+- id: pt:access/existing-knowledge-inventory-contribution
+  label: Contribute to the inventory of existing artifacts
+  description: Propose artifacts' targets in the ontology or identify generated artifacts and their generators.
+  described: true
+  permissions:
+  - pt:permission/existing-knowledge-inventory/propose-inventory
+  - pt:permission/existing-knowledge-inventory/read-inventory
+  basis: contributes
+  roles:
+  - pt:role/domain-modeler
+  - pt:role/product-engineer
+- id: pt:access/existing-knowledge-inventory-judgement
+  label: Confirm artifacts' authority and currency
+  description: Judge how far each existing artifact can be relied on and whether it is current.
+  described: true
+  permissions:
+  - pt:permission/existing-knowledge-inventory/record-artifact-judgement
+  - pt:permission/existing-knowledge-inventory/read-inventory
+  basis: contributes
+  roles:
+  - pt:role/catalog-steward
+- id: pt:access/existing-knowledge-inventory-keeping
+  label: Keep the inventory of existing artifacts
+  description: Run the inventory of a product's existing artifacts and decide when it is complete.
+  described: true
+  permissions:
+  - pt:permission/existing-knowledge-inventory/propose-inventory
+  - pt:permission/existing-knowledge-inventory/approve-inventory
+  - pt:permission/existing-knowledge-inventory/decline-inventory
+  - pt:permission/existing-knowledge-inventory/read-inventory
+  basis: owned_by
+  roles:
+  - pt:role/practitioner-researcher
+- id: pt:access/facilitating-process-change-agreement
+  label: Facilitating the team's agreement on process changes
+  description: Seeing proposed and agreed process changes and recording the team's consensus on them.
+  described: true
+  permissions:
+  - pt:permission/team-process-improvement/list-process-changes
+  - pt:permission/team-process-improvement/record-agreed-process-change
+  basis: contributes
+  roles:
+  - pt:role/consensus-facilitator
 - id: pt:access/facilitating-tmlu-review-decisions
   label: Facilitating the team's review decisions
   description: Sees that a review was held and which result it had, and asks Business Support for facilitation of a review; sees no content of a TMLU.
@@ -783,6 +1458,29 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/consensus-facilitator
+- id: pt:access/feature-building
+  label: Building the product
+  description: Build changes to the product from approved planned work and approve or decline them before they stand.
+  described: true
+  permissions:
+  - pt:permission/feature-implementation/propose-feature-change
+  - pt:permission/feature-implementation/approve-feature-change
+  - pt:permission/feature-implementation/decline-feature-change
+  - pt:permission/feature-implementation/read-feature-changes
+  basis: owned_by
+  roles:
+  - pt:role/product-engineer
+- id: pt:access/feature-progress-view
+  label: Following built changes
+  description: See which changes are built, approved or declined, to review designs, coordinate work and prepare deployments.
+  described: true
+  permissions:
+  - pt:permission/feature-implementation/read-feature-changes
+  basis: contributes
+  roles:
+  - pt:role/product-designer
+  - pt:role/work-coordinator
+  - pt:role/delivery-engineer
 - id: pt:access/flag-expansion-opportunities
   label: Flag expansion opportunities
   description: Record an expansion opportunity that the team's usage or customer analysis shows, for the Customer success partner to decide on.
@@ -821,6 +1519,100 @@ access_capabilities:
   roles:
   - pt:role/pricing-steward
   - pt:role/delivery-engineer
+- id: pt:access/following-process-changes-into-responsibilities
+  label: Following process changes into responsibilities
+  description: Seeing agreed process changes that may alter who does what, to update the allocation of responsibilities.
+  described: true
+  permissions:
+  - pt:permission/team-process-improvement/list-process-changes
+  basis: contributes
+  roles:
+  - pt:role/tmlu-steward
+- id: pt:access/glossary-contribution
+  label: Contribute terms to the product's glossary
+  description: Draft term entries from evidence of usage and see where drafted terms stand; reviewing and putting them forward stays with the Domain modeler.
+  described: true
+  permissions:
+  - pt:permission/glossary-drafting/propose-term-entry
+  - pt:permission/glossary-drafting/list-term-entries
+  basis: contributes
+  roles:
+  - pt:role/practitioner-researcher
+- id: pt:access/glossary-drafting
+  label: Draft and review the product's glossary
+  description: Draft term entries, review them, and put them forward to Meaning approval or return them.
+  described: true
+  permissions:
+  - pt:permission/glossary-drafting/propose-term-entry
+  - pt:permission/glossary-drafting/approve-term-entry
+  - pt:permission/glossary-drafting/decline-term-entry
+  - pt:permission/glossary-drafting/list-term-entries
+  basis: owned_by
+  roles:
+  - pt:role/domain-modeler
+- id: pt:access/glossary-follow-up
+  label: Follow the glossary's drafted terms
+  description: See which terms are drafted, returned or waiting for Meaning approval, to prepare them for approval or align help content.
+  described: true
+  permissions:
+  - pt:permission/glossary-drafting/list-term-entries
+  basis: contributes
+  roles:
+  - pt:role/catalog-steward
+  - pt:role/education-content-author
+- id: pt:access/help-content-authoring
+  label: Writing and approving help content
+  description: Draft, check, approve or decline the product's user guides and help content, and tell support when content is published.
+  described: true
+  permissions:
+  - pt:permission/user-guide-and-help-content-authoring/propose-content
+  - pt:permission/user-guide-and-help-content-authoring/approve-content
+  - pt:permission/user-guide-and-help-content-authoring/notify-content-published
+  - pt:permission/user-guide-and-help-content-authoring/read-content
+  - pt:permission/user-guide-and-help-content-authoring/check-release-content-readiness
+  basis: owned_by
+  roles:
+  - pt:role/education-content-author
+- id: pt:access/help-content-currency-upkeep
+  label: Keeping help content in step with the catalog
+  description: Find guides, help content and training that lag a catalog change or a support report, draft updates, and approve or decline them.
+  described: true
+  permissions:
+  - pt:permission/help-content-currency/check-content-currency
+  - pt:permission/help-content-currency/list-lagging-content
+  - pt:permission/help-content-currency/propose-content-update
+  - pt:permission/help-content-currency/approve-content-update
+  basis: owned_by
+  roles:
+  - pt:role/education-content-author
+- id: pt:access/help-content-gap-reporting
+  label: Reporting and following help content gaps from support
+  description: Check whether help content a customer question shows to be outdated or missing lags the catalog, and follow what is still out of step.
+  described: true
+  permissions:
+  - pt:permission/help-content-currency/check-content-currency
+  - pt:permission/help-content-currency/list-lagging-content
+  basis: contributes
+  roles:
+  - pt:role/support-specialist
+- id: pt:access/help-content-launch-readiness
+  label: Checking help content readiness for a launch
+  description: See whether the help content for a release being launched has been approved, as part of the launch readiness check. A caller from the Go-to-Market domain of the same team; no graph edge links the role to this capability.
+  described: true
+  permissions:
+  - pt:permission/user-guide-and-help-content-authoring/check-release-content-readiness
+  basis: cross-team-caller
+  roles:
+  - pt:role/product-marketer
+- id: pt:access/help-content-reading-for-support
+  label: Reading help content for support
+  description: Read the current user guides and help content so support answers match what customers are told.
+  described: true
+  permissions:
+  - pt:permission/user-guide-and-help-content-authoring/read-content
+  basis: contributes
+  roles:
+  - pt:role/support-specialist
 - id: pt:access/hire-budget-check
   label: Checking a planned hire against the team budget
   description: Asking whether the cost of a planned position fits the team's operating budget, before the vacancy is opened.
@@ -861,6 +1653,98 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/roadmap-steward
+- id: pt:access/improving-the-teams-processes
+  label: Improving the team's own processes
+  description: Proposing changes to how the team works, recording the ones the team agreed by consensus, and making them available to share at walks.
+  described: true
+  permissions:
+  - pt:permission/team-process-improvement/list-process-changes
+  - pt:permission/team-process-improvement/propose-process-change
+  - pt:permission/team-process-improvement/record-agreed-process-change
+  - pt:permission/team-process-improvement/hand-over-agreed-change-for-sharing
+  basis: owned_by
+  roles:
+  - pt:role/work-coordinator
+- id: pt:access/incident-coordination
+  label: Coordinating a product incident
+  description: 'Run a live product incident from opening to resolution: record it, record its handling, bring in security operations, and pass it on for referral when it crosses teams or cannot wait for consensus.'
+  described: true
+  permissions:
+  - pt:permission/incident-response/record-incident
+  - pt:permission/incident-response/record-incident-handling
+  - pt:permission/incident-response/request-security-incident-handling
+  - pt:permission/incident-response/hand-over-incident-for-referral
+  - pt:permission/incident-response/read-incidents
+  basis: owned_by
+  roles:
+  - pt:role/incident-coordinator
+- id: pt:access/incident-customer-notice-contribution
+  label: Contributing to customer notices during an incident
+  description: Draft notices for affected customers and see which reports and notices went out, without confirming incidents or sending notices.
+  described: true
+  permissions:
+  - pt:permission/incident-intake-and-reporting/propose-customer-incident-notice
+  - pt:permission/incident-intake-and-reporting/list-reported-incidents
+  basis: contributes
+  roles:
+  - pt:role/customer-success-partner
+  - pt:role/incident-coordinator
+- id: pt:access/incident-diagnosis-and-resolution
+  label: Diagnosing and resolving a product incident
+  description: Open an incident, diagnose and fix it, record the handling and report a suspected security incident; does not include passing an incident on for referral.
+  described: true
+  permissions:
+  - pt:permission/incident-response/record-incident
+  - pt:permission/incident-response/record-incident-handling
+  - pt:permission/incident-response/request-security-incident-handling
+  - pt:permission/incident-response/read-incidents
+  basis: contributes
+  roles:
+  - pt:role/site-reliability-engineer
+- id: pt:access/incident-fix-contribution
+  label: Contributing fixes during an incident
+  description: Record code fixes made during an incident and see the incident's state.
+  described: true
+  permissions:
+  - pt:permission/incident-response/record-incident-handling
+  - pt:permission/incident-response/read-incidents
+  basis: contributes
+  roles:
+  - pt:role/product-engineer
+- id: pt:access/incident-intake-and-customer-notices
+  label: Taking incident reports and telling affected customers
+  description: Recognize and confirm incidents customers report, pass them to SRE, and draft, approve and send notices to affected customers, including the approved message in a declared emergency.
+  described: true
+  permissions:
+  - pt:permission/incident-intake-and-reporting/propose-incident-report
+  - pt:permission/incident-intake-and-reporting/approve-incident-report
+  - pt:permission/incident-intake-and-reporting/propose-customer-incident-notice
+  - pt:permission/incident-intake-and-reporting/approve-customer-incident-notice
+  - pt:permission/incident-intake-and-reporting/issue-emergency-message
+  - pt:permission/incident-intake-and-reporting/list-reported-incidents
+  basis: owned_by
+  roles:
+  - pt:role/support-specialist
+- id: pt:access/incident-status-reading
+  label: Following a product incident for customers
+  description: See an incident's state so customers can be kept informed; changes nothing.
+  described: true
+  permissions:
+  - pt:permission/incident-response/read-incidents
+  basis: contributes
+  roles:
+  - pt:role/support-specialist
+- id: pt:access/innovation-noting-while-building
+  label: Noting innovations while building
+  description: Record an innovation noticed while building the product, and see the innovations and trials already held.
+  described: true
+  permissions:
+  - pt:permission/innovation-capture/record-innovation
+  - pt:permission/innovation-capture/list-innovations
+  - pt:permission/local-innovation-trials/list-local-innovation-trials
+  basis: contributes
+  roles:
+  - pt:role/product-engineer
 - id: pt:access/innovation-sharing-with-the-technical-team
   label: Sharing the team's innovations with the Technical Team
   description: Drafting the write-up of an innovation the team discovered, deciding whether it is handed to the Technical Team, and seeing what has been shared.
@@ -872,6 +1756,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/innovation-liaison
+- id: pt:access/innovation-trial-support
+  label: Supporting innovation trials
+  description: See which innovations are being tried, to provide a sandbox or funding for a trial.
+  described: true
+  permissions:
+  - pt:permission/local-innovation-trials/list-local-innovation-trials
+  basis: contributes
+  roles:
+  - pt:role/site-reliability-engineer
+  - pt:role/profit-participation-steward
 - id: pt:access/keep-the-team-vendor-record
   label: Keep the team vendor record
   description: File signed vendor contracts, approve or decline drafted entries, read the team's vendors and dispose of records under the retention rules.
@@ -885,6 +1779,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/team-purchasing-coordinator
+- id: pt:access/keeping-reusable-answers-in-step
+  label: Keeping reusable answers in step with the catalog
+  description: Find, recompose and withdraw the reusable support answers that rest on a catalog entry, including after an approved correction.
+  described: true
+  permissions:
+  - pt:permission/ontology-grounded-answering/list-answers-on-entry
+  - pt:permission/ontology-grounded-answering/record-reusable-answer
+  - pt:permission/ontology-grounded-answering/withdraw-reusable-answer
+  basis: owned_by
+  roles:
+  - pt:role/support-specialist
 - id: pt:access/key-dependency-contribution
   label: Contribute to key dependency findings
   description: Point out single-holder production access and operational knowledge, see the agreed findings, and report that a remedy has been carried out.
@@ -917,6 +1822,71 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/tmlu-steward
+- id: pt:access/knowledge-graph-authoring
+  label: Build and keep the product's knowledge graph
+  description: Prepare, check, approve or decline changes to the knowledge graph, and read it.
+  described: true
+  permissions:
+  - pt:permission/knowledge-graph-authoring/propose-graph-change
+  - pt:permission/knowledge-graph-authoring/check-graph-change
+  - pt:permission/knowledge-graph-authoring/approve-graph-change
+  - pt:permission/knowledge-graph-authoring/decline-graph-change
+  - pt:permission/knowledge-graph-authoring/read-knowledge-graph
+  basis: owned_by
+  roles:
+  - pt:role/domain-modeler
+- id: pt:access/knowledge-graph-contribution
+  label: Contribute to the product's knowledge graph
+  description: Prepare changes to the knowledge graph (catalog links, operation and permission nodes), check them and read the graph; approving a change stays with the Domain modeler.
+  described: true
+  permissions:
+  - pt:permission/knowledge-graph-authoring/propose-graph-change
+  - pt:permission/knowledge-graph-authoring/check-graph-change
+  - pt:permission/knowledge-graph-authoring/read-knowledge-graph
+  basis: contributes
+  roles:
+  - pt:role/catalog-steward
+- id: pt:access/knowledge-graph-operation-nodes
+  label: Add operations and permissions to the knowledge graph
+  description: Prepare graph changes for operation and permission nodes and read the graph; approving stays with the Domain modeler.
+  described: true
+  permissions:
+  - pt:permission/knowledge-graph-authoring/propose-graph-change
+  - pt:permission/knowledge-graph-authoring/read-knowledge-graph
+  basis: contributes
+  roles:
+  - pt:role/contract-and-tool-curator
+- id: pt:access/launch-readiness-participation
+  label: Taking part in a launch readiness check
+  description: See where a launch stands area by area and the launch itself, when getting sales, support or education ready; confirms nothing for another area.
+  described: true
+  permissions:
+  - pt:permission/product-launch-coordination/check-launch-readiness
+  - pt:permission/product-launch-coordination/read-launch
+  basis: contributes
+  roles:
+  - pt:role/account-executive
+  - pt:role/support-specialist
+  - pt:role/education-content-author
+- id: pt:access/launch-results-reading
+  label: Reading launches for analysis
+  description: See launches, their decisions and reviews when preparing post-launch results; changes nothing.
+  described: true
+  permissions:
+  - pt:permission/product-launch-coordination/read-launch
+  basis: contributes
+  roles:
+  - pt:role/business-analyst
+- id: pt:access/launch-scheduling-from-roadmap
+  label: Passing a scheduled release to launch
+  description: Take in a launch from a confirmed roadmap item and follow it through to its review; changes nothing in the launch's readiness or decision.
+  described: true
+  permissions:
+  - pt:permission/product-launch-coordination/record-launch
+  - pt:permission/product-launch-coordination/read-launch
+  basis: contributes
+  roles:
+  - pt:role/roadmap-steward
 - id: pt:access/lead-capture-and-handover
   label: Capture leads and hand them to sales
   description: Record prospects' interest as leads, hand them to sales and review their quality afterwards.
@@ -937,6 +1907,52 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/account-executive
+- id: pt:access/live-product-maintenance-contribution
+  label: Contribute signals and disposals to live product maintenance
+  description: Raise defect and vulnerability signals as drafted changes, prepare disposals of records the product holds, and see the state of changes.
+  described: true
+  permissions:
+  - pt:permission/live-product-maintenance/propose-live-product-change
+  - pt:permission/live-product-maintenance/dispose-product-held-records
+  - pt:permission/live-product-maintenance/read-live-product-changes
+  basis: contributes
+  roles:
+  - pt:role/site-reliability-engineer
+- id: pt:access/live-product-maintenance-engineering
+  label: Maintain the live product
+  description: Draft, approve or decline fixes, patches and upgrades to the released product, and dispose of records it holds under the retention schedule.
+  described: true
+  permissions:
+  - pt:permission/live-product-maintenance/propose-live-product-change
+  - pt:permission/live-product-maintenance/approve-live-product-change
+  - pt:permission/live-product-maintenance/decline-live-product-change
+  - pt:permission/live-product-maintenance/dispose-product-held-records
+  - pt:permission/live-product-maintenance/read-live-product-changes
+  basis: owned_by
+  roles:
+  - pt:role/product-engineer
+- id: pt:access/live-product-maintenance-view
+  label: See live product changes
+  description: See which changes were passed to DevOps for deployment.
+  described: true
+  permissions:
+  - pt:permission/live-product-maintenance/read-live-product-changes
+  basis: contributes
+  roles:
+  - pt:role/delivery-engineer
+- id: pt:access/local-innovation-keeping
+  label: Keeping the team's innovations and their trials
+  description: Record and review the innovations discovered in the team, choose which to try, and record what each trial showed.
+  described: true
+  permissions:
+  - pt:permission/innovation-capture/record-innovation
+  - pt:permission/innovation-capture/list-innovations
+  - pt:permission/local-innovation-trials/record-local-innovation-trial
+  - pt:permission/local-innovation-trials/record-trial-result
+  - pt:permission/local-innovation-trials/list-local-innovation-trials
+  basis: owned_by
+  roles:
+  - pt:role/innovation-liaison
 - id: pt:access/long-absence-cover-consultation
   label: Consulting the cover for a long absence
   description: See who covers an absent member's responsibilities, to replan the team's work or to check the effect on the product's continuity.
@@ -960,6 +1976,38 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/tmlu-steward
+- id: pt:access/mandatory-change-planning
+  label: Plan a mandatory change and report its progress
+  description: Fit a change the Management Team declared mandatory into the team's work, approve the plan for the team, and approve the progress reports that go back to the Management Team.
+  described: true
+  permissions:
+  - pt:permission/mandatory-change-planning/propose-plan
+  - pt:permission/mandatory-change-planning/approve-plan
+  - pt:permission/mandatory-change-planning/propose-progress-report
+  - pt:permission/mandatory-change-planning/approve-progress-report
+  - pt:permission/mandatory-change-planning/read-plan
+  basis: owned_by
+  roles:
+  - pt:role/work-coordinator
+- id: pt:access/mandatory-change-progress-routing
+  label: Route a mandatory change's progress to the Management Team
+  description: Follow the team's plan for a mandatory change and send the approved progress back to Shared services management.
+  described: true
+  permissions:
+  - pt:permission/mandatory-change-planning/approve-progress-report
+  - pt:permission/mandatory-change-planning/read-plan
+  basis: contributes
+  roles:
+  - pt:role/team-governance-liaison
+- id: pt:access/mandatory-change-trade-off-view
+  label: See a mandatory change's plan for a trade-off decision
+  description: Read the plan for a mandatory change so the team can decide the trade-offs against other planned work.
+  described: true
+  permissions:
+  - pt:permission/mandatory-change-planning/read-plan
+  basis: contributes
+  roles:
+  - pt:role/consensus-facilitator
 - id: pt:access/market-study-preparation-and-check
   label: Prepare and check market studies
   description: Preparing a study of the product's market and competitors, checking it and approving or declining it before it informs positioning and pricing.
@@ -982,6 +2030,80 @@ access_capabilities:
   roles:
   - pt:role/product-marketer
   - pt:role/pricing-steward
+- id: pt:access/marketing-analysis-contribution
+  label: Contributing analysis to marketing
+  description: Contribute customer and segment findings to the positioning and insights to campaign plans and reviews, and see the positioning and campaigns; approves nothing.
+  described: true
+  permissions:
+  - pt:permission/product-positioning/propose-positioning
+  - pt:permission/product-positioning/read-positioning
+  - pt:permission/campaign-management/propose-campaign-plan
+  - pt:permission/campaign-management/propose-campaign-review
+  - pt:permission/campaign-management/read-campaign
+  basis: contributes
+  roles:
+  - pt:role/business-analyst
+- id: pt:access/marketing-fund-commitment
+  label: Preparing and recording the team's marketing fund
+  description: Prepare the team's decision on committing its marketing portion to named marketing work, record the commitment once the team has agreed it, and see the committed fund.
+  described: true
+  permissions:
+  - pt:permission/marketing-fund-allocation/propose-marketing-commitment
+  - pt:permission/marketing-fund-allocation/record-marketing-commitment
+  - pt:permission/marketing-fund-allocation/read-marketing-fund
+  basis: owned_by
+  roles:
+  - pt:role/profit-participation-steward
+- id: pt:access/marketing-fund-oversight
+  label: Seeing campaigns funded from the marketing fund
+  description: See campaigns, their approved spend and spend so far, for the committed marketing fund; changes nothing.
+  described: true
+  permissions:
+  - pt:permission/campaign-management/read-campaign
+  basis: contributes
+  roles:
+  - pt:role/profit-participation-steward
+- id: pt:access/marketing-fund-proposals
+  label: Proposing uses of the marketing fund
+  description: Put forward uses of the team's marketing portion for the team to agree, and see what has been committed, for campaign planning and marketing goals.
+  described: true
+  permissions:
+  - pt:permission/marketing-fund-allocation/propose-marketing-commitment
+  - pt:permission/marketing-fund-allocation/read-marketing-fund
+  basis: contributes
+  roles:
+  - pt:role/product-marketer
+- id: pt:access/marketing-fund-view-for-budget
+  label: Seeing the committed marketing fund for budget tracking
+  description: See the marketing fund the team has committed so it can be included in budget tracking; changes nothing.
+  described: true
+  permissions:
+  - pt:permission/marketing-fund-allocation/read-marketing-fund
+  basis: cross-team-caller
+  roles:
+  - pt:role/team-finance-steward
+- id: pt:access/marketing-goal-drafting
+  label: Draft and record the team's marketing goals
+  description: Prepare marketing goals and measures for the team, and record them as the team's once the team has agreed them by consensus.
+  described: true
+  permissions:
+  - pt:permission/marketing-goal-setting/propose-marketing-goals
+  - pt:permission/marketing-goal-setting/publish-agreed-marketing-goals
+  - pt:permission/marketing-goal-setting/read-marketing-goals
+  basis: owned_by
+  roles:
+  - pt:role/product-marketer
+- id: pt:access/marketing-reading
+  label: Reading the team's marketing
+  description: See the team's positioning and approved marketing material for sales and for checks after a change of meaning; changes nothing.
+  described: true
+  permissions:
+  - pt:permission/product-positioning/read-positioning
+  - pt:permission/marketing-materials-production/read-material
+  basis: contributes
+  roles:
+  - pt:role/account-executive
+  - pt:role/catalog-steward
 - id: pt:access/matching-purchases-to-the-budget
   label: Matching purchases to the budget
   description: Checking a planned purchase against the budget and reading the team's orders and submissions to match them to the budget.
@@ -993,6 +2115,50 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/team-finance-steward
+- id: pt:access/mcp-catalog-generation
+  label: Generate the product's MCP tool catalog
+  description: Check the inputs, generate the MCP tool catalog and read the result.
+  described: true
+  permissions:
+  - pt:permission/mcp-catalog-generation/publish-mcp-tool-catalog
+  - pt:permission/mcp-catalog-generation/check-mcp-catalog-inputs
+  - pt:permission/mcp-catalog-generation/read-mcp-tool-catalog
+  basis: owned_by
+  roles:
+  - pt:role/contract-and-tool-curator
+- id: pt:access/mcp-catalog-integration
+  label: Integrate the MCP tool catalog into the product
+  description: Generate the MCP tool catalog in the team's pipeline, check its inputs and read it to integrate it into the product.
+  described: true
+  permissions:
+  - pt:permission/mcp-catalog-generation/publish-mcp-tool-catalog
+  - pt:permission/mcp-catalog-generation/check-mcp-catalog-inputs
+  - pt:permission/mcp-catalog-generation/read-mcp-tool-catalog
+  basis: contributes
+  roles:
+  - pt:role/product-engineer
+- id: pt:access/meaning-approval
+  label: Approve the product's meaning
+  description: See what is proposed, read its checks and evidence summary, and approve or decline it into the authoritative catalog.
+  described: true
+  permissions:
+  - pt:permission/meaning-approval/list-proposed-entries
+  - pt:permission/meaning-approval/check-proposed-entry
+  - pt:permission/meaning-approval/approve-proposed-entry
+  - pt:permission/meaning-approval/decline-proposed-entry
+  basis: owned_by
+  roles:
+  - pt:role/catalog-steward
+- id: pt:access/meaning-approval-preparation
+  label: Prepare proposed meaning for approval
+  description: See what is proposed and the checks and evidence summary prepared for it; the decision stays with whoever approves.
+  described: true
+  permissions:
+  - pt:permission/meaning-approval/list-proposed-entries
+  - pt:permission/meaning-approval/check-proposed-entry
+  basis: contributes
+  roles:
+  - pt:role/domain-modeler
 - id: pt:access/member-departure-follow-up
   label: Follow a member's departure to plan the team's side
   description: Seeing where a member's resignation stands in the team, in order to reallocate the member's responsibilities or assess the effect on the product's continuity.
@@ -1076,6 +2242,32 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/consensus-facilitator
+- id: pt:access/model-decision-drafting-and-reading
+  label: Draft and read model decision records
+  description: Draft a record of a modeling choice for the people who made it to confirm, and read the records, for example when filing them with the agreed model or checking them at handover.
+  described: true
+  permissions:
+  - pt:permission/model-decision-record/propose-record
+  - pt:permission/model-decision-record/read-record
+  - pt:permission/model-decision-record/list-records
+  basis: contributes
+  roles:
+  - pt:role/catalog-steward
+  - pt:role/continuity-steward
+  - pt:role/product-engineer
+- id: pt:access/model-decision-recording
+  label: Record the reasons for modeling choices
+  description: Draft, confirm or decline the record of why a modeling or context-boundary choice was made, and read the records.
+  described: true
+  permissions:
+  - pt:permission/model-decision-record/propose-record
+  - pt:permission/model-decision-record/approve-record
+  - pt:permission/model-decision-record/decline-record
+  - pt:permission/model-decision-record/read-record
+  - pt:permission/model-decision-record/list-records
+  basis: owned_by
+  roles:
+  - pt:role/domain-modeler
 - id: pt:access/negotiated-terms-pricing-reference
   label: Following negotiated terms against plans and prices
   description: See how the terms customers ask for and agree relate to the plans and prices the team has set; records nothing.
@@ -1170,6 +2362,29 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/tmlu-steward
+- id: pt:access/ontology-bundle-reading
+  label: Read the ontology bundle's set-up
+  description: See the bundle's name, prefix, stewards, decision rights and layer statuses, and what is missing before setup.
+  described: true
+  permissions:
+  - pt:permission/ontology-bundle-setup/check-setup-readiness
+  - pt:permission/ontology-bundle-setup/read-bundle
+  basis: contributes
+  roles:
+  - pt:role/domain-modeler
+  - pt:role/contract-and-tool-curator
+- id: pt:access/ontology-bundle-setup
+  label: Set up the product's ontology bundle
+  description: Check the team's decisions are in place, set up the bundle from them and keep its layer statuses current.
+  described: true
+  permissions:
+  - pt:permission/ontology-bundle-setup/check-setup-readiness
+  - pt:permission/ontology-bundle-setup/record-bundle-setup
+  - pt:permission/ontology-bundle-setup/record-layer-status
+  - pt:permission/ontology-bundle-setup/read-bundle
+  basis: owned_by
+  roles:
+  - pt:role/catalog-steward
 - id: pt:access/ordering-for-the-product
   label: Ordering for the product
   description: Checking, drafting, approving or declining the team's orders for goods and outside services, and reading them.
@@ -1183,6 +2398,50 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/team-purchasing-coordinator
+- id: pt:access/permissions-record-checking
+  label: Check the permissions record in the pipeline
+  description: Check for operations lacking a permissions entry and read the record when the MCP catalog is refreshed in the pipeline.
+  described: true
+  permissions:
+  - pt:permission/permissions-catalog-maintenance/check-permission-entries
+  - pt:permission/permissions-catalog-maintenance/read-permissions
+  basis: contributes
+  roles:
+  - pt:role/delivery-engineer
+- id: pt:access/permissions-record-enforcement
+  label: Enforce and check the recorded permissions
+  description: Read the permissions each operation requires to enforce them in code, check for operations lacking an entry, and propose entries for the curator to approve.
+  described: true
+  permissions:
+  - pt:permission/permissions-catalog-maintenance/propose-permissions-change
+  - pt:permission/permissions-catalog-maintenance/check-permission-entries
+  - pt:permission/permissions-catalog-maintenance/read-permissions
+  basis: contributes
+  roles:
+  - pt:role/product-engineer
+- id: pt:access/permissions-record-stewardship
+  label: Keep the product's permissions record
+  description: Propose, approve or decline changes to permissions.yaml, check for operations lacking an entry and read the record.
+  described: true
+  permissions:
+  - pt:permission/permissions-catalog-maintenance/propose-permissions-change
+  - pt:permission/permissions-catalog-maintenance/approve-permissions-change
+  - pt:permission/permissions-catalog-maintenance/decline-permissions-change
+  - pt:permission/permissions-catalog-maintenance/check-permission-entries
+  - pt:permission/permissions-catalog-maintenance/read-permissions
+  basis: owned_by
+  roles:
+  - pt:role/contract-and-tool-curator
+- id: pt:access/pipeline-test-running
+  label: Running tests in the delivery pipeline
+  description: Run the product's approved tests on built changes in the pipeline and read the results before release.
+  described: true
+  permissions:
+  - pt:permission/automated-testing/record-test-run
+  - pt:permission/automated-testing/read-test-results
+  basis: contributes
+  roles:
+  - pt:role/delivery-engineer
 - id: pt:access/plan-the-teams-work
   label: Plan the team's work
   description: Draft the team's work plan, record its approval for the members and read the planned work, without authority over any member.
@@ -1206,6 +2465,90 @@ access_capabilities:
   roles:
   - pt:role/account-executive
   - pt:role/team-finance-steward
+- id: pt:access/positioning-agreement-recording
+  label: Recording the team's agreed positioning
+  description: Record the positioning once the team has reached consensus on it.
+  described: true
+  permissions:
+  - pt:permission/product-positioning/record-positioning
+  basis: contributes
+  roles:
+  - pt:role/consensus-facilitator
+- id: pt:access/post-incident-review-contribution
+  label: Taking part in a post-incident review
+  description: Prepare the timeline and draft findings, pass on committed fixes and lessons for the runbooks, and read past reviews.
+  described: true
+  permissions:
+  - pt:permission/post-incident-review/propose-review-findings
+  - pt:permission/post-incident-review/hand-over-committed-fixes
+  - pt:permission/post-incident-review/read-reviews
+  basis: contributes
+  roles:
+  - pt:role/site-reliability-engineer
+- id: pt:access/post-incident-review-leading
+  label: Leading a post-incident review
+  description: Prepare a blameless review, record the causes and fixes the people taking part agree, and pass the committed fixes on.
+  described: true
+  permissions:
+  - pt:permission/post-incident-review/propose-review-findings
+  - pt:permission/post-incident-review/record-review-findings
+  - pt:permission/post-incident-review/hand-over-committed-fixes
+  - pt:permission/post-incident-review/read-reviews
+  basis: owned_by
+  roles:
+  - pt:role/incident-coordinator
+- id: pt:access/post-incident-review-reading
+  label: Reading post-incident reviews
+  description: See the agreed findings and committed fixes from past reviews, to build the fixes.
+  described: true
+  permissions:
+  - pt:permission/post-incident-review/read-reviews
+  basis: contributes
+  roles:
+  - pt:role/product-engineer
+- id: pt:access/practitioner-research-findings-reading
+  label: Read practitioner research findings
+  description: See whether research can start on a question and read the findings, never the research records.
+  described: true
+  permissions:
+  - pt:permission/practitioner-interviews-and-observation/check-research-readiness
+  - pt:permission/practitioner-interviews-and-observation/list-findings
+  basis: contributes
+  roles:
+  - pt:role/domain-modeler
+  - pt:role/catalog-steward
+- id: pt:access/practitioner-research-planning-view
+  label: See the privacy requirements that bear on planned research
+  description: Check which published privacy requirements a planned round of practitioner research must meet, while framing research questions.
+  described: true
+  permissions:
+  - pt:permission/research-privacy-safeguards/check-research-against-requirements
+  basis: contributes
+  roles:
+  - pt:role/domain-modeler
+- id: pt:access/practitioner-research-privacy
+  label: Apply privacy requirements to practitioner research
+  description: Plan practitioner research within the published privacy requirements, record how the team meets them and ask Business Support for help.
+  described: true
+  permissions:
+  - pt:permission/research-privacy-safeguards/check-research-against-requirements
+  - pt:permission/research-privacy-safeguards/record-safeguards-applied
+  - pt:permission/research-privacy-safeguards/request-requirement-explanation
+  basis: owned_by
+  roles:
+  - pt:role/practitioner-researcher
+- id: pt:access/practitioner-research-sessions
+  label: Run practitioner interviews and observation
+  description: Check a round of research may start, record sessions with practitioners (personal data) and record and list the findings drawn from them.
+  described: true
+  permissions:
+  - pt:permission/practitioner-interviews-and-observation/check-research-readiness
+  - pt:permission/practitioner-interviews-and-observation/record-session
+  - pt:permission/practitioner-interviews-and-observation/record-findings
+  - pt:permission/practitioner-interviews-and-observation/list-findings
+  basis: owned_by
+  roles:
+  - pt:role/practitioner-researcher
 - id: pt:access/preparing-tmlu-review-evidence
   label: Preparing evidence for a TMLU review
   description: Sets delivered work against a member's commitments for the people who review, and sees whether a review is open or held.
@@ -1243,6 +2586,107 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/pricing-steward
+- id: pt:access/product-brand-agreement-recording
+  label: Recording the team's agreed product brand
+  description: Record the product brand once the team has reached consensus on it.
+  described: true
+  permissions:
+  - pt:permission/product-brand-management/record-product-brand
+  basis: contributes
+  roles:
+  - pt:role/consensus-facilitator
+- id: pt:access/product-brand-reading
+  label: Using the product brand
+  description: See the team's product brand when writing material, planning campaigns or preparing a sale; changes nothing.
+  described: true
+  permissions:
+  - pt:permission/product-brand-management/read-product-brand
+  basis: contributes
+  roles:
+  - pt:role/account-executive
+  - pt:role/business-analyst
+- id: pt:access/product-brand-stewardship
+  label: Looking after the product brand
+  description: Shape the product's own brand beside the corporate brand, record it once the team has agreed it, and ask for corporate brand changes the product brand needs.
+  described: true
+  permissions:
+  - pt:permission/product-brand-management/propose-product-brand
+  - pt:permission/product-brand-management/record-product-brand
+  - pt:permission/product-brand-management/request-corporate-brand-change
+  - pt:permission/product-brand-management/read-product-brand
+  basis: owned_by
+  roles:
+  - pt:role/product-marketer
+- id: pt:access/product-design-system-implementation
+  label: Implementing the product's design system
+  description: See the product's current design system and check the interface against it, to implement its components in the product.
+  described: true
+  permissions:
+  - pt:permission/product-design-system-upkeep/check-design-system-consistency
+  - pt:permission/product-design-system-upkeep/read-product-design-system
+  basis: contributes
+  roles:
+  - pt:role/product-engineer
+- id: pt:access/product-design-system-keeping
+  label: Keeping the product's design system
+  description: Find inconsistencies, draft changes to the product's design system, and approve or decline them so that only approved changes become current.
+  described: true
+  permissions:
+  - pt:permission/product-design-system-upkeep/check-design-system-consistency
+  - pt:permission/product-design-system-upkeep/propose-design-system-change
+  - pt:permission/product-design-system-upkeep/approve-design-system-change
+  - pt:permission/product-design-system-upkeep/decline-design-system-change
+  - pt:permission/product-design-system-upkeep/read-product-design-system
+  basis: owned_by
+  roles:
+  - pt:role/product-designer
+- id: pt:access/product-design-work
+  label: Designing the product
+  description: Draft and record designs, review them for accessibility, and run usability sessions and record their findings.
+  described: true
+  permissions:
+  - pt:permission/user-experience-design/propose-design
+  - pt:permission/user-experience-design/record-design
+  - pt:permission/user-experience-design/read-design
+  - pt:permission/accessibility-design/check-design-accessibility
+  - pt:permission/accessibility-design/record-accessibility-review
+  - pt:permission/accessibility-design/read-accessibility-review
+  - pt:permission/usability-testing/propose-usability-session-plan
+  - pt:permission/usability-testing/record-usability-findings
+  - pt:permission/usability-testing/read-usability-findings
+  basis: owned_by
+  roles:
+  - pt:role/product-designer
+- id: pt:access/product-domain-model-reading
+  label: Read the product's contexts, actors and journeys
+  description: See the product's context map and its actors, roles and journeys, to write contracts, prepare approval or build to them; check a drafted map against the design rules.
+  described: true
+  permissions:
+  - pt:permission/bounded-context-mapping/read-context-map
+  - pt:permission/bounded-context-mapping/check-context-map
+  - pt:permission/actor-role-and-journey-modeling/read-description
+  basis: contributes
+  roles:
+  - pt:role/contract-and-tool-curator
+  - pt:role/catalog-steward
+  - pt:role/product-engineer
+  - pt:role/practitioner-researcher
+- id: pt:access/product-domain-modeling
+  label: Model the product's contexts, actors and journeys
+  description: Draft, check and record the product's context map, and draft, confirm or decline the description of its actors, roles and journeys.
+  described: true
+  permissions:
+  - pt:permission/bounded-context-mapping/propose-context-map-draft
+  - pt:permission/bounded-context-mapping/check-context-map
+  - pt:permission/bounded-context-mapping/record-context-map-agreed
+  - pt:permission/bounded-context-mapping/read-context-map
+  - pt:permission/actor-role-and-journey-modeling/propose-description
+  - pt:permission/actor-role-and-journey-modeling/approve-description
+  - pt:permission/actor-role-and-journey-modeling/decline-description
+  - pt:permission/actor-role-and-journey-modeling/read-description
+  basis: owned_by
+  roles:
+  - pt:role/domain-modeler
 - id: pt:access/product-handover-contribution
   label: Contribute knowledge to a product handover
   description: Add operational knowledge and running procedures, or the domain model and context map, to what is handed over and take part in passing it on.
@@ -1317,6 +2761,40 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/roadmap-steward
+- id: pt:access/product-launch-coordination
+  label: Coordinating a product launch
+  description: Take in a launch from the roadmap, ask sales, support and education to get ready, track readiness, record the go or no-go judgement and review the launch afterwards.
+  described: true
+  permissions:
+  - pt:permission/product-launch-coordination/record-launch
+  - pt:permission/product-launch-coordination/request-launch-readiness
+  - pt:permission/product-launch-coordination/check-launch-readiness
+  - pt:permission/product-launch-coordination/record-launch-decision
+  - pt:permission/product-launch-coordination/record-launch-review
+  - pt:permission/product-launch-coordination/read-launch
+  basis: owned_by
+  roles:
+  - pt:role/product-marketer
+- id: pt:access/product-marketing
+  label: Product marketing
+  description: Draft and approve the product's positioning, marketing material and campaigns, run approved campaigns and review them; record the positioning the team agreed.
+  described: true
+  permissions:
+  - pt:permission/product-positioning/propose-positioning
+  - pt:permission/product-positioning/record-positioning
+  - pt:permission/product-positioning/read-positioning
+  - pt:permission/marketing-materials-production/propose-material
+  - pt:permission/marketing-materials-production/approve-material
+  - pt:permission/marketing-materials-production/read-material
+  - pt:permission/campaign-management/propose-campaign-plan
+  - pt:permission/campaign-management/approve-campaign-plan
+  - pt:permission/campaign-management/hand-over-campaign
+  - pt:permission/campaign-management/propose-campaign-review
+  - pt:permission/campaign-management/approve-campaign-review
+  - pt:permission/campaign-management/read-campaign
+  basis: owned_by
+  roles:
+  - pt:role/product-marketer
 - id: pt:access/product-p-l-reading-for-decisions
   label: Reading the P&L reading for team decisions
   description: See the team's reading of its product P&L when the team agrees follow-up actions.
@@ -1430,6 +2908,41 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - mgmt:role/portfolio-steward
+- id: pt:access/product-test-authoring
+  label: Writing and approving the product's tests
+  description: Draft tests for the product's approved contracts, approve or decline drafted tests, and read results.
+  described: true
+  permissions:
+  - pt:permission/automated-testing/propose-test
+  - pt:permission/automated-testing/approve-test
+  - pt:permission/automated-testing/decline-test
+  - pt:permission/automated-testing/record-test-run
+  - pt:permission/automated-testing/read-test-results
+  basis: owned_by
+  roles:
+  - pt:role/product-engineer
+- id: pt:access/product-trade-classification
+  label: Classifying the team's product for trade compliance
+  description: Prepare, approve or decline the product's trade classification, keep it current and pass it back to Compliance.
+  described: true
+  permissions:
+  - pt:permission/product-trade-classification/propose-classification
+  - pt:permission/product-trade-classification/approve-classification
+  - pt:permission/product-trade-classification/decline-classification
+  - pt:permission/product-trade-classification/hand-over-classification
+  - pt:permission/product-trade-classification/read-classification
+  basis: owned_by
+  roles:
+  - pt:role/product-engineer
+- id: pt:access/product-trade-classification-view
+  label: Seeing a product's trade classification
+  description: See a Product Team's current approved trade classification of its product, for the trade-compliance programme and screening.
+  described: true
+  permissions:
+  - pt:permission/product-trade-classification/read-classification
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/trade-compliance-officer
 - id: pt:access/product-usage-analysis
   label: Analyse product usage
   description: Run usage analysis on prepared data, record the insights and look at them afterwards.
@@ -1440,6 +2953,39 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/business-analyst
+- id: pt:access/production-ai-agent-incident-coordination
+  label: Coordinate an AI agent incident
+  description: Read the agent's action trail and draft a restriction when an agent's wrong action becomes an incident.
+  described: true
+  permissions:
+  - pt:permission/production-ai-agent-oversight/propose-agent-control-change
+  - pt:permission/production-ai-agent-oversight/read-agent-action-trail
+  basis: contributes
+  roles:
+  - pt:role/incident-coordinator
+- id: pt:access/production-ai-agent-oversight
+  label: Oversee the product's AI agent
+  description: Watch the agent's action trail, restrict or restore it, dispose of the trail under the retention schedule and report the agent's risk to Enterprise risk.
+  described: true
+  permissions:
+  - pt:permission/production-ai-agent-oversight/propose-agent-control-change
+  - pt:permission/production-ai-agent-oversight/approve-agent-control-change
+  - pt:permission/production-ai-agent-oversight/decline-agent-control-change
+  - pt:permission/production-ai-agent-oversight/dispose-agent-action-trail
+  - pt:permission/production-ai-agent-oversight/issue-agent-risk-report
+  - pt:permission/production-ai-agent-oversight/read-agent-action-trail
+  basis: owned_by
+  roles:
+  - pt:role/site-reliability-engineer
+- id: pt:access/production-ai-agent-trail-view
+  label: See the AI agent's action trail
+  description: Read the agent's action trail and state to maintain the trail and halt controls in the product.
+  described: true
+  permissions:
+  - pt:permission/production-ai-agent-oversight/read-agent-action-trail
+  basis: contributes
+  roles:
+  - pt:role/product-engineer
 - id: pt:access/production-reliability-input
   label: Propose production changes for reliability
   description: Drafting changes to production that reliability needs and reading the state of production, without approving them.
@@ -1473,6 +3019,15 @@ access_capabilities:
   roles:
   - pt:role/site-reliability-engineer
   - pt:role/pricing-steward
+- id: pt:access/proposed-entry-tracking
+  label: Track proposed entries resting on research
+  description: See which proposed entries are waiting for approval, to supply the evidence behind them.
+  described: true
+  permissions:
+  - pt:permission/meaning-approval/list-proposed-entries
+  basis: contributes
+  roles:
+  - pt:role/practitioner-researcher
 - id: pt:access/proposed-ontology-approval
   label: Draft and approve a proposed ontology
   description: Put an outline of a new product's starting ontology forward, review it, approve it as the proposed ontology or return it for change, and read the approved one.
@@ -1573,6 +3128,39 @@ access_capabilities:
   - pt:role/roadmap-steward
   - pt:role/work-coordinator
   - pt:role/innovation-liaison
+- id: pt:access/rag-evidence-for-modeling
+  label: Suggest and read evidence for the model
+  description: Point to areas of the model short of evidence, suggest sources and read the evidence the RAG holds.
+  described: true
+  permissions:
+  - pt:permission/rag-source-curation/propose-source
+  - pt:permission/rag-source-curation/read-source
+  basis: contributes
+  roles:
+  - pt:role/domain-modeler
+- id: pt:access/rag-evidence-reading
+  label: Read the product's RAG evidence
+  description: Read the evidence behind proposed and approved meaning, with its provenance and licence.
+  described: true
+  permissions:
+  - pt:permission/rag-source-curation/read-source
+  basis: contributes
+  roles:
+  - pt:role/catalog-steward
+- id: pt:access/rag-source-curation
+  label: Curate the product's RAG
+  description: Bring reference sources into the product's RAG under a confirmed licence, keep them current and remove those superseded or no longer licensed.
+  described: true
+  permissions:
+  - pt:permission/rag-source-curation/propose-source
+  - pt:permission/rag-source-curation/approve-source
+  - pt:permission/rag-source-curation/decline-source
+  - pt:permission/rag-source-curation/record-source-review
+  - pt:permission/rag-source-curation/withdraw-source
+  - pt:permission/rag-source-curation/read-source
+  basis: owned_by
+  roles:
+  - pt:role/practitioner-researcher
 - id: pt:access/read-the-team-vendors
   label: Read the team's vendors
   description: See the team's vendors and their signed contracts, for the budget effect of commitments and renewals.
@@ -1615,6 +3203,84 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/delivery-engineer
+- id: pt:access/release-deployment
+  label: Deploy releases to production
+  description: Check that a release is ready, deploy it through the pipeline, notify SRE, report delivery risk and read the deployment record.
+  described: true
+  permissions:
+  - pt:permission/release-deployment/check-release-ready
+  - pt:permission/release-deployment/publish-release-to-production
+  - pt:permission/release-deployment/notify-deployment
+  - pt:permission/release-deployment/issue-delivery-risk-report
+  - pt:permission/release-deployment/read-deployment-record
+  basis: owned_by
+  roles:
+  - pt:role/delivery-engineer
+- id: pt:access/release-planning-and-rollback-contribute
+  label: Contribute to release plans
+  description: Drafting release plans with their content and risk assessment, and seeing plans and roll-backs, without accepting any risk.
+  described: true
+  permissions:
+  - pt:permission/release-planning-and-rollback/propose-release-plan
+  - pt:permission/release-planning-and-rollback/read-release-plans
+  basis: contributes
+  roles:
+  - pt:role/product-engineer
+- id: pt:access/release-planning-and-rollback-incident
+  label: Take a release back during an incident
+  description: Drafting the roll-back of a failed release or of one an incident calls to take back, and following plans and roll-backs while production is restored.
+  described: true
+  permissions:
+  - pt:permission/release-planning-and-rollback/propose-roll-back
+  - pt:permission/release-planning-and-rollback/read-release-plans
+  basis: contributes
+  roles:
+  - pt:role/site-reliability-engineer
+- id: pt:access/release-planning-and-rollback-incident-command
+  label: Decide a roll-back while commanding an incident
+  description: Drafting and approving a roll-back while commanding a product incident, if it is decided that the Incident coordinator approves roll-backs during an incident (open).
+  described: true
+  permissions:
+  - pt:permission/release-planning-and-rollback/propose-roll-back
+  - pt:permission/release-planning-and-rollback/approve-roll-back
+  - pt:permission/release-planning-and-rollback/read-release-plans
+  basis: contributes
+  roles:
+  - pt:role/incident-coordinator
+- id: pt:access/release-planning-and-rollback-own
+  label: Plan releases and roll them back
+  description: Planning each release, accepting or declining its deployment risk, preparing and using the way back, and telling Customer support what a release changes.
+  described: true
+  permissions:
+  - pt:permission/release-planning-and-rollback/propose-release-plan
+  - pt:permission/release-planning-and-rollback/approve-release-plan
+  - pt:permission/release-planning-and-rollback/decline-release-plan
+  - pt:permission/release-planning-and-rollback/propose-roll-back
+  - pt:permission/release-planning-and-rollback/approve-roll-back
+  - pt:permission/release-planning-and-rollback/issue-release-notice
+  - pt:permission/release-planning-and-rollback/read-release-plans
+  basis: owned_by
+  roles:
+  - pt:role/delivery-engineer
+- id: pt:access/release-planning-and-rollback-support-view
+  label: See what releases change
+  description: Seeing release plans and roll-backs so that customer support knows what a release changes.
+  described: true
+  permissions:
+  - pt:permission/release-planning-and-rollback/read-release-plans
+  basis: contributes
+  roles:
+  - pt:role/support-specialist
+- id: pt:access/release-readiness-view
+  label: Prepare releases for deployment
+  description: Check that a release is ready for deployment and see what was deployed.
+  described: true
+  permissions:
+  - pt:permission/release-deployment/check-release-ready
+  - pt:permission/release-deployment/read-deployment-record
+  basis: contributes
+  roles:
+  - pt:role/product-engineer
 - id: pt:access/reliability-record-reading
   label: Reading the reliability record
   description: Reading the product's reliability measurements and detections while running production or instrumenting the product.
@@ -1662,6 +3328,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/team-finance-steward
+- id: pt:access/research-records-keeping
+  label: Keep and dispose of research records
+  description: 'Look after the practitioner research records the team holds: keep them for their period, respect legal holds and dispose of them when their period has passed.'
+  described: true
+  permissions:
+  - pt:permission/research-privacy-safeguards/list-research-records
+  - pt:permission/research-privacy-safeguards/dispose-research-records
+  basis: owned_by
+  roles:
+  - pt:role/practitioner-researcher
 - id: pt:access/responsibility-allocation-continuity-watch
   label: Watching for responsibilities held by one member only
   description: Checking the allocation for single-holder responsibilities and passing them on for key dependency tracking.
@@ -1714,6 +3390,15 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/retirement-coordinator
+- id: pt:access/reusable-model-identification
+  label: Identifying a reusable model as an innovation
+  description: See the innovations held in Local innovation when identifying a model the team originated that others could reuse.
+  described: true
+  permissions:
+  - pt:permission/innovation-capture/list-innovations
+  basis: contributes
+  roles:
+  - pt:role/domain-modeler
 - id: pt:access/revenue-and-cost-forecast-approval
   label: Approving the product's forecast
   description: Preparing the product's forecast of revenue and costs and deciding whether a draft and its assumptions stand as the forecast.
@@ -1813,6 +3498,55 @@ access_capabilities:
   - pt:role/business-analyst
   - pt:role/profit-participation-steward
   - pt:role/consensus-facilitator
+- id: pt:access/rule-correctness-review-evidence
+  label: Contribute evidence and model fit to rule reviews
+  description: Compare practitioner evidence, real cases and the domain model with a rule under review, and see the outcome; no judgement is recorded.
+  described: true
+  permissions:
+  - pt:permission/rule-correctness-review/check-rule-against-evidence
+  - pt:permission/rule-correctness-review/read-review-outcome
+  basis: contributes
+  roles:
+  - pt:role/practitioner-researcher
+  - pt:role/domain-modeler
+- id: pt:access/rule-correctness-review-judgement
+  label: Judge whether approved rules are right in practice
+  description: Open reviews of approved rules, weigh the evidence against them, record the outcome and pass rules found wrong or to be remodeled on.
+  described: true
+  permissions:
+  - pt:permission/rule-correctness-review/request-rule-review
+  - pt:permission/rule-correctness-review/check-rule-against-evidence
+  - pt:permission/rule-correctness-review/record-review-outcome
+  - pt:permission/rule-correctness-review/hand-over-rule-finding
+  - pt:permission/rule-correctness-review/read-review-outcome
+  basis: owned_by
+  roles:
+  - pt:role/catalog-steward
+- id: pt:access/rule-draft-acceptance
+  label: Accepting rule drafts
+  description: Accept or decline classified rules and their drafts before they go forward for the team's agreement and approval of meaning.
+  described: true
+  permissions:
+  - pt:permission/rule-classification-and-state-modeling/approve-rule-draft
+  - pt:permission/rule-classification-and-state-modeling/decline-rule-draft
+  basis: owned_by
+  roles:
+  - pt:role/catalog-steward
+- id: pt:access/rule-drafting
+  label: Drafting the product's rules
+  description: Classify rules found, propose drafts of policies, invariants and state models, set technical choices apart and see which rules still need evidence.
+  described: true
+  permissions:
+  - pt:permission/rule-classification-and-state-modeling/propose-rule-classification
+  - pt:permission/rule-classification-and-state-modeling/record-technical-choice
+  - pt:permission/rule-classification-and-state-modeling/list-rules-needing-evidence
+  - pt:permission/rule-classification-and-state-modeling/read-rule-draft
+  basis: contributes
+  roles:
+  - pt:role/catalog-steward
+  - pt:role/domain-modeler
+  - pt:role/product-engineer
+  - pt:role/practitioner-researcher
 - id: pt:access/runbook-drafting
   label: Draft runbooks and reach whoever is on call
   description: Drafting and updating runbooks for incident coordination, deployment and infrastructure operations, and reading who is on call and the approved runbooks.
@@ -1870,6 +3604,37 @@ access_capabilities:
   roles:
   - pt:role/product-marketer
   - pt:role/account-executive
+- id: pt:access/sales-channel-choice
+  label: Choose the team's sales channels
+  description: Propose the sales channels to the team and, once the team has agreed them by consensus, make them stand as the team's channels.
+  described: true
+  permissions:
+  - pt:permission/sales-channel-selection/propose-sales-channels
+  - pt:permission/sales-channel-selection/publish-agreed-sales-channels
+  - pt:permission/sales-channel-selection/read-sales-channels
+  basis: owned_by
+  roles:
+  - pt:role/account-executive
+- id: pt:access/sales-channel-contribution
+  label: Contribute to and use the team's sales channels
+  description: Help prepare a channel proposal with marketing alignment or channel findings, and read the agreed channels to align marketing or analyse them.
+  described: true
+  permissions:
+  - pt:permission/sales-channel-selection/propose-sales-channels
+  - pt:permission/sales-channel-selection/read-sales-channels
+  basis: contributes
+  roles:
+  - pt:role/product-marketer
+  - pt:role/business-analyst
+- id: pt:access/sales-channel-reading
+  label: Read the team's sales channels for its decision
+  description: Read a channel proposal, and the channels the team has agreed, while facilitating the team's consensus.
+  described: true
+  permissions:
+  - pt:permission/sales-channel-selection/read-sales-channels
+  basis: contributes
+  roles:
+  - pt:role/consensus-facilitator
 - id: pt:access/sales-opportunity-working
   label: Working sales opportunities
   description: Qualify leads, close opportunities as won or lost and ask Business Support for a contract for a deal.
@@ -1882,6 +3647,86 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/account-executive
+- id: pt:access/sales-target-drafting
+  label: Draft and record the team's sales targets
+  description: Prepare sales targets and measures for the team, and record them as the team's once the team has agreed them by consensus.
+  described: true
+  permissions:
+  - pt:permission/sales-target-setting/propose-sales-targets
+  - pt:permission/sales-target-setting/publish-agreed-sales-targets
+  - pt:permission/sales-target-setting/read-sales-targets
+  basis: owned_by
+  roles:
+  - pt:role/account-executive
+- id: pt:access/sandbox-stewardship
+  label: Running the team's sandboxes
+  description: Set the sandbox template and limits, and create, list and remove the team's sandboxes.
+  described: true
+  permissions:
+  - pt:permission/sandbox-environment-provisioning/publish-sandbox-template
+  - pt:permission/sandbox-environment-provisioning/issue-sandbox
+  - pt:permission/sandbox-environment-provisioning/dispose-sandbox
+  - pt:permission/sandbox-environment-provisioning/list-sandboxes
+  basis: owned_by
+  roles:
+  - pt:role/site-reliability-engineer
+- id: pt:access/sandbox-use
+  label: Using a sandbox
+  description: Ask for a sandbox to develop or test the product, see the team's sandboxes, and remove one no longer needed.
+  described: true
+  permissions:
+  - pt:permission/sandbox-environment-provisioning/issue-sandbox
+  - pt:permission/sandbox-environment-provisioning/dispose-sandbox
+  - pt:permission/sandbox-environment-provisioning/list-sandboxes
+  basis: contributes
+  roles:
+  - pt:role/product-engineer
+  - pt:role/innovation-liaison
+  - pt:role/delivery-engineer
+- id: pt:access/scope-change-initiation
+  label: Starting a change of the product's scope
+  description: Flagging, confirming or declining a candidate that changes what the product covers, handing confirmed scope changes to modelling, and seeing where each stands.
+  described: true
+  permissions:
+  - pt:permission/scope-change-initiation/propose-scope-change
+  - pt:permission/scope-change-initiation/approve-scope-change
+  - pt:permission/scope-change-initiation/decline-scope-change
+  - pt:permission/scope-change-initiation/hand-over-scope-change
+  - pt:permission/scope-change-initiation/list-scope-changes
+  basis: owned_by
+  roles:
+  - pt:role/roadmap-steward
+- id: pt:access/scope-change-model-rework
+  label: Rework the domain model for a scope change
+  description: Draft a rework of the product's domain model for a confirmed scope change or a proposed ontology, and record the team's agreement of it.
+  described: true
+  permissions:
+  - pt:permission/scope-change-modeling/propose-reworked-model
+  - pt:permission/scope-change-modeling/record-reworked-model-agreed
+  - pt:permission/scope-change-modeling/read-reworked-model
+  basis: owned_by
+  roles:
+  - pt:role/domain-modeler
+- id: pt:access/scope-change-model-view
+  label: Follow a scope change's reworked model
+  description: See the reworked domain model for a scope change or a proposed ontology, to take it into change control, check it against the product mandate or supply a starting model.
+  described: true
+  permissions:
+  - pt:permission/scope-change-modeling/read-reworked-model
+  basis: contributes
+  roles:
+  - pt:role/catalog-steward
+  - pt:role/venture-proposer
+  - pt:role/roadmap-steward
+- id: pt:access/scope-change-reading-for-modeling
+  label: Reading scope changes to model
+  description: Seeing which scope changes have been confirmed and handed on, when the modelling of a change starts.
+  described: true
+  permissions:
+  - pt:permission/scope-change-initiation/list-scope-changes
+  basis: contributes
+  roles:
+  - pt:role/domain-modeler
 - id: pt:access/screening-status-before-activation
   label: Check screening status before activating a subscription
   description: See whether a prospect's trade screening result has come back.
@@ -1891,6 +3736,39 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/pricing-steward
+- id: pt:access/secure-coding-build-and-approve
+  label: Build and approve security changes
+  description: Drafting, checking, approving and declining the security changes that keep the product within published security policies and approved standards, including hardening after a security incident.
+  described: true
+  permissions:
+  - pt:permission/secure-coding/propose-security-change
+  - pt:permission/secure-coding/check-security-change
+  - pt:permission/secure-coding/approve-security-change
+  - pt:permission/secure-coding/decline-security-change
+  - pt:permission/secure-coding/read-security-changes
+  basis: owned_by
+  roles:
+  - pt:role/product-engineer
+- id: pt:access/secure-coding-incident-view
+  label: Follow the hardening after an incident
+  description: Seeing which hardening changes were made after a security incident, for incident handling and the joint review.
+  described: true
+  permissions:
+  - pt:permission/secure-coding/read-security-changes
+  basis: contributes
+  roles:
+  - pt:role/site-reliability-engineer
+- id: pt:access/secure-coding-pipeline-checks
+  label: Run security checks in the delivery pipelines
+  description: Drafting and checking security changes from the results of the pipeline security checks, and seeing their state, without approving anything.
+  described: true
+  permissions:
+  - pt:permission/secure-coding/propose-security-change
+  - pt:permission/secure-coding/check-security-change
+  - pt:permission/secure-coding/read-security-changes
+  basis: contributes
+  roles:
+  - pt:role/delivery-engineer
 - id: pt:access/seeing-that-a-tmlu-was-reviewed
   label: Seeing that a member's TMLU was reviewed
   description: Sees only that a review was held and which result it had, for example before a removal is put to the team.
@@ -1911,6 +3789,31 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/team-purchasing-coordinator
+- id: pt:access/shared-asset-dependency-upkeep
+  label: Keeping the shared asset dependency record
+  description: Record the shared assets the ontology depends on, match notices about them, propose responses and see the record.
+  described: true
+  permissions:
+  - pt:permission/shared-asset-dependency-tracking/record-asset-dependency
+  - pt:permission/shared-asset-dependency-tracking/check-asset-notice
+  - pt:permission/shared-asset-dependency-tracking/propose-dependency-response
+  - pt:permission/shared-asset-dependency-tracking/list-asset-dependencies
+  basis: contributes
+  roles:
+  - pt:role/domain-modeler
+  - pt:role/contract-and-tool-curator
+  - pt:role/catalog-steward
+  - pt:role/product-engineer
+- id: pt:access/shared-asset-response-decision
+  label: Deciding responses to shared asset changes
+  description: Approve or decline the team's response to a changed, withdrawn or faulty shared asset.
+  described: true
+  permissions:
+  - pt:permission/shared-asset-dependency-tracking/approve-dependency-response
+  - pt:permission/shared-asset-dependency-tracking/decline-dependency-response
+  basis: owned_by
+  roles:
+  - pt:role/domain-modeler
 - id: pt:access/shared-innovation-reading-by-the-technical-team
   label: Reading an innovation a Product Team has shared
   description: Seeing the write-up of an innovation a Product Team has approved and handed over, so the Technical Team's intake can take it in.
@@ -1920,6 +3823,52 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - tech:role/technology-researcher
+- id: pt:access/shared-model-governance
+  label: Deciding on shared models
+  description: Approve or decline adopting a registered model, offering a model the team built, and changes to models the team governs.
+  described: true
+  permissions:
+  - pt:permission/shared-model-registration/approve-model-adoption
+  - pt:permission/shared-model-registration/approve-model-offer
+  - pt:permission/shared-model-registration/decline-shared-model-proposal
+  - pt:permission/shared-model-registration/record-model-change-decision
+  basis: owned_by
+  roles:
+  - pt:role/domain-modeler
+- id: pt:access/shared-model-reuse-preparation
+  label: Finding and preparing shared models
+  description: Find registered models that could serve the product and prepare an adoption, or prepare the offer of a model the team built.
+  described: true
+  permissions:
+  - pt:permission/shared-model-registration/list-reusable-models
+  - pt:permission/shared-model-registration/propose-model-adoption
+  - pt:permission/shared-model-registration/propose-model-offer
+  basis: contributes
+  roles:
+  - pt:role/domain-modeler
+  - pt:role/catalog-steward
+- id: pt:access/shipped-component-inventory
+  label: Keep the product's component inventory
+  description: Generate the inventory of shipped components at each build, check whether the product ships a component, and read the inventory.
+  described: true
+  permissions:
+  - pt:permission/shipped-component-inventory/record-shipped-components
+  - pt:permission/shipped-component-inventory/check-component-shipped
+  - pt:permission/shipped-component-inventory/read-shipped-component-inventory
+  basis: owned_by
+  roles:
+  - pt:role/product-engineer
+- id: pt:access/shipped-component-inventory-generation
+  label: Generate the component inventory in the pipeline
+  description: Run the inventory generation in the build pipeline and read the result.
+  described: true
+  permissions:
+  - pt:permission/shipped-component-inventory/record-shipped-components
+  - pt:permission/shipped-component-inventory/check-component-shipped
+  - pt:permission/shipped-component-inventory/read-shipped-component-inventory
+  basis: contributes
+  roles:
+  - pt:role/delivery-engineer
 - id: pt:access/stake-identification
   label: Identifying stakes in a removal, a TMLU review or a bonus allocation
   description: Checking a matter of the role's own kind for members' stakes and seeing the interests declared in it.
@@ -1952,6 +3901,27 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/profit-participation-steward
+- id: pt:access/stopped-service-enquiries
+  label: Answering stopped-service enquiries
+  description: Answer customers whose service central billing has stopped for non-payment, take their disputes, and tell customer success of stopped accounts.
+  described: true
+  permissions:
+  - pt:permission/stopped-service-customer-handling/read-stopped-service-status
+  - pt:permission/stopped-service-customer-handling/issue-stopped-service-answer
+  - pt:permission/stopped-service-customer-handling/hand-over-disputed-enquiry
+  - pt:permission/stopped-service-customer-handling/notify-stopped-account
+  basis: owned_by
+  roles:
+  - pt:role/support-specialist
+- id: pt:access/stopped-service-status-view
+  label: Seeing a stopped account's status
+  description: See whether an account's service is stopped or resumed for non-payment, to follow up with the account.
+  described: true
+  permissions:
+  - pt:permission/stopped-service-customer-handling/read-stopped-service-status
+  basis: contributes
+  roles:
+  - pt:role/customer-success-partner
 - id: pt:access/stopped-service-visibility
   label: See service stopped or resumed for non-payment
   description: See what central billing has done to a customer's service for non-payment, to answer the customer.
@@ -2102,6 +4072,91 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/continuity-steward
+- id: pt:access/support-demand-planning
+  label: Plan support demand
+  description: Forecast support request volume, compare it with what happened and record the support effort needed, for the team's review.
+  described: true
+  permissions:
+  - pt:permission/support-demand-planning/record-forecast
+  - pt:permission/support-demand-planning/record-comparison
+  - pt:permission/support-demand-planning/record-effort-needed
+  - pt:permission/support-demand-planning/list-forecasts
+  basis: owned_by
+  roles:
+  - pt:role/support-specialist
+- id: pt:access/support-effort-reading
+  label: Read the support effort needed
+  description: Read forecasts and the support effort needed when matching support effort to members' commitments.
+  described: true
+  permissions:
+  - pt:permission/support-demand-planning/list-forecasts
+  basis: cross-team-caller
+  roles:
+  - pt:role/work-coordinator
+- id: pt:access/support-issue-pattern-recording
+  label: Recording recurring support questions and complaints
+  description: Recording what recurs across customer support requests as patterns, and reading them back, as part of running customer support.
+  described: true
+  permissions:
+  - pt:permission/support-issue-pattern-capture/record-pattern
+  - pt:permission/support-issue-pattern-capture/list-patterns
+  - pt:permission/support-issue-pattern-capture/list-unanswered-questions
+  basis: owned_by
+  roles:
+  - pt:role/support-specialist
+- id: pt:access/support-issue-pattern-review
+  label: Reviewing support patterns for feedback analysis
+  description: Reading the recorded support issue patterns to review them and use them in feedback and discovery.
+  described: true
+  permissions:
+  - pt:permission/support-issue-pattern-capture/list-patterns
+  basis: contributes
+  roles:
+  - pt:role/customer-insight-steward
+- id: pt:access/support-performance-measuring
+  label: Measuring support performance
+  description: Recording customers' satisfaction responses, computing the team's support measures and proposing improvements to support.
+  described: true
+  permissions:
+  - pt:permission/support-performance-measurement/record-satisfaction-response
+  - pt:permission/support-performance-measurement/record-results
+  - pt:permission/support-performance-measurement/list-results
+  - pt:permission/support-performance-measurement/propose-improvement
+  basis: owned_by
+  roles:
+  - pt:role/support-specialist
+- id: pt:access/support-satisfaction-signal-use
+  label: Using support satisfaction results as customer signals
+  description: Reading support performance and satisfaction results to gather customer signals and contributing to proposals for improving support.
+  described: true
+  permissions:
+  - pt:permission/support-performance-measurement/list-results
+  - pt:permission/support-performance-measurement/propose-improvement
+  basis: contributes
+  roles:
+  - pt:role/customer-insight-steward
+- id: pt:access/support-service-design
+  label: Design the support service
+  description: Propose the support service's channels, hours, priorities, escalation and tools, record what the team agreed, and read the design in force.
+  described: true
+  permissions:
+  - pt:permission/support-service-design/propose-design
+  - pt:permission/support-service-design/record-agreed-design
+  - pt:permission/support-service-design/read-design
+  basis: owned_by
+  roles:
+  - pt:role/support-specialist
+- id: pt:access/support-service-design-contribution
+  label: Contribute to the support service design
+  description: Contribute escalation alignment with incident handling, or help content as the self-service channel, to a proposed support service design, and read the design in force.
+  described: true
+  permissions:
+  - pt:permission/support-service-design/propose-design
+  - pt:permission/support-service-design/read-design
+  basis: contributes
+  roles:
+  - pt:role/incident-coordinator
+  - pt:role/education-content-author
 - id: pt:access/take-in-reasons-for-leaving
   label: Take in reasons for leaving
   description: Record and read the reasons departing customers give, as customer signals.
@@ -2112,6 +4167,18 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/customer-insight-steward
+- id: pt:access/taking-part-in-kaizen-and-gemba-walks
+  label: Taking part in kaizen and gemba walks
+  description: Preparing and offering the team's agreed improvements at walks, capturing lessons from other teams and putting them to the team's decision.
+  described: true
+  permissions:
+  - pt:permission/cross-team-improvement-sharing/list-improvements-to-show
+  - pt:permission/cross-team-improvement-sharing/propose-improvement-to-show
+  - pt:permission/cross-team-improvement-sharing/record-walk-lesson
+  - pt:permission/cross-team-improvement-sharing/hand-over-walk-lesson-for-decision
+  basis: owned_by
+  roles:
+  - pt:role/work-coordinator
 - id: pt:access/team-budget-stewardship
   label: Keeping the team's budget record for a planned hire
   description: Checking a planned hire against the budget, preparing the record of the alternative the team takes and any change to the budget, and confirming that what is recorded is what the team agreed by consensus.
@@ -2156,6 +4223,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/consensus-facilitator
+- id: pt:access/team-progress-tracking
+  label: Track the team's progress
+  description: Gather and record how the team's planned work stands, show it to the members, read it for trade-off reports, and review its accuracy afterwards.
+  described: true
+  permissions:
+  - pt:permission/progress-tracking/record-work-status
+  - pt:permission/progress-tracking/publish-team-progress
+  - pt:permission/progress-tracking/list-team-progress
+  basis: owned_by
+  roles:
+  - pt:role/work-coordinator
 - id: pt:access/team-rebuild-continuity-needs
   label: Stating the product's continuity needs in a rebuild
   description: Add what the product needs to stay supported to the team's account for the Portfolio steward during a rebuild.
@@ -2314,6 +4392,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/work-coordinator
+- id: pt:access/unanswered-support-questions-for-competency-testing
+  label: Reading unanswered support questions for competency testing
+  description: Reading recurring customer questions the approved catalog did not answer, to test competency questions before a release; open until a context-map row carries them.
+  described: true
+  permissions:
+  - pt:permission/support-issue-pattern-capture/list-unanswered-questions
+  basis: cross-team-caller
+  roles:
+  - pt:role/catalog-steward
+  - pt:role/domain-modeler
 - id: pt:access/usage-insights-reading
   label: Use usage insights
   description: See usage insights as evidence for the roadmap, pricing, feedback, capacity and account work.

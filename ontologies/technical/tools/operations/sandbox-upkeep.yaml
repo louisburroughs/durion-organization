@@ -1,0 +1,221 @@
+# Tool design for the capability "Sandbox upkeep". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/sandbox-upkeep, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/agent-tooling-retirement, stage 5, and the capability contract only.
+# Kept visible: no operation here touches production, a Product Team's sandbox or any product,
+# and none disposes of a record against a legal hold or before its published period. The approval
+# blocks are the Sandbox steward's review AFTER the effect (AI-autonomous mode).
+
+id: "tech:tools/operations/sandbox-upkeep"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/sandbox-upkeep"
+contract: "tech:catalog/contract/sandbox-upkeep"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: tools-development sandboxes Durion provisions."
+
+operations:
+  - id: "tech:operation/sandbox-upkeep/issue-sandbox-update"
+    purpose: "Keep a tools-development sandbox in use usable and current."
+    kind: command
+    when_to_use: >-
+      Use it when a sandbox the Technical Team is working in needs to be kept usable and current.
+      It runs with no person present, within the limits of unattended upkeep; the Sandbox steward
+      reviews it afterwards.
+    when_not_to_use: >-
+      Never use it on a production system or a Product Team's sandbox, and never to connect a
+      sandbox to either. It does not retire a sandbox or dispose of anything it holds.
+    inputs:
+      - fact: "The provisioned sandbox, for isolation and upkeep"
+        from: "tech:subdomain/tools-development-sandboxes"
+        personal_data: false
+        required: always
+      - fact: "The limits of unattended upkeep"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Not set, and no role is named to set them (contract open question 2)."
+    outputs:
+      - fact: "The kept sandbox"
+        to: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+      - fact: "The record of upkeep"
+        to: "tech:role/sandbox-steward"
+        personal_data: false
+    preconditions: [1, 2, 5]
+    guarantees: [1, 3]
+    errors:
+      - "tech.not-found.sandbox-not-found"
+      - "tech.declined.not-a-tools-development-sandbox"
+      - "tech.declined.sandbox-connection-to-production"
+      - "tech.undecided.sandbox-upkeep-limits-not-set"
+    permission: "tech:permission/sandbox-upkeep/issue-sandbox-update"
+    callers:
+      roles:
+        - "tech:role/sandbox-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/sandbox-steward"
+      moment: after_effect
+      what_is_approved: "That the update kept the sandbox usable and current and stayed within the limits of unattended upkeep."
+    open: true
+    open_note: "The limits of unattended upkeep and what 'current' means are not recorded (contract open question 2; entry, open question 7)."
+
+  - id: "tech:operation/sandbox-upkeep/withdraw-sandbox"
+    purpose: "Retire a tools-development sandbox that is no longer needed, such as one kept for agent tooling the team has retired."
+    kind: command
+    when_to_use: >-
+      Use it once a notice says the sandbox is no longer needed: an experiment has ended, or the
+      Technical Team agreed to retire the tooling and withdrew it from the register. It runs with no
+      person present; the Sandbox steward reviews afterwards what was retired.
+    when_not_to_use: >-
+      Do not use it without that notice, or on a production system or a Product Team's sandbox. It
+      changes no adopting team's product. It does not dispose of records the sandbox holds; a sandbox
+      still holding records that must be kept is not reported as fully retired.
+    inputs:
+      - fact: "The provisioned sandbox, for isolation and upkeep"
+        from: "tech:subdomain/tools-development-sandboxes"
+        personal_data: false
+        required: always
+      - fact: "Notice that a sandbox is no longer needed"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From the Technology researcher at an experiment's end; in this journey from Consensus decisions & escalation and Reusable frameworks & components, on no context-map row (contract open question 3)."
+      - fact: "The limits of unattended upkeep"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Contract open question 2."
+    outputs:
+      - fact: "The retired sandbox"
+        to: "tech:role/sandbox-steward"
+        personal_data: false
+      - fact: "The record of upkeep"
+        to: "tech:role/sandbox-steward"
+        personal_data: false
+    preconditions: [1, 3, 5]
+    guarantees: [2, 3, 4, 5, 6]
+    errors:
+      - "tech.not-found.sandbox-not-found"
+      - "tech.declined.not-a-tools-development-sandbox"
+      - "tech.not-ready.sandbox-still-needed"
+      - "tech.undecided.sandbox-retirement-notice-path"
+      - "tech.undecided.sandbox-records-on-retirement"
+      - "tech.undecided.sandbox-upkeep-limits-not-set"
+    permission: "tech:permission/sandbox-upkeep/withdraw-sandbox"
+    callers:
+      roles:
+        - "tech:role/sandbox-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/sandbox-steward"
+      moment: after_effect
+      what_is_approved: "That the sandbox retired was no longer needed, and that no record still to be kept was lost with it."
+    open: true
+    open_note: "Where records still to be kept go when their sandbox is retired, and how the notice arrives, are open (contract open questions 1 and 3)."
+
+  - id: "tech:operation/sandbox-upkeep/dispose-sandbox-records"
+    purpose: "Dispose of records a retiring sandbox holds whose published retention period has passed and which no legal hold covers."
+    kind: command
+    when_to_use: >-
+      Use it when a sandbox is being retired and a record it holds may be disposed of: the retention
+      schedule publishes a period for its kind, the period has passed and no legal hold covers it.
+      The Sandbox steward reviews afterwards what was disposed of.
+    when_not_to_use: >-
+      Never use it on a record under a legal hold, before its period has passed, or where no period
+      is published: the record is kept. It sets no period and lifts no hold; both sit in Business
+      Support's Records management & retention.
+    inputs:
+      - fact: "The published retention period"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+        note: "No period is published for sandbox records, and no context-map row carries the schedule to the Technical Team (contract open question 4)."
+      - fact: "A legal hold"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: conditional
+        note: "When one covers the record; no context-map row carries it (contract open question 4)."
+      - fact: "The limits of unattended upkeep"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Contract open question 2."
+    outputs:
+      - fact: "The record of upkeep"
+        to: "tech:role/sandbox-steward"
+        personal_data: false
+    preconditions: [1, 3, 4, 5]
+    guarantees: [4, 5, 6]
+    errors:
+      - "tech.not-found.sandbox-not-found"
+      - "bss.declined.records-under-legal-hold"
+      - "bss.not-ready.retention-period-not-passed"
+      - "tech.undecided.sandbox-record-retention-period"
+      - "tech.undecided.sandbox-upkeep-limits-not-set"
+    permission: "tech:permission/sandbox-upkeep/dispose-sandbox-records"
+    callers:
+      roles:
+        - "tech:role/sandbox-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/sandbox-steward"
+      moment: after_effect
+      what_is_approved: "That only records whose published period had passed, and which no legal hold covered, were disposed of."
+    open: true
+    open_note: "No period is published, which contents of a sandbox are records is not recorded, and the schedule reaches the subdomain on no context-map row (contract open questions 4 and 5)."
+
+  - id: "tech:operation/sandbox-upkeep/list-upkeep-record"
+    purpose: "List what upkeep updated, retired, disposed of or kept, for the Sandbox steward's review afterwards."
+    kind: query
+    when_to_use: >-
+      Use it when the Sandbox steward reviews the unattended upkeep afterwards, or to see which
+      sandboxes of retired tooling are retired and which still hold records that must be kept.
+    when_not_to_use: >-
+      It changes nothing. It is not the retention schedule and does not show records' contents.
+    inputs:
+      - fact: "The record of upkeep"
+        from: "tech:subdomain/tools-development-sandboxes"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The record of upkeep"
+        to: "tech:role/sandbox-steward"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "tech.not-found.sandbox-not-found"
+    permission: "tech:permission/sandbox-upkeep/list-upkeep-record"
+    callers:
+      roles:
+        - "tech:role/sandbox-steward"
+        - "tech:role/technology-researcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is defined: the notice that agent tooling is retired, and the retention schedule and legal holds, cross a domain boundary on no context-map row, so no cross-domain contract exists; they are named as input facts only."
+  - "The limits of unattended upkeep are not set, so every command raises tech.undecided.sandbox-upkeep-limits-not-set until they are (contract open question 2)."
+  - "The deterministic secondary mode has no operation of its own: which part of upkeep is plain code is not recorded."
+  - "No operation moves records still to be kept out of a retiring sandbox: where they go is open (contract open question 1)."
+  - "Other journeys use this capability (tech:journey/sandbox-lifecycle, tech:journey/sandbox-isolation-breach, tech:journey/documentation-and-permissions-check-rollout); those uses are outside this design."

@@ -1,0 +1,230 @@
+# Tool design for the capability "Incident response". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/incident-response, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Mode is AI-assisted (secondary AI-autonomous): an AI agent may detect, diagnose
+# and apply approved runbook fixes in a session a person drives, but no command
+# runs unattended, and only a person passes an incident on for referral. Kept
+# visible: no operation declares an emergency, approves an outside message or
+# uses break-glass access.
+
+id: "pt:tools/operations/incident-response"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/incident-response"
+contract: "pt:catalog/contract/incident-response"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product's production operations tooling."
+
+operations:
+  - id: "pt:operation/incident-response/record-incident"
+    purpose: "Open a product incident from a detection or a customer report."
+    kind: command
+    when_to_use: >-
+      Use it when Reliability monitoring has detected that the product is failing or
+      degraded, or Customer support passes on a customer's report.
+    when_not_to_use: >-
+      It does not classify the incident on an assumed scheme and does not decide that it
+      is a security incident or an emergency.
+    inputs:
+      - fact: "A detection"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: conditional
+        note: "When monitoring detects."
+      - fact: "A reported incident"
+        from: "pt:subdomain/customer-support"
+        personal_data: true
+        required: conditional
+        note: "When a customer reports; may identify the reporting customer (open)."
+    outputs:
+      - fact: "The handled incident"
+        to: "pt:subdomain/sre"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "pt.undecided.incident-classification"
+      - "pt.undecided.personal-data-in-incident-record"
+    permission: "pt:permission/incident-response/record-incident"
+    callers:
+      roles:
+        - "pt:role/incident-coordinator"
+        - "pt:role/site-reliability-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 and 4: classification is not defined; what the record holds about people is not recorded."
+
+  - id: "pt:operation/incident-response/record-incident-handling"
+    purpose: "Record the handling of an incident: diagnosis, fixes applied, what came back from a referral, and that service is restored."
+    kind: command
+    when_to_use: >-
+      Use it as the incident is handled and when it is resolved. An AI agent may record a
+      fix it applied from an approved runbook, in a session a person drives.
+    when_not_to_use: >-
+      Never use it to apply a fix from an unapproved runbook, to decide a trade-off by AI,
+      or to record a binding emergency decision as the team's own.
+    inputs:
+      - fact: "Operational signals"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+      - fact: "The approved runbooks"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: conditional
+        note: "When a runbook fix is applied."
+      - fact: "What comes back from a referral"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: true
+        required: conditional
+        note: "After a referral; reaches the team through Consensus decisions & escalation. Whether it holds personal data is open; flagged until decided."
+    outputs:
+      - fact: "The handled incident"
+        to: "pt:subdomain/sre"
+        personal_data: true
+      - fact: "Fixes needed during the incident"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 4, 5]
+    errors:
+      - "pt.not-found.product-incident-not-found"
+      - "pt.not-ready.runbook-not-approved"
+      - "pt.not-permitted.incident-command-only-by-a-person"
+      - "pt.undecided.containment-decision-side"
+      - "mgmt.declined.incident-not-declared-an-emergency"
+      - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
+    permission: "pt:permission/incident-response/record-incident-handling"
+    callers:
+      roles:
+        - "pt:role/incident-coordinator"
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 5: containment authority in a security incident is not decided."
+
+  - id: "pt:operation/incident-response/request-security-incident-handling"
+    purpose: "Report a suspected security incident in the product to Security operations & incident response, with the product's incident facts."
+    kind: command
+    when_to_use: >-
+      Use it as soon as an incident suggests the product's security may be compromised,
+      and again as the product's facts change.
+    when_not_to_use: >-
+      It decides no notification duty and does not hand the product over; the team keeps
+      carrying out containment and recovery in its own product.
+    inputs:
+      - fact: "The handled incident"
+        from: "pt:subdomain/sre"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The report of a suspected security incident, and the product's incident facts"
+        to: "bss:subdomain/security-operations-incident-response"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "bss.undecided.security-incident-classification"
+      - "pt.undecided.containment-decision-side"
+      - "pt.not-permitted.reserved-emergency-authority-not-held-in-team"
+    permission: "pt:permission/incident-response/request-security-incident-handling"
+    callers:
+      roles:
+        - "pt:role/incident-coordinator"
+        - "pt:role/site-reliability-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The route and criteria for reporting a suspected security incident are open (Business Support cross-domain contract, open question 1)."
+
+  - id: "pt:operation/incident-response/hand-over-incident-for-referral"
+    purpose: "Pass on an incident that crosses teams or cannot wait for consensus, so that it is referred to the Management Team."
+    kind: command
+    when_to_use: >-
+      Use it when the Incident coordinator judges that the incident crosses teams or cannot
+      wait for consensus. The team keeps handling its product incident afterwards.
+    when_not_to_use: >-
+      Never called by an AI agent. It declares no emergency and makes no binding decision;
+      the referral itself is made in Consensus decisions & escalation.
+    inputs:
+      - fact: "The handled incident"
+        from: "pt:subdomain/sre"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The incident passed on for referral"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [3, 5, 6]
+    errors:
+      - "mgmt.undecided.emergency-declaration-criteria"
+      - "pt.undecided.incident-referral-handover-not-agreed"
+      - "pt.not-permitted.incident-command-only-by-a-person"
+      - "pt.not-permitted.reserved-emergency-authority-not-held-in-team"
+    permission: "pt:permission/incident-response/hand-over-incident-for-referral"
+    callers:
+      roles:
+        - "pt:role/incident-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 and 2: the criteria are not set and no context-map row carries the incident from SRE to Consensus decisions & escalation."
+
+  - id: "pt:operation/incident-response/read-incidents"
+    purpose: "Read the product's incidents, their handling and whether service is restored."
+    kind: query
+    when_to_use: >-
+      Use it to see an incident's state while it is handled, or to start a post-incident
+      review from it.
+    when_not_to_use: >-
+      It changes nothing.
+    inputs:
+      - fact: "The incident asked about"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The handled incident"
+        to: "pt:subdomain/sre"
+        personal_data: true
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "pt.not-found.product-incident-not-found"
+    permission: "pt:permission/incident-response/read-incidents"
+    callers:
+      roles:
+        - "pt:role/incident-coordinator"
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/product-engineer"
+        - "pt:role/support-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "pt:event/incident-response/suspected-security-incident-reported"
+    direction: emits
+    fact: "The report of a suspected security incident, and the product's incident facts"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/security-operations-incident-response-to-sre-incident-handling"
+    counterpart: "bss:subdomain/security-operations-incident-response"
+    operation: "pt:operation/incident-response/request-security-incident-handling"
+
+open_questions:
+  - "No operation passes incident status to Customer support: no context-map row carries it from SRE (contract open question 3)."
+  - "No event is written for the hand-over to Consensus decisions & escalation: no context-map row or cross-domain contract carries it (contract open question 2)."
+  - "The personal-data flags (reported incidents, the incident record) have not been reviewed by Data Management & Security."

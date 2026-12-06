@@ -1,0 +1,291 @@
+# Tool design for the capability "Production AI agent oversight". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/production-ai-agent-oversight, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here halts the agent automatically (the rules are
+# not written), corrects a catalog rule, watches a model provider, sets a
+# retention period or places or lifts a legal hold.
+
+id: "pt:tools/operations/production-ai-agent-oversight"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/production-ai-agent-oversight"
+contract: "pt:catalog/contract/production-ai-agent-oversight"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product's production operations tooling."
+
+operations:
+  - id: "pt:operation/production-ai-agent-oversight/propose-agent-control-change"
+    purpose: "Draft a restriction of the product's AI agent, or its restoration to service."
+    kind: command
+    when_to_use: >-
+      Use it when the agent's action trail, a customer or a member shows the
+      agent acting wrongly, or when a restricted agent is to return to
+      service. Nothing changes until the Site reliability engineer approves.
+    when_not_to_use: >-
+      It is not the automatic halt, whose rules are not written. It corrects
+      no catalog rule; that is done in Catalog stewardship & change control.
+    inputs:
+      - fact: "The agent's actions"
+        from: "pt:subdomain/sre"
+        personal_data: true
+        required: always
+        note: "Whether an action carries personal data is open."
+      - fact: "A drafted change to the agent's controls"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The drafted change, awaiting approval"
+        to: "pt:role/site-reliability-engineer"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 7]
+    errors:
+      - "pt.undecided.agent-automatic-halt-rules"
+      - "pt.undecided.approved-standards-not-written"
+      - "pt.not-permitted.agent-rule-corrected-in-catalog-stewardship"
+    permission: "pt:permission/production-ai-agent-oversight/propose-agent-control-change"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/incident-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/site-reliability-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted restriction or restoration, before it takes effect."
+    open: true
+    open_note: "Contract open questions 1 and 2: who agrees a return to service after a halt, and which actions halt the agent automatically."
+
+  - id: "pt:operation/production-ai-agent-oversight/approve-agent-control-change"
+    purpose: "Approve a drafted restriction, restoration, trail disposal or risk report, so that it takes effect."
+    kind: command
+    when_to_use: >-
+      Use it when the Site reliability engineer has read the draft and
+      accepts it.
+    when_not_to_use: >-
+      Never called by an AI agent. For a return to service after a halt the
+      approver is not decided.
+    inputs:
+      - fact: "The draft awaiting approval"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The approval"
+        from: "pt:role/site-reliability-engineer"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The agent's state"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: [1, 4]
+    guarantees: [2, 3, 6]
+    errors:
+      - "pt.not-found.agent-control-change-not-found"
+      - "pt.undecided.agent-return-to-service-approver"
+    permission: "pt:permission/production-ai-agent-oversight/approve-agent-control-change"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/site-reliability-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted restriction, restoration, disposal or report."
+    open: true
+    open_note: "Contract open question 1: who agrees the agent's return to service after a halt."
+
+  - id: "pt:operation/production-ai-agent-oversight/decline-agent-control-change"
+    purpose: "Decline a drafted restriction, restoration, disposal or report, so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when the Site reliability engineer does not accept the draft.
+    when_not_to_use: >-
+      Never called by an AI agent. It undoes nothing already approved.
+    inputs:
+      - fact: "The draft awaiting approval"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the draft does not stand"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "pt.declined.agent-control-change-not-accepted"
+      - "pt.not-found.agent-control-change-not-found"
+    permission: "pt:permission/production-ai-agent-oversight/decline-agent-control-change"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/site-reliability-engineer"
+      moment: before_effect
+      what_is_approved: "That the draft is declined."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/production-ai-agent-oversight/dispose-agent-action-trail"
+    purpose: "Dispose of action-trail entries whose published period has passed and that no legal hold covers."
+    kind: command
+    when_to_use: >-
+      Use it in the retention cycle once a period for AI agent logs is
+      published and has passed and the check against legal holds has been
+      made. Nothing is disposed of until the Site reliability engineer
+      approves.
+    when_not_to_use: >-
+      Never on an assumed period and never while a hold applies. It sets no
+      period and places or lifts no hold.
+    inputs:
+      - fact: "The published retention period"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+        note: "No context-map row carries it to SRE; none is published."
+      - fact: "Whether a legal hold covers the trail"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+        note: "No context-map row carries it to SRE."
+    outputs:
+      - fact: "The disposal of trail entries"
+        to: "pt:subdomain/sre"
+        personal_data: true
+      - fact: "Evidence of disposal"
+        to: "bss:subdomain/records-management-retention"
+        personal_data: false
+    preconditions: [2, 3, 4]
+    guarantees: [3, 4, 5, 7]
+    errors:
+      - "pt.not-ready.agent-control-change-not-approved"
+      - "pt.not-ready.product-records-retention-period-not-passed"
+      - "pt.declined.product-records-under-legal-hold"
+      - "pt.undecided.product-records-retention-period"
+      - "bss.undecided.retention-schedule-handover-message"
+      - "bss.undecided.legal-hold-notice-handover-message"
+      - "bss.undecided.disposal-evidence-from-holder"
+    permission: "pt:permission/production-ai-agent-oversight/dispose-agent-action-trail"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/site-reliability-engineer"
+      moment: before_effect
+      what_is_approved: "That the trail entries named by period are disposed of."
+    open: true
+    open_note: "Contract open questions 4 and 5: no row carries the schedule or holds to SRE, no period is published, the evidence is not described."
+
+  - id: "pt:operation/production-ai-agent-oversight/issue-agent-risk-report"
+    purpose: "Send the team's report of its own AI agent's risk to Enterprise risk."
+    kind: command
+    when_to_use: >-
+      Use it when the team's agent carries a risk to report, for instance
+      after it was halted or restricted. The report goes only once the Site
+      reliability engineer approves it.
+    when_not_to_use: >-
+      It reports on no other team's agents. The Technical Team's watch on
+      model providers does not replace it.
+    inputs:
+      - fact: "The action trail"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: open
+        note: "What the report draws on is not recorded."
+    outputs:
+      - fact: "The report of the agent's risk"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [6]
+    errors:
+      - "pt.not-ready.agent-control-change-not-approved"
+      - "pt.undecided.agent-risk-report-content"
+    permission: "pt:permission/production-ai-agent-oversight/issue-agent-risk-report"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/site-reliability-engineer"
+      moment: before_effect
+      what_is_approved: "The report of the agent's risk, before it goes to Enterprise risk."
+    open: true
+    open_note: "Contract open question 6: content, frequency and sending role of the report."
+
+  - id: "pt:operation/production-ai-agent-oversight/read-agent-action-trail"
+    purpose: "Read the agent's action trail and its current state."
+    kind: query
+    when_to_use: >-
+      Use it to detect wrong actions, to prepare a restriction or a risk
+      report, or to answer a legal hold check on the trail.
+    when_not_to_use: >-
+      It changes nothing. Personal data in the trail is shown only to the
+      roles listed.
+    inputs:
+      - fact: "The period or action asked about"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The action trail"
+        to: "pt:subdomain/sre"
+        personal_data: true
+      - fact: "The agent's state"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "pt.not-found.agent-action-trail-not-found"
+    permission: "pt:permission/production-ai-agent-oversight/read-agent-action-trail"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/incident-coordinator"
+        - "pt:role/product-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "pt:event/production-ai-agent-oversight/ai-agent-risk-reported"
+    direction: emits
+    fact: "The report of the agent's risk"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/sre-to-enterprise-risk-risk-from-own-ai-agents"
+    counterpart: "mgmt:subdomain/enterprise-risk"
+    operation: "pt:operation/production-ai-agent-oversight/issue-agent-risk-report"
+
+open_questions:
+  - "No automatic halt operation: the rules for halting the agent with no approval are not written (contract open question 2)."
+  - "No event to or from Records management & retention: no cross-domain contract carries the schedule, holds or evidence of disposal to SRE."
+  - "The action trail may hold personal data; the flags have not been reviewed by Data Management & Security."

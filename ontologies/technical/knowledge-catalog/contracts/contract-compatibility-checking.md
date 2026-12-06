@@ -1,0 +1,106 @@
+---
+id: tech:catalog/contract/contract-compatibility-checking
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/contract-compatibility-checking
+graph_nodes: [tech:capability/contract-compatibility-checking]
+sources:
+  - tech:catalog/capability/contract-compatibility-checking
+  - tech:catalog/specification/contract-compatibility-checking
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
+  - tech:catalog/contract/specification-contract-methods-to-api-documentation-contract-tooling-capability-cross-domain-contracts
+  - tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
+  - pt:catalog/contract/contract-definition
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - guidelines/product-ontology/05-contracts-and-tools.md
+---
+
+# Contract compatibility checking: capability contract
+
+Promises CI/CD practices & pipeline tooling a release of the contract compatibility check that says what it compares and which kinds of change it reports as incompatible, and promises every Product Team that runs the check on its own contracts findings that report the incompatible changes the release can detect, the same each time on the same two versions, with nothing in the team's contracts changed and the Technical Team running nothing in the team's pipeline and approving or blocking nothing. Written for `pt:journey/catalog-first-behavior-change`, stage 5. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The approved contract method | How capability and cross-domain contracts are written, which the check reads | Specification & contract methods (row "capability & cross-domain contracts"; cross-domain contract) | no | for a release. Open: which kinds of change it makes incompatible (entry, open question 2) |
+| A tools-development sandbox | An isolated, non-production sandbox to develop and test the check | Tools-development sandboxes (`tech:catalog/policy/tools-development-sandboxes-are-non-production`) | no | for a release |
+| The earlier version of the contract | The version the change is compared with | The Product Team running the check (Contracts & MCP tool catalog; Contract and tool curator); it stays with the team | no | when a team runs it. Open: which earlier version (entry, open question 6) |
+| The changed version of the contract | The contract as changed for the roadmap item | The Product Team running the check (Contracts & MCP tool catalog; Contract and tool curator, from `pt:capability/contract-definition`); it stays with the team | no | when a team runs it |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| A release of the contract compatibility check | The check, with what it compares and which kinds of change it reports as incompatible | CI/CD practices & pipeline tooling, same domain (graph: "running of the checks in pipelines"; Pipeline tooling engineer contributes). To Product Teams: *Proposed* on the row "pipeline tooling, CI checks" (entry, open question 1) | no |
+| Contract compatibility findings | For two versions of a contract, each incompatible change the release detects, or that none was found | The Product Team running it (Contract and tool curator, Product engineer); it stays with the team | no |
+
+## Preconditions
+
+1. For a release: the check has been developed and tested in a tools-development sandbox (scenario "The compatibility check is released only after it is tested in a tools-development sandbox"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`).
+2. For a release: the check reads contracts in the approved form of the contract method, not a draft (scenarios "The compatibility check is released only after it is tested in a tools-development sandbox" and "The check is not built on a contract method that is not approved"; cross-domain contract on the row "capability & cross-domain contracts", permitted interactions).
+3. For a team's run: the team has taken a release into its own pipeline (scenario "A Product Team checks a changed contract in its own pipeline"). Open: by which row (entry, open question 1).
+4. For a team's run: the earlier and the changed version of the contract are both given (same scenario; graph mode reason, "Comparing two versions of a contract").
+
+## Guarantees
+
+1. A release says what it compares and which kinds of change it reports as incompatible, and is available to CI/CD practices & pipeline tooling to integrate into the pipeline tooling (scenario "The compatibility check is released only after it is tested in a tools-development sandbox"; `tech:journey/contract-compatibility-check-lifecycle`, stage 3).
+2. When a team runs the check, the team has findings for the two versions, reporting each incompatible change the release can detect; the findings stay with the team (scenario "A Product Team checks a changed contract in its own pipeline"; guide 5, "Backend contracts", *Established*: "detect incompatible changes").
+3. The check changes nothing in the team's contracts, API documentation or permissions, approves or blocks nothing, and leaves the team accountable for its contracts and for what it does with a finding; the Technical Team runs no pipeline and nothing in production (scenario "The check changes nothing and decides nothing for the team"; `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`; Technical domain map, scope decisions).
+4. The same release gives the same findings on the same two versions (scenario "The same two versions give the same findings"). Rests on the graph's candidate mode.
+
+Not promised, because nothing recorded supports it: that a team's pipeline stops on an incompatible change, or what the finding means for the team's release decision (entry, open question 3); which kinds of change are incompatible (entry, open question 2); how a deliberate breaking change is versioned or announced (entry, open question 4); that findings come back to the Technical Team (entry, open question 5).
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| The check is asked for, or relied on, before a release has been made available | `tech.not-ready.compatibility-check-not-released` (new) | Nothing changes | Waits for, or asks the API contract steward for, a release |
+| A release is to be made and no tools-development sandbox is ready to test it | `tech.not-ready.api-tooling-sandbox-not-available` (existing) | Nothing is released or tested elsewhere | Asks the Sandbox steward for a sandbox |
+| The check is to be built or revised on a contract method the coach has not approved | `tech.not-ready.specification-method-not-approved` (existing) | Nothing is released on the drafted method | Works from the approved method; waits for the revision |
+| A team runs the check and one of the two versions of the contract is not given | `tech.not-found.contract-version-not-given` (new) | No findings are produced | States which earlier and which changed version are meant |
+| It is to be settled which kinds of change the check reports as incompatible, and the contract method does not say | `tech.undecided.incompatible-change-rules-not-defined` (new) | Nothing is reported as incompatible on an assumed rule | Stops and raises the open question (entry, open question 2) |
+| An incompatible change is reported and it is to be decided whether the pipeline stops or how it bears on the release decision | `tech.undecided.compatibility-failure-effect-not-defined` (new) | The finding is given to the team; nothing is stopped or blocked on an unratified rule | Stops and raises the open question (entry, open question 3) |
+| A change is reported as a deliberate breaking change and is to be versioned or announced | `tech.undecided.breaking-change-versioning-not-defined` (new) | Nothing is versioned or announced on an assumed scheme | Stops and raises the open question (entry, open question 4) |
+| The check is to reach a Product Team by a route no context-map row is agreed to carry | `tech.undecided.api-contract-tooling-route-to-teams` (existing) | It stays available to CI/CD practices & pipeline tooling; nothing crosses on an assumed row | Stops and raises the open question (entry, open question 1) |
+| The Technical Team is asked to run a team's check or pipeline, change a team's contract, approve or block a team's change or release, or require a team to adopt the check | `tech.declined.outside-api-contract-tooling` (existing) | Nothing of it is done (guarantee 3) | The team runs its own pipeline and decides its own contracts and release |
+
+## Rules enforced
+
+- `tech:catalog/policy/tools-development-sandboxes-are-non-production`: precondition 1, guarantee 3 and `tech.not-ready.api-tooling-sandbox-not-available`.
+- `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`: guarantee 3 and `tech.declined.outside-api-contract-tooling`.
+- Guide 5, "Backend contracts" (*Established*), "detect incompatible changes": guarantee 2. No catalog entry restates it.
+
+## Related capabilities
+
+Edges within `pt:journey/catalog-first-behavior-change` only. Report only; proposed.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/contract-definition` | precedes | `tech:capability/contract-compatibility-checking` | The changed version of the contract comes from contract definition; in `pt:journey/contract-and-tool-release-cycle` the change (stage 1) comes before the check (stage 2). Not `requires`: a team may run the check on any two versions it holds |
+| `tech:capability/contract-compatibility-checking` | parallel_with | `pt:capability/api-documentation` | Both in stage 5; their order differs between journeys (check before documentation in `pt:journey/contract-and-tool-release-cycle`, alongside the documentation checks in `pt:journey/pre-release-ontology-check`) |
+| `tech:capability/contract-compatibility-checking` | precedes | `pt:capability/mcp-catalog-generation` | Journey order (stage 5, then stage 6). Not `requires`: no recorded rule makes the catalog regeneration wait for a clean check (entry, open question 3) |
+
+## Links
+
+- Capability entry: [`../capabilities/contract-compatibility-checking.md`](../capabilities/contract-compatibility-checking.md)
+- Specification: [`../specifications/contract-compatibility-checking.feature`](../specifications/contract-compatibility-checking.feature)
+- Rules: [`tools-development-sandboxes-are-non-production`](../policies/tools-development-sandboxes-are-non-production.md); [`product-teams-stay-accountable-for-their-ontologies`](../policies/product-teams-stay-accountable-for-their-ontologies.md); guide 5 (`guidelines/product-ontology/05-contracts-and-tools.md`)
+- Decisions: Technical domain map, purpose; Delivery Practices & Tooling; scope decisions "DevOps, CI/CD & reliability" and "Production operations"; Decisions from review, "Who approves technical standards?"
+- Cross-domain contracts it relies on: [`specification-contract-methods-to-api-documentation-contract-tooling-capability-cross-domain-contracts`](specification-contract-methods-to-api-documentation-contract-tooling-capability-cross-domain-contracts.md) (the method, in); [`ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`](ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks.md) (*Proposed* route to teams; it does not list the check yet). Product Team side: [`contract-definition`](../../../product-team/knowledge-catalog/contracts/contract-definition.md).
+
+## Open questions
+
+1. The route to Product Teams (entry, open question 1).
+2. What is compared and which kinds of change are incompatible (entry, open question 2).
+3. What follows an incompatible change (entry, open question 3), the same question as `pt.undecided.incompatible-contract-change` on the Product Team side.
+4. Versioning and announcing a deliberate breaking change (entry, open question 4).
+5. Missed or false findings coming back (entry, open question 5); which earlier version is compared (entry, open question 6); who approves a release (entry, open question 7).
+6. Guarantee 4 rests on the graph's candidate mode.

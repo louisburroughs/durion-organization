@@ -1,0 +1,198 @@
+# Tool design for the capability "Practitioner research safeguards". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/practitioner-research-safeguards, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: bss:journey/privacy-requirements-lifecycle, stage 5, and the capability contract only.
+# Kept visible: an AI agent may compare and draft only in a session a person is driving; a safeguard
+# stands only once the Practitioner research methodologist has set it. No operation sets a privacy
+# requirement or a retention period, chooses a jurisdiction, obtains consent, holds or disposes of
+# research records, or approves or stops a team's research. No operation touches personal data.
+
+id: "tech:tools/operations/practitioner-research-safeguards"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/practitioner-research-safeguards"
+contract: "tech:catalog/contract/practitioner-research-safeguards"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+
+operations:
+  - id: "tech:operation/practitioner-research-safeguards/check-safeguards-against-requirements"
+    purpose: "Compare the current safeguards with the published privacy requirements and retention rules, and show where they differ."
+    kind: query
+    when_to_use: >-
+      Use it when privacy requirements are published or changed, or a retention rule changes, to see
+      what the safeguards need. An AI agent may prepare the comparison in a session the Practitioner
+      research methodologist is driving.
+    when_not_to_use: >-
+      It changes nothing and sets no safeguard. It does not interpret law or choose a US state or
+      Canadian province that is not recorded.
+    inputs:
+      - fact: "The published privacy requirements"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: always
+        note: "Published for every team; no context-map row carries them to the Technical Team (contract open question 4)."
+      - fact: "The retention schedule and legal holds"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: conditional
+        note: "For the retention safeguard; no period is set for research records (contract open question 3)."
+      - fact: "The practitioner research safeguards"
+        from: "tech:subdomain/practitioner-research-methods"
+        personal_data: false
+        required: conditional
+        note: "None may be set yet."
+    outputs:
+      - fact: "A comparison with the published rules"
+        to: "tech:role/practitioner-research-methodologist"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [4]
+    errors:
+      - "bss.not-found.no-privacy-requirement-published"
+      - "bss.not-found.no-retention-period-published"
+      - "bss.undecided.privacy-jurisdictions-in-scope"
+      - "tech.undecided.privacy-rule-change-route-not-agreed"
+    permission: "tech:permission/practitioner-research-safeguards/check-safeguards-against-requirements"
+    callers:
+      roles:
+        - "tech:role/practitioner-research-methodologist"
+        - "tech:role/agent-methods-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How a changed rule reaches Practitioner research methods, and the retention period, are open (contract open questions 3 and 4)."
+
+  - id: "tech:operation/practitioner-research-safeguards/propose-research-safeguards"
+    purpose: "Draft new or revised safeguards for practitioner interviews and observation, stating the published requirements and retention rules each follows."
+    kind: command
+    when_to_use: >-
+      Use it after a comparison shows the safeguards need to change, or when a new interview or
+      observation method is designed. An AI agent may draft in a session the Practitioner research
+      methodologist or the Agent methods engineer is driving.
+    when_not_to_use: >-
+      A draft is not a safeguard and is offered to no team. Do not use it to state a retention period,
+      a privacy requirement or how consent is recorded: those are not this capability's or not decided.
+    inputs:
+      - fact: "A comparison with the published rules"
+        from: "tech:role/practitioner-research-methodologist"
+        personal_data: false
+        required: conditional
+      - fact: "The agent side of the safeguards"
+        from: "tech:role/agent-methods-engineer"
+        personal_data: false
+        required: conditional
+        note: "When agents take part in interviews and observation."
+    outputs:
+      - fact: "A drafted revision"
+        to: "tech:role/practitioner-research-methodologist"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 4]
+    errors:
+      - "bss.not-found.no-privacy-requirement-published"
+      - "bss.undecided.privacy-jurisdictions-in-scope"
+      - "tech.undecided.consent-recording-not-defined"
+      - "tech.declined.outside-practitioner-research-safeguards"
+    permission: "tech:permission/practitioner-research-safeguards/propose-research-safeguards"
+    callers:
+      roles:
+        - "tech:role/practitioner-research-methodologist"
+        - "tech:role/agent-methods-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How consent is obtained and recorded, and which jurisdictions apply, are open (contract open questions 1 and 2)."
+
+  - id: "tech:operation/practitioner-research-safeguards/publish-research-safeguards"
+    purpose: "Set the drafted safeguards as the practitioner research safeguards and offer them to Product Teams with the practitioner research methods."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Practitioner research methodologist role sets a drafted
+      revision. The safeguards then come with the methods Product Teams take up.
+    when_not_to_use: >-
+      Never set a draft no person has reviewed, and never on an AI agent's own initiative. It approves
+      or stops no team's research, and sends no notice of the change: how teams are told is not decided.
+    inputs:
+      - fact: "A drafted revision"
+        from: "tech:subdomain/practitioner-research-methods"
+        personal_data: false
+        required: always
+      - fact: "The methodologist's setting"
+        from: "tech:role/practitioner-research-methodologist"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The practitioner research safeguards"
+        to: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5, 6]
+    errors:
+      - "tech.not-ready.research-safeguards-not-set"
+      - "tech.undecided.safeguard-change-notice-not-defined"
+      - "tech.declined.outside-practitioner-research-safeguards"
+    permission: "tech:permission/practitioner-research-safeguards/publish-research-safeguards"
+    callers:
+      roles:
+        - "tech:role/practitioner-research-methodologist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Telling teams that a safeguard changed has no capability (contract open question 5)."
+
+  - id: "tech:operation/practitioner-research-safeguards/read-research-safeguards"
+    purpose: "Read the practitioner research safeguards that have been set, with the published requirements and retention rules each follows."
+    kind: query
+    when_to_use: >-
+      Use it before planning or running practitioner interviews or observation, or when building
+      agents that take part in them.
+    when_not_to_use: >-
+      It changes nothing. A draft is never shown as a safeguard, and nothing here replaces a
+      published privacy requirement or retention rule.
+    inputs:
+      - fact: "The practitioner research safeguards"
+        from: "tech:subdomain/practitioner-research-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The practitioner research safeguards"
+        to: "pt:role/practitioner-researcher"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [1, 2, 6]
+    errors:
+      - "tech.not-found.research-safeguards-not-found"
+    permission: "tech:permission/practitioner-research-safeguards/read-research-safeguards"
+    callers:
+      roles:
+        - "pt:role/practitioner-researcher"
+        - "tech:role/practitioner-research-methodologist"
+        - "tech:role/agent-methods-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "tech:event/practitioner-research-safeguards/research-safeguards-set"
+    direction: emits
+    fact: "The practitioner research safeguards"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/practitioner-research-methods-to-knowledge-acquisition-practitioner-research-practitioner-research-methods"
+    counterpart: "pt:subdomain/knowledge-acquisition-practitioner-research"
+    operation: "tech:operation/practitioner-research-safeguards/publish-research-safeguards"
+
+open_questions:
+  - "No operation takes in a changed privacy or retention rule from Business Support: no context-map row carries it to the Technical Team (contract open question 4)."
+  - "No operation tells teams that a safeguard changed: no capability covers it and no record says which teams use which method (contract open question 5)."
+  - "No operation records consent, holds research records or disposes of them: the Product Team does, and how consent is recorded is not decided (contract open question 1)."
+  - "Other journeys use this capability; those uses are outside this design."

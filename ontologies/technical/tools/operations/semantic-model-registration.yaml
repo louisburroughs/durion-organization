@@ -1,0 +1,193 @@
+# Tool design for the capability "Semantic model registration". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/semantic-model-registration, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: bss:journey/business-data-asset-onboarding, stage 4, and the capability contract only.
+# Kept visible: the mode is deterministic, so no approval block is written. The offer from the
+# building team is an input fact, never a request to approve. No operation changes a registered
+# model, a team's ontology, the data catalog or the recommendation and adoption register.
+
+id: "tech:tools/operations/semantic-model-registration"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/semantic-model-registration"
+contract: "tech:catalog/contract/semantic-model-registration"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a shared semantic model registry Durion builds."
+
+operations:
+  - id: "tech:operation/semantic-model-registration/record-model-registration"
+    purpose: "Enter an offered model in the shared semantic model registry with the team that built it as its governing team, and its scope of meaning."
+    kind: command
+    when_to_use: >-
+      Use it when a team that built a model has offered it for reuse with the Domain modeler's approval,
+      for example when a business data asset declared with a model reaches stage 4 of being brought
+      under governance. The entry is recorded by rule, with no person's approval.
+    when_not_to_use: >-
+      Never for a model put forward by a team that did not build it, and never on an assumed
+      registrability, version or status. It changes no model and no ontology, makes no data catalog
+      entry and enters nothing in the recommendation and adoption register.
+    inputs:
+      - fact: "A model offered for registration"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+        note: "An input fact from Shared model registration (Product Team), not a request to approve."
+      - fact: "The Domain modeler's approval of the offer"
+        from: "pt:role/domain-modeler"
+        personal_data: false
+        required: always
+      - fact: "The model's version"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: open
+        note: "No versioning convention exists (contract open question 4)."
+      - fact: "The registration criteria"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Not defined (contract open question 2)."
+      - fact: "The modeling method"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The registry entry"
+        to: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 5, 6]
+    errors:
+      - "tech.not-ready.model-offer-incomplete"
+      - "tech.not-permitted.model-offered-by-non-building-team"
+      - "tech.undecided.model-registration-criteria-not-defined"
+      - "tech.undecided.registered-model-versioning-not-defined"
+      - "tech.undecided.registration-without-a-model-offer"
+      - "tech.declined.outside-semantic-model-registration"
+    permission: "tech:permission/semantic-model-registration/record-model-registration"
+    callers:
+      roles:
+        - "tech:role/semantic-registry-curator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Registration criteria, the versioning convention and what stage 4 registers for an asset with no model offered are open (contract open questions 1, 2 and 4)."
+
+  - id: "tech:operation/semantic-model-registration/record-building-team-referral"
+    purpose: "Record that a model put forward by a team that did not build it was not registered under that team, and which team to ask."
+    kind: command
+    when_to_use: >-
+      Use it when a model is put forward for the registry by a team other than the one that built it.
+    when_not_to_use: >-
+      It registers nothing, names no governing team on the asking team's say-so, and never offers the
+      model on the building team's behalf.
+    inputs:
+      - fact: "A model offered for registration"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A referral to the building team"
+        to: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "tech.not-permitted.model-offered-by-non-building-team"
+      - "tech.undecided.registration-without-a-model-offer"
+    permission: "tech:permission/semantic-model-registration/record-building-team-referral"
+    callers:
+      roles:
+        - "tech:role/semantic-registry-curator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Offers from teams that are not Product Teams have no context-map row (contract open question 5)."
+
+  - id: "tech:operation/semantic-model-registration/request-entry-check"
+    purpose: "Hand an entry whose description is unclear to the Semantic registry curator for a check (the secondary mode)."
+    kind: command
+    when_to_use: >-
+      Use it when a recorded rule says an entry's description is unclear and a person must check it.
+    when_not_to_use: >-
+      Do not use it while no rule says what is unclear: stop and raise the question. The check changes
+      no model and moves no governance.
+    inputs:
+      - fact: "The registry entry"
+        from: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The registry entry"
+        to: "tech:role/semantic-registry-curator"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "tech.undecided.unclear-registry-entry-check-not-defined"
+      - "tech.not-found.registered-model-not-found"
+    permission: "tech:permission/semantic-model-registration/request-entry-check"
+    callers:
+      roles:
+        - "tech:role/semantic-registry-curator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "When a person checks an unclear entry is not recorded (contract open question 3)."
+
+  - id: "tech:operation/semantic-model-registration/read-registry-entry"
+    purpose: "Read a registry entry: the model, its governing team and its scope of meaning."
+    kind: query
+    when_to_use: >-
+      Use it to see what the registry records for a model, for example before aligning the registry
+      with the data catalog or before referring a team to a model's governing team.
+    when_not_to_use: >-
+      It changes nothing. It does not say whether a model fits another product: that is Model reuse
+      compatibility assessment.
+    inputs:
+      - fact: "The registry entry"
+        from: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The registry entry"
+        to: "tech:role/semantic-registry-curator"
+        personal_data: false
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "tech.not-found.registered-model-not-found"
+      - "tech.undecided.registered-model-status-not-defined"
+    permission: "tech:permission/semantic-model-registration/read-registry-entry"
+    callers:
+      roles:
+        - "tech:role/semantic-registry-curator"
+        - "tech:role/ontology-methodologist"
+        - "pt:role/domain-modeler"
+        - "bss:role/data-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "tech:event/semantic-model-registration/model-registered"
+    direction: emits
+    fact: "That a model is in the registry with its governing team and scope of meaning"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry"
+    counterpart: "pt:subdomain/domain-modeling-context-mapping"
+    operation: "tech:operation/semantic-model-registration/record-model-registration"
+
+open_questions:
+  - "What stage 4 registers for a business data asset declared with no model offered (contract open question 1)."
+  - "Registration criteria, the versioning convention and entry statuses are not defined (contract open questions 2 and 4)."
+  - "The Data steward's read of registry entries has a context-map row (data catalog, stewardship) but no cross-domain contract."
+  - "Other journeys use this capability (status updates, new versions, re-homing); those uses are outside this design."

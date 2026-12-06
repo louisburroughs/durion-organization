@@ -33,6 +33,16 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/security-risk-architect
+- id: bss:access/access-policy-input
+  label: Contribute to the access-control policy
+  description: Draft changes to the access-control policy from what granting and reviewing access shows, and read the published policies.
+  described: true
+  permissions:
+  - bss:permission/security-policy-and-standards/propose-security-policy
+  - bss:permission/security-policy-and-standards/read-security-policy
+  basis: contributes
+  roles:
+  - bss:role/access-administrator
 - id: bss:access/access-removal-on-a-team-move
   label: Removing access on a move between teams
   description: Work out which access an employee who moves to another team should no longer hold under the access policy, remove it, and see what was removed.
@@ -98,6 +108,50 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/analytics-methods-steward
+- id: bss:access/analytics-training-content-contributor
+  label: Analytics training content contributor
+  description: Put forward the method and reporting-standard content of analytics training for the trainer's approval.
+  described: true
+  permissions:
+  - bss:permission/analytics-training-delivery/propose-training-release
+  - bss:permission/analytics-training-delivery/read-approved-training
+  basis: contributes
+  roles:
+  - bss:role/analytics-methods-steward
+- id: bss:access/analytics-training-taker
+  label: Analytics training taker
+  description: Take approved analytics training for a team's own analysis, market intelligence or performance measures.
+  described: true
+  permissions:
+  - bss:permission/analytics-training-delivery/read-approved-training
+  basis: cross-team-caller
+  roles:
+  - pt:role/business-analyst
+  - mgmt:role/portfolio-steward
+- id: bss:access/anonymised-pattern-distillation
+  label: Distil and share anonymised coaching patterns
+  description: Turn recurring coaching themes into patterns that identify nobody, and share them between the two kinds of coaching.
+  described: true
+  permissions:
+  - bss:permission/anonymised-pattern-sharing/propose-pattern-wording
+  - bss:permission/anonymised-pattern-sharing/record-anonymised-pattern
+  - bss:permission/anonymised-pattern-sharing/hand-over-anonymised-pattern
+  - bss:permission/anonymised-pattern-sharing/list-anonymised-patterns
+  basis: owned_by
+  roles:
+  - bss:role/self-management-coach
+- id: bss:access/anonymised-pattern-exchange
+  label: Exchange anonymised patterns from conflict coaching
+  description: Contribute patterns from conflict coaching and read those shared by self-management coaching, without case content.
+  described: true
+  permissions:
+  - bss:permission/anonymised-pattern-sharing/propose-pattern-wording
+  - bss:permission/anonymised-pattern-sharing/record-anonymised-pattern
+  - bss:permission/anonymised-pattern-sharing/hand-over-anonymised-pattern
+  - bss:permission/anonymised-pattern-sharing/list-anonymised-patterns
+  basis: contributes
+  roles:
+  - bss:role/mediator
 - id: bss:access/applicant-records-for-retention-and-privacy
   label: Find applicant records for retention, holds and privacy requests
   description: Finds which applicant records Candidate screening support holds so that the retention schedule, a legal hold or a candidate's privacy request can be carried out; the records manager can also see a record produced under a hold.
@@ -192,6 +246,17 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/procurement-guidance-curator
+- id: bss:access/business-data-ownership-stewardship
+  label: Assign and look up business data ownership
+  description: Suggest, record and look up who owns and stewards each business data asset, including when helping a Product Team establish whose lost customer data is.
+  described: true
+  permissions:
+  - bss:permission/business-data-ownership-assignment/propose-ownership
+  - bss:permission/business-data-ownership-assignment/record-ownership
+  - bss:permission/business-data-ownership-assignment/read-ownership
+  basis: owned_by
+  roles:
+  - bss:role/data-steward
 - id: bss:access/candidate-intake-and-records
   label: Receive applications and keep the applicant record
   description: Receives and files applications and partner shortlists for a team's open role, keeps the record of screening steps and outcomes, and can look up what is held.
@@ -261,6 +326,49 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/self-management-coach
+- id: bss:access/complaint-route-signposting
+  label: Telling people the complaint route in coaching
+  description: Look up the published complaint routes and find the one that applies when a conduct or wage concern comes up in coaching or conflict coaching, without recording or passing anything on.
+  described: true
+  permissions:
+  - bss:permission/complaint-route-signposting/read-complaint-routes
+  - bss:permission/complaint-route-signposting/check-complaint-route
+  basis: owned_by
+  roles:
+  - bss:role/self-management-coach
+  - bss:role/mediator
+- id: bss:access/compliant-alternatives-reading
+  label: Reading the compliant alternatives given to my team
+  description: A team member who asked sees the compliant alternatives designed with the team.
+  described: true
+  permissions:
+  - bss:permission/compliant-path-design/read-compliant-alternatives
+  basis: cross-team-caller
+  roles:
+  - pt:role/product-marketer
+  - pt:role/business-analyst
+- id: bss:access/compliant-path-contract-terms
+  label: Adding contract terms to a compliant path
+  description: Contribute the contract terms a compliant path needs and see the alternatives given.
+  described: true
+  permissions:
+  - bss:permission/compliant-path-design/propose-compliant-alternatives
+  - bss:permission/compliant-path-design/read-compliant-alternatives
+  basis: contributes
+  roles:
+  - bss:role/contract-counsel
+- id: bss:access/compliant-path-designing
+  label: Designing compliant alternatives with a team
+  description: Work with the outside legal service and a team whose preferred path is blocked, and give the team compliant alternatives it can choose from.
+  described: true
+  permissions:
+  - bss:permission/compliant-path-design/hand-over-path-question
+  - bss:permission/compliant-path-design/record-path-advice
+  - bss:permission/compliant-path-design/propose-compliant-alternatives
+  - bss:permission/compliant-path-design/read-compliant-alternatives
+  basis: owned_by
+  roles:
+  - bss:role/regulatory-advisor
 - id: bss:access/confirm-conflict-coaching-for-process-history
   label: Confirm conflict coaching for the process history
   description: Confirm, on an escalation, whether conflict coaching took place on the issue, and nothing of its content.
@@ -552,6 +660,59 @@ access_capabilities:
   - bss:role/vendor-security-liaison
   - bss:role/privacy-officer
   - bss:role/records-manager
+- id: bss:access/data-loss-privacy-view
+  label: See a data loss for the privacy check
+  description: Read what was established for a customer data loss so as to check whether it triggers a notification duty.
+  described: true
+  permissions:
+  - bss:permission/data-loss-recovery-support/read-loss-record
+  basis: contributes
+  roles:
+  - bss:role/privacy-officer
+- id: bss:access/data-loss-recovery-help
+  label: Help a team recover from a non-breach data loss
+  description: Work with a Product Team to establish what customer data was lost, who owns it and the state to restore, pass the case on if a security cause is found, and draft the team's account of actions taken.
+  described: true
+  permissions:
+  - bss:permission/data-loss-recovery-support/record-loss-establishment
+  - bss:permission/data-loss-recovery-support/hand-over-security-cause
+  - bss:permission/data-loss-recovery-support/propose-actions-account
+  - bss:permission/data-loss-recovery-support/read-loss-record
+  basis: owned_by
+  roles:
+  - bss:role/data-steward
+- id: bss:access/data-loss-security-cause-handover
+  label: Move a data loss with a security cause to incident response
+  description: Pass a customer data loss to security incident response once a security incident is confirmed behind it.
+  described: true
+  permissions:
+  - bss:permission/data-loss-recovery-support/hand-over-security-cause
+  basis: contributes
+  roles:
+  - bss:role/security-incident-responder
+- id: bss:access/data-loss-team-view
+  label: See the help given on our data loss
+  description: The Product Team's site reliability engineer reads what was established for its own customer data loss.
+  described: true
+  permissions:
+  - bss:permission/data-loss-recovery-support/read-loss-record
+  basis: cross-team-caller
+  roles:
+  - pt:role/site-reliability-engineer
+- id: bss:access/data-quality-stewardship
+  label: Steward business data quality
+  description: Draft and approve quality expectations, check data against them, assess reported problems, put them to the data's owners and record the follow-up.
+  described: true
+  permissions:
+  - bss:permission/data-quality-management/propose-quality-expectation
+  - bss:permission/data-quality-management/approve-quality-expectation
+  - bss:permission/data-quality-management/check-data-quality
+  - bss:permission/data-quality-management/propose-quality-assessment
+  - bss:permission/data-quality-management/approve-quality-assessment
+  - bss:permission/data-quality-management/record-quality-follow-up
+  basis: owned_by
+  roles:
+  - bss:role/data-steward
 - id: bss:access/data-use-guidance-stewardship
   label: Keep the analytics data-use guidance
   description: Draft, approve and read the guidance teams follow when using business data in their own analysis.
@@ -863,6 +1024,58 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/records-manager
+- id: bss:access/improvement-walk-follow-up-view
+  label: Following up kaizen and gemba walks with coaching
+  description: See which walks were held and which teams took part, to offer follow-up coaching to a team that asks for it.
+  described: true
+  permissions:
+  - bss:permission/kaizen-and-gemba-walk-organization/list-walks
+  basis: contributes
+  roles:
+  - bss:role/self-management-coach
+- id: bss:access/improvement-walk-hosting
+  label: Hosting kaizen and gemba walks
+  description: Plan walks from the improvements teams offer, invite the teams, record that a walk was held, and see all walks.
+  described: true
+  permissions:
+  - bss:permission/kaizen-and-gemba-walk-organization/propose-walk-plan
+  - bss:permission/kaizen-and-gemba-walk-organization/issue-walk-invitation
+  - bss:permission/kaizen-and-gemba-walk-organization/record-walk-held
+  - bss:permission/kaizen-and-gemba-walk-organization/list-walks
+  basis: owned_by
+  roles:
+  - bss:role/improvement-walk-host
+- id: bss:access/improvement-walk-participation-view
+  label: Taking part in kaizen and gemba walks
+  description: See the walks planned and held, to offer the team's own improvements and take part as a peer team.
+  described: true
+  permissions:
+  - bss:permission/kaizen-and-gemba-walk-organization/list-walks
+  basis: cross-team-caller
+  roles:
+  - bss:role/bss-work-coordinator
+  - mgmt:role/management-work-coordinator
+- id: bss:access/incident-personal-data-scoping
+  label: Scope the personal data in a security incident
+  description: Look up which kinds of personal data a security incident touches, whose they are and under which jurisdictions, before notification duties are assessed.
+  described: true
+  permissions:
+  - bss:permission/personal-data-inventory/check-personal-data-involved
+  basis: contributes
+  roles:
+  - bss:role/security-incident-responder
+- id: bss:access/individual-coaching
+  label: Coach colleagues individually on self-management
+  description: Record a colleague's request for coaching, prepare sessions and practice material, record that coaching was given and follow its status, keeping everything said behind the confidentiality wall.
+  described: true
+  permissions:
+  - bss:permission/individual-management-coaching/record-coaching-request
+  - bss:permission/individual-management-coaching/propose-session-plan
+  - bss:permission/individual-management-coaching/record-coaching-given
+  - bss:permission/individual-management-coaching/read-coaching-status
+  basis: owned_by
+  roles:
+  - bss:role/self-management-coach
 - id: bss:access/ip-assignment-clause-contribution
   label: Contributing IP clauses to an assignment
   description: Help check a drafted assignment against the IP clauses of the contracts concerned, and read the prepared assignment.
@@ -885,6 +1098,85 @@ access_capabilities:
   - bss:permission/ip-assignment-preparation/read-prepared-ip-assignment
   basis: owned_by
   roles:
+  - bss:role/ip-recorder
+- id: bss:access/ip-record-reference-for-contracts
+  label: Looking up IP assets for contract work
+  description: Check an asset's origin against contract IP clauses and read its entry, while drafting or advising on contracts that decide who owns what.
+  described: true
+  permissions:
+  - bss:permission/ip-recording/check-ip-asset-origin
+  - bss:permission/ip-recording/read-ip-record-entry
+  basis: contributes
+  roles:
+  - bss:role/contract-counsel
+- id: bss:access/ip-recording-work
+  label: Recording Durion's IP assets
+  description: Record new IP assets with their origin, check which of the origin is third-party, read entries and review what was recorded.
+  described: true
+  permissions:
+  - bss:permission/ip-recording/record-ip-asset
+  - bss:permission/ip-recording/check-ip-asset-origin
+  - bss:permission/ip-recording/read-ip-record-entry
+  - bss:permission/ip-recording/list-ip-record-entries-for-review
+  basis: owned_by
+  roles:
+  - bss:role/ip-recorder
+- id: bss:access/ip-registration-review
+  label: Reviewing IP registrations put forward for approval
+  description: See the registration applications put forward for the Management Team's approval and what became of them.
+  described: true
+  permissions:
+  - bss:permission/ip-registration-preparation/read-prepared-ip-registration-application
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/portfolio-steward
+- id: bss:access/ip-registration-work
+  label: Preparing and filing IP registrations
+  description: Instruct the outside legal service, record and approve the prepared application, file it once the Management Team has approved it, and record the offices' outcome.
+  described: true
+  permissions:
+  - bss:permission/ip-registration-preparation/hand-over-ip-registration-instruction
+  - bss:permission/ip-registration-preparation/record-prepared-ip-registration-application
+  - bss:permission/ip-registration-preparation/approve-prepared-ip-registration-application
+  - bss:permission/ip-registration-preparation/hand-over-ip-registration-filing
+  - bss:permission/ip-registration-preparation/record-ip-registration-outcome
+  - bss:permission/ip-registration-preparation/read-prepared-ip-registration-application
+  basis: owned_by
+  roles:
+  - bss:role/ip-recorder
+- id: bss:access/legal-awareness-training-approval
+  label: Approve legal awareness training
+  description: Decide which legal awareness training and notices of a change in the law teams are given, and record their delivery.
+  described: true
+  permissions:
+  - bss:permission/legal-awareness-training/approve-training-release
+  - bss:permission/legal-awareness-training/record-service-training-content
+  - bss:permission/legal-awareness-training/record-training-delivered
+  basis: owned_by
+  roles:
+  - bss:role/regulatory-advisor
+- id: bss:access/legal-awareness-training-format
+  label: Shape legal awareness training format
+  description: Bring the people-practice training format into legal awareness training drafts and see the approved training.
+  described: true
+  permissions:
+  - bss:permission/legal-awareness-training/propose-training-release
+  - bss:permission/legal-awareness-training/read-approved-training
+  basis: contributes
+  roles:
+  - bss:role/people-practice-trainer
+- id: bss:access/legal-awareness-training-preparation
+  label: Prepare legal awareness training
+  description: Ask the outside legal expert service for content and draft training releases and notices for approval.
+  described: true
+  permissions:
+  - bss:permission/legal-awareness-training/hand-over-training-content
+  - bss:permission/legal-awareness-training/propose-training-release
+  - bss:permission/legal-awareness-training/read-approved-training
+  basis: contributes
+  roles:
+  - bss:role/regulatory-advisor
+  - bss:role/contract-counsel
   - bss:role/ip-recorder
 - id: bss:access/legal-constraint-explaining
   label: Explaining legal constraints to a team
@@ -931,6 +1223,32 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/records-manager
+- id: bss:access/legal-hold-requesting
+  label: Requesting and releasing the Legal domain's legal holds
+  description: Decide when a matter the Legal domain advises on needs records preserved, approve the request to Records management & retention, and ask for the hold to be lifted when the matter ends.
+  described: true
+  permissions:
+  - bss:permission/legal-hold-requests/hand-over-hold-scope-question
+  - bss:permission/legal-hold-requests/record-hold-scope-advice
+  - bss:permission/legal-hold-requests/propose-hold-request
+  - bss:permission/legal-hold-requests/approve-hold-request
+  - bss:permission/legal-hold-requests/request-hold-lifting
+  - bss:permission/legal-hold-requests/list-hold-requests
+  basis: owned_by
+  roles:
+  - bss:role/legal-hold-requester
+- id: bss:access/legal-hold-scoping-support
+  label: Helping to scope a Legal domain hold
+  description: Put a contract or regulatory matter's hold question to the outside service, record its view and see the Legal domain's requests, without approving or sending any request.
+  described: true
+  permissions:
+  - bss:permission/legal-hold-requests/hand-over-hold-scope-question
+  - bss:permission/legal-hold-requests/record-hold-scope-advice
+  - bss:permission/legal-hold-requests/list-hold-requests
+  basis: contributes
+  roles:
+  - bss:role/regulatory-advisor
+  - bss:role/contract-counsel
 - id: bss:access/legal-obligation-tracking
   label: Tracking the legal obligations that bind Durion
   description: Putting changes in the law to the outside legal expert service, recording its assessment, bringing the view up to date and approving each change so that Compliance, privacy and contract work receive it.
@@ -1009,6 +1327,118 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/marketing-methods-steward
+- id: bss:access/marketing-analytics-training-author
+  label: Marketing and analytics training author
+  description: Design, revise and approve marketing and analytics training, and record its delivery to the teams that asked.
+  described: true
+  permissions:
+  - bss:permission/marketing-training-delivery/propose-training-release
+  - bss:permission/marketing-training-delivery/approve-training-release
+  - bss:permission/marketing-training-delivery/record-training-delivered
+  - bss:permission/analytics-training-delivery/propose-training-release
+  - bss:permission/analytics-training-delivery/approve-training-release
+  - bss:permission/analytics-training-delivery/record-training-delivered
+  basis: owned_by
+  roles:
+  - bss:role/marketing-analytics-trainer
+- id: bss:access/marketing-compliance-reference
+  label: Look up the constraints in marketing methods and templates
+  description: See which approved constraints a published method or template carries, for training, for Legal and Privacy follow-up, or to start a team's own material from them.
+  described: true
+  permissions:
+  - bss:permission/marketing-compliance-guidance/read-built-in-constraints
+  basis: cross-team-caller
+  roles:
+  - bss:role/marketing-analytics-trainer
+  - bss:role/regulatory-advisor
+  - bss:role/privacy-officer
+  - pt:role/product-marketer
+- id: bss:access/marketing-compliance-stewardship
+  label: Build constraints into marketing methods and templates
+  description: Draft and approve the advertising, consent and privacy constraints the shared methods and templates carry, and find which ones a change affects.
+  described: true
+  permissions:
+  - bss:permission/marketing-compliance-guidance/propose-constraints
+  - bss:permission/marketing-compliance-guidance/approve-constraints
+  - bss:permission/marketing-compliance-guidance/check-affected-methods-and-templates
+  - bss:permission/marketing-compliance-guidance/read-built-in-constraints
+  basis: owned_by
+  roles:
+  - bss:role/marketing-methods-steward
+- id: bss:access/marketing-method-review-contribution
+  label: Contribute to the marketing method review
+  description: Read the published marketing methods and propose review marks from training feedback and usage evidence, without approving them.
+  described: true
+  permissions:
+  - bss:permission/marketing-method-library/read-published-method
+  - bss:permission/marketing-method-library/propose-review-outcome
+  basis: contributes
+  roles:
+  - bss:role/marketing-analytics-trainer
+- id: bss:access/marketing-method-stewardship
+  label: Steward the marketing method library
+  description: Draft, approve and publish shared marketing methods, and run and approve the library's scheduled review.
+  described: true
+  permissions:
+  - bss:permission/marketing-method-library/propose-method-release
+  - bss:permission/marketing-method-library/approve-method-release
+  - bss:permission/marketing-method-library/read-published-method
+  - bss:permission/marketing-method-library/propose-review-outcome
+  - bss:permission/marketing-method-library/approve-review-outcome
+  basis: owned_by
+  roles:
+  - bss:role/marketing-methods-steward
+- id: bss:access/marketing-method-use
+  label: Use the shared marketing methods
+  description: Pick up approved marketing methods to run the team's own marketing or corporate communications.
+  described: true
+  permissions:
+  - bss:permission/marketing-method-library/read-published-method
+  basis: cross-team-caller
+  roles:
+  - pt:role/product-marketer
+  - mgmt:role/brand-communications-steward
+- id: bss:access/marketing-template-stewardship
+  label: Keep the marketing templates
+  description: Draft, revise and approve the shared marketing templates teams adapt for their products.
+  described: true
+  permissions:
+  - bss:permission/marketing-template-provision/propose-template-release
+  - bss:permission/marketing-template-provision/approve-template-release
+  - bss:permission/marketing-template-provision/read-published-template
+  basis: owned_by
+  roles:
+  - bss:role/marketing-methods-steward
+- id: bss:access/marketing-template-use
+  label: Use the marketing templates
+  description: Pick up published marketing templates, to adapt them for a team's product or to teach with them.
+  described: true
+  permissions:
+  - bss:permission/marketing-template-provision/read-published-template
+  basis: cross-team-caller
+  roles:
+  - pt:role/product-marketer
+  - bss:role/marketing-analytics-trainer
+- id: bss:access/marketing-training-content-contributor
+  label: Marketing training content contributor
+  description: Put forward the method content of marketing training for the trainer's approval.
+  described: true
+  permissions:
+  - bss:permission/marketing-training-delivery/propose-training-release
+  - bss:permission/marketing-training-delivery/read-approved-training
+  basis: contributes
+  roles:
+  - bss:role/marketing-methods-steward
+- id: bss:access/marketing-training-taker
+  label: Marketing training taker
+  description: Take approved marketing training for a team's own marketing or corporate communications.
+  described: true
+  permissions:
+  - bss:permission/marketing-training-delivery/read-approved-training
+  basis: cross-team-caller
+  roles:
+  - pt:role/product-marketer
+  - mgmt:role/brand-communications-steward
 - id: bss:access/methods-for-a-product-teams-own-analysis
   label: Using the shared methods for a Product Team's own marketing and analysis
   description: Read the published analytics methods, the goal and measure-setting method and the market and competitor research methods, to do the team's own analysis, goal-setting and market study.
@@ -1234,6 +1664,17 @@ access_capabilities:
   roles:
   - pt:role/membership-coordinator
   - bss:role/self-management-coach
+- id: bss:access/out-of-hours-security-duty
+  label: Answer security alerts out of hours
+  description: Receive and triage security alerts and reports outside working hours, be paged, and start the incident response.
+  described: true
+  permissions:
+  - bss:permission/out-of-hours-security-response/check-out-of-hours-triage
+  - bss:permission/out-of-hours-security-response/notify-out-of-hours-responder
+  - bss:permission/out-of-hours-security-response/record-out-of-hours-response-start
+  basis: owned_by
+  roles:
+  - bss:role/security-incident-responder
 - id: bss:access/outside-counsel-engagement
   label: Engaging outside counsel
   description: Brief an external law firm on a specialist need, record what it returns, put it into Durion's own terms and read it.
@@ -1324,6 +1765,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/bss-tmlu-record-keeper
+- id: bss:access/own-delivered-work-evidence-for-tmlu-review
+  label: Read delivered-work evidence for a TMLU review
+  description: See the team's progress and one member's delivered work against the work matched to the member, to prepare a TMLU review.
+  described: true
+  permissions:
+  - bss:permission/progress-tracking/list-team-progress
+  - bss:permission/progress-tracking/check-delivered-work
+  basis: contributes
+  roles:
+  - bss:role/bss-tmlu-record-keeper
 - id: bss:access/own-escalation-handling
   label: Carrying the team's unresolved issues to the Management Team
   description: Drafting the escalation record, taking an unresolved issue or an emergency referral to the Management Team, and recording what comes back, for the Business Support Team's own matters.
@@ -1367,6 +1818,28 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/bss-membership-coordinator
+- id: bss:access/own-process-change-consensus-view
+  label: Preparing the team's consensus on a process change
+  description: See the figures behind a proposed process change and the changes already adopted, to convene the team's consensus decision on it.
+  described: true
+  permissions:
+  - bss:permission/team-process-improvement/read-process-measures
+  - bss:permission/team-process-improvement/list-process-changes
+  basis: contributes
+  roles:
+  - bss:role/bss-consensus-steward
+- id: bss:access/own-process-improvement-work
+  label: Improving the team's own processes
+  description: Read the figures on the team's processes, propose changes to the team, record the changes it adopts and carried out, and list them for sharing.
+  described: true
+  permissions:
+  - bss:permission/team-process-improvement/read-process-measures
+  - bss:permission/team-process-improvement/propose-process-change
+  - bss:permission/team-process-improvement/record-process-change
+  - bss:permission/team-process-improvement/list-process-changes
+  basis: owned_by
+  roles:
+  - bss:role/bss-work-coordinator
 - id: bss:access/own-profit-share-allocation-keeping
   label: Preparing and keeping the team's profit-share allocation
   description: Preparing the proposal for dividing the Business Support Team's profit share among its members, putting it to the team, and keeping the allocation the team agreed.
@@ -1378,6 +1851,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/bss-budget-steward
+- id: bss:access/own-progress-tracking
+  label: Track the Business Support Team's progress against its plan
+  description: Record and publish how the team's planned work stands against the plan, review it afterwards and see the progress.
+  described: true
+  permissions:
+  - bss:permission/progress-tracking/record-work-status
+  - bss:permission/progress-tracking/publish-team-progress
+  - bss:permission/progress-tracking/list-team-progress
+  - bss:permission/progress-tracking/check-delivered-work
+  basis: owned_by
+  roles:
+  - bss:role/bss-work-coordinator
 - id: bss:access/own-responsibility-allocation-keeping
   label: Keep the Business Support Team's allocation of responsibilities
   description: See who carries which of the team's responsibilities and record or withdraw an allocation the members have agreed.
@@ -1715,6 +2200,89 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/people-practice-trainer
+- id: bss:access/personal-data-inventory-contribution
+  label: Feed and consult the personal data inventory
+  description: Record inventory entries from the data catalog and look up the personal data a data asset or incident involves.
+  described: true
+  permissions:
+  - bss:permission/personal-data-inventory/record-inventory-entry
+  - bss:permission/personal-data-inventory/check-personal-data-involved
+  basis: contributes
+  roles:
+  - bss:role/data-steward
+- id: bss:access/personal-data-inventory-keeping
+  label: Keep the personal data inventory
+  description: Keep the inventory of the kinds of personal data each product and process holds current from the data catalog, review it periodically and confirm jurisdictions.
+  described: true
+  permissions:
+  - bss:permission/personal-data-inventory/record-inventory-entry
+  - bss:permission/personal-data-inventory/list-entries-for-review
+  - bss:permission/personal-data-inventory/check-personal-data-involved
+  basis: owned_by
+  roles:
+  - bss:role/privacy-officer
+- id: bss:access/policy-non-conformance-handling
+  label: Handle policy shortfalls
+  description: Record a team's shortfall against a security or privacy policy, work out and record a path to meeting it with the team, pass the open risk to Enterprise risk and close the shortfall when the policy is met.
+  described: true
+  permissions:
+  - bss:permission/policy-non-conformance-handling/record-shortfall
+  - bss:permission/policy-non-conformance-handling/propose-path
+  - bss:permission/policy-non-conformance-handling/record-agreed-path
+  - bss:permission/policy-non-conformance-handling/record-policy-met
+  - bss:permission/policy-non-conformance-handling/read-non-conformance
+  basis: owned_by
+  roles:
+  - bss:role/security-risk-architect
+- id: bss:access/policy-shortfall-reporting-from-operations
+  label: Report shortfalls found in monitoring
+  description: Record a shortfall that monitoring or incident work has found, and see its state.
+  described: true
+  permissions:
+  - bss:permission/policy-non-conformance-handling/record-shortfall
+  - bss:permission/policy-non-conformance-handling/read-non-conformance
+  basis: contributes
+  roles:
+  - bss:role/security-incident-responder
+- id: bss:access/policy-shortfall-view-for-team
+  label: See a team's own policy shortfall
+  description: 'See the record of a shortfall concerning the team''s product: the policy, the risk left open, the agreed path and its state.'
+  described: true
+  permissions:
+  - bss:permission/policy-non-conformance-handling/read-non-conformance
+  basis: cross-team-caller
+  roles:
+  - pt:role/product-engineer
+- id: bss:access/post-incident-review-conduct
+  label: Run security post-incident reviews
+  description: Have findings drafted, approve them with the affected team and hand the approved lessons on.
+  described: true
+  permissions:
+  - bss:permission/post-incident-review/propose-post-incident-findings
+  - bss:permission/post-incident-review/approve-post-incident-findings
+  - bss:permission/post-incident-review/hand-over-post-incident-lessons
+  - bss:permission/post-incident-review/read-post-incident-review
+  basis: owned_by
+  roles:
+  - bss:role/security-incident-responder
+- id: bss:access/post-incident-review-joint-product
+  label: Read a joint post-incident review of a product incident
+  description: Read the approved security review of an incident in the team's product, as part of the joint review.
+  described: true
+  permissions:
+  - bss:permission/post-incident-review/read-post-incident-review
+  basis: cross-team-caller
+  roles:
+  - pt:role/incident-coordinator
+- id: bss:access/post-incident-review-lessons-for-policy-and-risk
+  label: Use post-incident lessons for policy and risk
+  description: Read approved post-incident reviews to feed their lessons into security policy and risk assessment.
+  described: true
+  permissions:
+  - bss:permission/post-incident-review/read-post-incident-review
+  basis: contributes
+  roles:
+  - bss:role/security-risk-architect
 - id: bss:access/prepared-ip-assignment-reading
   label: Reading a prepared IP assignment for approval
   description: Read the prepared assignment handed to Product portfolio management for the Management Team's approval.
@@ -1777,6 +2345,28 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/privacy-officer
+- id: bss:access/privacy-request-and-inquiry-handling
+  label: Handle privacy requests and supply facts for an authority's inquiry
+  description: Draft and approve responses to people's privacy requests and the facts and records supplied to Compliance for a data protection authority's inquiry, and read what was done.
+  described: true
+  permissions:
+  - bss:permission/privacy-request-handling/propose-inquiry-facts
+  - bss:permission/privacy-request-handling/approve-inquiry-facts
+  - bss:permission/privacy-request-handling/propose-request-response
+  - bss:permission/privacy-request-handling/approve-request-response
+  - bss:permission/privacy-request-handling/read-request-record
+  basis: owned_by
+  roles:
+  - bss:role/privacy-officer
+- id: bss:access/privacy-request-data-finding
+  label: Find a person's data for a privacy request
+  description: Help find where a person's data is held through the data catalog and draft the response to their request for the Privacy officer's approval.
+  described: true
+  permissions:
+  - bss:permission/privacy-request-handling/propose-request-response
+  basis: contributes
+  roles:
+  - bss:role/data-steward
 - id: bss:access/privacy-requirements-reading-by-teams
   label: Reading the privacy requirements a team must meet
   description: Reading the published privacy requirements and the explanation a team asked for. Only the role on the one context-map row is listed; the requirements apply to every team.
@@ -1811,6 +2401,18 @@ access_capabilities:
   - bss:role/regulatory-advisor
   - bss:role/people-practice-trainer
   - bss:role/candidate-screener
+- id: bss:access/privacy-shortfall-assessment
+  label: Assess privacy shortfalls
+  description: Record a shortfall against a privacy requirement, take part in drafting the path to meeting it, close it at follow-up and see its record.
+  described: true
+  permissions:
+  - bss:permission/policy-non-conformance-handling/record-shortfall
+  - bss:permission/policy-non-conformance-handling/propose-path
+  - bss:permission/policy-non-conformance-handling/record-policy-met
+  - bss:permission/policy-non-conformance-handling/read-non-conformance
+  basis: contributes
+  roles:
+  - bss:role/privacy-officer
 - id: bss:access/privileged-access-register-keeping
   label: Keep the privileged access register
   description: Bringing the register up to date, reading who holds administrative access and listing what a single person or team holds.
@@ -2258,6 +2860,36 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/security-incident-responder
+- id: bss:access/security-incident-escalation-read-for-coordination
+  label: Read Business Support's emergency referrals
+  description: Read a security incident referral Business Support made, and what was recorded back, while coordinating the emergency.
+  described: true
+  permissions:
+  - bss:permission/security-incident-escalation/read-emergency-referral
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/continuity-and-emergency-coordinator
+- id: bss:access/security-incident-escalation-read-for-notification
+  label: Follow emergency referrals for notification assessment
+  description: Read emergency referrals and their outcome, so the notification assessment can inform the escalation.
+  described: true
+  permissions:
+  - bss:permission/security-incident-escalation/read-emergency-referral
+  basis: contributes
+  roles:
+  - bss:role/privacy-officer
+- id: bss:access/security-incident-escalation-referral
+  label: Refer security incidents as emergencies
+  description: Flag, refer and follow up security incidents that cross teams or cannot wait for consensus, and record what the Management Team decides on them.
+  described: true
+  permissions:
+  - bss:permission/security-incident-escalation/check-escalation-criteria
+  - bss:permission/security-incident-escalation/record-emergency-referral
+  - bss:permission/security-incident-escalation/record-emergency-coordination
+  - bss:permission/security-incident-escalation/read-emergency-referral
+  basis: owned_by
+  roles:
+  - bss:role/security-incident-responder
 - id: bss:access/security-incident-joint-handling
   label: Take part in handling a security incident in your product
   description: Read the record of a security incident affecting your product while you handle it jointly with Business Support's security operations.
@@ -2267,6 +2899,43 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/site-reliability-engineer
+- id: bss:access/security-monitoring-operation
+  label: Run and review security monitoring
+  description: Have security events triaged and alerts raised and sent, and review the triage outcomes to tune the limits.
+  described: true
+  permissions:
+  - bss:permission/security-monitoring/record-security-alert
+  - bss:permission/security-monitoring/notify-security-alert
+  - bss:permission/security-monitoring/list-triage-outcomes
+  basis: owned_by
+  roles:
+  - bss:role/security-incident-responder
+- id: bss:access/security-policy-authoring
+  label: Write, approve and publish security policies
+  description: Draft, approve, publish, revise and retire the security policies and standards every team must meet.
+  described: true
+  permissions:
+  - bss:permission/security-policy-and-standards/propose-security-policy
+  - bss:permission/security-policy-and-standards/approve-security-policy
+  - bss:permission/security-policy-and-standards/publish-security-policy
+  - bss:permission/security-policy-and-standards/withdraw-security-policy
+  - bss:permission/security-policy-and-standards/read-security-policy
+  basis: owned_by
+  roles:
+  - bss:role/security-risk-architect
+- id: bss:access/security-policy-reading
+  label: Read published security policies
+  description: Read the published security policy that covers a matter, to apply it in a product, a technical standard, workplace technology or Business Support's own work.
+  described: true
+  permissions:
+  - bss:permission/security-policy-and-standards/read-security-policy
+  basis: cross-team-caller
+  roles:
+  - bss:role/security-incident-responder
+  - bss:role/records-manager
+  - pt:role/product-engineer
+  - tech:role/standards-proposer
+  - mgmt:role/workplace-technology-administrator
 - id: bss:access/security-risk-assessing
   label: Assessing security risk
   description: Drafting, approving and reading security risk assessments.
@@ -2296,6 +2965,43 @@ access_capabilities:
   permissions:
   - bss:permission/security-risk-assessment/propose-security-risk-assessment
   - bss:permission/security-risk-assessment/read-security-risk-assessment
+  basis: contributes
+  roles:
+  - bss:role/security-incident-responder
+- id: bss:access/security-test-findings-reading
+  label: Read approved security test findings
+  description: Read the approved rated findings of a security test for a product or system the role works on, for fixing or for certification readiness.
+  described: true
+  permissions:
+  - bss:permission/security-testing/read-rated-findings
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/compliance-officer
+  - mgmt:role/standards-steward
+  - mgmt:role/workplace-technology-administrator
+  - pt:role/product-engineer
+- id: bss:access/security-testing-arrangement
+  label: Arrange and approve security tests
+  description: Scope independent security tests, hand the approved scope to the outside tester, record what comes back and approve the rated findings.
+  described: true
+  permissions:
+  - bss:permission/security-testing/propose-test-scope
+  - bss:permission/security-testing/approve-test-scope
+  - bss:permission/security-testing/hand-over-test-scope
+  - bss:permission/security-testing/record-test-findings
+  - bss:permission/security-testing/approve-rated-findings
+  - bss:permission/security-testing/read-rated-findings
+  basis: owned_by
+  roles:
+  - bss:role/security-risk-architect
+- id: bss:access/security-testing-support
+  label: Help prepare security tests and track their findings
+  description: Help prepare a test scope and record a tester's findings, and read the approved findings to track them alongside known vulnerabilities.
+  described: true
+  permissions:
+  - bss:permission/security-testing/propose-test-scope
+  - bss:permission/security-testing/record-test-findings
+  - bss:permission/security-testing/read-rated-findings
   basis: contributes
   roles:
   - bss:role/security-incident-responder
@@ -2330,6 +3036,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/service-catalog-owner
+- id: bss:access/service-level-evidence
+  label: Preparing service level proposals from evidence
+  description: Prepare proposed service levels from performance and demand evidence and read the published levels as a baseline.
+  described: true
+  permissions:
+  - bss:permission/service-level-definition/propose-service-level
+  - bss:permission/service-level-definition/read-service-levels
+  basis: contributes
+  roles:
+  - bss:role/service-demand-analyst
 - id: bss:access/service-level-performance-reporting
   label: Reporting service level performance
   description: Measuring how each Business Support service performs against its published service level and having the result to hand when demand and capacity are compared.
@@ -2347,6 +3063,29 @@ access_capabilities:
   permissions:
   - bss:permission/service-level-performance-reporting/read-performance-report
   basis: contributes
+  roles:
+  - bss:role/service-catalog-owner
+- id: bss:access/service-level-reading
+  label: Reading Business Support's service levels
+  description: Find out what to expect of a Business Support service before requesting it or buying from outside within the limits.
+  described: true
+  permissions:
+  - bss:permission/service-level-definition/read-service-levels
+  basis: cross-team-caller
+  roles:
+  - pt:role/team-purchasing-coordinator
+  - bss:role/marketing-methods-steward
+  - bss:role/analytics-methods-steward
+- id: bss:access/service-level-setting
+  label: Setting and publishing service levels
+  description: Judge proposed service levels, set them in step with the service agreements and publish them with the service catalog.
+  described: true
+  permissions:
+  - bss:permission/service-level-definition/propose-service-level
+  - bss:permission/service-level-definition/record-service-level
+  - bss:permission/service-level-definition/publish-service-level
+  - bss:permission/service-level-definition/read-service-levels
+  basis: owned_by
   roles:
   - bss:role/service-catalog-owner
 - id: bss:access/service-request-handling
@@ -2537,6 +3276,18 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/membership-coordinator
+- id: bss:access/team-walk-participation
+  label: Take part in kaizen and gemba walks for the Business Support Team
+  description: Show the team's carried-out process changes at walks and record the other teams' improvements it brings back, for the team to consider.
+  described: true
+  permissions:
+  - bss:permission/cross-team-improvement-sharing/list-improvements-to-show
+  - bss:permission/cross-team-improvement-sharing/propose-improvement-for-walk
+  - bss:permission/cross-team-improvement-sharing/record-improvement-brought-back
+  - bss:permission/cross-team-improvement-sharing/list-improvements-brought-back
+  basis: owned_by
+  roles:
+  - bss:role/bss-work-coordinator
 - id: bss:access/tmlu-commitment-conflict-coaching-conduct
   label: Give conflict coaching over an unfulfilled TMLU commitment
   description: The Conflict coach coaches the people concerned and keeps only the fact that the coaching took place, so that an escalation can show it as a step already taken. Nothing said, no outcome and no TMLU content is kept.
@@ -2575,6 +3326,28 @@ access_capabilities:
   permissions:
   - bss:permission/tmlu-commitment-negotiation-support/request-facilitation
   - bss:permission/tmlu-commitment-negotiation-support/read-facilitation-status
+  basis: cross-team-caller
+  roles:
+  - pt:role/tmlu-steward
+- id: bss:access/tmlu-review-support
+  label: Support teams through TMLU reviews
+  description: Take a team's request for support with a member's TMLU review, remind it when a review falls due, prepare an agenda and record that the support has ended, without holding any TMLU, result or anything said.
+  described: true
+  permissions:
+  - bss:permission/quarterly-tmlu-review-facilitation/notify-review-due
+  - bss:permission/quarterly-tmlu-review-facilitation/propose-review-agenda
+  - bss:permission/quarterly-tmlu-review-facilitation/record-support-ended
+  - bss:permission/quarterly-tmlu-review-facilitation/read-support-status
+  basis: owned_by
+  roles:
+  - bss:role/tmlu-facilitator
+- id: bss:access/tmlu-review-support-request
+  label: Ask for support with a TMLU review
+  description: As a Product Team's TMLU steward, ask Business Support to support a member's TMLU review and see where the request stands.
+  described: true
+  permissions:
+  - bss:permission/quarterly-tmlu-review-facilitation/request-review-support
+  - bss:permission/quarterly-tmlu-review-facilitation/read-support-status
   basis: cross-team-caller
   roles:
   - pt:role/tmlu-steward
@@ -2770,3 +3543,27 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/procurement-guidance-curator
+- id: bss:access/vulnerability-rating-view
+  label: Look up tracked vulnerabilities for rating
+  description: Read tracked vulnerabilities and the products and systems they affect, to rate them for Durion.
+  described: true
+  permissions:
+  - bss:permission/vulnerability-tracking/check-affected
+  - bss:permission/vulnerability-tracking/read-vulnerability
+  basis: contributes
+  roles:
+  - bss:role/security-risk-architect
+- id: bss:access/vulnerability-tracking-operation
+  label: Track vulnerabilities to closure
+  description: Take in advisories, find affected products and systems, tell owning teams what needs fixing, close the tracking or pass an exploited vulnerability to incident response, and review what ran unattended.
+  described: true
+  permissions:
+  - bss:permission/vulnerability-tracking/record-advisory
+  - bss:permission/vulnerability-tracking/check-affected
+  - bss:permission/vulnerability-tracking/issue-fix-notice
+  - bss:permission/vulnerability-tracking/record-closure
+  - bss:permission/vulnerability-tracking/hand-over-exploited
+  - bss:permission/vulnerability-tracking/read-vulnerability
+  basis: owned_by
+  roles:
+  - bss:role/security-incident-responder

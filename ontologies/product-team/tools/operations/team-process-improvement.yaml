@@ -1,0 +1,171 @@
+# Tool design for the capability "Team process improvement". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/team-process-improvement, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: bss:journey/kaizen-gemba-walk, stage 1, and the capability contract (which also covers
+# pt:journey/team-process-improvement stages 1 to 4). Mode AI-assisted: no command runs unattended;
+# an AI agent may surface patterns and draft a proposed change only in a session a person drives.
+# No operation records a change the team has not agreed by consensus, changes a member's
+# responsibilities, or runs a walk.
+
+id: "pt:tools/operations/team-process-improvement"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/team-process-improvement"
+contract: "pt:catalog/contract/team-process-improvement"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team work planning application."
+
+operations:
+  - id: "pt:operation/team-process-improvement/list-process-changes"
+    purpose: "List the process changes the team has proposed or agreed, with what prompted each."
+    kind: query
+    when_to_use: >-
+      Use it when the Work coordinator or the members want to see which changes to how the team works are
+      proposed or agreed, for example before a kaizen and gemba walk.
+    when_not_to_use: >-
+      It changes nothing and decides nothing. It does not show another team's process changes.
+    inputs:
+      - fact: "The agreed process change"
+        from: "pt:subdomain/project-management"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The agreed process change"
+        to: "pt:role/work-coordinator"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [5]
+    errors:
+      - "pt.not-found.process-change-not-found"
+    permission: "pt:permission/team-process-improvement/list-process-changes"
+    callers:
+      roles:
+        - "pt:role/work-coordinator"
+        - "pt:role/consensus-facilitator"
+        - "pt:role/tmlu-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/team-process-improvement/propose-process-change"
+    purpose: "Put a proposed change to how the team works to the members, with what prompted it; an AI agent may draft it."
+    kind: command
+    when_to_use: >-
+      Use it when a review of how the team works, a problem a member raised, or a lesson the team decided to
+      adopt from a walk shows how the team could work better.
+    when_not_to_use: >-
+      A proposal changes nothing in how the team works and is never an agreed change. Not for another team's
+      processes. A review that would look at an individual member's work is open.
+    inputs:
+      - fact: "What prompts a look at how the team works"
+        from: "pt:role/work-coordinator"
+        personal_data: false
+        required: always
+        note: "Whether a review may concern a member's work is open (contract open question 2)."
+      - fact: "A lesson the team decided to adopt from a walk"
+        from: "pt:subdomain/project-management"
+        personal_data: false
+        required: conditional
+        note: "When the change starts from a kaizen and gemba walk."
+    outputs:
+      - fact: "A proposed process change"
+        to: "pt:role/consensus-facilitator"
+        personal_data: false
+        # Also to the members and the Work coordinator; no role in the graph stands for a member.
+    preconditions: [1, 3]
+    guarantees: [1, 5]
+    errors:
+      - "pt.not-ready.nothing-to-improve-from"
+      - "pt.undecided.process-review-names-member"
+      - "pt.declined.outside-team-process-improvement"
+    permission: "pt:permission/team-process-improvement/propose-process-change"
+    callers:
+      roles:
+        - "pt:role/work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2: whether a review may concern an individual member's work."
+
+  - id: "pt:operation/team-process-improvement/record-agreed-process-change"
+    purpose: "Record that the team agreed a process change by consensus and pass it to the team decision record and, where it alters who does what, to Responsibilities & TMLUs."
+    kind: command
+    when_to_use: >-
+      Use it only after the team has agreed the proposed change by consensus.
+    when_not_to_use: >-
+      Never on a pattern, an AI draft, one person's view or a vote. It changes no member's responsibilities
+      (Responsibilities & TMLUs does) and keeps no decision record itself (Team decision record does).
+    inputs:
+      - fact: "The team's decision on a proposed change"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The agreed process change"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+      - fact: "The agreed process change"
+        to: "pt:subdomain/responsibilities-tmlus"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [2, 3, 5]
+    errors:
+      - "pt.not-ready.no-consensus-decision-to-record"
+      - "pt.declined.consensus-not-reached"
+      - "pt.declined.vote-or-tie-breaker"
+      - "pt.declined.outside-team-process-improvement"
+    permission: "pt:permission/team-process-improvement/record-agreed-process-change"
+    callers:
+      roles:
+        - "pt:role/work-coordinator"
+        - "pt:role/consensus-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/team-process-improvement/hand-over-agreed-change-for-sharing"
+    purpose: "Make an agreed process change available to Cross-team improvement sharing, to show at a kaizen and gemba walk."
+    kind: command
+    when_to_use: >-
+      Use it once an agreed change has been recorded, so the team can show it at a walk Business Support
+      organizes.
+    when_not_to_use: >-
+      It runs no walk and sends nothing to another team itself; showing is done in Cross-team improvement
+      sharing. Whether the team decides which agreed changes it shows is open.
+    inputs:
+      - fact: "The agreed process change"
+        from: "pt:subdomain/project-management"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The agreed process change"
+        to: "pt:subdomain/project-management"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [4]
+    errors:
+      - "pt.not-found.process-change-not-found"
+      - "pt.declined.outside-team-process-improvement"
+    permission: "pt:permission/team-process-improvement/hand-over-agreed-change-for-sharing"
+    callers:
+      roles:
+        - "pt:role/work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: whether every agreed change is available to show, or the team decides which."
+
+open_questions:
+  - "Whether a review may concern an individual member's work, and what an AI agent may read (contract open question 2)."
+  - "Whether 'no change needed' is recorded as an outcome (contract open question 4)."
+  - "Where the process changes are kept, and for how long (contract open question 5)."

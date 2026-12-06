@@ -1,0 +1,200 @@
+# Tool design for the capability "Dependency watch tooling". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/dependency-watch-tooling, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: bss:journey/vulnerability-remediation, stage 1, and the capability contract only.
+# Kept visible: the tooling runs in each Product Team's own pipeline; the Technical Team only makes
+# it available. No operation patches, upgrades or runs anything in a product, requires anything of
+# a team, or passes a finding to Business Support (no context-map row). The mode is deterministic;
+# the approval block on the drafted upgrade is the Product Team's own approval (secondary mode,
+# AI-led and human-approved), given in its Live product maintenance. No vendor or product is named.
+
+id: "tech:tools/operations/dependency-watch-tooling"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/dependency-watch-tooling"
+contract: "tech:catalog/contract/dependency-watch-tooling"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a shared component registry."
+
+operations:
+  - id: "tech:operation/dependency-watch-tooling/publish-watch-tooling"
+    purpose: "Make a release of the dependency watch tooling available to the Product Teams, to run in their own pipelines."
+    kind: command
+    when_to_use: >-
+      Use it when a release of the tooling is ready for the Product Teams to take into the pipelines
+      they operate. It offers the tooling; each team chooses to run it.
+    when_not_to_use: >-
+      It runs nothing for a team, changes nothing in any product and requires no team to adopt the
+      tooling or act on a finding.
+    inputs:
+      - fact: "The dependency watch tooling"
+        from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+        personal_data: false
+        required: always
+        note: "Open: what makes a release available and which role approves it (cross-domain contract open question 3)."
+    outputs:
+      - fact: "The dependency watch tooling"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "tech.declined.components-are-provided-not-run"
+      - "tech.declined.dependency-watch-requires-nothing"
+    permission: "tech:permission/dependency-watch-tooling/publish-watch-tooling"
+    callers:
+      roles:
+        - "tech:role/pipeline-tooling-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a team must adopt the tooling, and what makes a release available, are open (cross-domain contract open questions 2 and 3)."
+
+  - id: "tech:operation/dependency-watch-tooling/check-shipped-components"
+    purpose: "Match the components and versions a product's shipped component inventory lists against advisory, licence and support data, by rule."
+    kind: query
+    when_to_use: >-
+      Use it in the team's own pipeline after the inventory is generated at a build, or when new
+      advisory, licence or support data is read. The match is by rule, with no judgement per case.
+    when_not_to_use: >-
+      Never run it against the register of recommendations and adoptions in place of the team's
+      inventory. It gives no legal opinion on a licence and reports nothing as clear when the data
+      cannot be read.
+    inputs:
+      - fact: "The shipped component inventory"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+      - fact: "Advisory, licence and support data"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "No external party or context-map row is recorded for the data (contract open questions 1 and 3)."
+      - fact: "The rules of the watch"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Contract open question 1."
+    outputs:
+      - fact: "A dependency watch finding"
+        to: "pt:role/product-engineer"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 5, 6, 7]
+    errors:
+      - "tech.not-ready.dependency-watch-tooling-not-published"
+      - "pt.not-ready.shipped-component-inventory-not-generated"
+      - "tech.undecided.dependency-watch-rules-not-set"
+      - "tech.provider-unavailable.dependency-watch-data-not-readable"
+      - "tech.declined.register-is-not-the-shipped-component-record"
+      - "tech.declined.dependency-watch-gives-no-licence-opinion"
+    permission: "tech:permission/dependency-watch-tooling/check-shipped-components"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+        - "pt:role/product-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Which data are read and what counts as a finding are open (contract open question 1); what a team is told when data cannot be read is open (open question 5)."
+
+  - id: "tech:operation/dependency-watch-tooling/notify-component-finding"
+    purpose: "Tell the Product Team that ships an affected component which component and version is affected and by what kind of finding."
+    kind: event
+    when_to_use: >-
+      Use it when a check finds a vulnerability, a licence change or an end of support for a
+      component and version the team's inventory lists. The notice stays within the team.
+    when_not_to_use: >-
+      It requires the team to do nothing and changes nothing in the product. It is not passed to
+      Security operations & incident response: no context-map row carries it.
+    inputs:
+      - fact: "A dependency watch finding"
+        from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+        personal_data: false
+        required: always
+        note: "Produced by the tooling run in the team's own pipeline."
+    outputs:
+      - fact: "A dependency watch finding"
+        to: "pt:role/product-engineer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 4]
+    errors:
+      - "tech.not-found.dependency-watch-finding-not-found"
+      - "tech.declined.dependency-watch-requires-nothing"
+      - "tech.undecided.dependency-watch-handover-not-agreed"
+    permission: "tech:permission/dependency-watch-tooling/notify-component-finding"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a finding also reaches Security operations & incident response (contract open question 3), and how soon a team is told (open question 6)."
+
+  - id: "tech:operation/dependency-watch-tooling/propose-upgrade"
+    purpose: "Draft an upgrade of an affected component for the Product Team's own decision."
+    kind: command
+    when_to_use: >-
+      Use it after a finding, so the Product engineer has an upgrade to consider. An AI agent may
+      draft it; the draft changes nothing until the Product engineer approves it as a live product
+      change in Live product maintenance.
+    when_not_to_use: >-
+      Never use it to change, deploy or release anything in the product, and never on the Technical
+      Team's behalf. It does not decide that the team must upgrade.
+    inputs:
+      - fact: "A dependency watch finding"
+        from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+        personal_data: false
+        required: always
+      - fact: "The Product Team's decision on a drafted upgrade"
+        from: "pt:role/product-engineer"
+        personal_data: false
+        required: conditional
+        note: "Given in the Product Team's Live product maintenance, after the draft."
+    outputs:
+      - fact: "A drafted upgrade"
+        to: "pt:role/product-engineer"
+        personal_data: false
+    preconditions: [1, 2, 4]
+    guarantees: [3, 4]
+    errors:
+      - "tech.not-found.dependency-watch-finding-not-found"
+      - "pt.not-ready.live-product-change-not-approved"
+      - "tech.declined.components-are-provided-not-run"
+    permission: "tech:permission/dependency-watch-tooling/propose-upgrade"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted upgrade, as a live product change, before anything in the product changes; given in Live product maintenance, not here."
+    open: false
+    open_note: ""
+
+events:
+  - id: "tech:event/dependency-watch-tooling/watch-tooling-available"
+    direction: emits
+    fact: "The dependency watch tooling"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks"
+    counterpart: "pt:subdomain/devops"
+    operation: "tech:operation/dependency-watch-tooling/publish-watch-tooling"
+
+open_questions:
+  - "No operation receives advisories from, or passes findings to, Business Support's Security operations & incident response, or takes licence advice from Intellectual property support: no context-map row (contract open question 3)."
+  - "Which advisory, licence and support data are read, and what counts as a finding, are not set (contract open question 1)."
+  - "Whether a team must act on a vulnerability finding is not this tooling's to say and is not recorded anywhere (contract open question 2)."
+  - "Other journeys use this capability; those uses are outside this design."

@@ -1,0 +1,45 @@
+# id: tech:catalog/specification/incident-practice-guidance
+# status: draft
+# steward: TBD
+# capability: tech:capability/incident-practice-guidance
+# sources: ontologies/technical/domain-models/domain-map.md (Reliability & observability practices; purpose,
+#          "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decisions "DevOps, CI/CD &
+#          reliability" and "Production operations"; Decisions from review "Who approves technical standards?"),
+#          ontologies/product-team/domain-models/context-map.md (section 4, "The Technical Team runs nothing for the team"),
+#          ontologies/product-team/domain-models/journey-map.md (Handling a product incident, stage 4),
+#          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason; candidate roles)
+# rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
+#        bss:catalog/policy/security-incidents-coordinated-below-declared-emergency
+# Not covered, because undecided: what the capability does during one team's live incident; incident
+# classification; the route that carries practices to SRE; lessons coming back from a team's review; how far
+# practices reach into security incidents and customer data loss; the line with Reliability practice guidance.
+# See Open questions in capabilities/incident-practice-guidance.md.
+Feature: Incident practice guidance
+
+  Scenario: An incident practice is offered only once the Reliability practice engineer has accepted it
+    Given an incident handling or post-incident review practice has been drafted with the help of AI
+    When the Reliability practice engineer accepts the practice
+    Then the practice is offered to every Product Team
+
+  Scenario: A drafted practice that is not accepted, or is declined, is offered to no team
+    Given an incident practice has been drafted
+    When the Reliability practice engineer has not accepted it, or declines it
+    Then the practice is offered to no Product Team
+    And the practices already offered are unchanged
+
+  Scenario: A Product Team handles its own incident with the practices it chooses
+    Given incident practices are offered
+    When a Product Team handles a product incident
+    Then the team's Incident coordinator and Site reliability engineer handle it in the product
+    And the Technical Team handles, commands and reviews no incident and decides nothing in it
+
+  Scenario: An offered practice binds no team
+    Given an incident practice is offered
+    When a Product Team chooses not to use it
+    Then the team is not required to use it
+    And only a standard approved in the Management Team's Standards subdomain would bind the team
+
+  Scenario: An offered practice does not change how security incidents are handled
+    Given an incident practice is offered
+    When a product incident involves security
+    Then the incident is still handled jointly with Business Support's Security operations & incident response

@@ -1,0 +1,155 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/personal-data-inventory, for one journey only:
+# notifying a personal data breach (bss:journey/personal-data-breach-notification, stage 1).
+#
+# Kept visible: the inventory records kinds of personal data, whose it is and the
+# jurisdictions, built on the data catalog. It decides nothing: the notification decision
+# is the Privacy officer's, in Breach notification.
+
+id: "bss:tools/operations/personal-data-inventory"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/personal-data-inventory"
+contract: "bss:catalog/contract/personal-data-inventory"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a data catalog and classification application."
+
+operations:
+  - id: "bss:operation/personal-data-inventory/record-inventory-entry"
+    purpose: "Record or update, for a product or corporate process, the kinds of personal data it holds, whose data it is and the jurisdictions it falls under."
+    kind: command
+    when_to_use: >-
+      Use it when a catalog entry has been marked as holding personal data, or a product or
+      corporate process is to be kept current in the inventory. The entry stands without a
+      person's prior approval; the Privacy officer reviews entries afterwards.
+    when_not_to_use: >-
+      Do not use it to record a person or a value, to set a privacy requirement or to decide
+      a notification. Never fill in a jurisdiction that is not recorded.
+    inputs:
+      - fact: "The data inventory"
+        from: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+        required: always
+      - fact: "The declaration of the personal data a product holds"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "When a product holds personal data; no context-map row carries it from Product Teams (contract open question 3)."
+      - fact: "The personal data a corporate process holds"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "No context-map row (contract open question 4)."
+      - fact: "The jurisdictions involved"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "The US states and Canadian provinces are not recorded (contract open question 1)."
+    outputs:
+      - fact: "The inventory entry"
+        to: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 4, 5]
+    errors:
+      - "bss.not-ready.data-inventory-not-received"
+      - "bss.not-found.data-asset-not-in-catalog"
+      - "bss.undecided.personal-data-declaration-route"
+      - "bss.undecided.jurisdictions-involved-not-listed"
+    permission: "bss:permission/personal-data-inventory/record-inventory-entry"
+    callers:
+      roles:
+        - "bss:role/privacy-officer"
+        - "bss:role/data-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/privacy-officer"
+      moment: after_effect
+      what_is_approved: "The entries recorded since the last review, with their jurisdiction entries confirmed."
+    open: true
+    open_note: "Jurisdictions, the routes for declarations and corporate processes, and what 'whose data it is' means are open (contract open questions 1 to 4)."
+
+  - id: "bss:operation/personal-data-inventory/check-personal-data-involved"
+    purpose: "Say which kinds of personal data an incident's scope touches, whose they are and the jurisdictions they fall under, and what has no entry."
+    kind: query
+    when_to_use: >-
+      Use it when a security incident involves, or may involve, personal data and the personal
+      data involved is to be scoped before notification duties are assessed.
+    when_not_to_use: >-
+      It decides no notification duty and investigates nothing. It never reports data without
+      an entry as holding no personal data.
+    inputs:
+      - fact: "The data an incident touches"
+        from: "bss:subdomain/security-operations-incident-response"
+        personal_data: false
+        required: always
+        note: "Handed on with the breach notification triggers; an input fact, not a request to approve. Open where the scope names people."
+    outputs:
+      - fact: "The personal data involved"
+        to: "bss:role/privacy-officer"
+        personal_data: false
+      - fact: "The personal data involved"
+        to: "bss:role/security-incident-responder"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [3, 4, 6]
+    errors:
+      - "bss.not-found.no-personal-data-inventory-entry"
+      - "bss.undecided.jurisdictions-involved-not-listed"
+    permission: "bss:permission/personal-data-inventory/check-personal-data-involved"
+    callers:
+      roles:
+        - "bss:role/privacy-officer"
+        - "bss:role/security-incident-responder"
+        - "bss:role/data-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "bss:operation/personal-data-inventory/list-entries-for-review"
+    purpose: "List the entries recorded since the last review, with their jurisdiction entries, for the Privacy officer's periodic review."
+    kind: query
+    when_to_use: >-
+      Use it when the Privacy officer reviews the inventory, as the mode requires after the
+      effect, and confirms the jurisdiction entries.
+    when_not_to_use: >-
+      It changes nothing; to correct an entry, use record-inventory-entry. It is not an
+      approval step anyone waits on.
+    inputs:
+      - fact: "The inventory entry"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The entries for review"
+        to: "bss:role/privacy-officer"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2]
+    errors:
+      - "bss.undecided.personal-data-inventory-found-wrong-at-review"
+    permission: "bss:permission/personal-data-inventory/list-entries-for-review"
+    callers:
+      roles:
+        - "bss:role/privacy-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How often the review happens and what follows an entry found wrong are open (contract open question 5)."
+
+events: []
+
+open_questions:
+  - "No event is defined: the data inventory and the breach notification triggers pass inside the Data Management & Security domain, and no cross-domain contract carries a Product Team's declaration or a corporate process's data in (contract open questions 3 and 4)."
+  - "The secondary mode (AI-led and human-approved) is read as the Privacy officer confirming jurisdiction entries at the periodic review; whether a jurisdiction entry should instead wait for confirmation before it stands is not decided."
+  - "Who may read the inventory beyond this journey's roles is open (contract open question 6)."
+  - "Every fact is marked as holding no personal data on the Proposed reading that the inventory names kinds, not persons (contract open question 2); to be reviewed."

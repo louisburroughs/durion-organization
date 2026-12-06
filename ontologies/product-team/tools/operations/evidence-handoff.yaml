@@ -1,0 +1,155 @@
+# Tool design for the capability "Evidence handoff" (Product Team). Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/evidence-handoff, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# The mode is AI-autonomous: evidence is packaged and handed over without
+# waiting on a person; the Catalog steward reviews each handoff AFTER it is
+# made. That review approves no meaning, and it must not be built as a step
+# the handoff waits on.
+
+id: "pt:tools/operations/evidence-handoff"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/evidence-handoff"
+contract: "pt:catalog/contract/evidence-handoff"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product ontology repository Durion builds."
+
+operations:
+  - id: "pt:operation/evidence-handoff/record-evidence-package"
+    purpose: "Gather the held evidence for a rule, term or gap into one package, each piece with its provenance."
+    kind: command
+    when_to_use: >-
+      Use it when evidence has been gathered for a rule found without support, or practitioner evidence
+      proposes a new term or rule.
+    when_not_to_use: >-
+      It never leaves out provenance and never copies research records into the package. It approves no
+      meaning.
+    inputs:
+      - fact: "A held RAG source"
+        from: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: false
+        required: conditional
+        note: "When the evidence is a reference source."
+      - fact: "Research findings"
+        from: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: false
+        required: conditional
+        note: "When the evidence comes from practitioner research; whether provenance may name the practitioner is open (contract open question 1)."
+      - fact: "What the evidence is for"
+        from: "pt:role/domain-modeler"
+        personal_data: false
+        required: always
+      - fact: "Provenance"
+        from: "pt:role/practitioner-researcher"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The evidence package"
+        to: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 4]
+    errors:
+      - "pt.not-found.rag-source-not-found"
+      - "pt.not-ready.evidence-provenance-missing"
+      - "pt.undecided.practitioner-attribution-in-provenance"
+    permission: "pt:permission/evidence-handoff/record-evidence-package"
+    callers:
+      roles:
+        - "pt:role/practitioner-researcher"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/catalog-steward"
+      moment: after_effect
+      what_is_approved: "That the package carries each piece's provenance and no research records; never the meaning it supports."
+    open: true
+    open_note: "Whether provenance may name a practitioner is open (contract open question 1)."
+
+  - id: "pt:operation/evidence-handoff/hand-over-evidence-package"
+    purpose: "Hand a recorded evidence package to Catalog stewardship & change control for the catalog to consider."
+    kind: command
+    when_to_use: >-
+      Use it once a package is recorded with the provenance of every piece.
+    when_not_to_use: >-
+      It does not wait for the Catalog steward's review and is not a request for approval of meaning; that
+      is Meaning approval.
+    inputs:
+      - fact: "The evidence package"
+        from: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The evidence package"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 3, 4, 5]
+    errors:
+      - "pt.not-found.evidence-package-not-found"
+      - "pt.not-ready.evidence-provenance-missing"
+      - "pt.not-permitted.evidence-handoff-approves-no-meaning"
+    permission: "pt:permission/evidence-handoff/hand-over-evidence-package"
+    callers:
+      roles:
+        - "pt:role/practitioner-researcher"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/catalog-steward"
+      moment: after_effect
+      what_is_approved: "That the handoff reached Catalog stewardship complete; the review is recorded with it."
+    open: true
+    open_note: "What follows a review that finds a package incomplete is not recorded (contract open question 3)."
+
+  - id: "pt:operation/evidence-handoff/read-evidence-package"
+    purpose: "Read an evidence package with the provenance of each piece and whether the Catalog steward has reviewed it."
+    kind: query
+    when_to_use: >-
+      Use it to see the evidence behind a rule, term or gap before its meaning is considered for approval.
+    when_not_to_use: >-
+      What it returns is evidence, never a rule of the product.
+    inputs:
+      - fact: "Which package, or which rule, term or gap, is asked about"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The evidence package"
+        to: "open"
+        personal_data: false
+      - fact: "The review afterwards"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 3]
+    errors:
+      - "pt.not-found.evidence-package-not-found"
+      - "pt.undecided.catalog-entries-on-withdrawn-source"
+    permission: "pt:permission/evidence-handoff/read-evidence-package"
+    callers:
+      roles:
+        - "pt:role/practitioner-researcher"
+        - "pt:role/catalog-steward"
+        - "pt:role/domain-modeler"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event: the row 'evidence' runs inside the Product Ontology domain (shared kernel), so no cross-domain contract carries it."
+  - "The personal-data flags (none) assume provenance does not name a practitioner; that is open (contract open question 1) and not reviewed by Data Management & Security."
+  - "No operation records the outcome of the Catalog steward's review beyond the approval block; what the review decides is open (contract open question 3)."

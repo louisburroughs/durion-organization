@@ -1,0 +1,168 @@
+# Tool design for the capability "Ontology freshness measurement". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/ontology-freshness-measurement, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/ontology-quality-tool-release, stage 2, and the capability contract.
+# Kept visible: the measurement is by rule (deterministic) and is a query: it changes no entry,
+# marks none as wrong, sets or suggests no review date, approves or holds no release and requires
+# nothing of a team. Acting on a stale entry is the Product Team's, in Catalog stewardship &
+# change control. The Technical Team runs it only in its tools-development sandboxes.
+
+id: "tech:tools/operations/ontology-freshness-measurement"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/ontology-freshness-measurement"
+contract: "tech:catalog/contract/ontology-freshness-measurement"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: ontology quality tooling Durion builds."
+
+operations:
+  - id: "tech:operation/ontology-freshness-measurement/check-ontology-freshness"
+    purpose: "Compare a named ontology's entries with their review dates and their sources' dates and versions, and give the freshness report."
+    kind: query
+    when_to_use: >-
+      Use it when a Product Team checks its own ontology before a release, on a scheduled freshness
+      check, in a periodic review of its RAG sources or to select rules for review; or when the
+      Technical Team measures an ontology in a tools-development sandbox while developing the tooling
+      or diagnosing it for a team. The result is by rule and the same every time.
+    when_not_to_use: >-
+      It changes no entry, marks none as wrong and sets no review date: stale means check again. It
+      does not decide whether a stale entry holds a release, and passes no result to the Technical
+      Team. It never runs in production.
+    inputs:
+      - fact: "The ontology to measure"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+        note: "With the RAG manifest held in pt:subdomain/knowledge-acquisition-practitioner-research. The fields that record review dates and sources are open (contract precondition 1, open question 8 of the entry)."
+      - fact: "The sources' dates and versions"
+        from: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: false
+        required: always
+        note: "For sources outside the ontology the origin is open (contract open question 4)."
+      - fact: "The freshness criteria"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: open
+        note: "None written (contract open question 1)."
+      - fact: "That a tools-development sandbox is ready"
+        from: "tech:subdomain/tools-development-sandboxes"
+        personal_data: false
+        required: conditional
+        note: "Only when the Technical Team measures (contract precondition 3)."
+    outputs:
+      - fact: "The freshness report"
+        to: "pt:role/catalog-steward"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "tech.not-found.ontology-to-measure-not-found"
+      - "tech.undecided.freshness-criteria-not-defined"
+      - "tech.provider-unavailable.ontology-layer-not-readable"
+      - "tech.provider-unavailable.freshness-source-not-readable"
+      - "tech.not-ready.measurement-sandbox-not-available"
+      - "tech.undecided.sandbox-data-rules-not-stated"
+      - "tech.undecided.stale-entry-release-effect-not-decided"
+      - "tech.undecided.tool-catalog-freshness-placement-not-agreed"
+      - "tech.undecided.freshness-results-sharing-not-defined"
+      - "tech.declined.outside-ontology-freshness-measurement"
+    permission: "tech:permission/ontology-freshness-measurement/check-ontology-freshness"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+        - "pt:role/practitioner-researcher"
+        - "tech:role/ontology-quality-toolsmith"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 2, 4, 5 and 6: the freshness criteria, the effect of a stale entry at release, unreadable source dates, results shared back, and the tool catalog against the deployed API version."
+
+  - id: "tech:operation/ontology-freshness-measurement/publish-freshness-tooling"
+    purpose: "Offer a validated version of the freshness tooling for Product Teams to run on their own ontologies."
+    kind: command
+    when_to_use: >-
+      Use it once a version of the freshness tooling has been validated on more than one ontology, to
+      make it available to every Product Team as a service.
+    when_not_to_use: >-
+      Do not use it for an unvalidated version. It installs nothing in a product, requires no team to
+      run the tooling and is not an approval gate.
+    inputs:
+      - fact: "That a tooling version is validated"
+        from: "tech:subdomain/generalization-validation"
+        personal_data: false
+        required: always
+        note: "No context-map row carries the tooling to or from Generalization & validation (contract open question 7)."
+    outputs:
+      - fact: "The offered freshness tooling"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [5]
+    errors:
+      - "tech.not-ready.freshness-tooling-not-validated"
+      - "tech.undecided.freshness-criteria-not-defined"
+      - "tech.declined.outside-ontology-freshness-measurement"
+    permission: "tech:permission/ontology-freshness-measurement/publish-freshness-tooling"
+    callers:
+      roles:
+        - "tech:role/ontology-quality-toolsmith"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The criteria the tooling tests are not set, and the route from validation is not on the context map (contract open questions 1 and 7)."
+
+  - id: "tech:operation/ontology-freshness-measurement/list-offered-freshness-tooling"
+    purpose: "List the freshness tooling versions offered to Product Teams, or that none is offered yet."
+    kind: query
+    when_to_use: >-
+      Use it when a Product Team's Catalog steward or Practitioner researcher, or the Ontology quality
+      toolsmith, wants to know which freshness tooling is offered.
+    when_not_to_use: >-
+      It changes nothing and shows nothing of any team's results or of which teams run the tooling.
+    inputs:
+      - fact: "The offered freshness tooling"
+        from: "tech:subdomain/ontology-quality-validation-tooling"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The offered freshness tooling"
+        to: "pt:role/catalog-steward"
+        personal_data: false
+    preconditions: []
+    guarantees: [5]
+    errors:
+      - "tech.not-found.ontology-validation-tooling-not-offered"
+    permission: "tech:permission/ontology-freshness-measurement/list-offered-freshness-tooling"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+        - "pt:role/practitioner-researcher"
+        - "tech:role/ontology-quality-toolsmith"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "tech:event/ontology-freshness-measurement/freshness-tooling-offered"
+    direction: emits
+    fact: "That a validated version of the freshness tooling is offered"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling"
+    counterpart: "pt:subdomain/catalog-stewardship-change-control"
+    operation: "tech:operation/ontology-freshness-measurement/publish-freshness-tooling"
+
+open_questions:
+  - "No operation records or keeps a freshness report: the report goes to the role that ran it, and whether a Product Team's results come back to the Technical Team is not defined (contract open question 5)."
+  - "No operation acts on a stale entry or sets a review date: that is the Product Team's, in Catalog stewardship & change control."
+  - "No operation checks the tool catalog against the deployed API version: where that sits is not agreed (contract open question 6)."
+  - "No operation hands the tooling to Cross-context validation: no context-map row (contract open question 7)."
+  - "Other journeys use this capability (coaching, practice assessment, the Product Team's pre-release check, RAG source review and rule review); only their shared needs are designed here."

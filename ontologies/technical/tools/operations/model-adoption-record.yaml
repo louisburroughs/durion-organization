@@ -1,0 +1,141 @@
+# Tool design for the capability "Model adoption record". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/model-adoption-record, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/shared-model-reuse, stage 5, and the capability contract only.
+# Kept visible: the mode is deterministic, so no approval block is written. The adopting team's approved
+# adoption is an input fact, never a request to approve. The record names teams, never a person. No
+# operation approves, requires or stops an adoption, judges compatibility, changes a model or its governing
+# team, or changes a team's ontology. Adoptions of recommended items stay in the one register.
+
+id: "tech:tools/operations/model-adoption-record"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/model-adoption-record"
+contract: "tech:catalog/contract/model-adoption-record"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a shared semantic model registry Durion builds."
+
+operations:
+  - id: "tech:operation/model-adoption-record/record-adoption"
+    purpose: "Record that a team has adopted a registered model, in the version the registry entry names, once the team has approved the adoption."
+    kind: command
+    when_to_use: >-
+      Use it when a Product Team's approved adoption of a registered model is passed on from its shared
+      model registration, after the team has recorded the dependency in its own product. It records by
+      rule, with no judgement.
+    when_not_to_use: >-
+      Never for an adoption the team has not approved, for a recommended component or packaged
+      innovation (those go to the recommendation and adoption register), or for a decision not to adopt.
+      It approves, requires or changes nothing in the model or the team's ontology.
+    inputs:
+      - fact: "An adopted model"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+        note: "From Shared model registration, approved by the team's Domain modeler; an input fact, not a request to approve. How it reaches the record is open (contract open question 2)."
+      - fact: "The registry entry"
+        from: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The adoption record entry"
+        to: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "tech.not-found.registered-model-not-found"
+      - "tech.not-ready.model-adoption-not-approved"
+      - "tech.declined.recommended-item-adoption-sits-in-one-register"
+      - "tech.undecided.registered-model-versioning-not-defined"
+      - "tech.declined.outside-model-adoption-record"
+      - "tech.undecided.decision-not-to-adopt-recording-not-defined"
+    permission: "tech:permission/model-adoption-record/record-adoption"
+    callers:
+      roles:
+        - "tech:role/semantic-registry-curator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "How an adoption reaches the record, the versioning convention and whether a decision not to adopt is recorded are open (contract open questions 1 to 3)."
+
+  - id: "tech:operation/model-adoption-record/list-recorded-adopters"
+    purpose: "List the teams recorded as having adopted a registered model, each with its version, or that none is recorded."
+    kind: query
+    when_to_use: >-
+      Use it when the registry must reach a model's adopters, for example to warn them of a faulty or
+      withdrawn model, or when the Semantic registry curator checks who uses a model.
+    when_not_to_use: >-
+      It changes nothing. It is not proof that no other team uses the model: it shows only recorded
+      adoptions. It returns no adopter of a recommended component.
+    inputs:
+      - fact: "A request for the recorded adopters"
+        from: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+        required: always
+        note: "Which registered model is asked about."
+    outputs:
+      - fact: "The recorded adopters of a model"
+        to: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+    preconditions: [1, 4]
+    guarantees: [5]
+    errors:
+      - "tech.not-found.registered-model-not-found"
+    permission: "tech:permission/model-adoption-record/list-recorded-adopters"
+    callers:
+      roles:
+        - "tech:role/semantic-registry-curator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Readers outside the registry (the governing team, other adopters) are not recorded (contract open question 6)."
+
+  - id: "tech:operation/model-adoption-record/read-adoption"
+    purpose: "Read whether a named team is recorded as having adopted a registered model, and in which version."
+    kind: query
+    when_to_use: >-
+      Use it to confirm that a team's adoption has been recorded after stage 5 of the reuse journey, or
+      to see which version a team is recorded as using.
+    when_not_to_use: >-
+      It changes nothing and is not the team's own dependency record, which stays in its product.
+    inputs:
+      - fact: "The adoption record entry"
+        from: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+        required: always
+        note: "Which model and team are asked about."
+    outputs:
+      - fact: "The adoption record entry"
+        to: "tech:role/semantic-registry-curator"
+        personal_data: false
+    preconditions: [1, 4]
+    guarantees: [1, 5]
+    errors:
+      - "tech.not-found.registered-model-not-found"
+      - "tech.not-found.model-adoption-not-found"
+    permission: "tech:permission/model-adoption-record/read-adoption"
+    callers:
+      roles:
+        - "tech:role/semantic-registry-curator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the adopting team's Domain modeler may read its own record entry is not recorded (contract open question 6)."
+
+events: []
+
+open_questions:
+  - "No event is written: the cross-domain contract for the row 'shared model registry; originating team governs' does not list the adopted model reaching this record, so it is named as an input fact only (contract open question 2)."
+  - "No operation ends or changes an adoption when a team stops using a model or its product changes hands (tech.undecided.model-adoption-end-not-defined; contract open question 4)."
+  - "No dispose operation: the retention schedule sets no period for this record (contract open question 5)."
+  - "Other journeys use this capability (fault or withdrawal, version update, governance hand-over, shared model contribution); those uses are outside this design."
+  - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the record names teams, never a person."

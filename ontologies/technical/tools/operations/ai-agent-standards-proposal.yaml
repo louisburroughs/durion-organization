@@ -1,0 +1,218 @@
+# Tool design for the capability "AI agent standards proposal". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/ai-agent-standards-proposal, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: mode is AI-assisted, so an AI agent drafts only in a session a person drives, and only a
+# person holding the Standards proposer role approves or declines. No operation approves, publishes or
+# binds AI standards, or oversees, halts or changes a product's agent.
+
+id: "tech:tools/operations/ai-agent-standards-proposal"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/ai-agent-standards-proposal"
+contract: "tech:catalog/contract/ai-agent-standards-proposal"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+
+operations:
+  - id: "tech:operation/ai-agent-standards-proposal/propose-agent-requirements-draft"
+    purpose: "Draft, with AI help, requirements for product AI agents' behaviour, autonomy and checks, and put them to the Standards proposer."
+    kind: command
+    when_to_use: >-
+      Use it when no approved AI agent requirements exist, or experience, an incident, a model change or a
+      policy change shows they need revising. An AI agent may help only in a session a person is driving.
+    when_not_to_use: >-
+      It sends nothing to Standards and binds no team. Do not use it to take a draft from Agent requirements
+      drafting while the hand-off is undecided, or to oversee or change a product's agent.
+    inputs:
+      - fact: "Agent framework and tooling knowledge"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Graph source is Automation & agent tooling; no context-map row (contract open question 2)."
+      - fact: "Agent methods"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Graph source is Domain agent methods; no context-map row (contract open question 2)."
+      - fact: "A draft from Agent requirements drafting"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Hand-off not stated (contract open question 1)."
+      - fact: "Security and privacy policies built into the draft"
+        from: "tech:subdomain/technical-standards"
+        personal_data: false
+        required: conditional
+        note: "When a policy applies; built in by Security policy incorporation."
+      - fact: "The approved AI standards in force"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: conditional
+        note: "For a revision."
+    outputs:
+      - fact: "Drafted AI agent requirements"
+        to: "tech:role/standards-proposer"
+        personal_data: false
+    preconditions: [3, 4]
+    guarantees: [2, 5]
+    errors:
+      - "mgmt.not-found.standard-not-published"
+      - "tech.undecided.agent-requirements-drafting-handoff"
+      - "tech.declined.agent-oversight-stays-with-product-team"
+    permission: "tech:permission/ai-agent-standards-proposal/propose-agent-requirements-draft"
+    callers:
+      roles:
+        - "tech:role/standards-proposer"
+        - "tech:role/agent-tooling-engineer"
+        - "tech:role/agent-methods-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 and 2: the hand-off with Agent requirements drafting and the route from AI & Agent Engineering."
+
+  - id: "tech:operation/ai-agent-standards-proposal/approve-agent-requirements-proposal"
+    purpose: "Approve drafted AI agent requirements as the Technical Team's proposal and submit them to Standards."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Standards proposer role has weighed the drafted requirements and owns
+      them as the Technical Team's proposal.
+    when_not_to_use: >-
+      Never called by an AI agent. Approving here submits a proposal; it approves or publishes no AI standard
+      and binds no team. Not usable while what the requirements hold or consultation first is undecided.
+    inputs:
+      - fact: "Drafted AI agent requirements"
+        from: "tech:subdomain/technical-standards"
+        personal_data: false
+        required: always
+      - fact: "The Standards proposer's decision"
+        from: "tech:role/standards-proposer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Proposed AI agent requirements"
+        to: "mgmt:subdomain/standards"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 4, 5]
+    errors:
+      - "tech.not-found.standard-proposal-draft-not-found"
+      - "tech.not-ready.standard-proposal-not-approved"
+      - "mgmt.not-found.standard-not-published"
+      - "tech.declined.standard-proposal-binds-no-team"
+      - "tech.undecided.standard-proposal-content-not-defined"
+      - "tech.undecided.standards-consultation-before-submission"
+      - "tech.undecided.standard-proposal-resubmission-after-decline"
+    permission: "tech:permission/ai-agent-standards-proposal/approve-agent-requirements-proposal"
+    callers:
+      roles:
+        - "tech:role/standards-proposer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/standards-proposer"
+      moment: before_effect
+      what_is_approved: "That the drafted requirements are the Technical Team's proposal and go to Standards."
+    open: true
+    open_note: "Contract open questions 3, 4 and 6: content, consultation first, resubmission after a return."
+
+  - id: "tech:operation/ai-agent-standards-proposal/decline-agent-requirements-draft"
+    purpose: "Decline drafted AI agent requirements, so that nothing is submitted to Standards."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Standards proposer role does not own the draft as a proposal.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws nothing already submitted and changes no AI standard in force.
+    inputs:
+      - fact: "Drafted AI agent requirements"
+        from: "tech:subdomain/technical-standards"
+        personal_data: false
+        required: always
+      - fact: "The Standards proposer's decision"
+        from: "tech:role/standards-proposer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Drafted AI agent requirements"
+        to: "tech:subdomain/technical-standards"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "tech.not-found.standard-proposal-draft-not-found"
+      - "tech.declined.standard-proposal-draft-not-accepted"
+    permission: "tech:permission/ai-agent-standards-proposal/decline-agent-requirements-draft"
+    callers:
+      roles:
+        - "tech:role/standards-proposer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/standards-proposer"
+      moment: before_effect
+      what_is_approved: "That the drafted requirements are not submitted."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/ai-agent-standards-proposal/read-agent-requirements-proposal"
+    purpose: "Read submitted AI agent requirements and the decision Standards returned on them."
+    kind: query
+    when_to_use: >-
+      Use it to see what the Technical Team proposed for product AI agents and whether Standards approved it
+      or returned it with reasons.
+    when_not_to_use: >-
+      It changes nothing and never returns a draft as a proposal or a proposal as approved AI standards; the
+      standards in force are read from Standards' publication.
+    inputs:
+      - fact: "Which proposal is asked for"
+        from: "tech:subdomain/technical-standards"
+        personal_data: false
+        required: always
+      - fact: "Standards' decision on the proposal"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: conditional
+        note: "Once Standards has decided; an input fact."
+    outputs:
+      - fact: "The proposal with Standards' decision"
+        to: "tech:role/standards-proposer"
+        personal_data: false
+    preconditions: [5]
+    guarantees: [4]
+    errors:
+      - "tech.not-found.standard-proposal-not-found"
+    permission: "tech:permission/ai-agent-standards-proposal/read-agent-requirements-proposal"
+    callers:
+      roles:
+        - "tech:role/standards-proposer"
+        - "tech:role/agent-tooling-engineer"
+        - "mgmt:role/standards-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Cross-domain contract open question 3: by when Standards decides."
+
+events:
+  - id: "tech:event/ai-agent-standards-proposal/ai-agent-requirements-proposed"
+    direction: emits
+    fact: "Proposed AI agent requirements"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements"
+    counterpart: "mgmt:subdomain/standards"
+    operation: "tech:operation/ai-agent-standards-proposal/approve-agent-requirements-proposal"
+
+open_questions:
+  - "The hand-off with Agent requirements drafting is not stated; no operation receives its draft (contract open question 1)."
+  - "No row carries agent tooling or method knowledge into Technical standards (contract open question 2)."
+  - "The Management side (mgmt:capability/ai-agent-standards-approval) has no contract or event id yet; the two sides' ids are to be aligned by the main session."
+  - "Other journeys use this capability; those uses are outside this design."
+  - "No review of the personal-data flags by Data Management & Security has been done."

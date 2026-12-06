@@ -1,0 +1,101 @@
+---
+id: mgmt:catalog/capability/product-ontology-guideline-approval
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/product-ontology-guideline-approval]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Shared Operations, Standards; Responsibilities confirmed in review, "Approving technical standards proposed by the Technical Team")
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - guidelines/product-ontology/README.md
+  - CLAUDE.md
+  - mgmt:catalog/capability/standards-publication-and-versioning
+  - mgmt:catalog/capability/organization-ontology-stewardship
+  - tech:catalog/contract/technical-standards-to-standards-proposed-and-approved-standards
+---
+
+# Product-ontology guideline approval
+
+Approves the product-ontology guidelines the Technical Team proposes as standards every product ontology follows. (Graph description, meaning unchanged.)
+
+## Where it sits
+
+Standards subdomain, Shared Operations domain, Management Team (Management domain map, Standards row: "Approving the technical standards the Technical Team proposes ... Only approved standards bind teams"). The product-ontology guidelines say the same of themselves: "Management Team (Standards): Approves these guidelines. Only approved rules are binding" (`guidelines/product-ontology/README.md`, Who this is for, and who decides). A subdomain says where the responsibility lives; it does not act.
+
+What does not sit here:
+
+- Drafting a guideline and owning its methods: the Technical Team, Knowledge Engineering (`tech:capability/product-ontology-guideline-drafting`; README: the Technical Team "owns the methods and tooling in these guidelines and proposes changes to them").
+- Publishing an approved guideline and keeping its versions: [Standards publication and versioning](standards-publication-and-versioning.md), in the same subdomain.
+- Recording the decision in a "Decisions from review" table and marking the rule Established in the repository: Governance, which keeps this repository ([Organization ontology stewardship](organization-ontology-stewardship.md)). How the decision passes from Standards to Governance is not modelled (journey gap, stage 3; open question 2).
+- A team's request for an exception to an approved guideline: Standards exception handling (`mgmt:capability/standards-exception-and-non-conformance-handling`), after the Technical Team's advice (domain map, Standards row).
+- A product's own ontology: its Product Team (README; Product Team domain map, Product Ontology).
+
+The graph relates it to the Technical Team's Knowledge Engineering domain ("proposal of the guidelines and methods") and to the Product Team's Product Ontology domain ("adherence to the approved guidelines").
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Standards steward (`mgmt:role/standards-steward`).
+- Contributing: Chief technology officer (`mgmt:role/chief-technology-officer`), "technical judgement on the proposed guidelines".
+- In the journey *Approving a product-ontology guideline*: the Technical Team's Ontology quality toolsmith at the review (stage 2), and the Governance rules steward at the recording (stage 3).
+
+## How it is done
+
+Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can review proposed guidelines against existing rules and decisions; a role holder approves because they bind every product ontology.
+
+## Starts when
+
+The Technical Team proposes a new or changed product-ontology guideline (journey trigger, `mgmt:journey/product-ontology-guideline-approval`). In `tech:journey/product-ontology-guideline-revision` (stage 4, "Submission for approval as a standard") the proposal is submitted to Standards; whether it arrives from Knowledge Engineering directly or through Technical standards is not stated (gap in that journey; open question 3).
+
+## Ends when
+
+The guideline is approved as a standard and passes to publication, or it stays Proposed with the reasons (journey outcome, candidate). It is marked Established in `guidelines/product-ontology` only once the decision is recorded (`CLAUDE.md`: "never upgrade a proposed rule to established without a recorded decision"); the marking itself sits in Governance.
+
+## Exceptions
+
+Settled by the repository's own rules (repository guidance, not catalog rules):
+
+- An AI review of a proposed guideline is not an approval: a role holder decides (graph mode reason).
+- A guideline Standards has approved is not marked Established until the decision is recorded (`CLAUDE.md`, Product ontology guidelines).
+
+Not settled; each is an open question:
+
+- A guideline reaches Standards and the Product Teams' ontology stewards have not been heard (journey gap, stage 2).
+- A guideline that did not start as a Technical Team proposal, for example rules 16 to 24, which `CLAUDE.md` says come from this repository's decisions rather than the operating model.
+- A proposal to retire a guideline.
+
+## Rules it depends on
+
+No catalog policy or invariant states these rules yet; they are in the domain map, the guidelines and the repository guidance:
+
+- "Only approved standards bind teams" (Management domain map, Standards row); "Only approved rules are binding" (`guidelines/product-ontology/README.md`).
+- Established and Proposed: a Proposed rule is "recommended practice that still needs ratification" (README, How to read the rules); it is not upgraded to Established without a recorded decision (`CLAUDE.md`).
+- The only constraints a team must accept as they are include Management-approved standards (`CLAUDE.md`, Context-map design rules; Technical and Product Team context maps).
+
+## Used by
+
+- `mgmt:journey/product-ontology-guideline-approval`, stage 2 ("Review against product ontology practice") and stage 3 ("Approval decision and recording"). Written for this journey.
+- Also, per the graphs: `mgmt:journey/organization-ontology-change`, stage 3 ("Decision on the change"; gap: guideline changes go through Standards after the Technical Team proposes them); `tech:journey/product-ontology-guideline-revision`, stage 4.
+
+## Specification
+
+[`../specifications/product-ontology-guideline-approval.feature`](../specifications/product-ontology-guideline-approval.feature)
+
+## Contract
+
+[`../contracts/product-ontology-guideline-approval.md`](../contracts/product-ontology-guideline-approval.md) (draft). No cross-domain contract: no context-map row carries a product-ontology guideline between Knowledge Engineering and Standards (open question 3).
+
+## Open questions
+
+1. How the Product Teams' ontology stewards are heard before approval (journey gap, stage 2). No scenario states it.
+2. How a guideline decision in Standards reaches a "Decisions from review" table, and which table (journey gap, stage 3; `mgmt:catalog/capability/organization-ontology-stewardship`, open question 6). The only internal row between the two domains is "Governance | Standards | Approval of standards", which runs from Governance to Standards.
+3. How a proposed guideline reaches Standards: from Knowledge Engineering directly, or through Technical standards on the row "proposed ⇄ approved standards" (Technical context map). The Management context map has no row carrying proposals into Standards from either (gap, `tech:journey/product-ontology-guideline-revision`, stage 4).
+4. Whether the rules already tagged Established (1 to 10 and 15) count as approved by Standards; no approval of them is recorded.
+5. Whether a guideline proposed from a repository decision rather than by the Technical Team (rules 16 to 24) needs a Technical Team proposal before Standards decides.
+6. Whether the Chief technology officer's judgement is required for every guideline, and whether the Management Team decides by consensus or the Standards steward decides alone (roles are candidates; park in the Management domain map's open questions).
+7. Whether consistency checks (`tech:capability/ontology-consistency-checking`, stage 2) must pass before Standards decides.
+8. How Standards reviews a proposal and by when it decides: not set, as for technical standards ("How Standards reviews a proposal (who is consulted, whether Product Teams comment before approval) is not set in the domain map", gap in `mgmt:journey/technical-standard-approval`, stage 2).

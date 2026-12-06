@@ -1,0 +1,217 @@
+# Tool design for the capability "Standards publication and guidance" (Technical Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/standards-publication-and-guidance, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/technical-standard-proposal, stages 6 and 8, and the capability contract only.
+# Kept visible: the mode is ai-autonomous, so guidance and answers are given unattended and the
+# Standards proposer reviews AFTER the effect; the review must not be built as a step guidance waits on.
+# No operation publishes the approved text (the boundary with Standards is undecided), approves,
+# versions or retires a standard, decides an exception, or approves or gates a team's choice.
+
+id: "tech:tools/operations/standards-publication-and-guidance"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/standards-publication-and-guidance"
+contract: "tech:catalog/contract/standards-publication-and-guidance"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+
+operations:
+  - id: "tech:operation/standards-publication-and-guidance/publish-standard-guidance"
+    purpose: "Publish guidance to the teams on meeting an approved, published standard."
+    kind: command
+    when_to_use: >-
+      Use it once Standards has approved and published a standard, so that the Product Teams have help to
+      meet it. An AI agent may publish it with no person present; the Standards proposer reviews it afterwards.
+    when_not_to_use: >-
+      Never for a standard Standards has not approved or published, and never to publish the approved text
+      while the boundary with Standards is undecided. Guidance adds no requirement and approves no choice.
+    inputs:
+      - fact: "The approved standard"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: always
+      - fact: "Reference architectures and patterns as help"
+        from: "tech:subdomain/reference-architectures-patterns"
+        personal_data: false
+        required: conditional
+        note: "When they help to meet the standard."
+      - fact: "Guidance on approved accessibility and design standards"
+        from: "tech:subdomain/design-systems-ux-practices"
+        personal_data: false
+        required: conditional
+        note: "When the standard is a design or accessibility standard."
+    outputs:
+      - fact: "Guidance to meet an approved standard"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 4, 5, 6]
+    errors:
+      - "mgmt.not-ready.standard-not-approved"
+      - "mgmt.not-found.standard-not-published"
+      - "tech.declined.standard-guidance-adds-no-requirement"
+      - "mgmt.undecided.standards-publication-boundary-with-technical-team"
+      - "mgmt.undecided.standard-version-and-transition-rules"
+    permission: "tech:permission/standards-publication-and-guidance/publish-standard-guidance"
+    callers:
+      roles:
+        - "tech:role/standards-proposer"
+        - "tech:role/reference-architect"
+        - "tech:role/design-system-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/standards-proposer"
+      moment: after_effect
+      what_is_approved: "That each guidance published since the last review helps meet an approved standard and adds no requirement."
+    open: true
+    open_note: "Contract open questions 1, 4 and 5: the boundary with Standards' publication, a review that finds guidance wrong, new versions."
+
+  - id: "tech:operation/standards-publication-and-guidance/publish-proposal-as-advice"
+    purpose: "Show a proposed standard to the teams, marked as advice that binds nobody."
+    kind: command
+    when_to_use: >-
+      Use it when a proposed standard Standards has not yet decided is to be shown to the teams, so that
+      they see it only as advice.
+    when_not_to_use: >-
+      Never to show a proposal as a standard or without the advice marking. Not usable while it is
+      undecided whether teams are consulted before submission.
+    inputs:
+      - fact: "A proposed standard"
+        from: "tech:subdomain/technical-standards"
+        personal_data: false
+        required: always
+        note: "From Standards proposal drafting."
+    outputs:
+      - fact: "A proposal marked as advice"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [3, 5]
+    errors:
+      - "tech.declined.standard-proposal-binds-no-team"
+      - "tech.undecided.standards-consultation-before-submission"
+    permission: "tech:permission/standards-publication-and-guidance/publish-proposal-as-advice"
+    callers:
+      roles:
+        - "tech:role/standards-proposer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/standards-proposer"
+      moment: after_effect
+      what_is_approved: "That each proposal shown since the last review is marked as advice."
+    open: true
+    open_note: "Contract open question 3: when a proposal is shown to teams is undecided."
+
+  - id: "tech:operation/standards-publication-and-guidance/issue-guidance-answer"
+    purpose: "Answer a team's question on meeting an approved standard."
+    kind: command
+    when_to_use: >-
+      Use it when a team's question on meeting an approved standard has reached Technical standards. An AI
+      agent may answer with no person present; the Standards proposer reviews answers afterwards.
+    when_not_to_use: >-
+      Not usable while no route carries a team's question in. An answer decides no exception, approves no
+      choice and adds no requirement; a team wanting to depart from a standard asks Standards.
+    inputs:
+      - fact: "A team's question on meeting an approved standard"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: open
+        note: "An input fact, not a request to approve. Contract open question 2: no row carries it."
+      - fact: "The approved standard"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "An answer to a team's question"
+        to: "pt:role/product-engineer"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [2, 5, 6]
+    errors:
+      - "mgmt.not-ready.standard-not-approved"
+      - "mgmt.not-found.standard-not-published"
+      - "tech.declined.standard-guidance-adds-no-requirement"
+      - "tech.undecided.standards-question-route-not-defined"
+    permission: "tech:permission/standards-publication-and-guidance/issue-guidance-answer"
+    callers:
+      roles:
+        - "tech:role/standards-proposer"
+        - "tech:role/reference-architect"
+        - "tech:role/design-system-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/standards-proposer"
+      moment: after_effect
+      what_is_approved: "That each answer given since the last review helps meet an approved standard and adds no requirement."
+    open: true
+    open_note: "Contract open questions 2 and 4: the route for a team's question, and a review that finds an answer wrong."
+
+  - id: "tech:operation/standards-publication-and-guidance/list-standards-guidance"
+    purpose: "List the approved standards that have guidance, the proposals shown as advice, and what was given since the last review."
+    kind: query
+    when_to_use: >-
+      Use it when a team looks for help with the standards in force, or for the Standards proposer's
+      review afterwards.
+    when_not_to_use: >-
+      It changes nothing. It is not the list of standards in force, which Standards publishes.
+    inputs:
+      - fact: "Guidance to meet an approved standard"
+        from: "tech:subdomain/technical-standards"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The standards guidance in force"
+        to: "pt:role/product-engineer"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [1, 3, 5]
+    errors:
+      - "tech.not-found.standard-guidance-not-found"
+    permission: "tech:permission/standards-publication-and-guidance/list-standards-guidance"
+    callers:
+      roles:
+        - "tech:role/standards-proposer"
+        - "tech:role/reference-architect"
+        - "tech:role/design-system-steward"
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "tech:event/standards-publication-and-guidance/standard-guidance-published"
+    direction: emits
+    fact: "Guidance to meet an approved standard"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/technical-standards-to-product-engineering-technical-standards"
+    counterpart: "pt:subdomain/product-engineering"
+    operation: "tech:operation/standards-publication-and-guidance/publish-standard-guidance"
+  - id: "tech:event/standards-publication-and-guidance/proposal-shown-as-advice"
+    direction: emits
+    fact: "A proposal marked as advice"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/technical-standards-to-product-engineering-technical-standards"
+    counterpart: "pt:subdomain/product-engineering"
+    operation: "tech:operation/standards-publication-and-guidance/publish-proposal-as-advice"
+
+open_questions:
+  - "No operation publishes the approved text: the boundary with Standards' publication is undecided (contract open question 1)."
+  - "No operation takes in a team's question by itself: no row carries it (contract open question 2); issue-guidance-answer stops on tech.undecided.standards-question-route-not-defined."
+  - "No operation withdraws guidance, on a wrong review or on a retirement (contract open question 4; mgmt:journey/standard-retirement, stage 7, not in scope)."
+  - "Other journeys use this capability; those uses are outside this design."
+  - "No review of the personal-data flags by Data Management & Security has been done."

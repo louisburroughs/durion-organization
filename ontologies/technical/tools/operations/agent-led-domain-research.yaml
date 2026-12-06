@@ -1,0 +1,208 @@
+# Tool design for the capability "Agent-led domain research". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/agent-led-domain-research, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/ontology-method-development, stage 4, and the capability contract only.
+# Kept visible: no operation here researches a team's domain, puts anything into a team's RAG
+# or catalog, decides meaning, runs a domain agent for a team or requires a team to apply the method.
+
+id: "tech:tools/operations/agent-led-domain-research"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/agent-led-domain-research"
+contract: "tech:catalog/contract/agent-led-domain-research"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+
+operations:
+  - id: "tech:operation/agent-led-domain-research/propose-domain-research-method"
+    purpose: "Draft a version of the method by which domain agents gather, cite and keep evidence, and put it forward for approval."
+    kind: command
+    when_to_use: >-
+      Use it when domain agents need a new or revised way to research, or when the research method
+      is to be aligned with a revised ontology engineering method, once the knowledge-engineering
+      method it follows is available. An AI agent may draft the version; it goes nowhere until the
+      Agent methods engineer approves it.
+    when_not_to_use: >-
+      Never use it to research a Product Team's own domain or fill a team's RAG: the team's agents
+      do that under the approved method. It decides no meaning and approves nothing in any catalog.
+    inputs:
+      - fact: "The knowledge-engineering method"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+      - fact: "A revised ontology engineering method"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: open
+        note: "No hand-off step is defined for a revision to reach Domain agent methods (contract open question 1)."
+      - fact: "The need for a new or revised method"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "From a Product Team, Knowledge Engineering or the Technical Team's experiments; no context-map row carries a Product Team's need (contract open question 6)."
+    outputs:
+      - fact: "A drafted research method version, awaiting approval"
+        to: "tech:role/agent-methods-engineer"
+        personal_data: false
+    preconditions: [1, 4]
+    guarantees: [1, 2, 3]
+    errors:
+      - "tech.not-ready.knowledge-engineering-method-not-available"
+      - "tech.undecided.ontology-method-to-agent-methods-handoff-not-defined"
+      - "tech.undecided.domain-research-method-trial-domain-not-defined"
+      - "tech.declined.outside-agent-led-domain-research"
+    permission: "tech:permission/agent-led-domain-research/propose-domain-research-method"
+    callers:
+      roles:
+        - "tech:role/agent-methods-engineer"
+        - "tech:role/ontology-methodologist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/agent-methods-engineer"
+      moment: before_effect
+      what_is_approved: "That the drafted version keeps findings cited, drawn from allowed sources, named by jurisdiction where binding, and apart from policy."
+    open: true
+    open_note: "Contract open questions 1, 4 and 6: no hand-off of a revised ontology method, no recorded trial domain, and no row carrying a Product Team's need."
+
+  - id: "tech:operation/agent-led-domain-research/approve-domain-research-method"
+    purpose: "Approve a drafted version of the research method so that it is available to Product Teams."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Agent methods engineer role has checked the drafted version
+      and finds that it keeps every finding cited, drawn from allowed sources, sourced and named by
+      jurisdiction where it binds, and kept as evidence until a steward decides.
+    when_not_to_use: >-
+      Never called by an AI agent. It puts nothing into any team's RAG or catalog and requires no
+      team to apply the method. Do not describe the version as tested while no test is defined.
+    inputs:
+      - fact: "A drafted research method version, awaiting approval"
+        from: "tech:subdomain/domain-agent-methods"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline"
+        from: "tech:role/agent-methods-engineer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved research method"
+        to: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [4, 5]
+    errors:
+      - "tech.not-found.domain-research-method-not-found"
+    permission: "tech:permission/agent-led-domain-research/approve-domain-research-method"
+    callers:
+      roles:
+        - "tech:role/agent-methods-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/agent-methods-engineer"
+      moment: before_effect
+      what_is_approved: "That the drafted version may be made available to Product Teams."
+    open: true
+    open_note: "Contract open questions 2 and 3: no test of the method is defined, and whether the Agent methods engineer approves alone is not recorded."
+
+  - id: "tech:operation/agent-led-domain-research/decline-domain-research-method"
+    purpose: "Decline a drafted version that does not keep findings cited, allowed or apart from policy, so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Agent methods engineer role finds the drafted version lets an
+      agent leave a fact uncited, use a source outside its list, state a binding point without its
+      jurisdiction, or treat a finding as policy.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no version approved earlier.
+    inputs:
+      - fact: "A drafted research method version, awaiting approval"
+        from: "tech:subdomain/domain-agent-methods"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline"
+        from: "tech:role/agent-methods-engineer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That no version stands"
+        to: "tech:role/agent-methods-engineer"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [4]
+    errors:
+      - "tech.not-found.domain-research-method-not-found"
+      - "tech.declined.domain-research-method-not-accepted"
+    permission: "tech:permission/agent-led-domain-research/decline-domain-research-method"
+    callers:
+      roles:
+        - "tech:role/agent-methods-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/agent-methods-engineer"
+      moment: before_effect
+      what_is_approved: "That the drafted version does not stand."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/agent-led-domain-research/read-domain-research-method"
+    purpose: "Read the approved research method a Product Team may apply to its own ontology work."
+    kind: query
+    when_to_use: >-
+      Use it when a Product Team wants the approved method its domain agents follow in gathering and
+      citing evidence, or when Automation & agent tooling builds tooling from it.
+    when_not_to_use: >-
+      It never returns a drafted version as approved. Reading it obliges no team to apply it.
+    inputs:
+      - fact: "The approved research method"
+        from: "tech:subdomain/domain-agent-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved research method"
+        to: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [4, 5]
+    errors:
+      - "tech.not-ready.domain-research-method-not-approved"
+      - "tech.not-ready.domain-agent-method-not-published"
+      - "tech.not-found.domain-research-method-not-found"
+    permission: "tech:permission/agent-led-domain-research/read-domain-research-method"
+    callers:
+      roles:
+        - "tech:role/agent-methods-engineer"
+        - "tech:role/ontology-methodologist"
+        - "pt:role/practitioner-researcher"
+        - "pt:role/domain-modeler"
+        - "pt:role/catalog-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "tech:event/agent-led-domain-research/domain-research-method-approved"
+    direction: emits
+    fact: "That an approved version of the research method is available to Product Teams"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods"
+    counterpart: "pt:subdomain/knowledge-acquisition-practitioner-research"
+    operation: "tech:operation/agent-led-domain-research/approve-domain-research-method"
+
+open_questions:
+  - "No operation receives a revised ontology engineering method: no hand-off step is defined (contract open question 1)."
+  - "No operation tests a version, and nothing records on whose domain it may be tried (contract open questions 2 and 4)."
+  - "The cross-domain contract lists the research method as open in its Exposed table; the event references it on the row it already realizes."
+  - "No review of the personal-data flags by Data Management & Security has been done."

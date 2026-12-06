@@ -1,0 +1,114 @@
+---
+id: tech:catalog/contract/capacity-planning-practice
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/capacity-planning-practice
+graph_nodes: [tech:capability/capacity-planning-practice]
+sources:
+  - tech:catalog/capability/capacity-planning-practice
+  - tech:catalog/specification/capacity-planning-practice
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - pt:catalog/invariant/consensus-not-voting
+  - pt:catalog/contract/capacity-and-cost-planning
+  - pt:catalog/contract/reliability-monitoring
+  - tech:catalog/contract/reliability-observability-practices-to-sre-observability-practices-tooling
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/knowledge-graph/graph.yaml
+---
+
+# Capacity planning practice: capability contract
+
+Promises every Product Team that a capacity planning practice and its tooling offered by the Technical Team were approved by the Reliability practice engineer before they were offered; and promises that the Technical Team forecasts no product's load, plans no product's capacity, runs nothing in production, binds no team and sets no budget. Written for `tech:journey/capacity-planning-practice-adoption`, stage 1 ("Guidance on forecasting"). The capability sits in **Reliability & observability practices** (`tech:subdomain/reliability-observability-practices`). The grouping of inputs and outputs and the name "capacity planning practice" are *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| A drafted capacity planning practice | A practice for forecasting a product's load, planning its capacity and cost and comparing actual use with the forecast, with its tooling, drafted with AI | Reliability & observability practices, same subdomain (graph mode reason) | no | always |
+| Load and usage metrics tooling | Tooling that gives a team its load and usage metrics for comparison with the forecast | Observability tooling engineer (`tech:role/observability-tooling-engineer`; graph, contributing role), same subdomain | no | Open: whether offered here or in Monitoring tooling provision (entry, open question 3) |
+| The approval or the decline of the practice | The Reliability practice engineer's decision on the drafted practice | Reliability practice engineer (`tech:role/reliability-practice-engineer`) | no | always, before a practice is offered |
+| That the offered practices are asked for | A Product Team that plans growth, a launch or a cost review looks for the capacity planning practices on offer (journey trigger) | SRE and DevOps, Product Teams. Open: by which row (entry, open question 2) | no | when a team asks |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The drafted practice, awaiting approval | The draft and its tooling | Reliability practice engineer | no |
+| An offered capacity planning practice | A practice and its tooling a Product Team may use to forecast its product's load, plan its capacity and cost and compare actual use with the forecast, in its own environment | Product Teams. Open: by which route (entry, open question 2); used in Capacity and cost planning (DevOps) and Reliability monitoring (SRE) | no |
+| That a practice is offered to no team | That the draft was declined or is not approved | Reliability & observability practices | no |
+
+## Preconditions
+
+1. A drafted capacity planning practice exists (specification, first and second scenarios, Given).
+2. For a practice to be offered: the Reliability practice engineer has approved it (scenario "A capacity planning practice is offered only once the Reliability practice engineer has approved it"; graph candidate mode).
+3. For offered practices to be listed: at least one practice has been offered (guarantee 3).
+
+## Guarantees
+
+1. A practice is offered only once the Reliability practice engineer has approved it (scenario "A capacity planning practice is offered only once the Reliability practice engineer has approved it").
+2. A drafted practice that is not approved, or is declined, is offered to no team, and the practices already offered are unchanged (scenario "A drafted practice that is not approved, or is declined, is offered to no team").
+3. An approved practice and its tooling are offered to every Product Team, as a service published once (first scenario; Technical context map, domain coupling, open host service). The route is open (entry, open question 2).
+4. Provided, not run: the Technical Team forecasts no product's load, plans no product's capacity, computes no product's comparison of actual use with the forecast, buys or changes no capacity and runs nothing in production (scenario "A Product Team forecasts its load and plans its capacity itself"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1; Technical domain map, scope decisions "DevOps, CI/CD & reliability" and "Production operations"; Product Team context map, section 4).
+5. An offered practice binds no team; only a standard approved in Standards binds (scenario "An offered practice binds no team and sets no budget"; Technical domain map, purpose).
+6. A practice agrees, commits and changes no team's budget; the operating budget changes only by the team's consensus (same scenario; `pt:catalog/invariant/consensus-not-voting`; `pt:catalog/contract/capacity-and-cost-planning`, guarantee 3).
+
+It promises nothing about what a practice contains, what a capacity plan's approval commits, the periods a plan covers, where tracked cost comes from, what is checked before approval, or how a superseded practice is withdrawn (entry, open questions 4 to 7).
+
+## Error behaviour
+
+All `tech.` codes are new and proposed in this run's notes. The `pt.` codes exist. No scenario covers the `not-found` and `undecided` rows.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A drafted practice is asked about, approved or declined and none exists (precondition 1) | `tech.not-found.capacity-planning-practice-draft-not-found` | Nothing is changed | Has the practice drafted |
+| A practice is to be offered and the Reliability practice engineer has not approved it (precondition 2) | `tech.not-ready.capacity-planning-practice-not-approved` | The practice is offered to no team (guarantee 2) | Takes the draft to the Reliability practice engineer |
+| The Reliability practice engineer declines a drafted practice | `tech.declined.capacity-planning-practice-not-accepted` | The practice is offered to no team; practices already offered are unchanged (guarantee 2) | Changes the draft and proposes it again |
+| Offered practices are asked for and none has been offered (precondition 3) | `tech.not-found.no-capacity-planning-practice-offered` | Nothing is returned as offered; a draft is not returned in its place | Waits for, or asks for, a practice; the team's own capacity planning is unaffected |
+| The capability is asked to forecast a product's load, plan its capacity, compute its comparison of actual use with the forecast, buy or change capacity, or run tooling in a product | `tech.declined.capacity-planning-is-provided-not-run` | Nothing is done in any product (guarantee 4) | Takes it to the Product Team that owns the product (Capacity and cost planning; Reliability monitoring) |
+| The capability is asked to require a team to use a practice, or to treat it as binding | `tech.declined.capacity-planning-practice-is-not-a-requirement` | No team is required to use it (guarantee 5) | A requirement comes only from a standard approved in Standards, proposed through Technical standards |
+| A practice is asked to agree, commit or change a team's budget | `tech.declined.capacity-practice-sets-no-budget` | No budget is changed (guarantee 6) | The team agrees its budget by consensus in Operating budget planning |
+| A practice is to be offered to SRE or DevOps and it is not recorded which context-map row carries it | `tech.undecided.capacity-planning-practice-route-to-product-team` | The practice stays approved and unoffered on any unrecorded route | Stops and raises the open question (entry, open questions 1 and 2) |
+| It is needed whether load and usage metrics tooling is offered here or in Monitoring tooling provision | `tech.undecided.capacity-usage-metrics-tooling-split` | Nothing is offered on an assumed split | Stops and raises the open question (entry, open question 3) |
+| It is needed what is checked before a practice is approved | `tech.undecided.capacity-planning-practice-checks-before-approval` | Nothing is approved on an assumed check | Stops and raises the open question (entry, open question 5) |
+| A practice would say what a capacity plan's approval commits | `pt.undecided.capacity-plan-budget-commitment` (existing) | Nothing is offered on an assumption | Stops and raises the open question (entry, open question 6) |
+| A practice would say which periods a capacity plan covers | `pt.undecided.capacity-plan-periods-undefined` (existing) | Nothing is offered on an assumption | Stops and raises the open question (entry, open question 6) |
+| A practice would say where the tracked cost of capacity comes from | `pt.undecided.capacity-cost-tracking-source-undefined` (existing) | Nothing is offered on an assumption | Stops and raises the open question (entry, open question 6) |
+
+## Rules enforced
+
+- [tech:catalog/policy/tools-development-sandboxes-are-non-production](../policies/tools-development-sandboxes-are-non-production.md) (point 1): guarantee 4, `tech.declined.capacity-planning-is-provided-not-run`.
+- [pt:catalog/invariant/consensus-not-voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md): guarantee 6, `tech.declined.capacity-practice-sets-no-budget`.
+- "Demonstrate, don't police" and "Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose; no catalog rule entry): guarantee 5, `tech.declined.capacity-planning-practice-is-not-a-requirement`.
+- The capability's candidate mode (graph): precondition 2, guarantees 1 and 2. A candidate, not a rule.
+
+## Related capabilities
+
+Edges to other capabilities of `tech:journey/capacity-planning-practice-adoption`. Report only; proposed.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Capacity planning practice | precedes | Capacity and cost planning (`pt:capability/capacity-and-cost-planning`) | Stage 1 before stage 2. A team uses a practice by choice (guarantee 5) and that contract lists no input from this capability, so not `requires` |
+
+Not reported: an edge with Reliability monitoring (`pt:capability/reliability-monitoring`); its contract takes "Observability practices and tooling" on the observability row, not a capacity planning practice. Not reported: an edge with Operating budget planning; stage 3 is not adjacent and the forecast reaches it through Capacity and cost planning.
+
+## Links
+
+- Capability entry: [`../capabilities/capacity-planning-practice.md`](../capabilities/capacity-planning-practice.md)
+- Specification: [`../specifications/capacity-planning-practice.feature`](../specifications/capacity-planning-practice.feature)
+- Rules: [`../policies/tools-development-sandboxes-are-non-production.md`](../policies/tools-development-sandboxes-are-non-production.md); [`consensus-not-voting`](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md)
+- Decisions: Technical domain map, purpose and scope decisions "DevOps, CI/CD & reliability" and "Production operations".
+- Cross-domain contracts it relies on: none. The existing [`reliability-observability-practices-to-sre-observability-practices-tooling.md`](reliability-observability-practices-to-sre-observability-practices-tooling.md) carries observability practices; whether it also carries capacity planning practice is open. On the Product Team side: [`capacity-and-cost-planning`](../../../product-team/knowledge-catalog/contracts/capacity-and-cost-planning.md), [`reliability-monitoring`](../../../product-team/knowledge-catalog/contracts/reliability-monitoring.md).
+
+## Open questions
+
+1. Which row carries the practice to SRE and DevOps; without one, stages 1 and 2 of the journey have no recorded hand-over (entry, open questions 1 and 2; for the steward). Needs agreement from `pt-product-development`.
+2. The line with Monitoring tooling provision for load and usage metrics (entry, open question 3).
+3. What prompts a practice, and what is checked before approval (entry, open questions 4 and 5).
+4. What a practice may say on the Product Team's undecided points (entry, open question 6).
+5. Withdrawing a superseded practice (entry, open question 7).

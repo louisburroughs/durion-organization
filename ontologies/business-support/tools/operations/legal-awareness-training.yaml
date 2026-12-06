@@ -1,0 +1,297 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/legal-awareness-training.
+
+id: "bss:tools/operations/legal-awareness-training"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/legal-awareness-training"
+contract: "bss:catalog/contract/legal-awareness-training"
+
+mode: "ai-led-human-approved"
+provider: "third-party"
+
+realization: provider_handover
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+
+operations:
+  - id: "bss:operation/legal-awareness-training/hand-over-training-content"
+    purpose: "Ask the third-party expert service to supply or check the legal content of a training on a recurring legal constraint."
+    kind: command
+    when_to_use: >-
+      Use it when recurring questions, a team's request or an approved change in the
+      obligations view show a training need and the legal content is to be supplied or
+      checked by the outside service.
+    when_not_to_use: >-
+      Do not use it for a team's question about its own plan: that is legal constraint
+      explanation or compliant-path design. Do not use it for a change in the law that the
+      Regulatory advisor has not approved into the obligations view.
+    inputs:
+      - fact: "Training need"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Recurring questions from Service usage & demand reporting or a team's request; no context-map row carries either (contract open question 2)."
+      - fact: "Approved change in the obligations view"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: conditional
+        note: "When the need is a change in the law."
+      - fact: "Recurring contract, IP and licence topics"
+        from: "bss:role/contract-counsel"
+        personal_data: false
+        required: conditional
+        note: "Also from the IP recorder."
+      - fact: "The jurisdictions involved"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "The US states and Canadian provinces involved are not listed."
+    outputs:
+      - fact: "The request to the outside service"
+        to: "external party: third-party legal expert service"
+        personal_data: false
+    preconditions: [1, 2, 4]
+    guarantees: [2, 6]
+    errors:
+      - "bss.not-ready.obligation-view-change-not-approved"
+      - "bss.undecided.jurisdictions-involved-not-listed"
+      - "bss.undecided.legal-awareness-training-handover-message"
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+    permission: "bss:permission/legal-awareness-training/hand-over-training-content"
+    callers:
+      roles:
+        - "bss:role/regulatory-advisor"
+        - "bss:role/contract-counsel"
+        - "bss:role/ip-recorder"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/regulatory-advisor"
+      moment: before_effect
+      what_is_approved: "That the request, as described, goes to the third-party expert service."
+    open: true
+    open_note: "Whether the service supplies the content, checks it, or both, and which outside party it is (contract open question 4); how the training need arrives (open question 2)."
+
+  - id: "bss:operation/legal-awareness-training/record-service-training-content"
+    purpose: "Record the legal content the third-party expert service supplied or checked for a training."
+    kind: command
+    when_to_use: >-
+      Use it when the service returns the legal content, or its check of content drafted
+      for the training.
+    when_not_to_use: >-
+      Recorded content is not training: nothing reaches a team until a release is proposed
+      and the Regulatory advisor approves it.
+    inputs:
+      - fact: "The outside service's legal content"
+        from: "external party: third-party legal expert service"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The outside service's legal content, held where the capability sits"
+        to: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2]
+    errors:
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+    permission: "bss:permission/legal-awareness-training/record-service-training-content"
+    callers:
+      roles:
+        - "bss:role/regulatory-advisor"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/regulatory-advisor"
+      moment: before_effect
+      what_is_approved: "That what is recorded is what the service returned for this training."
+    open: true
+    open_note: "What happens when the service cannot deliver is open (contract open question 5)."
+
+  - id: "bss:operation/legal-awareness-training/propose-training-release"
+    purpose: "Prepare new or revised legal awareness training, or a notice of a change in the law, from the service's content for the Regulatory advisor's approval."
+    kind: command
+    when_to_use: >-
+      Use it when the service's content is recorded and training or a notice is to be
+      drafted, each constraint with its jurisdiction. Nothing reaches a team until a person
+      approves it.
+    when_not_to_use: >-
+      It never tells a team that it must make a change by a fixed date, never makes the
+      training a condition of a team's work, and never states an obligation of its own.
+      Do not use it to choose a US state where the states involved are not recorded.
+    inputs:
+      - fact: "The outside service's legal content"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: always
+      - fact: "Training format and materials practice"
+        from: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+        required: open
+        note: "No context-map row carries it (contract open question 2)."
+      - fact: "Approved change in the obligations view"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: conditional
+        note: "When the training or notice concerns a change in the law."
+    outputs:
+      - fact: "Proposed training release"
+        to: "bss:role/regulatory-advisor"
+        personal_data: false
+    preconditions: [1, 3, 4]
+    guarantees: [1, 4, 5]
+    errors:
+      - "bss.not-ready.legal-training-content-not-checked"
+      - "bss.not-ready.obligation-view-change-not-approved"
+      - "bss.not-permitted.mandatory-change-declared-in-shared-services-management"
+      - "bss.not-permitted.legal-awareness-training-as-a-condition"
+      - "bss.undecided.legal-change-to-mandatory-change"
+      - "bss.undecided.required-legal-training"
+      - "bss.undecided.jurisdictions-involved-not-listed"
+    permission: "bss:permission/legal-awareness-training/propose-training-release"
+    callers:
+      roles:
+        - "bss:role/regulatory-advisor"
+        - "bss:role/contract-counsel"
+        - "bss:role/ip-recorder"
+        - "bss:role/people-practice-trainer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/regulatory-advisor"
+      moment: before_effect
+      what_is_approved: "The training release or notice, before any team is taught or told."
+    open: true
+    open_note: "How a legal change becomes a mandatory change (contract open question 1) and whether training may be required of a team (open question 3) are open."
+
+  - id: "bss:operation/legal-awareness-training/approve-training-release"
+    purpose: "Approve a proposed legal awareness training release or notice so that teams can take it."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Regulatory advisor role has checked the release
+      against the service's content. Declining leaves the last approved release as it is.
+    when_not_to_use: >-
+      An AI agent never calls it. It approves training only: it is not an approval a team
+      needs for its own work, and it declares no mandatory change.
+    inputs:
+      - fact: "Proposed training release"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Approved legal awareness training"
+        to: "open"
+        personal_data: false
+      - fact: "Notice of a change in the law"
+        to: "open"
+        personal_data: false
+      - fact: "The record of the Regulatory advisor's approval"
+        to: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+    preconditions: [3, 4]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "bss.declined.legal-awareness-training-release-not-accepted"
+      - "bss.not-ready.legal-training-content-not-checked"
+      - "bss.undecided.legal-awareness-training-handover-message"
+    permission: "bss:permission/legal-awareness-training/approve-training-release"
+    callers:
+      roles:
+        - "bss:role/regulatory-advisor"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/regulatory-advisor"
+      moment: before_effect
+      what_is_approved: "The training release or notice, before any team is taught or told."
+    open: true
+    open_note: "No context-map row carries training or a notice to any team, so the receiving subdomain is open (contract open question 2)."
+
+  - id: "bss:operation/legal-awareness-training/read-approved-training"
+    purpose: "Take approved legal awareness training, or look up which approved training exists."
+    kind: query
+    when_to_use: >-
+      Use it whenever someone wants approved training on a recurring legal constraint. It
+      needs no approval.
+    when_not_to_use: >-
+      It shows no release that has not been approved, gives no advice on a team's own plan,
+      and taking it is not a condition of any team's work.
+    inputs:
+      - fact: "Training need"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "What the person wants training in; approved training needs no request."
+    outputs:
+      - fact: "Approved legal awareness training"
+        to: "open"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2, 3]
+    errors:
+      - "bss.not-found.no-legal-awareness-training-published"
+      - "bss.not-ready.legal-awareness-training-not-approved"
+    permission: "bss:permission/legal-awareness-training/read-approved-training"
+    callers:
+      roles:
+        - "bss:role/regulatory-advisor"
+        - "bss:role/contract-counsel"
+        - "bss:role/ip-recorder"
+        - "bss:role/people-practice-trainer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries the training to Product Teams, the Technical Team or the Management Team, so none of their roles is listed as a caller (contract open question 2)."
+
+  - id: "bss:operation/legal-awareness-training/record-training-delivered"
+    purpose: "Record that approved legal awareness training, or a notice of a change in the law, was delivered to the teams."
+    kind: command
+    when_to_use: >-
+      Use it when a live session has been held, or approved training or a notice has been
+      made available to the teams it is for.
+    when_not_to_use: >-
+      It records nothing about an individual: what may be recorded about participants is
+      not decided. It does not judge whether the training changed recurring questions;
+      that is reviewed in Service satisfaction measurement.
+    inputs:
+      - fact: "Approved legal awareness training"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Training delivered"
+        to: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1]
+    errors:
+      - "bss.not-ready.legal-awareness-training-not-approved"
+      - "bss.undecided.training-participant-record"
+      - "bss.undecided.legal-awareness-training-handover-message"
+    permission: "bss:permission/legal-awareness-training/record-training-delivered"
+    callers:
+      roles:
+        - "bss:role/regulatory-advisor"
+        - "bss:role/contract-counsel"
+        - "bss:role/ip-recorder"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/regulatory-advisor"
+      moment: before_effect
+      what_is_approved: "That the approved training or notice reached the teams, before it is recorded as delivered."
+    open: true
+    open_note: "Whether 'Training delivered' names individuals and which subdomain holds it is open (contract open question 6)."
+
+open_questions:
+  - "No context-map row carries training or a notice of a change in the law to any team, so no event and no cross-domain contract is defined."
+  - "How a legal change becomes a mandatory change for teams is open; no operation hands anything to Shared services management."
+  - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
+  - "Whether any training may be required of a team is open; every operation treats training as offered."
+  - "Accessibility requirements for training material are not set out (contract open question 7)."

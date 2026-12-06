@@ -1,0 +1,237 @@
+# Tool design for the capability "Pipeline automation". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/pipeline-automation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/agent-evaluation-tooling-release, stage 4, and the capability contract only.
+# Kept visible: these operations BUILD, APPROVE and HAND OVER automation. None hosts it in pipeline
+# tooling, packages it as pipeline steps, runs it in a team's pipeline or approves a team's release.
+
+id: "tech:tools/operations/pipeline-automation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/pipeline-automation"
+contract: "tech:catalog/contract/pipeline-automation"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: tools-development sandboxes Durion provisions."
+
+operations:
+  - id: "tech:operation/pipeline-automation/propose-pipeline-automation"
+    purpose: "Build a release of automation in a tools-development sandbox and put it forward for approval."
+    kind: command
+    when_to_use: >-
+      Use it when something to automate is stated (in this journey, approved evaluation tooling) and a
+      sandbox is ready. An AI agent may build the release. It is available to no one until it is approved.
+    when_not_to_use: >-
+      Never automate evaluation tooling that is not approved. Never build outside a tools-development sandbox
+      or run the automation in a team's pipeline. Do not use data whose entry to a sandbox is not settled.
+    inputs:
+      - fact: "What is to be automated"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+        note: "A Product Team's request has no context-map row into this subdomain (contract open question 2)."
+      - fact: "A ready sandbox"
+        from: "tech:subdomain/tools-development-sandboxes"
+        personal_data: false
+        required: always
+      - fact: "Test data"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Which data may enter a sandbox is not stated; the flag is false on the footing that no personal data is used."
+    outputs:
+      - fact: "A built release, awaiting approval"
+        to: "tech:role/agent-tooling-engineer"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3]
+    errors:
+      - "tech.not-ready.no-automation-call-stated"
+      - "tech.not-ready.agent-evaluation-tooling-not-approved"
+      - "tech.not-ready.tooling-sandbox-not-ready"
+      - "tech.undecided.sandbox-data-rules-not-stated"
+      - "tech.undecided.pipeline-automation-failure-effect-not-defined"
+      - "tech.declined.outside-pipeline-automation"
+    permission: "tech:permission/pipeline-automation/propose-pipeline-automation"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+        - "tech:role/mcp-generator-maintainer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/agent-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "The built release of the automation, before it is handed over or relied on."
+    open: true
+    open_note: "Contract open questions 2, 3 and 5: a team's request, the effect of a failing step, and test data."
+
+  - id: "tech:operation/pipeline-automation/approve-pipeline-automation"
+    purpose: "Approve a built release of the automation, so that it may be handed to CI/CD practices & pipeline tooling."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Agent tooling engineer role has checked that the release runs only
+      what was stated and was built and tested in a tools-development sandbox.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves no team's release and requires no team to adopt.
+    inputs:
+      - fact: "A built release, awaiting approval"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline"
+        from: "tech:role/agent-tooling-engineer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "An approved release of the automation"
+        to: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [1, 5]
+    errors:
+      - "tech.not-found.pipeline-automation-not-found"
+    permission: "tech:permission/pipeline-automation/approve-pipeline-automation"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/agent-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "That the release may be handed over and relied on."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/pipeline-automation/decline-pipeline-automation"
+    purpose: "Decline a built release of the automation, so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Agent tooling engineer role does not accept the built release.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no release approved earlier.
+    inputs:
+      - fact: "A built release, awaiting approval"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline"
+        from: "tech:role/agent-tooling-engineer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That no release stands"
+        to: "tech:role/agent-tooling-engineer"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [1]
+    errors:
+      - "tech.not-found.pipeline-automation-not-found"
+      - "tech.declined.pipeline-automation-not-accepted"
+    permission: "tech:permission/pipeline-automation/decline-pipeline-automation"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/agent-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "That the built release does not stand."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/pipeline-automation/hand-over-pipeline-automation"
+    purpose: "Hand an approved release of the automation to CI/CD practices & pipeline tooling on the row 'automation'."
+    kind: command
+    when_to_use: >-
+      Use it when a release has been approved and CI/CD practices & pipeline tooling is to host it in
+      pipeline tooling and package it as pipeline steps.
+    when_not_to_use: >-
+      Never hand over a release that is not approved. It hosts nothing, packages nothing and runs nothing in a
+      team's pipeline; it does not reach a Product Team directly.
+    inputs:
+      - fact: "An approved release of the automation"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "An approved release of the automation"
+        to: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+        personal_data: false
+    preconditions: [5]
+    guarantees: [1, 3, 4, 5]
+    errors:
+      - "tech.not-ready.pipeline-automation-not-approved"
+      - "tech.not-found.pipeline-automation-not-found"
+      - "tech.declined.outside-pipeline-automation"
+    permission: "tech:permission/pipeline-automation/hand-over-pipeline-automation"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/agent-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "That this approved release goes to CI/CD practices & pipeline tooling."
+    open: true
+    open_note: "Contract open question 1: the onward route from CI/CD practices & pipeline tooling to a Product Team is not recorded."
+
+  - id: "tech:operation/pipeline-automation/read-pipeline-automation"
+    purpose: "Read the approved releases of the automation and what each runs."
+    kind: query
+    when_to_use: >-
+      Use it when CI/CD practices & pipeline tooling or the Agent tooling engineer needs to know which approved
+      releases exist and what they run.
+    when_not_to_use: >-
+      It never returns a built release as approved. It returns nothing about a team's pipeline runs.
+    inputs:
+      - fact: "What is to be automated"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "An approved release of the automation"
+        to: "tech:role/agent-tooling-engineer"
+        personal_data: false
+    preconditions: [5]
+    guarantees: [1, 5]
+    errors:
+      - "tech.not-ready.pipeline-automation-not-approved"
+      - "tech.not-found.pipeline-automation-not-found"
+    permission: "tech:permission/pipeline-automation/read-pipeline-automation"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+        - "tech:role/pipeline-tooling-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "tech:event/pipeline-automation/pipeline-automation-released"
+    direction: emits
+    fact: "An approved release of the automation"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/automation-agent-tooling-to-ci-cd-practices-pipeline-tooling-automation"
+    counterpart: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+    operation: "tech:operation/pipeline-automation/hand-over-pipeline-automation"
+
+open_questions:
+  - "No operation hosts, packages or runs the automation: that is CI/CD practices & pipeline tooling's and the Product Team's."
+  - "No operation takes in a Product Team's request: no context-map row carries it into Automation & agent tooling."
+  - "No review of the personal-data flags by Data Management & Security has been done; test data is open."

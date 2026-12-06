@@ -1,0 +1,245 @@
+# Tool design for the capability "Registry and data catalog alignment". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/registry-and-data-catalog-alignment, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: bss:journey/business-data-asset-onboarding, stage 4, and the capability contract only.
+# Kept visible: no operation makes or changes a data catalog entry, changes a registered model's
+# meaning, or sets an asset's owner, steward or classification. The data catalog entry is an input
+# fact. No events: the row "data catalog, stewardship" has no cross-domain contract yet.
+
+id: "tech:tools/operations/registry-and-data-catalog-alignment"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/registry-and-data-catalog-alignment"
+contract: "tech:catalog/contract/registry-and-data-catalog-alignment"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a shared semantic model registry Durion builds."
+
+operations:
+  - id: "tech:operation/registry-and-data-catalog-alignment/check-registry-and-catalog-entries"
+    purpose: "Compare the registry entry for an asset's model with the asset's data catalog entry and list where they agree and differ."
+    kind: query
+    when_to_use: >-
+      Use it at stage 4 of bringing a business data asset under governance, once the model is in the
+      registry and the asset has a data catalog entry. An agent may run the comparison with no person
+      present; it changes nothing.
+    when_not_to_use: >-
+      It settles no difference and changes neither side. Do not report anything as conforming to a
+      format that is not recorded.
+    inputs:
+      - fact: "The registry entry"
+        from: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+        required: always
+      - fact: "The data catalog entry"
+        from: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+        required: always
+        note: "An input fact from Data catalog maintenance; row data catalog, stewardship has no cross-domain contract (contract open question 5)."
+      - fact: "The registry's knowledge format"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: open
+        note: "Not recorded (contract open question 2)."
+      - fact: "The data catalog format"
+        from: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+        required: open
+        note: "Not recorded (contract open question 2)."
+    outputs:
+      - fact: "The comparison"
+        to: "tech:role/semantic-registry-curator"
+        personal_data: false
+      - fact: "A listed difference"
+        to: "bss:role/data-steward"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 4, 5, 6]
+    errors:
+      - "tech.not-found.registered-model-not-found"
+      - "bss.not-found.data-asset-not-in-catalog"
+      - "tech.undecided.registry-knowledge-format-not-defined"
+      - "bss.undecided.data-catalog-format"
+      - "tech.undecided.registry-catalog-difference-resolution"
+    permission: "tech:permission/registry-and-data-catalog-alignment/check-registry-and-catalog-entries"
+    callers:
+      roles:
+        - "tech:role/semantic-registry-curator"
+        - "tech:role/ontology-methodologist"
+        - "bss:role/data-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "The knowledge formats of both sides are not recorded (contract open question 2)."
+
+  - id: "tech:operation/registry-and-data-catalog-alignment/propose-registry-alignment"
+    purpose: "Draft a change to a registry entry that would bring it in step with the data catalog; it changes nothing until approved."
+    kind: command
+    when_to_use: >-
+      Use it when the comparison shows a difference on the registry's side that changing the registry
+      entry alone would settle. An agent may draft it; the Semantic registry curator approves it
+      before it has any effect.
+    when_not_to_use: >-
+      Never for a difference on the data catalog's side or one needing a model's meaning changed: those
+      are listed, not proposed. Never where it is undecided which side changes.
+    inputs:
+      - fact: "The comparison"
+        from: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+        required: always
+      - fact: "The registry entry"
+        from: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A proposed alignment"
+        to: "tech:role/semantic-registry-curator"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [2, 4, 5, 6]
+    errors:
+      - "tech.not-found.registered-model-not-found"
+      - "tech.undecided.registry-catalog-difference-resolution"
+      - "tech.undecided.registry-knowledge-format-not-defined"
+      - "tech.declined.outside-registry-and-data-catalog-alignment"
+    permission: "tech:permission/registry-and-data-catalog-alignment/propose-registry-alignment"
+    callers:
+      roles:
+        - "tech:role/semantic-registry-curator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/semantic-registry-curator"
+      moment: before_effect
+      what_is_approved: "The proposed change to the registry entry, before the entry is changed."
+    open: true
+    open_note: "Which side changes on a disagreement is not decided (contract open question 1)."
+
+  - id: "tech:operation/registry-and-data-catalog-alignment/approve-registry-alignment"
+    purpose: "Approve a proposed alignment, so that the registry entry is aligned and the approval recorded with it."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Semantic registry curator role has read the proposal and agrees
+      it changes only the registry's record of the model.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves no change to a data catalog entry and no change to a
+      model's meaning.
+    inputs:
+      - fact: "A proposed alignment"
+        from: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+        required: always
+      - fact: "The curator's approval or decline"
+        from: "tech:role/semantic-registry-curator"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The aligned registry entry"
+        to: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [2, 4, 5]
+    errors:
+      - "tech.not-found.registry-alignment-proposal-not-found"
+      - "tech.not-ready.registry-alignment-not-approved"
+    permission: "tech:permission/registry-and-data-catalog-alignment/approve-registry-alignment"
+    callers:
+      roles:
+        - "tech:role/semantic-registry-curator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/semantic-registry-curator"
+      moment: before_effect
+      what_is_approved: "That the registry entry is aligned as proposed."
+    open: true
+    open_note: "Whether the Data steward must also agree when the change touches the data catalog is open (contract open question 3)."
+
+  - id: "tech:operation/registry-and-data-catalog-alignment/decline-registry-alignment"
+    purpose: "Decline a proposed alignment, so that the registry entry is unchanged and the difference stays listed."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Semantic registry curator role does not accept the proposal.
+    when_not_to_use: >-
+      Never called by an AI agent. It removes no listed difference and changes nothing on the data
+      catalog's side.
+    inputs:
+      - fact: "A proposed alignment"
+        from: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+        required: always
+      - fact: "The curator's approval or decline"
+        from: "tech:role/semantic-registry-curator"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A listed difference"
+        to: "tech:role/semantic-registry-curator"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [3]
+    errors:
+      - "tech.not-found.registry-alignment-proposal-not-found"
+      - "tech.declined.registry-alignment-not-accepted"
+    permission: "tech:permission/registry-and-data-catalog-alignment/decline-registry-alignment"
+    callers:
+      roles:
+        - "tech:role/semantic-registry-curator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/semantic-registry-curator"
+      moment: before_effect
+      what_is_approved: "That the proposed alignment does not stand."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/registry-and-data-catalog-alignment/list-alignment-differences"
+    purpose: "List the differences found and not settled, with the side each lies on and, where a model is concerned, its governing team."
+    kind: query
+    when_to_use: >-
+      Use it for the Semantic registry curator's and the Data steward's follow-up, or before the next
+      comparison.
+    when_not_to_use: >-
+      It changes nothing and settles nothing. It is not the data catalog and not the registry.
+    inputs:
+      - fact: "A listed difference"
+        from: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A listed difference"
+        to: "tech:role/semantic-registry-curator"
+        personal_data: false
+      - fact: "A listed difference"
+        to: "bss:role/data-steward"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 3, 4, 5, 6]
+    errors:
+      - "tech.undecided.registry-catalog-difference-resolution"
+    permission: "tech:permission/registry-and-data-catalog-alignment/list-alignment-differences"
+    callers:
+      roles:
+        - "tech:role/semantic-registry-curator"
+        - "bss:role/data-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "Which side changes when the registry and the data catalog disagree (contract open question 1)."
+  - "The knowledge formats of the registry and the data catalog are not recorded (contract open question 2)."
+  - "No cross-domain contract carries the row data catalog, stewardship, so no event is emitted (contract open question 5)."
+  - "Other journeys use this capability; their review points are outside this design."

@@ -11,12 +11,17 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Access revocation](access-revocation.md) | Removes access promptly when a role changes, a person leaves or a risk is found. | draft |
 | [Analytics data-use guidance](analytics-data-use-guidance.md) | Guides teams on using business data in analysis in line with the published data-governance and privacy policies. | draft |
 | [Analytics method library](analytics-method-library.md) | Publishes and maintains the shared analytics methods that Product Teams and the Management Team use to produce their own analysis. | draft |
+| [Analytics training delivery](analytics-training-delivery.md) | Designs and delivers analytics training so team members can produce and interpret their own analysis to the shared methods and reporting standards. | draft |
+| [Anonymised pattern sharing](anonymised-pattern-sharing.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Applicant record keeping](applicant-record-keeping.md) | Keeps, for each role a team asks to have screened, the record of the applications received, the screening steps taken and their outcomes, outside this repository. | draft |
 | [Application intake](application-intake.md) | Receives applications from candidates and shortlists from recruiting partners for a team's open role. | draft |
 | [Breach notification](breach-notification.md) | Decides whether a security incident triggers notification duties and prepares the notices to authorities and affected people (graph description, candidate). | draft |
 | [Budget and limit guidance](budget-and-limit-guidance.md) | Advises a team on how to buy within its budget and the outside-buying limits the Management Team sets. | draft |
 | [Budget planning advice](budget-planning-advice.md) | Helps a team draft and review its budget against its actual product results. | draft |
 | [Budget-to-actuals tracking](budget-to-actuals-tracking.md) | Comparing the Business Support Team's spending with its operating budget and adjusting plans when they diverge. | draft |
+| [Business data ownership assignment](business-data-ownership-assignment.md) | Names an accountable owner and a steward for each business data asset across Durion (graph description, candidate). | draft |
+| [Complaint route signposting](complaint-route-signposting.md) | Tells a colleague or team who raises a conduct or wage concern in coaching where such complaints are received (Human Resources, or Governance when the concern is about a Management Team member), leaving the decision to report with the... | draft |
+| [Compliant-path design](compliant-path-design.md) | Designs compliant alternatives with a team when its preferred path is blocked. | draft |
 | [Consensus decision-making](consensus-decision-making.md) | Making the Business Support Team's own collective decisions by consensus of its members. | draft |
 | [Consensus facilitation](consensus-facilitation.md) | Facilitates a team's discussion so it can reach its own consensus decision. | draft |
 | [Contract drafting](contract-drafting.md) | Drafts customer, partner and vendor contracts for a team's deals and purchases, and the contracts with vendors every product depends on that are held in the Management Team's Procurement. | draft |
@@ -27,9 +32,12 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Cost allocation](cost-allocation.md) | Applies one consistent method for assigning shared and direct costs to products so that product results compare like with like. | draft |
 | [Cost driver analysis](cost-driver-analysis.md) | Identifies and measures what drives a product's costs, so the team can see which activities and resources move its results. | draft |
 | [Credit and refund advice](credit-and-refund-advice.md) | Advises a team on the financial effect of the service credits and refunds it is considering or has promised within the team pricing limit, leaving the decision to the team. | draft |
+| [Cross-team improvement sharing](cross-team-improvement-sharing.md) | Taking part in kaizen and gemba walks with the other teams, showing the Business Support Team's own process improvements and bringing back those of other teams (graph description). | draft |
 | [Data catalog maintenance](data-catalog-maintenance.md) | Keeps the company-wide catalog of business data assets, their meaning and where they live, without taking over product ontologies (graph description, candidate). | draft |
 | [Data classification](data-classification.md) | Assigns each data asset a classification that decides which privacy, retention and security controls apply to it (graph description, candidate). | draft |
+| [Data loss recovery support](data-loss-recovery-support.md) | Helps a Product Team establish what customer data was lost or corrupted inside its product without a security breach, who owns it and what state it should be restored to, and helps prepare the account of actions taken that goes to the... | draft |
 | [Data protection impact checks](data-protection-impact-checks.md) | Checks a planned product feature, process or vendor for privacy impact and helps the team design a compliant path. | draft |
+| [Data quality management](data-quality-management.md) | Defines quality expectations for business data, and tracks and follows up on quality problems with the data's owners (graph description, candidate). | draft |
 | [Delegated limits publication](delegated-limits-publication.md) | Publishing in the service catalog the limits the Management Team sets for outside buying, delegated contract signature and team pricing, the last of which also covers service credits and refunds. | draft |
 | [Demand and capacity planning](demand-and-capacity-planning.md) | Turning usage into a view of demand so Business Support can plan where its capacity is needed. | draft |
 | [Conflict coaching](disagreement-mediation.md) | Coaches the people in a disagreement and advises them on ways through it, so they reach their own resolution. | draft |
@@ -45,12 +53,22 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Hiring and interviewing training and materials](hiring-and-interviewing-training.md) | Trains teams in how to hire and interview, and publishes the materials they use, so they can run their own hiring. | draft |
 | [Hiring under corporate procedures](hiring-under-corporate-procedures.md) | Carrying a selected candidate through hiring within corporate personnel and budget procedures. | draft |
 | [Identity lifecycle management](identity-lifecycle-management.md) | Creates, maintains and retires the identities of people, services and agents that access is granted to. | draft |
+| [Individual management coaching](individual-management-coaching.md) | Coaches a colleague on self-management so they build their own sustainable solutions. | draft |
 | [IP assignment preparation](ip-assignment-preparation.md) | Prepares IP assignments for Management Team approval, including those the sale or spin-off of a product needs. | draft |
+| [IP recording](ip-recording.md) | Records Durion's intellectual property assets and where they came from (graph description). | draft |
+| [IP registration preparation](ip-registration-preparation.md) | Prepares patent, trademark and similar registrations for Management Team approval and handles the filings with the offices. | draft |
+| [Kaizen and gemba walk organization](kaizen-and-gemba-walk-organization.md) | Organizing and hosting the kaizen and gemba walks through which teams show each other their process improvements, leaving each team to decide what it improves and adopts (graph description). | draft |
+| [Legal awareness training](legal-awareness-training.md) | Teaches teams the legal constraints that recur in their work, so they recognise them before asking for advice (graph description, candidate). | draft |
 | [Legal constraint explanation](legal-constraint-explanation.md) | Explains to a team which legal constraints apply to what it wants to do, and why. | draft |
 | [Legal hold handling](legal-hold-handling.md) | Receives legal hold requests, sets what each hold covers across everything Durion holds, tells whoever holds the records to suspend their disposal, and lifts the hold when the matter ends. | draft |
+| [Legal hold requests](legal-hold-requests.md) | Works out which records, systems and people a hold must cover across everything Durion holds, requests the Legal domain's own holds directly from Records management & retention, and asks for them to be lifted when the matter ends. | draft |
 | [Legal obligation tracking](legal-obligation-tracking.md) | Keeps a current view of the legal obligations that bind Durion and exchanges it with the Management Team's compliance owner. | draft |
 | [Licence clearance recording](licence-clearance-recording.md) | Keeps the record of licence advice given on third-party and open-source components, so a team can show later how a component was cleared. | draft |
 | [Market and competitor research methods](market-and-competitor-research-methods.md) | Provides methods teams use to size a market and to analyse competitors and substitute products for their own product. | draft |
+| [Marketing compliance guidance](marketing-compliance-guidance.md) | Builds advertising and marketing-consent constraints into the methods and templates so teams' own marketing starts from a compliant pattern. | draft |
+| [Marketing method library](marketing-method-library.md) | Publishes and maintains the shared marketing methods that Product Teams and the Management Team use to run their own marketing. | draft |
+| [Marketing template provision](marketing-template-provision.md) | Provides reusable marketing templates (for example plans, briefs and campaign outlines) that teams adapt for their own products. | draft |
+| [Marketing training delivery](marketing-training-delivery.md) | Designs and delivers marketing training for teams, in-house or through external training providers, so that team members can run their own team's marketing with the shared methods. | draft |
 | [Conflict coaching suitability check](mediation-suitability-screening.md) | Checks, before and during conflict coaching, whether the matter is a disagreement that coaching and advice can help with, or a conduct or wage complaint that belongs to Human Resources (or to Governance when it is about a Management... | draft |
 | [Member departure handover](member-departure-handover.md) | Reallocating a departing or long-absent member's responsibilities and commitments among the remaining members, planning cover for a long absence and handing over the work in progress. | draft |
 | [Member selection](member-selection.md) | Choosing who joins the Business Support Team, with the team making the selection decision. | draft |
@@ -60,16 +78,23 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Onboarding and feedback training and materials](onboarding-and-feedback-materials.md) | Trains teams in onboarding new members and giving each other feedback, and publishes the materials they use to do both. | draft |
 | [Open-source licence advice](open-source-licence-advice.md) | Advises teams on the licence terms of third-party and open-source components they want to use. | draft |
 | [Operating budget management](operating-budget-management.md) | Setting and managing the Business Support Team's own operating budget. | draft |
+| [Out-of-hours security response](out-of-hours-security-response.md) | Keeps someone reachable outside working hours to receive a security alert or report and start the incident response (graph description, candidate). | draft |
 | [Outside counsel engagement](outside-counsel-engagement.md) | Obtains specialist advice from external law firms and translates it into Durion's own terms, apart from counsel for disputes and litigation, which is instructed from the Management Team's Disputes & claims. | draft |
+| [Personal data inventory](personal-data-inventory.md) | Keeps a record of the personal data each product and corporate process holds, whose data it is and which jurisdictions it falls under, so privacy checks and breach decisions start from known facts (graph description, candidate). | draft |
+| [Policy non-conformance handling](policy-non-conformance-handling.md) | Records where a team cannot yet meet a security or privacy policy, assesses the risk that leaves open and works out with the team a path to meeting it. | draft |
+| [Post-incident review](post-incident-review.md) | Reviews each security incident afterwards and feeds lessons back into policy, risk assessment and team practice (graph description, candidate). | draft |
 | [Preliminary candidate screening](preliminary-candidate-screening.md) | Filters candidates at a team's request and hands the screened shortlist back, with the reasons each candidate passed, for the team to decide. | draft |
 | [Pricing advice](pricing-advice.md) | Advises a team on pricing options within the published pricing limits, leaving the pricing decision to the team. | draft |
+| [Privacy request handling](privacy-request-handling.md) | Handles requests from individuals about their personal data, and supplies the facts and records when an inquiry from a data protection authority is led from Compliance (graph description, candidate). | draft |
 | [Privacy requirements publication](privacy-requirements-publication.md) | Turns privacy law into published requirements that every team must meet, with explanation and help to meet them. | draft |
 | [Privileged access register](privileged-access-register.md) | Keeps a record of who holds administrative access to Durion's critical systems, accounts and shared secrets, and flags any held by a single person or team. | draft |
 | [Product P&L reporting](product-p-l-reporting.md) | Builds each team's product-level profit-and-loss view from the books and actuals the Management Team keeps. | draft |
 | [Product results explanation](product-results-explanation.md) | Walks a team through its numbers, explaining what drove the period's results and how its profit participation was derived. | draft |
 | [Profit participation calculation](profit-participation-calculation.md) | Calculates each team's profit participation under the Management Team's profit rules and issues the result to the team. | draft |
 | [Profit-share allocation](profit-share-allocation.md) | Allocating among members the Business Support Team's agreed percentage of total company profits. | draft |
+| [Progress tracking](progress-tracking.md) | Tracking the progress of the Business Support Team's work items against the team's work plan. | draft |
 | [Purchase requirements definition](purchase-requirements-definition.md) | Helps a team turn a need into clear requirements and a request it can send to vendors. | draft |
+| [Quarterly TMLU review facilitation](quarterly-tmlu-review-facilitation.md) | Supports teams through the quarterly reviews of each Team Member Letter of Understanding (TMLU). | draft |
 | [Quote comparison](quote-comparison.md) | Helping a team compare vendor quotes on a like-for-like basis before it chooses. | draft |
 | [Records disposal](records-disposal.md) | Sets how records are disposed of at the end of their retention period in a controlled, evidenced way, and disposes of the records it holds itself, while whoever holds any other record carries out its disposal. | draft |
 | [Records production](records-production.md) | Finds and hands over, from the retained records and restricted repositories, the company records that a government inquiry, an audit or a dispute calls for, and keeps a record of what was handed over. | draft |
@@ -86,9 +111,14 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Role and pay framework alignment](role-and-pay-framework-alignment.md) | Keeps training and materials consistent with the Management Team's role and pay frameworks, so that what a team reads about roles and pay when it hires matches what the Management Team has published. | draft |
 | [Screening criteria definition](screening-criteria-definition.md) | Agrees with the requesting team the criteria candidates are filtered against before screening starts. | draft |
 | [Security awareness guidance](security-awareness-guidance.md) | Explains the security policies to teams through guidance and awareness material so they can meet them. | draft |
+| [Security incident escalation](security-incident-escalation.md) | Recognises when a security incident crosses teams or cannot wait for consensus, hands it over for declaration and coordination in the Management Team's Enterprise risk, and keeps running the security response under that coordination... | draft |
 | [Security incident response](security-incident-response.md) | Coordinates containment, investigation and recovery of a security incident with the affected team and outside responders (graph description, candidate). | draft |
+| [Security monitoring](security-monitoring.md) | Watches Durion's systems and accounts for security events and raises alerts that need action (graph description, candidate). | draft |
+| [Security policy and standards](security-policy-and-standards.md) | Writes, publishes and maintains the security policies and standards every team must meet, with help to meet them. | draft |
 | [Security risk assessment](security-risk-assessment.md) | Identifies and rates security risks to Durion's data, systems and products and recommends treatment. | draft |
+| [Security testing](security-testing.md) | Arranges penetration tests and other independent security tests of Durion's systems and products and turns the findings into rated risks for the owning team to treat. | draft |
 | [Service catalog publication](service-catalog-publication.md) | Publishing and maintaining the single list of Business Support services that every team can find and use in its own terms. | draft |
+| [Service level definition](service-level-definition.md) | Setting and publishing the service levels teams can expect for each Business Support service, and keeping them in step with the service agreements. | draft |
 | [Service level performance reporting](service-level-performance-reporting.md) | Measuring how each service performs against its published service level and reporting the result. | draft |
 | [Service request intake](service-request-intake.md) | Receiving a team's request for a service, recording it and routing it to the Business Support domain that provides it. | draft |
 | [Service satisfaction measurement](service-satisfaction-measurement.md) | Asking the teams that used a Business Support service how well their request was handled, and reporting the result alongside usage and service level performance. | draft |
@@ -100,6 +130,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Team capacity planning](team-capacity-planning.md) | Balancing the team's available capacity against expected demand for its services. | draft |
 | [Team coaching](team-coaching.md) | Coaches a whole team on working without managers, helping it build its own sustainable ways of working. | draft |
 | [Team decision log](team-decision-log.md) | Recording the team's collective decisions and their status so members can find and revisit them. | draft |
+| [Team process improvement](team-process-improvement.md) | Measuring and improving the Business Support Team's own working processes, with the team itself deciding and carrying out the changes (graph description). | draft |
 | [Team risk reporting](team-risk-reporting.md) | Identifying the risks to the Business Support Team's own delivery and budget and reporting them to the Management Team's enterprise risk owner. | draft |
 | [Team usage reporting](team-usage-reporting.md) | Reporting each team's service usage back to it transparently. | draft |
 | [Team work planning](team-work-planning.md) | Planning and coordinating the Business Support Team's own work. | draft |
@@ -118,4 +149,5 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Vendor security requirements guidance](vendor-security-requirements-guidance.md) | Explains the security requirements vendors must meet and helps a team check a vendor against them. | draft |
 | [Vendor security requirements](vendor-security-requirements.md) | Defines the security requirements vendors must meet and helps assess vendors against them. | draft |
 | [Vendor selection guidance](vendor-selection-guidance.md) | Guidance on the criteria and steps a team uses to choose a vendor. | draft |
+| [Vulnerability tracking](vulnerability-tracking.md) | Tracks known vulnerabilities and threat advisories that affect Durion and tells the owning team what needs fixing (graph description, candidate). | draft |
 | [Work-to-commitment matching](work-to-commitment-matching.md) | Matching the Business Support Team's planned work to what members have committed to in their TMLUs. | draft |

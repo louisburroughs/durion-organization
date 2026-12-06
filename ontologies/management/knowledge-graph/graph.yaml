@@ -276,6 +276,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can analyse engagement signals and suggest actions; a role holder judges what to act on, given confidentiality and fairness."
+    sources: ["mgmt:catalog/capability/retention-risk-review", "mgmt:catalog/contract/retention-risk-review"]
   - id: mgmt:capability/advancement-outcome-intake
     type: Capability
     label: "Advancement outcome intake"
@@ -355,6 +356,7 @@ nodes:
       mode: human-only
       provider: in-house
       mode_reason: "Protecting and supporting a complainant rests on personal trust, confidentiality and accountability that need a person."
+    sources: ["mgmt:catalog/capability/complainant-protection-and-support", "mgmt:catalog/contract/complainant-protection-and-support"]
   - id: mgmt:capability/workplace-health-and-safety
     type: Capability
     label: "Workplace health and safety"
@@ -519,6 +521,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Recording and routing are programmable, but people raising a complaint need a person they can trust to receive it."
+    sources: ["mgmt:catalog/capability/complaint-intake", "mgmt:catalog/contract/complaint-intake"]
   - id: mgmt:capability/complaint-investigation
     type: Capability
     label: "Complaint investigation"
@@ -529,6 +532,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Interviews, credibility and findings need a person's judgement and confidentiality; AI helps organise evidence and draft the record."
+    sources: ["mgmt:catalog/capability/complaint-investigation", "mgmt:catalog/contract/complaint-investigation"]
   - id: mgmt:capability/corrective-outcome-decisions
     type: Capability
     label: "Corrective outcome decisions"
@@ -585,6 +589,7 @@ nodes:
       mode_reason: "Investigating a report about Governance needs an independent, trusted person and strict confidentiality; AI only helps with the record."
 
   # Capabilities of Strategy
+    sources: ["mgmt:catalog/capability/governance-report-handling", "mgmt:catalog/contract/governance-report-handling"]
   - id: mgmt:capability/strategic-theme-setting
     type: Capability
     label: "Strategic theme setting"
@@ -686,6 +691,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "Relationships with analysts and industry groups are held between people; AI only helps prepare briefings and follow-ups."
+    sources: ["mgmt:catalog/capability/industry-and-analyst-relations", "mgmt:catalog/contract/industry-and-analyst-relations"]
   - id: mgmt:capability/company-benchmarking
     type: Capability
     label: "Company benchmarking"
@@ -881,6 +887,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Complainants need a trusted person and strict confidentiality; only the routing to the deciding body follows fixed rules."
+    sources: ["mgmt:catalog/capability/management-member-complaint-intake", "mgmt:catalog/contract/management-member-complaint-intake"]
   - id: mgmt:capability/executive-decision-list
     type: Capability
     label: "Executive decision list"
@@ -892,6 +899,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI can maintain the list from recorded decisions and publish it by rule; each change needs approval as it alters authority."
+    sources: ["mgmt:catalog/capability/executive-decision-list", "mgmt:catalog/contract/executive-decision-list"]
   - id: mgmt:capability/board-membership-changes
     type: Capability
     label: "Board membership changes"
@@ -984,6 +992,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "AI can find who is available and able; asking people to step in and agreeing terms needs a person."
+    sources: ["mgmt:catalog/capability/product-cover-arrangement", "mgmt:catalog/contract/product-cover-arrangement"]
   - id: mgmt:capability/product-team-rebuilding
     type: Capability
     label: "Product Team rebuilding"
@@ -1019,6 +1028,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can produce and maintain brand assets and the style guide; a role holder approves changes to the company's identity."
+    sources: ["mgmt:catalog/capability/corporate-brand-stewardship", "mgmt:catalog/contract/corporate-brand-stewardship"]
   - id: mgmt:capability/brand-usage-rules
     type: Capability
     label: "Brand usage rules"
@@ -1030,6 +1040,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "AI can check brand use against the rules without case-by-case review; changes to the rules themselves need approval."
+    sources: ["mgmt:catalog/capability/brand-usage-rules", "mgmt:catalog/contract/brand-usage-rules"]
   - id: mgmt:capability/corporate-communications
     type: Capability
     label: "Corporate communications"
@@ -1062,6 +1073,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "In an emergency, facts are uncertain and stakes high, so a person coordinates and approves; AI drafts and tracks messages."
+    sources: ["mgmt:catalog/capability/emergency-communications-coordination", "mgmt:catalog/contract/emergency-communications-coordination"]
   - id: mgmt:capability/media-relations
     type: Capability
     label: "Media relations"
@@ -1075,6 +1087,7 @@ nodes:
       mode_reason: "Journalists deal with named spokespeople; AI drafts answers and briefings, but the relationship and interviews are held by people."
 
   # Capabilities of Enterprise risk
+    sources: ["mgmt:catalog/capability/media-relations", "mgmt:catalog/contract/media-relations"]
   - id: mgmt:capability/enterprise-risk-register
     type: Capability
     label: "Enterprise risk register"
@@ -1142,6 +1155,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "The people who would act in a disruption must rehearse it themselves; AI can prepare scenarios and write up findings."
+    sources: ["mgmt:catalog/capability/continuity-plan-exercising", "mgmt:catalog/contract/continuity-plan-exercising"]
   - id: mgmt:capability/risk-assessment-and-treatment
     type: Capability
     label: "Risk assessment and treatment"
@@ -1178,6 +1192,7 @@ nodes:
       mode_reason: "Declaring an emergency and making binding decisions over teams needs an accountable person; AI can only support coordination and record-keeping."
 
   # Capabilities of Compliance
+    sources: ["mgmt:catalog/capability/emergency-declaration-and-coordination", "mgmt:catalog/contract/emergency-declaration-and-coordination"]
   - id: mgmt:capability/obligations-register-publication
     type: Capability
     label: "Obligations register publication"
@@ -1292,6 +1307,7 @@ nodes:
       mode: ai-assisted
       provider: third-party
       mode_reason: "How sanctions and export rules apply to Durion is legal judgement from outside counsel; a role holder works with it to run the programme."
+    sources: ["mgmt:catalog/capability/trade-compliance-programme", "mgmt:catalog/contract/trade-compliance-programme"]
   - id: mgmt:capability/sanctions-and-export-screening
     type: Capability
     label: "Sanctions and export screening"
@@ -1492,6 +1508,7 @@ nodes:
       mode_secondary: [ai-autonomous]
       provider: in-house
       mode_reason: "Retries and reminders follow a set schedule; AI answers customers' payment questions within limits, reviewed afterwards."
+    sources: ["mgmt:catalog/capability/overdue-payment-follow-up", "mgmt:catalog/contract/overdue-payment-follow-up"]
   - id: mgmt:capability/billing-provider-management
     type: Capability
     label: "Billing provider management"
@@ -1525,6 +1542,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "Routine chargebacks are evidence-gathering within set limits; a role holder approves large ones and any hand-over as a legal claim."
+    sources: ["mgmt:catalog/capability/payment-dispute-handling", "mgmt:catalog/contract/payment-dispute-handling"]
   - id: mgmt:capability/non-payment-service-stop
     type: Capability
     label: "Non-payment service stop"
@@ -1535,6 +1553,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Stopping, resuming and notifying follow payment status by rule; the domain map already describes it as mostly automated."
+    sources: ["mgmt:catalog/capability/non-payment-service-stop", "mgmt:catalog/contract/non-payment-service-stop"]
   - id: mgmt:capability/billing-service-configuration
     type: Capability
     label: "Billing service configuration"
@@ -1755,6 +1774,7 @@ nodes:
       mode: ai-led-human-approved
       provider: third-party
       mode_reason: "An outside tax firm prepares returns from the books; a role holder approves and may have to sign by law (jurisdiction to check)."
+    sources: ["mgmt:catalog/capability/tax-return-preparation", "mgmt:catalog/contract/tax-return-preparation"]
   - id: mgmt:capability/statutory-financial-filing
     type: Capability
     label: "Statutory financial filing"
@@ -1765,6 +1785,7 @@ nodes:
       mode: ai-led-human-approved
       provider: third-party
       mode_reason: "An outside firm that knows each jurisdiction's requirements prepares the filings; a role holder reviews and approves each."
+    sources: ["mgmt:catalog/capability/statutory-financial-filing", "mgmt:catalog/contract/statutory-financial-filing"]
   - id: mgmt:capability/tax-assessment-handling
     type: Capability
     label: "Tax assessment handling"
@@ -1800,6 +1821,7 @@ nodes:
       mode_reason: "Multi-state and cross-border tax positions need outside expertise; a role holder works closely with the adviser and decides."
 
   # Capabilities of Standards
+    sources: ["mgmt:catalog/capability/tax-planning", "mgmt:catalog/contract/tax-planning"]
   - id: mgmt:capability/technical-standards-approval
     type: Capability
     label: "Technical standards approval"
@@ -1810,6 +1832,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can check a proposed standard for conflicts and impact, but approval binds every team, so a role holder decides each one."
+    sources: ["mgmt:catalog/capability/technical-standards-approval", "mgmt:catalog/contract/technical-standards-approval"]
   - id: mgmt:capability/regulatory-requirements-translation
     type: Capability
     label: "Regulatory requirements translation"
@@ -1820,6 +1843,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft a working standard from published requirements; a role holder must confirm each draft because errors bind teams and carry compliance risk."
+    sources: ["mgmt:catalog/capability/regulatory-requirements-translation", "mgmt:catalog/contract/regulatory-requirements-translation"]
   - id: mgmt:capability/standards-publication-and-versioning
     type: Capability
     label: "Standards publication and versioning"
@@ -1830,6 +1854,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Once a standard is approved, publishing and versioning it follows fixed rules that code can carry out."
+    sources: ["mgmt:catalog/capability/standards-publication-and-versioning", "mgmt:catalog/contract/standards-publication-and-versioning"]
   - id: mgmt:capability/product-ontology-guideline-approval
     type: Capability
     label: "Product-ontology guideline approval"
@@ -1840,6 +1865,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can review proposed guidelines against existing rules and decisions; a role holder approves because they bind every product ontology."
+    sources: ["mgmt:catalog/capability/product-ontology-guideline-approval", "mgmt:catalog/contract/product-ontology-guideline-approval"]
   - id: mgmt:capability/certification-and-external-audits
     type: Capability
     label: "Certification and external audits"
@@ -1862,6 +1888,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "Setting how much autonomy product agents have is an accountability judgement a person must make; AI only supports the review."
+    sources: ["mgmt:catalog/capability/ai-agent-standards-approval", "mgmt:catalog/contract/ai-agent-standards-approval"]
   - id: mgmt:capability/backup-and-recovery-requirements-approval
     type: Capability
     label: "Backup and recovery requirements approval"
@@ -1872,6 +1899,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can assess proposed requirements for completeness and cost; a role holder approves each because they bind every Product Team."
+    sources: ["mgmt:catalog/capability/backup-and-recovery-requirements-approval", "mgmt:catalog/contract/backup-and-recovery-requirements-approval"]
   - id: mgmt:capability/standards-exception-and-non-conformance-handling
     type: Capability
     label: "Standards exception and non-conformance handling"
@@ -1885,6 +1913,7 @@ nodes:
       mode_reason: "Intake and tracking can be coded, but deciding an exception weighs risk against a team's needs and needs a person's judgement."
 
   # Capabilities of Shared services management
+    sources: ["mgmt:catalog/capability/standards-exception-and-non-conformance-handling", "mgmt:catalog/contract/standards-exception-and-non-conformance-handling"]
   - id: mgmt:capability/service-agreement-management
     type: Capability
     label: "Service agreement management"
@@ -1896,6 +1925,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "Agreeing services between teams rests on trust and negotiation between people; AI can draft the agreements and prepare renewals."
+    sources: ["mgmt:catalog/capability/service-agreement-management", "mgmt:catalog/contract/service-agreement-management"]
   - id: mgmt:capability/service-performance-review
     type: Capability
     label: "Service performance review"
@@ -1907,6 +1937,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Measures come from reporting by rule and AI can write the review; a role holder judges each result and what follows."
+    sources: ["mgmt:catalog/capability/service-performance-review", "mgmt:catalog/contract/service-performance-review"]
   - id: mgmt:capability/service-standards-alignment
     type: Capability
     label: "Service standards alignment"
@@ -1917,6 +1948,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can compare agreements with approved standards and draft the amendments; a role holder approves each change to an agreement."
+    sources: ["mgmt:catalog/capability/service-standards-alignment", "mgmt:catalog/contract/service-standards-alignment"]
   - id: mgmt:capability/mandatory-cross-team-change-coordination
     type: Capability
     label: "Mandatory cross-team change coordination"
@@ -2038,6 +2070,7 @@ nodes:
       mode_reason: "Wiping and recording can be automated, but a role holder should confirm data removal and each disposal; may be required by law (jurisdiction to check)."
 
   # Capabilities of Procurement
+    sources: ["mgmt:catalog/capability/equipment-disposal", "mgmt:catalog/contract/equipment-disposal"]
   - id: mgmt:capability/corporate-purchasing
     type: Capability
     label: "Corporate purchasing"
@@ -2178,6 +2211,7 @@ nodes:
       mode_reason: "Applying conduct rules to peers needs judgement, confidentiality and accountability that members must carry themselves."
 
   # Capabilities of Membership & hiring
+    sources: ["mgmt:catalog/capability/code-of-conduct-application", "mgmt:catalog/contract/code-of-conduct-application"]
   - id: mgmt:capability/member-selection
     type: Capability
     label: "Member selection"
@@ -2247,6 +2281,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "AI can propose a balanced allocation, but each member must personally accept the responsibilities and the team must agree."
+    sources: ["mgmt:catalog/capability/responsibility-allocation", "mgmt:catalog/contract/responsibility-allocation"]
   - id: mgmt:capability/member-tmlu-agreement
     type: Capability
     label: "Member TMLU agreement"
@@ -2305,6 +2340,7 @@ nodes:
       mode_reason: "AI can spot single-holder knowledge and access from records; reducing reliance on relationships takes members' own effort."
 
   # Capabilities of Project management
+    sources: ["mgmt:catalog/capability/key-person-dependency-management", "mgmt:catalog/contract/key-person-dependency-management"]
   - id: mgmt:capability/team-work-planning
     type: Capability
     label: "Team work planning"
@@ -2315,6 +2351,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft and sequence the plan from decisions and deadlines; members approve priorities before it binds them."
+    sources: ["mgmt:catalog/capability/team-work-planning", "mgmt:catalog/contract/team-work-planning"]
   - id: mgmt:capability/commitment-matching
     type: Capability
     label: "Commitment matching"
@@ -2326,6 +2363,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Matching work to recorded commitments is largely mechanical, but each member confirms what they take on."
+    sources: ["mgmt:catalog/capability/commitment-matching", "mgmt:catalog/contract/commitment-matching"]
   - id: mgmt:capability/progress-tracking
     type: Capability
     label: "Progress tracking"
@@ -2337,6 +2375,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Status can be gathered and reported against the plan without anyone acting on each item; members review the result."
+    sources: ["mgmt:catalog/capability/progress-tracking", "mgmt:catalog/contract/progress-tracking"]
   - id: mgmt:capability/team-process-improvement
     type: Capability
     label: "Team process improvement"
@@ -2348,6 +2387,7 @@ nodes:
       mode_secondary: [ai-autonomous]
       provider: in-house
       mode_reason: "Measurement can run unattended, but choosing and adopting changes to how members work needs their own agreement."
+    sources: ["mgmt:catalog/capability/team-process-improvement", "mgmt:catalog/contract/team-process-improvement"]
   - id: mgmt:capability/cross-team-improvement-sharing
     type: Capability
     label: "Cross-team improvement sharing"
@@ -2360,6 +2400,7 @@ nodes:
       mode_reason: "Kaizen and gemba walks are people observing and talking with other teams; AI can prepare and summarize."
 
   # Capabilities of Team budget & profit-share allocation
+    sources: ["mgmt:catalog/capability/cross-team-improvement-sharing", "mgmt:catalog/contract/cross-team-improvement-sharing"]
   - id: mgmt:capability/operating-budget-planning
     type: Capability
     label: "Operating budget planning"
@@ -2487,6 +2528,7 @@ nodes:
       mode_reason: "AI can assemble the evidence and history into a claim file; a role holder accepts each takeover as a legal claim."
 
   # Candidate roles of the Management Team
+    sources: ["mgmt:catalog/capability/escalated-chargeback-takeover", "mgmt:catalog/contract/escalated-chargeback-takeover"]
   - id: mgmt:role/treasurer
     type: Actor
     label: "Treasurer"
@@ -12897,6 +12939,1430 @@ nodes:
   - id: mgmt:term/claim-pursuit
     type: Concept
     label: "Claim pursuit"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:policy/cross-team-emergencies-declared-in-enterprise-risk
+    type: Rule
+    label: "Emergencies that cross teams are declared and coordinated in Enterprise risk"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk"]
+  - id: mgmt:policy/product-cover-arranged-case-by-case-in-portfolio
+    type: Rule
+    label: "Cover for a product whose team cannot run it is arranged case by case in Product portfolio management"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/product-cover-arranged-case-by-case-in-portfolio"]
+  - id: mgmt:specification/equipment-disposal
+    type: Document
+    label: "Equipment disposal (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/equipment-disposal"]
+  - id: mgmt:specification/product-cover-arrangement
+    type: Document
+    label: "Product cover arrangement (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/product-cover-arrangement"]
+  - id: mgmt:specification/statutory-financial-filing
+    type: Document
+    label: "Statutory financial filing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/statutory-financial-filing"]
+  - id: mgmt:specification/emergency-declaration-and-coordination
+    type: Document
+    label: "Emergency declaration and coordination (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/emergency-declaration-and-coordination"]
+  - id: mgmt:contract/emergency-declaration-and-coordination
+    type: Document
+    label: "Emergency declaration and coordination: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/emergency-declaration-and-coordination"]
+  - id: mgmt:contract/equipment-disposal
+    type: Document
+    label: "Equipment disposal: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/equipment-disposal"]
+  - id: mgmt:contract/product-cover-arrangement
+    type: Document
+    label: "Product cover arrangement: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/product-cover-arrangement"]
+  - id: mgmt:contract/product-portfolio-management-to-product-succession-continuity-cover-for-a-product-whose-team-cannot-run-it
+    type: Document
+    label: "Product portfolio management to Product succession & continuity, cover for a product: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/product-portfolio-management-to-product-succession-continuity-cover-for-a-product-whose-team-cannot-run-it"]
+  - id: mgmt:contract/statutory-financial-filing
+    type: Document
+    label: "Statutory financial filing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/statutory-financial-filing"]
+  - id: mgmt:specification/standards-publication-and-versioning
+    type: Document
+    label: "Standards publication and versioning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/standards-publication-and-versioning"]
+  - id: mgmt:specification/tax-return-preparation
+    type: Document
+    label: "Tax return preparation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/tax-return-preparation"]
+  - id: mgmt:contract/enterprise-risk-to-brand-corporate-communications-declared-emergencies
+    type: Document
+    label: "Declared emergencies: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/enterprise-risk-to-brand-corporate-communications-declared-emergencies"]
+  - id: mgmt:contract/enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination
+    type: Document
+    label: "Emergency declaration and coordination for Product Teams: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination"]
+  - id: mgmt:contract/enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination
+    type: Document
+    label: "Emergency declaration and coordination for Business Support's security operations: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination"]
+  - id: mgmt:contract/enterprise-risk-to-tech-consensus-decisions-escalation-emergency-declaration-and-coordination
+    type: Document
+    label: "Emergency declaration and coordination for the Technical Team: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/enterprise-risk-to-tech-consensus-decisions-escalation-emergency-declaration-and-coordination"]
+  - id: mgmt:contract/tax-return-preparation
+    type: Document
+    label: "Tax return preparation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/tax-return-preparation"]
+  - id: mgmt:contract/standards-publication-and-versioning
+    type: Document
+    label: "Standards publication and versioning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/standards-publication-and-versioning"]
+  - id: mgmt:contract/standards-to-product-engineering-approved-standards
+    type: Document
+    label: "Approved standards to Product Teams: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/standards-to-product-engineering-approved-standards"]
+  - id: mgmt:specification/emergency-communications-coordination
+    type: Document
+    label: "Emergency communications coordination (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/emergency-communications-coordination"]
+  - id: mgmt:specification/standards-exception-and-non-conformance-handling
+    type: Document
+    label: "Standards exception and non-conformance handling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/standards-exception-and-non-conformance-handling"]
+  - id: mgmt:contract/emergency-communications-coordination
+    type: Document
+    label: "Emergency communications coordination: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/emergency-communications-coordination"]
+  - id: mgmt:contract/standards-exception-and-non-conformance-handling
+    type: Document
+    label: "Standards exception and non-conformance handling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/standards-exception-and-non-conformance-handling"]
+  - id: mgmt:contract/standards-to-product-engineering-exception-requests-and-decisions
+    type: Document
+    label: "Exception requests and decisions: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/standards-to-product-engineering-exception-requests-and-decisions"]
+  - id: mgmt:term/return-of-the-product-to-a-team
+    type: Concept
+    label: "Return of the product to a team"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/terms-of-cover
+    type: Concept
+    label: "Terms of cover"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/binding-emergency-decision
+    type: Concept
+    label: "Binding emergency decision"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/emergency-loss-notice
+    type: Concept
+    label: "Emergency loss notice"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/emergency-referral
+    type: Concept
+    label: "Emergency referral"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/approved-standard
+    type: Concept
+    label: "Approved standard"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/published-version-of-a-standard
+    type: Concept
+    label: "Published version (of a standard)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/service-standard
+    type: Concept
+    label: "Service standard"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/tax-return
+    type: Concept
+    label: "Tax return"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/statutory-financial-filing
+    type: Concept
+    label: "Statutory financial filing"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/filing-obligation
+    type: Concept
+    label: "Filing obligation"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/outside-tax-firm
+    type: Concept
+    label: "Outside tax firm"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/outside-filing-service
+    type: Concept
+    label: "Outside filing service"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/financial-records
+    type: Concept
+    label: "Financial records"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/exception-to-an-approved-standard
+    type: Concept
+    label: "Exception to an approved standard"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/shortfall-against-an-approved-standard
+    type: Concept
+    label: "Shortfall (against an approved standard)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/data-removal-before-disposal
+    type: Concept
+    label: "Data removal (before disposal)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/company-data-removal-equipment
+    type: Concept
+    label: "Company data removal (equipment)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/disposal-record-equipment
+    type: Concept
+    label: "Disposal record (equipment)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/emergency-message-record
+    type: Concept
+    label: "Emergency message record"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:specification/continuity-plan-exercising
+    type: Document
+    label: "Continuity plan exercising (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/continuity-plan-exercising"]
+  - id: mgmt:specification/media-relations
+    type: Document
+    label: "Media relations (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/media-relations"]
+  - id: mgmt:specification/regulatory-requirements-translation
+    type: Document
+    label: "Regulatory requirements translation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/regulatory-requirements-translation"]
+  - id: mgmt:specification/tax-planning
+    type: Document
+    label: "Tax planning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/tax-planning"]
+  - id: mgmt:contract/continuity-plan-exercising
+    type: Document
+    label: "Continuity plan exercising: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/continuity-plan-exercising"]
+  - id: mgmt:contract/media-relations
+    type: Document
+    label: "Media relations: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/media-relations"]
+  - id: mgmt:contract/regulatory-requirements-translation
+    type: Document
+    label: "Regulatory requirements translation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/regulatory-requirements-translation"]
+  - id: mgmt:contract/tax-planning
+    type: Document
+    label: "Tax planning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/tax-planning"]
+  - id: mgmt:specification/corporate-brand-stewardship
+    type: Document
+    label: "Corporate brand stewardship (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/corporate-brand-stewardship"]
+  - id: mgmt:specification/payment-dispute-handling
+    type: Document
+    label: "Payment dispute handling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/payment-dispute-handling"]
+  - id: mgmt:specification/service-agreement-management
+    type: Document
+    label: "Service agreement management (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/service-agreement-management"]
+  - id: mgmt:contract/payment-dispute-handling
+    type: Document
+    label: "Payment dispute handling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/payment-dispute-handling"]
+  - id: mgmt:contract/service-agreement-management
+    type: Document
+    label: "Service agreement management: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/service-agreement-management"]
+  - id: mgmt:specification/escalated-chargeback-takeover
+    type: Document
+    label: "Escalated chargeback takeover (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/escalated-chargeback-takeover"]
+  - id: mgmt:contract/corporate-brand-stewardship
+    type: Document
+    label: "Corporate brand stewardship: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/corporate-brand-stewardship"]
+  - id: mgmt:contract/escalated-chargeback-takeover
+    type: Document
+    label: "Escalated chargeback takeover: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/escalated-chargeback-takeover"]
+  - id: mgmt:contract/revenue-collection-billing-operations-to-disputes-claims-chargebacks-the-billing-provider-hands-back
+    type: Document
+    label: "Chargebacks the billing provider hands back: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/revenue-collection-billing-operations-to-disputes-claims-chargebacks-the-billing-provider-hands-back"]
+  - id: mgmt:contract/shared-services-management-to-service-catalog-service-levels-service-agreements
+    type: Document
+    label: "Service agreements: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/shared-services-management-to-service-catalog-service-levels-service-agreements"]
+  - id: mgmt:term/continuity-exercise
+    type: Concept
+    label: "Continuity exercise"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/exercise-findings
+    type: Concept
+    label: "Exercise findings"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/service-agreement
+    type: Concept
+    label: "Service agreement"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/service-agreement-in-force
+    type: Concept
+    label: "Service agreement in force"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/decided-service-change
+    type: Concept
+    label: "Decided service change"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/card-chargeback
+    type: Concept
+    label: "Card chargeback"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/hand-back-by-the-billing-provider
+    type: Concept
+    label: "Hand-back (by the billing provider)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/payment-dispute
+    type: Concept
+    label: "Payment dispute"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/handed-back-chargeback
+    type: Concept
+    label: "Handed-back chargeback"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/chargeback-claim-file
+    type: Concept
+    label: "Chargeback claim file"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/corporate-brand
+    type: Concept
+    label: "Corporate brand"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/corporate-communications
+    type: Concept
+    label: "Corporate communications"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/brand-change
+    type: Concept
+    label: "Brand change"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/working-standard
+    type: Concept
+    label: "Working standard"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/regulatory-requirements
+    type: Concept
+    label: "Regulatory requirements"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/coverage-finding-regulatory-requirement
+    type: Concept
+    label: "Coverage finding (regulatory requirement)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/media-enquiry
+    type: Concept
+    label: "Media enquiry"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/spokesperson
+    type: Concept
+    label: "Spokesperson"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/enquiry-record
+    type: Concept
+    label: "Enquiry record"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/tax-plan
+    type: Concept
+    label: "Tax plan"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/outside-tax-adviser
+    type: Concept
+    label: "Outside tax adviser"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:specification/brand-usage-rules
+    type: Document
+    label: "Brand usage rules (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/brand-usage-rules"]
+  - id: mgmt:specification/progress-tracking
+    type: Document
+    label: "Progress tracking (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/progress-tracking"]
+  - id: mgmt:specification/service-standards-alignment
+    type: Document
+    label: "Service standards alignment (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/service-standards-alignment"]
+  - id: mgmt:specification/team-work-planning
+    type: Document
+    label: "Team work planning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/team-work-planning"]
+  - id: mgmt:contract/brand-usage-rules
+    type: Document
+    label: "Brand usage rules: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/brand-usage-rules"]
+  - id: mgmt:contract/progress-tracking
+    type: Document
+    label: "Progress tracking: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/progress-tracking"]
+  - id: mgmt:contract/service-standards-alignment
+    type: Document
+    label: "Service standards alignment: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/service-standards-alignment"]
+  - id: mgmt:contract/team-work-planning
+    type: Document
+    label: "Team work planning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/team-work-planning"]
+  - id: mgmt:term/brand-usage-rules
+    type: Concept
+    label: "Brand usage rules"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/brand-use-finding
+    type: Concept
+    label: "Brand use finding"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/work-plan-management-team
+    type: Concept
+    label: "Work plan (Management Team)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/progress-of-the-management-team-s-own-work
+    type: Concept
+    label: "Progress (of the Management Team's own work)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/carrying-out-of-an-outcome
+    type: Concept
+    label: "Carrying out of an outcome"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/alignment-amendment
+    type: Concept
+    label: "Alignment amendment"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/standards-alignment-result
+    type: Concept
+    label: "Standards alignment result"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:policy/consensus-unless-on-the-executive-decision-list
+    type: Rule
+    label: "The Management Team decides by consensus unless a decision is on the executive decision list"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/consensus-unless-on-the-executive-decision-list"]
+  - id: mgmt:specification/executive-decision-list
+    type: Document
+    label: "Executive decision list (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/executive-decision-list"]
+  - id: mgmt:contract/executive-decision-list
+    type: Document
+    label: "Executive decision list: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/executive-decision-list"]
+  - id: mgmt:term/c-level-executive
+    type: Concept
+    label: "C-level executive"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/named-executive-decision
+    type: Concept
+    label: "Named executive decision"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:specification/ai-agent-standards-approval
+    type: Document
+    label: "AI agent standards approval (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/ai-agent-standards-approval"]
+  - id: mgmt:specification/backup-and-recovery-requirements-approval
+    type: Document
+    label: "Backup and recovery requirements approval (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/backup-and-recovery-requirements-approval"]
+  - id: mgmt:specification/product-ontology-guideline-approval
+    type: Document
+    label: "Product-ontology guideline approval (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/product-ontology-guideline-approval"]
+  - id: mgmt:specification/technical-standards-approval
+    type: Document
+    label: "Technical standards approval (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/technical-standards-approval"]
+  - id: mgmt:contract/ai-agent-standards-approval
+    type: Document
+    label: "AI agent standards approval: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/ai-agent-standards-approval"]
+  - id: mgmt:contract/product-ontology-guideline-approval
+    type: Document
+    label: "Product-ontology guideline approval: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/product-ontology-guideline-approval"]
+  - id: mgmt:contract/technical-standards-approval
+    type: Document
+    label: "Technical standards approval: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/technical-standards-approval"]
+  - id: mgmt:contract/backup-and-recovery-requirements-approval
+    type: Document
+    label: "Backup and recovery requirements approval: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/backup-and-recovery-requirements-approval"]
+  - id: mgmt:term/product-ontology-guideline
+    type: Concept
+    label: "Product-ontology guideline"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/established-guideline
+    type: Concept
+    label: "Established (guideline)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/proposed-guideline
+    type: Concept
+    label: "Proposed (guideline)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/guideline-decision
+    type: Concept
+    label: "Guideline decision"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/review-findings-guideline
+    type: Concept
+    label: "Review findings (guideline)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/review-of-a-proposal-standard
+    type: Concept
+    label: "Review of a proposal (standard)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/returned-proposal-standard
+    type: Concept
+    label: "Returned proposal (standard)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/decision-record-standards
+    type: Concept
+    label: "Decision record (standards)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/approved-ai-agent-requirements
+    type: Concept
+    label: "Approved AI agent requirements"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/approved-backup-and-recovery-requirements
+    type: Concept
+    label: "Approved backup and recovery requirements"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/return-of-a-proposal-standards
+    type: Concept
+    label: "Return of a proposal (standards)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:specification/commitment-matching
+    type: Document
+    label: "Commitment matching (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/commitment-matching"]
+  - id: mgmt:specification/key-person-dependency-management
+    type: Document
+    label: "Key-person dependency management (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/key-person-dependency-management"]
+  - id: mgmt:specification/responsibility-allocation
+    type: Document
+    label: "Responsibility allocation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/responsibility-allocation"]
+  - id: mgmt:specification/service-performance-review
+    type: Document
+    label: "Service performance review (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/service-performance-review"]
+  - id: mgmt:contract/commitment-matching
+    type: Document
+    label: "Commitment matching: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/commitment-matching"]
+  - id: mgmt:contract/key-person-dependency-management
+    type: Document
+    label: "Key-person dependency management: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/key-person-dependency-management"]
+  - id: mgmt:contract/responsibility-allocation
+    type: Document
+    label: "Responsibility allocation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/responsibility-allocation"]
+  - id: mgmt:contract/service-performance-review
+    type: Document
+    label: "Service performance review: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/service-performance-review"]
+  - id: mgmt:term/commitment-match
+    type: Concept
+    label: "Commitment match"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/unmatched-work
+    type: Concept
+    label: "Unmatched work"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/drafted-service-performance-review
+    type: Concept
+    label: "Drafted service performance review"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/service-performance-review-result
+    type: Concept
+    label: "Service performance review result"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/improvements-agreed-at-the-previous-review
+    type: Concept
+    label: "Improvements agreed at the previous review"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/key-person-dependency-management-team
+    type: Concept
+    label: "Key-person dependency (Management Team)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/key-person-dependency-finding
+    type: Concept
+    label: "Key-person dependency finding"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:policy/complaints-about-management-team-members-received-in-governance
+    type: Rule
+    label: "Complaints about Management Team members are received in Governance"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/complaints-about-management-team-members-received-in-governance"]
+  - id: mgmt:policy/non-payment-stops-service-in-central-billing
+    type: Rule
+    label: "Non-payment stops service, and Revenue collection & billing operations stops, resumes and tells the customer"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/non-payment-stops-service-in-central-billing"]
+  - id: mgmt:specification/complainant-protection-and-support
+    type: Document
+    label: "Complainant protection and support (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/complainant-protection-and-support"]
+  - id: mgmt:specification/cross-team-improvement-sharing
+    type: Document
+    label: "Cross-team improvement sharing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/cross-team-improvement-sharing"]
+  - id: mgmt:specification/management-member-complaint-intake
+    type: Document
+    label: "Management member complaint intake (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/management-member-complaint-intake"]
+  - id: mgmt:specification/team-process-improvement
+    type: Document
+    label: "Team process improvement (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/team-process-improvement"]
+  - id: mgmt:specification/complaint-investigation
+    type: Document
+    label: "Complaint investigation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/complaint-investigation"]
+  - id: mgmt:specification/non-payment-service-stop
+    type: Document
+    label: "Non-payment service stop (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/non-payment-service-stop"]
+  - id: mgmt:specification/overdue-payment-follow-up
+    type: Document
+    label: "Failed payment follow-up (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/overdue-payment-follow-up"]
+  - id: mgmt:specification/retention-risk-review
+    type: Document
+    label: "Retention risk review (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/retention-risk-review"]
+  - id: mgmt:specification/trade-compliance-programme
+    type: Document
+    label: "Trade-compliance programme (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/trade-compliance-programme"]
+  - id: mgmt:contract/complainant-protection-and-support
+    type: Document
+    label: "Complainant protection and support: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/complainant-protection-and-support"]
+  - id: mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-classification
+    type: Document
+    label: "Trade-compliance programme and product classification for a Product Team: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/compliance-to-product-engineering-trade-compliance-programme-and-classification"]
+  - id: mgmt:contract/cross-team-improvement-sharing
+    type: Document
+    label: "Cross-team improvement sharing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/cross-team-improvement-sharing"]
+  - id: mgmt:contract/governance-to-employment-separation-complaints-about-management-team-members
+    type: Document
+    label: "Complaints about Management Team members, to Employment & separation: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/governance-to-employment-separation-complaints-about-management-team-members"]
+  - id: mgmt:contract/management-member-complaint-intake
+    type: Document
+    label: "Management member complaint intake: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/management-member-complaint-intake"]
+  - id: mgmt:contract/overdue-payment-follow-up
+    type: Document
+    label: "Failed payment follow-up: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/overdue-payment-follow-up"]
+  - id: mgmt:contract/retention-risk-review
+    type: Document
+    label: "Retention risk review: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/retention-risk-review"]
+  - id: mgmt:contract/team-process-improvement
+    type: Document
+    label: "Team process improvement: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/team-process-improvement"]
+  - id: mgmt:contract/trade-compliance-programme
+    type: Document
+    label: "Trade-compliance programme: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/trade-compliance-programme"]
+  - id: mgmt:contract/complaint-investigation
+    type: Document
+    label: "Complaint investigation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/complaint-investigation"]
+  - id: mgmt:contract/non-payment-service-stop
+    type: Document
+    label: "Non-payment service stop: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/non-payment-service-stop"]
+  - id: mgmt:contract/revenue-collection-billing-operations-to-customer-support-stopped-service-status
+    type: Document
+    label: "Status of service stopped or resumed for non-payment: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/revenue-collection-billing-operations-to-customer-support-stopped-service-status"]
+  - id: mgmt:term/trade-compliance-programme
+    type: Concept
+    label: "Trade-compliance programme"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/classification-guidance
+    type: Concept
+    label: "Classification guidance"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/product-s-trade-classification
+    type: Concept
+    label: "Product's trade classification"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/stopped-service-status
+    type: Concept
+    label: "Stopped-service status"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/service-resumption
+    type: Concept
+    label: "Service resumption"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/follow-up-outcome
+    type: Concept
+    label: "Follow-up outcome"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/non-payment-notice
+    type: Concept
+    label: "Non-payment notice"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/payment-retry
+    type: Concept
+    label: "Payment retry"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/complainant
+    type: Concept
+    label: "Complainant"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/protection-and-support-record
+    type: Concept
+    label: "Protection and support record"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/external-investigator
+    type: Concept
+    label: "External investigator"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/complaint-about-a-management-team-member
+    type: Concept
+    label: "Complaint about a Management Team member"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/report-about-governance
+    type: Concept
+    label: "Report about Governance"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/kaizen-and-gemba-walk
+    type: Concept
+    label: "Kaizen and gemba walk"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/process-improvement-management-team
+    type: Concept
+    label: "Process improvement (Management Team)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/improvement-taken-back
+    type: Concept
+    label: "Improvement taken back"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/process-change-management-team
+    type: Concept
+    label: "Process change (Management Team)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/retention-risk-review
+    type: Concept
+    label: "Retention-risk review"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/compiled-retention-risk-review
+    type: Concept
+    label: "Compiled retention-risk review"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/suggested-action-retention
+    type: Concept
+    label: "Suggested action (retention)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:specification/code-of-conduct-application
+    type: Document
+    label: "Code of conduct application (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/code-of-conduct-application"]
+  - id: mgmt:specification/complaint-intake
+    type: Document
+    label: "Complaint intake (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/complaint-intake"]
+  - id: mgmt:specification/governance-report-handling
+    type: Document
+    label: "Governance report handling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/governance-report-handling"]
+  - id: mgmt:specification/industry-and-analyst-relations
+    type: Document
+    label: "Industry and analyst relations (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/industry-and-analyst-relations"]
+  - id: mgmt:contract/code-of-conduct-application
+    type: Document
+    label: "Code of conduct application: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/code-of-conduct-application"]
+  - id: mgmt:contract/complaint-intake
+    type: Document
+    label: "Complaint intake: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/complaint-intake"]
+  - id: mgmt:contract/governance-report-handling
+    type: Document
+    label: "Governance report handling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/governance-report-handling"]
+  - id: mgmt:contract/industry-and-analyst-relations
+    type: Document
+    label: "Industry and analyst relations: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/industry-and-analyst-relations"]
+  - id: mgmt:term/conduct-complaint
+    type: Concept
+    label: "Conduct complaint"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/complaint-record
+    type: Concept
+    label: "Complaint record"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/industry-briefing
+    type: Concept
+    label: "Industry briefing"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/relationship-record
+    type: Concept
+    label: "Relationship record"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/conduct-concern
+    type: Concept
+    label: "Conduct concern"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/person-reporting
+    type: Concept
+    label: "Person reporting"
     props:
       status: draft
       glossary: mgmt:catalog/glossary
@@ -33457,3 +34923,1487 @@ edges:
     props:
       basis: "mgmt:catalog/contract/dispute-settlement-and-resolution, Inputs ('in other journeys, Claim pursuit'); journey stages 4 and 5"
       note: "The matter is passed on for its end (guarantee 5); not requires, since that capability also takes matters from Defence direction."
+  - from: mgmt:capability/emergency-declaration-and-coordination
+    to: mgmt:policy/cross-team-emergencies-declared-in-enterprise-risk
+    type: governed_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: mgmt:policy/cross-team-emergencies-declared-in-enterprise-risk
+    type: governed_by
+  - from: mgmt:capability/product-cover-arrangement
+    to: mgmt:policy/product-cover-arranged-case-by-case-in-portfolio
+    type: governed_by
+  - from: mgmt:subdomain/product-portfolio-management
+    to: mgmt:policy/product-cover-arranged-case-by-case-in-portfolio
+    type: governed_by
+  - from: mgmt:capability/equipment-disposal
+    to: mgmt:policy/workplace-technology-within-security-and-access-policies
+    type: governed_by
+  - from: mgmt:capability/equipment-disposal
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: mgmt:capability/equipment-disposal
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: mgmt:capability/equipment-disposal
+    to: bss:policy/who-may-request-a-legal-hold
+    type: governed_by
+  - from: mgmt:capability/equipment-disposal
+    to: mgmt:specification/equipment-disposal
+    type: documented_by
+  - from: mgmt:capability/product-cover-arrangement
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: mgmt:capability/product-cover-arrangement
+    to: mgmt:policy/product-succession-and-retirement-reserved-to-the-management-team
+    type: governed_by
+  - from: mgmt:capability/product-cover-arrangement
+    to: mgmt:policy/first-members-and-rebuilding-in-portfolio
+    type: governed_by
+  - from: mgmt:capability/product-cover-arrangement
+    to: mgmt:policy/team-failure-determination-reserved-to-the-management-team
+    type: governed_by
+  - from: mgmt:capability/product-cover-arrangement
+    to: bss:policy/emergency-access-not-held-in-identity-access-management
+    type: governed_by
+  - from: mgmt:capability/product-cover-arrangement
+    to: mgmt:specification/product-cover-arrangement
+    type: documented_by
+  - from: mgmt:capability/statutory-financial-filing
+    to: mgmt:policy/books-kept-per-team-and-consolidated
+    type: governed_by
+  - from: mgmt:capability/statutory-financial-filing
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/statutory-financial-filing
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/statutory-financial-filing
+    to: mgmt:policy/signing-authority-kept-in-governance
+    type: governed_by
+  - from: mgmt:capability/statutory-financial-filing
+    to: mgmt:specification/statutory-financial-filing
+    type: documented_by
+  - from: mgmt:capability/emergency-declaration-and-coordination
+    to: mgmt:policy/outside-communications-in-the-corporations-name
+    type: governed_by
+  - from: mgmt:capability/emergency-declaration-and-coordination
+    to: mgmt:policy/disputes-and-claims-handled-in-disputes-claims
+    type: governed_by
+  - from: mgmt:capability/emergency-declaration-and-coordination
+    to: bss:policy/security-incidents-coordinated-below-declared-emergency
+    type: governed_by
+  - from: mgmt:capability/emergency-declaration-and-coordination
+    to: mgmt:specification/emergency-declaration-and-coordination
+    type: documented_by
+  - from: mgmt:capability/emergency-declaration-and-coordination
+    to: mgmt:contract/emergency-declaration-and-coordination
+    type: documented_by
+  - from: mgmt:capability/equipment-disposal
+    to: mgmt:contract/equipment-disposal
+    type: documented_by
+  - from: mgmt:capability/product-cover-arrangement
+    to: mgmt:contract/product-cover-arrangement
+    type: documented_by
+  - from: mgmt:subdomain/product-portfolio-management
+    to: mgmt:contract/product-portfolio-management-to-product-succession-continuity-cover-for-a-product-whose-team-cannot-run-it
+    type: documented_by
+  - from: mgmt:capability/statutory-financial-filing
+    to: mgmt:contract/statutory-financial-filing
+    type: documented_by
+  - from: mgmt:subdomain/shared-services-management
+    to: tech:contract/ci-cd-practices-pipeline-tooling-to-shared-services-management-tooling-for-a-mandatory-change
+    type: documented_by
+  - from: mgmt:capability/standards-publication-and-versioning
+    to: mgmt:specification/standards-publication-and-versioning
+    type: documented_by
+  - from: mgmt:capability/tax-return-preparation
+    to: mgmt:policy/books-kept-per-team-and-consolidated
+    type: governed_by
+  - from: mgmt:capability/tax-return-preparation
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/tax-return-preparation
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/tax-return-preparation
+    to: mgmt:policy/signing-authority-kept-in-governance
+    type: governed_by
+  - from: mgmt:capability/tax-return-preparation
+    to: mgmt:specification/tax-return-preparation
+    type: documented_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: mgmt:contract/enterprise-risk-to-brand-corporate-communications-declared-emergencies
+    type: documented_by
+  - from: mgmt:subdomain/brand-corporate-communications
+    to: mgmt:contract/enterprise-risk-to-brand-corporate-communications-declared-emergencies
+    type: documented_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: mgmt:contract/enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination
+    type: documented_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: mgmt:contract/enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination
+    type: documented_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: mgmt:contract/enterprise-risk-to-tech-consensus-decisions-escalation-emergency-declaration-and-coordination
+    type: documented_by
+  - from: mgmt:capability/tax-return-preparation
+    to: mgmt:contract/tax-return-preparation
+    type: documented_by
+  - from: mgmt:capability/standards-publication-and-versioning
+    to: mgmt:contract/standards-publication-and-versioning
+    type: documented_by
+  - from: mgmt:subdomain/standards
+    to: mgmt:contract/standards-to-product-engineering-approved-standards
+    type: documented_by
+  - from: mgmt:capability/emergency-communications-coordination
+    to: mgmt:policy/outside-communications-in-the-corporations-name
+    type: governed_by
+  - from: mgmt:capability/emergency-communications-coordination
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/emergency-communications-coordination
+    to: bss:policy/security-incidents-coordinated-below-declared-emergency
+    type: governed_by
+  - from: mgmt:capability/emergency-communications-coordination
+    to: mgmt:policy/compliance-leads-every-government-inquiry
+    type: governed_by
+  - from: mgmt:capability/emergency-communications-coordination
+    to: mgmt:specification/emergency-communications-coordination
+    type: documented_by
+  - from: mgmt:capability/standards-exception-and-non-conformance-handling
+    to: mgmt:specification/standards-exception-and-non-conformance-handling
+    type: documented_by
+  - from: mgmt:capability/emergency-communications-coordination
+    to: mgmt:contract/emergency-communications-coordination
+    type: documented_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: pt:contract/sre-to-enterprise-risk-risk-from-own-ai-agents
+    type: documented_by
+  - from: mgmt:capability/standards-exception-and-non-conformance-handling
+    to: mgmt:contract/standards-exception-and-non-conformance-handling
+    type: documented_by
+  - from: mgmt:subdomain/standards
+    to: mgmt:contract/standards-to-product-engineering-exception-requests-and-decisions
+    type: documented_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: pt:contract/devops-to-enterprise-risk-delivery-risk
+    type: documented_by
+  - from: mgmt:subdomain/shared-services-management
+    to: tech:contract/technology-portability-migration-methods-to-shared-services-management-method-for-a-mandatory-change
+    type: documented_by
+  - from: mgmt:capability/team-failure-determination
+    to: mgmt:capability/product-cover-arrangement
+    type: precedes
+    props:
+      basis: "mgmt:catalog/contract/team-failure-determination guarantee 6; mgmt:journey/failing-team-response"
+      note: "Stage 3 before stage 4 of the failing-team journey; order only, the determination chooses no response and cover is also arranged without one."
+  - from: mgmt:capability/product-cover-arrangement
+    to: mgmt:capability/product-team-rebuilding
+    type: parallel_with
+    props:
+      basis: "mgmt:journey/product-cover-arrangement outcome and stage 6; pt:journey/product-cover-handover stages 4 and 5"
+      note: "The product runs under cover while its team is rebuilt, until the rebuilt team takes it back."
+  - from: mgmt:capability/product-cover-arrangement
+    to: mgmt:capability/risk-assessment-and-treatment
+    type: precedes
+    props:
+      basis: "mgmt:journey/failing-team-response"
+      note: "Stage 4 before stage 5, Reporting of the risk; order only, no row is agreed to carry the cover situation."
+  - from: mgmt:contract/product-portfolio-management-to-product-succession-continuity-cover-for-a-product-whose-team-cannot-run-it
+    to: mgmt:term/cover-for-a-product
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/product-portfolio-management-to-product-succession-continuity-cover-for-a-product-whose-team-cannot-run-it
+    to: pt:term/product-handover
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/product-portfolio-management-to-product-succession-continuity-cover-for-a-product-whose-team-cannot-run-it
+    to: pt:term/continuity-plan
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/product-portfolio-management-to-product-succession-continuity-cover-for-a-product-whose-team-cannot-run-it
+    to: mgmt:term/return-of-the-product-to-a-team
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/mandatory-cross-team-change-coordination
+    to: tech:capability/mandatory-change-tooling
+    type: triggers
+    props:
+      basis: "trigger of tech:journey/mandatory-change-tooling-supply; tech:catalog/contract/mandatory-change-tooling precondition 1"
+      note: "The declaration of the change as mandatory starts the supply of tooling for it."
+  - from: mgmt:capability/emergency-declaration-and-coordination
+    to: mgmt:capability/insurance-programme-management
+    type: triggers
+    props:
+      basis: "mgmt:catalog/contract/emergency-declaration-and-coordination guarantee 4; mgmt:catalog/contract/insurance-programme-management precondition 1; graph role edge 'Risk picture and insurer notification during the emergency'; journey map, Making an insurance claim"
+      note: "The notice of a loss from a declared emergency makes the insurance contract's precondition 1 true, so the Enterprise risk officer decides whether the insurer is notified (stage 1 to stage 2)."
+  - from: mgmt:contract/enterprise-risk-to-brand-corporate-communications-declared-emergencies
+    to: mgmt:term/declared-emergency
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/enterprise-risk-to-brand-corporate-communications-declared-emergencies
+    to: mgmt:term/approved-outside-message
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination
+    to: mgmt:term/declared-emergency
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination
+    to: bss:term/emergency-referral
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination
+    to: mgmt:term/binding-emergency-decision
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination
+    to: mgmt:term/declared-emergency
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination
+    to: bss:term/emergency-referral
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination
+    to: bss:term/security-incident
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/enterprise-risk-to-tech-consensus-decisions-escalation-emergency-declaration-and-coordination
+    to: mgmt:term/declared-emergency
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/enterprise-risk-to-tech-consensus-decisions-escalation-emergency-declaration-and-coordination
+    to: bss:term/emergency-referral
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/standards-publication-and-versioning
+    to: bss:capability/analytics-method-library
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, reporting standard lifecycle"
+      note: "Stage 4 before stage 5 (Business Support's publication); applies only where stage 4 applies"
+  - from: mgmt:contract/standards-to-product-engineering-approved-standards
+    to: pt:term/approved-standard
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/standards-to-product-engineering-approved-standards
+    to: pt:term/exception-to-an-approved-standard
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/statutory-financial-filing
+    to: mgmt:capability/period-close
+    type: requires
+    props:
+      basis: "mgmt:journey/tax-and-statutory-filing-cycle description ('from the closed books'); ontologies/management/knowledge-catalog/contracts/statutory-financial-filing.md"
+      note: "Precondition 2 (the period the filing covers is closed) holds only because the period close produced it."
+  - from: mgmt:capability/tax-return-preparation
+    to: mgmt:capability/period-close
+    type: requires
+    props:
+      basis: "mgmt:journey/tax-and-statutory-filing-cycle description ('from the closed books'); ontologies/management/knowledge-catalog/contracts/tax-return-preparation.md"
+      note: "Precondition 2 (the period the return covers is closed) holds only because the period close produced it."
+  - from: mgmt:capability/board-reporting
+    to: mgmt:capability/statutory-financial-filing
+    type: precedes
+    props:
+      basis: "mgmt:journey/annual-financial-statements-and-audit stages 4 and 5"
+      note: "Order only: stage 4 before stage 5; whether a filing waits for the board is a journey gap."
+  - from: mgmt:capability/board-reporting
+    to: mgmt:capability/tax-return-preparation
+    type: precedes
+    props:
+      basis: "mgmt:journey/annual-financial-statements-and-audit stages 4 and 5"
+      note: "Order only: stage 4 before stage 5; whether a return waits for the board is a journey gap."
+  - from: mgmt:capability/tax-return-preparation
+    to: mgmt:capability/statutory-financial-filing
+    type: parallel_with
+    props:
+      basis: "mgmt:journey/annual-financial-statements-and-audit stage 5; mgmt:journey/tax-and-statutory-filing-cycle stage 3"
+      note: "Both in stage 5 of this journey and stage 3 of the filing cycle; no source orders them."
+  - from: mgmt:capability/statutory-financial-filing
+    to: mgmt:capability/investor-reporting
+    type: parallel_with
+    props:
+      basis: "mgmt:journey/annual-financial-statements-and-audit stage 5"
+      note: "Both in stage 5; no source orders them."
+  - from: mgmt:capability/tax-return-preparation
+    to: mgmt:capability/investor-reporting
+    type: parallel_with
+    props:
+      basis: "mgmt:journey/annual-financial-statements-and-audit stage 5"
+      note: "Both in stage 5; no source orders them."
+  - from: mgmt:capability/certification-and-external-audits
+    to: mgmt:capability/standards-exception-and-non-conformance-handling
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Gaining and keeping a certification"
+      note: "Stage 4 (audit and findings recorded in Standards) before stage 5; no source says a finding starts this capability by itself"
+  - from: mgmt:capability/standards-exception-and-non-conformance-handling
+    to: mgmt:capability/control-remediation-follow-up
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Gaining and keeping a certification"
+      note: "Both in stage 5; no source orders them or splits the findings between them"
+  - from: mgmt:contract/standards-to-product-engineering-exception-requests-and-decisions
+    to: pt:term/approved-standard
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/standards-to-product-engineering-exception-requests-and-decisions
+    to: pt:term/exception-to-an-approved-standard
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/equipment-disposal
+    to: bss:capability/security-policy-and-standards
+    type: requires
+    props:
+      basis: "graph relates_to edge 'removal of company data from equipment disposed of there'; Management domain map, Workplace technology & support; mgmt:catalog/policy/workplace-technology-within-security-and-access-policies"
+      note: "Company data is removed from equipment before disposal within Business Support's published security policies."
+  - from: mgmt:capability/equipment-disposal
+    to: bss:capability/legal-hold-handling
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/equipment-disposal; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything"
+      note: "Precondition 3 (no hold covers the data) holds only because legal hold handling says whether a hold covers it; stage 4 before stage 5"
+  - from: mgmt:capability/equipment-disposal
+    to: bss:capability/records-disposal
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md, retention and disposal cycle stage 5"
+      note: "Both in stage 5; each holder disposes of what it holds and no source orders them"
+  - from: mgmt:capability/emergency-communications-coordination
+    to: mgmt:capability/outbound-disclosure-compliance-check
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/emergency-communications-coordination precondition 2; mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company point 2"
+      note: "A message leaves only once it has passed the disclosure gate, whose Compliance half is that check (both at stage 4)."
+  - from: mgmt:capability/emergency-communications-coordination
+    to: mgmt:capability/regulator-relationship-management
+    type: precedes
+    props:
+      basis: "bss:journey/personal-data-breach-notification"
+      note: "Stage 4 before stage 5 (delivery of notices and record of what was sent); order only, who delivers to an authority is open."
+  - from: mgmt:capability/continuity-plan-exercising
+    to: mgmt:policy/corporate-continuity-plan-sits-in-enterprise-risk
+    type: governed_by
+  - from: mgmt:capability/continuity-plan-exercising
+    to: mgmt:policy/cross-team-emergencies-declared-in-enterprise-risk
+    type: governed_by
+  - from: mgmt:capability/continuity-plan-exercising
+    to: mgmt:specification/continuity-plan-exercising
+    type: documented_by
+  - from: mgmt:capability/media-relations
+    to: mgmt:policy/outside-communications-in-the-corporations-name
+    type: governed_by
+  - from: mgmt:capability/media-relations
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/media-relations
+    to: mgmt:specification/media-relations
+    type: documented_by
+  - from: mgmt:capability/regulatory-requirements-translation
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/regulatory-requirements-translation
+    to: mgmt:specification/regulatory-requirements-translation
+    type: documented_by
+  - from: mgmt:capability/tax-planning
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/tax-planning
+    to: mgmt:policy/books-kept-per-team-and-consolidated
+    type: governed_by
+  - from: mgmt:capability/tax-planning
+    to: mgmt:specification/tax-planning
+    type: documented_by
+  - from: mgmt:capability/continuity-plan-exercising
+    to: mgmt:contract/continuity-plan-exercising
+    type: documented_by
+  - from: mgmt:capability/media-relations
+    to: mgmt:contract/media-relations
+    type: documented_by
+  - from: mgmt:capability/regulatory-requirements-translation
+    to: mgmt:contract/regulatory-requirements-translation
+    type: documented_by
+  - from: mgmt:capability/tax-planning
+    to: mgmt:contract/tax-planning
+    type: documented_by
+  - from: mgmt:subdomain/brand-corporate-communications
+    to: bss:contract/marketing-methods-training-to-brand-corporate-communications-marketing-methods-training
+    type: documented_by
+  - from: mgmt:capability/corporate-brand-stewardship
+    to: mgmt:policy/outside-communications-in-the-corporations-name
+    type: governed_by
+  - from: mgmt:capability/corporate-brand-stewardship
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: mgmt:capability/corporate-brand-stewardship
+    to: mgmt:specification/corporate-brand-stewardship
+    type: documented_by
+  - from: mgmt:capability/payment-dispute-handling
+    to: mgmt:policy/disputes-and-claims-handled-in-disputes-claims
+    type: governed_by
+  - from: mgmt:capability/payment-dispute-handling
+    to: mgmt:policy/books-kept-per-team-and-consolidated
+    type: governed_by
+  - from: mgmt:capability/payment-dispute-handling
+    to: mgmt:policy/billing-and-collection-through-the-standard-billing-service
+    type: governed_by
+  - from: mgmt:capability/payment-dispute-handling
+    to: mgmt:specification/payment-dispute-handling
+    type: documented_by
+  - from: mgmt:capability/service-agreement-management
+    to: mgmt:specification/service-agreement-management
+    type: documented_by
+  - from: mgmt:capability/payment-dispute-handling
+    to: mgmt:contract/payment-dispute-handling
+    type: documented_by
+  - from: mgmt:capability/service-agreement-management
+    to: mgmt:contract/service-agreement-management
+    type: documented_by
+  - from: mgmt:capability/escalated-chargeback-takeover
+    to: mgmt:policy/disputes-and-claims-handled-in-disputes-claims
+    type: governed_by
+  - from: mgmt:capability/escalated-chargeback-takeover
+    to: mgmt:specification/escalated-chargeback-takeover
+    type: documented_by
+  - from: mgmt:capability/corporate-brand-stewardship
+    to: mgmt:contract/corporate-brand-stewardship
+    type: documented_by
+  - from: mgmt:capability/escalated-chargeback-takeover
+    to: mgmt:contract/escalated-chargeback-takeover
+    type: documented_by
+  - from: mgmt:subdomain/revenue-collection-billing-operations
+    to: mgmt:contract/revenue-collection-billing-operations-to-disputes-claims-chargebacks-the-billing-provider-hands-back
+    type: documented_by
+  - from: mgmt:subdomain/disputes-claims
+    to: mgmt:contract/revenue-collection-billing-operations-to-disputes-claims-chargebacks-the-billing-provider-hands-back
+    type: documented_by
+  - from: mgmt:subdomain/shared-services-management
+    to: mgmt:contract/shared-services-management-to-service-catalog-service-levels-service-agreements
+    type: documented_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: pt:policy/team-handles-customer-data-loss-without-a-breach
+    type: governed_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: pt:contract/sre-to-enterprise-risk-report-of-actions-after-customer-data-loss
+    type: documented_by
+  - from: mgmt:capability/emergency-declaration-and-coordination
+    to: bss:capability/post-incident-review
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Declaring and coordinating an emergency, stages 6 and 7"
+      note: "Closure (stage 6) before review (stage 7); mere order, because closure is undefined and the review rests on the incident's recovery."
+  - from: mgmt:capability/continuity-plan-exercising
+    to: mgmt:capability/corporate-continuity-planning
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/continuity-plan-exercising.md"
+      note: "Precondition 1 (an approved plan stands) holds only because Corporate continuity planning produced it (its guarantee 1)."
+  - from: mgmt:capability/continuity-plan-exercising
+    to: mgmt:capability/emergency-declaration-and-coordination
+    type: requires
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/continuity-plan-exercising.md"
+      note: "Precondition 2 (the declared emergency and its binding decisions are recorded) holds only because that capability recorded them (its guarantees 2 and 6); stage 6 before stage 7."
+  - from: mgmt:capability/continuity-plan-exercising
+    to: mgmt:capability/enterprise-risk-register
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Declaring and coordinating an emergency, stage 7 and outcome)"
+      note: "Both used in stage 7; the journey outcome sends lessons to both the plan and the register, and neither waits on the other."
+  - from: mgmt:capability/continuity-plan-exercising
+    to: pt:capability/post-incident-review
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (stage 7 and its gap)"
+      note: "Both in stage 7; the team's review stays its own. Not requires: no context-map row carries its findings to Enterprise risk."
+  - from: mgmt:capability/continuity-plan-exercising
+    to: bss:capability/post-incident-review
+    type: parallel_with
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (stage 7 and its gap)"
+      note: "Both in stage 7; the team's review stays its own. Not requires: no context-map row carries its findings to Enterprise risk."
+  - from: mgmt:capability/emergency-declaration-and-coordination
+    to: pt:capability/post-incident-review
+    type: precedes
+    props:
+      basis: "mgmt:journey/cross-team-emergency stages 6 and 7"
+      note: "Stage 6 (closure) before stage 7; how closure is made known is open, so not requires"
+  - from: mgmt:capability/service-agreement-management
+    to: bss:capability/service-request-intake
+    type: precedes
+    props:
+      basis: "bss:journey/service-change-or-retirement"
+      note: "Stage 3 then stage 4 (journey order only)."
+  - from: mgmt:capability/service-agreement-management
+    to: bss:capability/service-catalog-publication
+    type: precedes
+    props:
+      basis: "bss:journey/service-change-or-retirement; bss:catalog/capability/service-catalog-publication open question 9"
+      note: "Stage 3 then stage 5; whether a listing change requires the agreement first is Business Support's open question."
+  - from: mgmt:contract/shared-services-management-to-service-catalog-service-levels-service-agreements
+    to: bss:term/service-agreement
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/shared-services-management-to-service-catalog-service-levels-service-agreements
+    to: bss:term/service-level
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/shared-services-management-to-service-catalog-service-levels-service-agreements
+    to: bss:term/service-catalog
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/shared-services-management-to-service-catalog-service-levels-service-agreements
+    to: mgmt:term/service-standard
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/payment-dispute-handling
+    to: mgmt:capability/escalated-chargeback-takeover
+    type: triggers
+    props:
+      basis: "Management context map, Revenue collection & billing operations to Disputes & claims; domain map Decisions from review, 'When does a card chargeback become a legal claim?'"
+      note: "The provider's hand-back, passed on under guarantee 2, starts the takeover in Disputes & claims."
+  - from: mgmt:capability/escalated-chargeback-takeover
+    to: mgmt:capability/dispute-settlement-and-resolution
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; mgmt:catalog/contract/dispute-settlement-and-resolution precondition 1"
+      note: "Stage 2 before stage 5 of pt:journey/customer-dispute-referral (and stage 4 before 5 of mgmt:journey/escalated-chargeback). Not requires: settlement rests on a claim recorded by Lawsuit and claim intake, and the record route is open."
+  - from: mgmt:contract/revenue-collection-billing-operations-to-disputes-claims-chargebacks-the-billing-provider-hands-back
+    to: mgmt:term/claim
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/revenue-collection-billing-operations-to-disputes-claims-chargebacks-the-billing-provider-hands-back
+    to: mgmt:term/card-chargeback
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/revenue-collection-billing-operations-to-disputes-claims-chargebacks-the-billing-provider-hands-back
+    to: mgmt:term/hand-back-by-the-billing-provider
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/revenue-collection-billing-operations-to-disputes-claims-chargebacks-the-billing-provider-hands-back
+    to: mgmt:term/standard-billing-service
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/regulatory-requirements-translation
+    to: mgmt:capability/obligations-register-publication
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/regulatory-requirements-translation; mgmt:catalog/contract/obligations-register-publication (Outputs); Management context map, Compliance to Standards"
+      note: "Translation's precondition 1 (a regulatory requirement handed over by Compliance) holds only because the register produces the 'Regulatory requirements' output to Standards."
+  - from: mgmt:capability/regulatory-requirements-translation
+    to: mgmt:capability/standards-publication-and-versioning
+    type: precedes
+    props:
+      basis: "mgmt:catalog/contract/regulatory-requirements-translation; mgmt:catalog/contract/standards-publication-and-versioning precondition 1"
+      note: "The approved working standard passes to publication (guarantee 1); publication also serves other approving capabilities, so not 'requires'."
+  - from: mgmt:capability/regulatory-requirements-translation
+    to: mgmt:capability/mandatory-cross-team-change-coordination
+    type: precedes
+    props:
+      basis: "mgmt:journey/obligation-adoption; mgmt:catalog/contract/mandatory-cross-team-change-coordination (Inputs)"
+      note: "Stage 4 before stage 6; coordination names Standards as the source of a forcing change from a standard or regulation, and only where one is needed."
+  - from: mgmt:capability/mandatory-cross-team-change-coordination
+    to: tech:capability/migration-method-development
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; tech:catalog/contract/migration-method-development precondition 1"
+      note: "Stage 2 (declaration) then stage 3 of the journey; not requires, because the capability also develops methods with no declared change, and whether it drafts the method of a declared change is open."
+  - from: mgmt:capability/media-relations
+    to: mgmt:capability/emergency-communications-coordination
+    type: requires
+    props:
+      basis: "Management domain map, Decisions from review, 'Who coordinates and approves what Durion says outside during a declared emergency?'; mgmt:catalog/policy/outside-communications-in-the-corporations-name point 3"
+      note: "In a declared emergency the press is told only the outside message approved there (precondition 3); stage 4 before stage 5."
+  - from: mgmt:capability/media-relations
+    to: mgmt:capability/disclosure-policy
+    type: requires
+    props:
+      basis: "mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company; graph relates_to mgmt:subdomain/governance ('the disclosure policy statements must pass')"
+      note: "An answer reaches a journalist only once it has passed the disclosure gate, whose Governance half is the check against the disclosure policy (precondition 2); stage 3 before stage 5."
+  - from: mgmt:capability/media-relations
+    to: mgmt:capability/corporate-records-keeping
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Communicating during a declared emergency"
+      note: "Stage 5 delivery before stage 6 record for the post-emergency review; order only."
+  - from: mgmt:capability/tax-planning
+    to: mgmt:capability/obligations-register-publication
+    type: requires
+    props:
+      basis: "mgmt:catalog/policy/obligations-published-once-for-every-domain; Management context map, Compliance to Tax & statutory filings, Tax rules"
+      note: "Tax planning's precondition 1 holds only because the register has published the tax rules for each jurisdiction (graph: Compliance is the source of the tax rules)."
+  - from: mgmt:capability/tax-planning
+    to: mgmt:capability/sales-tax-oversight
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Filing tax returns and statutory financial filings)"
+      note: "Order only: stage 1 before stage 2 of the filing cycle."
+  - from: mgmt:capability/tax-planning
+    to: mgmt:capability/tax-return-preparation
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Filing tax returns and statutory financial filings)"
+      note: "Order only: stage 1 before stage 3; no source says a return rests on the plan."
+  - from: mgmt:capability/brand-usage-rules
+    to: mgmt:policy/outside-communications-in-the-corporations-name
+    type: governed_by
+  - from: mgmt:capability/brand-usage-rules
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: mgmt:capability/brand-usage-rules
+    to: mgmt:specification/brand-usage-rules
+    type: documented_by
+  - from: mgmt:capability/progress-tracking
+    to: mgmt:specification/progress-tracking
+    type: documented_by
+  - from: mgmt:capability/service-standards-alignment
+    to: mgmt:specification/service-standards-alignment
+    type: documented_by
+  - from: mgmt:capability/team-work-planning
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/team-work-planning
+    to: mgmt:specification/team-work-planning
+    type: documented_by
+  - from: mgmt:capability/brand-usage-rules
+    to: mgmt:contract/brand-usage-rules
+    type: documented_by
+  - from: mgmt:capability/progress-tracking
+    to: mgmt:contract/progress-tracking
+    type: documented_by
+  - from: mgmt:capability/service-standards-alignment
+    to: mgmt:contract/service-standards-alignment
+    type: documented_by
+  - from: mgmt:capability/team-work-planning
+    to: mgmt:contract/team-work-planning
+    type: documented_by
+  - from: mgmt:subdomain/standards
+    to: tech:contract/technical-standards-to-standards-retirement-proposals-and-exception-advice
+    type: documented_by
+  - from: mgmt:capability/brand-usage-rules
+    to: bss:capability/marketing-method-library
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md (marketing-method-lifecycle stages 4 and 5)"
+      note: "Alignment at stage 4 comes before publication in the shared library at stage 5; order only, since whether a finding is a condition of publication is open."
+  - from: mgmt:capability/team-decision-recording
+    to: mgmt:capability/team-work-planning
+    type: precedes
+    props:
+      basis: "mgmt:catalog/contract/team-work-planning, Related capabilities; mgmt:catalog/contract/team-decision-recording second output"
+      note: "Stage 5 before stage 6; the recorded decision passes as work to plan. Not requires: whether work rests on the consensus or the confirmed record is open (team decision recording contract, open question 6)."
+  - from: mgmt:capability/progress-tracking
+    to: mgmt:capability/team-work-planning
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/progress-tracking precondition 1"
+      note: "Precondition 1: there is an approved plan to track against only because planning made it the current plan (team work planning contract, guarantee 1)."
+  - from: mgmt:capability/mandatory-cross-team-change-coordination
+    to: pt:capability/change-impact-tracing
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Order only: stage 1 before stage 2 of pt:journey/external-change-into-roadmap."
+  - from: mgmt:capability/standards-publication-and-versioning
+    to: pt:capability/change-impact-tracing
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Order only: stage 1 before stage 2."
+  - from: mgmt:capability/standards-exception-and-non-conformance-handling
+    to: tech:capability/standards-exception-advice
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/standards-exception-and-non-conformance-handling precondition 2; tech:catalog/contract/standards-exception-advice guarantee 1; domain maps, Decisions from review"
+      note: "Its precondition 2 (a decision needs the Technical Team's advice) holds only because the advice capability gave it."
+  - from: mgmt:capability/mandatory-cross-team-change-coordination
+    to: tech:capability/portability-pattern-capture
+    type: precedes
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/portability-pattern-capture.md; journey outcome"
+      note: "Journey order, stage 8 then stage 9 ('lessons are captured once the change closes'); not triggers, because what closes a change is not recorded"
+  - from: mgmt:capability/service-standards-alignment
+    to: mgmt:capability/service-agreement-management
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md; ontologies/management/domain-models/journey-map.md"
+      note: "Both at stage 5 of this journey; the Management lifecycle journey orders them (check at stage 3, agreement at stage 4), so the order for a new service is a question for the steward."
+  - from: mgmt:capability/service-standards-alignment
+    to: bss:capability/team-capacity-planning
+    type: precedes
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md"
+      note: "Stage 5 then stage 6 (journey order only)."
+  - from: mgmt:capability/executive-decision-list
+    to: mgmt:policy/consensus-unless-on-the-executive-decision-list
+    type: governed_by
+  - from: mgmt:subdomain/governance
+    to: mgmt:policy/consensus-unless-on-the-executive-decision-list
+    type: governed_by
+  - from: mgmt:subdomain/consensus-decisions-escalation
+    to: mgmt:policy/consensus-unless-on-the-executive-decision-list
+    type: governed_by
+  - from: mgmt:capability/executive-decision-list
+    to: mgmt:policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
+    type: governed_by
+  - from: mgmt:capability/executive-decision-list
+    to: mgmt:specification/executive-decision-list
+    type: documented_by
+  - from: mgmt:capability/executive-decision-list
+    to: mgmt:contract/executive-decision-list
+    type: documented_by
+  - from: mgmt:capability/executive-decision-list
+    to: mgmt:capability/consensus-decision-making
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, Making a Management Team decision by consensus"
+      note: "Whether the matter is a consensus decision or a named executive decision is checked (stage 1) before the facilitated discussion and consensus (stage 3)."
+  - from: mgmt:subdomain/standards
+    to: tech:contract/technical-standards-to-standards-proposed-and-approved-standards
+    type: documented_by
+  - from: mgmt:capability/ai-agent-standards-approval
+    to: pt:policy/team-owns-and-oversees-its-own-ai-agent
+    type: governed_by
+  - from: mgmt:capability/ai-agent-standards-approval
+    to: bss:policy/security-policies-published-once-for-every-team
+    type: governed_by
+  - from: mgmt:capability/ai-agent-standards-approval
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/ai-agent-standards-approval
+    to: mgmt:specification/ai-agent-standards-approval
+    type: documented_by
+  - from: mgmt:capability/backup-and-recovery-requirements-approval
+    to: mgmt:policy/corporate-continuity-plan-sits-in-enterprise-risk
+    type: governed_by
+  - from: mgmt:capability/backup-and-recovery-requirements-approval
+    to: bss:policy/security-policies-published-once-for-every-team
+    type: governed_by
+  - from: mgmt:capability/backup-and-recovery-requirements-approval
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/backup-and-recovery-requirements-approval
+    to: mgmt:specification/backup-and-recovery-requirements-approval
+    type: documented_by
+  - from: mgmt:capability/product-ontology-guideline-approval
+    to: mgmt:specification/product-ontology-guideline-approval
+    type: documented_by
+  - from: mgmt:capability/technical-standards-approval
+    to: bss:policy/security-policies-published-once-for-every-team
+    type: governed_by
+  - from: mgmt:capability/technical-standards-approval
+    to: mgmt:specification/technical-standards-approval
+    type: documented_by
+  - from: mgmt:capability/ai-agent-standards-approval
+    to: mgmt:contract/ai-agent-standards-approval
+    type: documented_by
+  - from: mgmt:capability/product-ontology-guideline-approval
+    to: mgmt:contract/product-ontology-guideline-approval
+    type: documented_by
+  - from: mgmt:capability/technical-standards-approval
+    to: mgmt:contract/technical-standards-approval
+    type: documented_by
+  - from: mgmt:capability/backup-and-recovery-requirements-approval
+    to: mgmt:contract/backup-and-recovery-requirements-approval
+    type: documented_by
+  - from: mgmt:subdomain/standards
+    to: tech:contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements
+    type: documented_by
+  - from: mgmt:capability/product-ontology-guideline-approval
+    to: tech:capability/product-ontology-guideline-drafting
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/product-ontology-guideline-approval; journey stages 1 and 2"
+      note: "Precondition 1 (a Technical Team proposal) holds only because drafting produced it."
+  - from: mgmt:capability/product-ontology-guideline-approval
+    to: tech:capability/ontology-consistency-checking
+    type: parallel_with
+    props:
+      basis: "mgmt:journey/product-ontology-guideline-approval, stage 2 (graph)"
+      note: "Both are used in stage 2 of the journey; whether checks must pass first is open."
+  - from: mgmt:capability/standards-publication-and-versioning
+    to: mgmt:capability/product-ontology-guideline-approval
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/standards-publication-and-versioning, precondition 1"
+      note: "Publication's precondition 1 (Standards has approved the standard) holds for a guideline only because this capability approved it."
+  - from: mgmt:capability/organization-ontology-stewardship
+    to: mgmt:capability/product-ontology-guideline-approval
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/organization-ontology-stewardship, precondition 4"
+      note: "A guideline is marked Established only once approved in Standards."
+  - from: mgmt:capability/technical-standards-approval
+    to: tech:capability/standards-proposal-drafting
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/technical-standards-approval precondition 1; tech:catalog/contract/standards-proposal-drafting guarantees 1 and 2"
+      note: "A proposal Standards decides exists only because Standards proposal drafting submitted it with the Standards proposer's approval."
+  - from: mgmt:capability/technical-standards-approval
+    to: tech:capability/standards-check-definition
+    type: precedes
+    props:
+      basis: "tech:catalog/contract/standards-check-definition Inputs; bss:journey/security-policy-lifecycle stages 4 and 6"
+      note: "Stage 4 before stage 6; checks are defined from the approved standard as published, so publication comes between."
+  - from: mgmt:capability/ai-agent-standards-approval
+    to: tech:capability/ai-agent-standards-proposal
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/ai-agent-standards-approval precondition 1"
+      note: "There is nothing to decide without the proposal (precondition 1)."
+  - from: mgmt:capability/standards-publication-and-versioning
+    to: mgmt:capability/ai-agent-standards-approval
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/standards-publication-and-versioning precondition 1; mgmt:catalog/contract/ai-agent-standards-approval guarantee 1"
+      note: "Publication's precondition 1 is approval by an approving capability; approved requirements pass to it (guarantee 1)."
+  - from: mgmt:capability/backup-and-recovery-requirements-approval
+    to: tech:capability/backup-and-recovery-requirements-proposal
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/backup-and-recovery-requirements-approval precondition 1"
+      note: "There is nothing to decide without the proposal (precondition 1)."
+  - from: mgmt:capability/standards-publication-and-versioning
+    to: mgmt:capability/backup-and-recovery-requirements-approval
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/standards-publication-and-versioning precondition 1; mgmt:catalog/contract/backup-and-recovery-requirements-approval guarantee 1"
+      note: "Publication's precondition 1 is approval by an approving capability; approved requirements pass to it (guarantee 1)."
+  - from: mgmt:capability/backup-and-recovery-requirements-approval
+    to: tech:capability/standards-check-definition
+    type: precedes
+    props:
+      basis: "pt:journey/backup-and-recovery-assurance stages 2-3; mgmt:journey/technical-standard-approval stages 2 and 6"
+      note: "Testable checks are defined after the decision in Standards."
+  - from: mgmt:capability/commitment-matching
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/commitment-matching
+    to: mgmt:specification/commitment-matching
+    type: documented_by
+  - from: mgmt:capability/key-person-dependency-management
+    to: pt:policy/team-manages-its-own-key-person-dependency
+    type: governed_by
+  - from: mgmt:capability/key-person-dependency-management
+    to: mgmt:policy/corporate-continuity-plan-sits-in-enterprise-risk
+    type: governed_by
+  - from: mgmt:capability/key-person-dependency-management
+    to: mgmt:policy/people-risk-reported-in-aggregate-only
+    type: governed_by
+  - from: mgmt:capability/key-person-dependency-management
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/key-person-dependency-management
+    to: mgmt:specification/key-person-dependency-management
+    type: documented_by
+  - from: mgmt:capability/responsibility-allocation
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/responsibility-allocation
+    to: mgmt:policy/consensus-unless-on-the-executive-decision-list
+    type: governed_by
+  - from: mgmt:capability/responsibility-allocation
+    to: mgmt:policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
+    type: governed_by
+  - from: mgmt:capability/responsibility-allocation
+    to: mgmt:specification/responsibility-allocation
+    type: documented_by
+  - from: mgmt:capability/service-performance-review
+    to: bss:policy/usage-is-not-a-basis-for-charging
+    type: governed_by
+  - from: mgmt:capability/service-performance-review
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: mgmt:capability/service-performance-review
+    to: mgmt:specification/service-performance-review
+    type: documented_by
+  - from: mgmt:capability/commitment-matching
+    to: mgmt:contract/commitment-matching
+    type: documented_by
+  - from: mgmt:capability/key-person-dependency-management
+    to: mgmt:contract/key-person-dependency-management
+    type: documented_by
+  - from: mgmt:capability/responsibility-allocation
+    to: mgmt:contract/responsibility-allocation
+    type: documented_by
+  - from: mgmt:capability/service-performance-review
+    to: mgmt:contract/service-performance-review
+    type: documented_by
+  - from: mgmt:capability/member-departure-handover
+    to: mgmt:capability/responsibility-allocation
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (mgmt-member-departure-handover); mgmt:catalog/contract/member-departure-handover output 2"
+      note: "Stage 3 before stage 4; the handover passes who is to hold each responsibility to Responsibility allocation. Not requires: which of the two decides is open (mgmt.undecided.handover-and-allocation-division)."
+  - from: mgmt:capability/responsibility-allocation
+    to: mgmt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/responsibility-allocation precondition 3; graph mode reason; journey stage 4"
+      note: "An allocation stands only on the team's consensus (precondition 3)."
+  - from: mgmt:capability/commitment-matching
+    to: mgmt:capability/team-work-planning
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/commitment-matching precondition 1; mgmt:catalog/contract/team-work-planning outputs"
+      note: "There is planned work to match only because Team work planning drafted, revised or approved it (precondition 1)."
+  - from: mgmt:capability/commitment-matching
+    to: mgmt:capability/responsibility-allocation
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/commitment-matching precondition 2; graph relation 'source of members' responsibilities and commitments'"
+      note: "Work is matched against the allocation of responsibilities that Responsibility allocation records (precondition 2); stage 4 before stage 5."
+  - from: mgmt:capability/service-performance-review
+    to: bss:capability/team-process-improvement
+    type: precedes
+    props:
+      basis: "mgmt:journey/service-performance-review stages 3 and 4; bss:catalog/contract/team-process-improvement precondition 1"
+      note: "Stage 3 before stage 4; the review result is one starting point for a proposal, not the only one, so not requires."
+  - from: mgmt:capability/service-performance-review
+    to: bss:capability/service-level-performance-reporting
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/service-performance-review"
+      note: "Precondition 2 (a service level performance report issued for the service and period) holds only because that capability issued it."
+  - from: mgmt:capability/service-performance-review
+    to: mgmt:capability/service-agreement-management
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/service-performance-review; mgmt:catalog/contract/service-agreement-management guarantee 4"
+      note: "Precondition 1 (an agreement in force) holds only because Service agreement management produced it."
+  - from: mgmt:capability/service-performance-review
+    to: bss:capability/team-work-planning
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Reviewing shared-service performance)"
+      note: "Stage 3 then stage 4 (journey order only)."
+  - from: mgmt:capability/service-performance-review
+    to: bss:capability/demand-and-capacity-planning
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Reviewing shared-service performance)"
+      note: "Stage 3 then stage 4 (journey order only)."
+  - from: mgmt:capability/service-performance-review
+    to: tech:capability/team-process-improvement
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (Reviewing shared-service performance)"
+      note: "Stage 3 then stage 4 (journey order only)."
+  - from: mgmt:capability/backup-and-recovery-requirements-approval
+    to: tech:capability/backup-and-recovery-practice
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Assuring backup and recovery, stages 2 and 3); tech:catalog/contract/backup-and-recovery-practice precondition 3"
+      note: "Stage 2 before stage 3; a practice is offered as meeting only approved requirements, but they reach teams through Standards publication and versioning, outside this journey, and no row carries them to Reliability & observability practices, so not requires."
+  - from: mgmt:capability/key-person-dependency-management
+    to: mgmt:capability/corporate-continuity-planning
+    type: precedes
+    props:
+      basis: "ontologies/management/knowledge-catalog/contracts/key-person-dependency-management.md (Related capabilities); mgmt:catalog/contract/corporate-continuity-planning Inputs; journey map, Keeping the corporate continuity plan ready"
+      note: "Inputs on critical people are gathered at stage 1 and the plan is prepared or revised at stage 3; the continuity contract lists the Management Team's own key-person dependency as an input. Mere order: no context-map row carries it and whether it names members is undecided."
+  - from: mgmt:capability/management-member-complaint-intake
+    to: mgmt:policy/complaints-about-management-team-members-received-in-governance
+    type: governed_by
+  - from: mgmt:subdomain/governance
+    to: mgmt:policy/complaints-about-management-team-members-received-in-governance
+    type: governed_by
+  - from: mgmt:subdomain/employment-separation
+    to: mgmt:policy/complaints-about-management-team-members-received-in-governance
+    type: governed_by
+  - from: mgmt:capability/non-payment-service-stop
+    to: mgmt:policy/non-payment-stops-service-in-central-billing
+    type: governed_by
+  - from: mgmt:capability/overdue-payment-follow-up
+    to: mgmt:policy/non-payment-stops-service-in-central-billing
+    type: governed_by
+  - from: mgmt:subdomain/revenue-collection-billing-operations
+    to: mgmt:policy/non-payment-stops-service-in-central-billing
+    type: governed_by
+  - from: mgmt:capability/complainant-protection-and-support
+    to: mgmt:policy/people-risk-reported-in-aggregate-only
+    type: governed_by
+  - from: mgmt:capability/complainant-protection-and-support
+    to: mgmt:specification/complainant-protection-and-support
+    type: documented_by
+  - from: mgmt:capability/cross-team-improvement-sharing
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/cross-team-improvement-sharing
+    to: mgmt:specification/cross-team-improvement-sharing
+    type: documented_by
+  - from: mgmt:capability/management-member-complaint-intake
+    to: mgmt:policy/consensus-unless-on-the-executive-decision-list
+    type: governed_by
+  - from: mgmt:capability/management-member-complaint-intake
+    to: mgmt:policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
+    type: governed_by
+  - from: mgmt:capability/management-member-complaint-intake
+    to: mgmt:specification/management-member-complaint-intake
+    type: documented_by
+  - from: mgmt:capability/overdue-payment-follow-up
+    to: mgmt:policy/billing-and-collection-through-the-standard-billing-service
+    type: governed_by
+  - from: mgmt:capability/overdue-payment-follow-up
+    to: pt:policy/subscription-fees-by-card-on-file-or-prepayment
+    type: governed_by
+  - from: mgmt:capability/team-process-improvement
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/team-process-improvement
+    to: mgmt:specification/team-process-improvement
+    type: documented_by
+  - from: mgmt:capability/trade-compliance-programme
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/complaint-investigation
+    to: mgmt:policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
+    type: governed_by
+  - from: mgmt:capability/complaint-investigation
+    to: mgmt:policy/people-risk-reported-in-aggregate-only
+    type: governed_by
+  - from: mgmt:capability/complaint-investigation
+    to: mgmt:specification/complaint-investigation
+    type: documented_by
+  - from: mgmt:capability/non-payment-service-stop
+    to: mgmt:policy/billing-and-collection-through-the-standard-billing-service
+    type: governed_by
+  - from: mgmt:capability/non-payment-service-stop
+    to: pt:policy/subscription-fees-by-card-on-file-or-prepayment
+    type: governed_by
+  - from: mgmt:capability/non-payment-service-stop
+    to: pt:policy/team-carries-out-customer-off-boarding
+    type: governed_by
+  - from: mgmt:capability/non-payment-service-stop
+    to: mgmt:specification/non-payment-service-stop
+    type: documented_by
+  - from: mgmt:capability/overdue-payment-follow-up
+    to: mgmt:specification/overdue-payment-follow-up
+    type: documented_by
+  - from: mgmt:capability/retention-risk-review
+    to: mgmt:policy/people-risk-reported-in-aggregate-only
+    type: governed_by
+  - from: mgmt:capability/retention-risk-review
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/retention-risk-review
+    to: tech:policy/transfer-needs-selection-by-the-receiving-team
+    type: governed_by
+  - from: mgmt:capability/retention-risk-review
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: mgmt:capability/retention-risk-review
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: mgmt:capability/retention-risk-review
+    to: mgmt:specification/retention-risk-review
+    type: documented_by
+  - from: mgmt:capability/trade-compliance-programme
+    to: mgmt:specification/trade-compliance-programme
+    type: documented_by
+  - from: mgmt:capability/complainant-protection-and-support
+    to: mgmt:contract/complainant-protection-and-support
+    type: documented_by
+  - from: mgmt:subdomain/compliance
+    to: mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-classification
+    type: documented_by
+  - from: mgmt:capability/cross-team-improvement-sharing
+    to: mgmt:contract/cross-team-improvement-sharing
+    type: documented_by
+  - from: mgmt:subdomain/governance
+    to: mgmt:contract/governance-to-employment-separation-complaints-about-management-team-members
+    type: documented_by
+  - from: mgmt:subdomain/employment-separation
+    to: mgmt:contract/governance-to-employment-separation-complaints-about-management-team-members
+    type: documented_by
+  - from: mgmt:capability/management-member-complaint-intake
+    to: mgmt:contract/management-member-complaint-intake
+    type: documented_by
+  - from: mgmt:capability/overdue-payment-follow-up
+    to: mgmt:contract/overdue-payment-follow-up
+    type: documented_by
+  - from: mgmt:capability/retention-risk-review
+    to: mgmt:contract/retention-risk-review
+    type: documented_by
+  - from: mgmt:capability/team-process-improvement
+    to: mgmt:contract/team-process-improvement
+    type: documented_by
+  - from: mgmt:capability/trade-compliance-programme
+    to: mgmt:contract/trade-compliance-programme
+    type: documented_by
+  - from: mgmt:subdomain/project-management
+    to: bss:contract/team-individual-coaching-to-project-management-kaizen-and-gemba-walks
+    type: documented_by
+  - from: mgmt:capability/complaint-investigation
+    to: mgmt:contract/complaint-investigation
+    type: documented_by
+  - from: mgmt:capability/non-payment-service-stop
+    to: mgmt:contract/non-payment-service-stop
+    type: documented_by
+  - from: mgmt:subdomain/revenue-collection-billing-operations
+    to: mgmt:contract/revenue-collection-billing-operations-to-customer-support-stopped-service-status
+    type: documented_by
+  - from: mgmt:capability/sanctions-and-export-screening
+    to: mgmt:capability/trade-compliance-programme
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/sanctions-and-export-screening precondition 2; mgmt:catalog/contract/trade-compliance-programme guarantee 1"
+      note: "The screening's precondition 2 holds only because the programme says what is screened and against which restrictions."
+  - from: mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-classification
+    to: mgmt:term/trade-compliance-programme
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-classification
+    to: mgmt:term/classification-guidance
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-classification
+    to: mgmt:term/product-s-trade-classification
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-classification
+    to: bss:term/trade-compliance-advice
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-classification
+    to: mgmt:term/trade-screening
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/overdue-payment-follow-up
+    to: mgmt:capability/billing-operations
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/overdue-payment-follow-up; mgmt:catalog/contract/billing-operations"
+      note: "Follow-up's precondition 1 holds only because billing operations detects the failed payment and passes it on (its guarantee 4)."
+  - from: mgmt:capability/non-payment-service-stop
+    to: mgmt:capability/overdue-payment-follow-up
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/non-payment-service-stop"
+      note: "The stop's precondition 1 holds only because follow-up ended unpaid (follow-up guarantee 3)."
+  - from: mgmt:capability/non-payment-service-stop
+    to: pt:capability/account-health-monitoring
+    type: precedes
+    props:
+      basis: "mgmt:catalog/contract/non-payment-service-stop; pt:catalog/contract/account-health-monitoring (guarantee 4)"
+      note: "Order only: a stop is visible in account health only after it is made (stage 3 before stage 4)."
+  - from: mgmt:capability/non-payment-service-stop
+    to: mgmt:capability/central-revenue-collection
+    type: parallel_with
+    props:
+      basis: "mgmt:catalog/contract/non-payment-service-stop; journey stage 5"
+      note: "Stage 5: once the overdue fee is collected, the resumption and the attribution of the payment both follow; neither needs the other's result."
+  - from: mgmt:contract/revenue-collection-billing-operations-to-customer-support-stopped-service-status
+    to: pt:term/stopped-service-status
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/revenue-collection-billing-operations-to-customer-support-stopped-service-status
+    to: mgmt:term/failed-payment
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/revenue-collection-billing-operations-to-customer-support-stopped-service-status
+    to: pt:term/card-on-file
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/revenue-collection-billing-operations-to-customer-support-stopped-service-status
+    to: pt:term/prepayment
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/management-member-complaint-intake
+    to: mgmt:capability/complainant-protection-and-support
+    type: precedes
+    props:
+      basis: "mgmt:catalog/contract/complainant-protection-and-support precondition 1; journey-map mgmt:journey/management-member-complaint stages 1 and 2"
+      note: "Intake at stage 1 comes before protection at stage 2; order only, because the hand-over from Governance has no context-map row."
+  - from: mgmt:capability/complainant-protection-and-support
+    to: mgmt:capability/complaint-investigation
+    type: parallel_with
+    props:
+      basis: "graph description of mgmt:capability/complainant-protection-and-support; journey outcome"
+      note: "Protection lasts during and after the complaint's handling; the complainant is protected throughout."
+  - from: mgmt:capability/corrective-outcome-decisions
+    to: mgmt:capability/complainant-protection-and-support
+    type: triggers
+    props:
+      basis: "mgmt:catalog/contract/corrective-outcome-decisions guarantee 5; mgmt:catalog/contract/complainant-protection-and-support precondition 3; mgmt:journey/conduct-complaint stages 5 and 6"
+      note: "Being told an outcome is reached starts the follow-up of protection."
+  - from: mgmt:capability/management-member-complaint-intake
+    to: mgmt:capability/complaint-investigation
+    type: triggers
+    props:
+      basis: "context-map row Governance to Employment & separation 'Complaints about Management Team members, for investigation'; mgmt:catalog/contract/complaint-investigation precondition 1"
+      note: "Routing a complaint about a member below C-level passes it on for investigation."
+  - from: mgmt:capability/complaint-investigation
+    to: mgmt:capability/code-of-conduct-stewardship
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/complaint-investigation precondition 4; mgmt:catalog/contract/governance-to-employment-separation-code-of-conduct"
+      note: "Conduct is measured only against the code in force that Governance makes known."
+  - from: mgmt:capability/complaint-investigation
+    to: mgmt:capability/executive-decision-list
+    type: precedes
+    props:
+      basis: "mgmt:catalog/contract/complaint-investigation guarantee 6; journey-map mgmt:journey/management-member-complaint stages 4 and 5"
+      note: "Findings are recorded at stage 4 before the decision on the outcome at stage 5; order only, no context-map row carries the findings."
+  - from: mgmt:capability/termination-decision
+    to: mgmt:capability/complaint-investigation
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/termination-decision Inputs ('Investigation findings'); mgmt:catalog/contract/complaint-investigation Outputs"
+      note: "The termination decision takes investigation findings for a conduct-based case."
+  - from: mgmt:capability/management-member-complaint-intake
+    to: mgmt:capability/executive-decision-list
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/management-member-complaint-intake precondition 4; mgmt:catalog/contract/executive-decision-list guarantee 2; journey stage 3"
+      note: "Naming the C-level executives as deciders for a member below C-level holds only because the list in force gives them the outcome."
+  - from: mgmt:contract/governance-to-employment-separation-complaints-about-management-team-members
+    to: mgmt:term/complaint-about-a-management-team-member
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:contract/governance-to-employment-separation-complaints-about-management-team-members
+    to: mgmt:term/c-level-executive
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: mgmt:capability/ip-ownership-and-assignment-approval
+    to: bss:capability/ip-registration-preparation
+    type: precedes
+    props:
+      basis: "ontologies/management/knowledge-graph/graph.yaml (journey stages)"
+      note: "Stage 2 before stage 4 of mgmt:journey/ip-assignment-approval. Order only: no source makes an approved assignment a condition of registering."
+  - from: mgmt:capability/above-limit-contract-signature
+    to: bss:capability/ip-registration-preparation
+    type: precedes
+    props:
+      basis: "ontologies/management/knowledge-graph/graph.yaml (journey stages)"
+      note: "Stage 3 before stage 4 of mgmt:journey/ip-assignment-approval. Order only."
+  - from: mgmt:capability/corporate-brand-stewardship
+    to: tech:capability/design-system-maintenance
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/corporate-brand-change); tech:catalog/contract/design-system-maintenance"
+      note: "The brand change is designed at stages 1 and 2 and published and rolled out at stage 5; order only, since whether a corporate change reaches the Technical Team's design systems is undecided."
+  - from: mgmt:capability/cross-team-improvement-sharing
+    to: bss:capability/kaizen-and-gemba-walk-organization
+    type: requires
+    props:
+      basis: "graph description of mgmt:capability/cross-team-improvement-sharing; bss:catalog/contract/kaizen-and-gemba-walk-organization, Related capabilities"
+      note: "It shares 'through the kaizen and gemba walks organized in Business Support's Team & individual coaching'."
+  - from: mgmt:capability/cross-team-improvement-sharing
+    to: bss:capability/cross-team-improvement-sharing
+    type: parallel_with
+    props:
+      basis: "ontologies/business-support/domain-models/journey-map.md; Management domain map, Decisions from review, 'Who measures and improves the company's own processes'"
+      note: "Same stage 4 of bss:journey/team-process-improvement; each team shares its own improvements and takes up others' at the same walk."
+  - from: mgmt:capability/team-process-improvement
+    to: mgmt:capability/cross-team-improvement-sharing
+    type: precedes
+    props:
+      basis: "mgmt:catalog/contract/team-process-improvement guarantee 4; bss:journey/kaizen-gemba-walk stages 1 and 3"
+      note: "Stage 1 before stage 3: the team's adopted changes are what it shows at a walk. Not requires: sharing also takes up other teams' improvements."
+  - from: mgmt:capability/team-process-improvement
+    to: bss:capability/kaizen-and-gemba-walk-organization
+    type: parallel_with
+    props:
+      basis: "bss:journey/kaizen-gemba-walk stage 1; Management domain map, Decisions from review (walks in Team & individual coaching)"
+      note: "Both at stage 1; the walk host collects what the teams offer, the walk is organized there."
+  - from: mgmt:capability/team-process-improvement
+    to: bss:capability/team-process-improvement
+    type: parallel_with
+    props:
+      basis: "domain maps, Decisions from review; bss:journey/kaizen-gemba-walk stage 1"
+      note: "Same stage; each team improves its own processes."
+  - from: mgmt:capability/team-process-improvement
+    to: tech:capability/team-process-improvement
+    type: parallel_with
+    props:
+      basis: "domain maps, Decisions from review; bss:journey/kaizen-gemba-walk stage 1"
+      note: "Same stage; each team improves its own processes."
+  - from: mgmt:capability/team-process-improvement
+    to: pt:capability/team-process-improvement
+    type: parallel_with
+    props:
+      basis: "domain maps, Decisions from review; bss:journey/kaizen-gemba-walk stage 1"
+      note: "Same stage; each team improves its own processes."
+  - from: mgmt:capability/team-process-improvement
+    to: mgmt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/team-process-improvement precondition 2; mgmt:catalog/contract/common-consensus-decision-making guarantee 1"
+      note: "A change is recorded as the team's only because the team's consensus produced the decision (precondition 2); the journey uses consensus at stage 4."
+  - from: mgmt:capability/engagement-measurement
+    to: mgmt:capability/retention-risk-review
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; mgmt:catalog/contract/engagement-measurement guarantee 1"
+      note: "Stage 1 before stage 4 of mgmt:journey/engagement-and-retention-review; its shared engagement signals are one input that can meet precondition 2 (not requires, since another input also can)."
+  - from: mgmt:capability/exit-feedback-collection
+    to: mgmt:capability/retention-risk-review
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; mgmt:catalog/contract/exit-feedback-collection open question 5"
+      note: "Stage 2 before stage 4 of mgmt:journey/engagement-and-retention-review; whether the review draws on exit feedback is open."
+  - from: mgmt:capability/retention-risk-review
+    to: mgmt:capability/pay-and-reward-decisions
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md; mgmt:catalog/contract/retention-risk-review guarantee 3"
+      note: "Stage 4 before stage 5 of mgmt:journey/engagement-and-retention-review; the review suggests and decides no pay."
+  - from: mgmt:capability/retention-risk-review
+    to: mgmt:capability/well-being-programmes
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Stage 4 before stage 5 of mgmt:journey/engagement-and-retention-review."
+  - from: mgmt:capability/retention-risk-review
+    to: mgmt:capability/benefits-programme-design
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md"
+      note: "Stage 4 before stage 5 of mgmt:journey/engagement-and-retention-review."
+  - from: mgmt:capability/retention-risk-review
+    to: mgmt:capability/aggregate-people-risk-reporting
+    type: precedes
+    props:
+      basis: "mgmt:catalog/contract/aggregate-people-risk-reporting (input 'Retention-risk trends'); Management glossary, Retention-risk trends"
+      note: "Its retention-risk trends are an input of aggregate people-risk reporting; not requires, since that report can be made from other signals. Both are in stage 1 of mgmt:journey/people-risk-reporting."
+  - from: mgmt:capability/code-of-conduct-application
+    to: mgmt:policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
+    type: governed_by
+  - from: mgmt:capability/code-of-conduct-application
+    to: mgmt:policy/complaints-about-management-team-members-received-in-governance
+    type: governed_by
+  - from: mgmt:capability/code-of-conduct-application
+    to: mgmt:policy/consensus-unless-on-the-executive-decision-list
+    type: governed_by
+  - from: mgmt:capability/code-of-conduct-application
+    to: mgmt:specification/code-of-conduct-application
+    type: documented_by
+  - from: mgmt:capability/complaint-intake
+    to: mgmt:policy/complaints-about-management-team-members-received-in-governance
+    type: governed_by
+  - from: mgmt:capability/complaint-intake
+    to: mgmt:policy/people-risk-reported-in-aggregate-only
+    type: governed_by
+  - from: mgmt:capability/complaint-intake
+    to: mgmt:specification/complaint-intake
+    type: documented_by
+  - from: mgmt:capability/governance-report-handling
+    to: mgmt:policy/complaints-about-management-team-members-received-in-governance
+    type: governed_by
+  - from: mgmt:capability/governance-report-handling
+    to: mgmt:policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
+    type: governed_by
+  - from: mgmt:capability/governance-report-handling
+    to: mgmt:policy/people-risk-reported-in-aggregate-only
+    type: governed_by
+  - from: mgmt:capability/governance-report-handling
+    to: mgmt:specification/governance-report-handling
+    type: documented_by
+  - from: mgmt:capability/industry-and-analyst-relations
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/industry-and-analyst-relations
+    to: mgmt:policy/outside-communications-in-the-corporations-name
+    type: governed_by
+  - from: mgmt:capability/industry-and-analyst-relations
+    to: mgmt:specification/industry-and-analyst-relations
+    type: documented_by
+  - from: mgmt:capability/code-of-conduct-application
+    to: mgmt:contract/code-of-conduct-application
+    type: documented_by
+  - from: mgmt:capability/complaint-intake
+    to: mgmt:contract/complaint-intake
+    type: documented_by
+  - from: mgmt:capability/governance-report-handling
+    to: mgmt:contract/governance-report-handling
+    type: documented_by
+  - from: mgmt:capability/industry-and-analyst-relations
+    to: mgmt:contract/industry-and-analyst-relations
+    type: documented_by
+  - from: mgmt:capability/complaint-intake
+    to: mgmt:capability/complaint-investigation
+    type: triggers
+    props:
+      basis: "mgmt:catalog/contract/complaint-intake; mgmt:catalog/contract/complaint-investigation"
+      note: "A recorded complaint is passed on for investigation (intake contract guarantee 2; investigation contract precondition 1; journey stages 2 and 4). Who passes it is a parked role question."
+  - from: mgmt:capability/complaint-intake
+    to: mgmt:capability/complainant-protection-and-support
+    type: triggers
+    props:
+      basis: "mgmt:catalog/contract/complaint-intake; mgmt:catalog/contract/complainant-protection-and-support"
+      note: "Handing over the complainant at intake starts protection (intake guarantee 3; protection contract preconditions 1 and 2; graph role edge 'Hand-off of complainants needing protection from intake and investigation'; journey stages 2 and 3)."
+  - from: mgmt:capability/industry-and-analyst-relations
+    to: mgmt:capability/disclosure-policy
+    type: requires
+    props:
+      basis: "mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company points 2 and 3; graph relates_to Governance ('the disclosure policy that briefings must pass')"
+      note: "A briefing is given only once it has passed the disclosure gate, whose Governance half is the check against the disclosure policy (precondition 2)."
+  - from: mgmt:capability/industry-and-analyst-relations
+    to: mgmt:capability/outbound-disclosure-compliance-check
+    type: requires
+    props:
+      basis: "mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company point 2"
+      note: "The gate is in Governance and Compliance; Compliance's half is this check (precondition 2). How the halves combine is open."
+  - from: mgmt:capability/code-of-conduct-application
+    to: mgmt:capability/code-of-conduct-stewardship
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/code-of-conduct-application; Management domain map, Decisions from review (code of conduct set in Governance)"
+      note: "Precondition 2: the code applied is the one stewardship sets and keeps in force."
+  - from: mgmt:capability/code-of-conduct-application
+    to: mgmt:capability/management-member-complaint-intake
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/journey-map.md, mgmt-code-of-conduct-in-team"
+      note: "Stage 1 before stage 2 (referral of a complaint about a member); mere order, since intake also receives complaints raised by anyone."
+  - from: mgmt:capability/governance-report-handling
+    to: mgmt:capability/complaint-investigation
+    type: triggers
+    props:
+      basis: "mgmt:catalog/contract/governance-report-handling guarantee 3; mgmt:catalog/contract/complaint-investigation precondition 1; journey stages 1 and 4"
+      note: "Passing a report not about a C-level executive on for investigation starts the investigation; the complaint investigation contract's precondition 1 names governance report handling as a source."
+  - from: mgmt:capability/governance-report-handling
+    to: mgmt:capability/complainant-protection-and-support
+    type: triggers
+    props:
+      basis: "mgmt:catalog/contract/governance-report-handling guarantee 4; mgmt:catalog/contract/complainant-protection-and-support inputs; graph relates_to organizational-well-being; journey stage 3"
+      note: "Handing the person reporting over starts protection and support; the protection contract's inputs name governance report handling."

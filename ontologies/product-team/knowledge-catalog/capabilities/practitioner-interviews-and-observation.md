@@ -1,0 +1,99 @@
+---
+id: pt:catalog/capability/practitioner-interviews-and-observation
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/practitioner-interviews-and-observation]
+sources:
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - guidelines/product-ontology/04-practitioner-research.md
+  - pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog
+  - pt:catalog/capability/research-privacy-safeguards
+  - tech:catalog/policy/practitioner-research-safeguards-consent-minimal-data-access-retention
+  - bss:catalog/policy/privacy-requirements-published-once-for-every-team
+  - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - mgmt:rag/organizational-operating-model
+---
+
+# Practitioner interviews and observation
+
+The team can run AI-assisted interviews and observation of domain practitioners to capture how the work is really done (graph description, meaning unchanged).
+
+## Where it sits
+
+Knowledge acquisition & practitioner research subdomain, Product Ontology domain, Product Team ("RAG sources and AI-assisted interviews and observation of practitioners, with the privacy safeguards", Product Team domain map). (A subdomain says where the responsibility lives; it does not act.)
+
+- Practitioners are an external party: "Domain practitioners | Knowledge acquisition & practitioner research | interviews, observation | Two-way" (Product Team context map, external parties). Every external interface goes through an anti-corruption layer.
+- The graph relates the capability to the Technical Team's Practitioner research methods ("source of practitioner research methods") and Domain agent methods ("source of domain agent methods"). Both arrive by rows into this subdomain ("practitioner research methods", "domain agent methods", Into the Product Team). The Technical Team owns the research methods and the interview-agent tooling; the Product Team runs the research (guide 4).
+- Findings pass to Catalog stewardship & change control as evidence (row "evidence", inside one domain).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Practitioner researcher (`pt:role/practitioner-researcher`).
+- Contributing: Domain modeler (`pt:role/domain-modeler`; "Research questions drawn from open modeling choices").
+- In the Technical Team's journey *Equipping a new product ontology*, stage 5 ("Set-up of practitioner research"), the Practitioner research methodologist (Technical Team) is named with this capability.
+
+## How it is done
+
+Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: "Practitioners give access and candour to people they trust; AI helps run, transcribe and analyse sessions but a person leads the relationship."
+
+## Starts when
+
+A question the model cannot yet answer has been framed from an open modeling choice, and the safeguards applied to the research have been recorded (`pt:journey/practitioner-research-round`, stages 1, 3 and 5; Research privacy safeguards). In `pt:journey/existing-product-ontology-build`, stage 14, "Gathering of evidence for unsupported rules".
+
+## Ends when
+
+The interviews and observation have been held, their findings (the business goal, value, decisions, inputs, outcomes, exceptions and constraints behind the work, and where what practitioners say differs from what they do) are recorded as attributed evidence, and the research records stay in Knowledge acquisition & practitioner research under the retention rules (guide 4, *Established*; journey outcome of `pt:journey/practitioner-research-round`).
+
+## Exceptions
+
+Settled by a catalog rule or an *Established* guideline:
+
+- A finding is evidence, not a rule of the product; it becomes approved knowledge only through the catalog ([Evidence becomes approved knowledge only through the catalog](../policies/evidence-becomes-knowledge-only-through-the-catalog.md)).
+- Interpretations drawn from findings are validated by human stewards and practitioners before they become approved catalog knowledge (guide 4, step 4, *Established*).
+- Where what practitioners say differs from what they are observed doing, the difference is investigated; current software is not assumed to define the future process (guide 4, *Established*).
+- A person leads the relationship with practitioners; AI helps run, transcribe and analyse sessions (graph mode reason).
+- Personal details are kept out of the catalog and the graph (guide 4, Safeguards, *Proposed*; [practitioner research safeguards](../../../technical/knowledge-catalog/policies/practitioner-research-safeguards-consent-minimal-data-access-retention.md), point 5, Technical Team, draft).
+
+Not settled (open questions):
+
+- How a practitioner's consent is obtained and recorded.
+- How practitioners are found and recruited, and whether any incentive is offered (gap on stage 4 of `pt:journey/practitioner-research-round`: no capability).
+- Which jurisdictions' law applies to interviewing and recording practitioners.
+- What follows when too few practitioners take part or one withdraws.
+- What "attributed" evidence names, given that personal details stay out of the catalog.
+
+## Rules it depends on
+
+- [Evidence becomes approved knowledge only through the catalog](../policies/evidence-becomes-knowledge-only-through-the-catalog.md) (Product Team, draft).
+- [Practitioner research safeguards: consent, minimal data, restricted access, defined retention](../../../technical/knowledge-catalog/policies/practitioner-research-safeguards-consent-minimal-data-access-retention.md) (Technical Team, draft; the safeguards themselves are *Proposed*, and whether they bind the team is open).
+- [Privacy requirements are published once, for every team](../../../business-support/knowledge-catalog/policies/privacy-requirements-published-once-for-every-team.md) and [the retention schedule and legal holds reach everything](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support Team, draft), applied through [Research privacy safeguards](research-privacy-safeguards.md).
+
+## Used by
+
+- `pt:journey/existing-product-ontology-build`, stage 14 (written for this journey).
+- Also, per the journey maps: `pt:journey/practitioner-research-round` (stage 5), *Establishing a new product's ontology* (stage 5) and *Reviewing that approved rules are right in practice* (stage 2) in the Product Team; *Equipping a new product ontology* (stage 5), *Releasing a practitioner research method* (stage 6) and *Adapting practitioner interviews for agents* (stage 5) in the Technical Team. Not examined here.
+
+## Specification
+
+[`../specifications/practitioner-interviews-and-observation.feature`](../specifications/practitioner-interviews-and-observation.feature)
+
+## Contract
+
+[`../contracts/practitioner-interviews-and-observation.md`](../contracts/practitioner-interviews-and-observation.md) (draft)
+
+## Open questions
+
+1. How a practitioner's consent is obtained and recorded (gap on stage 3 of `pt:journey/practitioner-research-round`; `pt.undecided.practitioner-consent-recording`). Until it is answered, no practitioner can be recorded.
+2. How practitioners are found and recruited, and any incentive (gap on stage 4 of the same journey: no capability covers it).
+3. Which jurisdictions' law applies to interviewing, observing and recording practitioners: the US states where practitioners are, and whether Canadian federal or provincial law applies, are not recorded. The RAG holds no source on consent to record or on research participants' privacy, for the US or Canada.
+4. What follows when too few practitioners take part, or one withdraws or asks about the data held about them (`pt:journey/research-participant-data-request`, not examined).
+5. What "attributed evidence" (guide 4, *Established*) names, given guide 4's proposed safeguard that personal details stay out of the catalog and the graph. Strategic domain modeling takes findings "never who said what" (`pt:catalog/contract/strategic-domain-modeling`, Inputs).
+6. Whether a practitioner may be a customer's staff, a Durion member or anyone else (Product Team glossary, "Practitioner").
+7. Whether the Technical Team's safeguards bind the team or are offered for adoption (`pt.undecided.technical-research-safeguards-binding`).

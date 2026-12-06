@@ -1,0 +1,96 @@
+---
+id: mgmt:catalog/contract/product-ontology-guideline-approval
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/product-ontology-guideline-approval
+graph_nodes: [mgmt:capability/product-ontology-guideline-approval]
+sources:
+  - mgmt:catalog/capability/product-ontology-guideline-approval
+  - mgmt:catalog/specification/product-ontology-guideline-approval
+  - mgmt:catalog/contract/standards-publication-and-versioning
+  - mgmt:catalog/contract/organization-ontology-stewardship
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - guidelines/product-ontology/README.md
+  - CLAUDE.md
+---
+
+# Product-ontology guideline approval: capability contract
+
+Promises the Technical Team, Governance and every Product Team that a product-ontology guideline becomes a standard every product ontology follows only on a Standards role holder's decision after a review against the existing guidelines and recorded decisions; that a guideline not approved stays Proposed, with the reasons; and that an approval passes to publication.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The proposed guideline | A new product-ontology guideline, or a change to one, as the Technical Team proposes it | Technical Team, Knowledge Engineering (`tech:capability/product-ontology-guideline-drafting`). Open: whether directly or through Technical standards (open question 3) | no | always |
+| The existing guidelines and recorded decisions | The guidelines with their Established or Proposed tags, and the Decisions from review the proposal must fit | Governance (this repository) | no | always |
+| The result of the consistency checks | Whether the ontology checks pass on the proposal (`tech:capability/ontology-consistency-checking`, journey stage 2) | Technical Team, Knowledge Engineering | no | Open: whether it is required (open question 5) |
+| Technical judgement | The Chief technology officer's judgement on the proposed guideline (graph, contributing role) | `mgmt:role/chief-technology-officer` | no | Open: whether it is required for every guideline (entry, open question 6) |
+| Product Teams' views | What the Product Teams' ontology stewards say about the proposal | Open (journey gap, stage 2) | no | Open (open question 1) |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The review findings | Where the proposed guideline agrees or conflicts with the existing guidelines and recorded decisions | `mgmt:role/standards-steward` | no |
+| The guideline decision | Approved as a standard, or not approved, with the reasons | Standards (publication, `mgmt:capability/standards-publication-and-versioning`); Governance, for recording (open question 2); the Technical Team (open question 3) | no |
+| The approved guideline | The guideline as approved, for publication as an approved standard | Standards (publication) | no |
+
+## Preconditions
+
+1. The Technical Team has proposed the guideline, new or changed (graph description; domain map, Standards row; README, Who decides; scenario "Standards approves a guideline the Technical Team proposed", Given).
+2. The proposal has been reviewed against the existing guidelines and recorded decisions (graph mode reason; same scenario, Given).
+
+## Guarantees
+
+1. A guideline is approved as a standard only on the decision of a role holder in Standards; a review, by an AI agent or anyone else, is not an approval and binds no product ontology ("A review of a proposed guideline is not an approval"; graph mode reason).
+2. An approved guideline passes to publication as an approved standard that every product ontology follows ("Standards approves a guideline the Technical Team proposed"; domain map, "Only approved standards bind teams"; README, "Only approved rules are binding").
+3. A guideline Standards does not approve stays Proposed, and the reasons go back to the Technical Team ("Standards does not approve a proposed guideline"; journey outcome, candidate).
+4. An approved guideline is not marked Established until the decision is recorded in a Decisions from review table ("An approved guideline is marked Established only once the decision is recorded"; `CLAUDE.md`, Product ontology guidelines).
+5. The decision changes no guideline's wording: the Technical Team owns the methods and proposes changes to them (README, Who decides; entry, Where it sits).
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A decision is asked for on a guideline the Technical Team has not proposed, or a proposal is asked for that Standards has not received | `mgmt.not-found.guideline-proposal-not-found` (new) | Nothing is decided | Checks which proposal is meant; the Technical Team proposes it |
+| A decision is asked for before the proposal has been reviewed | `mgmt.not-ready.guideline-review-not-done` (new) | Nothing is decided (precondition 2) | Has the proposal reviewed, then asks again |
+| The Standards steward does not approve the proposed guideline | `mgmt.declined.guideline-kept-proposed` (new) | The guideline stays Proposed; the reasons are given (guarantee 3) | The Technical Team redrafts from the reasons, or leaves it Proposed |
+| An approved guideline is to be marked Established and the decision is not recorded, or a guideline Standards has not approved is to be marked Established | `mgmt.not-ready.guideline-not-approved-in-standards` (existing) | The guideline stays Proposed (guarantee 4) | Takes the guideline to Standards, or has the decision recorded |
+| The Product Teams' ontology stewards are to be heard before the decision and no rule says how | `mgmt.undecided.guideline-product-team-hearing` (new) | Open | Stops and raises the open question (open question 1) |
+| The decision is to be passed to Governance for recording and no link carries it | `mgmt.undecided.guideline-decision-recording-handoff` (new) | The decision is not treated as recorded | Stops and raises the open question (open question 2) |
+| A proposal arrives from Knowledge Engineering and no route into Standards is set | `mgmt.undecided.guideline-proposal-route` (new) | Open | Stops and raises the open question (open question 3) |
+
+## Rules enforced
+
+No catalog rule yet. From the Management domain map, Standards row ("Only approved standards bind teams") and the guidelines' README ("Only approved rules are binding"): guarantees 1 and 2. From `CLAUDE.md` (repository guidance; never upgrade a Proposed rule to Established without a recorded decision): guarantee 4.
+
+## Related capabilities
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Product-ontology guideline approval | requires | Product-ontology guideline drafting (`tech:capability/product-ontology-guideline-drafting`) | Precondition 1 holds only because drafting produced the proposal (journey stages 1 and 2) |
+| Product-ontology guideline approval | parallel_with | Ontology consistency checking (`tech:capability/ontology-consistency-checking`) | Both used in journey stage 2; whether the checks must pass first is open (open question 5) |
+| Standards publication and versioning (`mgmt:capability/standards-publication-and-versioning`) | requires | Product-ontology guideline approval | Its precondition 1: Standards has approved the standard (`mgmt:catalog/contract/standards-publication-and-versioning`) |
+| Organization ontology stewardship (`mgmt:capability/organization-ontology-stewardship`) | requires | Product-ontology guideline approval | Its precondition 4: a guideline is marked Established only once approved in Standards (`mgmt:catalog/contract/organization-ontology-stewardship`) |
+
+## Links
+
+- Capability entry: [`../capabilities/product-ontology-guideline-approval.md`](../capabilities/product-ontology-guideline-approval.md)
+- Specification: [`../specifications/product-ontology-guideline-approval.feature`](../specifications/product-ontology-guideline-approval.feature)
+- Rules: none in the catalog yet.
+- Decisions: Management domain map, Decisions from review, "Does Standards belong with governance or shared services?"; Responsibilities confirmed in review, "Approving technical standards proposed by the Technical Team | Standards".
+- Cross-domain contracts: none. The Technical row "proposed ⇄ approved standards" has a contract ([`technical-standards-to-standards-proposed-and-approved-standards`](../../../technical/knowledge-catalog/contracts/technical-standards-to-standards-proposed-and-approved-standards.md)) from Technical standards, not from Knowledge Engineering; whether it carries guidelines is open question 3.
+
+## Open questions
+
+1. How the Product Teams' ontology stewards are heard before approval (entry, open question 1).
+2. How the decision reaches a Decisions from review table, and which (entry, open question 2).
+3. The route of a proposal into Standards, and of the decision back to Knowledge Engineering (entry, open question 3).
+4. Whether rules already tagged Established count as approved, and how a guideline not proposed by the Technical Team is decided (entry, open questions 4 and 5).
+5. Whether consistency checks must pass, and the CTO's judgement be given, before Standards decides (entry, open questions 6 and 7).

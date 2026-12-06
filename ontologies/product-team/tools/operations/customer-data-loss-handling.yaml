@@ -1,0 +1,255 @@
+# Tool design for the capability "Customer data loss handling". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/customer-data-loss-handling, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Mode is AI-assisted: an AI agent helps establish what was affected and drafts
+# the findings and the report in a session a person drives; the Site reliability
+# engineer accepts the findings and issues the report. No command runs
+# unattended. Kept visible: no operation restores data itself (Backup and
+# restore operation does, on approval) or decides a notification duty.
+
+id: "pt:tools/operations/customer-data-loss-handling"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/customer-data-loss-handling"
+contract: "pt:catalog/contract/customer-data-loss-handling"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product's production operations tooling."
+
+operations:
+  - id: "pt:operation/customer-data-loss-handling/record-data-loss"
+    purpose: "Record that customer data in the product is lost or corrupted without a security breach, and that Business Support's help has been asked for."
+    kind: command
+    when_to_use: >-
+      Use it once a loss of customer data has been found and Incident response, with
+      Security operations, has confirmed that no security breach is involved.
+    when_not_to_use: >-
+      Do not use it for a security incident; that stays in Incident response with
+      Security operations & incident response. It restores nothing.
+    inputs:
+      - fact: "The loss found"
+        from: "pt:subdomain/sre"
+        personal_data: true
+        required: always
+        note: "The lost data may be personal data; it stays in the product."
+      - fact: "That no security breach is involved"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+      - fact: "Business Support's help"
+        from: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+        required: always
+      - fact: "Privacy & data protection's participation"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: conditional
+        note: "When personal data is involved."
+    outputs:
+      - fact: "The handled loss"
+        to: "pt:subdomain/sre"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "pt.undecided.data-loss-security-cause-handling"
+    permission: "pt:permission/customer-data-loss-handling/record-data-loss"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/incident-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2: what happens here when a security cause is found during handling."
+
+  - id: "pt:operation/customer-data-loss-handling/propose-data-loss-findings"
+    purpose: "Draft what was affected, what is to be restored, and the report of the actions taken."
+    kind: command
+    when_to_use: >-
+      Use it while the loss is handled, with Business Support's help, to prepare the
+      findings and later the report for the Site reliability engineer.
+    when_not_to_use: >-
+      A draft is never the findings or the report: nothing is established, restored or
+      sent from it. It never puts a fact about one person in the report.
+    inputs:
+      - fact: "The handled loss"
+        from: "pt:subdomain/sre"
+        personal_data: true
+        required: always
+      - fact: "A restore that took effect"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: conditional
+        note: "When data has been restored."
+    outputs:
+      - fact: "Drafted findings and report, awaiting acceptance"
+        to: "pt:role/site-reliability-engineer"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [5]
+    errors:
+      - "pt.not-found.customer-data-loss-not-found"
+      - "pt.undecided.data-loss-report-content"
+      - "mgmt.not-permitted.individual-data-in-risk-reporting"
+    permission: "pt:permission/customer-data-loss-handling/propose-data-loss-findings"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/incident-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 and 3: what the report contains, and what the record may hold about customers."
+
+  - id: "pt:operation/customer-data-loss-handling/approve-data-loss-findings"
+    purpose: "Accept the drafted findings, so that what was affected is established and the need to restore passes to Backup and restore operation."
+    kind: command
+    when_to_use: >-
+      Use it when the Site reliability engineer accepts what was drafted about the loss.
+    when_not_to_use: >-
+      Never called by an AI agent. It restores nothing and approves no restore; the restore
+      is approved in Backup and restore operation.
+    inputs:
+      - fact: "The acceptance of the findings and the report"
+        from: "pt:role/site-reliability-engineer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "What was affected"
+        to: "bss:subdomain/data-governance-stewardship"
+        personal_data: true
+      - fact: "A need to restore"
+        to: "pt:subdomain/devops"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 3, 5]
+    errors:
+      - "pt.not-ready.data-loss-findings-not-accepted"
+      - "pt.undecided.restore-approver-in-incident"
+      - "pt.not-found.backup-not-found"
+    permission: "pt:permission/customer-data-loss-handling/approve-data-loss-findings"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/customer-data-loss-handling/decline-data-loss-draft"
+    purpose: "Decline drafted findings or a drafted report, so that they do not stand."
+    kind: command
+    when_to_use: >-
+      Use it when the Site reliability engineer does not accept what was drafted.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no report already sent.
+    inputs:
+      - fact: "The acceptance of the findings and the report"
+        from: "pt:role/site-reliability-engineer"
+        personal_data: false
+        required: always
+        note: "Here, a decline."
+    outputs:
+      - fact: "That the draft does not stand"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: []
+    guarantees: [5]
+    errors:
+      - "pt.declined.data-loss-draft-not-accepted"
+    permission: "pt:permission/customer-data-loss-handling/decline-data-loss-draft"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/customer-data-loss-handling/issue-data-loss-report"
+    purpose: "Send the accepted report of the actions taken to Enterprise risk."
+    kind: command
+    when_to_use: >-
+      Use it when the Site reliability engineer has accepted the report of the actions
+      taken. The report is in the team's own terms.
+    when_not_to_use: >-
+      Never called by an AI agent, and never for a draft. It asks Enterprise risk for no
+      approval and holds no fact about one person.
+    inputs:
+      - fact: "The acceptance of the findings and the report"
+        from: "pt:role/site-reliability-engineer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The report of the actions taken"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [4, 5, 6]
+    errors:
+      - "pt.not-ready.data-loss-findings-not-accepted"
+      - "pt.undecided.data-loss-report-content"
+      - "mgmt.not-permitted.individual-data-in-risk-reporting"
+    permission: "pt:permission/customer-data-loss-handling/issue-data-loss-report"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/incident-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: what the report contains, when it is sent, and whether it may identify a customer."
+
+  - id: "pt:operation/customer-data-loss-handling/read-data-losses"
+    purpose: "Read the product's recorded losses of customer data, what was affected, and the reports sent."
+    kind: query
+    when_to_use: >-
+      Use it to follow a loss while it is handled, or to start a post-incident review from it.
+    when_not_to_use: >-
+      It changes nothing and returns none of the lost data itself.
+    inputs:
+      - fact: "The loss asked about"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The handled loss"
+        to: "pt:subdomain/sre"
+        personal_data: true
+    preconditions: []
+    guarantees: [1, 4]
+    errors:
+      - "pt.not-found.customer-data-loss-not-found"
+    permission: "pt:permission/customer-data-loss-handling/read-data-losses"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/incident-coordinator"
+        - "pt:role/delivery-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "pt:event/customer-data-loss-handling/report-of-actions-taken"
+    direction: emits
+    fact: "The report of the actions taken"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/sre-to-enterprise-risk-report-of-actions-after-customer-data-loss"
+    counterpart: "mgmt:subdomain/enterprise-risk"
+    operation: "pt:operation/customer-data-loss-handling/issue-data-loss-report"
+
+open_questions:
+  - "No operation passes affected customers to Customer support: no context-map row carries them from SRE (contract open question 4); pt.undecided.incident-status-handover-not-agreed applies."
+  - "Whether notice to affected customers is owed is open (contract open question 5); no operation gives or withholds it."
+  - "The help from Data governance & stewardship and Privacy & data protection arrives on rows that end in SRE and have no cross-domain contract (Business Support owns what they expose); no event is written for them."
+  - "The personal-data flags have not been reviewed by Data Management & Security."

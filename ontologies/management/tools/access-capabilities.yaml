@@ -94,6 +94,29 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/people-and-pay-framework-steward
+- id: mgmt:access/agent-and-recovery-requirements-decision
+  label: Deciding AI agent and backup and recovery requirements
+  description: Review proposed AI agent and product backup and recovery requirements with AI help, and approve or return them in Standards.
+  described: true
+  permissions:
+  - mgmt:permission/ai-agent-standards-approval/propose-review
+  - mgmt:permission/ai-agent-standards-approval/approve-requirements
+  - mgmt:permission/ai-agent-standards-approval/decline-requirements
+  - mgmt:permission/backup-and-recovery-requirements-approval/propose-assessment
+  - mgmt:permission/backup-and-recovery-requirements-approval/approve-requirements
+  - mgmt:permission/backup-and-recovery-requirements-approval/decline-requirements
+  basis: owned_by
+  roles:
+  - mgmt:role/standards-steward
+- id: mgmt:access/agent-requirements-technical-review
+  label: Giving technical judgement on proposed AI agent requirements
+  description: Prepare the review of proposed AI agent requirements with AI help, as technical judgement for the Standards steward; no approval.
+  described: true
+  permissions:
+  - mgmt:permission/ai-agent-standards-approval/propose-review
+  basis: contributes
+  roles:
+  - mgmt:role/chief-technology-officer
 - id: mgmt:access/answer-due-diligence-requests
   label: Answer due diligence requests
   description: Draft answers to prospective investors' due diligence requests, approve or decline their release, and release what was approved.
@@ -106,6 +129,22 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/investor-relations-officer
+- id: mgmt:access/approved-agent-and-recovery-requirements-checking
+  label: Checking against approved AI agent and backup and recovery requirements
+  description: See which approved AI agent or backup and recovery requirements apply, to check a plan, a product, an agent or a tool exposure against them.
+  described: true
+  permissions:
+  - mgmt:permission/ai-agent-standards-approval/check-requirements
+  - mgmt:permission/backup-and-recovery-requirements-approval/check-requirements
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/standards-steward
+  - mgmt:role/compliance-officer
+  - mgmt:role/continuity-and-emergency-coordinator
+  - pt:role/site-reliability-engineer
+  - pt:role/contract-and-tool-curator
+  - tech:role/standards-proposer
+  - tech:role/reliability-practice-engineer
 - id: mgmt:access/auditor-control-test-results
   label: Hand in the outside auditor's control test results
   description: Give Compliance the result of the outside auditor's testing of a control.
@@ -286,6 +325,29 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/profit-participation-steward
+- id: mgmt:access/brand-usage-rules-keeping
+  label: Keep the corporate brand usage rules
+  description: Check uses of the corporate brand against the usage rules, review the findings, and prepare and make current approved changes to the rules.
+  described: true
+  permissions:
+  - mgmt:permission/brand-usage-rules/record-brand-use-finding
+  - mgmt:permission/brand-usage-rules/propose-usage-rules-change
+  - mgmt:permission/brand-usage-rules/publish-usage-rules
+  - mgmt:permission/brand-usage-rules/read-brand-usage-rules
+  basis: owned_by
+  roles:
+  - mgmt:role/brand-communications-steward
+- id: mgmt:access/brand-usage-rules-reading
+  label: Read the corporate brand usage rules
+  description: See the rules for using the corporate brand when aligning a shared marketing method or shaping a product brand beside the corporate brand.
+  described: true
+  permissions:
+  - mgmt:permission/brand-usage-rules/read-brand-usage-rules
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/chief-executive-officer
+  - bss:role/marketing-methods-steward
+  - pt:role/product-marketer
 - id: mgmt:access/business-model-development
   label: Develop and revise the corporate business model
   description: Draft a revision of the business model, record an approved one and read the model in force.
@@ -428,6 +490,18 @@ access_capabilities:
   roles:
   - mgmt:role/compliance-officer
   - mgmt:role/corporate-secretary
+- id: mgmt:access/chargeback-claim-takeover
+  label: Taking over chargebacks as claims
+  description: Prepare, accept or decline the takeover of chargebacks the billing provider hands back, and read the claims taken over.
+  described: true
+  permissions:
+  - mgmt:permission/escalated-chargeback-takeover/propose-takeover
+  - mgmt:permission/escalated-chargeback-takeover/approve-takeover
+  - mgmt:permission/escalated-chargeback-takeover/decline-takeover
+  - mgmt:permission/escalated-chargeback-takeover/read-taken-over-claim
+  basis: owned_by
+  roles:
+  - mgmt:role/disputes-and-claims-coordinator
 - id: mgmt:access/check-billing-configuration-against-the-finance-system
   label: Check billing configuration against the finance system
   description: Read how the billing service is set up, to keep billing data consistent with the separate finance system.
@@ -620,6 +694,54 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/corporate-buyer
+- id: mgmt:access/complainant-protection
+  label: Protecting and supporting complainants
+  description: Take up, follow up and look up the protection and support of people who raised a complaint.
+  described: true
+  permissions:
+  - mgmt:permission/complainant-protection-and-support/record-protection-taken-up
+  - mgmt:permission/complainant-protection-and-support/record-follow-up-after-outcome
+  - mgmt:permission/complainant-protection-and-support/record-protection-ended
+  - mgmt:permission/complainant-protection-and-support/read-protection-record
+  basis: owned_by
+  roles:
+  - mgmt:role/well-being-and-safety-coordinator
+- id: mgmt:access/complaint-findings-reading
+  label: Reading complaint findings for a termination case
+  description: Read the findings of an investigated complaint when a conduct-based case goes to a termination decision.
+  described: true
+  permissions:
+  - mgmt:permission/complaint-investigation/read-findings
+  basis: contributes
+  roles:
+  - mgmt:role/employment-and-separation-officer
+- id: mgmt:access/complaint-intake-receiving
+  label: Receiving and passing on complaints
+  description: Take in conduct and wage complaints from employees, record them, pass them on for investigation and hand the complainant over for protection.
+  described: true
+  permissions:
+  - mgmt:permission/complaint-intake/check-complaint-route
+  - mgmt:permission/complaint-intake/record-complaint
+  - mgmt:permission/complaint-intake/hand-over-complaint
+  - mgmt:permission/complaint-intake/hand-over-complainant
+  - mgmt:permission/complaint-intake/read-complaint
+  basis: owned_by
+  roles:
+  - mgmt:role/employee-relations-investigator
+- id: mgmt:access/complaint-investigation-work
+  label: Investigating complaints
+  description: Check independence, open an investigation, record findings, pass findings on for a decision and confirm a complainant has protection.
+  described: true
+  permissions:
+  - mgmt:permission/complaint-investigation/check-investigator-independence
+  - mgmt:permission/complaint-investigation/record-investigation-opened
+  - mgmt:permission/complaint-investigation/record-findings
+  - mgmt:permission/complaint-investigation/hand-over-findings-to-executives
+  - mgmt:permission/complaint-investigation/read-findings
+  - mgmt:permission/complainant-protection-and-support/read-protection-record
+  basis: owned_by
+  roles:
+  - mgmt:role/employee-relations-investigator
 - id: mgmt:access/condition-sourcing
   label: Bringing a required condition to be published
   description: Proposing a condition of employment that an insurer, the risk position or a law requires, with its source, and reading the published list.
@@ -652,6 +774,26 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/billing-operations-specialist
+- id: mgmt:access/continuity-exercise-coordination
+  label: Running continuity exercises
+  description: Prepare exercises of the corporate continuity plan, record what they and declared emergencies showed, and read the findings.
+  described: true
+  permissions:
+  - mgmt:permission/continuity-plan-exercising/propose-exercise
+  - mgmt:permission/continuity-plan-exercising/record-findings
+  - mgmt:permission/continuity-plan-exercising/read-findings
+  basis: owned_by
+  roles:
+  - mgmt:role/continuity-and-emergency-coordinator
+- id: mgmt:access/continuity-exercise-findings-for-risk-reporting
+  label: Taking exercise findings into risk reporting
+  description: Read what continuity exercises and declared emergencies showed, to take it into risk reporting.
+  described: true
+  permissions:
+  - mgmt:permission/continuity-plan-exercising/read-findings
+  basis: contributes
+  roles:
+  - mgmt:role/enterprise-risk-officer
 - id: mgmt:access/contribute-to-investor-reports
   label: Contribute to investor reports
   description: Put the financial statements and the use of capital into a drafted investor report and read the reports that were delivered.
@@ -737,6 +879,40 @@ access_capabilities:
   permissions:
   - mgmt:permission/internal-corporate-announcements/propose-announcement
   - mgmt:permission/internal-corporate-announcements/list-announcements
+  basis: owned_by
+  roles:
+  - mgmt:role/brand-communications-steward
+- id: mgmt:access/corporate-brand-change-decision
+  label: Deciding on corporate brand changes
+  description: Taking part in the decision on a change to the corporate brand, and seeing the current brand.
+  described: true
+  permissions:
+  - mgmt:permission/corporate-brand-stewardship/approve-brand-change
+  - mgmt:permission/corporate-brand-stewardship/decline-brand-change
+  - mgmt:permission/corporate-brand-stewardship/read-corporate-brand
+  basis: contributes
+  roles:
+  - mgmt:role/chief-executive-officer
+- id: mgmt:access/corporate-brand-reference
+  label: Using the corporate brand as published
+  description: Seeing the current corporate logos, design system and style guide, to shape a product brand beside it or to keep methods consistent with it.
+  described: true
+  permissions:
+  - mgmt:permission/corporate-brand-stewardship/read-corporate-brand
+  basis: cross-team-caller
+  roles:
+  - pt:role/product-marketer
+  - bss:role/marketing-methods-steward
+- id: mgmt:access/corporate-brand-upkeep
+  label: Keeping the corporate brand
+  description: Drafting, deciding on and publishing changes to the Durion Support Services logos, design system and style guide.
+  described: true
+  permissions:
+  - mgmt:permission/corporate-brand-stewardship/propose-brand-change
+  - mgmt:permission/corporate-brand-stewardship/approve-brand-change
+  - mgmt:permission/corporate-brand-stewardship/decline-brand-change
+  - mgmt:permission/corporate-brand-stewardship/publish-brand
+  - mgmt:permission/corporate-brand-stewardship/read-corporate-brand
   basis: owned_by
   roles:
   - mgmt:role/brand-communications-steward
@@ -890,6 +1066,18 @@ access_capabilities:
   - mgmt:role/board-member
   - mgmt:role/chief-executive-officer
   - mgmt:role/compliance-officer
+- id: mgmt:access/corporate-spokesperson
+  label: Speaking to the press for the corporation
+  description: Being briefed as spokesperson, giving answers to journalists in the corporation's name or on technology topics, and seeing the record of enquiries.
+  described: true
+  permissions:
+  - mgmt:permission/media-relations/propose-answer
+  - mgmt:permission/media-relations/publish-answer
+  - mgmt:permission/media-relations/list-enquiries
+  basis: contributes
+  roles:
+  - mgmt:role/chief-executive-officer
+  - mgmt:role/chief-technology-officer
 - id: mgmt:access/corporate-statement-approval
   label: Approving statements in the corporation's name
   description: Asking for a statement to be drafted, and approving or withholding it.
@@ -1207,6 +1395,63 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - tech:role/tmlu-steward
+- id: mgmt:access/emergency-communications-coordinating
+  label: Coordinating emergency communications
+  description: Draft, approve or withhold, and send what Durion says outside during a declared emergency, and keep the record for the review.
+  described: true
+  permissions:
+  - mgmt:permission/emergency-communications-coordination/propose-emergency-messages
+  - mgmt:permission/emergency-communications-coordination/approve-emergency-message
+  - mgmt:permission/emergency-communications-coordination/decline-emergency-message
+  - mgmt:permission/emergency-communications-coordination/publish-emergency-message
+  - mgmt:permission/emergency-communications-coordination/read-emergency-message-record
+  basis: owned_by
+  roles:
+  - mgmt:role/brand-communications-steward
+- id: mgmt:access/emergency-coordination
+  label: Coordinate a declared emergency
+  description: Record the declaration of an emergency on a referral or the decision not to declare, record binding decisions, give notice of an insurable loss, and read the emergency record.
+  described: true
+  permissions:
+  - mgmt:permission/emergency-declaration-and-coordination/record-emergency-declaration
+  - mgmt:permission/emergency-declaration-and-coordination/decline-emergency-referral
+  - mgmt:permission/emergency-declaration-and-coordination/record-binding-decision
+  - mgmt:permission/emergency-declaration-and-coordination/hand-over-emergency-loss-notice
+  - mgmt:permission/emergency-declaration-and-coordination/read-declared-emergency
+  basis: owned_by
+  roles:
+  - mgmt:role/continuity-and-emergency-coordinator
+- id: mgmt:access/emergency-message-approving
+  label: Approving emergency messages
+  description: Approve or withhold emergency messages and see what has been said.
+  described: true
+  permissions:
+  - mgmt:permission/emergency-communications-coordination/approve-emergency-message
+  - mgmt:permission/emergency-communications-coordination/decline-emergency-message
+  - mgmt:permission/emergency-communications-coordination/read-emergency-message-record
+  basis: contributes
+  roles:
+  - mgmt:role/chief-executive-officer
+- id: mgmt:access/emergency-message-record-viewing
+  label: Seeing what was said in an emergency
+  description: Follow what has been said outside during a declared emergency, to coordinate the response, track obligations or follow up breach notices.
+  described: true
+  permissions:
+  - mgmt:permission/emergency-communications-coordination/read-emergency-message-record
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/continuity-and-emergency-coordinator
+  - mgmt:role/compliance-officer
+  - bss:role/privacy-officer
+- id: mgmt:access/emergency-record-reading-for-risk
+  label: Read a declared emergency for risk and insurance
+  description: Read a declared emergency and its binding decisions to weigh a loss for insurance and the risk register.
+  described: true
+  permissions:
+  - mgmt:permission/emergency-declaration-and-coordination/read-declared-emergency
+  basis: contributes
+  roles:
+  - mgmt:role/enterprise-risk-officer
 - id: mgmt:access/employee-record-opening
   label: Opening and keeping a new employee's record
   description: Opening the employment record of an approved hire with where the person works, reading it, and confirming the person is on payroll before the hand-over.
@@ -1306,6 +1551,29 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/workplace-technology-administrator
+- id: mgmt:access/equipment-disposal-administration
+  label: Dispose of old workplace equipment
+  description: Check holds, prepare and confirm data removal, dispose of equipment and keep the disposal record.
+  described: true
+  permissions:
+  - mgmt:permission/equipment-disposal/check-legal-hold
+  - mgmt:permission/equipment-disposal/propose-disposal
+  - mgmt:permission/equipment-disposal/approve-data-removal
+  - mgmt:permission/equipment-disposal/dispose-equipment
+  - mgmt:permission/equipment-disposal/read-disposal-record
+  basis: owned_by
+  roles:
+  - mgmt:role/workplace-technology-administrator
+- id: mgmt:access/equipment-disposal-evidence-reading
+  label: Read evidence of equipment disposal
+  description: See the record that equipment was disposed of, for the retention cycle or the books.
+  described: true
+  permissions:
+  - mgmt:permission/equipment-disposal/read-disposal-record
+  basis: cross-team-caller
+  roles:
+  - bss:role/records-manager
+  - mgmt:role/financial-controller
 - id: mgmt:access/escalated-deadlock-preparation-and-record
   label: Preparing and recording an escalated decision
   description: Read an escalated decision, record the steps Business Support reports as already taken, and return the recorded outcome to the team.
@@ -1359,6 +1627,51 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/corporate-secretary
+- id: mgmt:access/executive-decision-list-application
+  label: Apply the executive decision list when framing a decision
+  description: Check whether a matter brought to the Management Team is a consensus decision or belongs to a named executive, and read the list.
+  described: true
+  permissions:
+  - mgmt:permission/executive-decision-list/check-matter
+  - mgmt:permission/executive-decision-list/read-list
+  basis: contributes
+  roles:
+  - mgmt:role/management-consensus-facilitator
+  - mgmt:role/governance-rules-steward
+- id: mgmt:access/executive-decision-list-keeping
+  label: Keep the executive decision list
+  description: Draft changes to the list of decisions that belong to the CEO or the CTO, approve or set aside the updated list once a change is decided, and answer whether a matter is on it.
+  described: true
+  permissions:
+  - mgmt:permission/executive-decision-list/propose-list-change
+  - mgmt:permission/executive-decision-list/approve-list-change
+  - mgmt:permission/executive-decision-list/decline-list-change
+  - mgmt:permission/executive-decision-list/read-list
+  - mgmt:permission/executive-decision-list/check-matter
+  basis: owned_by
+  roles:
+  - mgmt:role/corporate-secretary
+- id: mgmt:access/executive-decision-list-proposal
+  label: Propose decisions for the CEO or the CTO
+  description: Propose that a kind of decision should belong to the CEO or the CTO, or no longer should, and read the list in force.
+  described: true
+  permissions:
+  - mgmt:permission/executive-decision-list/propose-list-change
+  - mgmt:permission/executive-decision-list/read-list
+  basis: contributes
+  roles:
+  - mgmt:role/chief-executive-officer
+  - mgmt:role/chief-technology-officer
+- id: mgmt:access/executive-decision-list-reading
+  label: Read the executive decision list
+  description: Read which kinds of decision belong to the CEO or the CTO, for example when a complaint's outcome is to be decided.
+  described: true
+  permissions:
+  - mgmt:permission/executive-decision-list/read-list
+  basis: contributes
+  roles:
+  - mgmt:role/board-member
+  - mgmt:role/employee-relations-investigator
 - id: mgmt:access/executive-rule-reading
   label: Executive rule reading
   description: Reads the code of conduct and the reserved and delegated decision rights that the executives agree.
@@ -1402,6 +1715,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/payables-specialist
+- id: mgmt:access/failed-payment-follow-up
+  label: Following up failed payments
+  description: Retry customers' failed payments, remind them where that is decided, see where follow-up stands and record how it ended.
+  described: true
+  permissions:
+  - mgmt:permission/overdue-payment-follow-up/record-payment-retry
+  - mgmt:permission/overdue-payment-follow-up/record-follow-up-outcome
+  - mgmt:permission/overdue-payment-follow-up/issue-payment-reminder
+  - mgmt:permission/overdue-payment-follow-up/read-failed-payment
+  basis: owned_by
+  roles:
+  - mgmt:role/billing-operations-specialist
 - id: mgmt:access/finance-system-configuration-keeping
   label: Keeping the finance system's configuration
   description: Checking the finance system's configuration, having a change prepared, and approving or declining it.
@@ -1586,6 +1911,19 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/treasurer
+- id: mgmt:access/governance-report-handling
+  label: Handle reports about Governance
+  description: Receive a report about Governance in Human Resources, settle whether it goes to the board or to investigation, hand the person reporting over for protection, and pass the findings to whoever decides.
+  described: true
+  permissions:
+  - mgmt:permission/governance-report-handling/record-report-received
+  - mgmt:permission/governance-report-handling/check-report-route
+  - mgmt:permission/governance-report-handling/hand-over-report-for-investigation
+  - mgmt:permission/governance-report-handling/hand-over-report-to-board
+  - mgmt:permission/governance-report-handling/hand-over-findings-to-decider
+  basis: owned_by
+  roles:
+  - mgmt:role/employee-relations-investigator
 - id: mgmt:access/government-inquiry-following
   label: Following an inquiry that overlaps a dispute
   description: Reads where an inquiry stands so that a dispute or a legal hold already in place can be coordinated with it.
@@ -1797,6 +2135,45 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/payroll-and-benefits-administrator
+- id: mgmt:access/industry-and-analyst-briefing-preparation
+  label: Prepare briefings for analysts and industry groups
+  description: Prepare briefings in the corporation's name for analysts and industry groups and keep the relationship record, without giving a briefing.
+  described: true
+  permissions:
+  - mgmt:permission/industry-and-analyst-relations/record-relationship
+  - mgmt:permission/industry-and-analyst-relations/propose-briefing
+  - mgmt:permission/industry-and-analyst-relations/list-relationships
+  basis: contributes
+  roles:
+  - mgmt:role/brand-communications-steward
+- id: mgmt:access/industry-and-analyst-relations-holding
+  label: Hold the corporation's industry and analyst relationships
+  description: Keep the relationships with analysts and industry groups, take in what they say as market intelligence, and give or withhold the corporation's briefings.
+  described: true
+  permissions:
+  - mgmt:permission/industry-and-analyst-relations/record-relationship
+  - mgmt:permission/industry-and-analyst-relations/propose-briefing
+  - mgmt:permission/industry-and-analyst-relations/publish-briefing
+  - mgmt:permission/industry-and-analyst-relations/withdraw-briefing
+  - mgmt:permission/industry-and-analyst-relations/record-market-intelligence
+  - mgmt:permission/industry-and-analyst-relations/list-relationships
+  basis: owned_by
+  roles:
+  - mgmt:role/chief-executive-officer
+- id: mgmt:access/industry-and-analyst-technical-briefing
+  label: Brief analysts and industry groups on technology
+  description: Give technical briefings to analysts and industry groups, and record the relationships and what they say about the market.
+  described: true
+  permissions:
+  - mgmt:permission/industry-and-analyst-relations/record-relationship
+  - mgmt:permission/industry-and-analyst-relations/propose-briefing
+  - mgmt:permission/industry-and-analyst-relations/publish-briefing
+  - mgmt:permission/industry-and-analyst-relations/withdraw-briefing
+  - mgmt:permission/industry-and-analyst-relations/record-market-intelligence
+  - mgmt:permission/industry-and-analyst-relations/list-relationships
+  basis: contributes
+  roles:
+  - mgmt:role/chief-technology-officer
 - id: mgmt:access/insurance-claim-reading-for-disputes
   label: Follow the insurance claim beside the defence
   description: Read the cover in force and where an insurance claim stands while directing the defence of the same claim.
@@ -2067,6 +2444,26 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/management-budget-steward
+- id: mgmt:access/management-commitment-match-reading
+  label: See how the Management Team's work is matched
+  description: See which planned work is matched to which member, as the source of members' responsibilities and commitments.
+  described: true
+  permissions:
+  - mgmt:permission/commitment-matching/read-commitment-match
+  basis: contributes
+  roles:
+  - mgmt:role/management-responsibilities-steward
+- id: mgmt:access/management-commitment-matching
+  label: Match the Management Team's work to members
+  description: Propose, approve and follow the matching of the team's planned work to the members who confirm taking it on.
+  described: true
+  permissions:
+  - mgmt:permission/commitment-matching/propose-commitment-match
+  - mgmt:permission/commitment-matching/approve-commitment-match
+  - mgmt:permission/commitment-matching/read-commitment-match
+  basis: owned_by
+  roles:
+  - mgmt:role/management-work-coordinator
 - id: mgmt:access/management-decision-record-keeping
   label: Keeping the Management Team's decision record
   description: Drafting the record of each decision the team reaches by consensus, having the members confirm it, reading it, and disposing of it under the retention schedule and any legal hold.
@@ -2091,6 +2488,83 @@ access_capabilities:
   - mgmt:role/management-membership-steward
   - mgmt:role/management-responsibilities-steward
   - mgmt:role/management-budget-steward
+- id: mgmt:access/management-improvement-sharing
+  label: Sharing the Management Team's improvements at walks
+  description: Prepare and offer the team's agreed improvements for kaizen and gemba walks, record what the team brings back, and see what was shared.
+  described: true
+  permissions:
+  - mgmt:permission/cross-team-improvement-sharing/propose-improvement-to-show
+  - mgmt:permission/cross-team-improvement-sharing/hand-over-improvement-to-walk
+  - mgmt:permission/cross-team-improvement-sharing/record-improvement-taken-back
+  - mgmt:permission/cross-team-improvement-sharing/list-shared-improvements
+  basis: owned_by
+  roles:
+  - mgmt:role/management-work-coordinator
+- id: mgmt:access/management-improvements-taken-back-review
+  label: Reviewing improvements the Management Team brought back
+  description: See which other teams' improvements the team brought back from walks, to prepare the team's consensus decision on what to adopt.
+  described: true
+  permissions:
+  - mgmt:permission/cross-team-improvement-sharing/list-shared-improvements
+  basis: contributes
+  roles:
+  - mgmt:role/management-consensus-facilitator
+- id: mgmt:access/management-key-person-dependency
+  label: Managing the Management Team's key-person dependency
+  description: Find where the team's own work rests on one member, keep those findings in the team's records, pass each to the capability that can reduce it, and give the continuity plan the team's input on critical people.
+  described: true
+  permissions:
+  - mgmt:permission/key-person-dependency-management/check-key-person-dependency
+  - mgmt:permission/key-person-dependency-management/record-key-person-dependency
+  - mgmt:permission/key-person-dependency-management/hand-over-dependency
+  - mgmt:permission/key-person-dependency-management/issue-continuity-input
+  basis: owned_by
+  roles:
+  - mgmt:role/management-responsibilities-steward
+- id: mgmt:access/management-member-complaint-receipt-and-routing
+  label: Receive and route complaints about Management Team members
+  description: Receive a complaint about a Management Team member in Governance, check its route, and pass it to Employment & separation or take it to the board.
+  described: true
+  permissions:
+  - mgmt:permission/management-member-complaint-intake/record-complaint
+  - mgmt:permission/management-member-complaint-intake/check-complaint-route
+  - mgmt:permission/management-member-complaint-intake/hand-over-complaint
+  - mgmt:permission/management-member-complaint-intake/hand-over-complaint-to-board
+  - mgmt:permission/management-member-complaint-intake/read-complaint
+  basis: owned_by
+  roles:
+  - mgmt:role/corporate-secretary
+- id: mgmt:access/management-process-change-facilitation
+  label: Facilitating the Management Team's decision on process changes
+  description: Seeing the measurements and the team's process changes in order to facilitate the team's consensus on which changes to adopt.
+  described: true
+  permissions:
+  - mgmt:permission/team-process-improvement/read-process-measures
+  - mgmt:permission/team-process-improvement/list-process-changes
+  basis: contributes
+  roles:
+  - mgmt:role/management-consensus-facilitator
+- id: mgmt:access/management-process-changes-for-walk
+  label: Collecting the Management Team's improvements for a walk
+  description: Seeing which process changes the Management Team has adopted, to collect improvements to show at a kaizen and gemba walk.
+  described: true
+  permissions:
+  - mgmt:permission/team-process-improvement/list-process-changes
+  basis: cross-team-caller
+  roles:
+  - bss:role/improvement-walk-host
+- id: mgmt:access/management-process-improvement-coordination
+  label: Coordinating the Management Team's process improvement
+  description: Looking at how the Management Team works, proposing changes to its own processes, recording the changes the team adopts by consensus and collecting them to show at a walk.
+  described: true
+  permissions:
+  - mgmt:permission/team-process-improvement/read-process-measures
+  - mgmt:permission/team-process-improvement/propose-process-change
+  - mgmt:permission/team-process-improvement/record-process-change
+  - mgmt:permission/team-process-improvement/list-process-changes
+  basis: owned_by
+  roles:
+  - mgmt:role/management-work-coordinator
 - id: mgmt:access/management-profit-share-board-record
   label: Recording the board's decision on the Management Team's profit share
   description: See where the allocation stands and record whether the board approved it. The role is named in the journey's board-approval stage; the graph has no contributing edge from it to this capability.
@@ -2133,6 +2607,28 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/management-budget-steward
+- id: mgmt:access/management-responsibility-allocation
+  label: Allocate the Management Team's responsibilities
+  description: Propose, record and look up who in the Management Team holds which responsibility, after a departure, an absence, a coverage finding or a new member's arrival.
+  described: true
+  permissions:
+  - mgmt:permission/responsibility-allocation/propose-allocation
+  - mgmt:permission/responsibility-allocation/record-allocation
+  - mgmt:permission/responsibility-allocation/read-allocation
+  basis: owned_by
+  roles:
+  - mgmt:role/management-responsibilities-steward
+- id: mgmt:access/management-responsibility-allocation-reading
+  label: Look up who holds which Management Team responsibility
+  description: See the current allocation of responsibilities to facilitate the team's consensus on it, to plan and match work, or to take in a gap.
+  described: true
+  permissions:
+  - mgmt:permission/responsibility-allocation/read-allocation
+  basis: contributes
+  roles:
+  - mgmt:role/management-consensus-facilitator
+  - mgmt:role/management-work-coordinator
+  - mgmt:role/management-membership-steward
 - id: mgmt:access/management-responsibility-coverage-drafting
   label: Supplying load evidence to a coverage review
   description: Having a draft of the coverage findings made with the work plan's evidence of members' load; confirming stays with the responsibilities steward.
@@ -2184,6 +2680,26 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/management-budget-steward
+- id: mgmt:access/management-team-conduct-concerns
+  label: Apply the code of conduct within the Management Team
+  description: Record conduct concerns in the Management Team's own work and decisions, refer complaints about members to Governance, and record handling within the team once that is defined.
+  described: true
+  permissions:
+  - mgmt:permission/code-of-conduct-application/record-conduct-concern
+  - mgmt:permission/code-of-conduct-application/hand-over-complaint-referral
+  - mgmt:permission/code-of-conduct-application/record-in-team-handling
+  basis: owned_by
+  roles:
+  - mgmt:role/management-consensus-facilitator
+- id: mgmt:access/management-team-membership-conduct-concerns
+  label: Raise conduct concerns on membership matters
+  description: Record a conduct concern that arises in the Management Team's own membership matters.
+  described: true
+  permissions:
+  - mgmt:permission/code-of-conduct-application/record-conduct-concern
+  basis: contributes
+  roles:
+  - mgmt:role/management-membership-steward
 - id: mgmt:access/management-tmlu-status-for-planning
   label: Seeing whether a member's TMLU is agreed
   description: See whether a Management Team member's TMLU is agreed, so planned work can be matched to commitments, without seeing its content.
@@ -2204,6 +2720,32 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/management-responsibilities-steward
+- id: mgmt:access/management-work-plan-reading
+  label: Reading the Management Team's work plan and progress
+  description: Read the team's current work plan and its progress when matching responsibilities, costing planned work or facilitating a decision that changes the plan.
+  described: true
+  permissions:
+  - mgmt:permission/team-work-planning/read-work-plan
+  - mgmt:permission/progress-tracking/list-team-progress
+  basis: contributes
+  roles:
+  - mgmt:role/management-responsibilities-steward
+  - mgmt:role/management-budget-steward
+  - mgmt:role/management-consensus-facilitator
+- id: mgmt:access/management-work-planning-and-tracking
+  label: Planning and tracking the Management Team's own work
+  description: Draft, approve and read the team's work plan, and record, publish and list the progress of its work, including the carrying out of a recorded outcome.
+  described: true
+  permissions:
+  - mgmt:permission/team-work-planning/propose-work-plan
+  - mgmt:permission/team-work-planning/approve-work-plan
+  - mgmt:permission/team-work-planning/read-work-plan
+  - mgmt:permission/progress-tracking/record-work-status
+  - mgmt:permission/progress-tracking/publish-team-progress
+  - mgmt:permission/progress-tracking/list-team-progress
+  basis: owned_by
+  roles:
+  - mgmt:role/management-work-coordinator
 - id: mgmt:access/mandatory-change-coordination
   label: Run a mandatory cross-team change
   description: Prepare, declare and publish a change every Product Team must make by a fixed date, and track each team's progress to the date.
@@ -2261,6 +2803,28 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/chief-executive-officer
+- id: mgmt:access/media-enquiry-declining
+  label: Declining media enquiries for the corporation
+  description: Deciding that the corporation does not comment on an enquiry.
+  described: true
+  permissions:
+  - mgmt:permission/media-relations/decline-enquiry
+  basis: contributes
+  roles:
+  - mgmt:role/chief-executive-officer
+- id: mgmt:access/media-relations-handling
+  label: Handling media enquiries
+  description: Receiving and routing journalists' enquiries, preparing answers and spokespeople, giving or declining answers, and keeping the record of what the press was told.
+  described: true
+  permissions:
+  - mgmt:permission/media-relations/record-enquiry
+  - mgmt:permission/media-relations/propose-answer
+  - mgmt:permission/media-relations/publish-answer
+  - mgmt:permission/media-relations/decline-enquiry
+  - mgmt:permission/media-relations/list-enquiries
+  basis: owned_by
+  roles:
+  - mgmt:role/brand-communications-steward
 - id: mgmt:access/member-resignation-receiving
   label: Receiving and passing on a Management Team member's resignation
   description: Record a member's resignation as received in the team, pass it to Employment & separation for the employment side and see where it stands.
@@ -2308,6 +2872,18 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/people-and-pay-framework-steward
+- id: mgmt:access/non-payment-stop-and-resumption
+  label: Stopping and resuming service for non-payment
+  description: Stop and resume customers' service for non-payment, tell the customer and publish the status to the Product Team.
+  described: true
+  permissions:
+  - mgmt:permission/non-payment-service-stop/record-service-stop
+  - mgmt:permission/non-payment-service-stop/record-service-resumption
+  - mgmt:permission/non-payment-service-stop/issue-customer-notice
+  - mgmt:permission/non-payment-service-stop/read-stopped-service-status
+  basis: owned_by
+  roles:
+  - mgmt:role/billing-operations-specialist
 - id: mgmt:access/obligations-register-contributing
   label: Bringing trade-compliance obligations to the register
   description: Putting a sanctions or export-control question to outside counsel and drafting the register entries that follow, for the Compliance officer's approval, and reading what is published.
@@ -2598,6 +3174,29 @@ access_capabilities:
   roles:
   - mgmt:role/people-and-pay-framework-steward
   - mgmt:role/payroll-and-benefits-administrator
+- id: mgmt:access/payment-dispute-reading-for-books
+  label: See chargeback outcomes for the books
+  description: Read chargebacks and their outcomes to record reversed revenue and dispute costs.
+  described: true
+  permissions:
+  - mgmt:permission/payment-dispute-handling/read-payment-dispute
+  basis: contributes
+  roles:
+  - mgmt:role/financial-controller
+- id: mgmt:access/payment-dispute-work
+  label: Handle card chargebacks
+  description: Record chargebacks the billing provider reports, gather the Product Team's evidence, answer through the provider, record outcomes for the books and hand handed-back chargebacks to Disputes & claims.
+  described: true
+  permissions:
+  - mgmt:permission/payment-dispute-handling/read-payment-dispute
+  - mgmt:permission/payment-dispute-handling/record-payment-dispute
+  - mgmt:permission/payment-dispute-handling/request-chargeback-evidence
+  - mgmt:permission/payment-dispute-handling/issue-chargeback-response
+  - mgmt:permission/payment-dispute-handling/record-chargeback-outcome
+  - mgmt:permission/payment-dispute-handling/hand-over-handed-back-chargeback
+  basis: owned_by
+  roles:
+  - mgmt:role/billing-operations-specialist
 - id: mgmt:access/payment-run-execution-view
   label: Reading approved payment runs to execute
   description: Read the payment runs that have been approved within the cash plan, in order to execute their payments in Payables.
@@ -2777,6 +3376,39 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/portfolio-steward
+- id: mgmt:access/product-cover-arranging
+  label: Arranging cover for a product
+  description: Find people to keep a product running when its team cannot, record the cover agreed, tell the team, and record the product's return to a team.
+  described: true
+  permissions:
+  - mgmt:permission/product-cover-arrangement/list-available-people
+  - mgmt:permission/product-cover-arrangement/record-cover-arrangement
+  - mgmt:permission/product-cover-arrangement/notify-cover-arranged
+  - mgmt:permission/product-cover-arrangement/record-product-return
+  - mgmt:permission/product-cover-arrangement/read-cover
+  basis: owned_by
+  roles:
+  - mgmt:role/portfolio-steward
+- id: mgmt:access/product-cover-identifying
+  label: Identifying people able to cover a product
+  description: Help find who is able to keep a product running and see the cover in place.
+  described: true
+  permissions:
+  - mgmt:permission/product-cover-arrangement/list-available-people
+  - mgmt:permission/product-cover-arrangement/read-cover
+  basis: contributes
+  roles:
+  - mgmt:role/chief-technology-officer
+- id: mgmt:access/product-cover-viewing
+  label: Seeing the cover for a product
+  description: See whether a product is run under cover and whether it has been returned, to coordinate an emergency or hand the product over.
+  described: true
+  permissions:
+  - mgmt:permission/product-cover-arrangement/read-cover
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/continuity-and-emergency-coordinator
+  - pt:role/continuity-steward
 - id: mgmt:access/product-ending-decisions
   label: Deciding how a product leaves or changes hands in the portfolio
   description: 'The Portfolio steward''s work on a product''s succession, transfer, retirement, sale or spin-off: bringing the options or the case, recording what was decided and closed, returning the decision to the product''s team and signalling departures.'
@@ -2795,6 +3427,28 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/portfolio-steward
+- id: mgmt:access/product-ontology-guideline-decision
+  label: Deciding product-ontology guidelines
+  description: Review proposed product-ontology guidelines and approve them as standards or leave them Proposed with reasons.
+  described: true
+  permissions:
+  - mgmt:permission/product-ontology-guideline-approval/check-guideline-proposal
+  - mgmt:permission/product-ontology-guideline-approval/propose-guideline-decision
+  - mgmt:permission/product-ontology-guideline-approval/approve-guideline
+  - mgmt:permission/product-ontology-guideline-approval/decline-guideline
+  basis: owned_by
+  roles:
+  - mgmt:role/standards-steward
+- id: mgmt:access/product-ontology-guideline-technical-review
+  label: Technical review of product-ontology guidelines
+  description: Review a proposed product-ontology guideline and give technical judgement on the recommended decision, without deciding it.
+  described: true
+  permissions:
+  - mgmt:permission/product-ontology-guideline-approval/check-guideline-proposal
+  - mgmt:permission/product-ontology-guideline-approval/propose-guideline-decision
+  basis: contributes
+  roles:
+  - mgmt:role/chief-technology-officer
 - id: mgmt:access/product-sale-negotiation-lead
   label: Leading the negotiation of a product sale
   description: 'The Chief executive officer''s contribution to a product sale or spin-off (leadership of negotiations): reading it and contributing to its case, and reading a product''s succession decision.'
@@ -2937,6 +3591,28 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/trade-compliance-officer
+- id: mgmt:access/regulatory-requirement-coverage-lookup
+  label: Look up how a regulatory requirement is met by standards
+  description: Check which approved standards meet a regulatory requirement, for technical judgement, control testing or planning a mandatory change.
+  described: true
+  permissions:
+  - mgmt:permission/regulatory-requirements-translation/check-requirement-coverage
+  basis: contributes
+  roles:
+  - mgmt:role/chief-technology-officer
+  - mgmt:role/compliance-officer
+  - mgmt:role/shared-services-agreement-owner
+- id: mgmt:access/regulatory-requirements-translation-steward
+  label: Turn regulatory requirements into working standards
+  description: Draft and approve working standards, or coverage findings, from the regulatory requirements Compliance hands to Standards, and look up which standards meet a requirement.
+  described: true
+  permissions:
+  - mgmt:permission/regulatory-requirements-translation/propose-working-standard
+  - mgmt:permission/regulatory-requirements-translation/approve-working-standard
+  - mgmt:permission/regulatory-requirements-translation/check-requirement-coverage
+  basis: owned_by
+  roles:
+  - mgmt:role/standards-steward
 - id: mgmt:access/release-controls-and-fraud-controls-alignment
   label: Align the release controls with the fraud controls
   description: Check the controls, help prepare a change to a release control, and record capital received for the books.
@@ -2961,6 +3637,28 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/investor-relations-officer
+- id: mgmt:access/retention-risk-contributing
+  label: Contributing well-being signals to retention review
+  description: Start a retention-risk review from engagement and well-being signals and read approved reviews when designing programmes and benefits or compiling people risk.
+  described: true
+  permissions:
+  - mgmt:permission/retention-risk-review/propose-retention-risk-review
+  - mgmt:permission/retention-risk-review/read-retention-risk-review
+  basis: contributes
+  roles:
+  - mgmt:role/well-being-and-safety-coordinator
+- id: mgmt:access/retention-risk-reviewing
+  label: Reviewing retention risk
+  description: Compile, approve or decline, and read retention-risk reviews for the company's workforce, keeping facts about people inside Human Resources.
+  described: true
+  permissions:
+  - mgmt:permission/retention-risk-review/propose-retention-risk-review
+  - mgmt:permission/retention-risk-review/approve-retention-risk-review
+  - mgmt:permission/retention-risk-review/decline-retention-risk-review
+  - mgmt:permission/retention-risk-review/read-retention-risk-review
+  basis: owned_by
+  roles:
+  - mgmt:role/reward-and-retention-specialist
 - id: mgmt:access/revenue-concentration-monitoring
   label: Monitor revenue concentration
   description: Set the concentration thresholds, have the concentration measured and read the exposure.
@@ -3121,6 +3819,62 @@ access_capabilities:
   roles:
   - pt:role/membership-coordinator
   - mgmt:role/management-membership-steward
+- id: mgmt:access/service-agreement-keeping
+  label: Keep the shared-service agreements
+  description: Draft and record changes to, and withdrawals of, the service agreements for Business Support services once both sides agree, and read the agreements in force.
+  described: true
+  permissions:
+  - mgmt:permission/service-agreement-management/propose-agreement-change
+  - mgmt:permission/service-agreement-management/record-agreed-change
+  - mgmt:permission/service-agreement-management/read-agreement-in-force
+  basis: owned_by
+  roles:
+  - mgmt:role/shared-services-agreement-owner
+- id: mgmt:access/service-agreement-reading
+  label: Read the service agreements for Business Support services
+  description: See what is agreed for a Business Support service, to keep the catalog and service levels in step or to route requests.
+  described: true
+  permissions:
+  - mgmt:permission/service-agreement-management/read-agreement-in-force
+  basis: cross-team-caller
+  roles:
+  - bss:role/service-catalog-owner
+  - bss:role/service-request-coordinator
+  - bss:role/service-demand-analyst
+- id: mgmt:access/service-performance-reviewing
+  label: Reviewing shared-service performance
+  description: Compare a shared service's reported measures with its agreement, draft the review, approve or decline it, and read the approved result to agree and follow up improvements.
+  described: true
+  permissions:
+  - mgmt:permission/service-performance-review/check-performance-against-agreement
+  - mgmt:permission/service-performance-review/propose-review
+  - mgmt:permission/service-performance-review/approve-review
+  - mgmt:permission/service-performance-review/decline-review
+  - mgmt:permission/service-performance-review/read-review-result
+  basis: owned_by
+  roles:
+  - mgmt:role/shared-services-agreement-owner
+- id: mgmt:access/service-standards-alignment-review
+  label: Reviewing service agreements against service standards
+  description: See where a service agreement does and does not meet the approved service standards, to supply the current standards and their versions.
+  described: true
+  permissions:
+  - mgmt:permission/service-standards-alignment/check-agreement-against-standards
+  basis: contributes
+  roles:
+  - mgmt:role/standards-steward
+- id: mgmt:access/service-standards-alignment-work
+  label: Aligning service agreements with service standards
+  description: Check the agreement for a new Business Support service against the approved service standards, draft any amendment, and approve or decline it before it goes to be agreed.
+  described: true
+  permissions:
+  - mgmt:permission/service-standards-alignment/check-agreement-against-standards
+  - mgmt:permission/service-standards-alignment/propose-alignment-amendment
+  - mgmt:permission/service-standards-alignment/approve-alignment-amendment
+  - mgmt:permission/service-standards-alignment/decline-alignment-amendment
+  basis: owned_by
+  roles:
+  - mgmt:role/shared-services-agreement-owner
 - id: mgmt:access/shared-vendor-contract-holding
   label: Hold shared vendor contracts
   description: File the signed contract with a vendor every product depends on, make it known to the Product Teams and look it up.
@@ -3241,6 +3995,83 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/workplace-technology-planner
+- id: mgmt:access/standards-exception-advice-reading
+  label: See decisions on exceptions
+  description: See what Standards decided on a request the Technical Team advised on.
+  described: true
+  permissions:
+  - mgmt:permission/standards-exception-and-non-conformance-handling/read-decision
+  basis: cross-team-caller
+  roles:
+  - tech:role/standards-proposer
+- id: mgmt:access/standards-exception-deciding
+  label: Decide exceptions and shortfalls
+  description: Receive exception requests and shortfall reports, prepare assessments and grant or refuse exceptions.
+  described: true
+  permissions:
+  - mgmt:permission/standards-exception-and-non-conformance-handling/record-exception-request
+  - mgmt:permission/standards-exception-and-non-conformance-handling/record-shortfall-report
+  - mgmt:permission/standards-exception-and-non-conformance-handling/propose-assessment
+  - mgmt:permission/standards-exception-and-non-conformance-handling/approve-exception
+  - mgmt:permission/standards-exception-and-non-conformance-handling/decline-exception
+  - mgmt:permission/standards-exception-and-non-conformance-handling/read-decision
+  basis: owned_by
+  roles:
+  - mgmt:role/standards-steward
+- id: mgmt:access/standards-exception-requesting
+  label: Ask for an exception to a standard
+  description: Ask Standards for an exception for the team's product and see the decision.
+  described: true
+  permissions:
+  - mgmt:permission/standards-exception-and-non-conformance-handling/record-exception-request
+  - mgmt:permission/standards-exception-and-non-conformance-handling/read-decision
+  basis: cross-team-caller
+  roles:
+  - pt:role/product-engineer
+  - pt:role/team-governance-liaison
+- id: mgmt:access/standards-exception-technical-judgement
+  label: Give technical judgement on exceptions
+  description: Help prepare the assessment of an exception or shortfall alongside the Technical Team's advice.
+  described: true
+  permissions:
+  - mgmt:permission/standards-exception-and-non-conformance-handling/propose-assessment
+  basis: contributes
+  roles:
+  - mgmt:role/chief-technology-officer
+- id: mgmt:access/standards-publication
+  label: Publish approved standards
+  description: Publish approved standards, new versions and retirements, and pass service standards to Shared services management.
+  described: true
+  permissions:
+  - mgmt:permission/standards-publication-and-versioning/publish-standard
+  - mgmt:permission/standards-publication-and-versioning/publish-retirement
+  - mgmt:permission/standards-publication-and-versioning/hand-over-service-standard
+  - mgmt:permission/standards-publication-and-versioning/list-standards-in-force
+  basis: owned_by
+  roles:
+  - mgmt:role/standards-steward
+- id: mgmt:access/standards-reading
+  label: Read the standards in force
+  description: Look up the approved standards and versions a team or service works within.
+  described: true
+  permissions:
+  - mgmt:permission/standards-publication-and-versioning/list-standards-in-force
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/shared-services-agreement-owner
+  - pt:role/product-engineer
+  - tech:role/standards-proposer
+  - bss:role/analytics-methods-steward
+- id: mgmt:access/stopped-service-status-reading
+  label: Seeing which customers are stopped for non-payment
+  description: See, for the team's own customers, whether service is stopped or has been resumed for non-payment, to know what has happened and answer customers who ask.
+  described: true
+  permissions:
+  - mgmt:permission/non-payment-service-stop/read-stopped-service-status
+  basis: cross-team-caller
+  roles:
+  - pt:role/support-specialist
+  - pt:role/customer-success-partner
 - id: mgmt:access/strategic-partnership-contribution
   label: Contribute to strategic partnership planning
   description: Bring potential partners, assess a partner's technology or portfolio fit, and shape the draft plan, without recording the decision or taking the partnership forward.
@@ -3421,6 +4252,33 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/financial-controller
+- id: mgmt:access/tax-and-statutory-filing-approval-and-submission
+  label: Approve and submit tax returns and statutory filings
+  description: Reviewing prepared returns and filings against the books, approving or declining them, submitting the approved ones to the authority and passing tax due or refunds on for payment and recording.
+  described: true
+  permissions:
+  - mgmt:permission/statutory-financial-filing/approve-statutory-filing
+  - mgmt:permission/statutory-financial-filing/decline-statutory-filing
+  - mgmt:permission/statutory-financial-filing/issue-statutory-filing
+  - mgmt:permission/tax-return-preparation/approve-tax-return
+  - mgmt:permission/tax-return-preparation/decline-tax-return
+  - mgmt:permission/tax-return-preparation/issue-tax-return
+  - mgmt:permission/tax-return-preparation/hand-over-tax-due-or-refund
+  basis: owned_by
+  roles:
+  - mgmt:role/financial-controller
+- id: mgmt:access/tax-and-statutory-filing-preparation
+  label: Prepare tax returns and statutory filings with the outside firms
+  description: Instructing the outside tax firm and the outside filing service when a return or filing falls due, and recording what they hand back for review.
+  described: true
+  permissions:
+  - mgmt:permission/statutory-financial-filing/hand-over-filing-instruction
+  - mgmt:permission/statutory-financial-filing/record-prepared-filing
+  - mgmt:permission/tax-return-preparation/hand-over-return-instruction
+  - mgmt:permission/tax-return-preparation/record-prepared-return
+  basis: owned_by
+  roles:
+  - mgmt:role/financial-controller
 - id: mgmt:access/tax-assessment-records-contribution
   label: Contribute records to a tax assessment supply
   description: Add the payment, expense, billing or sales tax records a tax authority has asked for to what is being assembled, and see where the supply stands.
@@ -3443,6 +4301,28 @@ access_capabilities:
   - mgmt:permission/tax-assessment-handling/hand-over-facts-and-records
   - mgmt:permission/tax-assessment-handling/hand-over-legal-hold-need
   - mgmt:permission/tax-assessment-handling/read-assessment-supply
+  basis: owned_by
+  roles:
+  - mgmt:role/financial-controller
+- id: mgmt:access/tax-plan-reading-for-cash
+  label: See expected tax payments for the cash plan
+  description: Read the decided tax plan to take its expected payments into the cash plan.
+  described: true
+  permissions:
+  - mgmt:permission/tax-planning/read-tax-plan
+  basis: contributes
+  roles:
+  - mgmt:role/treasurer
+- id: mgmt:access/tax-planning-work
+  label: Plan the corporation's tax position
+  description: Ask the outside adviser, record its advice, decide and record the tax plan, and pass expected tax payments to Capital planning.
+  described: true
+  permissions:
+  - mgmt:permission/tax-planning/read-tax-plan
+  - mgmt:permission/tax-planning/hand-over-planning-request
+  - mgmt:permission/tax-planning/record-adviser-advice
+  - mgmt:permission/tax-planning/record-tax-plan
+  - mgmt:permission/tax-planning/hand-over-expected-tax-payments
   basis: owned_by
   roles:
   - mgmt:role/financial-controller
@@ -3560,6 +4440,28 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/payables-specialist
+- id: mgmt:access/technical-standards-decision
+  label: Deciding proposed technical standards
+  description: Reviewing proposed technical standards, revisions and retirements from the Technical Team and approving or returning each one.
+  described: true
+  permissions:
+  - mgmt:permission/technical-standards-approval/propose-decision
+  - mgmt:permission/technical-standards-approval/approve-standard
+  - mgmt:permission/technical-standards-approval/decline-proposal
+  - mgmt:permission/technical-standards-approval/read-decision
+  basis: owned_by
+  roles:
+  - mgmt:role/standards-steward
+- id: mgmt:access/technical-standards-decision-reading
+  label: Following decisions on proposed technical standards
+  description: Seeing what Standards decided on a proposal, for technical judgement in the Management Team or to follow up a proposal in the Technical Team.
+  described: true
+  permissions:
+  - mgmt:permission/technical-standards-approval/read-decision
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/chief-technology-officer
+  - tech:role/standards-proposer
 - id: mgmt:access/technical-team-placement-deciding
   label: Placing people in the Technical Team
   description: Have options prepared, record the decision to place a new hire or a developing employee in the Technical Team, and pass the placed person to the Technical Team.
@@ -3689,6 +4591,49 @@ access_capabilities:
   - tech:role/tmlu-steward
   - pt:role/tmlu-steward
   - mgmt:role/management-responsibilities-steward
+- id: mgmt:access/trade-compliance-programme-advising
+  label: Advise on the trade-compliance programme
+  description: Read the published programme and its guidance to advise a Product Team or Compliance on a trade question.
+  described: true
+  permissions:
+  - mgmt:permission/trade-compliance-programme/read-programme
+  basis: cross-team-caller
+  roles:
+  - bss:role/regulatory-advisor
+- id: mgmt:access/trade-compliance-programme-alignment
+  label: Align the trade-compliance programme with the obligations register
+  description: Read the published programme and the classifications held, to keep the programme in line with the obligations register.
+  described: true
+  permissions:
+  - mgmt:permission/trade-compliance-programme/read-programme
+  - mgmt:permission/trade-compliance-programme/read-product-classification
+  basis: contributes
+  roles:
+  - mgmt:role/compliance-officer
+- id: mgmt:access/trade-compliance-programme-classifying
+  label: Classify a product under the trade-compliance programme
+  description: Read the published programme and its guidance to classify the team's own product, and check the classification Compliance holds for it.
+  described: true
+  permissions:
+  - mgmt:permission/trade-compliance-programme/read-programme
+  - mgmt:permission/trade-compliance-programme/read-product-classification
+  basis: cross-team-caller
+  roles:
+  - pt:role/product-engineer
+- id: mgmt:access/trade-compliance-programme-keeping
+  label: Keep the trade-compliance programme
+  description: Work with outside counsel on how sanctions and export rules apply, publish the programme and its classification guidance, and hold each product's classification for screening.
+  described: true
+  permissions:
+  - mgmt:permission/trade-compliance-programme/hand-over-counsel-question
+  - mgmt:permission/trade-compliance-programme/record-counsel-identification
+  - mgmt:permission/trade-compliance-programme/publish-programme-version
+  - mgmt:permission/trade-compliance-programme/record-product-classification
+  - mgmt:permission/trade-compliance-programme/read-programme
+  - mgmt:permission/trade-compliance-programme/read-product-classification
+  basis: owned_by
+  roles:
+  - mgmt:role/trade-compliance-officer
 - id: mgmt:access/trade-screening-and-match-decisions
   label: Screen parties and decide matches
   description: Screen referred parties under the trade-compliance programme, decide what follows a match and read the screening record.

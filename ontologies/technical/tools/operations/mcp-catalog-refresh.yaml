@@ -1,0 +1,156 @@
+# Tool design for the capability "MCP catalog refresh". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/mcp-catalog-refresh, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: pt:journey/shared-asset-change-response, stage 4, and the capability contract only.
+# Kept visible: the Technical Team runs no team's pipeline. Running the step and refreshing a
+# product's MCP tool catalog are the Product Team's (pt:capability/mcp-catalog-generation,
+# pt:capability/delivery-pipeline-operation); no operation here does either, packages a generator
+# version, sets a permission or requires a team to take a step.
+
+id: "tech:tools/operations/mcp-catalog-refresh"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/mcp-catalog-refresh"
+contract: "tech:catalog/contract/mcp-catalog-refresh"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: API and tool catalog generators."
+
+operations:
+  - id: "tech:operation/mcp-catalog-refresh/publish-refresh-step"
+    purpose: "Offer a catalog refresh step made available by MCP tool generation to the Product Teams as pipeline tooling."
+    kind: command
+    when_to_use: >-
+      Use it when MCP tool generation has made a catalog refresh step available, including one that
+      runs a newly released or corrected generator version, so that Product Teams can take it into
+      their own pipelines.
+    when_not_to_use: >-
+      It packages no generator version and changes nothing in the step it offers. It installs the step
+      in no team's pipeline, runs it for no team and requires no team to take it.
+    inputs:
+      - fact: "A catalog refresh step"
+        from: "tech:subdomain/mcp-tool-generation"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "An offered catalog refresh step"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 5]
+    errors:
+      - "tech.not-ready.catalog-refresh-step-not-published"
+      - "tech.not-found.catalog-refresh-step-not-found"
+      - "tech.undecided.catalog-refresh-packaging-line-not-drawn"
+      - "tech.undecided.catalog-refresh-stale-input-handling-not-defined"
+      - "tech.undecided.catalog-refresh-api-version-not-defined"
+      - "tech.declined.outside-mcp-catalog-refresh"
+    permission: "tech:permission/mcp-catalog-refresh/publish-refresh-step"
+    callers:
+      roles:
+        - "tech:role/pipeline-tooling-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 2, 5 and 6: the line with Tool-catalog refresh in pipelines, the onward row to the teams (Proposed), missing or stale inputs, and the API version refreshed against."
+
+  - id: "tech:operation/mcp-catalog-refresh/list-refresh-steps"
+    purpose: "List the catalog refresh steps offered as pipeline tooling and the released generator version each runs, or that none is offered yet."
+    kind: query
+    when_to_use: >-
+      Use it when a Product Team, or the Technical Team, wants to know which catalog refresh steps are
+      offered and which generator version each runs, for example after a notice that a shared generator
+      has changed.
+    when_not_to_use: >-
+      It changes nothing and shows no team's catalog, files or which teams run a step. It does not say
+      whether a version is faulty; that notice comes from AI & Agent Engineering.
+    inputs:
+      - fact: "An offered catalog refresh step"
+        from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "An offered catalog refresh step"
+        to: "pt:role/delivery-engineer"
+        personal_data: false
+      - fact: "That no step is offered yet"
+        to: "pt:role/delivery-engineer"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "tech.not-ready.catalog-refresh-step-not-published"
+      - "tech.not-found.catalog-refresh-step-not-found"
+    permission: "tech:permission/mcp-catalog-refresh/list-refresh-steps"
+    callers:
+      roles:
+        - "tech:role/pipeline-tooling-engineer"
+        - "tech:role/mcp-generator-maintainer"
+        - "tech:role/api-contract-steward"
+        - "pt:role/delivery-engineer"
+        - "pt:role/contract-and-tool-curator"
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/mcp-catalog-refresh/withdraw-refresh-step"
+    purpose: "Withdraw from the offer a catalog refresh step that runs a generator version found faulty or withdrawn."
+    kind: command
+    when_to_use: >-
+      Use it only once a rule says what happens to an offered step whose generator version has been
+      found faulty or withdrawn; until then it stops and raises the open question.
+    when_not_to_use: >-
+      It removes nothing from a team's pipeline and warns no team; warning adopting teams is AI & Agent
+      Engineering's. It changes no generator version.
+    inputs:
+      - fact: "An offered catalog refresh step"
+        from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+        personal_data: false
+        required: always
+      - fact: "That the generator version the step runs has been found faulty or withdrawn"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "No context-map row carries a fault or withdrawal notice from MCP tool generation or Automation & agent tooling to this subdomain (contract open question 4)."
+    outputs:
+      - fact: "That no step is offered yet"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 5]
+    errors:
+      - "tech.not-found.catalog-refresh-step-not-found"
+      - "tech.undecided.catalog-refresh-step-withdrawal-not-defined"
+      - "tech.declined.outside-mcp-catalog-refresh"
+    permission: "tech:permission/mcp-catalog-refresh/withdraw-refresh-step"
+    callers:
+      roles:
+        - "tech:role/pipeline-tooling-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 4: whether a step running a faulty or withdrawn version is withdrawn, kept with a warning or superseded is not recorded."
+
+events:
+  - id: "tech:event/mcp-catalog-refresh/catalog-refresh-step-offered"
+    direction: emits
+    fact: "That a catalog refresh step is offered as pipeline tooling, with the released generator version it runs"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks"
+    counterpart: "pt:subdomain/devops"
+    operation: "tech:operation/mcp-catalog-refresh/publish-refresh-step"
+
+open_questions:
+  - "No operation runs the step: running it and refreshing the catalog are the team's, in its own pipeline."
+  - "The event uses the row 'pipeline tooling, CI checks', a Proposed route; that contract's Exposed table does not yet list the step (contract open question 2)."
+  - "The withdraw operation is wholly open until a rule on faulty or withdrawn generator versions exists (contract open question 4)."
+  - "Other journeys use this capability (two Technical journeys on adopting and setting up the refresh, and generator fault correction); only their shared needs are designed here."

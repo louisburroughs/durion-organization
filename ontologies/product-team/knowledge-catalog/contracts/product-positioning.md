@@ -1,0 +1,112 @@
+---
+id: pt:catalog/contract/product-positioning
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/product-positioning
+graph_nodes: [pt:capability/product-positioning]
+sources:
+  - pt:catalog/capability/product-positioning
+  - pt:catalog/specification/product-positioning
+  - pt:catalog/invariant/consensus-not-voting
+  - pt:catalog/contract/catalog-stewardship-change-control-to-marketing-accurate-positioning
+  - bss:catalog/policy/marketing-and-analytics-methods-and-training-only
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Product positioning: capability contract
+
+Promises the team, and whoever writes its materials and runs its campaigns, that a positioning they rely on has been agreed by the team by consensus, describes the product only in the published language of the approved catalog, and is the team's own work. It sits in **Marketing** (Product Team, Go-to-Market). Written for `bss:journey/marketing-method-lifecycle`, stage 6, and to hold for `pt:journey/product-positioning`, `pt:journey/product-launch` and `pt:journey/catalog-change-to-market-material`. The grouping of inputs and outputs, and the term "draft positioning", are *Proposed*. It states no law.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The published language | The approved catalog, as the product's language | Catalog stewardship & change control (`pt:catalog/contract/catalog-stewardship-change-control-to-marketing-accurate-positioning`) | no | always, for any description of what the product does |
+| The market study | The market, its size and competing or substitute products | Marketing (`pt:capability/market-and-competitor-analysis`, same subdomain) | no | Open: when there is one; whether it is a condition is not recorded (open question 4) |
+| Customer and segment findings | Findings about customers and segments behind the positioning | Business analyst (candidate role; graph edge); Business analytics (row "insights") | no | when available |
+| Marketing methods | A shared method for positioning, and training | Marketing methods & training, Business Support Team (row "marketing methods, training") | no | when the team uses one; not a condition (`bss:catalog/policy/marketing-and-analytics-methods-and-training-only`) |
+| Corporate brand usage rules | The rules for using the corporate brand | Brand & corporate communications, Management Team (graph edge). Open: no context-map row carries them (open question 1) | no | Open |
+| The team's consensus decision on the draft | That the team agreed the draft, or did not | Consensus decisions & escalation (`pt:capability/consensus-decision-making`) | no | before the positioning stands |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The draft positioning | Who the product is for and how it is described, marked as a draft the team has not agreed | The team, through Consensus decisions & escalation | no |
+| The team's positioning | The positioning the team agreed | Marketing (`pt:capability/marketing-materials-production`, `pt:capability/campaign-management`); Sales & customer contracts (Go-to-Market shared kernel) | no |
+
+Nothing leaves the Product Team from this capability itself; material that carries the positioning leaves through Marketing materials production and Campaign management.
+
+## Preconditions
+
+1. Before a draft is put to the team: a draft positioning stating who the product is for and how it is described has been recorded (scenario "The positioning becomes the team's only by consensus", Given).
+2. Before the positioning stands as the team's: the team has reached consensus on the draft (same scenario, When; `pt:catalog/invariant/consensus-not-voting`).
+
+## Guarantees
+
+1. The team's positioning states who the product is for and how it is described ("The positioning becomes the team's only by consensus"; graph description).
+2. A positioning stands only once the team has reached consensus; without consensus the draft stays a draft, no vote or tie-breaker settles it, and any earlier agreed positioning stays as it was ("Without consensus there is no new positioning"; `pt:catalog/invariant/consensus-not-voting`).
+3. Options drafted by AI enter the draft only as the Product marketer chooses them, and none is the team's positioning unagreed ("Options drafted by AI are not the positioning"; graph, mode reason, candidate).
+4. What the positioning says the product does comes only from the approved catalog; evidence, proposals and drafts are not described as the product's behaviour ("The positioning describes the product only in the published language"; cross-domain contract).
+5. The positioning is the team's own: Business Support provides methods and training and does not position the product ("The team positions its own product with Business Support's methods"; Business Support policy).
+
+It promises nothing about what a positioning must contain beyond guarantee 1, how the corporate brand's rules apply, or whether the positioning passes a disclosure gate (open questions 1 to 3).
+
+## Error behaviour
+
+Codes marked *new* are proposed in the notes for the team's `contracts/errors.md`; the others exist.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| The draft is to be put to the team and none has been recorded | `pt.not-ready.positioning-not-drafted` (*new*) | Nothing is put to the team | Draft the positioning (precondition 1) |
+| The positioning is to be relied on and the team has not agreed it | `pt.not-ready.positioning-not-agreed` (*new*) | Nothing is given as the team's positioning (guarantee 2) | Take the draft to the team's consensus decision |
+| The team did not reach consensus on the draft | `pt.declined.consensus-not-reached` | The draft stays a draft; the earlier positioning stands (guarantee 2) | Keep working on it, ask Business Support for coaching and advice, or escalate as the consensus contract sets out |
+| A vote or tie-breaker is proposed to settle the positioning | `pt.declined.vote-or-tie-breaker` | Nothing is agreed (guarantee 2) | Return to seeking consensus |
+| A positioning is looked for and none, agreed or draft, is recorded | `pt.not-found.positioning-not-found` (*new*) | Nothing is returned | Draft the positioning |
+| A term or rule the positioning would use is not in the published language | `pt.not-found.published-language-entry-not-found` | The product is not described with it (guarantee 4) | Check whether the entry is approved; describe nothing on unapproved material |
+| The positioning would rest on an entry not yet approved | `pt.not-ready.entry-not-approved-for-publishing` | The entry is treated as evidence or a proposal (guarantee 4) | Wait for approval, or position without it |
+| Business Support is asked to position the product | `bss.declined.marketing-and-analysis-stay-with-team` | The team still holds the methods (guarantee 5) | Position the product itself; may ask for training or help applying a method |
+| It must be known how far the corporate brand's usage rules bind the positioning or the product brand | `pt.undecided.corporate-brand-rules-for-product-marketing` (*new*) | No corporate brand rule is applied or set aside on a guess | Stop and raise the open question (open question 1) |
+| It must be known whether the positioning passes Governance's disclosure gate before it leaves the company | `pt.undecided.product-marketing-disclosure-gate` (*new*) | Nothing is sent to the gate, or released as having passed it, on a guess | Stop and raise the open question (open question 2) |
+
+## Rules enforced
+
+- `pt:catalog/invariant/consensus-not-voting`: precondition 2, guarantee 2 and the consensus and vote rows.
+- `bss:catalog/policy/marketing-and-analytics-methods-and-training-only`: guarantee 5 and the Business Support row.
+- Guarantee 4 rests on `pt:catalog/contract/catalog-stewardship-change-control-to-marketing-accurate-positioning` (published language) and the Product Team context map, "Product Ontology → Go-to-Market and Customer Experience | Published language".
+- Guarantee 3 rests on the graph's mode and mode reason (candidate), not on a catalog rule.
+
+## Related capabilities
+
+Edges within `bss:journey/marketing-method-lifecycle` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `bss:capability/marketing-method-library` | precedes | `pt:capability/product-positioning` | Stage 5 (publication) before stage 6 (use). Not `requires`: the team needs no method to position its product (Business Support policy; context map, open host service) |
+| `pt:capability/market-and-competitor-analysis` | precedes | `pt:capability/product-positioning` | Same stage here (6); in `pt:journey/product-positioning` the study is stage 1 and the drafting stage 3, and the study's contract names positioning among its outputs. Not `requires`: no source makes a study a condition (open question 4) |
+| `pt:capability/product-positioning` | parallel_with | `pt:capability/marketing-materials-production` | Same stage (6); no source in this journey orders them |
+| `pt:capability/product-positioning` | parallel_with | `pt:capability/campaign-management` | Same stage (6); no source in this journey orders them |
+
+## Links
+
+- Capability entry: [`../capabilities/product-positioning.md`](../capabilities/product-positioning.md)
+- Specification: [`../specifications/product-positioning.feature`](../specifications/product-positioning.feature)
+- Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md); [`marketing-and-analytics-methods-and-training-only`](../../../business-support/knowledge-catalog/policies/marketing-and-analytics-methods-and-training-only.md)
+- Decisions: none recorded for this capability. Product Team domain map, authority table; Management Team domain map, Decisions from review (corporate brand; product brands stay with Product Teams).
+- Cross-domain contracts it relies on: [`catalog-stewardship-change-control-to-marketing-accurate-positioning.md`](catalog-stewardship-change-control-to-marketing-accurate-positioning.md) (receiving side). The row "Marketing | marketing methods, training" is owned on Business Support's side; no cross-domain contract for it exists yet.
+
+## Open questions
+
+1. How far the corporate brand's usage rules bind a product's positioning and product brand; no context-map row links Brand & corporate communications and Marketing. Needs agreement from `mgmt-strategy-governance`.
+2. Whether the positioning, carried in material that leaves the company, passes Governance's disclosure gate. Needs agreement from `mgmt-strategy-governance`.
+3. What a positioning must state beyond who the product is for and how it is described, and whether it must follow a published method.
+4. Whether a market study is a condition of drafting.
+5. What happens to material in circulation when the positioning changes.
+6. Which advertising rules govern claims about competitors (US federal and state first, then Canada); the RAG holds no source.

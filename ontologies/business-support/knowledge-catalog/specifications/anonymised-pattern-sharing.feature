@@ -1,0 +1,36 @@
+# id: bss:catalog/specification/anonymised-pattern-sharing
+# status: draft
+# steward: TBD
+# capability: bss:capability/anonymised-pattern-sharing
+# Roles named here are candidate roles from the graph; none is agreed.
+# Written for mgmt:journey/engagement-and-retention-review, stage 3. No scenario hands a pattern
+# to the Management Team's Talent retention (no context-map row carries it), states the test
+# for adequate anonymisation, or says whether a privacy check is required before sharing:
+# all are open questions in the capability entry.
+Feature: Anonymised pattern sharing
+  Recurring themes from coaching are distilled into anonymised patterns
+  that can cross the confidentiality wall without naming people.
+
+  Scenario: A recurring theme becomes an anonymised pattern shared between the two kinds of coaching
+    Given a theme recurs across coaching and conflict coaching engagements
+    When the Self-management coach distils it into an anonymised pattern
+    Then the pattern names no person and holds nothing that was said
+    And the pattern may be shared with the Conflict coach, and patterns from conflict coaching may come back the same way
+    And engagement and case notes stay in the subdomain that holds them
+
+  Scenario: A pattern that could point to a person is not shared
+    Given the Self-management coach has distilled a pattern
+    When the coach judges that the pattern could identify a person or an engagement
+    Then the pattern is not shared
+
+  Scenario: AI helps word only what the coach has already stripped
+    Given the Self-management coach has stripped a recurring theme of what was said and of anything naming people
+    When AI helps word the pattern
+    Then AI works only from what the coach has already stripped
+    And the judgement of re-identification risk stays with the coach
+
+  Scenario: A review of engagement and retention learns nothing that was said in coaching
+    Given the Management Team is reviewing engagement and retention
+    When somebody outside coaching asks what was said in coaching, or about a person or an engagement
+    Then nothing that was said is passed on
+    And only anonymised patterns, agreed outcomes and, on escalation, the list of steps already taken cross the confidentiality wall

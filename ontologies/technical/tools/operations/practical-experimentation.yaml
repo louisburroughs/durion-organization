@@ -1,0 +1,197 @@
+# Tool design for the capability "Practical experimentation". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/practical-experimentation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/agent-framework-recommendation, stage 3, and the capability contract only.
+# Kept visible: no operation here runs anything in production, records a recommendation, buys or
+# licenses anything, or offers an item to another team. A person states what an experiment proves
+# and confirms its findings; an AI agent works only in a session a person is driving.
+
+id: "tech:tools/operations/practical-experimentation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/practical-experimentation"
+contract: "tech:catalog/contract/practical-experimentation"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Technical Team lab register Durion builds."
+
+operations:
+  - id: "tech:operation/practical-experimentation/propose-experiment"
+    purpose: "Set up an experiment: the item it investigates, what it is to prove and the sandbox it runs in."
+    kind: command
+    when_to_use: >-
+      Use it when an item has been named for investigation, such as a candidate agent framework after
+      its vendor and licence assessment, and a tools-development sandbox is ready. The Technology
+      researcher states what the experiment is to prove; an AI agent may help build it.
+    when_not_to_use: >-
+      Do not use it to run anything in production or in a Product Team's sandbox, or to accept a
+      trial licence on Durion's behalf. It decides nothing about buying or recommending.
+    inputs:
+      - fact: "The item to investigate"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: always
+      - fact: "What the experiment is to prove"
+        from: "tech:role/technology-researcher"
+        personal_data: false
+        required: always
+      - fact: "The ready sandbox"
+        from: "tech:subdomain/tools-development-sandboxes"
+        personal_data: false
+        required: always
+      - fact: "The vendor and licence assessment"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: open
+        note: "Open: whether the trial waits for it; no context-map row (contract open question 1)."
+      - fact: "Data to work on"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: which data may enter a sandbox (contract open question 2)."
+    outputs:
+      - fact: "The experiment findings"
+        to: "tech:role/technology-researcher"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2]
+    errors:
+      - "tech.not-ready.experiment-sandbox-not-ready"
+      - "tech.not-ready.experiment-purpose-not-stated"
+      - "tech.undecided.sandbox-data-rules-not-stated"
+      - "tech.undecided.trial-licence-terms-not-defined"
+      - "tech.declined.outside-practical-experimentation"
+    permission: "tech:permission/practical-experimentation/propose-experiment"
+    callers:
+      roles:
+        - "tech:role/technology-researcher"
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Trial licences, data in the sandbox and whether the trial waits for the licence check are open (contract open questions 1 and 2)."
+
+  - id: "tech:operation/practical-experimentation/record-experiment-findings"
+    purpose: "Record what an experiment tried and learned, and whether the item is put forward or set aside."
+    kind: command
+    when_to_use: >-
+      Use it once the experiment has run and the Technology researcher has confirmed what it found.
+      Promising results are put forward for generalization and validation; otherwise the item is set
+      aside with the reason.
+    when_not_to_use: >-
+      Do not use it for findings no person has confirmed. It records no recommendation, buys nothing
+      and offers nothing to another team; findings for the build-or-buy judgement have no agreed route.
+    inputs:
+      - fact: "The trial of an agent framework"
+        from: "tech:role/agent-tooling-engineer"
+        personal_data: false
+        required: conditional
+        note: "When the item is an agent framework or automation tool. Open: division with Agent framework evaluation (contract open question 3)."
+    outputs:
+      - fact: "The experiment findings"
+        to: "tech:role/technology-researcher"
+        personal_data: false
+      - fact: "Promising results"
+        to: "tech:subdomain/generalization-validation"
+        personal_data: false
+      - fact: "The reason for setting the item aside"
+        to: "tech:role/technology-researcher"
+        personal_data: false
+      - fact: "The findings for the build-or-buy judgement"
+        to: "open"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [2, 3, 4]
+    errors:
+      - "tech.not-ready.experiment-findings-not-confirmed"
+      - "tech.not-found.experiment-not-found"
+      - "tech.undecided.experiment-findings-handover-not-agreed"
+      - "tech.declined.outside-practical-experimentation"
+    permission: "tech:permission/practical-experimentation/record-experiment-findings"
+    callers:
+      roles:
+        - "tech:role/technology-researcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The route of findings to Component sourcing and the division with Agent framework evaluation are open (contract open question 3)."
+
+  - id: "tech:operation/practical-experimentation/read-experiment-findings"
+    purpose: "Read the confirmed findings of one experiment."
+    kind: query
+    when_to_use: >-
+      Use it to see what an experiment tried and learned, for generalization or before the
+      build-or-buy judgement.
+    when_not_to_use: >-
+      It changes nothing. Findings are not a recommendation and not a build-or-buy outcome.
+    inputs:
+      - fact: "The experiment findings"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The experiment findings"
+        to: "tech:role/technology-researcher"
+        personal_data: false
+    preconditions: [5]
+    guarantees: [4]
+    errors:
+      - "tech.not-found.experiment-not-found"
+      - "tech.not-ready.experiment-findings-not-confirmed"
+    permission: "tech:permission/practical-experimentation/read-experiment-findings"
+    callers:
+      roles:
+        - "tech:role/technology-researcher"
+        - "tech:role/agent-tooling-engineer"
+        - "tech:role/mentor"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/practical-experimentation/list-experiments"
+    purpose: "List the experiments set up or run, with whether each has confirmed findings and its outcome."
+    kind: query
+    when_to_use: >-
+      Use it to see which experiments are under way, which have findings and which items were put
+      forward or set aside.
+    when_not_to_use: >-
+      It changes nothing and ranks nothing; choosing what to investigate sits in Research agenda setting.
+    inputs:
+      - fact: "The experiment findings"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The experiment findings"
+        to: "tech:role/technology-researcher"
+        personal_data: false
+    preconditions: []
+    guarantees: [4]
+    errors: []
+    permission: "tech:permission/practical-experimentation/list-experiments"
+    callers:
+      roles:
+        - "tech:role/technology-researcher"
+        - "tech:role/sandbox-steward"
+        - "tech:role/mentor"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No operation sends findings to Build-or-buy evaluation or to Automation & agent tooling: no context-map row (contract open question 3)."
+  - "No operation replies to an origin team: no capability covers it (entry, open question 6)."
+  - "The secondary mode (AI-led and human-approved) has no operation of its own: which part of an experiment it covers is not recorded (entry, open question 8)."
+  - "No operation disposes of experiment records: where they are kept and for how long is not stated (entry, open question 3)."
+  - "Other journeys use this capability; those uses are outside this design."

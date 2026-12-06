@@ -1,0 +1,109 @@
+---
+id: mgmt:catalog/contract/brand-usage-rules
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/brand-usage-rules
+graph_nodes: [mgmt:capability/brand-usage-rules]
+sources:
+  - mgmt:catalog/capability/brand-usage-rules
+  - mgmt:catalog/specification/brand-usage-rules
+  - mgmt:catalog/policy/outside-communications-in-the-corporations-name
+  - bss:catalog/policy/marketing-and-analytics-methods-and-training-only
+  - mgmt:catalog/capability/corporate-brand-stewardship
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+---
+
+# Brand usage rules: capability contract
+
+Promises the corporation, and every team that uses the corporate brand, that a use of the corporate brand is checked against the usage rules now current and that the finding is recorded; that the usage rules change only once approved; that no corporate rule is applied to a product brand; and that Business Support sets and holds none of the rules. It states no law and says nothing about what the rules contain, which is not recorded. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The current usage rules | The rules for using the corporate brand now current | Brand & corporate communications | no | always |
+| The use to be checked | A drafted marketing method or template, or other material, that uses the corporate brand | Marketing methods & training (Business Support), in this journey; Open: no context-map row carries it in (entry, open question 3) | no | for a check |
+| The current corporate brand | The logos, design system and style guide the rules apply to | Brand & corporate communications (Corporate brand stewardship) | no | when a change to the rules follows a brand change |
+| The change to the rules | A drafted change to the usage rules, with its reason (for example a brand change) | Brand & corporate communications | no | for a change |
+| The approval of the change, or the decision not to make it | A decision on the drafted change. Open: a role holder or the Management Team by consensus (entry, open question 4) | Open | no | before a change takes effect |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The brand use finding | Whether the checked use conforms to the current usage rules, and where it does not | Brand & corporate communications; the Marketing methods steward in this journey (Open: no row carries it back; entry, open question 3) | no |
+| The drafted change to the rules | A change to the usage rules, prepared with AI help; never current until approved | The approver (Open) | no |
+| The current usage rules | The usage rules last approved | Brand & corporate communications; the teams that use the corporate brand (Open: no row carries them out; entry, open question 3) | no |
+
+## Preconditions
+
+1. For a check: usage rules are current ("A use of the corporate brand is checked against the current usage rules"; entry, open question 5: their content is not recorded).
+2. For a check: the use is of the corporate brand, not of a product brand only ("The usage rules are not applied to a product brand"; policy, point 2).
+3. For a change to take effect: the change has been approved ("A change to the usage rules that has not been approved does not become a rule"; graph mode reason, candidate).
+
+## Guarantees
+
+1. A check applies the usage rules current at the time of the check, and the brand use finding is recorded in Brand & corporate communications (first scenario).
+2. A finding is recorded without case-by-case review before it is recorded, and the Brand and communications steward can review it afterwards (first scenario; graph mode reason, candidate). What the finding leads to is open (entry, open question 2).
+3. No corporate brand usage rule is applied to a product brand, which stays with its Product Team (second scenario; policy, point 2).
+4. The usage rules change only once a change is approved; an approved change becomes current and later checks apply it (third and fourth scenarios; graph mode reason, candidate).
+5. AI drafts a change to the rules; it approves none (fourth scenario; graph mode reason, candidate).
+6. Business Support sets and holds none of the usage rules; aligning one of its methods does not move them (fifth scenario; Business Support policy).
+
+## Error behaviour
+
+Codes are defined in the Management Team's [`errors.md`](errors.md) and Business Support's [`errors.md`](../../../business-support/knowledge-catalog/contracts/errors.md). `bss.undecided.corporate-brand-in-marketing-methods` is Business Support's; the others are new with this contract.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A check or a read is asked for and no usage rules are current | `mgmt.not-found.brand-usage-rules-not-found` | Nothing is checked; no finding is recorded (precondition 1) | Raises open question 5; waits for the rules |
+| A product brand's use is brought to be checked | `mgmt.not-permitted.usage-rules-applied-to-product-brand` | No corporate rule is applied (guarantee 3) | The Product Team keeps its product brand |
+| Material names both the corporation and a product and which brand governs is needed | `mgmt.undecided.corporate-and-product-brand-boundary` | Nothing is checked on an assumed boundary | Stops and raises the open question (entry, open question 6) |
+| A finding of non-conformity is to be acted on and no rule says whether it is advice or a condition | `mgmt.undecided.brand-use-finding-consequence` | The finding stands as recorded; nothing is held back on it | Stops and raises the open question (entry, open question 2) |
+| A shared method or template is to carry the usage rules | `bss.undecided.corporate-brand-in-marketing-methods` | The method states no corporate brand rule | Stops and raises the open question (entry, open question 1) |
+| A change to the rules is asked to take effect and has not been approved | `mgmt.not-ready.brand-usage-rules-change-not-approved` | The current usage rules stay as they were (guarantee 4) | Takes the change to approval |
+| A change to the rules is to be approved and no rule says whether a role holder or the Management Team by consensus decides | `mgmt.undecided.brand-usage-rules-change-approver` | No change takes effect on an assumed approval | Stops and raises the open question (entry, open question 4) |
+| A change to the rules is decided against | `mgmt.declined.brand-usage-rules-change-declined` | The change is not made; the reasons are recorded | Revises the change and proposes it again, or drops it |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/outside-communications-in-the-corporations-name`: precondition 2 and guarantee 3.
+- `bss:catalog/policy/marketing-and-analytics-methods-and-training-only`: guarantee 6.
+- Preconditions 1 and 3 and guarantees 1, 2, 4 and 5 rest on the graph's description and mode reason (candidate), not on a catalog rule.
+- No external constraint is enforced: no trademark law is in the RAG.
+
+## Related capabilities
+
+Edges inside `bss:journey/marketing-method-lifecycle`.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Marketing template provision (`bss:capability/marketing-template-provision`) | precedes | Brand usage rules | A template drafted at stage 2 is aligned at stage 4. Not `requires`: how far a template carries the rules is undecided (entry, open question 1) |
+| Brand usage rules | precedes | Marketing method library (`bss:capability/marketing-method-library`) | Alignment at stage 4, publication in the shared library at stage 5. Order only: whether a finding is a condition of publication is open (entry, open question 2) |
+
+No edge to Marketing compliance guidance, Legal constraint explanation or Privacy requirements publication (stage 3): they build in other constraints and no source links them to the usage rules. No edge to Corporate brand stewardship: it is not in this journey (in `mgmt:journey/corporate-brand-change` it comes at stages 1 and 2, before this capability at stage 3).
+
+## Links
+
+- Capability entry: [`../capabilities/brand-usage-rules.md`](../capabilities/brand-usage-rules.md)
+- Specification: [`../specifications/brand-usage-rules.feature`](../specifications/brand-usage-rules.feature)
+- Rules: [`../policies/outside-communications-in-the-corporations-name.md`](../policies/outside-communications-in-the-corporations-name.md), [`../../../business-support/knowledge-catalog/policies/marketing-and-analytics-methods-and-training-only.md`](../../../business-support/knowledge-catalog/policies/marketing-and-analytics-methods-and-training-only.md)
+- Decisions: Management domain map, Decisions from review, "Who owns the corporate brand and corporate communications?".
+- Cross-domain contracts: none. No context-map row carries the usage rules out, a use in, or a finding back, so none is written on this side.
+
+## Open questions
+
+1. How far shared methods and templates carry the usage rules (entry, open question 1).
+2. What a finding of non-conformity leads to (entry, open question 2).
+3. No context-map row for the usage rules, the use to be checked or the finding (entry, open question 3).
+4. Who approves a change to the rules (entry, open question 4).
+5. What the rules say (entry, open question 5).
+6. The corporate and product brand on one piece of material (entry, open question 6).
+7. The decision not to make a change has no scenario: who decides is open.

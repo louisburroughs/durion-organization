@@ -1,0 +1,111 @@
+---
+id: tech:catalog/contract/technology-transfer-experiments
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/technology-transfer-experiments
+graph_nodes: [tech:capability/technology-transfer-experiments]
+sources:
+  - tech:catalog/capability/technology-transfer-experiments
+  - tech:catalog/specification/technology-transfer-experiments
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - tech:catalog/policy/one-register-of-recommendations-and-adoptions
+  - mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management
+  - tech:catalog/contract/cross-team-migration-method
+  - tech:catalog/contract/migration-method-development
+  - tech:catalog/contract/sandbox-provisioning
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+---
+
+# Technology transfer experiments: capability contract
+
+Promises the Technical Team, and through Cross-team migration method the teams that must make a declared change, that a method is tried only in a tools-development sandbox and that a trial counts as judged only once the Portability method steward has judged it; and promises every team that a trial does no work in any product and supplies, recommends and requires nothing. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The method to try | A drafted or decided migration method, or the method being developed for a declared mandatory change | Same subdomain: Migration method development or Cross-team migration method (`tech:journey/migration-method-development`, stages 2 and 3; `tech:journey/mandatory-change-method-supply`, stage 3) | no | always |
+| The experiment design | How the trial is to be run | Technology researcher (`tech:role/technology-researcher`), contributing role in the graph; Technology research & experiments (row "transfer experiments") | no | always |
+| A tools-development sandbox ready for the trial | That an isolated, non-production sandbox is set up for this trial | Tools-development sandboxes, Sandbox steward (`tech:role/sandbox-steward`; `tech:catalog/contract/sandbox-provisioning`) | no | always |
+| What is transferred | The application or sample moved in the trial | Open (entry, open question 3) | Open: whether a product's data may be used is not decided | Open |
+| The declared mandatory change and its fixed date | That a change is mandatory, what it is and by when | Shared services management, Management Team. Open: no context-map row carries it to the Technical Team (entry, open question 4) | no | when the trial is for a mandatory change |
+| The replacement vendor or component | Which vendor or component the change moves to | Component sourcing (build or buy) (`tech:capability/shared-vendor-selection`). Open: no context-map row (entry, open question 4) | no | when the change replaces a vendor or component |
+| The steward's judgement | The Portability method steward's judgement of a trial result | Portability method steward (`tech:role/portability-method-steward`) | no | for a trial to be recorded as judged |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| A trial result, awaiting judgement | What a trial transfer showed, as carried out with AI in the sandbox | Portability method steward | no |
+| The judged trial | The trial result with the steward's judgement, held with the method it tried | Same subdomain: Migration method development, Cross-team migration method and, later, Portability pattern capture | no |
+
+## Preconditions
+
+1. A method to try is stated: drafted in Migration method development or being developed in Cross-team migration method (entry, Starts when; journey stages above).
+2. A tools-development sandbox is ready for the trial ("No trial starts without a tools-development sandbox"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1; Sandbox provisioning in `tech:journey/migration-method-development`, stage 3).
+3. For a trial to be recorded as judged: a person holding the Portability method steward role has judged its result ("A trial result is not a judgement until the Portability method steward has judged it"; graph mode reason).
+4. For a judged trial to be read: it has been recorded (guarantee 3).
+
+## Guarantees
+
+1. A trial transfer runs only in a tools-development sandbox, never in production, in a product's environment or in a Product Team's sandbox ("A method for a declared mandatory change is tried in a tools-development sandbox"; "No trial starts without a tools-development sandbox"; policy, points 1 and 2).
+2. No trial is recorded as judged, and no method is shown as tried, until the Portability method steward has judged the trial result; a trial result an AI agent produced is not a judgement ("A trial result is not a judgement until the Portability method steward has judged it"). Rests on the graph's candidate mode.
+3. A judged trial is held with the method it tried, so that the method can be shown as tried ("A judged trial is recorded with the method it tried"; Technical glossary, *Migration method*, "whether transfer experiments have tried it").
+4. A trial does no work of a change in any product, runs nothing in production, supplies no method to Shared services management, recommends nothing and requires nothing of any team ("A trial does no work of the change in any product"; Technical domain map, purpose and Decisions from review; Management policy, points 1 to 3; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`).
+
+Not promised, because nothing recorded supports it: that a judged trial shows the ontology preserved (entry, open question 1); that a method for a mandatory change is tried before it is supplied (entry, open question 2); what a trial transfers or with what data (entry, open question 3).
+
+## Error behaviour
+
+Codes marked (existing) are in a team's `contracts/errors.md`; the others are new and are reported in the run notes.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A trial is asked for and no method to try is stated | `tech.not-ready.no-migration-method-to-try` | Nothing is tried | States the method (Migration method development or Cross-team migration method), then asks again |
+| A trial is to start and no tools-development sandbox is ready for it | `tech.not-ready.trial-sandbox-not-available` (existing) | Nothing is tried anywhere else (guarantee 1) | Asks the Sandbox steward for a sandbox and tries again |
+| A trial is asked for in production, in a product's environment or in a Product Team's own sandbox | `tech.declined.trial-outside-tools-development-sandbox` (existing) | Nothing is tried there (guarantee 1) | Asks for a tools-development sandbox |
+| A trial is to be recorded as judged, or a method shown as tried, and the Portability method steward has not judged the result | `tech.not-ready.trial-transfer-not-judged` | The result stays awaiting judgement; the method is not shown as tried (guarantee 2) | Puts the result to the Portability method steward |
+| The Portability method steward finds a trial result not a reliable account of the trial | `tech.declined.trial-transfer-result-not-accepted` | Nothing is recorded as judged (guarantee 2) | Runs the trial again, or sets the method aside |
+| A trial is asked about and none is recorded for the method meant | `tech.not-found.trial-transfer-not-found` | Nothing changes | Checks which method or trial is meant |
+| A trial is to be recorded or shown as preserving the ontology | `tech.undecided.ontology-preservation-measure-not-defined` (existing) | The judgement is recorded as a judgement of the trial; nothing is shown as preserving the ontology | Stops and raises the open question (entry, open question 1) |
+| A trial would use a product's application or data | `tech.undecided.sandbox-data-rules-not-stated` (existing) | No product data enters the sandbox for the trial | Stops and raises the open question (entry, open question 3) |
+| A trial is asked to make the change in a product, or the Technical Team to run or track the change | `tech.declined.running-or-tracking-a-mandatory-change` (existing) | Nothing is done in a product (guarantee 4) | Each team makes its own change; Shared services management tracks it |
+| A trial is asked to supply the method, recommend it or require it of a team | `tech.declined.outside-technology-transfer-experiments` | Nothing is supplied, recommended or required (guarantee 4) | Cross-team migration method supplies; the register records recommendations; only the standards path binds |
+| The declared change or the replacement vendor is to reach this subdomain by a link no context-map row carries | `tech.undecided.migration-method-route-not-agreed` (existing) | Nothing crosses on an assumed link | Stops and raises the open question (entry, open question 4) |
+
+## Rules enforced
+
+- `tech:catalog/policy/tools-development-sandboxes-are-non-production`: points 1 and 2 in precondition 2, guarantee 1 and the two sandbox errors.
+- `tech:catalog/policy/one-register-of-recommendations-and-adoptions`: guarantee 4 and `tech.declined.outside-technology-transfer-experiments`.
+- `mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management`: points 1 to 3 in guarantee 4 and `tech.declined.running-or-tracking-a-mandatory-change`.
+
+## Related capabilities
+
+Edges to other capabilities of `tech:journey/mandatory-change-method-supply` only. Report only; proposed.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `tech:capability/technology-transfer-experiments` | parallel_with | `tech:capability/cross-team-migration-method` | Both in stage 3, "Development and trial of the method". Not `requires` either way: whether a method for a mandatory change must be tried before it is supplied is open (entry, open question 2) |
+| `tech:capability/shared-vendor-selection` | precedes | `tech:capability/technology-transfer-experiments` | Journey order (stage 2, then stage 3). Not `requires`: no context-map row carries the selection here (entry, open question 4) |
+| `tech:capability/technology-transfer-experiments` | precedes | `tech:capability/portability-pattern-capture` | Journey order (stage 3, then stage 9); a judged trial is one of the transfer records patterns are drawn from. Not `requires`: transfer support records are another source |
+
+## Links
+
+- Capability entry: [`../capabilities/technology-transfer-experiments.md`](../capabilities/technology-transfer-experiments.md)
+- Specification: [`../specifications/technology-transfer-experiments.feature`](../specifications/technology-transfer-experiments.feature)
+- Rules: [`tools-development-sandboxes-are-non-production`](../policies/tools-development-sandboxes-are-non-production.md); [`one-register-of-recommendations-and-adoptions`](../policies/one-register-of-recommendations-and-adoptions.md); [`mandatory-cross-team-change-declared-in-shared-services-management`](../../../management/knowledge-catalog/policies/mandatory-cross-team-change-declared-in-shared-services-management.md)
+- Decisions: Technical domain map, scope decision "Production operations"; Decisions from review "Lab environments", "Does the Technical Team run a mandatory cross-team change ...?" and "Which Technical Team subdomain supplies the method and tooling ...?"
+- Cross-domain contracts it relies on: none. The link "transfer experiments" is inside Experimentation & Innovation.
+
+## Open questions
+
+1. What a trial is judged against (entry, open question 1): guarantee 2 holds, but no judged trial shows the ontology preserved.
+2. Whether a method for a mandatory change must be tried first (entry, open question 2).
+3. What is transferred and with what data (entry, open question 3): the fourth input is open.
+4. How the declared change and the replacement vendor reach this subdomain (entry, open question 4): the fifth and sixth inputs are open.
+5. Guarantee 2 rests on the graph's candidate mode; guarantees 1, 3 and 4 on draft catalog rules, the draft domain map and candidate journeys.

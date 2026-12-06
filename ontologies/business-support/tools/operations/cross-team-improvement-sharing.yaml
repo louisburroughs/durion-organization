@@ -1,0 +1,167 @@
+# Tool design for the capability "Cross-team improvement sharing" (Business Support Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/cross-team-improvement-sharing, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the mode is human-only, so no operation allows an AI agent, although the graph's
+# mode reason says AI "can only prepare and record" (contract open question 4). No operation adopts an
+# improvement brought back, or lets anyone outside the team direct what it adopts.
+
+id: "bss:tools/operations/cross-team-improvement-sharing"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/cross-team-improvement-sharing"
+contract: "bss:catalog/contract/cross-team-improvement-sharing"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: manual
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team work planning application."
+
+operations:
+  - id: "bss:operation/cross-team-improvement-sharing/list-improvements-to-show"
+    purpose: "List the process changes the team adopted and carried out, which it may offer to show at a walk."
+    kind: query
+    when_to_use: >-
+      Use it to see which of the team's own process changes are ready to show before a kaizen and gemba walk.
+    when_not_to_use: >-
+      It changes nothing and offers nothing to a walk. It lists no change the team has not adopted and carried out.
+    inputs:
+      - fact: "The changes the team adopted and whether each has been carried out"
+        from: "bss:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: "From Team process improvement."
+    outputs:
+      - fact: "The team's process changes that are carried out"
+        to: "bss:role/bss-work-coordinator"
+        personal_data: false
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "bss.not-found.own-process-change-not-found"
+    permission: "bss:permission/cross-team-improvement-sharing/list-improvements-to-show"
+    callers:
+      roles:
+        - "bss:role/bss-work-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "bss:operation/cross-team-improvement-sharing/propose-improvement-for-walk"
+    purpose: "Offer a carried-out process change of the team to show at an organized kaizen and gemba walk."
+    kind: command
+    when_to_use: >-
+      Use it when a walk is organized and the team has a process change it adopted and carried out to show.
+    when_not_to_use: >-
+      Never for a change that is only proposed or not yet carried out. It is not a route for an AI agent to show
+      for the team, and it decides nothing for another team.
+    inputs:
+      - fact: "The changes the team adopted and whether each has been carried out"
+        from: "bss:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That a kaizen and gemba walk is organized, and when"
+        from: "bss:subdomain/team-individual-coaching"
+        personal_data: false
+        required: always
+        note: "No context-map row (contract open question 1)."
+    outputs:
+      - fact: "A process change the team adopted and carried out, offered to show at a walk"
+        to: "bss:role/improvement-walk-host"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 3, 4]
+    errors:
+      - "bss.not-ready.own-improvement-not-carried-out"
+      - "bss.not-ready.no-kaizen-walk-organized"
+      - "bss.not-permitted.own-walk-participation-by-ai-agent"
+      - "bss.undecided.own-improvement-showing-consent"
+      - "bss.undecided.own-improvement-showable-content"
+      - "bss.undecided.own-walk-handover-route"
+    permission: "bss:permission/cross-team-improvement-sharing/propose-improvement-for-walk"
+    callers:
+      roles:
+        - "bss:role/bss-work-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Whether showing needs the team's consensus, what may be shown, and the route to Team & individual coaching are open (contract open questions 1 to 3)."
+
+  - id: "bss:operation/cross-team-improvement-sharing/record-improvement-brought-back"
+    purpose: "Record an improvement another team showed at a walk as brought back, and pass it to team process improvement."
+    kind: command
+    when_to_use: >-
+      Use it after a walk for each improvement of another team that the team's participants bring back as a
+      starting point for a proposal.
+    when_not_to_use: >-
+      It adopts nothing and changes no way of working; adoption is the team's own consensus. Never use it to
+      record a direction from another team, the walk host or anyone outside the team as adopted.
+    inputs:
+      - fact: "Process improvements another team showed at the walk"
+        from: "bss:subdomain/team-individual-coaching"
+        personal_data: false
+        required: always
+        note: "Shown by the other teams' work coordinators at a walk hosted there; no context-map row for Project management (contract open question 1)."
+    outputs:
+      - fact: "A process improvement another team showed at a walk, recorded as a starting point for a proposal"
+        to: "bss:subdomain/project-management"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [2, 3, 4]
+    errors:
+      - "bss.not-ready.no-kaizen-walk-organized"
+      - "bss.declined.own-process-change-not-adopted-by-team"
+      - "bss.not-permitted.own-improvement-adoption-directed-from-outside"
+      - "bss.not-permitted.own-walk-participation-by-ai-agent"
+      - "bss.undecided.own-walk-handover-route"
+    permission: "bss:permission/cross-team-improvement-sharing/record-improvement-brought-back"
+    callers:
+      roles:
+        - "bss:role/bss-work-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "The route from Team & individual coaching into Project management is open, and so is whether an AI agent may record (contract open questions 1 and 4)."
+
+  - id: "bss:operation/cross-team-improvement-sharing/list-improvements-brought-back"
+    purpose: "List the improvements of other teams the team brought back from walks, as starting points for proposals."
+    kind: query
+    when_to_use: >-
+      Use it in team process improvement to find an improvement brought back from a walk to start a proposal.
+    when_not_to_use: >-
+      It changes nothing; an improvement on this list is not adopted.
+    inputs:
+      - fact: "A process improvement another team showed at a walk, recorded as a starting point for a proposal"
+        from: "bss:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Improvements brought back from walks"
+        to: "bss:role/bss-work-coordinator"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "bss.not-found.own-improvement-brought-back-not-found"
+    permission: "bss:permission/cross-team-improvement-sharing/list-improvements-brought-back"
+    callers:
+      roles:
+        - "bss:role/bss-work-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row or cross-domain contract links Business Support's Project management with Team & individual coaching (contract open question 1)."
+  - "Mode human-only allows no AI agent here, while the graph's mode reason says AI may prepare and record (contract open question 4)."
+  - "No approval block: the mode is human-only and adoption of anything brought back is the team's consensus, made through Team process improvement and Consensus decision-making."

@@ -1,0 +1,117 @@
+---
+id: tech:catalog/capability/business-decision-traceability
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/business-decision-traceability]
+sources:
+  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, its description, mode, secondary mode, mode reason, roles and relation to tech:subdomain/architecture-decision-practice-adrs; tech:journey/architecture-decision-recording; none agreed)
+  - ontologies/technical/domain-models/domain-map.md (Architecture & Standards, Architecture decision practice (ADRs); Knowledge Engineering, Specification & contract methods; scope decision "Architecture & platform services"; Decisions from review "Who approves technical standards?")
+  - ontologies/technical/domain-models/context-map.md (design principles 1, 2 and 4; section 1, row "Architecture decision practice (ADRs) | Technical standards | decisions"; section 2, Architecture & Standards shared kernel "Pattern, decision, standard, component")
+  - ontologies/technical/domain-models/journey-map.md (Recording an architecture decision, stages 1 to 4 and their gaps)
+  - guidelines/product-ontology/03-knowledge-authority.md (Human semantic stewardship, Established; Decision records: ADRs Established, DDRs Proposed)
+  - guidelines/product-ontology/01-structure.md (decisions/ holds DDRs, "business decisions")
+  - guidelines/product-ontology/08-how-to-build.md (step 16, item 2)
+  - guidelines/product-ontology/README.md (rules 10 and 12)
+  - mgmt:rag/organizational-operating-model
+  - tech:catalog/capability/adr-method-and-templates
+  - tech:catalog/capability/adr-and-ddr-practice
+  - tech:catalog/capability/decision-input-to-standards
+  - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
+  - pt:catalog/capability/architecture-and-framework-selection
+  - pt:catalog/capability/model-decision-record
+  - pt:catalog/policy/rules-classified-by-kind
+---
+
+# Business decision traceability
+
+Linking each recorded architecture decision to the business decision it implements (graph description, meaning unchanged).
+
+## Where it sits
+
+Subdomain **Architecture decision practice (ADRs)**, in the Technical Team's **Architecture & Standards** domain: "How architecture decisions are recorded and linked to the business decisions they implement" (Technical domain map). The subdomain says where the responsibility sits; it does not act. Inside Architecture & Standards the subdomains share one model ("Pattern, decision, standard, component"; Technical context map, section 2), so the link it keeps can be read in Technical standards with no cross-domain contract.
+
+The graph relates the capability to no subdomain outside its own. Two other places hold the same responsibility in some form, and no context-map row joins them to this one:
+
+- **Specification & contract methods** (Knowledge Engineering), whose responsibility names "ADR and DDR practice" (Technical domain map). The graph's contributing role on this capability comes from there (below).
+- **Product engineering** (Product Team). Its *Architecture and framework selection* records each choice "with the business decision it implements" (`pt:catalog/capability/architecture-and-framework-selection`; contract guarantee 1), and the Product Team's policy on rule kinds keeps architecture decisions apart, "with links to the business decisions they implement" (`pt:catalog/policy/rules-classified-by-kind`, point 4). See Open questions 1 and Cross-team points.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Reference architect (`tech:role/reference-architect`).
+- **Contributing:** Specification practice coach (`tech:role/specification-practice-coach`): "Links from ADRs to the DDR records of the business decisions".
+- In `tech:journey/architecture-decision-recording`, stage 3, "Linking to the business decision implemented": the same two roles.
+
+## How it is done
+
+Candidate, from the graph: mode **AI-autonomous**, secondary mode **deterministic**; provider **in-house**. Reason given there: "Matching a decision record to its business decision is pattern work AI can do, with link checks in code and sampled review." An AI agent may make a link with no person present; a check in code tells whether each link resolves; the Reference architect reviews a sample of the links afterwards. How large the sample is, and what follows a link the review finds wrong, are not recorded (Open questions 5 and 6).
+
+A link is not a decision. Guide 3 (*Established*) says "AI must not make consequential decisions on its own"; making a link changes, approves or rejects neither the architecture decision nor the business decision (Exceptions).
+
+## Starts when
+
+- In `tech:journey/architecture-decision-recording`, stage 3: an architecture decision has been recorded (stage 2, "Recording of the decision by the team") and is to be linked to the business decision it implements. The journey's trigger is "A team makes an architecture decision for its product or tooling".
+
+Whose recorded decisions the capability links, the Technical Team's own or a Product Team's as well, is not recorded (Open questions 1).
+
+## Ends when
+
+*Proposed* boundary, drawn from the graph description and the journey, not from a decision: the architecture decision record carries a link that resolves to the recorded business decision it implements, or the check reports it as not linked. Passing recurring or significant decisions on to standards is the next stage and another capability (*Decision input to standards*, stage 4); defining how an ADR is recorded is *ADR method and templates* (stage 1).
+
+## Exceptions
+
+Settled by the guidelines, a domain map, a context map, the graph or a catalog rule:
+
+- **Every link runs from a recorded architecture decision.** The graph description says "each recorded architecture decision"; an architecture decision that is not in a decision record is not linked.
+- **A link resolves or is not kept.** The mode reason names "link checks in code"; a link to a business decision that cannot be found is not kept as a link, and the architecture decision is reported as not linked.
+- **Linking changes neither decision and binds no team.** The Technical Team owns practices and tooling, not execution: "Practices and tooling only. Product Teams carry out the work for their own products" (Technical domain map, scope decision "Architecture & platform services"); only standards approved in the Management Team's Standards subdomain bind (Decisions from review, "Who approves technical standards?"; context map, design principle 2). A team stays accountable for its own records ([policy](../policies/product-teams-stay-accountable-for-their-ontologies.md), points 1 and 2, written for Knowledge Engineering and applied here by analogy; Open questions 8).
+- **A DDR is not required for a link.** DDRs are "*Proposed*: favored, not yet mandated" (guide 3; rule 12). The capability never treats the absence of a DDR as a fault in the team's records.
+- **No person waits before a link is made.** Review is afterwards and by sample (graph mode and mode reason; candidate).
+
+Not settled; each is an open question:
+
+- Whose architecture decisions are linked (Open questions 1).
+- What counts as the record of a business decision (Open questions 2).
+- What happens to an architecture decision that implements no business decision, or whose business decision is not recorded (Open questions 3).
+
+## Rules it depends on
+
+- [Product Teams stay accountable for their own ontologies; Knowledge Engineering supplies methods and tooling](../policies/product-teams-stay-accountable-for-their-ontologies.md) (Technical Team, draft): by analogy only (Open questions 8).
+- [Rules classified by kind](../../../product-team/knowledge-catalog/policies/rules-classified-by-kind.md) (Product Team, draft), point 4: architecture decisions are kept in architecture decision records with links to the business decisions they implement. It governs a Product Team's own records, not this capability.
+- Product ontology guidelines, rule 10 (ADRs, *Established*) and rule 12 (DDRs, *Proposed*). No Technical Team catalog entry states either.
+- "Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, Decisions from review). Recorded; no catalog entry.
+- No law is stated here.
+
+## Used by
+
+- `tech:journey/architecture-decision-recording`, "Recording an architecture decision", stage 3, Linking to the business decision implemented. The specification and contract are written for this journey.
+
+## Specification
+
+[`../specifications/business-decision-traceability.feature`](../specifications/business-decision-traceability.feature)
+
+## Contract
+
+[`../contracts/business-decision-traceability.md`](../contracts/business-decision-traceability.md) (draft). No cross-domain contract: no context-map row carries a decision record, or a link, across a domain boundary from Architecture decision practice (ADRs).
+
+## Personal data
+
+None is needed. A link names two records. A decision record may name the people who decided; the link does not need to carry them. Where a record does, that is personal data held where the record sits (Architecture decision practice (ADRs), or the team that recorded it), never in this repository.
+
+## Jurisdiction
+
+No legal point arises: linking is internal practice. Whether decision records and their links must be kept for a period is a records question for Business Support's Records management & retention, not stated here, for the US, Canada or elsewhere.
+
+## Open questions
+
+1. **Whose architecture decisions are linked.** The journey has a team record its own decision at stage 2 (Product engineer) and the Technical Team link it at stage 3. A Product Team's *Architecture and framework selection* already records each choice "with the business decision it implements" (`pt:catalog/contract/architecture-and-framework-selection`, guarantee 1), and no context-map row brings a Product Team's decision records into the Technical Team (`tech.undecided.product-team-decision-records-route`; also `tech:catalog/capability/decision-input-to-standards` and `tech:catalog/capability/technical-risk-reporting`, open question 2 each). Until decided, only the Technical Team's own records, held in Architecture decision practice (ADRs), are linked. For the steward: it decides who carries stage 3 for a Product Team's decision, and so the capability's reach. Needs agreement from `pt-product-development`.
+2. **What counts as the record of a business decision.** Guide 1 puts DDRs ("business decisions") in a product's `knowledge-catalog/decisions/`, but DDRs are not mandated (rule 12); guide 3 also records decisions in a domain map's "Decisions from review" table; the Technical Team's own business decisions may sit in its domain map or its Team Management decision records. Nothing says which of these a link may point to (`tech.undecided.business-decision-record-not-defined`).
+3. **An architecture decision with no business decision.** Rule 10 says ADRs are linked "to the business decisions they implement"; guide 8, step 16, says an ADR is "linked where it implements a business decision", which allows one that implements none. Whether such a decision is left unlinked, flagged, or returned to the recording team is not recorded (`tech.undecided.adr-without-business-decision`).
+4. **ADR practice overlap.** ADR practice appears in both Architecture decision practice (ADRs) and Specification & contract methods (`tech.undecided.adr-practice-overlap-not-settled`); the contributing role here comes from the second. It does not change what a link is; parked. Needs agreement from `tech-knowledge-engineering`.
+5. **Size of the sampled review.** The mode reason says "sampled review"; how many links, and how often, is not recorded.
+6. **What follows a review that finds a link wrong.** Whether the link is withdrawn, corrected, or the recording team told is not recorded (`tech.undecided.decision-link-found-wrong-at-review`).
+7. **Which Product Team capability records ADRs.** Stage 2 names `pt:capability/model-decision-record`, which may record model (DDR) decisions rather than architecture decisions (journey gap); `pt:capability/architecture-and-framework-selection` records architecture choices but is not in this journey.
+8. **A rule for Architecture & Standards.** The accountability policy is written for Knowledge Engineering; no catalog rule states the same for Architecture & Standards.
+9. **Role question, parked:** who holds the Reference architect role belongs in the Management domain map's open questions.

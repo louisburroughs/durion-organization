@@ -1,0 +1,185 @@
+# Tool design for the capability "Team process improvement" (Business Support Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from bss:catalog/contract/team-process-improvement, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here adopts a change on one member's say or an AI agent's output,
+# changes a service agreement or a published service level, or reads a measure that names a member.
+
+id: "bss:tools/operations/team-process-improvement"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/team-process-improvement"
+contract: "bss:catalog/contract/team-process-improvement"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team work planning application."
+
+operations:
+  - id: "bss:operation/team-process-improvement/read-process-measures"
+    purpose: "Read the figures that show how the Business Support Team's own processes perform."
+    kind: query
+    when_to_use: >-
+      Use it to see usage, demand, service-level performance, satisfaction and delivery figures before
+      proposing a change to one of the team's own processes.
+    when_not_to_use: >-
+      It changes nothing and is never a basis for charging a team. It shows no measure that names a member.
+    inputs:
+      - fact: "Usage, demand, service-level performance and satisfaction figures that show where a process needs improving"
+        from: "bss:subdomain/service-usage-demand-reporting"
+        personal_data: false
+        required: always
+        note: "Graph edge only; no context-map row brings them to Project management (contract open question 1)."
+      - fact: "How the team's own work progressed against its plan"
+        from: "bss:subdomain/project-management"
+        personal_data: false
+        required: conditional
+        note: "When a proposal starts from delivery figures; whether they may show a member's work is open (contract open question 4)."
+    outputs:
+      - fact: "Figures on the team's services and its delivery"
+        to: "bss:role/bss-work-coordinator"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "bss.not-ready.own-process-measures-not-available"
+      - "bss.undecided.own-process-measure-names-member"
+    permission: "bss:permission/team-process-improvement/read-process-measures"
+    callers:
+      roles:
+        - "bss:role/bss-work-coordinator"
+        - "bss:role/bss-consensus-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "The figures' route into Project management and whether a measure may show a member's work are open (contract open questions 1 and 4)."
+
+  - id: "bss:operation/team-process-improvement/propose-process-change"
+    purpose: "Draft a change to one of the team's own processes and put it to the team's consensus decision."
+    kind: command
+    when_to_use: >-
+      Use it when figures, the result of a service performance review or an improvement brought back from a
+      walk show a process worth changing. A person drives it; AI may help draft.
+    when_not_to_use: >-
+      It puts nothing into effect: the way of working stays as it is until the team adopts the change. It
+      never changes a service agreement or a published service level.
+    inputs:
+      - fact: "Usage, demand, service-level performance and satisfaction figures that show where a process needs improving"
+        from: "bss:subdomain/service-usage-demand-reporting"
+        personal_data: false
+        required: conditional
+        note: "When the proposal starts from them; no context-map row (contract open question 1)."
+      - fact: "Gaps between how a Business Support service performed and its agreement and published service levels, and the improvements the review points to"
+        from: "mgmt:subdomain/shared-services-management"
+        personal_data: false
+        required: conditional
+        note: "In the service performance review, stage 4; no context-map row, and whether an action agreed there binds the team is open (contract open questions 1 and 2)."
+      - fact: "A process improvement another team showed at a kaizen and gemba walk"
+        from: "bss:subdomain/project-management"
+        personal_data: false
+        required: conditional
+        note: "When the proposal starts from a walk (Cross-team improvement sharing)."
+    outputs:
+      - fact: "A change to one of the team's own processes, with the figures it rests on, as a matter for the team to decide"
+        to: "bss:role/bss-consensus-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3, 5]
+    errors:
+      - "bss.not-ready.own-process-measures-not-available"
+      - "bss.declined.own-process-change-alters-no-service-level"
+      - "bss.undecided.own-review-improvement-action-binding"
+      - "bss.undecided.own-service-review-handover"
+    permission: "bss:permission/team-process-improvement/propose-process-change"
+    callers:
+      roles:
+        - "bss:role/bss-work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The review result's route and whether an improvement action agreed with the Management Team binds the team are open (contract open questions 1 and 2)."
+
+  - id: "bss:operation/team-process-improvement/record-process-change"
+    purpose: "Record a process change the team adopted by consensus and pass the work to carry it out to team work planning."
+    kind: command
+    when_to_use: >-
+      Use it once the team's consensus decision has adopted the change, and again when the change has been
+      carried out.
+    when_not_to_use: >-
+      Never use it on one member's say, an AI agent's output, a vote or a review's result alone. It changes no
+      service agreement and no published service level.
+    inputs:
+      - fact: "That the team adopted the change by consensus, or reached no decision"
+        from: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "A process change the team adopted, and the work needed to carry it out"
+        to: "bss:role/bss-work-coordinator"
+        personal_data: false
+      - fact: "The changes the team adopted and whether each has been carried out"
+        to: "bss:subdomain/project-management"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "bss.not-ready.own-process-change-not-adopted"
+      - "bss.declined.own-consensus-not-reached"
+      - "bss.declined.own-process-change-not-adopted-by-team"
+      - "bss.declined.own-vote-or-tie-breaker"
+      - "bss.declined.own-process-change-alters-no-service-level"
+    permission: "bss:permission/team-process-improvement/record-process-change"
+    callers:
+      roles:
+        - "bss:role/bss-work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "bss:operation/team-process-improvement/list-process-changes"
+    purpose: "List the process changes the team adopted and whether each has been carried out."
+    kind: query
+    when_to_use: >-
+      Use it to collect the team's improvements to show at a kaizen and gemba walk, or to see what the team
+      has taken up from a review.
+    when_not_to_use: >-
+      It changes nothing. It is not how the state of improvement actions reaches the Management Team; that
+      route is open.
+    inputs:
+      - fact: "The changes the team adopted and whether each has been carried out"
+        from: "bss:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The team's process changes"
+        to: "bss:role/bss-work-coordinator"
+        personal_data: false
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "bss.not-found.own-process-change-not-found"
+      - "bss.undecided.own-service-review-handover"
+    permission: "bss:permission/team-process-improvement/list-process-changes"
+    callers:
+      roles:
+        - "bss:role/bss-work-coordinator"
+        - "bss:role/bss-consensus-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "The state of improvement actions for the next review has no route to Shared services management (contract open question 1)."
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row or cross-domain contract links Project management with Service usage & demand reporting or with the Management Team's Shared services management (contract open question 1)."
+  - "Whether an improvement action agreed with the Management Team at stage 4 of the service performance review binds the team without its own consensus (contract open question 2)."
+  - "No approval block: the mode is ai-assisted and adoption is the team's consensus, made in Consensus decision-making, not an approval in this capability."

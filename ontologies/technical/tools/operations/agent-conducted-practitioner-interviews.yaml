@@ -1,0 +1,207 @@
+# Tool design for the capability "Agent-conducted practitioner interviews". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/agent-conducted-practitioner-interviews, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: pt:journey/practitioner-research-round, stage 2, and the capability contract only.
+# Kept visible: an AI agent may draft and compare only in a session a person is driving; a version
+# stands only once the Agent methods engineer has completed it. No operation runs a session with a
+# practitioner, recruits, obtains consent, holds research records, or approves or stops a team's
+# research. No operation touches personal data.
+
+id: "tech:tools/operations/agent-conducted-practitioner-interviews"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/agent-conducted-practitioner-interviews"
+contract: "tech:catalog/contract/agent-conducted-practitioner-interviews"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+
+operations:
+  - id: "tech:operation/agent-conducted-practitioner-interviews/propose-agent-interview-method"
+    purpose: "Draft a new or revised version of the agent-conducted interview method from the interview and observation methods and the safeguards that have been set."
+    kind: command
+    when_to_use: >-
+      Use it when the interview or observation methods or the safeguards are new or revised, or a need
+      for agent-run sessions is raised. An AI agent may draft in a session the Agent methods engineer or
+      the Ontology methodologist is driving.
+    when_not_to_use: >-
+      A draft is not the method and is offered to no team. Do not use it to say how consent is obtained,
+      to choose a jurisdiction or to let an agent run a session alone: those are not decided.
+    inputs:
+      - fact: "The interview and observation methods"
+        from: "tech:subdomain/practitioner-research-methods"
+        personal_data: false
+        required: always
+        note: "Row 'interview & observation agents'; its cross-domain contract was not found (contract open question 6)."
+      - fact: "The practitioner research safeguards"
+        from: "tech:subdomain/practitioner-research-methods"
+        personal_data: false
+        required: always
+      - fact: "The knowledge-engineering method"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+      - fact: "The need for an agent-conducted method"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "No context-map row carries a Product Team's request into Domain agent methods (contract open question 6)."
+    outputs:
+      - fact: "A drafted agent-conducted method version"
+        to: "tech:role/agent-methods-engineer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 3, 6]
+    errors:
+      - "tech.not-ready.interview-observation-methods-not-available"
+      - "tech.not-found.research-safeguards-not-found"
+      - "tech.undecided.unattended-agent-session-not-decided"
+      - "tech.undecided.consent-recording-not-defined"
+      - "bss.undecided.privacy-jurisdictions-in-scope"
+      - "tech.declined.outside-agent-conducted-practitioner-interviews"
+    permission: "tech:permission/agent-conducted-practitioner-interviews/propose-agent-interview-method"
+    callers:
+      roles:
+        - "tech:role/agent-methods-engineer"
+        - "tech:role/ontology-methodologist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether an agent may conduct a session alone, how consent is obtained and which jurisdictions apply are open (contract open questions 1, 3 and 4)."
+
+  - id: "tech:operation/agent-conducted-practitioner-interviews/check-agent-interview-method-against-safeguards"
+    purpose: "Compare a drafted version with the safeguards that have been set and show where it does not carry them."
+    kind: query
+    when_to_use: >-
+      Use it before a drafted version is completed, or after the safeguards change. An AI agent may
+      prepare the comparison in a session the Agent methods engineer is driving.
+    when_not_to_use: >-
+      It changes nothing and completes no version. It does not interpret law or set a safeguard.
+    inputs:
+      - fact: "A drafted agent-conducted method version"
+        from: "tech:subdomain/domain-agent-methods"
+        personal_data: false
+        required: always
+      - fact: "The practitioner research safeguards"
+        from: "tech:subdomain/practitioner-research-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A comparison with the safeguards"
+        to: "tech:role/agent-methods-engineer"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1]
+    errors:
+      - "tech.not-found.agent-interview-method-not-found"
+      - "tech.not-found.research-safeguards-not-found"
+    permission: "tech:permission/agent-conducted-practitioner-interviews/check-agent-interview-method-against-safeguards"
+    callers:
+      roles:
+        - "tech:role/agent-methods-engineer"
+        - "tech:role/ontology-methodologist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/agent-conducted-practitioner-interviews/publish-agent-interview-method"
+    purpose: "Complete a drafted version as the agent-conducted interview method and make it available to Product Teams and to Automation & agent tooling."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Agent methods engineer role completes a drafted version that
+      carries the safeguards that have been set. Teams may then choose it for a research round.
+    when_not_to_use: >-
+      Never on an AI agent's own initiative or for a draft no person has reviewed. It requires nothing of
+      any team, approves no research, and does not say the version was piloted.
+    inputs:
+      - fact: "A drafted agent-conducted method version"
+        from: "tech:subdomain/domain-agent-methods"
+        personal_data: false
+        required: always
+      - fact: "The engineer's completion"
+        from: "tech:role/agent-methods-engineer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The agent-conducted interview method"
+        to: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: false
+      - fact: "The agent-conducted interview method"
+        to: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [1, 2, 3, 4, 5, 6]
+    errors:
+      - "tech.not-found.agent-interview-method-not-found"
+      - "tech.not-found.research-safeguards-not-found"
+      - "tech.not-ready.agent-interview-method-not-completed"
+      - "tech.undecided.agent-interview-method-pilot-before-offer-not-decided"
+      - "tech.declined.outside-agent-conducted-practitioner-interviews"
+    permission: "tech:permission/agent-conducted-practitioner-interviews/publish-agent-interview-method"
+    callers:
+      roles:
+        - "tech:role/agent-methods-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a version must be piloted before teams may choose it is open (contract open question 2)."
+
+  - id: "tech:operation/agent-conducted-practitioner-interviews/read-agent-interview-method"
+    purpose: "Read the published agent-conducted interview method, with the safeguards it carries, to choose a research method."
+    kind: query
+    when_to_use: >-
+      Use it at the choice of research method in a round of practitioner research, or when building agent
+      tooling from the method. The Practitioner researcher may read it with the Practitioner research
+      methodologist.
+    when_not_to_use: >-
+      It changes nothing and records no choice: the team's choice is its own. A draft is never shown as
+      the method.
+    inputs:
+      - fact: "The agent-conducted interview method"
+        from: "tech:subdomain/domain-agent-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The agent-conducted interview method"
+        to: "pt:role/practitioner-researcher"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [1, 2, 4, 6]
+    errors:
+      - "tech.not-ready.domain-agent-method-not-published"
+      - "tech.not-found.agent-interview-method-not-found"
+    permission: "tech:permission/agent-conducted-practitioner-interviews/read-agent-interview-method"
+    callers:
+      roles:
+        - "pt:role/practitioner-researcher"
+        - "tech:role/practitioner-research-methodologist"
+        - "tech:role/agent-methods-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "tech:event/agent-conducted-practitioner-interviews/agent-interview-method-published"
+    direction: emits
+    fact: "The agent-conducted interview method"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods"
+    counterpart: "pt:subdomain/knowledge-acquisition-practitioner-research"
+    operation: "tech:operation/agent-conducted-practitioner-interviews/publish-agent-interview-method"
+
+open_questions:
+  - "No operation lets an agent conduct a session with no person present: not decided (contract open question 1)."
+  - "No operation records a pilot result; whether a pilot must precede publication is not decided (contract open question 2)."
+  - "No operation runs a session, records consent or holds research records: the Product Team does, and how consent is recorded is not decided (contract open question 3)."
+  - "No operation takes in a Product Team's request for an agent-conducted method: no context-map row carries it (contract open question 6)."
+  - "The 'domain agent methods' cross-domain contract does not yet name this method among what it exposes."
+  - "Other journeys use this capability; those uses are outside this design."

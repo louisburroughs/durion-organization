@@ -1,0 +1,108 @@
+---
+id: pt:catalog/contract/shared-asset-dependency-tracking
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/shared-asset-dependency-tracking
+graph_nodes: [pt:capability/shared-asset-dependency-tracking]
+sources:
+  - pt:catalog/capability/shared-asset-dependency-tracking
+  - pt:catalog/specification/shared-asset-dependency-tracking
+  - pt:catalog/contract/shared-model-registration
+  - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
+  - tech:catalog/contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+---
+
+# Shared asset dependency tracking: capability contract
+
+Promises the team a record of each shared semantic model, MCP generator and validation tooling version its product ontology depends on, that every notice of a change, withdrawal or fault in one of them is matched to that record and put to the Domain modeler, and that no response is carried out until approved. It promises that it changes no shared asset, no registry and no MCP catalog itself. It sits in **Domain modeling & context mapping** (Product Team, Product Ontology domain). The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| An adopted model | That a registered model, in a version, is part of the product's model | Domain modeling & context mapping (Shared model registration, `pt:capability/shared-model-registration`) | no | to record a shared-model dependency |
+| The generator and validation tooling versions used | Which MCP generator and which validation tooling release the product ontology was generated and checked with | Contract and tool curator, Contracts & MCP tool catalog (same domain); Catalog stewardship & change control (same domain) | no | to record those dependencies |
+| A notice about a shared asset | That a shared model, a generator or validation tooling is changed, withdrawn or found faulty, or has a new version | Shared semantic model registry, MCP tool generation, Ontology quality & validation tooling (Technical Team) | no | to start a response |
+| The Domain modeler's approval or refusal | Whether a proposed response goes ahead | Domain modeler | no | to carry out a response |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The dependency record | Each shared asset the product ontology depends on, with its version | Domain modeling & context mapping; Contract and tool curator; Catalog steward | no |
+| The parts affected by a notice | Which parts of the product ontology depend on the asset named in a notice | Domain modeler; Contract and tool curator; Catalog steward | no |
+| A proposed response | What the team would do: move to a version, adapt the model, regenerate, or stay | Domain modeler | no |
+| A changed generator to regenerate from | That the MCP catalog is to be regenerated with a changed generator | Contracts & MCP tool catalog (same domain; `pt:capability/mcp-catalog-generation`) | no |
+| Code-side effects | What a changed or withdrawn asset means for the product's code | Open: no context-map row carries it to Product engineering (open question 5) | no |
+
+## Preconditions
+
+1. To record a dependency on a shared model: its adoption has been approved in Shared model registration (scenario "The shared assets the ontology depends on are recorded with their versions"; `tech:journey/shared-model-reuse`, stages 3 and 4).
+2. To match a notice: the dependency record holds the asset it names (scenario "A notice about a shared asset is matched to the dependency record").
+3. To carry out a response: the Domain modeler has approved it (scenario "A response to a changed, withdrawn or faulty asset is carried out only once approved"; graph mode reason).
+
+## Guarantees
+
+1. The dependency record holds each shared asset the product ontology depends on, with its version (scenario "The shared assets the ontology depends on are recorded with their versions").
+2. A notice about an asset in the record is matched to the parts that depend on it and put to the Domain modeler (scenario "A notice about a shared asset is matched to the dependency record").
+3. No response is carried out, and the record is unchanged, until the Domain modeler approves it (scenario "A response to a changed, withdrawn or faulty asset is carried out only once approved").
+4. The record keeps the version the product uses until the team's decision to move is approved (scenario "The product keeps its recorded version until the team chooses to move").
+5. A changed generator is passed to Contracts & MCP tool catalog for regeneration; the capability regenerates nothing (scenario "A changed generator is passed on for regeneration of the MCP catalog").
+6. It changes no shared asset and nothing in the Technical Team's registry or tooling (capability entry, Exceptions; `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`, point 2; no scenario).
+
+## Error behaviour
+
+Codes marked (new) are reported in the run's notes for `errors.md`.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A dependency on a shared model is to be recorded and its adoption has not been approved | `pt.not-ready.shared-model-proposal-not-approved` (new, shared with Shared model registration) | Nothing is recorded (precondition 1) | Take the adoption to Shared model registration |
+| A notice names an asset the record does not hold, or a dependency is asked for and none is recorded | `pt.not-found.shared-asset-dependency-not-found` (new) | Nothing in the product follows from it | Check the asset and version; if the product does use it, record the dependency |
+| A response is relied on before the Domain modeler has approved it | `pt.not-ready.dependency-response-not-approved` (new) | Nothing is carried out; the record is unchanged (guarantee 3) | Put the response to the Domain modeler |
+| The Domain modeler does not approve a proposed response | `pt.declined.dependency-response-not-approved` (new) | Nothing is carried out | Propose another response |
+| The capability is asked to change a shared asset, the registry, the tooling or the MCP catalog | `pt.not-permitted.dependency-tracking-changes-no-shared-asset` (new) | Nothing is changed (guarantees 5 and 6) | Take a change to the asset to its governing team or the Technical Team; regeneration to Contracts & MCP tool catalog |
+| A notice's status (faulty, superseded, withdrawn) is to be acted on and no status is defined | `pt.undecided.shared-asset-status-not-defined` (new) | The record is unchanged | Stop and raise the open question (open question 1) |
+| A version must be recorded or compared and no convention exists | `pt.undecided.shared-model-versioning-convention` (new, shared with Shared model registration) | No version is recorded on an assumption | Stop and raise the open question (open question 2) |
+| A new version is to be acted on and no notice of ordinary new versions exists | `pt.undecided.ordinary-version-notice-not-defined` (new) | The recorded version stands | Stop and raise the open question (open question 3) |
+| It must be said whether the product may keep using a withdrawn or faulty asset, or for how long | `pt.undecided.withdrawn-asset-use-not-defined` (new) | The record is unchanged | Stop and raise the open question (open question 4) |
+| Code-side effects are to be passed to Product engineering | `pt.undecided.code-side-effects-handover` (new) | Nothing crosses on an unrecorded link | Stop and raise the open question (open question 5) |
+
+## Rules enforced
+
+- `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`: guarantee 6 and the error `pt.not-permitted.dependency-tracking-changes-no-shared-asset`.
+- Guarantee 4 rests on `tech:journey/shared-model-version-update` ("at their own choice"); guarantee 3 on the graph's mode reason. No catalog policy states either.
+
+## Related capabilities
+
+Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/existing-product-ontology-build` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/shared-asset-dependency-tracking` | requires | `pt:capability/shared-model-registration` | A dependency on a shared model is recorded only for an adoption approved there (precondition 1); stage 9 before stage 23, and in `tech:journey/shared-model-reuse` adoption (stage 3) before the dependency record (stage 4) |
+| `pt:capability/shared-asset-dependency-tracking` | triggers | `pt:capability/mcp-catalog-generation` | An approved response to a changed generator is passed on for regeneration (guarantee 5); graph: "regeneration of the MCP catalog when a generator changes" |
+
+## Links
+
+- Capability entry: [`../capabilities/shared-asset-dependency-tracking.md`](../capabilities/shared-asset-dependency-tracking.md)
+- Specification: [`../specifications/shared-asset-dependency-tracking.feature`](../specifications/shared-asset-dependency-tracking.feature)
+- Rules: [`product-teams-stay-accountable-for-their-ontologies`](../../../technical/knowledge-catalog/policies/product-teams-stay-accountable-for-their-ontologies.md)
+- Decisions: Technical Team domain map, Decisions from review, "Who governs shared semantic models?"
+- Cross-domain contracts it relies on: [`ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling`](../../../technical/knowledge-catalog/contracts/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling.md) (Technical Team) for validation tooling. None exists for the rows "shared model registry; originating team governs" or "MCP generators", and no row carries code-side effects to Product engineering (reported in the run's notes).
+
+## Open questions
+
+1. Registry statuses for faulty, superseded or withdrawn models are not defined.
+2. No versioning convention is defined for shared models, generators or validation tooling.
+3. No capability covers notice of an ordinary new version.
+4. Whether, and for how long, the product may keep using a withdrawn or faulty asset while it responds.
+5. How code-side effects reach Product engineering: no context-map row from Domain modeling & context mapping.
+6. Whether notices of a changed or faulty generator travel on the row "MCP generators" into Contracts & MCP tool catalog.
+7. What the dependency record owes a handover of the ontology (`pt:journey/ontology-handover-readiness`, stage 3).
+8. Guarantee 6 has no scenario.

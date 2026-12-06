@@ -1,0 +1,46 @@
+# id: tech:catalog/specification/practical-experimentation
+# status: draft
+# steward: TBD
+# capability: tech:capability/practical-experimentation
+# sources: ontologies/technical/domain-models/domain-map.md (Technology research & experiments; purpose
+#          "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decision
+#          "Production operations"),
+#          ontologies/technical/domain-models/context-map.md (links "sandboxes for experiments" and
+#          "promising results"; design principle 3),
+#          ontologies/technical/domain-models/journey-map.md (Recommending an agent framework or automation
+#          tool, stage 3; Scouting a new technology into an experiment, outcome; Investigating an innovation
+#          a Product Team discovered, outcome),
+#          ontologies/technical/knowledge-graph/graph.yaml (mode and mode reason; candidate)
+# rules: tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1);
+#        tech:catalog/policy/one-register-of-recommendations-and-adoptions
+# The second scenario rests on the graph's candidate mode (AI-assisted) and its reason, not on a
+# recorded decision.
+# Not covered, because undecided: trial licences and whether a trial waits for licence clearance; which
+# data may enter the sandbox; where experiment records are kept and for how long; how this capability and
+# Agent framework evaluation divide a framework trial; how findings reach Build-or-buy evaluation; a reply
+# to an origin team. See Open questions in capabilities/practical-experimentation.md.
+Feature: Practical experimentation
+
+  Scenario: An experiment runs in a tools-development sandbox and nothing of it runs in production
+    Given a candidate agent framework has been chosen for a trial
+    And a tools-development sandbox is ready for the experiment
+    When the Technology researcher runs the experiment
+    Then the experiment runs in the tools-development sandbox
+    And nothing of the experiment runs in production
+
+  Scenario: A person decides what an experiment proves and confirms what it found
+    Given an AI agent has built and run much of an experiment
+    When the Technology researcher has not stated what the experiment is to prove, or has not confirmed the findings
+    Then the experiment has no recorded findings
+
+  Scenario: Findings are recorded and the item is put forward or set aside
+    Given the Technology researcher has confirmed what the experiment found
+    When the findings are recorded
+    Then the experiment findings say what was tried and what was learned
+    And the item is either put forward with its promising results for generalization and validation, or set aside with the reason
+
+  Scenario: Findings are not a recommendation
+    Given an experiment found that a candidate agent framework works well
+    When the findings are recorded
+    Then the framework is not recorded as recommended by the Technical Team
+    And nothing has been bought and no team is asked to adopt it

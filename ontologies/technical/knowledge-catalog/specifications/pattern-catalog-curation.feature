@@ -1,0 +1,48 @@
+# id: tech:catalog/specification/pattern-catalog-curation
+# status: draft
+# steward: TBD
+# capability: tech:capability/pattern-catalog-curation
+# sources: ontologies/technical/domain-models/domain-map.md (Reference architectures & patterns; purpose
+#          "Demonstrate, don't police"; Decisions from review "Who approves technical standards?"),
+#          ontologies/technical/domain-models/context-map.md (section 1, "portability patterns" and
+#          "proven patterns"),
+#          ontologies/technical/domain-models/journey-map.md (Developing a technology migration method,
+#          stage 5),
+#          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
+#          tech:catalog/contract/technology-portability-migration-methods-to-reference-architectures-patterns-portability-patterns
+# rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions (point 1)
+# Not covered, because undecided: what counts as proven in use, and whether a method tried only in a
+# sandbox counts; whether a pattern can be catalogued as preserving an ontology; other sources of proven
+# patterns; whether the catalog reaches the Product Teams; when a pattern is refreshed. See Open
+# questions in capabilities/pattern-catalog-curation.md.
+Feature: Pattern catalog curation
+
+  Scenario: An approved portability pattern enters the catalog once the Reference architect confirms it
+    Given the Portability method steward has approved a portability pattern and it is available with its transfer records
+    And a description of it for the pattern catalog has been drafted with AI
+    When the Reference architect confirms that the pattern was proven in use
+    Then the pattern is in the pattern catalog with the transfer records it draws on
+
+  Scenario: A described pattern is not in the catalog until it is confirmed
+    Given a description of a pattern has been drafted with AI
+    And the Reference architect has not confirmed it
+    When the pattern catalog is read
+    Then the pattern is not in it
+
+  Scenario: A declined pattern does not enter the catalog
+    Given a description of a pattern has been drafted with AI
+    When the Reference architect declines it
+    Then the pattern is not in the catalog
+    And the catalog stays as it was
+
+  Scenario: A portability pattern that is not approved is not taken in
+    Given a portability pattern has been drafted and the Portability method steward has not approved it
+    When it is put forward for the pattern catalog
+    Then nothing is described or catalogued from it
+
+  Scenario: A catalogued pattern binds no team and is not a standard
+    Given a pattern is in the pattern catalog
+    When a team considers it
+    Then the team is free not to use it
+    And the pattern is not a standard and not a recommendation in the register
+    And it becomes a proposed standard only if it is taken forward through Technical standards

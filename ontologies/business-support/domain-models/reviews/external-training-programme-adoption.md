@@ -156,6 +156,6 @@ Nothing.
 - `generate_agents --check`: passed
 - `generate_capability_maps --check`: passed
 - `validate_catalog`: FAILED
-- `generate_catalog_index --check`: passed
+- `generate_catalog_index --check`: FAILED
 - `validate_tools`: FAILED
-- `generate_tools --check`: passed
+- `generate_tools --check`: FAILED

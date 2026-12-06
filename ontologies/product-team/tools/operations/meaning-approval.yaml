@@ -1,0 +1,188 @@
+# Tool design for the capability "Meaning approval" (Product Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/meaning-approval, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# The mode is AI-assisted: AI prepares consistency checks and evidence
+# summaries; a person approves or declines. No AI agent may call a command.
+# Who approves (the Catalog steward alone or the team by consensus) is open,
+# so the calling role below is the graph's accountable role, a candidate.
+
+id: "pt:tools/operations/meaning-approval"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/meaning-approval"
+contract: "pt:catalog/contract/meaning-approval"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product ontology repository Durion builds."
+
+operations:
+  - id: "pt:operation/meaning-approval/list-proposed-entries"
+    purpose: "List the proposed terms, policies, invariants, state models and specifications waiting for approval."
+    kind: query
+    when_to_use: >-
+      Use it to see what is waiting for a decision, for example when preparing first meaning for approval.
+    when_not_to_use: >-
+      A listed entry is a proposal, not approved meaning; nobody acts on it as a rule. It changes nothing.
+    inputs:
+      - fact: "The proposed entry"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The proposed entry"
+        to: "pt:role/catalog-steward"
+        personal_data: false
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "pt.not-found.proposed-entry-not-found"
+      - "pt.not-ready.proposed-entry-not-approved"
+    permission: "pt:permission/meaning-approval/list-proposed-entries"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+        - "pt:role/domain-modeler"
+        - "pt:role/practitioner-researcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/meaning-approval/check-proposed-entry"
+    purpose: "Prepare the consistency checks of a proposed entry against the catalog and a summary of its evidence, for the person deciding."
+    kind: query
+    when_to_use: >-
+      Use it on every proposed entry before it is decided, and to see whether an external constraint or
+      invariant cites a source and an external constraint its jurisdiction.
+    when_not_to_use: >-
+      It approves nothing and its result is not a decision. Whether passing the checks is a condition of
+      approval is not decided.
+    inputs:
+      - fact: "The proposed entry"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+      - fact: "The evidence behind it"
+        from: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: false
+        required: conditional
+        note: "Always for an external constraint or invariant; open for other kinds (contract open question 3)."
+      - fact: "Consistency checks and evidence summary"
+        from: "tech:subdomain/ontology-quality-validation-tooling"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Consistency checks and evidence summary"
+        to: "pt:role/catalog-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3, 5]
+    errors:
+      - "pt.not-found.proposed-entry-not-found"
+      - "pt.not-ready.rule-source-not-cited"
+      - "pt.not-ready.external-constraint-jurisdiction-not-recorded"
+      - "pt.provider-unavailable.consistency-checks-unavailable"
+    permission: "pt:permission/meaning-approval/check-proposed-entry"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+        - "pt:role/domain-modeler"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether passing the checks is a condition of approval is open (contract open question 4)."
+
+  - id: "pt:operation/meaning-approval/approve-proposed-entry"
+    purpose: "Approve a proposed entry, so it becomes part of the product's approved catalog."
+    kind: command
+    when_to_use: >-
+      Use it when the person deciding has read the proposed entry, its consistency checks and its evidence
+      summary, and accepts it as the product's meaning.
+    when_not_to_use: >-
+      Never called by an AI agent. Not for an external constraint or invariant without a cited source. It
+      records no version and publishes nothing.
+    inputs:
+      - fact: "The proposed entry"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+      - fact: "Consistency checks and evidence summary"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+      - fact: "The team's agreement of the model"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: open
+        note: "Whether it is needed, and no context-map row carries it (contract open question 2)."
+    outputs:
+      - fact: "The approved entry"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+      - fact: "The approved entry"
+        to: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 5, 6, 7]
+    errors:
+      - "pt.not-found.proposed-entry-not-found"
+      - "pt.not-ready.rule-source-not-cited"
+      - "pt.not-ready.external-constraint-jurisdiction-not-recorded"
+      - "pt.not-permitted.meaning-approved-by-ai"
+      - "pt.undecided.approver-of-meaning-not-defined"
+      - "pt.undecided.model-agreement-before-meaning-approval"
+    permission: "pt:permission/meaning-approval/approve-proposed-entry"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who approves (the Catalog steward alone or the team by consensus) and whether the team's agreement of the model comes first are open (contract open questions 1 and 2)."
+
+  - id: "pt:operation/meaning-approval/decline-proposed-entry"
+    purpose: "Decline a proposed entry; it is not part of the approved catalog and earlier meaning is unchanged."
+    kind: command
+    when_to_use: >-
+      Use it when the person deciding does not accept a proposed entry as the product's meaning.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not correct an entry already approved; that goes to Catalog error
+      correction or a change of meaning.
+    inputs:
+      - fact: "The proposed entry"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That an entry is declined"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+      - fact: "That an entry is declined"
+        to: "pt:role/practitioner-researcher"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 4, 6]
+    errors:
+      - "pt.declined.proposed-entry-not-accepted"
+      - "pt.not-found.proposed-entry-not-found"
+      - "pt.not-permitted.meaning-approved-by-ai"
+      - "pt.undecided.approver-of-meaning-not-defined"
+    permission: "pt:permission/meaning-approval/decline-proposed-entry"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who decides is open (contract open question 1)."
+
+open_questions:
+  - "No event: the approved entry stays inside the Product Ontology domain (Catalog stewardship & change control and Contracts & MCP tool catalog); no cross-domain contract carries it."
+  - "Whether the approver recorded is a role, the team or a person, and so whether the approved entry carries personal data, is open (catalog-version-history contract, open question 4)."

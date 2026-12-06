@@ -1,0 +1,116 @@
+---
+id: tech:catalog/contract/pipeline-tooling-provision
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/pipeline-tooling-provision
+graph_nodes: [tech:capability/pipeline-tooling-provision]
+sources:
+  - tech:catalog/capability/pipeline-tooling-provision
+  - tech:catalog/specification/pipeline-tooling-provision
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - tech:catalog/policy/one-register-of-recommendations-and-adoptions
+  - tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
+  - tech:catalog/contract/sandbox-provisioning
+  - tech:catalog/contract/non-production-isolation
+  - tech:catalog/contract/tooling-needs-gathering
+  - tech:catalog/contract/practical-experimentation
+  - tech:catalog/contract/cross-context-validation
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/knowledge-graph/graph.yaml
+---
+
+# Pipeline tooling provision: capability contract
+
+Promises the Product Teams that a release of pipeline tooling and its practice is built and tested only in a tools-development sandbox, is available to them only once a person has approved it, and is theirs to take up and run in their own pipelines by their own choice; it runs no team's pipeline, deploys nothing and records no recommendation. Written for `tech:journey/pipeline-tooling-development`, stage 3. The name "release of pipeline tooling" and the grouping of inputs and outputs are *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The need or practice to build for | A stated tooling need, or an experiment's finding that a pipeline practice is better (journey trigger) | Packaging & dissemination (Tooling needs gathering) or Technology research & experiments (Practical experimentation). Open: no context-map row carries either into CI/CD practices & pipeline tooling (entry, open question 2) | no | always |
+| The ready sandbox | A tools-development sandbox set up and kept separate from production for building and testing the tooling | Tools-development sandboxes (Sandbox provisioning, precondition 1 "the development of a tool", guarantee 1; Non-production isolation, guarantees 1 and 2); Sandbox steward. Open: no context-map row to this subdomain (entry, open question 2) | no | always |
+| Checks or automation to host | Ontology checks, the tool-catalog refresh, standards checks or automation to be carried in the pipeline tooling | Ontology quality & validation tooling, MCP tool generation, Technical standards, Automation & agent tooling (context-map rows into CI/CD practices & pipeline tooling) | no | when the release carries them |
+| Contract and documentation steps; deployment-monitoring hooks | Steps and hooks for the pipeline templates | API contract steward; Observability tooling engineer (graph contributing roles; same domain, shared model) | no | when the release carries them |
+| The approval or the decline of a drafted release | Whether the drafted release may be made available | Pipeline tooling engineer (graph mode reason, "a role approves each release"; which role is open, entry open question 3) | no | always, before a release is made available |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The drafted release, awaiting approval | Pipeline tooling and the practice it carries out, built and tested in a sandbox, not yet available to any team | Pipeline tooling engineer | no |
+| The release of pipeline tooling | An approved release of the tooling and its practice, for a team to take into the pipeline it runs itself | Product Teams' DevOps (row "pipeline tooling, CI checks"; cross-domain contract). Open: whether it goes to the teams directly or only once packaged (entry, open question 1) | no |
+| The release for validation and packaging | The same release, for validation beyond the originating team and for packaging and documentation | Open: Generalization & validation and Packaging & dissemination; no context-map row (entry, open question 2) | no |
+| That a drafted release was declined | That the draft does not stand | Pipeline tooling engineer | no |
+
+## Preconditions
+
+1. A need or a better practice to build for has been named ("Pipeline tooling is built and tested only in a tools-development sandbox", Given; journey trigger). How it reaches this subdomain is open (`tech.undecided.pipeline-tooling-route-not-agreed`).
+2. A tools-development sandbox is ready for building and testing the tooling and is kept separate from production (same scenario; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, points 1 and 2; Sandbox provisioning, guarantee 1; Non-production isolation, guarantees 1 and 2).
+3. For approving or declining: a release has been drafted and tested in that sandbox ("Tooling drafted with AI help reaches no team until a person approves it", Given).
+4. For making a release available: a person holding the approving role has approved it ("An approved release of pipeline tooling is available to every Product Team", second Given). Rests on the candidate mode; which role is open (entry, open question 3).
+
+## Guarantees
+
+1. Pipeline tooling is built and tested only in a tools-development sandbox; nothing is built, tested or run in production or in a Product Team's product ("Pipeline tooling is built and tested only in a tools-development sandbox"; sandbox policy, points 1 and 2).
+2. A drafted release is available to no team, and no team is told to take it up, until a person has approved it; a declined draft is available to no team ("Tooling drafted with AI help reaches no team until a person approves it"). Rests on the candidate mode.
+3. Once approved, a release is available to every Product Team to take into the pipeline it runs itself, and says which practice it carries out ("An approved release of pipeline tooling is available to every Product Team"; context-map row "pipeline tooling, CI checks").
+4. The Technical Team runs no team's pipeline and deploys nothing for a team; DevOps runs the tooling ("The Technical Team provides the tooling and each team runs it"; Technical domain map, Scope decisions, "DevOps, CI/CD & reliability" and "Production operations").
+5. A release binds no team; taking it up is the team's own choice ("The Technical Team provides the tooling and each team runs it", last Then; Technical domain map, purpose, "Demonstrate, don't police"; context map, open host service).
+6. Making a release available records no recommendation and no adoption; both are recorded only in the one register ("Making a release available records no recommendation"; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`).
+
+Not promised, because nothing recorded supports it: a versioning or release practice; that a release waits for validation or packaging (entry, open question 1); any route for needs, results or the release inside the Technical Team (open question 2); that a check for an approved standard is mandatory in team pipelines (open question 4).
+
+## Error behaviour
+
+Codes marked (existing) are in the Technical `contracts/errors.md`; the others are new in this run and reported in its notes.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| Tooling is to be built and no need or better practice has been named | `tech.not-ready.pipeline-tooling-need-not-named` | Nothing is built (precondition 1) | Names the need or the practice first, through Tooling needs gathering or an experiment |
+| Tooling is to be built or tested and no tools-development sandbox is ready | `tech.not-ready.tooling-sandbox-not-ready` (existing) | Nothing is built or tested anywhere else (guarantee 1) | Asks the Sandbox steward for a sandbox and tries again |
+| A release is to be made available and no person has approved it | `tech.not-ready.pipeline-tooling-release-not-approved` | The release is available to no team (guarantee 2) | Puts the drafted release to the Pipeline tooling engineer |
+| A drafted release to approve or decline, or a release asked for, is not recorded | `tech.not-found.pipeline-tooling-release-not-found` | Nothing is approved, declined or returned; no draft is returned as a release | Checks which release is meant |
+| The Pipeline tooling engineer declines the drafted release | `tech.declined.pipeline-tooling-release-not-accepted` | The draft is available to no team (guarantee 2) | Reworks the draft and proposes it again, or raises why it cannot be built |
+| The Technical Team is asked to run a team's pipeline, deploy for a team, build or test in production, or make a team take up a release | `tech.declined.pipeline-tooling-is-provided-not-run` | Nothing runs in any product or production; no team is bound (guarantees 1, 4 and 5) | The team runs the tooling in its own pipeline by its own choice; a requirement on every team comes only from a standard approved in Standards |
+| A need, a result, a sandbox or the built release is to cross between this subdomain and another Technical domain, and no agreed link carries it | `tech.undecided.pipeline-tooling-route-not-agreed` | Nothing is taken in or passed on over an assumed link | Stops and raises the open question (entry, open question 2) |
+| It is needed how a release is versioned, whether it goes to teams directly or only once packaged, or whether it waits for validation | `tech.undecided.pipeline-tooling-release-practice-not-defined` | No release is made available on an assumed practice | Stops and raises the open question (entry, open question 1) |
+
+## Rules enforced
+
+- `tech:catalog/policy/tools-development-sandboxes-are-non-production` (points 1 and 2): precondition 2, guarantee 1, `tech.not-ready.tooling-sandbox-not-ready` and `tech.declined.pipeline-tooling-is-provided-not-run`.
+- `tech:catalog/policy/one-register-of-recommendations-and-adoptions`: guarantee 6.
+- Technical domain map, purpose, "Practices and tooling, not execution" and "Demonstrate, don't police" (no catalog entry): guarantees 4 and 5.
+- The capability's candidate mode (graph: "a role approves each release"): preconditions 3 and 4, guarantee 2. A candidate, not a rule.
+
+## Related capabilities
+
+Edges to other capabilities of `tech:journey/pipeline-tooling-development` only. Report only; proposed.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Tooling needs gathering (`tech:capability/tooling-needs-gathering`) | precedes | Pipeline tooling provision | Stage 1 before stage 3; a stated need is one input of precondition 1. Not `requires`: the journey may also start from an experiment, and no row carries the need here (entry, open question 2) |
+| Practical experimentation (`tech:capability/practical-experimentation`) | precedes | Pipeline tooling provision | Stage 2 before stage 3; an experiment's finding is the other input of precondition 1. Not `requires`, for the same reasons |
+| Pipeline tooling provision | requires | Sandbox provisioning (`tech:capability/sandbox-provisioning`) | Precondition 2 holds only because Sandbox provisioning set the sandbox up (its precondition 1 names "the development of a tool", its guarantee 1) |
+| Pipeline tooling provision | requires | Non-production isolation (`tech:capability/non-production-isolation`) | Precondition 2 holds only because Non-production isolation keeps the sandbox separate (its guarantees 1 and 2) |
+| Pipeline tooling provision | precedes | Cross-context validation (`tech:capability/cross-context-validation`) | Stage 3 before stage 4; the release is what is validated. Not `requires` from that side: no row carries the release to Generalization & validation (entry, open question 2) |
+
+## Links
+
+- Capability entry: [`../capabilities/pipeline-tooling-provision.md`](../capabilities/pipeline-tooling-provision.md)
+- Specification: [`../specifications/pipeline-tooling-provision.feature`](../specifications/pipeline-tooling-provision.feature)
+- Rules: [`../policies/tools-development-sandboxes-are-non-production.md`](../policies/tools-development-sandboxes-are-non-production.md); [`../policies/one-register-of-recommendations-and-adoptions.md`](../policies/one-register-of-recommendations-and-adoptions.md)
+- Decisions: Technical domain map, purpose; Scope decisions, "DevOps, CI/CD & reliability" and "Production operations"; Decisions from review, "Lab environments".
+- Cross-domain contracts it relies on: [`ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`](ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks.md) (draft). It names only the dependency watch tooling in its Exposed table so far; the release of pipeline tooling belongs on the same row and is to be added there (its open question 1).
+
+## Open questions
+
+1. The release and versioning practice, whether a release goes to teams directly or only once packaged, and whether it waits for validation (entry, open question 1): the second and third outputs are partly open.
+2. Hand-overs to and from other Technical domains with no context-map row (entry, open question 2): the first two inputs and the third output.
+3. Which role approves a release; preconditions 3 and 4 assume the Pipeline tooling engineer (entry, open question 3).
+4. Whether a check for an approved standard may be made mandatory in team pipelines (entry, open question 4); guarantee 5 holds for every release until that is decided.
+5. What the deterministic secondary mode covers (entry, open question 6).

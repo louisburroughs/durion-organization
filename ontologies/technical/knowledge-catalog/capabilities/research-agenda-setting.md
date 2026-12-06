@@ -1,0 +1,116 @@
+---
+id: tech:catalog/capability/research-agenda-setting
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/research-agenda-setting]
+sources:
+  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, its relations and roles; none agreed)
+  - ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation; Technology research & experiments; Consensus decisions & escalation; purpose "Practices and tooling, not execution" and "Demonstrate, don't police")
+  - ontologies/technical/domain-models/context-map.md (section 2, coupling inside Experimentation & Innovation; section 4, Management Team row "Technology research & experiments | technical priorities | Into the Technical Team" and Product Teams row "innovations discovered locally")
+  - ontologies/management/domain-models/context-map.md (Technical Team row "Product portfolio management | Technical priorities, including the billing component embedded in each product")
+  - ontologies/technical/domain-models/journey-map.md (Scouting a new technology into an experiment, stage 2; Setting the research agenda, stages 1 to 5; Investigating an innovation a Product Team discovered, stage 3)
+  - mgmt:rag/organizational-operating-model (Technical Team; "Innovation across teams")
+  - pt:catalog/invariant/consensus-not-voting
+  - tech:catalog/policy/one-register-of-recommendations-and-adoptions
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - tech:catalog/capability/technology-scouting
+  - tech:catalog/capability/product-team-innovation-intake
+  - tech:catalog/capability/consensus-decision-making
+  - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+---
+
+# Research agenda setting
+
+Choosing which technologies, tools and methods the Technical Team investigates next, from scouting results, Product Team innovations and stated needs (graph description).
+
+## Where it sits
+
+Subdomain **Technology research & experiments**, in the Technical Team's **Experimentation & Innovation** domain ("Investigating new technologies, tools and methods through practical experiments, including innovations Product Teams discover", Technical domain map). The subdomain says where the responsibility sits; it does not act.
+
+Inside Experimentation & Innovation the subdomains share a model (shared kernel: "Experiment, innovation, reusable asset, adoption"; Technical context map, section 2), so candidate topics from Technology scouting and Product Team innovation intake (same subdomain) and stated tooling needs from Tooling needs gathering (Packaging & dissemination, same domain) reach the agenda without a cross-domain message.
+
+The graph relates the capability to three subdomains outside its domain:
+
+- Strategy (Management Team): "source of the strategic themes the agenda takes into account";
+- Project management (Technical Team, Team Management): "planning of the team's work from the agreed agenda";
+- Local innovation (Product Team): "source of locally discovered innovations as candidates".
+
+Of these, only the Product Team link has a context-map row ("innovations discovered locally"), and it arrives through Product Team innovation intake. The Management Team's row into this subdomain is "technical priorities", which the Management context map sends from **Product portfolio management**, not from Strategy (open question 4). No row links this subdomain to Project management (open question 5).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Technology researcher (`tech:role/technology-researcher`).
+- **Contributing:** Innovation generalizer (`tech:role/innovation-generalizer`): "Product Team innovations worth generalizing as agenda candidates"; Innovation disseminator (`tech:role/innovation-disseminator`): "Tooling needs from adopting teams as agenda input". Both are named with the Technology researcher in stage 2 of `tech:journey/technology-scouting-to-experiment`.
+- **Deciding the agreed agenda:** the Technical Team's members, by consensus (graph mode reason; `tech:journey/research-agenda-cycle`, stage 4, with the Consensus facilitator).
+
+## How it is done
+
+Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Choosing priorities is a judgement the team makes by consensus; AI gathers and ranks the scouting results and stated needs." How candidates are ranked is not decided (open question 2), so an AI agent gathers candidate topics but no ranking is relied on yet.
+
+## Starts when
+
+- In `tech:journey/technology-scouting-to-experiment` (stage 2, "Selection for the research agenda"): a technology, tool or method found at stage 1 is available as a candidate topic (Technology scouting, guarantee 1).
+- In `tech:journey/research-agenda-cycle` (trigger and stage 3, "Drafting of the agenda"): the Technical Team's planning cycle comes round, or a new strategic theme or urgent need appears, and candidate topics have been collected (stage 1).
+- In `tech:journey/innovation-intake-and-experiment` (stage 3): a received innovation is available as a candidate topic (Product Team innovation intake, guarantee 1).
+
+## Ends when
+
+*Proposed* boundary, drawn from the candidate journeys and not from a decision: the chosen candidate topics are on the **agenda draft** (proposed name for what stage 3 of `tech:journey/research-agenda-cycle` drafts), each with where it came from; and, once the Technical Team has reached consensus on it (stage 4), the draft stands as the **agreed research agenda** (the journey's outcome wording) and is available for planning the team's work.
+
+What follows is not agenda setting: reaching the team's consensus sits in Consensus decision-making (Consensus decisions & escalation); planning the work in Team work planning (Project management); the licence and vendor check in Vendor and licence assessment (Architecture & Standards); the trial in Practical experimentation.
+
+## Exceptions
+
+Settled by a domain map, a context map, the graph or a catalog rule:
+
+- **A ranking is not a choice.** AI "gathers and ranks"; "choosing priorities is a judgement the team makes by consensus" (graph mode reason; candidate). Nothing is on the agenda only because an AI agent ranked it.
+- **A draft is not the agreed agenda.** A collective decision of a team exists only when the team has reached consensus; no vote or tie-breaker settles it (`pt:catalog/invariant/consensus-not-voting`, points 1 and 2, resting for every team on the operating model; Technical domain map, Consensus decisions & escalation). The research agenda is agreed by consensus in `tech:journey/research-agenda-cycle`, stage 4.
+- **A topic on the agenda is not a recommendation and asks nothing of any team.** "Adoption is driven by demonstrated value" (Technical domain map, purpose); recommendations are recorded only in the one register ([policy](../policies/one-register-of-recommendations-and-adoptions.md)). Placing a Product Team's innovation on the agenda is not an approval of that team's work: interfaces to Product Teams are "never routine approval gates" (context-map design rules).
+- **Choosing commits and runs nothing.** Choosing a topic buys, licenses and agrees nothing (that sits in Vendor and licence assessment and Component sourcing), and anything investigated runs only in a tools-development sandbox ([policy](../policies/tools-development-sandboxes-are-non-production.md), point 1).
+
+Not settled; each is an open question:
+
+- Whether a single topic chosen between planning cycles, as in the scouting journey, needs the team's consensus (open question 1).
+- How candidate topics are ranked against each other (open question 2).
+- Whether a candidate not chosen is set aside with a reason or stays a candidate (open question 3).
+- How strategic themes and technical priorities enter, and whether they bind (open question 4).
+- How the agreed agenda reaches Team work planning (open question 5).
+
+## Rules it depends on
+
+- [Consensus, never voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md) (Product Team, draft): points 1 and 2, as they apply to every team through the operating model; the slot [Consensus decision-making (common)](../../../management/knowledge-catalog/capabilities/common-consensus-decision-making.md) governs the Technical Team's consensus ([binding entry](consensus-decision-making.md)).
+- [One register of recommendations and adoptions](../policies/one-register-of-recommendations-and-adoptions.md) (Technical Team, draft): why the agenda is not a list of recommendations.
+- [Tools-development sandboxes are non-production](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft), point 1.
+- [The retention schedule and legal holds reach everything Durion holds](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support Team, draft): the agenda and its drafts are records the team keeps; no period is set.
+- No law is stated here; none is known to bear on choosing what to research.
+
+## Used by
+
+- `tech:journey/technology-scouting-to-experiment`, "Scouting a new technology into an experiment", stage 2, Selection for the research agenda. The specification and contract are written for this journey.
+- Also, in the graph: `tech:journey/research-agenda-cycle` (stage 3), `tech:journey/innovation-intake-and-experiment` (3), `tech:journey/research-partnership` (1), `tech:journey/technical-service-offering-cycle` (5), `tech:journey/ontology-practice-assessment` (4), `tech:journey/mentoring-and-skill-growth` (1) and `tech:journey/team-work-planning-cycle` (1).
+
+## Specification
+
+[`../specifications/research-agenda-setting.feature`](../specifications/research-agenda-setting.feature)
+
+## Contract
+
+[`../contracts/research-agenda-setting.md`](../contracts/research-agenda-setting.md) (draft). No cross-domain contract: the only row this capability's subdomain exposes on its own side for this work does not exist (open question 5); the "technical priorities" row is owned by the Management Team's side.
+
+## Personal data
+
+None intended. The agenda names technologies, tools, methods and their origin (scouting, a Product Team, a stated need), not people. A received innovation may name the member who discovered it (Product Team innovation intake, Personal data); that is not carried onto the agenda. Which member takes up a topic is planning and commitment matching, held in Project management, not here.
+
+## Open questions
+
+1. **Selection between planning cycles.** In `tech:journey/technology-scouting-to-experiment` stage 2 selects a topic with no consensus stage; in `tech:journey/research-agenda-cycle` the agenda is drafted (stage 3) and agreed by consensus (stage 4), and the cycle's trigger includes "a new strategic theme or urgent need". Whether one scouted topic may go to the experiment on the Technology researcher's choice (as delegated authority; `pt:catalog/invariant/consensus-not-voting`, point 4, on the operating model only) or needs the team's consensus first is not recorded. Until it is, a topic chosen outside an agreed agenda stops on `tech.undecided.topic-selection-outside-agreed-agenda`.
+2. **Ranking.** "How the agenda ranks a Product Team innovation against scouting results and stated needs is not decided" (gap, `tech:journey/innovation-intake-and-experiment`, stage 3). The mode reason lets AI rank; no criteria exist.
+3. **A candidate not chosen.** The scouting journey's outcome allows the technology to be "set aside with the reason"; whether that happens here or only after an experiment (Practical experimentation, guarantee 3), and whether an unchosen candidate stays a candidate, is not recorded.
+4. **Strategic themes and technical priorities.** The graph names Strategy as the source of strategic themes, and `tech:journey/research-agenda-cycle` stage 2 reads them from Strategic theme setting; the only context-map row into this subdomain from the Management Team is "technical priorities", sent from Product portfolio management. No row carries strategic themes to the Technical Team, no cross-domain contract carries either, and whether either binds the agenda is not recorded (the Management glossary: "Whether a theme binds a team's roadmap is not recorded"). Needs agreement from `mgmt-strategy-governance`.
+5. **Hand-on to planning.** The graph has the agreed agenda planned in Project management; the Technical context map records no link between Technology research & experiments and any Team Management subdomain (section 1). The same gap is recorded from the other side in Team work planning (contract open question 4). Needs agreement from `tech-team-management`.
+6. **Signals from AI & Agent Engineering.** Stage 1 of the scouting journey also uses MCP specification tracking and Model provider watch; no context-map row carries their signals to Technology research & experiments (the same gap as Technology scouting, open question 4). Needs agreement from `tech-ai-agent-engineering`.
+7. **What the agenda holds** and how long a draft or an agreed agenda is kept (the retention schedule reaches it; no period is set).
+8. **Role question, parked:** who holds the Technology researcher role belongs in the Management domain map's open questions.

@@ -1,0 +1,244 @@
+# Tool design for the capability "Live product maintenance". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/live-product-maintenance, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here deploys a change, sets a retention period
+# or places or lifts a legal hold.
+
+id: "pt:tools/operations/live-product-maintenance"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/live-product-maintenance"
+contract: "pt:catalog/contract/live-product-maintenance"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product's production operations tooling."
+
+operations:
+  - id: "pt:operation/live-product-maintenance/propose-live-product-change"
+    purpose: "Draft a fix, patch or dependency upgrade for the released product."
+    kind: command
+    when_to_use: >-
+      Use it when a defect, a vulnerability, a component release or an AI
+      model change calls for a change to the released product. The draft
+      changes nothing until the Product engineer approves it.
+    when_not_to_use: >-
+      It deploys nothing; an approved change goes to DevOps as a release.
+      Do not use it to dispose of records; use the disposal operation.
+    inputs:
+      - fact: "A defect or vulnerability signal"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: conditional
+        note: "When a defect or vulnerability is to be fixed. A notice from Security operations & incident response has no context-map row."
+      - fact: "A drafted change to the live product"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The drafted change, awaiting approval"
+        to: "pt:role/product-engineer"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.undecided.vulnerability-notice-handover-not-agreed"
+    permission: "pt:permission/live-product-maintenance/propose-live-product-change"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+        - "pt:role/site-reliability-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted fix, patch or upgrade, before it is passed on as a release."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/live-product-maintenance/approve-live-product-change"
+    purpose: "Approve a drafted change or a drafted disposal, so that it is passed to DevOps as a release or carried out."
+    kind: command
+    when_to_use: >-
+      Use it when the Product engineer has read the draft and accepts it.
+    when_not_to_use: >-
+      Never called by an AI agent. Approving a disposal does not override a
+      legal hold or an unpublished period.
+    inputs:
+      - fact: "The drafted change or disposal, awaiting approval"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The approval"
+        from: "pt:role/product-engineer"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "A release"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: [1, 4]
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.live-product-change-not-found"
+      - "pt.not-permitted.deployment-sits-in-devops"
+    permission: "pt:permission/live-product-maintenance/approve-live-product-change"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted change or disposal."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/live-product-maintenance/decline-live-product-change"
+    purpose: "Decline a drafted change or disposal, so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when the Product engineer does not accept the draft.
+    when_not_to_use: >-
+      Never called by an AI agent. It undoes nothing already approved.
+    inputs:
+      - fact: "The drafted change or disposal, awaiting approval"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the draft does not stand"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "pt.declined.live-product-change-not-accepted"
+      - "pt.not-found.live-product-change-not-found"
+    permission: "pt:permission/live-product-maintenance/decline-live-product-change"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-engineer"
+      moment: before_effect
+      what_is_approved: "That the draft is declined."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/live-product-maintenance/dispose-product-held-records"
+    purpose: "Dispose of records the product holds whose published period has passed and that no legal hold covers."
+    kind: command
+    when_to_use: >-
+      Use it in the retention cycle once the period is published and has
+      passed and the check against legal holds has been made. Nothing is
+      disposed of until the Product engineer approves.
+    when_not_to_use: >-
+      Never on an assumed period and never while a hold applies. It sets no
+      period and places or lifts no hold. A departing customer's data and
+      backups are handled in other capabilities.
+    inputs:
+      - fact: "The published retention period"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+        note: "No context-map row carries it to the team; none is published."
+      - fact: "Whether a legal hold covers the records"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+        note: "No context-map row carries it to the team."
+      - fact: "The approved disposal method"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: open
+        note: "Whether a holder must use it is not recorded."
+    outputs:
+      - fact: "The disposal of records the product holds"
+        to: "pt:subdomain/product-engineering"
+        personal_data: true
+      - fact: "Evidence of disposal"
+        to: "bss:subdomain/records-management-retention"
+        personal_data: false
+    preconditions: [2, 3, 4]
+    guarantees: [3, 4, 5, 6]
+    errors:
+      - "pt.not-ready.live-product-change-not-approved"
+      - "pt.not-ready.product-records-retention-period-not-passed"
+      - "pt.declined.product-records-under-legal-hold"
+      - "pt.undecided.product-records-retention-period"
+      - "pt.undecided.product-records-disposal-capability"
+      - "bss.undecided.retention-schedule-handover-message"
+      - "bss.undecided.legal-hold-notice-handover-message"
+      - "bss.undecided.disposal-evidence-from-holder"
+    permission: "pt:permission/live-product-maintenance/dispose-product-held-records"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+        - "pt:role/site-reliability-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-engineer"
+      moment: before_effect
+      what_is_approved: "That the records named by kind are disposed of."
+    open: true
+    open_note: "Contract open questions 1 to 4: which capability disposes of which records, how the schedule and holds reach the team, what evidence is returned; no period is published."
+
+  - id: "pt:operation/live-product-maintenance/read-live-product-changes"
+    purpose: "Read the drafted, approved and declined changes and disposals for the product."
+    kind: query
+    when_to_use: >-
+      Use it to see what is awaiting approval, what was passed to DevOps and
+      what records were disposed of.
+    when_not_to_use: >-
+      It changes nothing and returns no record content.
+    inputs:
+      - fact: "The product asked about"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Changes and disposals, with their state"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 3]
+    errors:
+      - "pt.not-found.live-product-change-not-found"
+    permission: "pt:permission/live-product-maintenance/read-live-product-changes"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+        - "pt:role/delivery-engineer"
+        - "pt:role/site-reliability-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: no cross-domain contract carries the retention schedule, legal holds, the disposal method or evidence of disposal between Records management & retention and the Product Team."
+  - "Which records the product holds are disposed of here rather than in Customer environment closure or Backup and restore operation is open (contract open question 1)."
+  - "The disposal output may touch customer personal data; the flags have not been reviewed by Data Management & Security."

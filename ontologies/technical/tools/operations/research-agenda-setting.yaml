@@ -1,0 +1,244 @@
+# Tool design for the capability "Research agenda setting". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/research-agenda-setting, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/technology-scouting-to-experiment, stage 2, and the capability contract only.
+# Kept visible: an AI agent gathers candidate topics only in a session a person is driving; no ranking
+# is given as an order of priority; nothing is on the agenda draft until the Technology researcher has
+# chosen it, and the draft is not the agreed research agenda until the Technical Team has reached
+# consensus. No operation recommends, approves, buys, runs or plans anything.
+
+id: "tech:tools/operations/research-agenda-setting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/research-agenda-setting"
+contract: "tech:catalog/contract/research-agenda-setting"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Technical Team lab register Durion builds."
+
+operations:
+  - id: "tech:operation/research-agenda-setting/list-candidate-topics"
+    purpose: "List the candidate topics available to be chosen for the research agenda, with where each came from."
+    kind: query
+    when_to_use: >-
+      Use it when the research agenda is to be drafted, or when a technology found by scouting is to be
+      considered for the agenda. An AI agent may gather the candidate topics in a session a person is
+      driving.
+    when_not_to_use: >-
+      It changes nothing and chooses nothing. It gives no order of priority: how candidate topics are
+      ranked is not decided.
+    inputs:
+      - fact: "A candidate topic from scouting"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: conditional
+        note: "One candidate topic of any kind is needed."
+      - fact: "A candidate topic from a received innovation"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: conditional
+        note: "One candidate topic of any kind is needed."
+      - fact: "A stated tooling need"
+        from: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+        required: conditional
+        note: "One candidate topic of any kind is needed."
+      - fact: "An early view of an innovation worth generalizing"
+        from: "tech:role/innovation-generalizer"
+        personal_data: false
+        required: conditional
+      - fact: "A signal from AI & Agent Engineering"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: no context-map row from MCP specification tracking or Model provider watch (contract open question 5)."
+    outputs:
+      - fact: "A candidate topic from scouting"
+        to: "tech:role/technology-researcher"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 4]
+    errors:
+      - "tech.not-ready.no-candidate-topics"
+      - "tech.undecided.candidate-topic-ranking-not-defined"
+      - "tech.undecided.scouting-candidate-handover-not-agreed"
+    permission: "tech:permission/research-agenda-setting/list-candidate-topics"
+    callers:
+      roles:
+        - "tech:role/technology-researcher"
+        - "tech:role/innovation-generalizer"
+        - "tech:role/innovation-disseminator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Ranking is not decided and signals from AI & Agent Engineering have no context-map row (contract open questions 2 and 5)."
+
+  - id: "tech:operation/research-agenda-setting/propose-agenda-topic"
+    purpose: "Put a candidate topic the Technology researcher has chosen on the agenda draft, with where it came from."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Technology researcher role chooses a candidate topic for the
+      research agenda, such as a technology found by scouting. An AI agent may prepare the entry in a
+      session the Technology researcher is driving.
+    when_not_to_use: >-
+      Do not use it to put a topic on the draft because an AI agent ranked it. It does not make the
+      draft the agreed research agenda, and it recommends, approves, buys and runs nothing.
+    inputs:
+      - fact: "A candidate topic from scouting"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: conditional
+        note: "Or a candidate topic from a received innovation, or a stated tooling need."
+      - fact: "The Technology researcher's choice"
+        from: "tech:role/technology-researcher"
+        personal_data: false
+        required: always
+      - fact: "Strategic themes and technical priorities"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: which Management subdomain sends them, by which row, and whether they bind (contract open question 4)."
+    outputs:
+      - fact: "The agenda draft"
+        to: "tech:role/technology-researcher"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 4]
+    errors:
+      - "tech.not-found.candidate-topic-not-found"
+      - "tech.not-ready.agenda-topic-not-chosen"
+      - "tech.declined.outside-research-agenda-setting"
+      - "tech.undecided.unchosen-candidate-handling-not-defined"
+      - "tech.undecided.research-agenda-link-not-agreed"
+    permission: "tech:permission/research-agenda-setting/propose-agenda-topic"
+    callers:
+      roles:
+        - "tech:role/technology-researcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What happens to a candidate not chosen, and how strategic themes and technical priorities come in, are open (contract open questions 3 and 4)."
+
+  - id: "tech:operation/research-agenda-setting/record-agreed-research-agenda"
+    purpose: "Record that the Technical Team has reached consensus on the agenda draft, so that it stands as the agreed research agenda."
+    kind: command
+    when_to_use: >-
+      Use it once the Technical Team has reached consensus on the agenda draft in Consensus
+      decision-making. The consensus is an input fact from that capability, not something this
+      operation decides.
+    when_not_to_use: >-
+      Do not use it for a draft on which the team has not reached consensus, or on a vote or
+      tie-breaker. It does not plan the team's work or pass the agenda to planning by an assumed link.
+    inputs:
+      - fact: "The agenda draft"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: always
+      - fact: "The team's consensus on the agenda"
+        from: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The agreed research agenda"
+        to: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [3, 4]
+    errors:
+      - "tech.not-ready.research-agenda-not-agreed"
+      - "tech.undecided.research-agenda-link-not-agreed"
+    permission: "tech:permission/research-agenda-setting/record-agreed-research-agenda"
+    callers:
+      roles:
+        - "tech:role/technology-researcher"
+        - "tech:role/consensus-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How the agreed agenda reaches Team work planning has no context-map row (contract open question 4)."
+
+  - id: "tech:operation/research-agenda-setting/hand-over-topic-to-experiment"
+    purpose: "Pass a topic on the agreed research agenda to Practical experimentation as the item to investigate."
+    kind: command
+    when_to_use: >-
+      Use it when a topic on the agreed research agenda is to be investigated, as in stage 2 of
+      Scouting a new technology into an experiment. Practical experimentation is in the same subdomain.
+    when_not_to_use: >-
+      Do not use it for a topic chosen outside an agreed agenda: whether that needs the team's consensus
+      is not decided. It accepts no licence, starts no trial and readies no sandbox.
+    inputs:
+      - fact: "The agreed research agenda"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A chosen topic to investigate"
+        to: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [4]
+    errors:
+      - "tech.undecided.topic-selection-outside-agreed-agenda"
+      - "tech.not-found.candidate-topic-not-found"
+      - "tech.declined.outside-research-agenda-setting"
+    permission: "tech:permission/research-agenda-setting/hand-over-topic-to-experiment"
+    callers:
+      roles:
+        - "tech:role/technology-researcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a topic chosen between planning cycles may go on without the team's consensus is open (contract open question 1)."
+
+  - id: "tech:operation/research-agenda-setting/read-research-agenda"
+    purpose: "Read the agreed research agenda, or the agenda draft marked as a draft."
+    kind: query
+    when_to_use: >-
+      Use it to see what the Technical Team has agreed to investigate next, or what the Technology
+      researcher has chosen so far.
+    when_not_to_use: >-
+      It changes nothing. A draft is never shown as the agreed research agenda, and nothing on the agenda
+      is a recommendation or asks any team to act.
+    inputs:
+      - fact: "The agreed research agenda"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: conditional
+        note: "Or the agenda draft, shown as a draft."
+    outputs:
+      - fact: "The agreed research agenda"
+        to: "tech:role/technology-researcher"
+        personal_data: false
+      - fact: "The agenda draft"
+        to: "tech:role/technology-researcher"
+        personal_data: false
+    preconditions: []
+    guarantees: [3, 4]
+    errors:
+      - "tech.not-found.no-agreed-research-agenda"
+    permission: "tech:permission/research-agenda-setting/read-research-agenda"
+    callers:
+      roles:
+        - "tech:role/technology-researcher"
+        - "tech:role/innovation-generalizer"
+        - "tech:role/innovation-disseminator"
+        - "tech:role/work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No operation ranks candidate topics: the ranking criteria are not decided (contract open question 2)."
+  - "No operation sets an unchosen candidate aside: whether that happens here is open (contract open question 3)."
+  - "No event: no cross-domain contract carries strategic themes, technical priorities or the agreed agenda; the agenda's hand-on to Team work planning has no context-map row (contract open question 4)."
+  - "Other journeys use this capability; those uses are outside this design."

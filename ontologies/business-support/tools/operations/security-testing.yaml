@@ -1,0 +1,280 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/security-testing, for
+# mgmt:journey/certification-and-external-audit, stage 3.
+# The operations describe the hand-over to an outside security tester and what comes back,
+# not the tester's work. No operation buys, signs, fixes a finding or accepts a risk.
+
+id: "bss:tools/operations/security-testing"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/security-testing"
+contract: "bss:catalog/contract/security-testing"
+
+mode: "ai-led-human-approved"
+provider: "third-party"
+
+realization: provider_handover
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
+
+operations:
+  - id: "bss:operation/security-testing/propose-test-scope"
+    purpose: "Prepare the scope of an independent security test of a product or system, for approval."
+    kind: command
+    when_to_use: >-
+      Use it when a test falls due, or a release, a new system, a risk assessment or certification
+      readiness calls for one. A team's reason for a test is an input fact here, never something
+      this operation approves.
+    when_not_to_use: >-
+      Do not use it to engage or buy a tester, or to hand anything to a tester. Do not scope a
+      certification readiness test where the certification's requirements are not known.
+    inputs:
+      - fact: "The reason for a test"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From Security policy & risk for a test that falls due; no context-map row carries a request from a Product Team or the Management Team (contract open question 1)."
+      - fact: "The published security policies"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: conditional
+        note: "When they bear on the scope. None is in the repository."
+      - fact: "What the certification standard requires of testing"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "For certification readiness; no row and no source (contract open question 3)."
+    outputs:
+      - fact: "The proposed test scope, awaiting approval"
+        to: "bss:role/security-risk-architect"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "bss.undecided.certification-readiness-test-criteria"
+      - "bss.undecided.security-test-findings-handover-message"
+    permission: "bss:permission/security-testing/propose-test-scope"
+    callers:
+      roles:
+        - "bss:role/security-risk-architect"
+        - "bss:role/security-incident-responder"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/security-risk-architect"
+      moment: before_effect
+      what_is_approved: "The test scope, before anything is handed to a tester."
+    open: true
+    open_note: "How a request reaches Security policy & risk and what a certification standard requires are open (contract open questions 1 and 3)."
+
+  - id: "bss:operation/security-testing/approve-test-scope"
+    purpose: "Approve or decline a proposed test scope."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has reviewed the proposed scope.
+    when_not_to_use: >-
+      An AI agent never calls it. It engages, buys or signs nothing.
+    inputs:
+      - fact: "The proposed test scope, awaiting approval"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved test scope"
+        to: "bss:subdomain/security-policy-risk"
+        personal_data: false
+      - fact: "The record of the approvals"
+        to: "bss:subdomain/security-policy-risk"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "bss.declined.security-test-scope-not-accepted"
+    permission: "bss:permission/security-testing/approve-test-scope"
+    callers:
+      roles:
+        - "bss:role/security-risk-architect"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/security-risk-architect"
+      moment: before_effect
+      what_is_approved: "The test scope."
+    open: false
+    open_note: ""
+
+  - id: "bss:operation/security-testing/hand-over-test-scope"
+    purpose: "Hand the approved test scope to the outside tester engaged for the test."
+    kind: command
+    when_to_use: >-
+      Use it when the scope is approved and an outside tester is under contract. A person
+      holding the Security risk architect role drives it.
+    when_not_to_use: >-
+      Do not use it before a tester is engaged: it buys and signs nothing. Do not use it to give
+      a tester access to systems or data; access follows the access policy.
+    inputs:
+      - fact: "The approved test scope"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+      - fact: "That an outside tester is engaged"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Who buys and signs is not decided (contract open question 2)."
+    outputs:
+      - fact: "The approved test scope"
+        to: "external party: outside security tester"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 5]
+    errors:
+      - "bss.not-ready.security-test-scope-not-approved"
+      - "bss.not-ready.no-outside-security-tester-engaged"
+      - "bss.undecided.security-test-buyer"
+      - "bss.undecided.outside-security-tester-link"
+    permission: "bss:permission/security-testing/hand-over-test-scope"
+    callers:
+      roles:
+        - "bss:role/security-risk-architect"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/security-risk-architect"
+      moment: before_effect
+      what_is_approved: "That the approved scope goes to this tester."
+    open: true
+    open_note: "No external-party row for outside security testers, and who buys the test is open (contract open questions 2 and 4)."
+
+  - id: "bss:operation/security-testing/record-test-findings"
+    purpose: "Record the tester's findings, translated into Durion's terms, with proposed ratings for approval."
+    kind: command
+    when_to_use: >-
+      Use it when the outside tester has returned the findings of a test. AI may translate the
+      findings and propose ratings.
+    when_not_to_use: >-
+      Do not use it to pass findings to anyone; that follows approval. Do not rate where no
+      rating scale is defined.
+    inputs:
+      - fact: "The tester's findings"
+        from: "external party: outside security tester"
+        personal_data: false
+        required: always
+        note: "Whether findings may hold personal data is open (contract open question 6)."
+    outputs:
+      - fact: "The rated findings, awaiting approval"
+        to: "bss:role/security-risk-architect"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [3, 6]
+    errors:
+      - "bss.provider-unavailable.outside-security-tester-not-delivered"
+      - "bss.undecided.security-risk-rating-scale"
+      - "bss.undecided.outside-security-tester-link"
+    permission: "bss:permission/security-testing/record-test-findings"
+    callers:
+      roles:
+        - "bss:role/security-risk-architect"
+        - "bss:role/security-incident-responder"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/security-risk-architect"
+      moment: before_effect
+      what_is_approved: "The findings as recorded and their proposed ratings, before they are relied on."
+    open: true
+    open_note: "No rating scale is defined (contract open question 5); personal data in findings is open (open question 6)."
+
+  - id: "bss:operation/security-testing/approve-rated-findings"
+    purpose: "Approve or decline the rated findings so that they pass to the owning team and to Security operations & incident response."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has reviewed the rated findings.
+    when_not_to_use: >-
+      An AI agent never calls it. It fixes nothing and accepts no finding left unfixed.
+    inputs:
+      - fact: "The rated findings, awaiting approval"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The rated findings"
+        to: "open"
+        personal_data: false
+      - fact: "The rated findings"
+        to: "bss:subdomain/security-operations-incident-response"
+        personal_data: false
+      - fact: "The record of the approvals"
+        to: "bss:subdomain/security-policy-risk"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2, 3, 4]
+    errors:
+      - "bss.declined.security-test-findings-not-accepted"
+      - "bss.undecided.security-test-findings-handover-message"
+    permission: "bss:permission/security-testing/approve-rated-findings"
+    callers:
+      roles:
+        - "bss:role/security-risk-architect"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/security-risk-architect"
+      moment: before_effect
+      what_is_approved: "The rated findings passed to the owning team."
+    open: true
+    open_note: "No context-map row carries rated findings to the owning team or a readiness result to Standards or Compliance (contract open question 1)."
+
+  - id: "bss:operation/security-testing/read-rated-findings"
+    purpose: "Read the approved rated findings of a test of a product or system."
+    kind: query
+    when_to_use: >-
+      Use it when the owning team, Security operations & incident response, a risk assessment or a
+      certification readiness assessment needs the approved findings of a test.
+    when_not_to_use: >-
+      It never returns an unapproved rating. It says nothing about who accepts a finding left
+      unfixed, which is not decided.
+    inputs:
+      - fact: "The reason for a test"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Which product or system the results are asked for."
+    outputs:
+      - fact: "The rated findings"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "bss.not-ready.security-test-findings-not-approved"
+      - "bss.not-found.no-security-test-recorded"
+      - "bss.undecided.security-test-findings-handover-message"
+    permission: "bss:permission/security-testing/read-rated-findings"
+    callers:
+      roles:
+        - "bss:role/security-risk-architect"
+        - "bss:role/security-incident-responder"
+        - "mgmt:role/compliance-officer"
+        - "mgmt:role/standards-steward"
+        - "mgmt:role/workplace-technology-administrator"
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The Management Team and Product Team roles are listed from the journeys, although no context-map row carries findings to them (contract open question 1)."
+
+events: []
+
+open_questions:
+  - "No context-map row and no cross-domain contract carries a test request, rated findings or a readiness result between Security policy & risk and a Product Team, the Technical Team or the Management Team (contract open question 1), so no event is defined."
+  - "No external-party row connects outside security testers (contract open question 4)."
+  - "Who buys and signs for a test is not decided (contract open question 2); no operation buys or signs."
+  - "The rating scale is not defined (contract open question 5), so nothing can be rated today."
+  - "Who accepts a finding left unfixed is open (contract open question 7); no accept operation is designed."

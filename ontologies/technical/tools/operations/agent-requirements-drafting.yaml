@@ -1,0 +1,186 @@
+# Tool design for the capability "Agent requirements drafting". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/agent-requirements-drafting, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/agent-evaluation-tooling-release, stage 1, and the capability contract only.
+# Kept visible: these operations draft requirements. None submits to Standards, approves requirements,
+# sets a team's autonomy level or judges a team's agent.
+
+id: "tech:tools/operations/agent-requirements-drafting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/agent-requirements-drafting"
+contract: "tech:catalog/contract/agent-requirements-drafting"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+
+operations:
+  - id: "tech:operation/agent-requirements-drafting/record-agent-requirements-draft"
+    purpose: "Record a draft of the AI agent requirements, written with AI help, awaiting the Agent tooling engineer's confirmation."
+    kind: command
+    when_to_use: >-
+      Use it when requirements are called for, to evaluate an agent's actions or because none is approved
+      or they need revising, and the published security and privacy policies are at hand. An AI agent may
+      help draft, in a session a person is driving.
+    when_not_to_use: >-
+      Never restate or change a published policy. The draft is available to no one until it is confirmed,
+      and it never binds a team.
+    inputs:
+      - fact: "The call for requirements"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "No context-map row carries a Product Team's request into Automation & agent tooling."
+      - fact: "The published security and privacy policies"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+        note: "Graph relation; the only row ends in Technical standards (contract open question 2)."
+      - fact: "Evidence from agent methods and the tool catalog"
+        from: "tech:role/agent-methods-engineer"
+        personal_data: false
+        required: conditional
+        note: "Also the MCP generator maintainer; when drafting."
+      - fact: "The approved AI agent requirements in force"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: conditional
+        note: "When revising; none is approved yet."
+    outputs:
+      - fact: "A draft awaiting confirmation"
+        to: "tech:role/agent-tooling-engineer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "tech.declined.security-policy-changed-only-by-security-policy-risk"
+      - "tech.declined.outside-agent-requirements-drafting"
+      - "tech.undecided.policy-route-to-agent-requirements-drafting"
+      - "tech.undecided.agent-requirements-drafting-and-proposal-split"
+    permission: "tech:permission/agent-requirements-drafting/record-agent-requirements-draft"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+        - "tech:role/agent-methods-engineer"
+        - "tech:role/mcp-generator-maintainer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 and 4: the route of the policies, and the line with AI agent standards proposal."
+
+  - id: "tech:operation/agent-requirements-drafting/approve-agent-requirements-draft"
+    purpose: "Confirm a draft of the AI agent requirements, so that it may be put forward and read as the confirmed draft."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Agent tooling engineer role has written the draft and finds it
+      applies the published policies as they are.
+    when_not_to_use: >-
+      Never called by an AI agent alone. Confirming is not approval by Standards: the draft still binds no team.
+    inputs:
+      - fact: "A draft awaiting confirmation"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+      - fact: "The confirmation of the draft"
+        from: "tech:role/agent-tooling-engineer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The confirmed draft of the AI agent requirements"
+        to: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 2]
+    errors:
+      - "tech.not-found.agent-requirements-draft-not-found"
+      - "tech.declined.standard-proposal-binds-no-team"
+    permission: "tech:permission/agent-requirements-drafting/approve-agent-requirements-draft"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/agent-requirements-drafting/propose-agent-requirements"
+    purpose: "Put the confirmed draft forward to Technical standards, to be proposed as a standard."
+    kind: command
+    when_to_use: >-
+      Use it when the Agent tooling engineer has confirmed the draft and it is to go forward on the
+      standards path.
+    when_not_to_use: >-
+      It submits nothing to Standards and makes nothing binding: Technical standards proposes and Standards
+      approves. Do not use it while no context-map row carries the draft to Technical standards.
+    inputs:
+      - fact: "The confirmed draft of the AI agent requirements"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The confirmed draft of the AI agent requirements"
+        to: "tech:subdomain/technical-standards"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2, 5]
+    errors:
+      - "tech.not-ready.agent-requirements-draft-not-confirmed"
+      - "tech.not-found.agent-requirements-draft-not-found"
+      - "tech.undecided.agent-requirements-route-to-technical-standards"
+      - "tech.declined.outside-agent-requirements-drafting"
+    permission: "tech:permission/agent-requirements-drafting/propose-agent-requirements"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: no context-map row carries the draft to Technical standards."
+
+  - id: "tech:operation/agent-requirements-drafting/read-agent-requirements"
+    purpose: "Read the confirmed draft of the AI agent requirements, as requirements to evaluate against or to propose."
+    kind: query
+    when_to_use: >-
+      Use it when evaluation tooling is to be built and the requirements to evaluate against are sought,
+      or when a revision is considered.
+    when_not_to_use: >-
+      It never returns an unconfirmed draft as confirmed, and never returns a draft as approved.
+    inputs:
+      - fact: "The call for requirements"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The confirmed draft of the AI agent requirements"
+        to: "tech:role/agent-tooling-engineer"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [1, 2]
+    errors:
+      - "tech.not-ready.agent-requirements-draft-not-confirmed"
+      - "tech.not-found.agent-requirements-draft-not-found"
+      - "mgmt.not-ready.standard-not-approved"
+      - "tech.undecided.proposed-requirements-as-evaluation-criteria"
+    permission: "tech:permission/agent-requirements-drafting/read-agent-requirements"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+        - "tech:role/agent-methods-engineer"
+        - "tech:role/standards-proposer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 3: whether a draft may serve as evaluation criteria before approval."
+
+events: []
+
+open_questions:
+  - "No event is emitted: no cross-domain contract carries the draft to Technical standards."
+  - "No operation submits to Standards or approves requirements: that is Technical standards' and Standards'."

@@ -1,0 +1,230 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/marketing-training-delivery.
+
+id: "bss:tools/operations/marketing-training-delivery"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/marketing-training-delivery"
+contract: "bss:catalog/contract/marketing-training-delivery"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+
+operations:
+  - id: "bss:operation/marketing-training-delivery/propose-training-release"
+    purpose: "Prepare new, revised or adapted marketing training for approval."
+    kind: command
+    when_to_use: >-
+      Use it when marketing training is to be designed or revised: on a team's training
+      request, after a method or template changed, or to adapt an outside programme to
+      Durion's methods. Nothing is delivered until a person approves it.
+    when_not_to_use: >-
+      It produces no team's marketing and no corporate communications, and it teaches no
+      draft method as a shared method. It does not state a corporate brand rule or change
+      an outside provider's material beyond what the provider permits: no rule covers
+      these, so stop and raise the open question.
+    inputs:
+      - fact: "Training request"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "From a Product Team's Marketing or the Management Team's Brand & corporate communications; no context-map row carries it from Service request intake to this subdomain (contract open question 1)."
+      - fact: "Published marketing methods and templates"
+        from: "bss:subdomain/marketing-methods-training"
+        personal_data: false
+        required: always
+        note: "Only approved methods are taught as shared methods (precondition 3)."
+      - fact: "Method content for the training"
+        from: "bss:role/marketing-methods-steward"
+        personal_data: false
+        required: conditional
+        note: "When training is designed or revised."
+      - fact: "Shared training approach"
+        from: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+        required: open
+        note: "Its content is not recorded (contract open question 3)."
+      - fact: "Outside programme"
+        from: "external party: training provider"
+        personal_data: false
+        required: conditional
+        note: "Through an anti-corruption layer, when an outside programme is adapted."
+    outputs:
+      - fact: "Proposed training release"
+        to: "bss:role/marketing-analytics-trainer"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [2, 3, 5]
+    errors:
+      - "bss.not-ready.marketing-method-not-approved"
+      - "bss.declined.marketing-and-analysis-stay-with-team"
+      - "bss.undecided.service-request-handover-message"
+      - "bss.undecided.corporate-brand-in-marketing-methods"
+      - "bss.undecided.adaptation-rights-in-provider-materials"
+      - "bss.undecided.outside-training-programme-not-delivered"
+      - "bss.undecided.participant-data-for-outside-programme"
+    permission: "bss:permission/marketing-training-delivery/propose-training-release"
+    callers:
+      roles:
+        - "bss:role/marketing-analytics-trainer"
+        - "bss:role/marketing-methods-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/marketing-analytics-trainer"
+      moment: before_effect
+      what_is_approved: "The new, revised or adapted marketing training, before any team takes it."
+    open: true
+    open_note: "Whether the Marketing methods steward must also approve the method content (contract open question 2), the shared training approach (open question 3), accessibility (open question 4) and outside programmes (open question 6) are open."
+
+  - id: "bss:operation/marketing-training-delivery/approve-training-release"
+    purpose: "Approve a proposed marketing training release so that teams can take it."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has gone through the proposed
+      training and judges it sound. Declining leaves the last approved release as it is.
+    when_not_to_use: >-
+      An AI agent never calls it. It approves training only, never a team's marketing or a
+      corporate communication, and it is not an approval a team needs before taking
+      approved training.
+    inputs:
+      - fact: "Proposed training release"
+        from: "bss:subdomain/marketing-methods-training"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Approved marketing training"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+      - fact: "Approved marketing training"
+        to: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [2, 3]
+    errors:
+      - "bss.declined.marketing-training-release-not-accepted"
+      - "bss.not-ready.marketing-method-not-approved"
+    permission: "bss:permission/marketing-training-delivery/approve-training-release"
+    callers:
+      roles:
+        - "bss:role/marketing-analytics-trainer"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/marketing-analytics-trainer"
+      moment: before_effect
+      what_is_approved: "The new, revised or adapted marketing training, before any team takes it."
+    open: true
+    open_note: "Whether the Marketing methods steward's approval of the content is also needed is not recorded (contract open question 2)."
+
+  - id: "bss:operation/marketing-training-delivery/read-approved-training"
+    purpose: "Take approved self-paced marketing training, or look up which approved training exists."
+    kind: query
+    when_to_use: >-
+      Use it whenever a team member wants approved marketing training in the shared
+      methods for the team's own marketing. It needs no approval.
+    when_not_to_use: >-
+      It shows no training that has not been approved and returns training, never a
+      campaign, material or communication. Taking training is not a condition of any
+      team's work.
+    inputs:
+      - fact: "Training request"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "What the member wants training in; approved training needs no request."
+    outputs:
+      - fact: "Approved marketing training"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+      - fact: "Approved marketing training"
+        to: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 4]
+    errors:
+      - "bss.not-found.no-marketing-training-published"
+      - "bss.not-ready.marketing-training-not-approved"
+    permission: "bss:permission/marketing-training-delivery/read-approved-training"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+        - "mgmt:role/brand-communications-steward"
+        - "bss:role/marketing-analytics-trainer"
+        - "bss:role/marketing-methods-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries marketing training to the Technical Team, so none of its roles is a caller."
+
+  - id: "bss:operation/marketing-training-delivery/record-training-delivered"
+    purpose: "Record that approved marketing training was delivered to the requesting team, live or self-paced."
+    kind: command
+    when_to_use: >-
+      Use it when a live session has been held, or a team's requested self-paced training
+      has been taken, so the requesting team knows its request is met. Feedback on how
+      usable a method was goes with it to the Marketing methods steward.
+    when_not_to_use: >-
+      It records nothing about an individual: what may be recorded about participants is
+      not decided, so stop and raise the open question. It does not judge whether the
+      training was useful; no capability covers that.
+    inputs:
+      - fact: "Approved marketing training"
+        from: "bss:subdomain/marketing-methods-training"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Training request"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "When the training answered a request (contract open question 1)."
+    outputs:
+      - fact: "Training delivered"
+        to: "open"
+        personal_data: false
+      - fact: "Feedback on how usable the methods are"
+        to: "bss:role/marketing-methods-steward"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 4]
+    errors:
+      - "bss.not-ready.marketing-training-not-approved"
+      - "bss.undecided.training-participant-record"
+      - "bss.undecided.outside-training-programme-not-delivered"
+    permission: "bss:permission/marketing-training-delivery/record-training-delivered"
+    callers:
+      roles:
+        - "bss:role/marketing-analytics-trainer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/marketing-analytics-trainer"
+      moment: before_effect
+      what_is_approved: "That the requesting team received the approved training, before it is recorded as delivered."
+    open: true
+    open_note: "Whether 'Training delivered' names individuals and which subdomain holds it is open (contract open question 5); it goes to the requesting team, whose receiving subdomain is not named for it."
+
+events:
+  - id: "bss:event/marketing-training-delivery/marketing-training-approved"
+    direction: emits
+    fact: "Approved marketing training"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/marketing-methods-training-to-brand-corporate-communications-marketing-methods-training"
+    counterpart: "mgmt:subdomain/brand-corporate-communications"
+    operation: "bss:operation/marketing-training-delivery/approve-training-release"
+
+open_questions:
+  - "No operation reviews whether the training was useful: no Business Support capability covers it (gap in bss:journey/marketing-training-cycle, stage 4)."
+  - "The row 'marketing methods, training', Out to the team, for Product Teams has no cross-domain contract, so no event to Marketing (Product Team) is written."
+  - "Accessibility requirements for training material are not set out (contract open question 4)."
+  - "Choosing an outside trainer needs a person (graph mode reason); searching for a provider sits in External training programme sourcing, whose scope beyond people practice is open."

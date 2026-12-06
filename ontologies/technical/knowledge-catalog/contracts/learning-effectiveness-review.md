@@ -1,0 +1,124 @@
+---
+id: tech:catalog/contract/learning-effectiveness-review
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/learning-effectiveness-review
+graph_nodes: [tech:capability/learning-effectiveness-review]
+sources:
+  - tech:catalog/capability/learning-effectiveness-review
+  - tech:catalog/specification/learning-effectiveness-review
+  - tech:catalog/contract/development-planning
+  - tech:catalog/contract/experiment-based-learning
+  - tech:catalog/contract/capability-assessment
+  - tech:catalog/contract/mentor-matching
+  - tech:catalog/contract/readiness-review
+  - bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
+  - mgmt:catalog/invariant/only-management-ends-employment
+  - mgmt:catalog/policy/published-roles-and-base-pay
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+---
+
+# Learning effectiveness review: capability contract
+
+Promises a member in development, the Mentor and development planning that a member's progress finding is the Capability assessor's judgement of the member's growth against the agreed development plan, that an adjustment where growth falls short takes effect only once approved, that the review uses nothing said in Business Support coaching, and that a finding changes neither the plan nor the member's employment by itself. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The development plan | The member's agreed development plan | Onboarding & capability assessment (Development planning), by the context-map row "development plans" | yes | always |
+| Evidence of growth | The Mentor's evidence of the member's growth from mentoring and experiments | Mentor (role); Mentoring & skill growth (Experiment-based learning) | yes | always |
+| The assessment | The member's latest recorded assessment. Open: whether a periodic assessment is part of the check (entry, open question 4) | Onboarding & capability assessment (Capability assessment) | yes | when one has been recorded |
+| Evidence from training | What a course or certification showed of the member's growth. Open (entry, open question 8) | Mentoring & skill growth (External training and certification) | yes | Open |
+| The Capability assessor's judgement | Whether the member is showing the growth set out in the plan | Capability assessor (role) | yes | to record a finding |
+| Why growth stalled | What confidential conversations with the member and the Mentor showed. Open: what may be recorded (entry, open question 5) | Capability assessor and Mentor (roles); the member | yes | when growth falls short; Open |
+| Approval of an adjustment | That the adjustment is approved or declined. Open: by whom (entry, open question 1) | Talent pathway steward (role), as proposed | yes | to approve |
+| Whose progress is asked about | Which member a finding is read for | Whoever reads; held in Mentoring & skill growth | yes | when a finding is read |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| A prepared comparison, awaiting judgement | The member's evidence set against the plan, prepared with AI help; not a finding | Capability assessor (role) | yes |
+| The progress finding | Whether the member is showing the growth set out in the plan | Mentor (role); Onboarding & capability assessment (Development planning, for a revision of the plan); held in Mentoring & skill growth | yes |
+| A proposed adjustment, awaiting approval | A change to the learning approach for the member: the mentoring approach, the choice of experiments, the pairing, training, or a revision of the plan | Talent pathway steward (role) | yes |
+| The approved adjustment | The change to the learning approach, as approved | Mentor (role); Mentoring & skill growth (Mentor matching for a new pairing); Onboarding & capability assessment (Development planning for a revision) | yes |
+
+## Preconditions
+
+1. The member has an agreed development plan (`tech:catalog/contract/development-planning`, guarantee 3; specification, first scenario).
+2. The Mentor has given evidence of the member's growth from mentoring and experiments (`tech:catalog/contract/experiment-based-learning`, guarantee 5; graph edge from `tech:role/mentor`; first scenario).
+3. To record a finding: the Capability assessor has judged the comparison ("A comparison an AI agent prepares is not a progress finding"). Rests on the candidate mode reason.
+4. To propose or approve an adjustment: a progress finding records that the member is not showing the growth set out in the plan ("An adjustment where growth falls short does not take effect until it is approved").
+
+## Guarantees
+
+1. A progress finding states whether the member is showing the growth set out in the agreed development plan, and is available to the Mentor and to the revision of the plan ("A member's progress is checked against the development plan").
+2. A progress finding is the judgement of a person holding the Capability assessor role; a comparison an AI agent prepares is not given as a finding ("A comparison an AI agent prepares is not a progress finding"). Rests on the candidate mode.
+3. An adjustment to the learning approach takes effect only once it has been approved; until then the approach stays as it was ("An adjustment where growth falls short does not take effect until it is approved"). Rests on the secondary candidate mode; the approving role is open.
+4. A progress finding does not change the development plan or the pairing: the plan stands as agreed until it is revised in Development planning, and a new pairing is made only in Mentor matching ("A progress finding changes neither the plan nor the member's employment by itself"; `tech:catalog/contract/development-planning`, guarantee 2; `tech:catalog/contract/mentor-matching`, guarantee 2).
+5. Nothing said in Business Support coaching is asked for or used ("What a member says in Business Support coaching is not used in the review"; `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`).
+6. A finding or an adjustment never makes, changes or ends the member's employment or placement, sets no published role and no base pay, and is not a readiness finding (fourth scenario).
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| Progress is to be checked for a member whose development plan is not agreed | `tech.not-ready.development-plan-not-agreed` (existing) | No finding is recorded | Has the plan agreed (`tech:capability/development-planning`) |
+| The Mentor has given no evidence of the member's growth | `tech.not-ready.mentoring-evidence-not-given` (existing) | No finding is recorded | Asks the Mentor for the evidence |
+| A prepared comparison is to stand, or be read, as a finding and the Capability assessor has not judged it | `tech.not-ready.progress-not-judged-by-assessor` | No finding is given (guarantee 2) | Puts the comparison to the Capability assessor |
+| A finding is asked for and none has been recorded for the member | `tech.not-found.no-progress-finding` | Nothing is given | Asks for a check of progress |
+| An adjustment is proposed or approved and no finding records that growth falls short | `tech.not-ready.progress-finding-not-recorded` | Nothing is proposed or approved | Records the finding first |
+| An adjustment is to take effect and has not been approved | `tech.not-ready.adjustment-not-approved` | The learning approach stays as it was (guarantee 3) | Puts the adjustment to approval |
+| The adjustment is declined at approval | `tech.declined.adjustment-not-accepted` | The learning approach stays as it was | Changes the adjustment and proposes it again |
+| What was said in Business Support coaching is asked for or offered as evidence | `tech.not-permitted.coaching-content-not-used` | Nothing of it is used (guarantee 5) | Works from the Mentor's evidence and the member's own account |
+| The review is asked to revise the plan, make a pairing, judge readiness, or change the member's TMLU, role, pay or employment | `tech.declined.outside-learning-effectiveness-review` | Nothing of it is done (guarantees 4 and 6) | Development planning, Mentor matching, Readiness review or the Management Team, as the case is |
+| A check is asked for and no rule says when one is due, or what counts as showing the planned growth | `tech.undecided.progress-review-measure-not-defined` | Open | Stops and raises the open question (entry, open questions 2 and 3) |
+| Reasons why growth stalled are to be recorded, and no rule says what may be recorded of confidential conversations | `tech.undecided.stalled-growth-record-not-defined` | Nothing of the conversations is recorded on an assumption | Stops and raises the open question (entry, open question 5) |
+| The member disagrees with the finding | `tech.undecided.progress-finding-disputed` | The finding stands as recorded | Stops and raises the open question (entry, open question 6) |
+| The member or the Mentor leaves, or the placement ends, during the review | `tech.withdrawn.person-left-during-development` (existing) | Open; guarantee 6 still holds | Open (`tech:journey/departure-during-development`) |
+
+## Rules enforced
+
+- `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`: guarantee 5 and the not-permitted error.
+- `mgmt:catalog/invariant/only-management-ends-employment`: guarantee 6.
+- `mgmt:catalog/policy/published-roles-and-base-pay`: point 1 (guarantee 6).
+- No policy or invariant on reviewing learning exists. Guarantees 2 and 3 rest on the candidate modes only.
+
+## Related capabilities
+
+Edges to other capabilities of `tech:journey/mentoring-and-skill-growth` only. Report only; proposed.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Learning effectiveness review | requires | Development planning (`tech:capability/development-planning`) | Precondition 1 holds only because an agreed plan was made there (its guarantee 3; graph: Onboarding & capability assessment is "source of the development plans") |
+| Learning effectiveness review | requires | Experiment-based learning (`tech:capability/experiment-based-learning`) | Precondition 2 holds only because the Mentor's evidence of growth was recorded there (its guarantee 5; stages 2 and 4) |
+| Learning effectiveness review | parallel_with | Capability assessment (`tech:capability/capability-assessment`) | Both in stage 4, "Check of progress against the plan". Not `requires`: whether a periodic assessment is part of the check is open (entry, open question 4) |
+
+The order stage 4, then stage 5 ("Revision of the development plan") is not reported as a second edge to Development planning, which this review already `requires`; no source says which findings start a revision, so no `triggers` edge is reported either.
+
+No edge is reported to Business Support's coaching (stage 3): the review uses nothing said in coaching (guarantee 5), and coaching is at the member's request.
+
+## Links
+
+- Capability entry: [`../capabilities/learning-effectiveness-review.md`](../capabilities/learning-effectiveness-review.md)
+- Specification: [`../specifications/learning-effectiveness-review.feature`](../specifications/learning-effectiveness-review.feature)
+- Rules: [`coaching-content-stays-behind-confidentiality-wall`](../../../business-support/knowledge-catalog/policies/coaching-content-stays-behind-confidentiality-wall.md), [`only-management-ends-employment`](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md), [`published-roles-and-base-pay`](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md)
+- Decisions: none names a review of learning.
+- Cross-domain contracts it relies on: none. Its inputs and outputs stay inside Talent Development, whose subdomains may share a model; coaching does not reach it.
+
+## Open questions
+
+1. Who approves an adjustment (entry, open question 1). The tool design names the Talent pathway steward; guarantee 3 names no role.
+2. What counts as showing the planned growth, and when a check is due (entry, open questions 2 and 3). `tech.undecided.progress-review-measure-not-defined` stands in for the answer.
+3. Whether a periodic Capability assessment is part of the check (entry, open question 4).
+4. What may be recorded of confidential conversations, who may read a finding and for how long (entry, open question 5).
+5. What follows when the member disagrees (entry, open question 6).
+6. Whether the finding passes to Readiness review (entry, open question 7). Not promised; only the Mentor's evidence crosses by the row "readiness".
+7. The review across members (`tech:journey/talent-practice-review` and others) is not covered.
+8. Whether any law bears on development reviews or employees' access to them (entry, open question 9). No source is in the RAG.

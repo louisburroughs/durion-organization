@@ -1,0 +1,205 @@
+# Tool design for the capability "Ontology coverage measurement". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/ontology-coverage-measurement, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/migration-method-development, stage 4, and the capability contract.
+# Kept visible: no operation here changes a product's ontology, approves or holds a team's
+# release, or requires a team to run the tooling. A Product Team's own runs of the offered
+# tooling are the team's and are not operations of this file. The approval blocks are the
+# Ontology quality toolsmith's review AFTER the effect; nothing waits on them.
+
+id: "tech:tools/operations/ontology-coverage-measurement"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/ontology-coverage-measurement"
+contract: "tech:catalog/contract/ontology-coverage-measurement"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: ontology quality tooling Durion builds."
+
+operations:
+  - id: "tech:operation/ontology-coverage-measurement/record-coverage-measurement"
+    purpose: "Measure how much of a domain an ontology covers against a coverage definition, and record the result."
+    kind: command
+    when_to_use: >-
+      Use it when the Technical Team measures an ontology in a tools-development sandbox: while
+      developing the tooling, to check an application's ontology after a trial transfer, or for a
+      baseline or diagnosis a Product Team asked for. A coverage definition must exist.
+    when_not_to_use: >-
+      It changes no entry of the ontology and approves or requires nothing of a team. It never runs
+      in production. Do not use it to show an ontology preserved after a transfer: that measure is
+      not defined.
+    inputs:
+      - fact: "The ontology to measure"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "A product ontology (pt:domain/product-ontology) or a trial transfer's ontology from Technology transfer experiments; no context-map row carries the latter (contract open question 5). Whether a product ontology's RAG holds personal data is open (entry, open question 8)."
+      - fact: "The coverage definition"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+        note: "Open: what coverage means and what the definition holds (contract open question 1)."
+      - fact: "The sources the AI compares against, and the limits of the comparison"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Contract open question 3."
+      - fact: "That a tools-development sandbox is ready"
+        from: "tech:subdomain/tools-development-sandboxes"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The coverage measurement"
+        to: "tech:role/ontology-quality-toolsmith"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "tech.not-found.ontology-to-measure-not-found"
+      - "tech.not-ready.coverage-definition-not-available"
+      - "tech.undecided.coverage-meaning-not-agreed"
+      - "tech.undecided.coverage-comparison-limits-not-set"
+      - "tech.not-ready.measurement-sandbox-not-available"
+      - "tech.undecided.sandbox-data-rules-not-stated"
+      - "tech.undecided.ontology-preservation-measure-not-defined"
+      - "tech.undecided.coverage-measurement-route-not-agreed"
+      - "tech.declined.outside-ontology-coverage-measurement"
+    permission: "tech:permission/ontology-coverage-measurement/record-coverage-measurement"
+    callers:
+      roles:
+        - "tech:role/ontology-quality-toolsmith"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/ontology-quality-toolsmith"
+      moment: after_effect
+      what_is_approved: "That an AI estimate of coverage is sound against the coverage definition; never a change to the ontology or a decision about a team's release."
+    open: true
+    open_note: "Contract open questions 1, 2, 3 and 5: the meaning of coverage, preservation after a transfer, the limits of the comparison and the migration journey's routes."
+
+  - id: "tech:operation/ontology-coverage-measurement/read-coverage-measurement"
+    purpose: "Read a recorded coverage measurement, with the definition it was made against and whether AI estimated it."
+    kind: query
+    when_to_use: >-
+      Use it to review a measurement afterwards, or to read the result of a trial transfer's check or
+      of a baseline or diagnosis.
+    when_not_to_use: >-
+      It changes nothing. It is not a judgement that an ontology survived a transfer. Passing the
+      result to another domain has no agreed route.
+    inputs:
+      - fact: "The coverage measurement"
+        from: "tech:subdomain/ontology-quality-validation-tooling"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The coverage measurement"
+        to: "tech:role/ontology-quality-toolsmith"
+        personal_data: false
+    preconditions: [5]
+    guarantees: [1, 3]
+    errors:
+      - "tech.not-found.coverage-measurement-not-found"
+      - "tech.undecided.coverage-measurement-found-wrong-at-review"
+      - "tech.undecided.coverage-measurement-route-not-agreed"
+      - "tech.undecided.coverage-results-sharing-not-defined"
+    permission: "tech:permission/ontology-coverage-measurement/read-coverage-measurement"
+    callers:
+      roles:
+        - "tech:role/ontology-quality-toolsmith"
+        - "tech:role/ontology-methodologist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 4, 5 and 6: results shared back, the route to Technology portability & migration methods, and what follows an estimate found wrong."
+
+  - id: "tech:operation/ontology-coverage-measurement/publish-coverage-tooling"
+    purpose: "Offer a validated version of the coverage tooling for Product Teams to run on their own ontologies."
+    kind: command
+    when_to_use: >-
+      Use it once a version of the coverage tooling has been validated on more than one ontology, to
+      make it available to every Product Team as a service.
+    when_not_to_use: >-
+      Do not use it for an unvalidated version. It installs nothing in a product, requires no team to
+      run the tooling and is not an approval gate.
+    inputs:
+      - fact: "That a tooling version is validated"
+        from: "tech:subdomain/generalization-validation"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The offered coverage tooling"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [5]
+    errors:
+      - "tech.not-ready.coverage-tooling-not-validated"
+      - "tech.declined.outside-ontology-coverage-measurement"
+    permission: "tech:permission/ontology-coverage-measurement/publish-coverage-tooling"
+    callers:
+      roles:
+        - "tech:role/ontology-quality-toolsmith"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/ontology-quality-toolsmith"
+      moment: after_effect
+      what_is_approved: "That the version offered was the validated one; never whether a team adopts it."
+    open: true
+    open_note: "Whether offering a tooling version should wait for a person is not recorded; the capability's candidate mode makes it unattended. Whether coverage tooling is listed in the one register of recommendations is open (entry, open question 7)."
+
+  - id: "tech:operation/ontology-coverage-measurement/list-offered-coverage-tooling"
+    purpose: "List the coverage tooling versions offered to Product Teams, or that none is offered yet."
+    kind: query
+    when_to_use: >-
+      Use it when a Product Team's Catalog steward, or the Ontology quality toolsmith, wants to know
+      which coverage tooling is offered.
+    when_not_to_use: >-
+      It changes nothing and shows nothing of any team's results or of which teams run the tooling.
+    inputs:
+      - fact: "The offered coverage tooling"
+        from: "tech:subdomain/ontology-quality-validation-tooling"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The offered coverage tooling"
+        to: "pt:role/catalog-steward"
+        personal_data: false
+    preconditions: []
+    guarantees: [5]
+    errors:
+      - "tech.not-found.ontology-validation-tooling-not-offered"
+    permission: "tech:permission/ontology-coverage-measurement/list-offered-coverage-tooling"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+        - "tech:role/ontology-quality-toolsmith"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "tech:event/ontology-coverage-measurement/coverage-tooling-offered"
+    direction: emits
+    fact: "That a validated version of the coverage tooling is offered"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling"
+    counterpart: "pt:subdomain/catalog-stewardship-change-control"
+    operation: "tech:operation/ontology-coverage-measurement/publish-coverage-tooling"
+
+open_questions:
+  - "No operation records a Product Team's own run of the offered tooling: the results are the team's, and whether they come back is not defined (contract open question 4)."
+  - "No operation hands a measurement to Technology portability & migration methods or takes a trial's ontology from Technology transfer experiments: no context-map row (contract open question 5)."
+  - "No operation corrects a measurement found wrong at review: what follows is not recorded (contract open question 6)."
+  - "The secondary mode (deterministic: counting entries) has no operation of its own; which part is plain code depends on what coverage means (contract open question 1)."
+  - "Other journeys use this capability (baseline, coaching, practice assessment, the Product Team's pre-release check and rule review); only their shared needs are designed here."

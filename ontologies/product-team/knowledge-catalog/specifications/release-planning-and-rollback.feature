@@ -1,0 +1,54 @@
+# id: pt:catalog/specification/release-planning-and-rollback
+# status: draft
+# steward: TBD
+# capability: pt:capability/release-planning-and-rollback
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/release-deployment; pt:catalog/contract/incident-response; tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
+# Roles are candidates from the Product Team graph. No times, thresholds or risk levels are stated because none is recorded.
+# The Delivery engineer's acceptance of the deployment risk rests on the graph's candidate mode (AI-led and human-approved)
+#          and its reason ("a role accepts the deployment risk for each release"); that it is this role is Proposed.
+# Not specified because undecided: who decides a roll-back during a product incident; how a higher-risk release is agreed;
+#          notice of a release to customers themselves; when a roll-back is chosen over a fix; the state of production
+#          after a failed deployment.
+Feature: Release planning and rollback
+  Planning each release, weighing its deployment risk, preparing the way back
+  and telling those affected what is changing.
+
+  # Graph mode reason; pt:journey/production-release, stage 1.
+  Scenario: A release plan stands only once the Delivery engineer has accepted its deployment risk
+    Given Product engineering has passed a release to DevOps
+    And a plan for it, with its deployment risk weighed, has been drafted
+    And the Delivery engineer has not accepted the deployment risk
+    Then the plan does not stand and the release is not ready for Release deployment
+    When the Delivery engineer accepts the deployment risk
+    Then the release plan stands and the release is ready for Release deployment
+
+  # Graph description ("preparing the way back"); Site reliability engineer, "Roll-back readiness";
+  # pt:journey/production-release, stage 1 before stage 4.
+  Scenario: Every planned release has a prepared way back before it is deployed
+    Given a release is being planned
+    When its plan is put forward for the Delivery engineer
+    Then the plan includes the way back to the version running before it
+    And the Site reliability engineer's view of roll-back readiness is part of it
+
+  # pt:journey/production-release, stage 6 and outcome; pt:journey/product-incident, stage 4;
+  # Site reliability engineer, "post-release health checks"; pt:catalog/contract/incident-response, guarantee 1.
+  Scenario: A roll-back returns production to the prepared way back
+    Given a release has failed in production, or a product incident is being handled and the release is to be taken back
+    And a way back was prepared for the release
+    When the roll-back has been approved
+    Then production runs the version the way back leads to
+    And the Site reliability engineer checks production health after the roll-back
+    And a product incident stays with the Incident coordinator until service is restored
+
+  # Graph edge to Customer support ("destination of notice of what a release changes"); pt:journey/production-release, stage 3.
+  Scenario: Customer support is told what a release changes
+    Given a release plan stands
+    When the release is to go to production
+    Then Customer support is told what the release changes
+
+  # Product Team context map, design principle 2; tech cross-domain contract, Permitted interactions.
+  Scenario: An offered release and roll-back practice is advice the team adopts by choice
+    Given the Technical Team offers a release or roll-back practice
+    When the team plans its releases
+    Then the team decides whether to use the practice
+    And the Technical Team plans, deploys and rolls back nothing in the product

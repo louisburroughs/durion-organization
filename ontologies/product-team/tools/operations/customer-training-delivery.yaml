@@ -1,0 +1,204 @@
+# Tool design for the capability "Customer training delivery". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/customer-training-delivery, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: AI may draft course material, but nothing is used to train
+# customers until the Education content author approves it; live training is
+# led by a person; nothing is taught beyond the approved catalog.
+
+id: "pt:tools/operations/customer-training-delivery"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/customer-training-delivery"
+contract: "pt:catalog/contract/customer-training-delivery"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer support desk."
+
+operations:
+  - id: "pt:operation/customer-training-delivery/propose-course-material"
+    purpose: "Draft course material for a stated training need, from the published language."
+    kind: command
+    when_to_use: >-
+      Use it when a training need has been stated and course material is to be drafted or revised.
+      The draft is not used until the Education content author has checked and approved it.
+    when_not_to_use: >-
+      Never with no person present, and never to approve material: that is approve-course-material.
+      It never teaches meaning that is not in the approved catalog and changes no catalog entry.
+    inputs:
+      - fact: "The training need"
+        from: "pt:role/education-content-author"
+        personal_data: false
+        required: always
+        note: "May come from the Onboarding specialist, the Customer success partner or the Support specialist; no context-map row carries a request from Marketing (contract open question 8)."
+      - fact: "The published language"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The approved help content"
+        from: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
+        required: conditional
+        note: "When the training draws on it."
+      - fact: "Accessibility requirements for training"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "No capability covers it (contract open question 1)."
+    outputs:
+      - fact: "The draft course material"
+        to: "pt:role/education-content-author"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-ready.training-need-not-stated"
+      - "pt.not-found.published-language-entry-not-found"
+      - "pt.not-ready.entry-not-approved-for-publishing"
+      - "pt.undecided.launch-readiness-handover-not-agreed"
+    permission: "pt:permission/customer-training-delivery/propose-course-material"
+    callers:
+      roles:
+        - "pt:role/education-content-author"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/education-content-author"
+      moment: before_effect
+      what_is_approved: "The draft course material, before it is used to train customers."
+    open: true
+    open_note: "Contract open questions 1 and 8: accessibility, and a request from Product launch coordination."
+
+  - id: "pt:operation/customer-training-delivery/approve-course-material"
+    purpose: "Approve drafted course material after checking it, so that it can be used to train customers; or decline it."
+    kind: command
+    when_to_use: >-
+      Use it when the draft has been checked and the Education content author stands behind what it teaches.
+      Declining is recorded here too: declined material does not stand.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It does not certify that the material passed an accessibility check or the disclosure gate: neither is defined.
+    inputs:
+      - fact: "The draft course material"
+        from: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The approval of the course material"
+        from: "pt:role/education-content-author"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The approved course material"
+        to: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [2, 3]
+    errors:
+      - "pt.declined.course-material-not-accepted"
+      - "pt.undecided.training-accessibility-check"
+      - "pt.undecided.publication-outside-the-team"
+    permission: "pt:permission/customer-training-delivery/approve-course-material"
+    callers:
+      roles:
+        - "pt:role/education-content-author"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/education-content-author"
+      moment: before_effect
+      what_is_approved: "The draft course material, before it is used to train customers."
+    open: true
+    open_note: "Contract open questions 1 and 4: accessibility, publication outside the team and the disclosure gate."
+
+  - id: "pt:operation/customer-training-delivery/record-training-delivered"
+    purpose: "Record that training for a need was delivered to a customer's users from approved course material, and what delivering it showed."
+    kind: command
+    when_to_use: >-
+      Use it after the Education content author or the Onboarding specialist has led the training.
+      What customers found hard or missing goes on to Help content currency.
+    when_not_to_use: >-
+      Never with no person present, and never for training given from material that was not approved.
+      It names no attendee until a rule says whether and where they are recorded.
+    inputs:
+      - fact: "The approved course material"
+        from: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Who is to be trained"
+        from: "external party: customers"
+        personal_data: true
+        required: open
+        note: "Whether attendees are recorded is open (contract open question 2); on no recorded context-map link (open question 3)."
+    outputs:
+      - fact: "That training was delivered"
+        to: "pt:subdomain/customer-success-accounts"
+        personal_data: false
+      - fact: "What delivering the training showed"
+        to: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [4]
+    errors:
+      - "pt.not-ready.course-material-not-approved"
+      - "pt.not-found.customer-training-not-found"
+      - "pt.undecided.training-attendance-record"
+      - "pt.undecided.training-route-to-customers"
+    permission: "pt:permission/customer-training-delivery/record-training-delivered"
+    callers:
+      roles:
+        - "pt:role/education-content-author"
+        - "pt:role/onboarding-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 and 3: the record of who was trained, and the route to customers."
+
+  - id: "pt:operation/customer-training-delivery/read-training"
+    purpose: "Read the training for a need: its course material, whether the material is approved, and whether it was delivered."
+    kind: query
+    when_to_use: >-
+      Use it to prepare or lead training, or to see what a customer has been trained on for an account review or onboarding.
+    when_not_to_use: >-
+      It changes nothing. A draft is never returned as material that can be used.
+    inputs:
+      - fact: "The training need asked about"
+        from: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The approved course material"
+        to: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "pt.not-found.customer-training-not-found"
+    permission: "pt:permission/customer-training-delivery/read-training"
+    callers:
+      roles:
+        - "pt:role/education-content-author"
+        - "pt:role/onboarding-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No operation checks accessibility: no capability covers it (contract open question 1)."
+  - "No event is written: what the capability hands on stays inside Customer Experience, and nothing crosses to Customers on a recorded link (contract open question 3)."
+  - "The personal-data flags assume course material names and shows no person; they have not been reviewed by Data Management & Security."

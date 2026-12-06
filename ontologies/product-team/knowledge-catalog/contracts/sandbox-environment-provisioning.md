@@ -1,0 +1,100 @@
+---
+id: pt:catalog/contract/sandbox-environment-provisioning
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/sandbox-environment-provisioning
+graph_nodes: [pt:capability/sandbox-environment-provisioning]
+sources:
+  - pt:catalog/capability/sandbox-environment-provisioning
+  - pt:catalog/specification/sandbox-environment-provisioning
+  - pt:catalog/policy/team-keeps-its-own-product-development-sandboxes
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Sandbox environment provisioning: capability contract
+
+Promises the team's members that a sandbox they ask for within the limits is created from the template as a non-production environment of the team's own, that it is never used to run the product for customers, and that it is removed on request. Written for `pt:journey/feature-delivery`, stage 5, with the request and removal from `pt:journey/sandbox-lifecycle`. Sits in **SRE** (`pt:subdomain/sre`). Draft of a candidate capability; roles are candidates and "sandbox template" and "sandbox limits" are *Proposed* names.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The sandbox request | That a member needs a non-production environment, and for what | Product engineering (row "fixes, sandbox environments"); Product engineer, Innovation liaison | no | always |
+| The sandbox template | How a sandbox is created, as code | Site reliability engineer, with the Delivery engineer's infrastructure templates (graph roles) | no | always |
+| The sandbox limits | What a sandbox may be. Open: what they hold (open question 3) | Site reliability engineer (graph mode reason) | no | always |
+| Data for the sandbox | Data used in development and testing | Open: whether production or customer data may be used (open question 1) | open | open |
+| The removal request | That a sandbox is no longer needed | Member using it | no | to remove |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The provided sandbox | A non-production environment, created from the template, available for development and testing | Product engineering (row "fixes, sandbox environments") | no |
+| The removal of a sandbox | That the sandbox no longer exists | Product engineering | no |
+
+## Preconditions
+
+1. A sandbox template exists (scenario "A member who needs a non-production environment is given a sandbox from the template"; graph mode reason).
+2. The request is within the sandbox limits (scenarios "A member who needs a non-production environment is given a sandbox from the template", "A request outside the sandbox limits is not met").
+
+## Guarantees
+
+1. A request within the limits is met with a sandbox created from the template, available for development and testing (scenario "A member who needs a non-production environment is given a sandbox from the template").
+2. A request outside the limits creates no sandbox (scenario "A request outside the sandbox limits is not met").
+3. A sandbox is a non-production environment and is never used to run the product for customers; that is done in production, through DevOps (scenario "A sandbox is never used to run the product for customers"; policy point 3; domain map, DevOps).
+4. The team's sandboxes are its own, provided in SRE, and not the Technical Team's tools-development sandboxes (scenario "The team's sandboxes are its own"; policy points 1 and 2).
+5. A sandbox is removed on request (scenario "A sandbox is removed on request").
+
+It promises nothing about which data a sandbox may hold, beyond its being non-production (open question 1), nor about retiring sandboxes nobody asks to remove (open question 2).
+
+## Error behaviour
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A sandbox is asked for and no template exists | `pt.not-ready.sandbox-template-not-defined` | No sandbox is created | Have the Site reliability engineer publish a template |
+| The request is outside the sandbox limits | `pt.declined.sandbox-request-outside-limits` | No sandbox is created (guarantee 2) | Change the request, or raise the limits with the Site reliability engineer |
+| A sandbox is looked for, or its removal asked, and it does not exist | `pt.not-found.sandbox-not-found` | Nothing changes | Check which sandbox is meant |
+| A sandbox would be used to run the product for customers | `pt.not-permitted.sandbox-used-as-production` | It is not so used (guarantee 3) | Deploy through DevOps (Release deployment) |
+| Production or customer data is to enter a sandbox | `pt.undecided.production-or-customer-data-in-sandbox` | No such data is placed in a sandbox on an assumption | Stop and raise the open question with Data Management & Security (open question 1) |
+| A sandbox nobody asks to remove is to be retired, or its cost is to be settled | `pt.undecided.sandbox-retirement-and-cost` | The sandbox stays; nothing is removed on an assumption | Stop and raise the open question (open question 2) |
+| Someone outside the team asks to use the team's sandbox | `pt.undecided.sandbox-use-outside-the-team` | No access is given on an assumption | Stop and raise the open question (open question 4) |
+| The cloud or technology provider the sandbox runs on is unavailable | `pt.provider-unavailable.cloud-or-technology-provider-unavailable` (existing) | No sandbox is created or removed | Try again |
+
+## Rules enforced
+
+- `pt:catalog/policy/team-keeps-its-own-product-development-sandboxes`: guarantees 3 and 4.
+- `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 2: guarantee 4.
+- Preconditions 1 and 2 and guarantees 1, 2 and 5 rest on the graph's candidate mode and its reason, not on a catalog rule.
+
+## Related capabilities
+
+Edges within `pt:journey/feature-delivery`.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/sandbox-environment-provisioning` | precedes | `pt:capability/feature-implementation` | Row "SRE provides the sandboxes where changes are tried first"; `pt:journey/sandbox-lifecycle`, provision (stage 2) before use (stage 3). Mere order: the feature implementation contract does not require a sandbox |
+| `pt:capability/sandbox-environment-provisioning` | precedes | `pt:capability/automated-testing` | `pt:journey/sandbox-lifecycle`, stage 2 before stage 3. Mere order |
+
+## Links
+
+- Capability entry: [`../capabilities/sandbox-environment-provisioning.md`](../capabilities/sandbox-environment-provisioning.md)
+- Specification: [`../specifications/sandbox-environment-provisioning.feature`](../specifications/sandbox-environment-provisioning.feature)
+- Rules: [`../policies/team-keeps-its-own-product-development-sandboxes.md`](../policies/team-keeps-its-own-product-development-sandboxes.md); [`tools-development-sandboxes-are-non-production`](../../../technical/knowledge-catalog/policies/tools-development-sandboxes-are-non-production.md)
+- Decisions: Technical domain map, Decisions from review, "Lab environments"
+- Cross-domain contracts it relies on: none; the sandboxes pass to Product engineering inside the Product Development domain
+
+## Open questions
+
+1. Whether production or customer data may enter a sandbox, and on what terms (journey-map gap, `pt:journey/sandbox-lifecycle`, stage 2).
+2. Retiring sandboxes nobody asks to remove, and their cost (journey-map gap, stage 4).
+3. What the sandbox template and limits hold, and how a change to them is agreed.
+4. Whether anyone outside the team may use its sandbox.
+5. The external-party row for cloud and technology providers lands in DevOps, not SRE.
+6. No Product Team capability keeps a sandbox apart from production.

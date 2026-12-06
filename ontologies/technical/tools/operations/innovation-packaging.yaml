@@ -1,0 +1,201 @@
+# Tool design for the capability "Innovation packaging". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/innovation-packaging, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/domain-agent-tooling-release, stage 5, and the capability contract only.
+id: "tech:tools/operations/innovation-packaging"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/innovation-packaging"
+contract: "tech:catalog/contract/innovation-packaging"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a shared component registry."
+
+operations:
+  - id: "tech:operation/innovation-packaging/propose-package"
+    purpose: "Assemble a package from a validated innovation and put it to the Innovation disseminator for approval."
+    kind: command
+    when_to_use: >-
+      Use it when the Innovation generalizer has approved a validation result showing an item, in this
+      journey agent tooling, works beyond its origin, and the item is to become a reusable asset. The
+      assembled package is released to nobody until it is approved.
+    when_not_to_use: >-
+      Never for an item without an approved validation result. It records nothing in the recommendation
+      and adoption register, runs nothing in a product and obliges no team to adopt anything.
+    inputs:
+      - fact: "The validated innovation"
+        from: "tech:subdomain/generalization-validation"
+        personal_data: false
+        required: always
+      - fact: "A shared model for reuse"
+        from: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+        required: conditional
+        note: "When the item is a registered shared model; not in this journey."
+    outputs:
+      - fact: "The assembled package, awaiting approval"
+        to: "tech:role/innovation-disseminator"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3, 4, 5]
+    errors:
+      - "tech.not-ready.innovation-not-validated"
+      - "tech.undecided.package-contents-not-defined"
+      - "tech.undecided.reuse-readiness-before-packaging"
+      - "tech.declined.packaging-is-not-registering"
+      - "tech.declined.components-are-provided-not-run"
+    permission: "tech:permission/innovation-packaging/propose-package"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+        - "tech:role/innovation-generalizer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/innovation-disseminator"
+      moment: before_effect
+      what_is_approved: "That the assembled package is fit to release as a packaged innovation."
+    open: true
+    open_note: "Contract open questions 1 and 2: what a package holds, and whether a readiness judgement must come first."
+
+  - id: "tech:operation/innovation-packaging/approve-package"
+    purpose: "Approve an assembled package, so that it is a packaged innovation passed to Adoption documentation and to Reusable frameworks & components."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Innovation disseminator role has checked the assembled package
+      against the validated innovation and agrees other teams could pick it up.
+    when_not_to_use: >-
+      Never called by an AI agent. Approving takes nothing into the maintained component set, records
+      nothing in the register and puts nothing before the Product Teams until its documentation is approved.
+    inputs:
+      - fact: "The assembled package, awaiting approval"
+        from: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+        required: always
+      - fact: "The approval"
+        from: "tech:role/innovation-disseminator"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The packaged innovation"
+        to: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 4, 5]
+    errors:
+      - "tech.not-ready.package-not-assembled"
+      - "tech.not-ready.innovation-not-validated"
+      - "tech.undecided.package-contents-not-defined"
+      - "tech.undecided.what-counts-as-a-recommendation"
+    permission: "tech:permission/innovation-packaging/approve-package"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/innovation-disseminator"
+      moment: before_effect
+      what_is_approved: "That the package is released as a packaged innovation."
+    open: true
+    open_note: "Contract open questions 3 and 4: whether the packaged tooling goes to Component intake, and whether the register holds the Technical Team's own tooling."
+
+  - id: "tech:operation/innovation-packaging/decline-package"
+    purpose: "Decline an assembled package, so that it is not released."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Innovation disseminator role finds the assembled package not fit
+      for other teams to pick up.
+    when_not_to_use: >-
+      Never called by an AI agent. Declining a package withdraws no packaged innovation already approved
+      and says nothing about the validation result.
+    inputs:
+      - fact: "The assembled package, awaiting approval"
+        from: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+        required: always
+      - fact: "The approval"
+        from: "tech:role/innovation-disseminator"
+        personal_data: false
+        required: always
+        note: "Here: declined."
+    outputs:
+      - fact: "That the package was declined"
+        to: "tech:role/innovation-disseminator"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2]
+    errors:
+      - "tech.not-ready.package-not-assembled"
+      - "tech.declined.package-not-accepted"
+    permission: "tech:permission/innovation-packaging/decline-package"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/innovation-disseminator"
+      moment: before_effect
+      what_is_approved: "That the assembled package is declined and released to nobody."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/innovation-packaging/read-package"
+    purpose: "Find the packaged innovation approved for an item."
+    kind: query
+    when_to_use: >-
+      Use it when documenting, taking in, registering or demonstrating a packaged innovation and the
+      approved package is needed.
+    when_not_to_use: >-
+      It never returns an assembled package that has not been approved, and it changes nothing.
+    inputs:
+      - fact: "The validated innovation"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "The item asked about; an input fact, not a request to package."
+    outputs:
+      - fact: "The packaged innovation"
+        to: "tech:role/innovation-disseminator"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 2]
+    errors:
+      - "tech.not-found.packaged-innovation-not-found"
+    permission: "tech:permission/innovation-packaging/read-package"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+        - "tech:role/innovation-generalizer"
+        - "tech:role/component-maintainer"
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "tech:event/innovation-packaging/packaged-innovation-handed-over"
+    direction: emits
+    fact: "A packaged innovation the Innovation disseminator has approved"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/packaging-dissemination-to-reusable-frameworks-components-reusable-components"
+    counterpart: "tech:subdomain/reusable-frameworks-components"
+    operation: "tech:operation/innovation-packaging/approve-package"
+
+open_questions:
+  - "Whether the hand-over to Reusable frameworks & components is for Component intake, for the register, or both is open (cross-domain contract, open questions 1 and 2)."
+  - "No operation announces a release to the teams: no capability names how a release is announced (contract open question 6)."
+  - "No operation revises or withdraws a packaged innovation; nothing recorded covers it."
+  - "No review of the personal-data flags by Data Management & Security has been done."

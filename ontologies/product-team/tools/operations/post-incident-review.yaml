@@ -1,0 +1,183 @@
+# Tool design for the capability "Post-incident review". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/post-incident-review, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Mode is AI-assisted: an AI agent assembles the timeline and drafts findings in
+# a session a person drives; only the people taking part agree on causes and
+# commit to fixes. Kept visible: no operation names a member as to blame or
+# changes a binding decision of a declared emergency.
+
+id: "pt:tools/operations/post-incident-review"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/post-incident-review"
+contract: "pt:catalog/contract/post-incident-review"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product's production operations tooling."
+
+operations:
+  - id: "pt:operation/post-incident-review/propose-review-findings"
+    purpose: "Assemble a handled incident's timeline and draft findings for the people taking part in the review."
+    kind: command
+    when_to_use: >-
+      Use it once an incident has been handled, to prepare the review. The draft is a
+      starting point for the people taking part, not their findings.
+    when_not_to_use: >-
+      Never use it before the incident is handled. A draft never names a member as to
+      blame and never counts as agreed.
+    inputs:
+      - fact: "The handled incident"
+        from: "pt:subdomain/sre"
+        personal_data: true
+        required: always
+        note: "Whether the record names people is open."
+      - fact: "The shared incident record"
+        from: "bss:subdomain/security-operations-incident-response"
+        personal_data: true
+        required: conditional
+        note: "When security was involved; personal data open, as the cross-domain contract."
+      - fact: "The binding decisions and the closure of a declared emergency"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: true
+        required: conditional
+        note: "When the incident was part of a declared emergency; how closure is made known is open."
+    outputs:
+      - fact: "The drafted timeline and findings"
+        to: "pt:role/incident-coordinator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "pt.not-ready.incident-not-handled"
+      - "pt.not-permitted.member-named-as-to-blame"
+      - "pt.undecided.incidents-to-review"
+      - "pt.undecided.personal-data-in-incident-record"
+    permission: "pt:permission/post-incident-review/propose-review-findings"
+    callers:
+      roles:
+        - "pt:role/incident-coordinator"
+        - "pt:role/site-reliability-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 4 and 5: which incidents are reviewed, and what the record holds about people."
+
+  - id: "pt:operation/post-incident-review/record-review-findings"
+    purpose: "Record the causes the people taking part have agreed and the fixes they commit to."
+    kind: command
+    when_to_use: >-
+      Use it when the people taking part, including the Security incident responder in a
+      joint review, have agreed on the causes and on which fixes to commit to.
+    when_not_to_use: >-
+      Never called by an AI agent. Never record a cause as agreed before people agree, a
+      finding that blames a member, or a change to a binding emergency decision.
+    inputs:
+      - fact: "The drafted timeline and findings"
+        from: "pt:subdomain/sre"
+        personal_data: true
+        required: always
+      - fact: "The agreement of the people taking part"
+        from: "pt:role/incident-coordinator"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The agreed findings"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "pt.not-ready.review-findings-not-agreed"
+      - "pt.not-permitted.member-named-as-to-blame"
+      - "pt.not-permitted.reserved-emergency-authority-not-held-in-team"
+      - "pt.undecided.fix-commitment-decision"
+    permission: "pt:permission/post-incident-review/record-review-findings"
+    callers:
+      roles:
+        - "pt:role/incident-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 3: whether committing to fixes is a decision of the team by consensus."
+
+  - id: "pt:operation/post-incident-review/hand-over-committed-fixes"
+    purpose: "Pass the committed fixes to Product engineering and the lessons for the runbooks to On-call and operating procedures."
+    kind: command
+    when_to_use: >-
+      Use it once the findings and committed fixes are recorded as agreed.
+    when_not_to_use: >-
+      It plans no work and builds nothing; it does not pass lessons to Enterprise risk or
+      the Technical Team, for which no context-map row exists.
+    inputs:
+      - fact: "The agreed findings"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The committed fixes"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+      - fact: "Lessons for the runbooks"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1]
+    errors:
+      - "pt.not-found.post-incident-review-not-found"
+      - "pt.not-ready.review-findings-not-agreed"
+      - "pt.undecided.emergency-lessons-handover-not-agreed"
+      - "pt.undecided.incident-lessons-to-technical-team-not-agreed"
+    permission: "pt:permission/post-incident-review/hand-over-committed-fixes"
+    callers:
+      roles:
+        - "pt:role/incident-coordinator"
+        - "pt:role/site-reliability-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 and 2: no context-map row carries lessons from SRE to Enterprise risk or to the Technical Team."
+
+  - id: "pt:operation/post-incident-review/read-reviews"
+    purpose: "Read the product's post-incident reviews, their agreed findings and the fixes committed."
+    kind: query
+    when_to_use: >-
+      Use it to see what was learned from past incidents, or to check whether a committed
+      fix has been passed on.
+    when_not_to_use: >-
+      It changes nothing.
+    inputs:
+      - fact: "The review or incident asked about"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The agreed findings"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 3]
+    errors:
+      - "pt.not-found.post-incident-review-not-found"
+    permission: "pt:permission/post-incident-review/read-reviews"
+    callers:
+      roles:
+        - "pt:role/incident-coordinator"
+        - "pt:role/site-reliability-engineer"
+        - "pt:role/product-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: the fixes go to Product engineering inside the same domain (shared model), and no context-map row or cross-domain contract carries lessons from SRE to Enterprise risk or the Technical Team."
+  - "The personal-data flags on the drafted timeline and the incident inputs have not been reviewed by Data Management & Security."

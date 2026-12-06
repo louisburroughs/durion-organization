@@ -1,0 +1,107 @@
+---
+id: tech:catalog/capability/mcp-tool-catalog-generation
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/mcp-tool-catalog-generation]
+sources:
+  - ontologies/technical/domain-models/domain-map.md (AI & Agent Engineering, MCP tool generation; Delivery Practices & Tooling, CI/CD practices & pipeline tooling and API documentation & contract tooling; purpose rules "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decision "Production operations")
+  - ontologies/technical/domain-models/context-map.md (section 1, "API documentation & contract tooling | MCP tool generation | OpenAPI.yaml, permissions.yaml" and "MCP tool generation | CI/CD practices & pipeline tooling | tool-catalog refresh"; section 2, AI & Agent Engineering shared kernel; section 3, Specification bodies; section 4, "MCP tool generation | MCP generators | Out to the team")
+  - ontologies/product-team/domain-models/context-map.md (Technical Team, "Contracts & MCP tool catalog | MCP generators | Into the Product Team")
+  - ontologies/technical/domain-models/journey-map.md (Releasing an MCP tool catalog generator; Taking up a change to the MCP specification)
+  - ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stages 19 and 20)
+  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, roles and journeys; basis "map"; none agreed)
+  - ontologies/product-team/knowledge-graph/graph.yaml (pt:capability/mcp-catalog-generation and pt:capability/agent-tool-exposure, candidates)
+  - guidelines/product-ontology/README.md (rule 8, Established)
+  - guidelines/product-ontology/05-contracts-and-tools.md (Generate the human and machine interfaces; Keep the MCP catalog in sync; Established. Language independence; Proposed)
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - tech:catalog/capability/mcp-specification-tracking
+---
+
+# MCP tool catalog generation
+
+Provides portable generators that turn OpenAPI and `permissions.yaml` files into a product's MCP tool catalog (graph description). It writes, maintains and releases the generators; it runs them for no product, and it holds, changes and decides nothing in any product's tool catalog.
+
+## Where it sits
+
+Subdomain **MCP tool generation**, in the Technical Team's **AI & Agent Engineering** domain ("Portable generators that turn OpenAPI and `permissions.yaml` into the MCP tool catalog, and validation of generators for other languages"). The subdomain says where the responsibility sits; it does not act.
+
+- **API documentation & contract tooling** (Delivery Practices & Tooling): the source of the inputs. "API documentation & contract tooling | MCP tool generation | OpenAPI.yaml, permissions.yaml | OpenAPI and permission files are the inputs to MCP generation" (Technical context map, section 1; graph: "source of OpenAPI.yaml and permissions.yaml as generator inputs").
+- **CI/CD practices & pipeline tooling** (Delivery Practices & Tooling): "MCP tool generation | CI/CD practices & pipeline tooling | tool-catalog refresh". Packaging the generators as a pipeline step is the separate capability *Tool-catalog refresh in pipelines*.
+- **Same subdomain:** *MCP specification tracking* proposes generator updates from changes to the MCP specification; *Generator validation for other languages* checks generators written for other languages.
+- **Product Teams:** the generators go out on "MCP tool generation | MCP generators | Out to the team" (Technical context map, section 4), received in **Contracts & MCP tool catalog** ("Into the Product Team", Product Team context map; graph: "destination of the generators; ownership of the resulting catalog"). Cross-domain contract: [`mcp-tool-generation-to-contracts-mcp-tool-catalog-mcp-generators.md`](../contracts/mcp-tool-generation-to-contracts-mcp-tool-catalog-mcp-generators.md).
+- **External party:** Specification bodies OpenAPI · MCP · OKF ("MCP specification | Into the Technical Team"), through an anti-corruption layer (Technical context map, section 3), by way of MCP specification tracking.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** MCP generator maintainer (`tech:role/mcp-generator-maintainer`): "the portable generators that turn OpenAPI and permissions.yaml into the MCP tool catalog".
+- **Contributing:** none recorded in the graph.
+- **Named in this journey's stage 20** (`pt:journey/existing-product-ontology-build`): Contract and tool curator and Product engineer (Product Team), and the MCP generator maintainer.
+
+## How it is done
+
+Candidate, from the graph: mode **AI-led and human-approved**, with **deterministic** as a secondary mode; provider **in-house**. Reason given there: "AI writes and maintains the generators and a role holder approves each release; the generators themselves run as code." This entry takes the accountable role, the MCP generator maintainer, as the role holder who approves a release.
+
+## Starts when
+
+- In this journey, stage 20, "Generation of the MCP tool catalog", after stage 19, "Alignment of existing API documentation and permissions" (API documentation, Permissions catalog maintenance, OpenAPI specification generation, Permissions file tooling): the Product Team generates its catalog with MCP catalog generation and decides its agent's tools with Agent tool exposure, using a released generator version.
+- In `tech:journey/mcp-generator-release`, stage 2, "Building of the generator": "A need for a new generator, a new generator feature or a revision of the input formats" (trigger).
+- In `tech:journey/mcp-specification-change-uptake`, stage 3, "Update and validation of the generators", after MCP specification tracking has assessed a specification change.
+
+## Ends when
+
+The MCP generator maintainer has approved a generator version's release and it is available to Product Teams on the "MCP generators" link; or has declined it, and it is not released. In this journey the capability's part ends when the team has a released version to run; generating, owning and exposing its catalog are the team's (stage 20).
+
+## Exceptions
+
+Settled by a recorded decision, a domain or context map, the graph (candidate), a guideline or a catalog rule:
+
+- **The inputs are OpenAPI.yaml and permissions.yaml.** "Together, `OpenAPI.yaml` and `permissions.yaml` are the inputs for generating the tool catalog" (guide 5, Established); every API operation carries complete OpenAPI documentation and a `permissions.yaml` entry, and the MCP catalog is regenerated from them automatically (rule 8, Established).
+- **No permission is assumed.** A tool's permission comes from `permissions.yaml`; "Filtering the tool list is not a substitute for access control" and authorization is enforced at execution time (guide 5, Established). What a generator does with an operation that has no `permissions.yaml` entry (stop, or leave the operation out) is not decided (Open questions 1).
+- **A written generator is not a released one.** No version goes to teams until a role holder has approved its release (graph mode reason).
+- **Built and tested only in the Technical Team's tools-development sandboxes** ([policy](../policies/tools-development-sandboxes-are-non-production.md); `tech:journey/mcp-generator-release`, stage 4).
+- **The team runs it and owns the result.** The Technical Team runs nothing in production (Technical domain map, purpose and scope decision "Production operations"); the Product Team generates its own catalog ("Generate the product's MCP tool catalog from its contracts and permissions, using the Technical Team's generators", `pt:capability/mcp-catalog-generation`) and decides which capabilities are exposed as tools to its agent (`pt:capability/agent-tool-exposure`). The catalog is the team's (graph: "ownership of the resulting catalog").
+- **It binds no team.** A released version is offered; only standards approved by the Management Team's Standards subdomain bind (Technical domain map, "Demonstrate, don't police").
+- **Not here:** packaging the generators as a pipeline step (*Tool-catalog refresh in pipelines*); validating generators written for other languages (*Generator validation for other languages*); tracking the MCP specification (*MCP specification tracking*); generating `OpenAPI.yaml` and keeping `permissions.yaml` (API documentation & contract tooling).
+
+Not settled; each is an open question:
+
+- The handling of an operation with no `permissions.yaml` entry (Open questions 1).
+- A check of the permission mapping against Business Support's security policy before release (Open questions 2).
+- Who releases a generator version (Open questions 3).
+
+## Rules it depends on
+
+- [Tools-development sandboxes are non-production and are for the Technical Team's tools development](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft).
+- Product ontology guidelines, [rule 8](../../../../guidelines/product-ontology/README.md#the-rules-on-one-page) and guide 5, "Generate the human and machine interfaces" and "Keep the MCP catalog in sync" (Established); guide 5, "Language independence" (Proposed). No catalog entry.
+- Technical domain map, purpose and scope decision "Production operations". No catalog entry.
+- Business Support's security and privacy policies bind the Technical Team's tooling (Technical context map, design principle 2); which of them bears on a permission mapping is not recorded here.
+- No law is stated here.
+
+## Used by
+
+- `pt:journey/existing-product-ontology-build`, "Building the ontology of an existing product", stage 20. The specification and contract are written for this journey.
+- Also, in the graphs, not taken through phase 5 here: `tech:journey/mcp-generator-release` (stage 2), `tech:journey/mcp-specification-change-uptake` (stage 3), `tech:journey/generator-fault-correction` (stage 5), `tech:journey/agent-control-tooling-release` (stage 3), `pt:journey/agent-tool-exposure-request` (stage 5) and `pt:journey/initial-ontology-establishment` (stage 17).
+
+## Specification
+
+[`../specifications/mcp-tool-catalog-generation.feature`](../specifications/mcp-tool-catalog-generation.feature)
+
+## Contract
+
+[`../contracts/mcp-tool-catalog-generation.md`](../contracts/mcp-tool-catalog-generation.md) (draft). Cross-domain: [`../contracts/mcp-tool-generation-to-contracts-mcp-tool-catalog-mcp-generators.md`](../contracts/mcp-tool-generation-to-contracts-mcp-tool-catalog-mcp-generators.md) (draft), for the "MCP generators" row.
+
+## Personal data
+
+None is needed. A generator reads the descriptions and permission entries of a product's operations, not the data they handle. Whether an operation touches personal data is the team's to record.
+
+## Open questions
+
+1. **An operation with no permissions entry.** Rule 8 requires an entry for every operation and guide 5 forbids treating the tool list as access control; whether the generator stops the whole run or leaves the operation out is not decided, and the specification's outcome depends on it.
+2. **Security check before release.** "No capability checks a generated catalog's permission mapping against Business Support's security policy before release" (gap, `tech:journey/mcp-generator-release`, stage 3). Needs agreement from `bss-data-management-security`.
+3. **Who releases.** "Whether generators are released as components in Reusable frameworks & components or by MCP tool generation itself is not decided" (gap, same journey, stage 5). Needs agreement from `tech-architecture-standards`.
+4. **How the team's exposure decision reaches the generator.** Agent tool exposure decides which capabilities become tools; whether that decision reaches the generator through `permissions.yaml`, another input or the generated catalog's later filtering is not recorded. Needs agreement from `pt-product-ontology`.
+5. **The MCP specification itself is not in the RAG.** What the published specification requires of a tool description is not held as evidence.
+6. **Role question, parked:** who holds the MCP generator maintainer role is a role question for the Management domain map's open questions.

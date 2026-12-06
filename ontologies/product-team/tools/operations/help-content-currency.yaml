@@ -1,0 +1,221 @@
+# Tool design for the capability "Help content currency". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/help-content-currency, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no update to help content stands until the accountable role approves it,
+# and no content is brought ahead of the approved catalog.
+
+id: "pt:tools/operations/help-content-currency"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/help-content-currency"
+contract: "pt:catalog/contract/help-content-currency"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer support desk."
+
+operations:
+  - id: "pt:operation/help-content-currency/check-content-currency"
+    purpose: "Check guides, help content and training against a currency signal and identify the content that lags the published language."
+    kind: query
+    when_to_use: >-
+      Use it when the published language has changed, an impact report names help content, or the Support specialist reports outdated or missing content.
+      It returns which content lags and why; it can be run by rule.
+    when_not_to_use: >-
+      It changes no content and no catalog entry.
+      Do not use it to decide whether content waits for a release: that is open.
+    inputs:
+      - fact: "The currency signal"
+        from: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
+        required: always
+        note: "A change of the published language, an impact report, a support report, a release or a corrected entry."
+      - fact: "That the published language has changed"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: conditional
+        note: "Over the approved-knowledge row (cross-domain contract)."
+      - fact: "The published language"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The impact report"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: conditional
+        note: "When a change of meaning is traced; not a condition (change impact tracing contract, open question 4)."
+      - fact: "A report of outdated or missing help content"
+        from: "pt:role/support-specialist"
+        personal_data: false
+        required: conditional
+        note: "Assumed to name content, not the customer who asked (contract open question 10)."
+      - fact: "What a release changes"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "No context-map row carries it (contract open question 3)."
+      - fact: "The guides, help content and training held"
+        from: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Lagging content, with why each piece lags"
+        to: "pt:role/education-content-author"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-ready.currency-signal-not-stated"
+      - "pt.not-found.impact-report-not-found"
+      - "pt.undecided.release-notice-to-education-not-agreed"
+    permission: "pt:permission/help-content-currency/check-content-currency"
+    callers:
+      roles:
+        - "pt:role/education-content-author"
+        - "pt:role/support-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 3: notice of a release has no context-map row."
+
+  - id: "pt:operation/help-content-currency/list-lagging-content"
+    purpose: "List the content still recorded as lagging, with the signal behind each and any update awaiting approval."
+    kind: query
+    when_to_use: >-
+      Use it to see what is still out of step after a catalog change or a release, and what awaits the Education content author's check.
+    when_not_to_use: >-
+      It changes nothing.
+      A drafted update is never returned as content that can be published.
+    inputs:
+      - fact: "The currency signal or content asked about"
+        from: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
+        required: conditional
+        note: "Without one, all content recorded as lagging is listed."
+    outputs:
+      - fact: "Lagging content and the state of its update"
+        to: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
+    preconditions: []
+    guarantees: [3, 4]
+    errors:
+      - "pt.not-found.content-update-not-found"
+    permission: "pt:permission/help-content-currency/list-lagging-content"
+    callers:
+      roles:
+        - "pt:role/education-content-author"
+        - "pt:role/support-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/help-content-currency/propose-content-update"
+    purpose: "Draft an update that brings lagging content in step with the published language, for the accountable role's check."
+    kind: command
+    when_to_use: >-
+      Use it when content has been identified as lagging and an update is to be drafted from the published language.
+      The update does not stand until the Education content author has approved it.
+    when_not_to_use: >-
+      Do not use it to approve or publish: approving is approve-content-update, and publishing sits with User guide and help content authoring.
+      It never writes behaviour the catalog does not yet state, and it changes no catalog entry.
+    inputs:
+      - fact: "Lagging content, with why it lags"
+        from: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The published language"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The drafted content update"
+        to: "pt:role/education-content-author"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [5]
+    errors:
+      - "pt.not-found.published-language-entry-not-found"
+      - "pt.not-ready.entry-not-approved-for-publishing"
+      - "pt.undecided.currency-and-authoring-boundary"
+      - "pt.undecided.publication-outside-the-team"
+    permission: "pt:permission/help-content-currency/propose-content-update"
+    callers:
+      roles:
+        - "pt:role/education-content-author"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/education-content-author"
+      moment: before_effect
+      what_is_approved: "The drafted update to lagging help content, before it stands."
+    open: true
+    open_note: "Contract open question 1: whether this capability or User guide and help content authoring redrafts lagging content."
+
+  - id: "pt:operation/help-content-currency/approve-content-update"
+    purpose: "Approve a drafted update after checking it, so that the content is in step; or decline it."
+    kind: command
+    when_to_use: >-
+      Use it when the drafted update has been checked and the accountable role stands behind what it tells customers.
+      Declining is recorded here too: the update does not stand and the content stays lagging.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It does not publish, and it does not certify an accessibility check, the disclosure gate or the timing against a release: none is defined.
+    inputs:
+      - fact: "The drafted content update"
+        from: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The approval of the update"
+        from: "pt:role/education-content-author"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The approved content update"
+        to: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [3, 4]
+    errors:
+      - "pt.not-ready.content-update-not-approved"
+      - "pt.declined.content-update-not-accepted"
+      - "pt.not-found.content-update-not-found"
+      - "pt.undecided.content-update-timing-against-release"
+      - "pt.undecided.help-content-accessibility-check"
+      - "pt.undecided.help-content-channel-to-customers"
+      - "pt.undecided.help-content-disclosure-gate"
+      - "pt.undecided.customers-told-of-corrected-content"
+    permission: "pt:permission/help-content-currency/approve-content-update"
+    callers:
+      roles:
+        - "pt:role/education-content-author"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/education-content-author"
+      moment: before_effect
+      what_is_approved: "The drafted update to lagging help content, before it stands."
+    open: true
+    open_note: "Contract open questions 2, 4 to 7: timing against a release, accessibility, route to customers, disclosure gate, telling customers."
+
+events: []
+
+open_questions:
+  - "The approved update is handed to User guide and help content authoring for publication inside the subdomain; whether that hand-over or this capability's own operation governs is open (contract open question 1)."
+  - "No operation tells customers who relied on content later found wrong (contract open question 7)."
+  - "The personal-data flags assume support reports and content name no person and show no customer data; this is a proposal and has not been reviewed by Data Management & Security (contract open question 10)."
+  - "The Product marketer, named at stage 8 for positioning, has no operation here."

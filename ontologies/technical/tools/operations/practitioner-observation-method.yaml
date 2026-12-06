@@ -1,0 +1,215 @@
+# Tool design for the capability "Practitioner observation method". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/practitioner-observation-method, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: pt:journey/practitioner-research-round, stage 2, and the capability contract only.
+# Kept visible: an AI agent may draft only in a session a person is driving; a version stands only
+# once the Practitioner research methodologist has approved it. No operation observes a practitioner,
+# chooses a team's research method, approves or stops a team's research, holds research records or
+# makes a finding a rule. No operation touches personal data.
+
+id: "tech:tools/operations/practitioner-observation-method"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/practitioner-observation-method"
+contract: "tech:catalog/contract/practitioner-observation-method"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+
+operations:
+  - id: "tech:operation/practitioner-observation-method/propose-observation-method-revision"
+    purpose: "Draft a new or revised version of the observation method, with what it changes and why, for the Practitioner research methodologist to approve or decline."
+    kind: command
+    when_to_use: >-
+      Use it when a need for a new or revised observation method is named, or when the safeguards it
+      carries have changed. An AI agent may draft in a session the Practitioner research methodologist,
+      the Ontology methodologist or the Agent methods engineer is driving.
+    when_not_to_use: >-
+      A draft is not the method and is offered to no team or agent. Do not use it to say how consent is
+      recorded, what attributed evidence names or which jurisdiction applies: those are not decided.
+    inputs:
+      - fact: "A need for a new or revised method"
+        from: "tech:role/practitioner-research-methodologist"
+        personal_data: false
+        required: always
+      - fact: "The practitioner research safeguards"
+        from: "tech:subdomain/practitioner-research-methods"
+        personal_data: false
+        required: always
+      - fact: "The fit of observation evidence into the domain-model lifecycle"
+        from: "tech:role/ontology-methodologist"
+        personal_data: false
+        required: conditional
+        note: "For a revision touching how observations become evidence."
+      - fact: "The agent side of the method"
+        from: "tech:role/agent-methods-engineer"
+        personal_data: false
+        required: conditional
+        note: "When observation agents are built on the method."
+    outputs:
+      - fact: "An observation method revision"
+        to: "tech:role/practitioner-research-methodologist"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "tech.undecided.consent-recording-not-defined"
+      - "tech.undecided.observation-evidence-attribution-not-defined"
+      - "bss.undecided.privacy-jurisdictions-in-scope"
+      - "tech.declined.outside-practitioner-observation-method"
+    permission: "tech:permission/practitioner-observation-method/propose-observation-method-revision"
+    callers:
+      roles:
+        - "tech:role/practitioner-research-methodologist"
+        - "tech:role/ontology-methodologist"
+        - "tech:role/agent-methods-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How consent to be observed is recorded, what attributed evidence names and which jurisdictions apply are open (contract open questions 1, 2 and 5)."
+
+  - id: "tech:operation/practitioner-observation-method/approve-observation-method-revision"
+    purpose: "Approve a drafted revision so that it becomes the observation method offered to Product Teams and to Domain agent methods."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Practitioner research methodologist role has checked the drafted
+      revision, finds it sound, and the safeguards it carries have been set.
+    when_not_to_use: >-
+      Never called by an AI agent. Approving offers the method; it requires no team to use it, approves
+      no team's research and sends no notice of the change, because how teams are told is not decided.
+    inputs:
+      - fact: "An observation method revision"
+        from: "tech:subdomain/practitioner-research-methods"
+        personal_data: false
+        required: always
+      - fact: "The methodologist's approval or decline"
+        from: "tech:role/practitioner-research-methodologist"
+        personal_data: false
+        required: always
+      - fact: "The practitioner research safeguards"
+        from: "tech:subdomain/practitioner-research-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved observation method"
+        to: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: false
+      - fact: "The observation method for agents"
+        to: "tech:subdomain/domain-agent-methods"
+        personal_data: false
+      - fact: "What the method says about evidence"
+        to: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [1, 2, 3, 4, 5, 6]
+    errors:
+      - "tech.not-found.observation-method-revision-not-found"
+      - "tech.not-ready.research-safeguards-not-set"
+      - "tech.undecided.research-method-change-notice-not-defined"
+      - "tech.declined.outside-practitioner-observation-method"
+    permission: "tech:permission/practitioner-observation-method/approve-observation-method-revision"
+    callers:
+      roles:
+        - "tech:role/practitioner-research-methodologist"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a version must be piloted before it is offered, and how teams learn of a new version, are open (contract open questions 3 and 4)."
+
+  - id: "tech:operation/practitioner-observation-method/decline-observation-method-revision"
+    purpose: "Decline a drafted revision, so that the version approved before stays the observation method."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Practitioner research methodologist role finds a drafted
+      revision unsound.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no approved version.
+    inputs:
+      - fact: "An observation method revision"
+        from: "tech:subdomain/practitioner-research-methods"
+        personal_data: false
+        required: always
+      - fact: "The methodologist's approval or decline"
+        from: "tech:role/practitioner-research-methodologist"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That a revision does not stand"
+        to: "tech:role/practitioner-research-methodologist"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "tech.not-found.observation-method-revision-not-found"
+      - "tech.declined.observation-method-revision-not-accepted"
+    permission: "tech:permission/practitioner-observation-method/decline-observation-method-revision"
+    callers:
+      roles:
+        - "tech:role/practitioner-research-methodologist"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/practitioner-observation-method/read-observation-method"
+    purpose: "Read the approved version of the observation method, with what it changed and the safeguards it carries."
+    kind: query
+    when_to_use: >-
+      Use it when a Product Team's Practitioner researcher chooses how to answer a research question,
+      as at stage 2 of a round of practitioner research, or when observation agents are built on the method.
+    when_not_to_use: >-
+      It changes nothing and never returns a drafted revision as the method. It chooses no method for a
+      team and holds no observation records.
+    inputs:
+      - fact: "The approved observation method"
+        from: "tech:subdomain/practitioner-research-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved observation method"
+        to: "pt:role/practitioner-researcher"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [1, 2, 6]
+    errors:
+      - "tech.not-ready.observation-method-not-approved"
+    permission: "tech:permission/practitioner-observation-method/read-observation-method"
+    callers:
+      roles:
+        - "pt:role/practitioner-researcher"
+        - "tech:role/practitioner-research-methodologist"
+        - "tech:role/ontology-methodologist"
+        - "tech:role/agent-methods-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "tech:event/practitioner-observation-method/observation-method-approved"
+    direction: emits
+    fact: "The interview and observation methods"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/practitioner-research-methods-to-knowledge-acquisition-practitioner-research-practitioner-research-methods"
+    counterpart: "pt:subdomain/knowledge-acquisition-practitioner-research"
+    operation: "tech:operation/practitioner-observation-method/approve-observation-method-revision"
+  - id: "tech:event/practitioner-observation-method/observation-method-approved-for-agents"
+    direction: emits
+    fact: "The approved observation method"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/practitioner-research-methods-to-domain-agent-methods-interview-observation-agents"
+    counterpart: "tech:subdomain/domain-agent-methods"
+    operation: "tech:operation/practitioner-observation-method/approve-observation-method-revision"
+
+open_questions:
+  - "No operation tells Product Teams or Domain agent methods that a new version was approved: no capability covers it and no record says which teams use which method (contract open question 4)."
+  - "No operation takes in what a method pilot showed, and none waits for a pilot before approval: whether a pilot is required is open (contract open question 3)."
+  - "No operation observes practitioners, records consent or holds observation records: the Product Team does, and how consent is recorded is not decided (contract open question 1)."
+  - "Other journeys use this capability (method release, safeguard update, agent adaptation); those uses are outside this design."

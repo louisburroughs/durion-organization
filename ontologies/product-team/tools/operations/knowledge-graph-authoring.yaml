@@ -1,0 +1,227 @@
+# Tool design for the capability "Knowledge graph authoring" (Product Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/knowledge-graph-authoring, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# The mode is AI-led and human-approved (deterministic secondary): concept
+# nodes derive from the catalog by rule, AI drafts the typed edges, the
+# validation tooling checks the change, and nothing is merged until the
+# Domain modeler approves it.
+
+id: "pt:tools/operations/knowledge-graph-authoring"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/knowledge-graph-authoring"
+contract: "pt:catalog/contract/knowledge-graph-authoring"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product ontology repository Durion builds."
+
+operations:
+  - id: "pt:operation/knowledge-graph-authoring/propose-graph-change"
+    purpose: "Prepare a change to the knowledge graph: concept nodes from catalog entries and the typed edges between them."
+    kind: command
+    when_to_use: >-
+      Use it when the catalog gains or changes a concept the graph should hold, or an edge is needed to
+      answer a competency question.
+    when_not_to_use: >-
+      Never for a concept the catalog holds no entry for, and not for node or edge types that are not agreed
+      for product graphs. The prepared change is not merged until the Domain modeler approves it.
+    inputs:
+      - fact: "The catalog's entries"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+        note: "Whether only approved entries is open (contract open question 2)."
+      - fact: "Domains, actors, roles and journeys"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+      - fact: "Operations and permissions"
+        from: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+        required: open
+        note: "Graph-only node types are not agreed (contract open question 1)."
+      - fact: "The knowledge graph and catalog method"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The graph change, prepared"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3, 5]
+    errors:
+      - "pt.not-ready.concept-not-in-catalog"
+      - "pt.not-ready.graph-only-node-source-missing"
+      - "pt.undecided.product-graph-types-not-agreed"
+      - "pt.undecided.unapproved-entries-in-graph"
+    permission: "pt:permission/knowledge-graph-authoring/propose-graph-change"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+        - "pt:role/catalog-steward"
+        - "pt:role/contract-and-tool-curator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/domain-modeler"
+      moment: before_effect
+      what_is_approved: "That the prepared graph change may be merged."
+    open: true
+    open_note: "Node and edge types and whether unapproved entries become nodes are open (contract open questions 1 and 2)."
+
+  - id: "pt:operation/knowledge-graph-authoring/check-graph-change"
+    purpose: "Run the validation tooling on the graph with a prepared change, and give the result."
+    kind: query
+    when_to_use: >-
+      Use it on every prepared graph change, before it is put to the Domain modeler.
+    when_not_to_use: >-
+      It approves nothing and changes no node or edge. It does not say whether a rule is right in practice.
+    inputs:
+      - fact: "The graph change, prepared"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+      - fact: "The validation tooling"
+        from: "tech:subdomain/ontology-quality-validation-tooling"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The graph change, prepared"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "pt.not-found.graph-change-not-found"
+      - "pt.provider-unavailable.graph-validation-tooling-unavailable"
+      - "pt.undecided.graph-validation-fault-handling"
+    permission: "pt:permission/knowledge-graph-authoring/check-graph-change"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+        - "pt:role/catalog-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "What follows a fault found by the checks is open (contract open question 3)."
+
+  - id: "pt:operation/knowledge-graph-authoring/approve-graph-change"
+    purpose: "Approve a prepared graph change, so it is merged into the knowledge graph."
+    kind: command
+    when_to_use: >-
+      Use it when the Domain modeler has read the prepared change and the result of the checks and accepts
+      it.
+    when_not_to_use: >-
+      Never called by an AI agent. It approves no meaning and changes no catalog entry.
+    inputs:
+      - fact: "The graph change, prepared"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The knowledge graph"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+      - fact: "The knowledge graph"
+        to: "pt:role/contract-and-tool-curator"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "pt.not-ready.graph-change-not-approved"
+      - "pt.not-found.graph-change-not-found"
+      - "pt.undecided.graph-validation-fault-handling"
+    permission: "pt:permission/knowledge-graph-authoring/approve-graph-change"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/domain-modeler"
+      moment: before_effect
+      what_is_approved: "That the graph change is merged, after the checks."
+    open: true
+    open_note: "Whether a change with a fault found by the checks may be approved is open (contract open question 3)."
+
+  - id: "pt:operation/knowledge-graph-authoring/decline-graph-change"
+    purpose: "Decline a prepared graph change; the knowledge graph is unchanged."
+    kind: command
+    when_to_use: >-
+      Use it when the Domain modeler does not accept a prepared graph change.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not remove nodes already merged; that is a new graph change.
+    inputs:
+      - fact: "The graph change, prepared"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That a change is declined"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "pt.declined.graph-change-not-accepted"
+      - "pt.not-found.graph-change-not-found"
+    permission: "pt:permission/knowledge-graph-authoring/decline-graph-change"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/domain-modeler"
+      moment: before_effect
+      what_is_approved: "That the prepared change is not merged."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/knowledge-graph-authoring/read-knowledge-graph"
+    purpose: "Read the merged knowledge graph: a concept's node and the typed edges to and from it."
+    kind: query
+    when_to_use: >-
+      Use it to trace which capabilities, rules or roles a concept relates to, for example in impact tracing
+      or competency testing.
+    when_not_to_use: >-
+      It gives relationships, not meaning; read the catalog entry for what a concept means. It changes
+      nothing.
+    inputs:
+      - fact: "The knowledge graph"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The knowledge graph"
+        to: "open"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 3]
+    errors:
+      - "pt.not-ready.concept-not-in-catalog"
+    permission: "pt:permission/knowledge-graph-authoring/read-knowledge-graph"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+        - "pt:role/catalog-steward"
+        - "pt:role/contract-and-tool-curator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No event: nothing this capability produces crosses a domain boundary by a recorded row; the graph is read inside the Product Ontology domain."
+  - "Whether a mismatch between graph edges and file links stops a change is open (contract open question 4)."

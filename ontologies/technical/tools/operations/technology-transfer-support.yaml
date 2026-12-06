@@ -1,0 +1,167 @@
+# Tool design for the capability "Technology transfer support". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/technology-transfer-support, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/mandatory-change-method-supply, stage 7, and the capability contract only.
+# Kept visible: the team's request is an input fact, never a request to approve. No operation here
+# does work in a product, approves or requires anything of a team, or tracks a change to its date.
+
+id: "tech:tools/operations/technology-transfer-support"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/technology-transfer-support"
+contract: "tech:catalog/contract/technology-transfer-support"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Technical Team lab register Durion builds."
+
+operations:
+  - id: "tech:operation/technology-transfer-support/issue-transfer-guidance"
+    purpose: "Give a Product Team that asked for help the Portability method steward's guidance for its own transfer or for applying the method for a mandatory change."
+    kind: command
+    when_to_use: >-
+      Use it when a Product Team has asked for help and has decided to transfer, or is applying the
+      method supplied for a declared mandatory change. An AI agent may prepare analysis and examples
+      in a session the Portability method steward is driving; the steward gives the guidance.
+    when_not_to_use: >-
+      It does no work in the team's product, approves or requires nothing of the team and tracks no
+      change to its date. Do not use it for a team that is not a Product Team.
+    inputs:
+      - fact: "The team's request for help"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to approve."
+      - fact: "The team's decision to transfer"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: conditional
+        note: "For a team's own transfer."
+      - fact: "The method supplied for the change"
+        from: "tech:subdomain/technology-portability-migration-methods"
+        personal_data: false
+        required: conditional
+        note: "For a mandatory change; supplied by Cross-team migration method."
+      - fact: "A migration method"
+        from: "tech:subdomain/technology-portability-migration-methods"
+        personal_data: false
+        required: conditional
+        note: "For a team's own transfer, when one exists."
+      - fact: "Migration guidance on a model change"
+        from: "tech:role/model-provider-watcher"
+        personal_data: false
+        required: conditional
+        note: "Open: whether it is part of the model change notice (contract open question 5)."
+    outputs:
+      - fact: "Transfer guidance"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 3, 4, 5]
+    errors:
+      - "tech.not-ready.team-has-not-decided-to-transfer"
+      - "tech.not-found.migration-method-not-found"
+      - "tech.not-ready.transfer-guidance-not-given"
+      - "tech.declined.running-or-tracking-a-mandatory-change"
+      - "tech.declined.outside-technology-transfer-support"
+      - "tech.undecided.transfer-support-for-a-team-without-a-row"
+      - "mgmt.undecided.mandatory-change-team-scope"
+      - "tech.undecided.migration-method-binding-on-teams"
+    permission: "tech:permission/technology-transfer-support/issue-transfer-guidance"
+    callers:
+      roles:
+        - "tech:role/portability-method-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 4 and 5: teams other than Product Teams, whether the method binds, and advice before a team's decision."
+
+  - id: "tech:operation/technology-transfer-support/record-transfer-support"
+    purpose: "Record the support given to a team, with the team and the method, for Portability pattern capture."
+    kind: command
+    when_to_use: >-
+      Use it after guidance has been given to a Product Team, so that the support can later be drawn
+      on as a transfer record. An AI agent may draft the record in a session the Portability method
+      steward is driving.
+    when_not_to_use: >-
+      It names the team, not a member, and records no recommendation or adoption. It is not a record
+      of the team's progress against a fixed date.
+    inputs:
+      - fact: "Transfer guidance"
+        from: "tech:role/portability-method-steward"
+        personal_data: false
+        required: always
+      - fact: "What the team reports back"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: open
+        note: "Open: what flows back on the two-way row is not recorded (contract open question 2)."
+    outputs:
+      - fact: "The record of support"
+        to: "tech:subdomain/technology-portability-migration-methods"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2, 5]
+    errors:
+      - "tech.not-ready.transfer-guidance-not-given"
+      - "tech.declined.outside-technology-transfer-support"
+    permission: "tech:permission/technology-transfer-support/record-transfer-support"
+    callers:
+      roles:
+        - "tech:role/portability-method-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2: what the team reports back is not recorded."
+
+  - id: "tech:operation/technology-transfer-support/read-transfer-support"
+    purpose: "Read the support recorded for a team or a method, or learn that none is recorded."
+    kind: query
+    when_to_use: >-
+      Use it when Portability pattern capture draws lessons from transfers, or when the Portability
+      method steward or the Innovation disseminator needs to see what help a team has had.
+    when_not_to_use: >-
+      It changes nothing and shows no team's progress against a fixed date: tracking sits in Shared
+      services management.
+    inputs:
+      - fact: "The record of support"
+        from: "tech:subdomain/technology-portability-migration-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The record of support"
+        to: "tech:role/portability-method-steward"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [2]
+    errors:
+      - "tech.not-found.transfer-support-not-found"
+    permission: "tech:permission/technology-transfer-support/read-transfer-support"
+    callers:
+      roles:
+        - "tech:role/portability-method-steward"
+        - "tech:role/innovation-disseminator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "tech:event/technology-transfer-support/transfer-guidance-given"
+    direction: emits
+    fact: "Transfer guidance given to a Product Team for its own transfer or for applying the method for a mandatory change"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/technology-portability-migration-methods-to-product-engineering-technology-transfer-support"
+    counterpart: "pt:subdomain/product-engineering"
+    operation: "tech:operation/technology-transfer-support/issue-transfer-guidance"
+
+open_questions:
+  - "No operation takes in what the team reports back as an event: what flows back on the two-way row is not recorded (contract open question 2)."
+  - "No operation gives help to a team that is stuck or will miss the fixed date beyond guidance: what follows is a Management Team question (contract open question 3)."
+  - "Other journeys use this capability (tech:journey/product-technology-transfer-support, tech:journey/model-change-notice, tech:journey/agent-tooling-retirement, tech:journey/mandatory-change-tooling-supply); those uses are outside this design."

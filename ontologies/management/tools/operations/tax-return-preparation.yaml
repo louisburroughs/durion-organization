@@ -1,0 +1,271 @@
+# Tool design for the capability "Tax return preparation" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/tax-return-preparation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the outside tax firm prepares; the Financial controller reviews and approves
+# each return before it is filed; figures come only from the closed books; no tax is paid here.
+
+id: "mgmt:tools/operations/tax-return-preparation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/tax-return-preparation"
+contract: "mgmt:catalog/contract/tax-return-preparation"
+
+mode: "ai-led-human-approved"
+provider: "third-party"
+
+realization: provider_handover
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a compliance obligations and filings application."
+
+operations:
+  - id: "mgmt:operation/tax-return-preparation/hand-over-return-instruction"
+    purpose: "Hand a tax return that has fallen due, with the financial records for it, to the outside tax firm to prepare."
+    kind: command
+    when_to_use: >-
+      Use it when a tax return has fallen due and the books of the period it covers are closed.
+    when_not_to_use: >-
+      It files nothing with a tax authority. It does not decide which returns the law requires,
+      and it is not used for sales tax, which the billing provider handles.
+    inputs:
+      - fact: "That a tax return has fallen due"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+        note: "Open: which returns are due is recorded nowhere."
+      - fact: "Financial records"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+      - fact: "The result of the sales tax check"
+        from: "mgmt:subdomain/tax-statutory-filings"
+        personal_data: false
+        required: open
+        note: "Whether sales tax appears in any return is open."
+    outputs:
+      - fact: "The instruction to prepare a return"
+        to: "external party: outside tax firm"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [3, 4, 7]
+    errors:
+      - "mgmt.undecided.tax-return-requirements"
+      - "mgmt.undecided.outside-tax-firm-engagement"
+      - "mgmt.not-ready.period-not-closed"
+      - "mgmt.not-ready.financial-records-for-filing-not-supplied"
+    permission: "mgmt:permission/tax-return-preparation/hand-over-return-instruction"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "That the outside tax firm is instructed, and what is given to it."
+    open: true
+    open_note: "Which returns are due, and whether and how an outside tax firm is engaged, are open (contract open questions 1 and 2)."
+
+  - id: "mgmt:operation/tax-return-preparation/record-prepared-return"
+    purpose: "Record the prepared return the outside tax firm hands back, for review."
+    kind: command
+    when_to_use: >-
+      Use it when the outside tax firm has handed back a prepared tax return.
+    when_not_to_use: >-
+      It approves and files nothing, and it does not change what the firm prepared.
+    inputs:
+      - fact: "The prepared return"
+        from: "external party: outside tax firm"
+        personal_data: true
+        required: always
+        note: "Flagged as a precaution: whether a return names persons is open."
+    outputs:
+      - fact: "The prepared return, for approval"
+        to: "mgmt:role/financial-controller"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "mgmt.provider-unavailable.tax-return-not-prepared"
+    permission: "mgmt:permission/tax-return-preparation/record-prepared-return"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "That what is recorded is the return as the outside tax firm handed it back; nothing is filed on this step."
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/tax-return-preparation/approve-tax-return"
+    purpose: "Approve a prepared tax return for filing."
+    kind: command
+    when_to_use: >-
+      Use it when the Financial controller has reviewed the prepared return and its figures against the books.
+    when_not_to_use: >-
+      Never called by an AI agent. It is not a signature for the corporation; who signs is not recorded.
+    inputs:
+      - fact: "The prepared return, for approval"
+        from: "mgmt:subdomain/tax-statutory-filings"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The approval of the return"
+        to: "mgmt:subdomain/tax-statutory-filings"
+        personal_data: false
+    preconditions: [2, 4]
+    guarantees: [2, 3]
+    errors:
+      - "mgmt.not-found.tax-return-not-found"
+      - "mgmt.undecided.filing-before-audit-and-board-stage"
+    permission: "mgmt:permission/tax-return-preparation/approve-tax-return"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "That this prepared return may be filed with the tax authority."
+    open: true
+    open_note: "Whether anyone beyond the Financial controller approves, and whether a return waits for the audit and the board stage, are open (contract open questions 3 and 4)."
+
+  - id: "mgmt:operation/tax-return-preparation/decline-tax-return"
+    purpose: "Decline a prepared tax return."
+    kind: command
+    when_to_use: >-
+      Use it when the Financial controller finds that the prepared return must not be filed as it stands.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not remove the obligation to file.
+    inputs:
+      - fact: "The prepared return, for approval"
+        from: "mgmt:subdomain/tax-statutory-filings"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "That the prepared return does not stand"
+        to: "mgmt:subdomain/tax-statutory-filings"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [2]
+    errors:
+      - "mgmt.declined.tax-return-not-approved"
+      - "mgmt.not-found.tax-return-not-found"
+    permission: "mgmt:permission/tax-return-preparation/decline-tax-return"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "That the prepared return is not filed."
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/tax-return-preparation/issue-tax-return"
+    purpose: "File an approved tax return with the tax authority, and record that it was filed."
+    kind: command
+    when_to_use: >-
+      Use it when the return is approved and, where needed, a signatory is named and the disclosure gate is passed.
+    when_not_to_use: >-
+      Do not use it for a return that is not approved, or to correct a filed return. It never
+      answers an assessment, enquiry or audit; that goes to Compliance as the single point of contact.
+    inputs:
+      - fact: "The approval or the decline of the return"
+        from: "mgmt:role/financial-controller"
+        personal_data: false
+        required: always
+      - fact: "Who may sign the return"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: conditional
+        note: "When a return must be signed; who signs is open."
+      - fact: "That the return is cleared for release"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: open
+        note: "And Compliance (the disclosure gate); whether the gate reaches a tax return is open."
+    outputs:
+      - fact: "The tax return filed"
+        to: "external party: tax authorities"
+        personal_data: true
+      - fact: "The record of the return filed"
+        to: "mgmt:subdomain/tax-statutory-filings"
+        personal_data: false
+    preconditions: [4, 5, 6]
+    guarantees: [1, 2, 6]
+    errors:
+      - "mgmt.not-ready.tax-return-not-approved"
+      - "mgmt.undecided.filing-signatory-not-named"
+      - "mgmt.not-ready.communication-not-cleared-at-disclosure-gate"
+      - "mgmt.undecided.tax-or-statutory-filing-late-or-rejected"
+      - "mgmt.undecided.correction-of-filed-return"
+    permission: "mgmt:permission/tax-return-preparation/issue-tax-return"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "The filing approved in approve-tax-return; nothing else is filed."
+    open: true
+    open_note: "Who signs, what follows a late, rejected or wrong return are open (contract open questions 3 and 5)."
+
+  - id: "mgmt:operation/tax-return-preparation/hand-over-tax-due-or-refund"
+    purpose: "Pass the tax a filed return shows as due, or the refund it claims, to Capital planning for the payment run and to Accounting & financial reporting for recording."
+    kind: command
+    when_to_use: >-
+      Use it once a return is filed and shows tax due or a refund claimed.
+    when_not_to_use: >-
+      It pays nothing and records nothing in the books: payment is Capital planning's payment
+      run and recording is Accounting & financial reporting's.
+    inputs:
+      - fact: "The tax return filed"
+        from: "mgmt:subdomain/tax-statutory-filings"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The tax due or the refund claimed"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: false
+      - fact: "The tax due or the refund claimed"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [5]
+    errors:
+      - "mgmt.not-found.tax-return-not-found"
+      - "mgmt.undecided.tax-payment-or-refund-handover"
+    permission: "mgmt:permission/tax-return-preparation/hand-over-tax-due-or-refund"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "The amount passed on for payment or recording, as the filed return shows it."
+    open: true
+    open_note: "What is passed on, and when, is open (contract open question 6)."
+
+open_questions:
+  - "No event is defined: the return goes to an external party, and the records and the hand-on for payment stay inside Finance & Investor Relations; no cross-domain contract carries anything to or from this capability."
+  - "The outside tax firm is written as an external party; no context-map row links it to Tax & statutory filings, and whether one is used is not decided."
+  - "The personal-data flags on the prepared and filed return are set to true as a precaution until it is known whether a return names persons; Data Management & Security has not reviewed them."

@@ -1,0 +1,208 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/complaint-investigation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/complaint-investigation"
+contract: "mgmt:catalog/contract/complaint-investigation"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a hiring and employment application."
+
+operations:
+  - id: "mgmt:operation/complaint-investigation/check-investigator-independence"
+    purpose: "Check that a complaint may be investigated here and that the person who would investigate is not its subject."
+    kind: query
+    when_to_use: >-
+      Use it before an investigation is opened, to confirm the complaint is not about a C-level
+      executive and the investigator is not the person complained about.
+    when_not_to_use: >-
+      It does not choose another investigator and it does not apply the conflict-of-interest rule
+      beyond the recorded decision that nobody investigates themselves.
+    inputs:
+      - fact: "The complaint passed on for investigation"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+        note: "For a complaint about a Management Team member below C-level it comes from Governance on the context-map row."
+      - fact: "Whether the subject is a Management Team member, and whether a C-level executive"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "Whether the investigation may open with this investigator"
+        to: "mgmt:role/employee-relations-investigator"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [3, 4]
+    errors:
+      - "mgmt.not-ready.complaint-not-received"
+      - "mgmt.not-permitted.c-level-complaint-investigated-in-house"
+      - "mgmt.not-permitted.investigator-is-subject-of-complaint"
+      - "mgmt.undecided.substitute-investigator"
+    permission: "mgmt:permission/complaint-investigation/check-investigator-independence"
+    callers:
+      roles:
+        - "mgmt:role/employee-relations-investigator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who steps in when the investigator is the subject is not decided (entry open question 1)."
+
+  - id: "mgmt:operation/complaint-investigation/record-investigation-opened"
+    purpose: "Record that a complaint passed on for investigation is being investigated in Employment & separation."
+    kind: command
+    when_to_use: >-
+      Use it once the independence check has passed, for a conduct or wage complaint, a report
+      about Governance, or a complaint about a Management Team member below C-level.
+    when_not_to_use: >-
+      Never for a complaint about a C-level executive, which the board's external investigator
+      handles. Not unattended: an AI agent may only prepare the record for the investigator.
+    inputs:
+      - fact: "The complaint passed on for investigation"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The complainant needing protection and support"
+        to: "mgmt:role/well-being-and-safety-coordinator"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [3, 4, 7]
+    errors:
+      - "mgmt.not-ready.complaint-not-received"
+      - "mgmt.not-permitted.c-level-complaint-investigated-in-house"
+      - "mgmt.not-permitted.investigator-is-subject-of-complaint"
+      - "mgmt.undecided.investigation-of-own-work"
+    permission: "mgmt:permission/complaint-investigation/record-investigation-opened"
+    callers:
+      roles:
+        - "mgmt:role/employee-relations-investigator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/complaint-investigation/record-findings"
+    purpose: "Record the findings a person has made on an investigated complaint, including whether it is upheld."
+    kind: command
+    when_to_use: >-
+      Use it when the investigator has made and confirmed the findings. An AI agent may organise
+      the evidence and draft the record in a session the investigator drives.
+    when_not_to_use: >-
+      An AI agent never makes or confirms a finding. It decides no outcome, and it measures
+      conduct against no text other than the code of conduct in force.
+    inputs:
+      - fact: "The complaint passed on for investigation"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+      - fact: "The code of conduct in force"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: conditional
+        note: "For a conduct complaint, on the cross-domain contract for the code of conduct."
+      - fact: "Pay and time records"
+        from: "mgmt:role/payroll-and-benefits-administrator"
+        personal_data: true
+        required: conditional
+        note: "For a wage complaint."
+      - fact: "The employment rules the investigation works under"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "No context-map row carries them from Compliance."
+    outputs:
+      - fact: "The investigation findings"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 5, 6, 7]
+    errors:
+      - "mgmt.not-found.code-of-conduct-not-in-force"
+      - "mgmt.undecided.code-of-conduct-changed-during-investigation"
+      - "mgmt.not-permitted.finding-made-by-ai-agent"
+      - "mgmt.undecided.investigation-of-own-work"
+      - "mgmt.undecided.investigation-notice-to-people-concerned"
+    permission: "mgmt:permission/complaint-investigation/record-findings"
+    callers:
+      roles:
+        - "mgmt:role/employee-relations-investigator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What an investigation must contain, how employment rules reach it and what the people concerned are told are open (entry open questions 3, 5 and 6)."
+
+  - id: "mgmt:operation/complaint-investigation/hand-over-findings-to-executives"
+    purpose: "Pass the findings about a Management Team member below C-level to the C-level executives for their decision on the outcome."
+    kind: command
+    when_to_use: >-
+      Reserved for when a route to the C-level executives is agreed; until then every call stops
+      on the open question and the findings stay in Employment & separation.
+    when_not_to_use: >-
+      Not for a conduct or wage complaint about someone below the Management Team, whose findings
+      go to corrective outcome decisions inside Employment & separation. It decides nothing.
+    inputs:
+      - fact: "The investigation findings"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The findings for the C-level executives"
+        to: "open"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [6, 7]
+    errors:
+      - "mgmt.not-found.investigation-findings-not-recorded"
+      - "mgmt.undecided.findings-handover-to-executives-not-agreed"
+    permission: "mgmt:permission/complaint-investigation/hand-over-findings-to-executives"
+    callers:
+      roles:
+        - "mgmt:role/employee-relations-investigator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries findings from Employment & separation to the C-level executives (entry open question 2)."
+
+  - id: "mgmt:operation/complaint-investigation/read-findings"
+    purpose: "Read the findings recorded for a complaint, inside Human Resources."
+    kind: query
+    when_to_use: >-
+      Use it inside Employment & separation, for the decision on a corrective outcome or a
+      conduct-based termination case.
+    when_not_to_use: >-
+      It is not a way for a team or another domain to learn about a complaint; complaint trends
+      leave Human Resources only in aggregate.
+    inputs:
+      - fact: "Which complaint"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The investigation findings"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 7]
+    errors:
+      - "mgmt.not-found.investigation-findings-not-recorded"
+      - "mgmt.not-permitted.investigation-findings-requested-outside-human-resources"
+    permission: "mgmt:permission/complaint-investigation/read-findings"
+    callers:
+      roles:
+        - "mgmt:role/employee-relations-investigator"
+        - "mgmt:role/employment-and-separation-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No event is defined. The complaint arrives from Governance on a context-map row whose cross-domain contract Governance has not written; the findings for the C-level executives have no row (contract open question 2)."
+  - "No operation chooses another investigator when the investigator is the subject (contract open question 1)."
+  - "The capability is AI-assisted: every command allows an AI agent only with a person, and no approval block is set; the person who records the findings is the one who makes them."

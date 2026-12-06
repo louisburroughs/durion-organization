@@ -1,0 +1,136 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/business-data-ownership-assignment, for one journey:
+# recovering from customer data loss without a security breach
+# (bss:journey/non-breach-customer-data-loss, stage 3).
+#
+# An agent may suggest owners from the catalog; a person takes part in every step and
+# accountability is recorded only once the people concerned agree it.
+
+id: "bss:tools/operations/business-data-ownership-assignment"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/business-data-ownership-assignment"
+contract: "bss:catalog/contract/business-data-ownership-assignment"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a data catalog and classification application."
+
+operations:
+  - id: "bss:operation/business-data-ownership-assignment/propose-ownership"
+    purpose: "Suggest, from the data catalog, an owner and a steward for a business data asset."
+    kind: command
+    when_to_use: >-
+      Use it when a catalogued business data asset has no owner and steward, or its recorded
+      ones are to be confirmed. An agent may draft the suggestion in a session the Data
+      steward drives.
+    when_not_to_use: >-
+      A suggestion names nobody and is not relied on as ownership. Do not use it for an asset
+      not in the catalog, or for customer data inside a product while it is undecided whether
+      such data is owned here.
+    inputs:
+      - fact: "The catalog entry of the asset"
+        from: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The suggested owner and steward"
+        to: "bss:role/data-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 5]
+    errors:
+      - "bss.not-found.data-asset-not-in-catalog"
+      - "bss.declined.product-ontology-stays-with-team"
+      - "bss.undecided.customer-data-ownership-meaning"
+    permission: "bss:permission/business-data-ownership-assignment/propose-ownership"
+    callers:
+      roles:
+        - "bss:role/data-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether customer data inside a product is a business data asset owned here, and what an owner and a steward are, are open (contract open questions 1 and 2)."
+
+  - id: "bss:operation/business-data-ownership-assignment/record-ownership"
+    purpose: "Record the owner and steward of a business data asset once the people concerned have agreed the owner's accountability."
+    kind: command
+    when_to_use: >-
+      Use it when the people concerned have agreed who is accountable for a catalogued asset.
+      The Data steward records it; an agent may prepare the record in the same session.
+    when_not_to_use: >-
+      Never record an owner that has not been agreed. It moves no loss, restoration or report
+      away from a Product Team and takes over no product ontology.
+    inputs:
+      - fact: "The suggested owner and steward"
+        from: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+        required: always
+      - fact: "The agreement of the people concerned"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Who agrees is not recorded (contract open question 2)."
+    outputs:
+      - fact: "The recorded ownership"
+        to: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 4, 5]
+    errors:
+      - "bss.not-found.data-asset-not-in-catalog"
+      - "bss.declined.data-ownership-not-agreed"
+      - "bss.declined.product-ontology-stays-with-team"
+      - "bss.declined.data-loss-restoration-stays-with-team"
+      - "bss.undecided.customer-data-ownership-meaning"
+      - "bss.undecided.data-owner-and-steward-kind"
+    permission: "bss:permission/business-data-ownership-assignment/record-ownership"
+    callers:
+      roles:
+        - "bss:role/data-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What an owner and a steward are, who agrees, and what follows when nobody accepts are open (contract open questions 2 and 4)."
+
+  - id: "bss:operation/business-data-ownership-assignment/read-ownership"
+    purpose: "Give the recorded owner and steward of the assets involved in a loss, or say that none is recorded."
+    kind: query
+    when_to_use: >-
+      Use it when Data loss recovery support is establishing whose lost customer data is and
+      asks for the ownership recorded for the assets involved.
+    when_not_to_use: >-
+      It changes nothing and names no owner on an assumption. Establishing whose the data is
+      with the Product Team stays in Data loss recovery support.
+    inputs:
+      - fact: "The request for ownership of assets involved in a loss"
+        from: "bss:role/data-steward"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The ownership of the assets involved"
+        to: "bss:role/data-steward"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [3, 4]
+    errors:
+      - "bss.not-found.data-asset-not-in-catalog"
+      - "bss.not-found.data-asset-owner-not-recorded"
+    permission: "bss:permission/business-data-ownership-assignment/read-ownership"
+    callers:
+      roles:
+        - "bss:role/data-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who else may read recorded ownership is open (contract open question 5)."
+
+events: []
+
+open_questions:
+  - "No event is defined: in this journey ownership goes only to Data loss recovery support, in the same subdomain, and no context-map row carries recorded ownership to another team."
+  - "Facts are marked as holding no personal data on the reading that an owner is a team, subdomain or role, not a person; to be reviewed with Privacy & data protection (contract open question 2)."

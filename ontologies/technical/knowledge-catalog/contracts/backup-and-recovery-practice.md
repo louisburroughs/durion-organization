@@ -1,0 +1,131 @@
+---
+id: tech:catalog/contract/backup-and-recovery-practice
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/backup-and-recovery-practice
+graph_nodes: [tech:capability/backup-and-recovery-practice]
+sources:
+  - tech:catalog/capability/backup-and-recovery-practice
+  - tech:catalog/specification/backup-and-recovery-practice
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk
+  - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - mgmt:catalog/contract/backup-and-recovery-requirements-approval
+  - tech:catalog/contract/standards-check-definition
+  - pt:catalog/contract/backup-and-restore-operation
+  - pt:catalog/contract/recovery-exercising
+  - tech:catalog/contract/reliability-observability-practices-to-sre-observability-practices-tooling
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/technical/knowledge-graph/graph.yaml
+---
+
+# Backup and recovery practice: capability contract
+
+Promises every Product Team that a backup and recovery practice and its tooling offered by the Technical Team were accepted by the Reliability practice engineer before they were offered, and are offered as a way to meet only requirements Standards has approved; and promises that the Technical Team backs up, restores and rehearses no product, demonstrates recovery only in its own tools-development sandboxes, binds no team, and sets no retention period. Written for `pt:journey/backup-and-recovery-assurance`, stages 3 and 4. The capability sits in **Reliability & observability practices** (`tech:subdomain/reliability-observability-practices`). The grouping of inputs and outputs and the names "backup and recovery practice" and "recovery demonstration" are *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| A drafted backup and recovery practice | A practice for backing up, restoring and exercising the recovery of a product, with its tooling, drafted with AI | Reliability & observability practices, same subdomain (graph mode reason) | no | always |
+| Backup and restore exercise automation | Backup and restore exercises as pipeline jobs that teams run in their own pipelines | Pipeline tooling engineer (`tech:role/pipeline-tooling-engineer`; graph, contributing role), CI/CD practices & pipeline tooling, same domain | no | when the practice comes with tooling |
+| The approved backup and recovery requirements | What a product's backups and recovery must meet | Standards, Management Team (graph edge). Open: no context-map row to this subdomain (entry, open question 4) | no | always, before a practice is offered as meeting them. None is approved yet |
+| Check definitions for the approved requirements | The requirements in testable form | Technical standards (`tech:catalog/contract/standards-check-definition`). Open: no context-map row to this subdomain (entry, open questions 4 and 5) | no | Open |
+| A recovery demonstration | That backing up, restoring and recovering with the practice was demonstrated in a tools-development sandbox | Reliability & observability practices (graph mode reason "demonstrate recovery") | no | Open: whether before acceptance (entry, open question 7) |
+| The acceptance or the decline of the practice | The Reliability practice engineer's decision on the drafted practice | Reliability practice engineer (`tech:role/reliability-practice-engineer`) | no | always, before a practice is offered |
+| That the offered practices are asked for | A Product Team looks for the backup and recovery practices on offer | SRE and DevOps, Product Teams. Open: by which row (entry, open question 3) | no | when a team asks |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The drafted practice, awaiting acceptance | The draft and its tooling | Reliability practice engineer | no |
+| A recorded recovery demonstration | That a recovery was demonstrated with the practice in a named tools-development sandbox, and whether it worked | Reliability & observability practices | no |
+| An offered backup and recovery practice | A practice and its tooling a Product Team may use to meet the approved requirements in its own product | Product Teams. Open: by which route (entry, open question 3); read in Backup and restore operation (DevOps) and Recovery exercising (SRE, `pt:catalog/contract/recovery-exercising`, Inputs, "Recovery exercise practice and tooling") | no |
+| That a practice is offered to no team | That the draft was declined or is not accepted | Whoever drafted or asked for it | no |
+
+## Preconditions
+
+1. A drafted backup and recovery practice exists (specification, first and second scenarios, Given).
+2. For a practice to be offered: the Reliability practice engineer has accepted it (scenario "A backup and recovery practice is offered only once the Reliability practice engineer has accepted it"; graph candidate mode).
+3. For a practice to be offered as meeting the approved requirements: Standards has approved backup and recovery requirements (same scenario, Given; graph description; journey stage 2 before stage 3). None is approved yet; whether a practice may be offered before then is open (entry, open question 2).
+4. For a recovery demonstration to be recorded: it ran in a Technical Team tools-development sandbox (scenario "A Product Team backs up, restores and rehearses its own product"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, points 1 and 2).
+5. For offered practices to be listed: at least one practice has been offered (guarantee 3).
+
+## Guarantees
+
+1. A practice is offered only once the Reliability practice engineer has accepted it (scenario "A backup and recovery practice is offered only once the Reliability practice engineer has accepted it").
+2. A drafted practice that is not accepted, or is declined, is offered to no team, and the practices already offered are unchanged (scenario "A drafted practice that is not accepted, or is declined, is offered to no team").
+3. An accepted practice and its tooling are offered to every Product Team, as a service published once (first scenario; Technical context map, domain coupling, open host service). The route is open (entry, open question 3).
+4. Provided, not run: the Technical Team backs up, restores and rehearses no product, runs no tooling in a team's pipeline and records no product's recovery result (scenario "A Product Team backs up, restores and rehearses its own product"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1; Technical domain map, scope decisions "DevOps, CI/CD & reliability" and "Production operations"; Product Team context map, section 4).
+5. Recovery is demonstrated only in the Technical Team's tools-development sandboxes, never in production or in a Product Team's sandbox (same scenario; same policy, points 1 and 2).
+6. An offered practice binds no team and adds nothing to the approved requirements; only the requirements approved in Standards bind (scenario "An offered practice binds no team and adds nothing to the approved requirements"; Technical domain map, purpose and Decisions from review; `mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk`, point 2).
+7. A practice sets no retention period for backups, overrides no legal hold and sets nothing in the corporate continuity plan (scenario "A practice leaves retention and legal holds to Records management & retention"; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`; Technical domain map, Decisions from review, "How far do legal holds and the retention schedule reach?"; Management policy above, point 1).
+
+It promises nothing about what the requirements hold, how often a team backs up or rehearses, whether a rehearsal may touch production, what is checked before acceptance, or how a superseded practice is withdrawn (entry, open questions 2, 7, 8 and 9).
+
+## Error behaviour
+
+All `tech.` codes are new and proposed in this run's notes, except those marked existing. The `pt.` code exists. No scenario covers the `not-found` and `undecided` rows.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A drafted practice is asked about, demonstrated, accepted or declined and none exists (precondition 1) | `tech.not-found.backup-recovery-practice-draft-not-found` | Nothing is changed | Has the practice drafted |
+| A practice is to be offered and the Reliability practice engineer has not accepted it (precondition 2) | `tech.not-ready.backup-recovery-practice-not-accepted` | The practice is offered to no team (guarantee 2) | Takes the draft to the Reliability practice engineer |
+| The Reliability practice engineer declines a drafted practice | `tech.declined.backup-recovery-practice-not-accepted` | The practice is offered to no team; practices already offered are unchanged (guarantee 2) | Changes the draft and proposes it again |
+| A practice is to be offered as meeting requirements Standards has not approved (precondition 3) | `tech.not-ready.backup-recovery-requirements-not-approved` | Nothing is offered as meeting them | Waits for Standards' decision (`mgmt:capability/backup-and-recovery-requirements-approval`) |
+| It is needed whether a practice may be offered before any requirements are approved | `tech.undecided.backup-recovery-practice-before-approved-requirements` | Nothing is offered on an assumption | Stops and raises the open question (entry, open question 2) |
+| A recovery demonstration is to run in production, in a team's product or in a Product Team's sandbox (precondition 4) | `tech.declined.demonstration-outside-tools-development-sandbox` (existing) | Nothing runs there (guarantee 5) | Asks for a tools-development sandbox |
+| Offered practices are asked for and none has been offered (precondition 5) | `tech.not-found.no-backup-recovery-practice-offered` | Nothing is returned as offered; a draft is not returned in its place | Waits for, or asks for, a practice; the team's own backups are unaffected |
+| The capability is asked to back up, restore or rehearse a product, run tooling in a team's pipeline or record a product's recovery result | `tech.declined.product-backup-and-recovery-stays-with-team` (existing) | Nothing is done in any product (guarantee 4) | Takes it to the Product Team that owns the product (Backup and restore operation; Recovery exercising) |
+| The capability is asked to require a team to use a practice, or to treat it as adding to the approved requirements | `tech.declined.backup-recovery-practice-is-not-a-requirement` | No team is required to use it (guarantee 6) | A requirement comes only from Standards, proposed through Technical standards |
+| A practice is asked to set a retention period for backups or to lift or override a legal hold | `tech.declined.backup-retention-is-set-in-records-management` | Nothing is set or lifted here (guarantee 7) | Takes it to Records management & retention (Business Support Team) |
+| A practice is to be offered to SRE or DevOps and it is not recorded which context-map row carries it | `tech.undecided.backup-recovery-practice-route-to-product-team` | The practice stays accepted and unoffered on any unrecorded route | Stops and raises the open question (entry, open question 3) |
+| The approved requirements or their check definitions are to be drawn on and no row carries them to this subdomain | `tech.undecided.approved-backup-requirements-route-to-practice` | Nothing is drawn on an assumed route | Stops and raises the open question (entry, open question 4) |
+| It is needed whether backup and restore tooling is provided here or in Monitoring tooling provision | `tech.undecided.observability-tooling-split` (existing) | Nothing is offered on an assumed split | Stops and raises the open question (entry, open question 6) |
+| It is needed what is checked, and whether a recovery is demonstrated, before a practice is accepted | `tech.undecided.backup-recovery-practice-checks-before-acceptance` | Nothing is accepted on an assumed check | Stops and raises the open question (entry, open question 7) |
+| A practice would say whether a team's rehearsal may touch production | `pt.undecided.recovery-rehearsal-against-production` (existing) | Nothing is offered on an assumption | Stops and raises the open question (entry, open question 8) |
+
+## Rules enforced
+
+- [tech:catalog/policy/tools-development-sandboxes-are-non-production](../policies/tools-development-sandboxes-are-non-production.md) (points 1 and 2): precondition 4, guarantees 4 and 5, `tech.declined.demonstration-outside-tools-development-sandbox`, `tech.declined.product-backup-and-recovery-stays-with-team`.
+- [mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk](../../../management/knowledge-catalog/policies/corporate-continuity-plan-sits-in-enterprise-risk.md) (points 1 and 2): guarantees 6 and 7.
+- [bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md): guarantee 7, `tech.declined.backup-retention-is-set-in-records-management`.
+- "Demonstrate, don't police" and "Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose; no catalog rule entry): guarantee 6, `tech.declined.backup-recovery-practice-is-not-a-requirement`.
+- The capability's candidate mode (graph): precondition 2, guarantees 1 and 2. A candidate, not a rule.
+
+## Related capabilities
+
+Edges to other capabilities of `pt:journey/backup-and-recovery-assurance`. Report only; proposed.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Backup and recovery requirements approval (`mgmt:capability/backup-and-recovery-requirements-approval`) | precedes | Backup and recovery practice | Stage 2 before stage 3; precondition 3 holds only once requirements are approved, but they reach teams through Standards publication and versioning, outside this journey, and the route to this subdomain is open. Not `requires` |
+| Backup and recovery practice | parallel_with | Standards check definition (`tech:capability/standards-check-definition`) | Both in stage 3; neither's contract lists an input from the other on a recorded row |
+| Backup and recovery practice | precedes | Backup and restore operation (`pt:capability/backup-and-restore-operation`) | Stage 4 before stage 5. A team uses a practice by choice (guarantee 6) and that contract lists no input from this capability, so not `requires` |
+
+Not reported: an edge with Recovery exercising (`pt:capability/recovery-exercising`); its contract takes "Recovery exercise practice and tooling" only "when it exists", and Backup and restore operation already comes between them.
+
+## Links
+
+- Capability entry: [`../capabilities/backup-and-recovery-practice.md`](../capabilities/backup-and-recovery-practice.md)
+- Specification: [`../specifications/backup-and-recovery-practice.feature`](../specifications/backup-and-recovery-practice.feature)
+- Rules: [`../policies/tools-development-sandboxes-are-non-production.md`](../policies/tools-development-sandboxes-are-non-production.md); [`corporate-continuity-plan-sits-in-enterprise-risk`](../../../management/knowledge-catalog/policies/corporate-continuity-plan-sits-in-enterprise-risk.md); [`retention-schedule-and-legal-holds-reach-everything`](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)
+- Decisions: Technical domain map, scope decisions "DevOps, CI/CD & reliability" and "Production operations"; Decisions from review, "Who approves technical standards?", "Who sets the backup and recovery requirements every product must meet?", "How far do legal holds and the retention schedule reach?"
+- Cross-domain contracts it relies on: none. The existing [`reliability-observability-practices-to-sre-observability-practices-tooling.md`](reliability-observability-practices-to-sre-observability-practices-tooling.md) carries observability practices; whether it also carries backup and recovery practice is open. On the Product Team side: [`backup-and-restore-operation`](../../../product-team/knowledge-catalog/contracts/backup-and-restore-operation.md), [`recovery-exercising`](../../../product-team/knowledge-catalog/contracts/recovery-exercising.md).
+
+## Open questions
+
+1. Stage 4: the Standards steward's part and whether Standards publication and versioning belongs there (entry, open question 1; for the steward).
+2. Whether a practice may be offered before any requirements are approved (entry, open question 2; for the steward).
+3. Which rows carry the practice to SRE and DevOps (entry, open question 3). Needs agreement from `pt-product-development`.
+4. Which rows bring the approved requirements and check definitions in (entry, open question 4). Needs agreement from `tech-architecture-standards` and `mgmt-shared-operations`.
+5. The line with Standards check definition and with Monitoring tooling provision (entry, open questions 5 and 6).
+6. What is checked before acceptance, and whether a demonstration comes first (entry, open question 7).
+7. Withdrawing a superseded practice (entry, open question 9).

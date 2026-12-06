@@ -1,0 +1,121 @@
+---
+id: tech:catalog/capability/incident-practice-guidance
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/incident-practice-guidance]
+sources:
+  - ontologies/technical/domain-models/domain-map.md (Delivery Practices & Tooling; Reliability & observability practices; purpose "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decisions "DevOps, CI/CD & reliability" and "Production operations"; Decisions from review "Who approves technical standards?")
+  - ontologies/technical/domain-models/context-map.md (domain coupling "Delivery Practices & Tooling → Product Teams", open host service; Product Teams, "Reliability & observability practices | observability practices & tooling | Out to the team")
+  - ontologies/technical/domain-models/journey-map.md (Improving practice from reliability incidents, stages 3 and 4)
+  - ontologies/product-team/domain-models/context-map.md (section 4, "The Technical Team runs nothing for the team"; Technical Team, "SRE | observability practices & tooling | Into the Product Team")
+  - ontologies/product-team/domain-models/journey-map.md (Handling a product incident, stage 4; Arranging on-call cover and runbooks, stage 2)
+  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, roles and relations; none agreed)
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - bss:catalog/policy/security-incidents-coordinated-below-declared-emergency
+  - pt:catalog/capability/incident-response
+  - pt:catalog/contract/incident-response
+  - pt:catalog/contract/post-incident-review
+  - pt:catalog/contract/on-call-and-operating-procedures
+---
+
+# Incident practice guidance
+
+Offers incident handling and post-incident review practices for the reliability incidents Product Teams manage themselves (graph description, unchanged in meaning). It offers practices; it handles, commands and reviews no incident in any product, and what it offers binds no team.
+
+This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
+
+## Where it sits
+
+Subdomain **Reliability & observability practices** (`tech:subdomain/reliability-observability-practices`), in the Technical Team's **Delivery Practices & Tooling** domain. The domain map gives the subdomain "Reliability practices and monitoring tooling that teams operate themselves". The subdomain says where the responsibility sits; it does not act.
+
+The graph relates the capability to three subdomains in other teams:
+
+- **SRE** (Product Team), "handling of the product's incidents". The only context-map row from this subdomain to SRE carries "observability practices & tooling" (Technical context map, section 4; Product Team context map, Technical Team). Whether that row also carries incident handling and post-incident review practices is not recorded (open question 3).
+- **Security operations & incident response** (Business Support Team), "security incident response". No context-map row links it to this subdomain (open question 5).
+- **Data governance & stewardship** (Business Support Team), "lead for Business Support's help when customer data is lost or corrupted without a security breach". No context-map row links it to this subdomain (open question 5).
+
+The interface to Product Teams is an **open host service**: "Tooling the teams run themselves" (Technical context map, domain coupling).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Reliability practice engineer (`tech:role/reliability-practice-engineer`): "Responsibility for the reliability practices (service-level targets, runbooks, incident handling and post-incident review) that Product Teams apply to the products they operate."
+- **Contributing:** Observability tooling engineer (`tech:role/observability-tooling-engineer`): "Detection and diagnostic tooling used in incident handling".
+- **Named on the journeys that use it:** in `pt:journey/product-incident`, stage 4, only Product Team roles are named (Incident coordinator, Site reliability engineer, Product engineer, Delivery engineer); no Technical Team role is (open question 1). In `pt:journey/on-call-arrangement`, stage 2, Site reliability engineer, Incident coordinator and Delivery engineer.
+
+## How it is done
+
+Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Incident handling and post-incident review practice rests on trust between people and experience; AI helps draft and summarise." *Proposed:* so an AI agent may draft or summarise a practice, and a person holding the Reliability practice engineer role decides whether it is offered.
+
+## Starts when
+
+- A Product Team handles a product incident and looks for the incident handling practices on offer (`pt:journey/product-incident`, stage 4, "Handling and resolution"). Whether this capability does anything during one team's live incident, beyond what it already offers, is not recorded (open question 1).
+- A Product Team writes or keeps up its runbooks (`pt:journey/on-call-arrangement`, stage 2).
+- A Product Team completes a post-incident review that points to a gap in shared practice or tooling (`tech:journey/incident-practice-learning`, trigger and stages 3 and 4). The journey records the gap "No agreed message carries post-incident findings from a Product Team to the Technical Team; sharing is voluntary" (open question 4).
+
+## Ends when
+
+A drafted incident practice has been accepted by the Reliability practice engineer and is offered to every Product Team; or it has been declined and is offered to no team. Handling, commanding and reviewing an incident in a product is the Product Team's work, in Incident response and Post-incident review (`pt:capability/incident-response`, `pt:capability/post-incident-review`, SRE).
+
+## Exceptions
+
+Settled by a recorded decision or a catalog rule:
+
+- **Provided, not run.** The Technical Team runs nothing in production; Product Teams build, deploy and run their own products (Technical domain map, purpose and scope decisions "DevOps, CI/CD & reliability" and "Production operations"; [policy](../policies/tools-development-sandboxes-are-non-production.md), point 1). "The Technical Team runs nothing for the team" (Product Team context map, section 4). So it handles, commands and reviews no incident, and decides nothing in one.
+- **Offered, not required.** "Demonstrate, don't police ... Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose; Decisions from review, "Who approves technical standards?"). An offered practice binds no team.
+- **A drafted practice is not an offered one.** A person decides whether what AI drafts is offered (graph mode and reason; candidate).
+- **Security incidents.** Where security is involved, a product incident is handled jointly with Business Support's Security operations & incident response ([policy](../../../business-support/knowledge-catalog/policies/security-incidents-coordinated-below-declared-emergency.md), point 1). An incident practice offered here does not change that.
+
+Not settled; each is an open question:
+
+- What the capability does during one team's live incident (open question 1).
+- Whether incident classification is a practice offered here (open question 2).
+- Which route carries incident practices to SRE (open question 3).
+- How lessons from a team's post-incident review reach the capability (open question 4).
+- How far practices reach into security incidents and customer data loss, and with whose agreement (open question 5).
+- The line with Reliability practice guidance, which also covers runbooks (open question 6).
+
+## Rules it depends on
+
+- [The tools-development sandboxes are non-production](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft), point 1: the Technical Team runs nothing in production.
+- [Security incidents are coordinated below the level of a declared emergency](../../../business-support/knowledge-catalog/policies/security-incidents-coordinated-below-declared-emergency.md) (Business Support Team, draft), point 1.
+- Business Support's security and privacy policies are a constraint the Technical Team accepts as it is (repository context-map rule; Technical context map, Business Support, "Technical standards | security policies | Into the Technical Team").
+- No law is stated here. The RAG holds no source on duties to notify anyone of an incident (see the notes' evidence needed); a practice offered here states none.
+
+Recorded statements this capability rests on, for which no catalog rule entry exists and which this entry does not turn into rules: "Demonstrate, don't police" and "Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose).
+
+## Used by
+
+| Journey | Stage |
+| --- | --- |
+| `pt:journey/product-incident`, Handling a product incident | 4, Handling and resolution |
+| `pt:journey/on-call-arrangement`, Arranging on-call cover and runbooks | 2, Writing and upkeep of runbooks |
+| `tech:journey/incident-practice-learning`, Improving practice from reliability incidents | 3, Intake of the lesson; 4, Revision of practice or tooling |
+
+The specification and contract are written for the first; the others were read for triggers.
+
+## Specification
+
+[`../specifications/incident-practice-guidance.feature`](../specifications/incident-practice-guidance.feature)
+
+## Contract
+
+[`../contracts/incident-practice-guidance.md`](../contracts/incident-practice-guidance.md) (draft). No cross-domain contract is written: no context-map row is recorded as carrying incident practices (open question 3).
+
+## Personal data
+
+None is held here. The capability offers practices and runs nothing, so no customer's, user's or member's data passes through anything the Technical Team operates. Lessons a Product Team might share from a post-incident review could name people; what an incident record holds about people is open on the Product Team side (`pt.undecided.personal-data-in-incident-record`), and no route brings such lessons here yet (open question 4).
+
+## Open questions
+
+1. **For the steward: what this capability does in stage 4 of a live incident.** `pt:journey/product-incident` puts it in stage 4, "Handling and resolution", with only Product Team roles. Since the Technical Team runs nothing in production, either the team only consults practices already offered (and the capability could sit in `pt:journey/on-call-arrangement` instead of a live stage), or a Technical Team role helps during the incident without acting in the product. The answer would change stage 4 (its capabilities and roles).
+2. **For the steward: incident classification.** How an incident is classified (security, data loss, AI agent, cross-team) is not defined (gap, `pt:journey/product-incident`, stage 3). Whether a classification is offered here as a practice, or set by each Product Team, or by a standard, is not recorded. The answer would change stage 3 (whether this capability is used there).
+3. **Route to SRE.** The only row from Reliability & observability practices to SRE carries "observability practices & tooling". Whether incident handling and post-incident review practices travel on it, or need their own row, is not recorded. Needs agreement from `pt-product-development`.
+4. **Lessons coming back.** No agreed message carries post-incident findings from a Product Team to the Technical Team (`tech:journey/incident-practice-learning`, stage 3, gap; `pt:catalog/contract/post-incident-review`, open question 2).
+5. **Security incidents and customer data loss.** The graph relates the capability to Security operations & incident response and to Data governance & stewardship, with no context-map row to either. Whether practices offered here cover those incidents, and on what agreement, is not recorded. Needs agreement from `bss-data-management-security`.
+6. **Line with Reliability practice guidance** (`tech:capability/reliability-practice-guidance`, same subdomain, no entry), which "Define[s] and demonstrate[s] reliability practices, including ... operating procedures (runbooks)", while `pt:journey/on-call-arrangement`, stage 2 (runbooks) uses this capability.
+7. **What is checked before a practice is offered**, and whether the Observability tooling engineer's view is needed first.
+8. **Withdrawing a superseded practice** is not covered by any operation or capability.
+9. **Role question, parked:** who holds the Reliability practice engineer role is a role question for the Management domain map's open questions.

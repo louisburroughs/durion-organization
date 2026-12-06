@@ -1,0 +1,281 @@
+# Tool design for the capability "Generator validation for other languages". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/generator-validation-for-other-languages, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/mcp-specification-change-uptake, stage 3, and the capability contract only.
+# Kept visible: no operation here writes or releases a reference generator, runs a generator for a
+# product, regenerates a product's catalog, recommends a generator, tells adopting teams or requires
+# a team to use any generator. The mode is deterministic; the secondary mode (AI-led, human-approved)
+# shows in the two approve operations, which no AI agent may call.
+
+id: "tech:tools/operations/generator-validation-for-other-languages"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/generator-validation-for-other-languages"
+contract: "tech:catalog/contract/generator-validation-for-other-languages"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: API and tool catalog generators."
+
+operations:
+  - id: "tech:operation/generator-validation-for-other-languages/check-catalog-equivalence"
+    purpose: "Run a generator in another language and a released reference generator version on the same inputs in a tools-development sandbox and compare their MCP tool catalogs."
+    kind: query
+    when_to_use: >-
+      Use it when a generator in another language is to be validated, in this journey against the
+      reference generator version updated for a changed MCP specification. It returns the differences
+      and which of them the comparison can explain; it records no finding.
+    when_not_to_use: >-
+      Never compare against an unreleased reference version, on inputs chosen for the occasion or
+      outside a tools-development sandbox. It runs no generator for a product.
+    inputs:
+      - fact: "The generator in another language"
+        from: "tech:subdomain/mcp-tool-generation"
+        personal_data: false
+        required: always
+      - fact: "The reference generator version"
+        from: "tech:subdomain/mcp-tool-generation"
+        personal_data: false
+        required: always
+        note: "Released by MCP tool catalog generation (same subdomain)."
+      - fact: "The effect assessment"
+        from: "tech:subdomain/mcp-tool-generation"
+        personal_data: false
+        required: conditional
+        note: "In this journey, from MCP specification tracking (same subdomain)."
+      - fact: "The reference inputs"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "No agreed set of OpenAPI.yaml and permissions.yaml inputs is recorded (contract open question 3)."
+      - fact: "A ready sandbox"
+        from: "tech:subdomain/tools-development-sandboxes"
+        personal_data: false
+        required: always
+        note: "No context-map row from that subdomain to this one (contract open question 5)."
+    outputs:
+      - fact: "The comparison result"
+        to: "tech:role/mcp-generator-maintainer"
+        personal_data: false
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 4]
+    errors:
+      - "tech.not-found.other-language-generator-not-found"
+      - "tech.not-ready.generator-release-not-approved"
+      - "tech.undecided.generator-reference-inputs-not-agreed"
+      - "tech.not-ready.tooling-sandbox-not-ready"
+    permission: "tech:permission/generator-validation-for-other-languages/check-catalog-equivalence"
+    callers:
+      roles:
+        - "tech:role/mcp-generator-maintainer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 3: no agreed reference inputs."
+
+  - id: "tech:operation/generator-validation-for-other-languages/propose-equivalence-test-suite"
+    purpose: "Put forward a test suite written with AI for comparing the two catalogs."
+    kind: command
+    when_to_use: >-
+      Use it when an AI agent has written or changed a test suite for the comparison. Nothing rests on
+      the suite until the MCP generator maintainer approves it.
+    when_not_to_use: >-
+      Never use it to set what counts as equivalent: that criterion is not decided. It records no
+      finding.
+    inputs:
+      - fact: "The generator in another language"
+        from: "tech:subdomain/mcp-tool-generation"
+        personal_data: false
+        required: always
+      - fact: "The equivalence criterion"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Not recorded (contract open question 3)."
+    outputs:
+      - fact: "The comparison result"
+        to: "tech:role/mcp-generator-maintainer"
+        personal_data: false
+        note: "A test suite awaiting approval, as part of the comparison."
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "tech.not-found.other-language-generator-not-found"
+      - "tech.undecided.generator-equivalence-criterion-not-defined"
+      - "tech.declined.outside-generator-validation-for-other-languages"
+    permission: "tech:permission/generator-validation-for-other-languages/propose-equivalence-test-suite"
+    callers:
+      roles:
+        - "tech:role/mcp-generator-maintainer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/mcp-generator-maintainer"
+      moment: before_effect
+      what_is_approved: "That a finding may rest on the AI-written test suite."
+    open: true
+    open_note: "Contract open question 3: what counts as equivalent is not recorded."
+
+  - id: "tech:operation/generator-validation-for-other-languages/approve-equivalence-test-suite"
+    purpose: "Approve an AI-written test suite so that a finding may rest on it."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the MCP generator maintainer role has checked an AI-written test
+      suite for the comparison.
+    when_not_to_use: >-
+      Never called by an AI agent. Approving a suite records no finding.
+    inputs:
+      - fact: "The approval of a test suite or of a finding on an unexplained difference"
+        from: "tech:role/mcp-generator-maintainer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The comparison result"
+        to: "tech:role/mcp-generator-maintainer"
+        personal_data: false
+        note: "The approved test suite, for the comparison."
+    preconditions: [5]
+    guarantees: [2]
+    errors:
+      - "tech.not-ready.equivalence-test-suite-not-approved"
+    permission: "tech:permission/generator-validation-for-other-languages/approve-equivalence-test-suite"
+    callers:
+      roles:
+        - "tech:role/mcp-generator-maintainer"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/generator-validation-for-other-languages/approve-difference-finding"
+    purpose: "Approve the finding on a difference between the two catalogs that the comparison cannot explain."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the MCP generator maintainer role has looked at a difference the
+      comparison could not explain and settles the finding on it.
+    when_not_to_use: >-
+      Never called by an AI agent. Do not use it to record a generator as equivalent on an assumed
+      criterion while none is decided.
+    inputs:
+      - fact: "The comparison result"
+        from: "tech:subdomain/mcp-tool-generation"
+        personal_data: false
+        required: always
+      - fact: "The approval of a test suite or of a finding on an unexplained difference"
+        from: "tech:role/mcp-generator-maintainer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The comparison result"
+        to: "tech:role/mcp-generator-maintainer"
+        personal_data: false
+        note: "With the approved finding on the difference."
+    preconditions: [6]
+    guarantees: [2]
+    errors:
+      - "tech.not-ready.unexplained-difference-not-approved"
+      - "tech.undecided.generator-equivalence-criterion-not-defined"
+    permission: "tech:permission/generator-validation-for-other-languages/approve-difference-finding"
+    callers:
+      roles:
+        - "tech:role/mcp-generator-maintainer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 3: no equivalence criterion is recorded."
+
+  - id: "tech:operation/generator-validation-for-other-languages/record-equivalence-finding"
+    purpose: "Record that a generator in another language is, or is not, equivalent to a named reference generator version, with the differences found."
+    kind: command
+    when_to_use: >-
+      Use it when the comparison is done, every AI-written test suite it rests on is approved and every
+      unexplained difference has an approved finding. A generator whose catalog differs is recorded as
+      not equivalent and the differences go into a report for its authors.
+    when_not_to_use: >-
+      Never record a finding made before a specification change as holding for the updated reference
+      version while that is undecided. It recommends no generator and tells no adopting team.
+    inputs:
+      - fact: "The comparison result"
+        from: "tech:subdomain/mcp-tool-generation"
+        personal_data: false
+        required: always
+      - fact: "The equivalence criterion"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Not recorded (contract open question 3)."
+    outputs:
+      - fact: "The equivalence finding"
+        to: "tech:subdomain/mcp-tool-generation"
+        personal_data: false
+      - fact: "The difference report"
+        to: "open"
+        personal_data: false
+        note: "No context-map row carries it to a Product Team (contract open question 4)."
+    preconditions: [1, 2, 5, 6]
+    guarantees: [1, 2, 3]
+    errors:
+      - "tech.not-found.other-language-generator-not-found"
+      - "tech.not-ready.equivalence-test-suite-not-approved"
+      - "tech.not-ready.unexplained-difference-not-approved"
+      - "tech.declined.generator-not-equivalent"
+      - "tech.undecided.generator-equivalence-criterion-not-defined"
+      - "tech.undecided.equivalence-after-specification-change-not-defined"
+      - "tech.undecided.equivalence-finding-handover-not-agreed"
+      - "tech.declined.outside-generator-validation-for-other-languages"
+    permission: "tech:permission/generator-validation-for-other-languages/record-equivalence-finding"
+    callers:
+      roles:
+        - "tech:role/mcp-generator-maintainer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2, 3 and 4: findings after a specification change, the equivalence criterion and the route of the difference report."
+
+  - id: "tech:operation/generator-validation-for-other-languages/read-equivalence-finding"
+    purpose: "Read the equivalence finding recorded for a generator in another language and the reference version it names."
+    kind: query
+    when_to_use: >-
+      Use it when the notice to adopting teams is prepared (stage 4 of this journey), or when a team
+      wants to know whether a generator in another language was found equivalent to a reference version.
+    when_not_to_use: >-
+      It never returns a finding for a reference version it was not compared with. Reading it obliges no
+      team to use or to stop using any generator.
+    inputs:
+      - fact: "The equivalence finding"
+        from: "tech:subdomain/mcp-tool-generation"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The equivalence finding"
+        to: "tech:role/component-maintainer"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 3, 4]
+    errors:
+      - "tech.not-found.other-language-generator-not-found"
+      - "tech.undecided.equivalence-after-specification-change-not-defined"
+    permission: "tech:permission/generator-validation-for-other-languages/read-equivalence-finding"
+    callers:
+      roles:
+        - "tech:role/mcp-generator-maintainer"
+        - "tech:role/component-maintainer"
+        - "pt:role/contract-and-tool-curator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 4: no context-map row carries the finding to a Product Team; contract open question 2: findings after a specification change."
+
+open_questions:
+  - "What the generators for other languages are: MCP generators in another programming language, or also OpenAPI and permissions generation for another technology (contract open question 1)."
+  - "Whether a finding made before a specification change holds after it (contract open question 2)."
+  - "No agreed reference inputs and no equivalence criterion (contract open question 3)."
+  - "No context-map row carries a finding to the Recommendation and adoption register or a difference report to a Product Team (contract open question 4)."
+  - "No review of the personal-data flags by Data Management & Security has been done."

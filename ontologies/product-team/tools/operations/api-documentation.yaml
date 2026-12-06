@@ -1,0 +1,151 @@
+# Tool design for the capability "API documentation" (Product Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/api-documentation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# The mode is deterministic: documentation is generated from metadata with no
+# decision per case. The AI-autonomous secondary mode shows only in
+# record-explanatory-text, which is unattended and reviewed afterwards.
+
+id: "pt:tools/operations/api-documentation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/api-documentation"
+contract: "pt:catalog/contract/api-documentation"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product's code repository and delivery pipeline."
+
+operations:
+  - id: "pt:operation/api-documentation/publish-api-documentation"
+    purpose: "Generate and publish the human-readable and machine-readable API documentation from the product's implementation metadata."
+    kind: command
+    when_to_use: >-
+      Use it whenever an approved contract or the product's implementation changes, so the documentation
+      and the MCP catalog generated from it stay current.
+    when_not_to_use: >-
+      It adds no obligation the contract does not hold and changes no contract. It does not regenerate the
+      MCP catalog itself; that is MCP catalog generation.
+    inputs:
+      - fact: "The approved contracts"
+        from: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+        required: always
+      - fact: "The implementation metadata"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: "No row carries it here (contract open question 5)."
+      - fact: "The documentation tooling"
+        from: "tech:subdomain/api-documentation-contract-tooling"
+        personal_data: false
+        required: always
+        note: "No row carries it here (contract open question 3)."
+    outputs:
+      - fact: "The API documentation"
+        to: "pt:role/contract-and-tool-curator"
+        personal_data: false
+      - fact: "The API documentation"
+        to: "pt:role/product-engineer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "pt.not-ready.contract-not-approved"
+      - "pt.not-ready.api-documentation-incomplete"
+      - "pt.provider-unavailable.api-documentation-tooling-unavailable"
+      - "pt.undecided.api-documentation-differs-from-contract"
+    permission: "pt:permission/api-documentation/publish-api-documentation"
+    callers:
+      roles:
+        - "pt:role/contract-and-tool-curator"
+        - "pt:role/product-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Which source wins when implementation and contract differ is open (contract open question 2)."
+
+  - id: "pt:operation/api-documentation/check-api-documentation"
+    purpose: "Check that every operation is documented completely and in step with its approved contract."
+    kind: query
+    when_to_use: >-
+      Use it before a release, or after a contract change, to find operations whose documentation is
+      missing, incomplete or out of step.
+    when_not_to_use: >-
+      It rejects nothing in the pipeline; whether stale documentation is rejected is not decided. It
+      changes no documentation.
+    inputs:
+      - fact: "The API documentation"
+        from: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+        required: always
+      - fact: "The approved contracts"
+        from: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The API documentation"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3]
+    errors:
+      - "pt.not-found.api-operation-not-found"
+      - "pt.not-ready.api-documentation-incomplete"
+      - "pt.undecided.ci-rejection-of-stale-documentation"
+    permission: "pt:permission/api-documentation/check-api-documentation"
+    callers:
+      roles:
+        - "pt:role/contract-and-tool-curator"
+        - "pt:role/product-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Whether missing or stale documentation is rejected in the pipeline is open (contract open question 1; rule 14, Proposed)."
+
+  - id: "pt:operation/api-documentation/record-explanatory-text"
+    purpose: "Write an operation's explanatory text with AI, within set limits, for review afterwards."
+    kind: command
+    when_to_use: >-
+      Use it when an operation needs or has outgrown its description of business intent, how to choose it
+      and its limits.
+    when_not_to_use: >-
+      Never to state an obligation the contract does not hold, and never beyond eight sentences.
+    inputs:
+      - fact: "The approved contracts"
+        from: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Explanatory text"
+        to: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+      - fact: "The review afterwards"
+        to: "pt:role/contract-and-tool-curator"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3, 4]
+    errors:
+      - "pt.not-ready.contract-not-approved"
+    permission: "pt:permission/api-documentation/record-explanatory-text"
+    callers:
+      roles:
+        - "pt:role/contract-and-tool-curator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/contract-and-tool-curator"
+      moment: after_effect
+      what_is_approved: "That the AI-written text is accurate and within its limits, reviewed after publication."
+    open: true
+    open_note: "The limits on AI-written text and when the review happens are open (contract open question 4)."
+
+open_questions:
+  - "No event: whether the documentation travels on the row 'contracts, MCP catalog' to Product engineering is open (cross-domain contract open question 3)."
+  - "The implementation metadata comes from Product engineering, and the documentation tooling from the Technical Team, by no recorded row (contract open questions 3 and 5)."

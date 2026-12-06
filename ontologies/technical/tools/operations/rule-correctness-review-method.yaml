@@ -1,0 +1,202 @@
+# Tool design for the capability "Rule correctness review method". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/rule-correctness-review-method, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: pt:journey/rule-correctness-review, stage 3, and the capability contract only.
+# Kept visible: an AI agent may help draft only in a session a person is driving; a version is the
+# method only once the Ontology quality toolsmith has set it. No operation reviews, judges, confirms
+# or corrects a rule, records an outcome, or requires a team to follow the method. No operation
+# touches personal data.
+
+id: "tech:tools/operations/rule-correctness-review-method"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/rule-correctness-review-method"
+contract: "tech:catalog/contract/rule-correctness-review-method"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+
+operations:
+  - id: "tech:operation/rule-correctness-review-method/propose-method"
+    purpose: "Draft a new or revised version of the method for checking that a rule is right, with what it changes and why."
+    kind: command
+    when_to_use: >-
+      Use it when a gap in the method or a case for revision is named, for example after practice
+      assessment or a team's stated need. An AI agent may help draft in a session the Ontology quality
+      toolsmith is driving.
+    when_not_to_use: >-
+      A draft is not the method and is offered to no team. Do not draw on a team's case the team has
+      not chosen to share, and do not draft a step that selects rules for review or names where an
+      outcome is recorded: both are open.
+    inputs:
+      - fact: "A method gap or a case for revision"
+        from: "tech:role/ontology-quality-toolsmith"
+        personal_data: false
+        required: always
+      - fact: "The correction method"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: conditional
+        note: "When the revision touches how a rule found wrong is handed on."
+      - fact: "How domain agents propose rules"
+        from: "tech:role/agent-methods-engineer"
+        personal_data: false
+        required: open
+        note: "Needs agreement from tech-ai-agent-engineering (contract open question 6)."
+      - fact: "A case a team has chosen to share"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: open
+        note: "Only by the team's choice; no route is defined and whether evidence may come with it is open (contract open question 5)."
+    outputs:
+      - fact: "A drafted version"
+        to: "tech:role/ontology-quality-toolsmith"
+        personal_data: false
+    preconditions: [2, 3, 4]
+    guarantees: [2, 3, 6]
+    errors:
+      - "tech.undecided.correctness-case-sharing-not-defined"
+      - "pt.undecided.rule-review-selection-not-defined"
+      - "pt.undecided.rule-review-outcome-record-not-defined"
+      - "pt.not-permitted.consistency-is-not-correctness"
+      - "tech.declined.outside-rule-correctness-review-method"
+    permission: "tech:permission/rule-correctness-review-method/propose-method"
+    callers:
+      roles:
+        - "tech:role/ontology-quality-toolsmith"
+        - "tech:role/ontology-methodologist"
+        - "tech:role/agent-methods-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 2, 5 and 6: rule selection, where an outcome is recorded, shared cases, and the agent side."
+
+  - id: "tech:operation/rule-correctness-review-method/publish-method"
+    purpose: "Set a drafted version as the method for checking that a rule is right and make it available to Product Teams."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Ontology quality toolsmith role has checked a drafted version
+      and sets it as the method.
+    when_not_to_use: >-
+      Never called by an AI agent. Setting the method offers it; it requires no team to follow it,
+      judges no rule and changes nothing in any catalog. It sends no notice of the change: how teams
+      are told is not decided.
+    inputs:
+      - fact: "A drafted version"
+        from: "tech:subdomain/ontology-quality-validation-tooling"
+        personal_data: false
+        required: always
+      - fact: "The Ontology quality toolsmith's setting"
+        from: "tech:role/ontology-quality-toolsmith"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The method for checking that a rule is right"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "tech.not-found.rule-correctness-review-method-draft-not-found"
+      - "tech.declined.outside-rule-correctness-review-method"
+      - "tech.undecided.rule-correctness-method-change-notice-not-defined"
+    permission: "tech:permission/rule-correctness-review-method/publish-method"
+    callers:
+      roles:
+        - "tech:role/ontology-quality-toolsmith"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 4: telling teams that the method changed has no capability."
+
+  - id: "tech:operation/rule-correctness-review-method/decline-method"
+    purpose: "Decline a drafted version, so that the last set version stays the method."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Ontology quality toolsmith role finds a drafted version unsound.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no set version.
+    inputs:
+      - fact: "A drafted version"
+        from: "tech:subdomain/ontology-quality-validation-tooling"
+        personal_data: false
+        required: always
+      - fact: "The Ontology quality toolsmith's setting"
+        from: "tech:role/ontology-quality-toolsmith"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That a drafted version was not set"
+        to: "tech:role/ontology-quality-toolsmith"
+        personal_data: false
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "tech.not-found.rule-correctness-review-method-draft-not-found"
+      - "tech.declined.rule-correctness-review-method-draft-not-set"
+    permission: "tech:permission/rule-correctness-review-method/decline-method"
+    callers:
+      roles:
+        - "tech:role/ontology-quality-toolsmith"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/rule-correctness-review-method/read-method"
+    purpose: "Read the set version of the method for checking that a rule is right."
+    kind: query
+    when_to_use: >-
+      Use it when a Product Team reviews an approved rule against practitioner evidence and real cases,
+      as at stage 3 of reviewing that approved rules are right in practice, or when the method is revised.
+    when_not_to_use: >-
+      It never returns a draft as the method, and it judges, confirms or corrects nothing in any
+      ontology: the team does that in its own catalog stewardship.
+    inputs:
+      - fact: "The method for checking that a rule is right"
+        from: "tech:subdomain/ontology-quality-validation-tooling"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The method for checking that a rule is right"
+        to: "pt:role/catalog-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "tech.not-ready.rule-correctness-review-method-not-set"
+    permission: "tech:permission/rule-correctness-review-method/read-method"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+        - "pt:role/practitioner-researcher"
+        - "pt:role/domain-modeler"
+        - "tech:role/ontology-quality-toolsmith"
+        - "tech:role/ontology-methodologist"
+        - "tech:role/agent-methods-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "tech:event/rule-correctness-review-method/method-set"
+    direction: emits
+    fact: "A version of the method for checking that a rule is right"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-method-for-checking-that-a-rule-is-right"
+    counterpart: "pt:subdomain/catalog-stewardship-change-control"
+    operation: "tech:operation/rule-correctness-review-method/publish-method"
+
+open_questions:
+  - "No operation tells a team that the method changed: no capability covers notice (contract open question 4)."
+  - "No operation takes in a team's shared case: no route is defined (contract open question 5)."
+  - "No operation selects rules for review or records an outcome: both sit with the Product Team, and both are undecided (contract open questions 1 and 2)."
+  - "Another journey (tech:journey/wrong-rule-lesson-feedback) uses this capability; that use is outside this design."

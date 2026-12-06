@@ -1,0 +1,104 @@
+---
+id: tech:catalog/capability/practical-experimentation
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/practical-experimentation]
+sources:
+  - ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation; Technology research & experiments; purpose "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decision "Production operations"; Decisions from review "Lab environments")
+  - ontologies/technical/domain-models/context-map.md (subdomain links "promising results", "sandboxes for experiments" and "learning through experiments"; design principle 3)
+  - ontologies/technical/domain-models/journey-map.md (Recommending an agent framework or automation tool, stage 3; Scouting a new technology into an experiment, stages 3 to 6; Investigating an innovation a Product Team discovered, stages 5 and 6)
+  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability and roles; none agreed)
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - tech:catalog/policy/one-register-of-recommendations-and-adoptions
+  - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+---
+
+# Practical experimentation
+
+Designing and running hands-on experiments that investigate a new technology, tool or method and record what was learned.
+
+## Where it sits
+
+Subdomain **Technology research & experiments**, in the Technical Team's **Experimentation & Innovation** domain. The subdomain says where the responsibility sits; it does not act.
+
+Links recorded in the Technical context map, section 1:
+
+- "Tools-development sandboxes | Technology research & experiments | sandboxes for experiments": experiments run in the Technical Team's own sandboxes, not in production (same domain).
+- "Technology research & experiments | Generalization & validation | promising results": "Only results that hold up are generalized" (same domain).
+- "Technology research & experiments | Mentoring & skill growth (both ways) | learning through experiments" (Talent Development; partnership).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Technology researcher (`tech:role/technology-researcher`).
+- **Contributing:** Agent tooling engineer (`tech:role/agent-tooling-engineer`): "Trials of agent frameworks and automation tools as experiments"; Sandbox steward (`tech:role/sandbox-steward`): "Sandbox environments for each experiment"; Mentor (`tech:role/mentor`): "Supervision of developing members working on the experiments".
+- In `tech:journey/agent-framework-recommendation`, stage 3, the journey map also names the Agent methods engineer (`tech:role/agent-methods-engineer`).
+
+## How it is done
+
+Candidate, from the graph: mode **AI-assisted**, with **AI-led and human-approved** as a secondary mode; provider **in-house**. Reason given there: "Choosing what an experiment should prove and reading its results needs a person; AI can build and run much of it." Which part of the work the secondary mode covers is not recorded (Open questions 8).
+
+## Starts when
+
+- A technology, tool or method has been chosen for investigation and a sandbox has been prepared (`tech:journey/technology-scouting-to-experiment`, stages 2, 4 and 5; `tech:journey/innovation-intake-and-experiment`, stages 3 to 5).
+- In `tech:journey/agent-framework-recommendation`, stage 3, "Sandbox trial and evaluation": a candidate agent framework or automation tool has been through vendor and licence assessment (stage 2) and is trialled in a sandbox, alongside Agent framework evaluation (AI & Agent Engineering).
+
+## Ends when
+
+The findings are recorded: what was tried and what was learned. The item is then either put forward, with its promising results, for generalization and validation, or set aside with the reason (outcomes of `tech:journey/technology-scouting-to-experiment` and `tech:journey/innovation-intake-and-experiment`). *Proposed:* this entry calls the record "the experiment findings".
+
+## Exceptions
+
+Settled by a domain map, a context map or a catalog rule:
+
+- **Nothing of an experiment runs in production.** Experiments run in the Technical Team's own tools-development sandboxes ([policy](../policies/tools-development-sandboxes-are-non-production.md), point 1; context-map link "sandboxes for experiments").
+- **A person chooses what an experiment proves and reads its results.** AI may build and run much of it (graph mode reason; candidate). Findings drafted with AI help are not findings until a person holding the Technology researcher role confirms them.
+- **Only results that hold up go on.** Promising results pass to Generalization & validation; nothing is offered to another team as tried (context-map link "promising results"; design principle 3, "Generalize at the boundary").
+- **Findings are not a recommendation and buy nothing.** A recommendation is recorded in the one register in Reusable frameworks & components ([policy](../policies/one-register-of-recommendations-and-adoptions.md)); the build-or-buy judgement is made in Component sourcing (`tech:journey/agent-framework-recommendation`, stage 4). Adoption is driven by demonstrated value; only Standards-approved standards bind (domain map, purpose).
+
+Not settled; each is an open question:
+
+- Whether a trial needs a trial licence or evaluation agreement, and who may accept one (Open questions 1).
+- Which data may enter an experiment's sandbox (Open questions 2).
+- Where experiment records are kept and for how long (Open questions 3).
+- How this capability and Agent framework evaluation divide a framework trial (Open questions 4).
+- How findings reach Build-or-buy evaluation (Open questions 5).
+
+## Rules it depends on
+
+- [Tools-development sandboxes are non-production](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft). It lists as not settled which data may enter a sandbox, and whether joint experiments with a Product Team or a research partner run in the Technical Team's sandboxes on the same terms.
+- [One register of recommendations and adoptions](../policies/one-register-of-recommendations-and-adoptions.md) (Technical Team, draft): why findings are not a recommendation.
+- [The retention schedule and legal holds reach everything Durion holds](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support Team, draft): experiment records are records the team keeps itself; no period is set.
+- "Generalize at the boundary" (Technical context map, design principle 3). Recorded; no catalog entry.
+- No law is stated here. What a vendor's evaluation licence or an open-source licence permits during a trial has no source in the RAG for this capability (US federal law first, then the states involved, which are not listed; Canada where it differs).
+
+## Used by
+
+- `tech:journey/agent-framework-recommendation`, "Recommending an agent framework or automation tool", stage 3, Sandbox trial and evaluation. The specification and contract are written for this journey.
+- Also, in the graph: `tech:journey/technology-scouting-to-experiment` (stages 5 and 6), `tech:journey/innovation-intake-and-experiment` (stages 5 and 6), `tech:journey/research-partnership` (stage 4), `tech:journey/ontology-method-development`, `tech:journey/domain-agent-method-release`, `tech:journey/agent-evaluation-tooling-release`, `tech:journey/pipeline-tooling-development`, `tech:journey/documentation-and-permissions-check-rollout` and `tech:journey/mentoring-and-skill-growth`.
+
+## Specification
+
+[`../specifications/practical-experimentation.feature`](../specifications/practical-experimentation.feature)
+
+## Contract
+
+[`../contracts/practical-experimentation.md`](../contracts/practical-experimentation.md) (draft). No cross-domain contract: the sandbox and promising-results links are inside the domain; in this journey nothing crosses on the "learning through experiments" link, which is two-way, with no single owner of what is exposed.
+
+## Personal data
+
+None intended. Findings describe a technology and what it did. A trial of an agent framework may need data to work on; which data may enter a sandbox "belong[s] to Business Support's security and privacy policies and [is] not yet stated" (sandbox policy). Which members worked on an experiment, and what a developing member learned from it, are facts about identifiable people; they are held where the work sits (Technology research & experiments, and Mentoring & skill growth for learning) and never in this repository.
+
+## Open questions
+
+1. **Trial licences.** "Whether a trial-only licence or evaluation agreement needs the Management Team's Procurement, and within what limit, is not defined (outside-buying limits are a known gap)" (gap, `tech:journey/technology-scouting-to-experiment`, stage 3). Whether a trial may start before Vendor and licence assessment and Licence clearance record keeping have finished is not recorded. Needs agreement from `tech-architecture-standards` and `mgmt-shared-operations`.
+2. **Data in the sandbox.** Which data, if any, from a product or a customer may be used in a trial (sandbox policy, "Not settled by this rule"). Needs agreement from `bss-data-management-security`.
+3. **Experiment records.** "Where experiment records are kept and how long (retention rules from Records management & retention) is not stated" (gap, `tech:journey/innovation-intake-and-experiment`, stage 6).
+4. **Division with Agent framework evaluation.** Both sit in stage 3 of `tech:journey/agent-framework-recommendation`; the graph has the Agent tooling engineer contribute "trials of agent frameworks and automation tools as experiments" here, and Agent framework evaluation (Automation & agent tooling) "assesses and demonstrates" them. Which one records the findings of a framework trial is not recorded. Needs agreement from `tech-ai-agent-engineering`.
+5. **Findings to Component sourcing and to AI & Agent Engineering.** Stage 4 (Build-or-buy evaluation) follows the trial; no context-map row carries findings from Technology research & experiments to Component sourcing or to Automation & agent tooling. Needs agreement from `tech-architecture-standards` and `tech-ai-agent-engineering`.
+6. **Reply to an origin team.** "No capability covers reporting the findings back to the origin team" (gap, `tech:journey/innovation-intake-and-experiment`, stage 6). Outside this journey; recorded for completeness.
+7. **What makes a result promising** is not recorded (Technical glossary, "Promising results").
+8. **The secondary mode.** Which part of an experiment is AI-led and human-approved, and who approves it, is not recorded.
+9. **Role question, parked:** who holds the Technology researcher role belongs in the Management domain map's open questions.

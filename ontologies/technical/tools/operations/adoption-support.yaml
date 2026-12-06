@@ -1,0 +1,201 @@
+# Tool design for the capability "Adoption support". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/adoption-support, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/agent-framework-recommendation, stage 6, and the capability contract only.
+# Kept visible: no operation here approves, requires or stops a team's adoption, does work in a
+# team's product, runs anything in production or records an adoption in the register. A team's
+# request and its decision to adopt are input facts, never requests to approve.
+
+id: "tech:tools/operations/adoption-support"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/adoption-support"
+contract: "tech:catalog/contract/adoption-support"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Technical Team lab register Durion builds."
+
+operations:
+  - id: "tech:operation/adoption-support/record-demonstration"
+    purpose: "Record that a recommended or packaged item was shown working to a team that asked to see it."
+    kind: command
+    when_to_use: >-
+      Use it when a team has asked to see a recommended agent framework, tool or packaged innovation
+      and the Innovation disseminator has demonstrated it in a tools-development sandbox.
+    when_not_to_use: >-
+      Do not use it for an item the register does not show as recommended and that is not packaged.
+      A demonstration asks no approval of the team and obliges it to nothing.
+    inputs:
+      - fact: "The recommended or packaged item"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: always
+      - fact: "The team's request"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to approve. Open: teams that are not Product Teams (contract open question 4)."
+      - fact: "Demonstrations drawn from the original experiments"
+        from: "tech:role/technology-researcher"
+        personal_data: false
+        required: conditional
+        note: "When the item came from an experiment."
+    outputs:
+      - fact: "The demonstration"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2]
+    errors:
+      - "tech.not-found.recommendation-not-in-register"
+      - "tech.undecided.adoption-support-for-a-team-without-a-row"
+      - "tech.declined.outside-adoption-support"
+    permission: "tech:permission/adoption-support/record-demonstration"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+        - "tech:role/technology-researcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether recommended items not packaged here are covered, and teams other than Product Teams, are open (contract open questions 1 and 4)."
+
+  - id: "tech:operation/adoption-support/record-adoption-help"
+    purpose: "Record the help given to a team while it adopts an item it has decided to adopt."
+    kind: command
+    when_to_use: >-
+      Use it when a team has decided by its own consensus to adopt an item and the Innovation
+      disseminator, or a Mentor through shared work, helps it while it implements the item.
+    when_not_to_use: >-
+      Do not use it before the team has decided, or to do the team's work in its product. It records
+      nothing in the recommendation and adoption register; adoptions reach it by Innovation adoption
+      reporting.
+    inputs:
+      - fact: "The recommended or packaged item"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: always
+      - fact: "The team's decision to adopt"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: "The team's own consensus decision; an input fact, not an approval."
+      - fact: "The approved adoption documentation"
+        from: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+        required: conditional
+        note: "When it exists."
+    outputs:
+      - fact: "The adoption help given"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [2, 3, 4]
+    errors:
+      - "tech.not-found.recommendation-not-in-register"
+      - "tech.not-ready.team-has-not-chosen-to-adopt"
+      - "tech.undecided.adoption-support-for-a-team-without-a-row"
+      - "tech.declined.outside-adoption-support"
+    permission: "tech:permission/adoption-support/record-adoption-help"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+        - "tech:role/mentor"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Division with Component adoption support for recommended frameworks is open (contract open question 1)."
+
+  - id: "tech:operation/adoption-support/read-routine-adoption-answer"
+    purpose: "Answer a routine question from a team about adopting a recommended or packaged item."
+    kind: query
+    when_to_use: >-
+      Use it for a question the rules count as routine; an AI agent may answer with no person present
+      (secondary mode).
+    when_not_to_use: >-
+      Do not use it while no rule says which questions are routine: a person answers. It changes
+      nothing and never tells a team it must adopt.
+    inputs:
+      - fact: "The recommended or packaged item"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: always
+      - fact: "The team's request"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "An answer to a routine question"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2]
+    errors:
+      - "tech.undecided.routine-adoption-questions-not-defined"
+      - "tech.not-found.recommendation-not-in-register"
+    permission: "tech:permission/adoption-support/read-routine-adoption-answer"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+        - "pt:role/product-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Which questions are routine, and what answers may rest on, is not recorded (contract open question 3)."
+
+  - id: "tech:operation/adoption-support/list-adoption-help"
+    purpose: "List the demonstrations and help given, by item and team."
+    kind: query
+    when_to_use: >-
+      Use it to see which teams have seen or been helped with an item, for example before helping a
+      team again.
+    when_not_to_use: >-
+      It changes nothing. It is not the register of adoptions: a team helped may not have adopted.
+    inputs:
+      - fact: "The adoption help given"
+        from: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The adoption help given"
+        to: "tech:role/innovation-disseminator"
+        personal_data: false
+      - fact: "The demonstration"
+        to: "tech:role/innovation-disseminator"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [4]
+    errors:
+      - "tech.not-found.adoption-help-not-found"
+    permission: "tech:permission/adoption-support/list-adoption-help"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+        - "tech:role/mentor"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "tech:event/adoption-support/adoption-help-given"
+    direction: emits
+    fact: "That a team adopting a packaged reusable asset has been given help"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/packaging-dissemination-to-product-engineering-packaged-reusable-assets"
+    counterpart: "pt:subdomain/product-engineering"
+    operation: "tech:operation/adoption-support/record-adoption-help"
+
+open_questions:
+  - "No operation announces a published asset or recommendation to the teams: no capability names how (contract open question 2)."
+  - "No operation publishes the reasons for not recommending a framework: no capability in stage 6 is recorded as doing it (entry, open question 6)."
+  - "No operation serves a team that is not a Product Team: no context-map row (contract open question 4)."
+  - "The Product Team side does not yet mirror the event; no Product Team capability is named as receiver (cross-domain contract, open question 3)."
+  - "Other journeys use this capability; those uses are outside this design."

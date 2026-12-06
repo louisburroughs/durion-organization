@@ -1,0 +1,122 @@
+---
+id: pt:catalog/contract/release-planning-and-rollback
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/release-planning-and-rollback
+graph_nodes: [pt:capability/release-planning-and-rollback]
+sources:
+  - pt:catalog/capability/release-planning-and-rollback
+  - pt:catalog/specification/release-planning-and-rollback
+  - pt:catalog/contract/release-deployment
+  - pt:catalog/contract/incident-response
+  - mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk
+  - tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
+  - tech:catalog/contract/incident-practice-guidance
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Release planning and rollback: capability contract
+
+Promises the Product Team, and those who rely on its product running, that no release plan stands before its deployment risk has been accepted, that every planned release has a prepared way back, that a roll-back returns production to that way back with its health checked, and that Customer support is told what a release changes. Written for `pt:journey/product-incident`, stage 4 ("Handling and resolution"); the capability's other journeys were read for inputs and triggers only. It sits in **DevOps** (`pt:subdomain/devops`). Draft of a candidate capability; all roles are candidates and the grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| A release | The changes to go to production | Product engineering (row "Product engineering \| DevOps \| releases") | no | always, for a plan |
+| Content and risk assessment | What the release contains and what could go wrong in deploying it | Product engineer (graph contributing edge) | no | always, for a plan |
+| Roll-back readiness | Whether the way back can be used, and the health checks after a release or roll-back | Site reliability engineer, SRE (graph contributing edge; same domain) | no | always |
+| The planned work the release carries | Which planned work items the release delivers | Project management (graph edge). Open: no context-map row links Project management with DevOps (open question 4) | no | Open |
+| A failed release | That a deployed release has failed | Release deployment, DevOps (same subdomain); Reliability monitoring, SRE (`pt:journey/production-release`, stages 5 and 6) | no | for a roll-back |
+| A call for a roll-back during an incident | That the product incident is to be handled by taking a release back | Incident response, SRE (same domain; `pt:journey/product-incident`, stage 4) | no | for a roll-back during an incident |
+| The acceptance of the deployment risk | That the Delivery engineer accepts or declines the plan's deployment risk | Delivery engineer (*Proposed*; graph mode reason) | no | always, before a plan stands |
+| The approval of a roll-back | That a roll-back may take effect | Open: the Incident coordinator or the Delivery engineer during an incident (open question 1) | no | always, before a roll-back takes effect |
+| Release and roll-back practices | A practice the team may use | CI/CD practices & pipeline tooling, Technical Team (graph edge). Open: whether on the row "pipeline tooling, CI checks" (open question 5) | no | when the team chooses |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The release plan | The release, its weighed deployment risk, its accepted risk and its prepared way back | Release deployment, DevOps (same subdomain) | no |
+| Notice of what a release changes | What the release changes, for customer support | Customer support; Support specialist (graph edge). Open: no context-map row from DevOps (open question 4) | no |
+| The roll-back | That production has been returned to the version the way back leads to | DevOps; SRE (row "DevOps \| SRE \| operational signals"); in an incident, Incident response | no |
+
+## Preconditions
+
+1. Before a release plan stands: Product engineering has passed the release to DevOps (scenario "A release plan stands only once the Delivery engineer has accepted its deployment risk"; row "releases").
+2. Before a release plan stands: the Delivery engineer has accepted its deployment risk (same scenario; graph candidate mode; role *Proposed*).
+3. Before a roll-back: a way back was prepared for the release (scenario "A roll-back returns production to the prepared way back"; made true by this capability's own plan, guarantee 2).
+4. Before a roll-back takes effect: it has been approved (same scenario; graph candidate mode). Who approves during an incident is open (open question 1).
+
+## Guarantees
+
+1. No release plan stands, and no release is ready for Release deployment from here, before the deployment risk has been accepted; a declined plan does not stand (scenario "A release plan stands only once the Delivery engineer has accepted its deployment risk").
+2. Every planned release has a prepared way back to the version running before it, with the Site reliability engineer's view of roll-back readiness, before it is deployed (scenario "Every planned release has a prepared way back before it is deployed").
+3. A roll-back returns production to the version the way back leads to, and the Site reliability engineer checks production health after it (scenario "A roll-back returns production to the prepared way back").
+4. A roll-back during a product incident is part of the team's own handling; the incident stays with the Incident coordinator until service is restored, and nothing here refers it to the Management Team (same scenario; `pt:catalog/contract/incident-response`, guarantees 1 and 3; `mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk`).
+5. Customer support is told what a release changes before it goes to production (scenario "Customer support is told what a release changes"). The hand-over has no context-map row (open question 4).
+6. An offered release or roll-back practice is advice the team adopts by choice; the Technical Team plans, deploys and rolls back nothing in the product (scenario "An offered release and roll-back practice is advice the team adopts by choice").
+7. It deploys no release; deployment is Release deployment's (`pt:catalog/contract/release-deployment`, guarantee 5; capability entry, Exceptions; no scenario).
+
+It promises nothing about who approves a roll-back during an incident, how a higher-risk release is agreed, notice to customers themselves, when a roll-back is chosen over a fix, or the data written by a release that is rolled back (open questions 1 to 3 and 6).
+
+## Error behaviour
+
+New codes are proposed in the run's notes; those marked existing are defined.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A release plan is to stand and its deployment risk has not been accepted (precondition 2) | `pt.not-ready.release-risk-not-accepted` | The plan does not stand; nothing is ready for Release deployment (guarantee 1) | Take the plan to the Delivery engineer |
+| The Delivery engineer declines a release plan | `pt.declined.release-plan-not-accepted` | The plan does not stand | Change the plan or the release and put it forward again |
+| A release plan is looked for and none exists | `pt.not-found.release-plan-not-found` | Nothing is changed | Have the release planned |
+| The release to be planned or rolled back does not exist (precondition 1) | `pt.not-found.release-not-found` (existing) | Nothing is planned or rolled back | Check which release is meant |
+| A roll-back is asked for a release with no prepared way back (precondition 3) | `pt.not-ready.no-way-back-prepared` | Nothing is rolled back on an unprepared way back | Handle the failure through Incident response; prepare the way back for later releases |
+| A roll-back is to take effect and has not been approved (precondition 4) | `pt.not-ready.roll-back-not-approved` | Production is unchanged by the roll-back | Have the roll-back approved |
+| A roll-back during a product incident is to be approved and it must be known who decides it | `pt.undecided.roll-back-decision-in-incident` | No roll-back takes effect on an assumed authority | Stop and raise the open question (open question 1); keep handling the incident |
+| It must be said who approves a release, or how a higher-risk release is agreed | `pt.undecided.release-approval-not-defined` (existing) | No plan stands on an assumed approval | Stop and raise the open question (open question 2) |
+| A deployment has failed and it must be said what state production is in before the roll-back | `pt.undecided.failed-deployment-state` (existing) | Open | Stop and raise the open question |
+| Customers themselves are to be told what a release changes | `pt.undecided.release-notice-to-customers` | Only Customer support is told (guarantee 5) | Stop and raise the open question (open question 3) |
+| Notice of a release is to pass from DevOps to Customer support and no context-map row carries it | `pt.undecided.release-notice-handover-not-agreed` | Open | Stop and raise the open question (open question 4) |
+| The cloud or technology provider the product runs on is unavailable during a roll-back | `pt.provider-unavailable.cloud-or-technology-provider-unavailable` (existing) | The roll-back is not recorded as done | Try again; a failing product is handled as a product incident |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk`: guarantee 4 (an incident that crosses teams is referred through Consensus decisions & escalation, not here).
+- Preconditions 2 and 4 and guarantee 1 rest on the graph's candidate mode, not on a catalog rule.
+- Guarantee 6 rests on the Product Team context map (design principle 2) and the Technical Team's cross-domain contract; guarantee 7 on `pt:catalog/contract/release-deployment`.
+
+## Related capabilities
+
+Edges within `pt:journey/product-incident` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/release-planning-and-rollback` | parallel_with | `pt:capability/incident-response` | Both at stage 4, "Handling and resolution"; a roll-back is part of the team's handling, and no source makes either's output a precondition of the other |
+| `pt:capability/release-planning-and-rollback` | precedes | `pt:capability/post-incident-review` | Stage 4 before stage 7; mere order |
+
+Not reported: an edge with `tech:capability/incident-practice-guidance` (stage 4); its contract reports none, and a practice is used by choice. An edge with Release deployment (`pt:journey/production-release`, stages 1 and 4) belongs to that journey.
+
+## Links
+
+- Capability entry: [`../capabilities/release-planning-and-rollback.md`](../capabilities/release-planning-and-rollback.md)
+- Specification: [`../specifications/release-planning-and-rollback.feature`](../specifications/release-planning-and-rollback.feature)
+- Rules: [`cross-team-emergencies-declared-in-enterprise-risk`](../../../management/knowledge-catalog/policies/cross-team-emergencies-declared-in-enterprise-risk.md)
+- Decisions: Product Team domain map, Decisions from review, "What is reserved to the Management Team in an emergency?".
+- Cross-domain contracts it relies on: [`ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`](../../../technical/knowledge-catalog/contracts/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks.md) (Technical Team owns it). It writes none: notice to Customer support crosses a domain boundary with no context-map row.
+
+## Open questions
+
+Question 1 is for the steward; the rest are parked.
+
+1. Who approves a roll-back during a product incident: the Incident coordinator, who commands the incident and decides its trade-offs, or the Delivery engineer, who owns this capability. Would change the outcome of the scenario "A roll-back returns production to the prepared way back" and precondition 4.
+2. Who approves a release and how a higher-risk release is agreed (gap, `pt:journey/production-release`, stage 1); whether accepting the deployment risk here is the approval Release deployment needs.
+3. Notice of a release to customers themselves (gap, `pt:journey/production-release`, stage 3).
+4. No context-map row carries notice of a release from DevOps to Customer support, or planned work from Project management to DevOps.
+5. Whether release and roll-back practices reach DevOps on the row "pipeline tooling, CI checks".
+6. When a roll-back is chosen over a fix, and what becomes of data written by a release that is rolled back.

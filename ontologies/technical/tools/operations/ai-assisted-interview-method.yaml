@@ -1,0 +1,180 @@
+# Tool design for the capability "AI-assisted interview method". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/ai-assisted-interview-method, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/new-product-ontology-start, stage 5, and the capability contract only.
+# Kept visible: an AI agent may draft interview guides and revisions only in a session a person is
+# driving; the method stands only once the Practitioner research methodologist has set it. No
+# operation runs an interview, obtains consent, holds research records, sets a safeguard or chooses
+# a jurisdiction. No operation touches personal data.
+
+id: "tech:tools/operations/ai-assisted-interview-method"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/ai-assisted-interview-method"
+contract: "tech:catalog/contract/ai-assisted-interview-method"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+
+operations:
+  - id: "tech:operation/ai-assisted-interview-method/propose-interview-method"
+    purpose: "Draft a new or revised interview method or interview guide, stating the practitioner research safeguards it carries."
+    kind: command
+    when_to_use: >-
+      Use it when a new or improved interview method is needed, when the safeguards are revised, or
+      when a pilot or the agent side shows the method should change. An AI agent may draft in a
+      session the Practitioner research methodologist or the Agent methods engineer is driving.
+    when_not_to_use: >-
+      A draft is not the method and is offered to no team. Do not use it to set a safeguard, a
+      retention period, a jurisdiction or how consent is recorded: those are not this capability's or
+      not decided.
+    inputs:
+      - fact: "The practitioner research safeguards"
+        from: "tech:subdomain/practitioner-research-methods"
+        personal_data: false
+        required: always
+      - fact: "The interview practice the guidelines record"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "The product-ontology guidelines, guide 4 (Established practice in draft guidelines); no subdomain is named as their source in the contract."
+      - fact: "The agent side of the method"
+        from: "tech:role/agent-methods-engineer"
+        personal_data: false
+        required: conditional
+        note: "When agents take part in sessions."
+      - fact: "What a method pilot showed"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Piloting sits in Research method piloting, which has no contract (contract open question 5)."
+    outputs:
+      - fact: "A drafted revision"
+        to: "tech:role/practitioner-research-methodologist"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [4, 5]
+    errors:
+      - "tech.not-found.research-safeguards-not-found"
+      - "tech.undecided.consent-recording-not-defined"
+      - "bss.undecided.privacy-jurisdictions-in-scope"
+      - "tech.declined.outside-ai-assisted-interview-method"
+    permission: "tech:permission/ai-assisted-interview-method/propose-interview-method"
+    callers:
+      roles:
+        - "tech:role/practitioner-research-methodologist"
+        - "tech:role/agent-methods-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How and when consent is obtained in an interview, which jurisdictions apply, and what a pilot feeds back are open (contract open questions 1, 2 and 5)."
+
+  - id: "tech:operation/ai-assisted-interview-method/publish-interview-method"
+    purpose: "Set a drafted revision as the AI-assisted interview method and make it available to Product Teams and Domain agent methods."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Practitioner research methodologist role sets a drafted
+      revision. The method then comes with the practitioner research methods Product Teams take up,
+      and Domain agent methods can build interview agents on it.
+    when_not_to_use: >-
+      Never set a draft no person has reviewed, and never on an AI agent's own initiative. It
+      approves or stops no team's research and sends no notice of the change: how teams are told is
+      not decided.
+    inputs:
+      - fact: "A drafted revision"
+        from: "tech:subdomain/practitioner-research-methods"
+        personal_data: false
+        required: always
+      - fact: "The practitioner research safeguards"
+        from: "tech:subdomain/practitioner-research-methods"
+        personal_data: false
+        required: always
+      - fact: "The methodologist's setting"
+        from: "tech:role/practitioner-research-methodologist"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The AI-assisted interview method"
+        to: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: false
+      - fact: "The AI-assisted interview method"
+        to: "tech:subdomain/domain-agent-methods"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5, 6]
+    errors:
+      - "tech.not-ready.interview-method-not-set"
+      - "tech.not-found.research-safeguards-not-found"
+      - "tech.undecided.interview-method-change-notice-not-defined"
+      - "tech.declined.outside-ai-assisted-interview-method"
+    permission: "tech:permission/ai-assisted-interview-method/publish-interview-method"
+    callers:
+      roles:
+        - "tech:role/practitioner-research-methodologist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Telling teams and Domain agent methods that the method changed has no capability (contract open question 4)."
+
+  - id: "tech:operation/ai-assisted-interview-method/read-interview-method"
+    purpose: "Read the AI-assisted interview method that has been set, with the safeguards it carries."
+    kind: query
+    when_to_use: >-
+      Use it when a Product Team sets up or plans practitioner interviews, or when interview agents
+      are built or revised.
+    when_not_to_use: >-
+      It changes nothing. A draft is never shown as the method, and nothing here replaces a published
+      privacy requirement, retention rule or safeguard.
+    inputs:
+      - fact: "The AI-assisted interview method"
+        from: "tech:subdomain/practitioner-research-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The AI-assisted interview method"
+        to: "pt:role/practitioner-researcher"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 2, 3, 4, 6]
+    errors:
+      - "tech.not-found.interview-method-not-found"
+    permission: "tech:permission/ai-assisted-interview-method/read-interview-method"
+    callers:
+      roles:
+        - "pt:role/practitioner-researcher"
+        - "pt:role/domain-modeler"
+        - "tech:role/practitioner-research-methodologist"
+        - "tech:role/agent-methods-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "tech:event/ai-assisted-interview-method/interview-method-set"
+    direction: emits
+    fact: "The interview and observation methods"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/practitioner-research-methods-to-knowledge-acquisition-practitioner-research-practitioner-research-methods"
+    counterpart: "pt:subdomain/knowledge-acquisition-practitioner-research"
+    operation: "tech:operation/ai-assisted-interview-method/publish-interview-method"
+  - id: "tech:event/ai-assisted-interview-method/interview-method-set-for-agents"
+    direction: emits
+    fact: "The AI-assisted interview method"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/practitioner-research-methods-to-domain-agent-methods-interview-observation-agents"
+    counterpart: "tech:subdomain/domain-agent-methods"
+    operation: "tech:operation/ai-assisted-interview-method/publish-interview-method"
+
+open_questions:
+  - "No operation tells Product Teams or Domain agent methods that the method changed: no capability covers it and no record says which teams use which method (contract open question 4)."
+  - "No operation takes in what a pilot showed: Research method piloting has no contract (contract open question 5)."
+  - "No operation runs interviews, records consent or holds research records: the Product Team does, and how consent is recorded is not decided (contract open question 1)."
+  - "Other journeys use this capability; those uses are outside this design."

@@ -1,0 +1,153 @@
+# Tool design for the capability "Usability testing". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/usability-testing, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a person observes every session; AI helps plan, transcribe and
+# summarise. Session material is personal data and stays in Product design & UX.
+# No operation recruits participants or records their agreement: the safeguards
+# are not decided.
+
+id: "pt:tools/operations/usability-testing"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/usability-testing"
+contract: "pt:catalog/contract/usability-testing"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product research repository."
+
+operations:
+  - id: "pt:operation/usability-testing/propose-usability-session-plan"
+    purpose: "Draft the plan for usability sessions on a design, prototype or feature."
+    kind: command
+    when_to_use: >-
+      Use it when the Product designer is to have a design, prototype or feature tried with users.
+      AI may draft the plan in a session the designer is driving.
+    when_not_to_use: >-
+      It recruits nobody and records nothing a participant said. It does not decide whether testing is required before build.
+    inputs:
+      - fact: "The design, prototype or feature to try"
+        from: "pt:subdomain/product-design-ux"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The prototype or test build"
+        from: "pt:role/product-engineer"
+        personal_data: false
+        required: conditional
+        note: "When the design needs one."
+      - fact: "Customer needs and signals"
+        from: "pt:subdomain/customer-feedback-discovery"
+        personal_data: false
+        required: open
+        note: "Open: no context-map row (contract open question 2)."
+    outputs:
+      - fact: "The usability session plan"
+        to: "pt:role/product-designer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [4]
+    errors:
+      - "pt.not-found.design-not-found"
+      - "pt.undecided.usability-test-before-build"
+      - "pt.undecided.usability-participant-recruitment"
+    permission: "pt:permission/usability-testing/propose-usability-session-plan"
+    callers:
+      roles:
+        - "pt:role/product-designer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1, 2 and 5."
+
+  - id: "pt:operation/usability-testing/record-usability-findings"
+    purpose: "Record the usability problems found in sessions a person observed, against what was tried."
+    kind: command
+    when_to_use: >-
+      Use it when the Product designer has observed sessions with users and accepts the findings.
+      AI may transcribe and summarise in a session the designer is driving.
+    when_not_to_use: >-
+      Never with no person present, and never from an AI summary the designer has not accepted.
+      It changes no design.
+    inputs:
+      - fact: "The design, prototype or feature to try"
+        from: "pt:subdomain/product-design-ux"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "What participants said and were observed doing"
+        from: "external party: the product's users"
+        personal_data: true
+        required: always
+        note: "Held in Product design & UX. Open: no external-party row (contract open question 3) and no safeguards recorded (open question 4)."
+      - fact: "The privacy safeguards for sessions"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Contract open question 4."
+    outputs:
+      - fact: "The usability findings"
+        to: "pt:subdomain/product-design-ux"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "pt.not-found.design-not-found"
+      - "pt.undecided.usability-session-privacy-safeguards"
+      - "pt.undecided.research-participation-shortfall-or-withdrawal"
+    permission: "pt:permission/usability-testing/record-usability-findings"
+    callers:
+      roles:
+        - "pt:role/product-designer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 3 and 4: users as an external party, and privacy safeguards. The false flag on the output is Proposed."
+
+  - id: "pt:operation/usability-testing/read-usability-findings"
+    purpose: "Read the usability findings recorded against a design, prototype or feature."
+    kind: query
+    when_to_use: >-
+      Use it as design input, or to see what users found hard before a design is built.
+    when_not_to_use: >-
+      It changes nothing and returns no session material and nothing about who took part.
+    inputs:
+      - fact: "The design, prototype or feature asked about"
+        from: "pt:subdomain/product-design-ux"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The usability findings"
+        to: "pt:role/product-designer"
+        personal_data: false
+      - fact: "The usability findings"
+        to: "pt:role/product-engineer"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 3]
+    errors:
+      - "pt.not-found.usability-findings-not-found"
+      - "pt.not-ready.usability-findings-not-recorded"
+    permission: "pt:permission/usability-testing/read-usability-findings"
+    callers:
+      roles:
+        - "pt:role/product-designer"
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No operation recruits participants, records their agreement or disposes of session material: the safeguards and retention are not recorded (contract open question 4)."
+  - "The personal-data flags assume findings identify no participant; a proposal not reviewed by Data Management & Security."
+  - "No event is written: no cross-domain contract carries findings or needs between Product design & UX and Customer feedback & discovery."

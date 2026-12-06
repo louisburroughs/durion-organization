@@ -1,0 +1,43 @@
+# id: bss:catalog/specification/marketing-method-library
+# status: draft
+# steward: TBD
+# capability: bss:capability/marketing-method-library
+# Roles named here are candidate roles from the graph; none is agreed.
+Feature: Marketing method library
+  The shared marketing methods are published and kept current, and
+  Product Teams and the Management Team use them to run their own
+  marketing.
+
+  Scenario: An approved marketing method is published for every team
+    Given a shared marketing method has been drafted
+    And the marketing methods steward has approved it
+    When the method is published in the shared library
+    Then Product Teams and the Management Team can pick the method up
+    And no team needs an approval to use it
+
+  Scenario: A method that is not approved is not published
+    Given a new or revised marketing method has been drafted
+    And the marketing methods steward has not approved it
+    When a team picks up the shared marketing methods
+    Then the team receives only methods that were approved
+    And the draft is not among them
+
+  Scenario: At the scheduled review each method is marked to keep or revise
+    Given the scheduled review point of the library is reached
+    And usage and satisfaction evidence for the methods has been gathered
+    When the marketing methods steward approves the review of the methods
+    Then each published marketing method is marked to keep or to revise
+    And a method marked to revise stays published as last approved until a revised method is approved
+
+  Scenario: The team runs its own marketing, Business Support does not
+    Given a Product Team holds a published marketing method
+    When Business Support is asked to run the team's marketing
+    Then Business Support declines
+    And the team still holds the method
+    And the marketing stays the team's own work
+
+  Scenario: The Management Team runs its own corporate communications with the methods
+    Given shared marketing methods are published
+    When the Management Team prepares its corporate communications
+    Then the Management Team uses the published methods itself
+    And the corporate brand and corporate communications stay with the Management Team

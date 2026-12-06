@@ -1,0 +1,225 @@
+# Tool design for the capability "Release and roll-back practice". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/release-and-roll-back-practice, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: pt:journey/production-release, stage 1, and the capability contract only.
+# Kept visible: no operation plans a team's release, accepts its deployment risk, deploys it or
+# rolls it back, runs anything in production, or requires a team to use a practice.
+# No provider or product is named anywhere in this file.
+
+id: "tech:tools/operations/release-and-roll-back-practice"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/release-and-roll-back-practice"
+contract: "tech:catalog/contract/release-and-roll-back-practice"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: tools-development sandboxes Durion provisions."
+
+operations:
+  - id: "tech:operation/release-and-roll-back-practice/propose-release-practice"
+    purpose: "Draft a practice for planning a release, judging its deployment risk and rolling it back, with any roll-back tooling it carries, for the Pipeline tooling engineer to accept or decline."
+    kind: command
+    when_to_use: >-
+      Use it when a new release and roll-back practice is needed or an offered one must change. An AI
+      agent may help draft it in a session a person is driving. The draft is offered to no team until
+      it is accepted.
+    when_not_to_use: >-
+      Do not use it to plan, judge or roll back a team's release: that is the Product Team's Release
+      planning and rollback. Do not use it to set how a team agrees a higher-risk release.
+    inputs:
+      - fact: "A drafted release and roll-back practice"
+        from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+        personal_data: false
+        required: always
+      - fact: "Deployment-risk judgement and roll-back criteria"
+        from: "tech:role/reliability-practice-engineer"
+        personal_data: false
+        required: open
+        note: "Open: whether needed before acceptance (contract open question 1)."
+      - fact: "Release health signals"
+        from: "tech:role/observability-tooling-engineer"
+        personal_data: false
+        required: conditional
+        note: "When the practice relies on them."
+      - fact: "The ready sandbox"
+        from: "tech:subdomain/tools-development-sandboxes"
+        personal_data: false
+        required: conditional
+        note: "When the practice carries roll-back tooling."
+      - fact: "A lesson from a failed or risky release"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "No context-map row from the Product Team's SRE (contract open question 3)."
+    outputs:
+      - fact: "The drafted practice, awaiting acceptance"
+        to: "tech:role/pipeline-tooling-engineer"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2, 4]
+    errors:
+      - "tech.not-ready.tooling-sandbox-not-ready"
+      - "tech.declined.pipeline-tooling-is-provided-not-run"
+      - "pt.undecided.incident-lessons-to-technical-team-not-agreed"
+      - "pt.undecided.release-approval-not-defined"
+    permission: "tech:permission/release-and-roll-back-practice/propose-release-practice"
+    callers:
+      roles:
+        - "tech:role/pipeline-tooling-engineer"
+        - "tech:role/reliability-practice-engineer"
+        - "tech:role/observability-tooling-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The Reliability practice engineer's part and lessons from failed releases are open (contract open questions 1 and 3)."
+
+  - id: "tech:operation/release-and-roll-back-practice/publish-release-practice"
+    purpose: "Accept a drafted release and roll-back practice and offer it, with any roll-back tooling it carries, to every Product Team."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Pipeline tooling engineer role has checked the drafted practice
+      and accepts it. Its tooling goes to the Product Teams' DevOps on the row "pipeline tooling, CI
+      checks".
+    when_not_to_use: >-
+      Never called by an AI agent. It plans, deploys and rolls back nothing in any product, runs
+      nothing in production and requires no team to use the practice.
+    inputs:
+      - fact: "A drafted release and roll-back practice"
+        from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+        personal_data: false
+        required: always
+      - fact: "The acceptance or the decline of the practice"
+        from: "tech:role/pipeline-tooling-engineer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "An offered release and roll-back practice"
+        to: "open"
+        personal_data: false
+      - fact: "The release and roll-back tooling"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 3, 4, 5, 6]
+    errors:
+      - "tech.not-found.release-practice-draft-not-found"
+      - "tech.not-ready.release-practice-not-accepted"
+      - "tech.declined.release-practice-is-not-a-requirement"
+      - "tech.undecided.release-practice-checks-before-acceptance"
+      - "tech.undecided.release-practice-route-to-devops"
+      - "tech.undecided.pipeline-tooling-release-practice-not-defined"
+    permission: "tech:permission/release-and-roll-back-practice/publish-release-practice"
+    callers:
+      roles:
+        - "tech:role/pipeline-tooling-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/pipeline-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "That the drafted practice, and any roll-back tooling it carries, is offered to every Product Team."
+    open: true
+    open_note: "The route of the practice to DevOps, the Reliability practice engineer's part and how the tooling is versioned are open (contract open questions 1, 2 and 5)."
+
+  - id: "tech:operation/release-and-roll-back-practice/decline-release-practice"
+    purpose: "Decline a drafted release and roll-back practice, so that no team is offered it."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Pipeline tooling engineer role does not accept the drafted
+      practice.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no practice already offered and changes no product.
+    inputs:
+      - fact: "A drafted release and roll-back practice"
+        from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+        personal_data: false
+        required: always
+      - fact: "The acceptance or the decline of the practice"
+        from: "tech:role/pipeline-tooling-engineer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That a practice is offered to no team"
+        to: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "tech.not-found.release-practice-draft-not-found"
+      - "tech.declined.release-practice-not-accepted"
+    permission: "tech:permission/release-and-roll-back-practice/decline-release-practice"
+    callers:
+      roles:
+        - "tech:role/pipeline-tooling-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/pipeline-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "That the drafted practice does not stand."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/release-and-roll-back-practice/list-release-practices"
+    purpose: "List the release and roll-back practices, and the tooling they carry, offered to Product Teams."
+    kind: query
+    when_to_use: >-
+      Use it when a Product Team plans a release, weighs its deployment risk or prepares its way back
+      and looks for the practice and tooling on offer.
+    when_not_to_use: >-
+      It never returns a draft as an offered practice. It says nothing about any team's release, its
+      accepted risk or whether a roll-back is approved, and does not say a team must use a practice.
+    inputs:
+      - fact: "That the offered practices are asked for"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to approve. Also asked from within the Technical Team."
+    outputs:
+      - fact: "An offered release and roll-back practice"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [1, 2, 5, 6]
+    errors:
+      - "tech.not-found.no-release-practice-offered"
+      - "tech.declined.release-decisions-stay-with-the-team"
+      - "tech.declined.release-practice-is-not-a-requirement"
+    permission: "tech:permission/release-and-roll-back-practice/list-release-practices"
+    callers:
+      roles:
+        - "tech:role/pipeline-tooling-engineer"
+        - "tech:role/reliability-practice-engineer"
+        - "tech:role/observability-tooling-engineer"
+        - "pt:role/delivery-engineer"
+        - "pt:role/product-engineer"
+        - "pt:role/site-reliability-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "tech:event/release-and-roll-back-practice/release-and-roll-back-tooling-available"
+    direction: emits
+    fact: "The release and roll-back tooling"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks"
+    counterpart: "pt:subdomain/devops"
+    operation: "tech:operation/release-and-roll-back-practice/publish-release-practice"
+
+open_questions:
+  - "The cross-domain contract for the row 'pipeline tooling, CI checks' does not yet list the release and roll-back tooling in its Exposed table (its open question 1)."
+  - "No event carries the practice itself to DevOps: whether practices travel on that row is open (contract open question 2)."
+  - "No operation takes in a lesson from a team's failed release: no context-map row (contract open question 3)."
+  - "No operation withdraws a superseded practice (contract open question 7)."
+  - "Other journeys use this capability (tech:journey/release-and-rollback-practice-adoption); those uses are outside this design."

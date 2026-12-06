@@ -1,0 +1,108 @@
+---
+id: mgmt:catalog/capability/emergency-declaration-and-coordination
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/emergency-declaration-and-coordination]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Enterprise risk; Decisions from review, "Who declares and coordinates an emergency that crosses teams or cannot wait for consensus, and makes the binding decisions?", "Which Management subdomain declares and coordinates an emergency?", "Who coordinates and approves what Durion says outside during a declared emergency?", "Who holds emergency (break-glass) access to critical accounts held by one person or one team?")
+  - ontologies/management/domain-models/context-map.md (section 1, Enterprise risk to Brand & corporate communications; section 3, Product Teams, Business Support Team and Technical Team with Enterprise risk)
+  - ontologies/management/domain-models/journey-map.md (Making an insurance claim, stage 1; Declaring and coordinating an emergency, stages 2, 3 and 6)
+  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, basis "map"; roles and journeys; none agreed)
+  - mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk
+  - mgmt:catalog/policy/outside-communications-in-the-corporations-name
+  - mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
+  - bss:catalog/policy/security-incidents-coordinated-below-declared-emergency
+  - mgmt:catalog/contract/insurance-programme-management
+---
+
+# Emergency declaration and coordination
+
+Declares an emergency that crosses teams or cannot wait for consensus, coordinates the response across teams and makes the binding decisions until it is closed.
+
+## Where it sits
+
+Enterprise risk subdomain, Risk & Compliance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) Recorded decisions: the Management Team declares and coordinates such an emergency as a reserved authority, in Enterprise risk, alongside the corporate continuity plan ([policy](../policies/cross-team-emergencies-declared-in-enterprise-risk.md), points 1 and 2).
+
+What sits elsewhere, by the capability's graph edges and recorded decisions:
+
+- The reserved authority the declaration rests on is defined in Governance (Strategy & Governance).
+- What is said outside during the emergency is coordinated and approved in Brand & corporate communications (Strategy & Governance).
+- Emergency (break-glass) access, when the response needs it, is held in Workplace technology & support (Shared Operations).
+- Security incidents below the level of a declared emergency are handled in Business Support's Security operations & incident response; product incidents below it by each Product Team (graph: SRE).
+- Notifying an insurer of a loss is decided in Insurance programme management (Enterprise risk, `mgmt:capability/insurance-programme-management`); the defence of a claim is directed in Disputes & claims.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Continuity and emergency coordinator (`mgmt:role/continuity-and-emergency-coordinator`).
+- Contributing: Enterprise risk officer (`mgmt:role/enterprise-risk-officer`), "risk picture and insurer notification during the emergency".
+- Named on journey stages without a graph edge to the capability: Chief executive officer (`mgmt:role/chief-executive-officer`; *Declaring and coordinating an emergency*, stage 2). Whether the CEO declares is an open question.
+
+## How it is done
+
+Candidate. Mode: human-only, with AI-assisted as a secondary mode. Provider: in-house. Reason given in the graph: declaring an emergency and making binding decisions over teams needs an accountable person; AI can only support coordination and record-keeping.
+
+## Starts when
+
+- In *Making an insurance claim* (`mgmt:journey/insurance-claim`), stage 1 "Notice of the loss or claim to Enterprise risk": a declared emergency has brought a loss or incident that may be covered by insurance (journey trigger).
+- In *Declaring and coordinating an emergency* (`mgmt:journey/cross-team-emergency`): a team, Business Support's security operations or a Management domain refers an incident that crosses teams or cannot wait for consensus (journey trigger).
+
+## Ends when
+
+- In *Making an insurance claim*: notice of the loss or incident has reached the Enterprise risk officer, so that Insurance programme management can decide whether the insurer is notified (stage 1 to stage 2).
+- In general: the emergency is closed, the binding decisions taken during it are recorded, and lessons reach the continuity plan and the risk register (outcome of *Declaring and coordinating an emergency*, a candidate journey). How it is closed is not defined (gap, stage 6).
+
+## Exceptions
+
+Settled by a recorded decision:
+
+- An incident below the level of a declared emergency stays with the team that handles it: product incidents with the Product Team, security incidents with Business Support ([policy](../policies/cross-team-emergencies-declared-in-enterprise-risk.md), point 3).
+- What Durion says outside during the emergency is not approved here, but in Brand & corporate communications ([policy](../policies/outside-communications-in-the-corporations-name.md), point 3).
+- Emergency access is not held or used here, but in Workplace technology & support ([policy](../policies/cross-team-emergencies-declared-in-enterprise-risk.md), point 5).
+- The defence of a claim arising from the emergency is not directed here ([policy](../policies/disputes-and-claims-handled-in-disputes-claims.md), point 1).
+
+Following from the capability's candidate mode (not a decision):
+
+- No AI agent declares an emergency, decides not to declare one, or makes a binding decision.
+
+Not settled; each is an open question:
+
+- The criteria for declaring, and who may declare (gap, *Declaring and coordinating an emergency*, stage 2).
+- How the emergency is closed and its decisions recorded (gap, same journey, stage 6).
+- What the binding decisions may cover.
+
+## Rules it depends on
+
+- [Emergencies that cross teams are declared and coordinated in Enterprise risk](../policies/cross-team-emergencies-declared-in-enterprise-risk.md) (Management Team, draft; written in this run from the Decisions from review).
+- [Communications in the corporation's name sit in Brand & corporate communications](../policies/outside-communications-in-the-corporations-name.md) (Management Team, draft), point 3.
+- [Disputes and claims of the corporation are handled in Disputes & claims](../policies/disputes-and-claims-handled-in-disputes-claims.md) (Management Team, draft), point 1.
+- [Security incidents are coordinated in Business Support below the level of a declared emergency](../../../business-support/knowledge-catalog/policies/security-incidents-coordinated-below-declared-emergency.md) (Business Support Team, draft).
+- No external constraint is linked: no law on declaring an emergency, or on notifying regulators, insurers or customers in one, is in the RAG (US federal, Delaware, the states involved, which are not listed; Canada).
+
+## Used by
+
+- `mgmt:journey/insurance-claim`, stage 1, "Notice of the loss or claim to Enterprise risk".
+- Also, in the graph, not taken through phase 5 for this capability: `mgmt:journey/cross-team-emergency` (stages 2, 3 and 6), `mgmt:journey/emergency-communications` (1), `mgmt:journey/customer-data-loss-risk-report` (5), `mgmt:journey/product-cover-arrangement` (2), `pt:journey/emergency-referral` (2), `pt:journey/product-incident` (6), `tech:journey/emergency-referral-and-response` (2) and `bss:journey/security-incident-response` (4).
+
+## Specification
+
+[`../specifications/emergency-declaration-and-coordination.feature`](../specifications/emergency-declaration-and-coordination.feature)
+
+## Contract
+
+[`../contracts/emergency-declaration-and-coordination.md`](../contracts/emergency-declaration-and-coordination.md) (draft). Cross-domain contracts written in this run for the rows Enterprise risk owns: [declared emergencies to Brand & corporate communications](../contracts/enterprise-risk-to-brand-corporate-communications-declared-emergencies.md), and the emergency declaration and coordination to [Product Teams](../contracts/enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination.md), [Business Support](../contracts/enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination.md) and the [Technical Team](../contracts/enterprise-risk-to-tech-consensus-decisions-escalation-emergency-declaration-and-coordination.md).
+
+## Open questions
+
+1. Who may declare an emergency: the Continuity and emergency coordinator, the CEO, or the Management Team by consensus. Governance defines the reserved authority; nothing is recorded (gap, *Declaring and coordinating an emergency*, stage 2).
+2. The criteria for "crosses teams or cannot wait for consensus" (same gap).
+3. How an emergency is closed and returned to the teams, and how its binding decisions are recorded (gap, same journey, stage 6).
+4. What the binding decisions may cover, and how they sit with a team's consensus and its autonomy over its own product.
+5. What a notice of a loss from a declared emergency must hold for Insurance programme management, and whether every declared emergency is checked for a loss that may be insured.
+6. A Management domain may refer an incident (journey trigger), but no agreed message between Management domains carries a referral to Enterprise risk.
+7. What the AI-assisted secondary mode may do (summaries, a log of decisions) and with which limits.
+8. Whether the record of an emergency may hold facts about people (those affected, those involved), and under which privacy rule. Needs a requirement from `bss-data-management-security`.
+9. Whether a law, an insurance policy or a customer contract requires notice within a time when an emergency is declared (US federal, Delaware, the states involved, which are not listed; Canada). No source is in the RAG; no law is stated.
+10. No capability names a corporate review of a declared emergency (gap, *Declaring and coordinating an emergency*, stage 7).

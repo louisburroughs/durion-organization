@@ -1,0 +1,117 @@
+---
+id: mgmt:catalog/capability/management-member-complaint-intake
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/management-member-complaint-intake]
+sources:
+  - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/domain-map.md (Governance row; Employment & separation row; Decisions from review on complaints about Management Team members; open question 7)
+  - ontologies/management/domain-models/context-map.md (section 1, Governance to Employment & separation, "Complaints about Management Team members, for investigation"; section 3, Board of directors & advisors)
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/journey-map.md (Signposting a conduct or wage concern)
+  - mgmt:catalog/policy/complaints-about-management-team-members-received-in-governance
+  - mgmt:catalog/policy/consensus-unless-on-the-executive-decision-list
+  - mgmt:catalog/policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
+  - mgmt:catalog/capability/executive-decision-list
+---
+
+# Management member complaint intake
+
+Receives complaints about Management Team members and takes each one to whoever decides its outcome: the C-level executives for a member below C-level, and the board, which manages an external investigator, for a C-level executive.
+
+Intake receives and routes. It does not investigate, protect the complainant, decide an outcome or record that outcome; each of those is another capability (see Used by).
+
+## Where it sits
+
+Governance subdomain, Strategy & Governance domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The Governance row of the Management domain map: "receiving complaints about Management Team members". Decisions from review: "**Governance** takes complaints about Management Team members. **Human Resources** takes reports about Governance."
+
+The graph relates the capability to two subdomains in the Human Resources domain:
+
+- **Employment & separation**: "investigation of complaints about Management Team members other than C-level executives, by default; intake of reports about Governance itself". A context-map row carries the first (section 1, "Complaints about Management Team members, for investigation"); its cross-domain contract is [Complaints about Management Team members, to Employment & separation](../contracts/governance-to-employment-separation-complaints-about-management-team-members.md).
+- **Organizational well-being**: "protection and support of the person who raised the complaint". No context-map row carries anything from Governance to Organizational well-being (Open questions, 4).
+
+A complaint about a C-level executive goes to the board, an external party connected to Governance through an anti-corruption layer (context map, section 3, "complaints about a C-level executive, for which the board manages an external investigator").
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Corporate secretary (`mgmt:role/corporate-secretary`).
+- **Contributing:** Chief executive officer (`mgmt:role/chief-executive-officer`), "Decision on outcomes for members below C-level, with the CTO"; Chief technology officer (`mgmt:role/chief-technology-officer`), "Decision on outcomes for members below C-level, with the CEO"; Board member (`mgmt:role/board-member`), "Decision by the board as a group on complaints about C-level executives, and management of the external investigator".
+- **In the journeys:** the Governance rules steward (`mgmt:role/governance-rules-steward`) at stage 1 of *Investigating a complaint about a Management Team member* and stage 2 of *Applying the code of conduct within the Management Team*; the Corporate secretary in Business Support's *Signposting a conduct or wage concern*, stage 4.
+
+Who receives a complaint is a parked role question: "the intake role is open question 7" (gap in `mgmt:journey/management-member-complaint`, stage 1; Management domain map, open question 7).
+
+## How it is done
+
+Candidate, from the graph: mode **human-only**, with a deterministic secondary mode; provider **in-house**. Reason given there: "Complainants need a trusted person and strict confidentiality; only the routing to the deciding body follows fixed rules."
+
+## Starts when
+
+One of these (each from a candidate journey):
+
+- Someone raises a complaint about a Management Team member (`mgmt:journey/management-member-complaint`, trigger and stage 1).
+- The Management Team refers a conduct concern about one of its members as a complaint (`mgmt:journey/mgmt-code-of-conduct-in-team`, stage 2).
+- A colleague whom Business Support has signposted chooses to report (`bss:journey/complaint-signposting`, stage 4).
+
+## Ends when
+
+- For a member below C-level: the complaint has been passed to Employment & separation for investigation, with the C-level executives as the deciders of its outcome (`mgmt:journey/management-member-complaint`, stage 3; `mgmt:journey/management-member-complaint-investigation`, trigger).
+- For a C-level executive: the complaint has been taken to the board, which manages an external investigator and decides the outcome (domain map, Decisions from review).
+- For a matter that is not received here (a report about Governance, or a complaint about someone who is not a Management Team member): the matter is not received, and the place that receives it is known.
+
+## Exceptions
+
+Settled by a source:
+
+- **A report about Governance itself** is not received in Governance; Human Resources takes it (`mgmt:capability/governance-report-handling`; Decisions from review; gap in `mgmt:journey/management-member-complaint`, stage 1).
+- **A complaint about a C-level executive** is not passed to Employment & separation and its outcome is not given to the CEO or the CTO; it goes to the board, which manages an external investigator (Decisions from review, "Where does investigating a complaint about a Management Team member sit?", "Can a Management Team member's complaint be investigated from inside?"). A report about Governance that concerns a C-level executive also goes to the board (graph description of `mgmt:capability/governance-report-handling`).
+- **A complaint about someone who is not a Management Team member** is received in Employment & separation, not here (graph description of `mgmt:capability/complaint-intake`).
+- **Nobody investigates a complaint about themselves** (Decisions from review). Intake never routes a complaint to its subject.
+
+Not settled; each is an open question:
+
+- What a complaint holds, and how and by whom it is received (open questions 1 and 2).
+- A complaint about several members, some at C-level and some below (open question 3).
+- A complaint withdrawn by the person who raised it (open question 5).
+- A complaint about a member below C-level that also concerns a C-level executive, so that a decider is a party to the matter (open question 6).
+
+## Rules it depends on
+
+- [Complaints about Management Team members are received in Governance](../policies/complaints-about-management-team-members-received-in-governance.md) (draft; written with this entry from the domain map's Decisions from review).
+- [The Management Team decides by consensus unless a decision is on the executive decision list](../policies/consensus-unless-on-the-executive-decision-list.md) (draft): the outcome of a complaint about a member below C-level belongs to the C-level executives; a complaint about a C-level executive is the board's.
+- [Code of conduct and conflict-of-interest rule set in Governance](../policies/code-of-conduct-and-conflict-of-interest-rule-set-in-governance.md) (draft): conduct is measured against the code; what the conflict-of-interest rule requires of a person who receives a complaint is not recorded.
+- No external constraint is linked. Whether US federal or state law (or, in Canada, federal or provincial law) gives a person who raises a complaint protection that intake must observe, or sets how a complaint is received or kept, is not in the RAG.
+
+## Used by
+
+- `mgmt:journey/management-member-complaint`, stage 1, "Intake of the complaint", and stage 3, "Routing to the investigator".
+- `mgmt:journey/management-member-complaint-investigation`, stage 1, "Receipt of the complaint from Governance".
+- `mgmt:journey/mgmt-code-of-conduct-in-team`, stage 2, "Referral of a complaint about a member".
+- `bss:journey/complaint-signposting`, stage 4, "Complaint intake if the colleague reports".
+
+## Personal data
+
+A complaint is personal data about at least two people: the person who raised it and the Management Team member it is about. Intake names them by kind only. Where the complaint is kept while it is in Governance, and for how long, is not recorded (open question 7); the Human Resources shared kernel says "Personal data stays inside this domain", and the journey's stage 6 gap says "only that a decision was made belongs in corporate records, if at all".
+
+## Specification
+
+[`../specifications/management-member-complaint-intake.feature`](../specifications/management-member-complaint-intake.feature)
+
+## Contract
+
+[`../contracts/management-member-complaint-intake.md`](../contracts/management-member-complaint-intake.md) (draft)
+
+## Open questions
+
+1. **What a complaint holds and in what form** it is received is not recorded.
+2. **Who receives a complaint** (role question, parked: Management domain map, open question 7; gap in `mgmt:journey/management-member-complaint`, stage 1). The graph's owner is the Corporate secretary; the investigation journey names the Governance rules steward at receipt.
+3. **A complaint about several members**, some at C-level and some below: which route it takes is not modelled.
+4. **Protection of the complainant.** The graph relates intake to Organizational well-being, and the journey puts protection at stage 2, but no context-map row carries anything from Governance to Organizational well-being, and when protection starts is not recorded.
+5. **A withdrawn complaint**: what happens when the person who raised it withdraws it is not recorded.
+6. **A decider who is party to the matter**: how a C-level executive steps out of a decision about a peer is not modelled (gap in stage 5; executive decision list, open question 4).
+7. **Where a complaint is kept, and for how long**, while it sits in Governance, and whether anything of it reaches the corporate records (gap in stage 6; corporate records keeping, open question 4).
+8. **How the complaint reaches the board** and what the board needs to manage an external investigator: only the external-party row is recorded (context map, section 3).
+9. **Referral from the Management Team's own consensus** (`mgmt:journey/mgmt-code-of-conduct-in-team`, stage 2): no context-map row carries it from Consensus decisions & escalation to Governance; what the team may handle itself short of a complaint is not defined.
+10. **Law** (US federal and the states involved, which are not listed; then Canada): any protection for a person who raises a complaint, and any rule on receiving or keeping one, is not in the RAG.

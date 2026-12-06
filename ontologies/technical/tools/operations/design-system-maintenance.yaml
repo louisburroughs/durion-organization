@@ -1,0 +1,215 @@
+# Tool design for the capability "Design system maintenance". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/design-system-maintenance, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: mgmt:journey/corporate-brand-change, stage 5, and the capability contract only.
+# Kept visible: no operation here changes the corporate brand, designs a product, approves a team's
+# design, requires a team to adopt a release, or records an adoption. A team's reading of a released
+# design system is a query, not a request for approval. Every command waits for the Design system
+# steward BEFORE it takes effect.
+
+id: "tech:tools/operations/design-system-maintenance"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/design-system-maintenance"
+contract: "tech:catalog/contract/design-system-maintenance"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a shared component registry."
+
+operations:
+  - id: "tech:operation/design-system-maintenance/propose-design-system-change"
+    purpose: "Draft, with AI, a change to a reusable design system and put it to the Design system steward."
+    kind: command
+    when_to_use: >-
+      Use it when proven patterns, a need shared by several products or revised accessibility practice
+      call for a new or revised release. The draft is a proposal only and is in no release.
+    when_not_to_use: >-
+      Do not use it to change the corporate logos, design system or style guide, or a product's own
+      design system. Do not use it to carry a corporate brand change in while how the two relate is
+      undecided.
+    inputs:
+      - fact: "The need for a design system change"
+        from: "tech:subdomain/design-systems-ux-practices"
+        personal_data: false
+        required: always
+        note: "Patterns collected with Product design & UX cross on no context-map row (contract open question 2)."
+      - fact: "The revised accessibility practice"
+        from: "tech:subdomain/design-systems-ux-practices"
+        personal_data: false
+        required: conditional
+        note: "When accessibility practice changes."
+      - fact: "An approved corporate brand change"
+        from: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+        required: open
+        note: "No context-map row; the relation of the corporate and technical design systems is undecided (contract open question 1)."
+    outputs:
+      - fact: "A drafted design system change"
+        to: "tech:role/design-system-steward"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [2, 4, 5]
+    errors:
+      - "tech.not-permitted.corporate-brand-changed-in-technical-team"
+      - "tech.declined.products-are-designed-by-the-product-team"
+      - "mgmt.undecided.corporate-and-technical-design-system-relation"
+    permission: "tech:permission/design-system-maintenance/propose-design-system-change"
+    callers:
+      roles:
+        - "tech:role/design-system-steward"
+        - "tech:role/component-maintainer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/design-system-steward"
+      moment: before_effect
+      what_is_approved: "The drafted design system change, before any release contains it."
+    open: true
+    open_note: "Whether an approved corporate brand change is taken into the Technical Team's design systems is open (contract open question 1)."
+
+  - id: "tech:operation/design-system-maintenance/approve-design-system-release"
+    purpose: "Approve a drafted change for design quality and consistency, so that a new design system version is released for teams to adopt."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Design system steward role has checked the drafted change and
+      approves it.
+    when_not_to_use: >-
+      Never called by an AI agent. A release requires nothing of any team, records no adoption and
+      changes no product or corporate brand.
+    inputs:
+      - fact: "A drafted design system change"
+        from: "tech:subdomain/design-systems-ux-practices"
+        personal_data: false
+        required: always
+      - fact: "The Design system steward's decision"
+        from: "tech:role/design-system-steward"
+        personal_data: false
+        required: always
+      - fact: "Versioning and release of shared components"
+        from: "tech:role/component-maintainer"
+        personal_data: false
+        required: conditional
+        note: "When the release holds shared components; whether the Component maintainer also approves is open (contract open question 3)."
+    outputs:
+      - fact: "A released design system version"
+        to: "pt:subdomain/product-design-ux"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 3, 6]
+    errors:
+      - "tech.not-found.design-system-change-draft-not-found"
+      - "tech.not-ready.design-system-change-not-approved"
+      - "tech.undecided.design-system-release-co-approval"
+      - "tech.undecided.what-counts-as-a-recommendation"
+    permission: "tech:permission/design-system-maintenance/approve-design-system-release"
+    callers:
+      roles:
+        - "tech:role/design-system-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/design-system-steward"
+      moment: before_effect
+      what_is_approved: "That the change meets design quality and consistency and is released in a new version."
+    open: true
+    open_note: "Contract open questions 3 and 4: co-approval by the Component maintainer; entry in the one register."
+
+  - id: "tech:operation/design-system-maintenance/decline-design-system-change"
+    purpose: "Decline a drafted design system change, so that nothing is released and the released version stays as it was."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Design system steward role does not approve the drafted change.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no version already released; withdrawal is undecided.
+    inputs:
+      - fact: "A drafted design system change"
+        from: "tech:subdomain/design-systems-ux-practices"
+        personal_data: false
+        required: always
+      - fact: "The Design system steward's decision"
+        from: "tech:role/design-system-steward"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That nothing is released"
+        to: "tech:role/design-system-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "tech.not-found.design-system-change-draft-not-found"
+      - "tech.declined.design-system-change-not-accepted"
+    permission: "tech:permission/design-system-maintenance/decline-design-system-change"
+    callers:
+      roles:
+        - "tech:role/design-system-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/design-system-steward"
+      moment: before_effect
+      what_is_approved: "That the drafted change is not released."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/design-system-maintenance/read-design-system"
+    purpose: "Read the released design system version a team may adopt."
+    kind: query
+    when_to_use: >-
+      Use it when a Product Team considers adopting the released design system in its own product
+      design, or when the Technical Team looks for what it has released.
+    when_not_to_use: >-
+      It changes nothing and approves nothing. It never returns a draft as released, and a released
+      design system binds no team.
+    inputs:
+      - fact: "Which design system is asked for"
+        from: "pt:subdomain/product-design-ux"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to approve. Also asked from within the Technical Team."
+    outputs:
+      - fact: "A released design system version"
+        to: "pt:role/product-designer"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 3]
+    errors:
+      - "tech.not-found.no-design-system-released"
+      - "tech.declined.design-system-is-not-a-requirement"
+    permission: "tech:permission/design-system-maintenance/read-design-system"
+    callers:
+      roles:
+        - "tech:role/design-system-steward"
+        - "tech:role/component-maintainer"
+        - "pt:role/product-designer"
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "tech:event/design-system-maintenance/design-system-released"
+    direction: emits
+    fact: "A released design system version"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/design-systems-ux-practices-to-product-design-ux-design-methods-systems"
+    counterpart: "pt:subdomain/product-design-ux"
+    operation: "tech:operation/design-system-maintenance/approve-design-system-release"
+
+open_questions:
+  - "No operation serves the Brand and communications steward in mgmt:journey/corporate-brand-change, stage 5: no context-map row joins Brand & corporate communications and Design systems & UX practices, and how the two design systems relate is undecided (contract open question 1)."
+  - "No operation withdraws a released version or tells its adopting teams: withdrawal is undecided (contract open question 5)."
+  - "No operation enters a release in the Recommendation and adoption register: whether it is a recommendation is undecided (contract open question 4)."
+  - "The cross-domain contract the event refers to lists 'A design system' as open; its Exposed row is to be completed by its owner (contract open question 6)."
+  - "Other journeys use this capability (tech:journey/design-system-release-and-adoption, tech:journey/design-and-accessibility-practice-update, pt:journey/design-system-upkeep); those uses are outside this design."

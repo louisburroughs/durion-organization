@@ -1,0 +1,108 @@
+---
+id: tech:catalog/capability/research-method-piloting
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/research-method-piloting]
+sources:
+  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, basis "proposal", its mode, mode reason, owned_by and relates_to edges; none agreed)
+  - ontologies/technical/domain-models/domain-map.md (Purpose, "Practices and tooling, not execution"; Knowledge Engineering, Practitioner research methods)
+  - ontologies/technical/domain-models/context-map.md (design principles 1, 2 and 4; section 1, "Practitioner research methods | Domain agent methods | interview & observation agents"; section 2, "Knowledge Engineering → Product Teams, Open host service"; section 3, "Domain practitioners | Practitioner research methods | method pilots | Two-way"; section 4, "Practitioner research methods | practitioner research methods | Out to the team")
+  - ontologies/technical/domain-models/journey-map.md (Releasing a practitioner research method, stages 1 to 5; Adapting practitioner interviews for agents, stage 4)
+  - guidelines/product-ontology/04-practitioner-research.md (Safeguards, Proposed; last paragraph)
+  - tech:catalog/capability/practitioner-research-safeguards
+  - tech:catalog/contract/practitioner-research-safeguards
+  - tech:catalog/policy/practitioner-research-safeguards-consent-minimal-data-access-retention
+  - tech:catalog/capability/adoption-documentation
+  - bss:catalog/policy/privacy-requirements-published-once-for-every-team
+  - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - bss:catalog/capability/data-protection-impact-checks
+---
+
+# Research method piloting
+
+Pilots new interview and observation methods with domain practitioners before offering them to Product Teams (graph description).
+
+This entry is written for the journey *Releasing a practitioner research method* (`tech:journey/practitioner-research-method-release`, stage 4, "Pilot with domain practitioners"). Its other use is covered only as far as the journey map reaches.
+
+## Where it sits
+
+Subdomain **Practitioner research methods**, in the Technical Team's **Knowledge Engineering** domain: "Methods and safeguards for AI-assisted interviews and observation of domain practitioners" (Technical domain map). The subdomain says where the responsibility sits; it does not act.
+
+The pilots are this subdomain's link to an external party: "Domain practitioners | Practitioner research methods | method pilots | Two-way" (Technical context map, section 3). Every external interface goes through an anti-corruption layer (same section); how that layer works for a pilot is not described (open question 4). For agent-run sessions, the agent side comes from Domain agent methods on the row "interview & observation agents" (section 1), inside the team but in another domain. What a pilot produces is offered to Product Teams only afterwards, at stage 5, through the open host service (section 2; row "practitioner research methods").
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Practitioner research methodologist (`tech:role/practitioner-research-methodologist`).
+- **Contributing:** Agent methods engineer (`tech:role/agent-methods-engineer`): "Agent side of piloted interview and observation methods".
+- Both are named at stage 4 of the journey.
+
+## How it is done
+
+Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Pilots happen with real practitioners, which needs a person present to build trust and judge how the method worked." An AI agent may help prepare a pilot and draft an assessment of how the method worked, in a session a person is driving; the Practitioner research methodologist is present at the pilot and makes the judgement.
+
+## Starts when
+
+- In `tech:journey/practitioner-research-method-release`, stage 4: an interview or observation method has been designed (stage 1), its safeguards defined (stage 2) and, where agents are to run sessions, it has been adapted for them (stage 3).
+- In `tech:journey/agent-interview-method-adaptation`, stage 4: the method has been adapted for agent-run sessions (stage 3). Not examined further.
+
+## Ends when
+
+*Proposed* boundary, drawn from the journey and not from a decision: the Practitioner research methodologist has recorded a pilot result, a judgement of how the method worked with domain practitioners, which the documentation and offer of the method (stage 5) can draw on. Documenting and offering the method is not this capability (Adoption documentation, Ontology method coaching, stage 5); neither is running a Product Team's research (stage 6, Product Team).
+
+## Exceptions
+
+Settled by a domain map, a context map, the guidelines or a catalog rule:
+
+- **No pilot before the safeguards are set.** A pilot is practitioner research, and practitioner research follows the safeguards, including informed consent and authorization before recording ([policy](../policies/practitioner-research-safeguards-consent-minimal-data-access-retention.md), point 1, *Proposed*). The safeguards stand only once the Practitioner research methodologist has set them (`tech:catalog/contract/practitioner-research-safeguards`, guarantee 2).
+- **A drafted assessment is not a pilot result.** The judgement of how the method worked is the methodologist's (graph mode reason; candidate).
+- **Knowledge, not people's data.** What the pilot says about the method holds no practitioner's personal details (policy, point 5; guide 4).
+- **Piloting adds no rule.** It sets no privacy requirement or retention period and chooses no US state or Canadian province (policy, point 6; Business Support policies).
+- **Piloting offers nothing and approves nothing.** The method is offered at stage 5, as a method teams adopt because it helps (Technical context map, design principle 2; open host service). Piloting runs, approves or stops no Product Team's research ("The Product Team runs the research", guide 4).
+
+Not settled; each is an open question:
+
+- Who holds the pilot's research records (open question 1).
+- What makes a pilot good enough to offer the method (open question 2).
+- How practitioners are found for a pilot, and what follows if too few take part or one withdraws (open question 3).
+- How the pilot result reaches stage 5 (open question 5).
+
+## Rules it depends on
+
+- [Practitioner research safeguards: consent, minimal data, restricted access, defined retention](../policies/practitioner-research-safeguards-consent-minimal-data-access-retention.md) (Technical Team, draft).
+- [Privacy requirements are published once, for every team, with help to meet them](../../../business-support/knowledge-catalog/policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft).
+- [The retention schedule and legal holds reach everything Durion holds](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support Team, draft).
+
+## Jurisdiction
+
+No law is stated here. A pilot records interviews or observation of practitioners, so consent to record and the privacy of the practitioners may be governed by law: in the US by federal law and the law of the states where practitioners are (not recorded; Delaware only as the entity's state), and in Canada by federal or provincial law if practitioners there take part. The RAG holds no source on either (see the safeguards entry, Jurisdiction). Each point is listed in the run notes as evidence needed. Beyond the US and Canada (for example the EU or the UK), pilots there would bring further privacy law; not researched.
+
+## Used by
+
+- `tech:journey/practitioner-research-method-release`, "Releasing a practitioner research method", stage 4, Pilot with domain practitioners. The specification and contract are written for this journey.
+- Also, in the graphs: `tech:journey/agent-interview-method-adaptation` (stage 4).
+
+## Specification
+
+[`../specifications/research-method-piloting.feature`](../specifications/research-method-piloting.feature)
+
+## Contract
+
+[`../contracts/research-method-piloting.md`](../contracts/research-method-piloting.md) (draft). No cross-domain contract: the only cross-domain row for this subdomain toward Product Teams is already covered, and the pilot result has no row to Packaging & dissemination (open question 5).
+
+## Personal data
+
+The pilot result and the observations on how the method worked hold none. The pilot's research records (recordings, transcripts, consent of the practitioners who took part) are personal data. The Technical glossary says research records are "held by the Product Team that runs the research ... Not held by the Technical Team"; where a pilot's records are held is not decided (open question 1).
+
+## Open questions
+
+1. **Who holds a pilot's research records.** Guide 4 says "The Product Team runs the research", the policy (point 7) and the Technical glossary ("Research records") say the Technical Team holds no research records, yet the graph places piloting with practitioners in Practitioner research methods and the context map gives this subdomain the external row "method pilots". Either a pilot runs inside a willing Product Team's research (the team holds the records), or the Technical Team holds pilot records itself (then the retention rule and restricted access apply to it). `tech.undecided.pilot-records-holder-not-defined`. Needs agreement from `pt-product-ontology` and `bss-data-management-security`.
+2. **What a pilot must show.** Nothing records what makes a pilot good enough for the method to be offered; the mode reason leaves it to the methodologist's judgement. `tech.undecided.pilot-success-criteria-not-defined`.
+3. **Finding practitioners; too few or a withdrawal.** No capability or rule covers how practitioners are found for a pilot, or what follows if too few take part or one withdraws (mirrors `pt.undecided.practitioner-recruitment` and `pt.undecided.practitioner-participation-shortfall-or-withdrawal`). `tech.undecided.pilot-practitioner-recruitment-not-defined`, `tech.undecided.pilot-participation-shortfall-or-withdrawal`.
+4. **The anti-corruption layer with domain practitioners.** The context map requires one for every external party; what it translates for a pilot is not described.
+5. **How the pilot result reaches stage 5.** Adoption documentation sits in Packaging & dissemination (Experimentation & Innovation); no context-map row runs from Practitioner research methods to it, and between domains only agreed messages cross (design principle 4). `tech.undecided.pilot-results-handover-not-agreed`.
+6. **A data protection impact check.** A pilot collects practitioners' personal data in a new way, which is the trigger of `bss:journey/data-protection-impact-check`; when a check is required rather than optional is not decided (`bss:catalog/capability/data-protection-impact-checks`, open question 2). Needs agreement from `bss-data-management-security`.
+7. **Jurisdiction and retention.** Consent and recording law (above) and the retention period for any pilot records (`bss.not-found.no-retention-period-published`).
+8. **Role question, parked:** who holds the Practitioner research methodologist role belongs in the Management domain map's open questions.

@@ -1,0 +1,107 @@
+---
+id: tech:catalog/contract/agent-requirements-drafting
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/agent-requirements-drafting
+graph_nodes: [tech:capability/agent-requirements-drafting]
+sources:
+  - tech:catalog/capability/agent-requirements-drafting
+  - tech:catalog/specification/agent-requirements-drafting
+  - bss:catalog/policy/security-policies-published-once-for-every-team
+  - pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent
+  - tech:catalog/contract/agent-evaluation-tooling
+  - tech:catalog/contract/standards-check-definition
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/knowledge-graph/graph.yaml
+---
+
+# Agent requirements drafting: capability contract
+
+Promises the Technical Team's Technical standards and Agent evaluation tooling that a draft of the AI agent requirements is offered only once a person holding the Agent tooling engineer role has written and confirmed it, and that it applies the published security and privacy policies as they are; and promises every Product Team that a draft binds no team, sets no team's autonomy level and judges no team's agent. Written for `tech:journey/agent-evaluation-tooling-release`, stage 1. The grouping of inputs and outputs, and the names "drafted AI agent requirements" and "confirmed draft", are *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The call for requirements | That requirements are needed to evaluate against, or that no approved requirements exist, or that evidence shows they need revising | `tech:journey/agent-evaluation-tooling-release` trigger; `tech:journey/agent-requirements-proposal` trigger. Open: no context-map row carries a Product Team's request into Automation & agent tooling | no | always |
+| The published security and privacy policies | The policies the requirements must apply, as published | Security policy & risk (Business Support; graph relation). Open: the only row ends in Technical standards (entry, open question 2) | no | always |
+| Evidence from agent methods and the tool catalog | Requirements drawn from the domain agent methods and from the tool catalog and permission mapping agents call | Agent methods engineer (`tech:role/agent-methods-engineer`), MCP generator maintainer (`tech:role/mcp-generator-maintainer`); same domain (graph, contributing roles) | no | when drafting |
+| The approved AI agent requirements in force | The version Standards approved, if any | Standards (Management Team), through Technical standards. None is approved yet (Technical glossary, "AI agent requirements") | no | when revising |
+| The confirmation of the draft | That the Agent tooling engineer has written and confirmed the draft | Agent tooling engineer (`tech:role/agent-tooling-engineer`) | no | always, before the draft goes on |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| A draft awaiting confirmation | Requirements drafted with AI help, available to no one | Agent tooling engineer | no |
+| The confirmed draft of the AI agent requirements | Requirements for agent behaviour, autonomy and checks, confirmed by a person, not yet approved | Technical standards, to be put forward (graph relation). Open: no context-map row (entry, open question 1). Agent evaluation tooling, same subdomain, as requirements to evaluate against. Open: whether a draft may serve (entry, open question 3) | no |
+
+## Preconditions
+
+1. Requirements are called for: to evaluate an agent's actions, or because none is approved or evidence shows they need revising (`tech:journey/agent-evaluation-tooling-release` trigger; `tech:journey/agent-requirements-proposal` trigger).
+2. To draft: the security and privacy policies that apply are published (scenario "The draft applies the published security and privacy policies as they are"; `bss:catalog/policy/security-policies-published-once-for-every-team`).
+3. For a draft to go on: the Agent tooling engineer has confirmed it (scenario "A draft no person has confirmed goes nowhere"; graph mode reason).
+4. To read a confirmed draft: one exists (guarantee 1).
+
+## Guarantees
+
+1. No draft is offered as AI agent requirements or put forward through Technical standards until the Agent tooling engineer has confirmed it (scenario "A draft no person has confirmed goes nowhere"; graph mode reason).
+2. A draft binds no team; it stays advice until Standards approves it, and an approved version in force is unchanged by a draft (scenario "Drafted AI agent requirements bind no team"; Technical domain map, Decisions from review, "Who approves technical standards?" and "Who owns AI governance for product AI agents?").
+3. The draft applies the published security and privacy policies as published, keeps no version of its own and changes nothing in them (scenario "The draft applies the published security and privacy policies as they are"; Business Support policy, points 3 and 4).
+4. The draft sets no team's autonomy level, judges no team's agent and approves no release; each Product Team owns and oversees its own agent (scenario "The Product Team keeps owning and overseeing its own agent"; Product Team policy, points 1 and 2).
+5. Nothing is submitted to Standards from here: putting the draft forward is Technical standards' (graph relation; Technical context map, section 4, the row "AI agent and backup-and-recovery requirements proposed for approval" is Technical standards').
+
+Not promised, because nothing recorded supports it: the route to Technical standards (open question 1); that a draft may serve as evaluation criteria (open question 3).
+
+## Error behaviour
+
+Codes marked (existing) are in a team's `contracts/errors.md`; the others are new and are reported in the run notes.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A draft is to go on, or is read as confirmed, and the Agent tooling engineer has not confirmed it | `tech.not-ready.agent-requirements-draft-not-confirmed` | Nothing goes on (guarantee 1) | Takes the draft to the Agent tooling engineer |
+| A draft is asked about, confirmed or put forward and none exists | `tech.not-found.agent-requirements-draft-not-found` | Nothing is changed or returned | Checks which draft is meant, or has one written |
+| A draft is to be treated as binding on a team before Standards approves it | `tech.declined.standard-proposal-binds-no-team` (existing) | Nothing binds any team (guarantee 2) | Waits for Standards' decision |
+| Requirements are to be treated as approved and Standards has not approved them | `mgmt.not-ready.standard-not-approved` (existing) | Nothing is published as approved (guarantee 2) | Takes them through the standards path |
+| The draft is asked to weaken, extend or restate a published security or privacy policy | `tech.declined.security-policy-changed-only-by-security-policy-risk` (existing) | Nothing in the policy is changed (guarantee 3) | Takes the change to Security policy & risk |
+| The capability is asked to set a team's autonomy level, judge or halt a team's agent, approve a release, submit to Standards, or require a team to adopt the draft | `tech.declined.outside-agent-requirements-drafting` | None of it is done here (guarantees 4 and 5) | The Product Team oversees its agent; Technical standards proposes; Standards approves |
+| The confirmed draft is to go to Technical standards and no context-map row carries it | `tech.undecided.agent-requirements-route-to-technical-standards` | Nothing crosses on an assumed link; the draft stays recorded here | Stops and raises the open question (open question 1) |
+| The security and privacy policies are to be taken in here and no context-map row carries them to Automation & agent tooling | `tech.undecided.policy-route-to-agent-requirements-drafting` | No policy is taken in on an assumed link | Stops and raises the open question (open question 2) |
+| A draft not yet approved is to serve as criteria for evaluation tooling a team relies on | `tech.undecided.proposed-requirements-as-evaluation-criteria` (existing) | The draft is not offered as approved criteria | Stops and raises the open question (open question 3) |
+| It is needed whether a draft is written here or in AI agent standards proposal | `tech.undecided.agent-requirements-drafting-and-proposal-split` | No second draft is written on an assumed split | Stops and raises the open question (open question 4) |
+
+## Rules enforced
+
+- [`bss:catalog/policy/security-policies-published-once-for-every-team`](../../../business-support/knowledge-catalog/policies/security-policies-published-once-for-every-team.md), points 3 and 4: precondition 2 and guarantee 3.
+- [`pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent`](../../../product-team/knowledge-catalog/policies/team-owns-and-oversees-its-own-ai-agent.md), points 1 and 2: guarantee 4.
+- Technical domain map, Decisions from review, "Who approves technical standards?" and "Who owns AI governance for product AI agents?": guarantees 2 and 5. No catalog entry.
+- Guarantee 1 rests on the graph's candidate mode and its reason; no rule in a catalog states it.
+
+## Related capabilities
+
+Edges to other capabilities of `tech:journey/agent-evaluation-tooling-release` only. Report only; proposed.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Agent requirements drafting | parallel_with | Standards check definition (`tech:capability/standards-check-definition`) | Both in stage 1; check definition works only on approved standards (its precondition 1), drafting on requirements not yet approved; no source shows either using the other's output |
+| Agent requirements drafting | precedes | Agent evaluation tooling (`tech:capability/agent-evaluation-tooling`) | Stage 1 before stage 2; drafted requirements are one source of the evaluation criteria (its Inputs). Not `requires`: a Product Team's request or ontology rules can also call for and supply criteria, and whether a draft may serve is open (open question 3) |
+
+## Links
+
+- Capability entry: [`../capabilities/agent-requirements-drafting.md`](../capabilities/agent-requirements-drafting.md)
+- Specification: [`../specifications/agent-requirements-drafting.feature`](../specifications/agent-requirements-drafting.feature)
+- Rules: [`security-policies-published-once-for-every-team`](../../../business-support/knowledge-catalog/policies/security-policies-published-once-for-every-team.md); [`team-owns-and-oversees-its-own-ai-agent`](../../../product-team/knowledge-catalog/policies/team-owns-and-oversees-its-own-ai-agent.md)
+- Decisions: Technical domain map, Decisions from review, "Who approves technical standards?", "Who owns AI governance for product AI agents?"
+- Cross-domain contracts it relies on: none exists. No row carries the draft to Technical standards; onward, [`technical-standards-to-standards-proposed-and-approved-standards`](technical-standards-to-standards-proposed-and-approved-standards.md) is Technical standards'.
+
+## Open questions
+
+1. The route of the confirmed draft to Technical standards (entry, open question 1). Needs agreement from `tech-architecture-standards`.
+2. The route of the security and privacy policies to this subdomain (entry, open question 2). Needs agreement from `bss-data-management-security`.
+3. Whether a draft may serve as evaluation criteria before approval (entry, open question 3).
+4. The line with AI agent standards proposal (entry, open question 4).

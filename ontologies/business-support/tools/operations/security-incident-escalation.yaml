@@ -1,0 +1,194 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/security-incident-escalation, for one journey only:
+# declaring and coordinating an emergency (mgmt:journey/cross-team-emergency, stage 1).
+#
+# Kept visible: AI may flag an incident, but only the Security incident responder refers it.
+# Nothing here declares, leads or closes an emergency, decides a notification duty or approves
+# an outside message. The Management Team's declaration comes back as an input fact.
+
+id: "bss:tools/operations/security-incident-escalation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/security-incident-escalation"
+contract: "bss:catalog/contract/security-incident-escalation"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a security incident record."
+
+operations:
+  - id: "bss:operation/security-incident-escalation/check-escalation-criteria"
+    purpose: "Flag a recorded security incident that may cross teams or may not wait for consensus, for the Security incident responder to judge."
+    kind: query
+    when_to_use: >-
+      Use it to bring to the Security incident responder an incident that may need to be referred to
+      the Management Team. An agent may run it without a person present.
+    when_not_to_use: >-
+      It refers nothing and declares nothing. No escalation criteria are set, so a flag is a prompt
+      for a person's judgement, never a finding.
+    inputs:
+      - fact: "The incident record"
+        from: "bss:subdomain/security-operations-incident-response"
+        personal_data: true
+        required: always
+      - fact: "A product incident with a security cause"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: conditional
+        note: "When the incident is a product's. Whether it holds personal data is open (contract Inputs)."
+    outputs:
+      - fact: "The incident record"
+        to: "bss:role/security-incident-responder"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "bss.undecided.security-incident-escalation-criteria"
+      - "bss.not-found.no-security-incident-recorded"
+    permission: "bss:permission/security-incident-escalation/check-escalation-criteria"
+    callers:
+      roles:
+        - "bss:role/security-incident-responder"
+      ai_agent: unattended
+      on_behalf_of: not_applicable
+    open: true
+    open_note: "The escalation criteria are not set (contract open question 1)."
+
+  - id: "bss:operation/security-incident-escalation/record-emergency-referral"
+    purpose: "Refer a security incident that crosses teams or cannot wait for consensus to the Management Team's Enterprise risk, with what is known."
+    kind: command
+    when_to_use: >-
+      Use it when the Security incident responder has judged that an incident crosses teams or cannot
+      wait for consensus. An agent may help assemble what is known, in a session the responder drives.
+    when_not_to_use: >-
+      It never declares or leads an emergency and never runs on an AI flag alone. It decides no
+      notification duty: that sits in Breach notification.
+    inputs:
+      - fact: "The incident record"
+        from: "bss:subdomain/security-operations-incident-response"
+        personal_data: true
+        required: always
+      - fact: "The decision to refer"
+        from: "bss:role/security-incident-responder"
+        personal_data: false
+        required: always
+      - fact: "The notification assessment"
+        from: "bss:role/privacy-officer"
+        personal_data: false
+        required: conditional
+        note: "When available; whether the referral waits for it is open (contract open question 1). Personal data in it is open."
+    outputs:
+      - fact: "The emergency referral"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: true
+      - fact: "The record of the referral and of what came back"
+        to: "bss:subdomain/security-operations-incident-response"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 6]
+    errors:
+      - "bss.not-permitted.emergency-referral-only-by-a-person"
+      - "bss.not-found.no-security-incident-recorded"
+      - "bss.declined.own-cross-team-emergency-not-led-by-team"
+      - "bss.undecided.security-incident-escalation-criteria"
+    permission: "bss:permission/security-incident-escalation/record-emergency-referral"
+    callers:
+      roles:
+        - "bss:role/security-incident-responder"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the referral holds about people is open (contract open question 4); the criteria are not set (open question 1)."
+
+  - id: "bss:operation/security-incident-escalation/record-emergency-coordination"
+    purpose: "Record what came back from Enterprise risk on a referral: the declaration or the decision not to declare, and binding decisions that bind Business Support."
+    kind: command
+    when_to_use: >-
+      Use it when the Management Team's decision on a referral, or a binding decision during a
+      declared emergency, reaches Security operations & incident response. Not declared: the incident
+      goes on below that level. Declared: the security response goes on under the coordination.
+    when_not_to_use: >-
+      It makes no binding decision, closes no emergency and approves no outside message; those sit in
+      the Management Team. It hands no part of the response over by assumption.
+    inputs:
+      - fact: "The declaration, or the decision not to declare"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+      - fact: "Binding decisions that bind Business Support"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: conditional
+        note: "During a declared emergency. Whether they hold personal data is open (contract Inputs)."
+    outputs:
+      - fact: "The record of the referral and of what came back"
+        to: "bss:subdomain/security-operations-incident-response"
+        personal_data: true
+    preconditions: [3, 4]
+    guarantees: [3, 4, 5]
+    errors:
+      - "bss.not-found.no-emergency-referral-recorded"
+      - "bss.not-ready.no-emergency-declaration-received"
+      - "bss.undecided.security-response-under-declared-emergency"
+      - "bss.not-permitted.outside-message-not-approved-in-security-operations"
+    permission: "bss:permission/security-incident-escalation/record-emergency-coordination"
+    callers:
+      roles:
+        - "bss:role/security-incident-responder"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who runs which part of the response under a declared emergency, and which binding decisions reach Business Support, are open (contract open questions 2 and 5); closure is undefined on the Management Team's side."
+
+  - id: "bss:operation/security-incident-escalation/read-emergency-referral"
+    purpose: "Read a referral and what came back on it."
+    kind: query
+    when_to_use: >-
+      Use it when the Security incident responder, the Privacy officer or the Management Team's
+      Continuity and emergency coordinator needs the state of a referral.
+    when_not_to_use: >-
+      It changes nothing and is not the Management Team's record of the declared emergency, which is
+      held in Enterprise risk.
+    inputs:
+      - fact: "The emergency referral"
+        from: "bss:subdomain/security-operations-incident-response"
+        personal_data: true
+        required: always
+        note: "Names the referral asked about."
+    outputs:
+      - fact: "The record of the referral and of what came back"
+        to: "bss:role/security-incident-responder"
+        personal_data: true
+    preconditions: [5]
+    guarantees: [1, 3]
+    errors:
+      - "bss.not-found.no-emergency-referral-recorded"
+    permission: "bss:permission/security-incident-escalation/read-emergency-referral"
+    callers:
+      roles:
+        - "bss:role/security-incident-responder"
+        - "bss:role/privacy-officer"
+        - "mgmt:role/continuity-and-emergency-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who may read which part of the referral is open (contract open question 4)."
+
+events:
+  - id: "bss:event/security-incident-escalation/emergency-referral"
+    direction: emits
+    fact: "That a security incident crosses teams or cannot wait for consensus, and what is known of it"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination"
+    counterpart: "mgmt:subdomain/enterprise-risk"
+    operation: "bss:operation/security-incident-escalation/record-emergency-referral"
+
+open_questions:
+  - "No escalation criteria are set, so the check can only prompt a person's judgement (contract open question 1)."
+  - "Who runs which part of the security response once an emergency is declared is not recorded (contract open question 2); no operation hands any part over."
+  - "Whether a product security incident that grows is referred by the Product Team, by Business Support or both is not recorded (contract open question 3)."
+  - "Personal data is marked true for the incident record, the referral and its record because they may name people affected; the cross-domain contract leaves it Open."

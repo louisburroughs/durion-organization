@@ -1,0 +1,250 @@
+# Tool design for the capability "Reverse engineer existing product". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/reverse-engineer-existing-product, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: pt:journey/existing-product-ontology-build, stages 5, 7, 8, 12 and 13, and the capability
+# contract only. Two approval points, as the mode requires: the Ontology methodologist approves a
+# method revision; the Product Team's Domain modeler accepts or declines each set of drafts. The
+# second is the team's own review of its own drafts, not a Technical Team gate. No operation approves
+# meaning, changes the product's ontology or code, or marks an artifact's currency.
+
+id: "tech:tools/operations/reverse-engineer-existing-product"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/reverse-engineer-existing-product"
+contract: "tech:catalog/contract/reverse-engineer-existing-product"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product ontology repository Durion builds."
+
+operations:
+  - id: "tech:operation/reverse-engineer-existing-product/propose-method-revision"
+    purpose: "Draft a revision of the reverse engineering method and tooling, and put it forward for approval."
+    kind: command
+    when_to_use: >-
+      Use it when a method gap is named, for example from what a team found running the tooling. An
+      AI agent may draft the revision; it is used only once the Ontology methodologist approves it.
+    when_not_to_use: >-
+      It changes no team's drafts or ontology. Do not draft handling of personal data in artifacts on
+      an assumption: it is open.
+    inputs:
+      - fact: "A drafted method revision"
+        from: "tech:role/ontology-methodologist"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A drafted method revision"
+        to: "tech:role/ontology-methodologist"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1]
+    errors:
+      - "tech.undecided.artifact-personal-data-handling-not-defined"
+      - "tech.declined.outside-reverse-engineer-existing-product"
+    permission: "tech:permission/reverse-engineer-existing-product/propose-method-revision"
+    callers:
+      roles:
+        - "tech:role/ontology-methodologist"
+        - "tech:role/specification-practice-coach"
+        - "tech:role/practitioner-research-methodologist"
+        - "tech:role/ontology-quality-toolsmith"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/ontology-methodologist"
+      moment: before_effect
+      what_is_approved: "That the drafted revision becomes the method and tooling teams run."
+    open: true
+    open_note: "Contract open question 2: personal data in the artifacts."
+
+  - id: "tech:operation/reverse-engineer-existing-product/approve-method-revision"
+    purpose: "Approve or decline a drafted revision of the method and tooling."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Ontology methodologist role has checked the revision, with the
+      contributing roles where it touches their part.
+    when_not_to_use: >-
+      Never called by an AI agent. Approving makes the version available; it requires no team to use it.
+    inputs:
+      - fact: "A drafted method revision"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+      - fact: "The Ontology methodologist's approval or decline"
+        from: "tech:role/ontology-methodologist"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved method and tooling"
+        to: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "tech.not-found.reverse-engineering-revision-not-found"
+      - "tech.declined.reverse-engineering-revision-not-accepted"
+    permission: "tech:permission/reverse-engineer-existing-product/approve-method-revision"
+    callers:
+      roles:
+        - "tech:role/ontology-methodologist"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/ontology-methodologist"
+      moment: before_effect
+      what_is_approved: "That the revision is approved, or that it does not stand."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/reverse-engineer-existing-product/read-method"
+    purpose: "Read the approved version of the reverse engineering method and tooling."
+    kind: query
+    when_to_use: >-
+      Use it before running the tooling on a product, or when coaching a team in it.
+    when_not_to_use: >-
+      It never returns a drafted revision as the method. It reads no product's artifacts.
+    inputs:
+      - fact: "The approved method and tooling"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved method and tooling"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "tech.not-ready.reverse-engineering-method-not-approved"
+    permission: "tech:permission/reverse-engineer-existing-product/read-method"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+        - "pt:role/product-engineer"
+        - "pt:role/practitioner-researcher"
+        - "tech:role/ontology-methodologist"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/reverse-engineer-existing-product/propose-ontology-drafts"
+    purpose: "Run the approved tooling on a product's named artifacts for a stage and put the resulting ontology drafts to the team for review."
+    kind: command
+    when_to_use: >-
+      Use it at stages 5, 7, 8, 12 and 13 of building the ontology of an existing product, when the
+      team names the artifacts and the stage. An AI agent produces the drafts, each naming the
+      artifact it came from; none enters the team's working drafts until the Domain modeler accepts it.
+    when_not_to_use: >-
+      It approves no meaning, puts nothing in the catalog as accepted, marks no artifact's currency
+      and changes nothing in the product's ontology or code. Do not run it on artifacts that may hold
+      personal data while their handling is open, and not for the Technical Team on a team's behalf.
+    inputs:
+      - fact: "The existing product artifacts"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: "They may hold personal data; handling is open (contract open question 2)."
+      - fact: "The stage being drafted"
+        from: "pt:role/domain-modeler"
+        personal_data: false
+        required: always
+      - fact: "The approved method and tooling"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Ontology drafts"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+      - fact: "Links to architecture decisions"
+        to: "pt:role/product-engineer"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [2, 3, 4, 5]
+    errors:
+      - "tech.not-ready.reverse-engineering-method-not-approved"
+      - "tech.not-found.product-artifacts-not-found"
+      - "tech.provider-unavailable.product-artifacts-not-readable"
+      - "tech.undecided.artifact-personal-data-handling-not-defined"
+      - "tech.undecided.reverse-engineering-run-by-technical-team-not-agreed"
+      - "tech.declined.outside-reverse-engineer-existing-product"
+    permission: "tech:permission/reverse-engineer-existing-product/propose-ontology-drafts"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+        - "pt:role/product-engineer"
+        - "pt:role/practitioner-researcher"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/domain-modeler"
+      moment: before_effect
+      what_is_approved: "Which drafts enter the team's own working drafts; not their meaning."
+    open: true
+    open_note: "Contract open questions 1 and 2: who reads the artifacts, and personal data in them."
+
+  - id: "tech:operation/reverse-engineer-existing-product/approve-ontology-drafts"
+    purpose: "Accept or decline ontology drafts into the team's own working drafts."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Domain modeler role has reviewed the drafts the tooling
+      produced for a stage.
+    when_not_to_use: >-
+      Never called by an AI agent. Accepting a draft is not approving its meaning: that needs the
+      team's agreement and its steward's approval in the team's own capabilities.
+    inputs:
+      - fact: "Ontology drafts"
+        from: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        required: always
+      - fact: "The team's review"
+        from: "pt:role/domain-modeler"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Ontology drafts"
+        to: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 5]
+    errors:
+      - "tech.not-found.ontology-drafts-not-found"
+      - "tech.declined.ontology-drafts-not-accepted"
+      - "tech.declined.outside-reverse-engineer-existing-product"
+    permission: "tech:permission/reverse-engineer-existing-product/approve-ontology-drafts"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/domain-modeler"
+      moment: before_effect
+      what_is_approved: "Which drafts enter the team's working drafts, still as status draft."
+    open: true
+    open_note: "Contract open question 3: drafts for Knowledge acquisition & practitioner research and Catalog stewardship land in subdomains the context-map row does not reach."
+
+events:
+  - id: "tech:event/reverse-engineer-existing-product/method-version-approved"
+    direction: emits
+    fact: "The approved method and tooling"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching"
+    counterpart: "pt:subdomain/domain-modeling-context-mapping"
+    operation: "tech:operation/reverse-engineer-existing-product/approve-method-revision"
+
+open_questions:
+  - "Whether the Technical Team may itself read a product's artifacts at the team's request is not agreed; no operation lets it (contract open question 1)."
+  - "No review of the personal-data flags by Data Management & Security has been done; the artifacts may hold personal data."
+  - "The approver of drafts is a Product Team role; this is the team's own review of its drafts, not a Technical Team gate."

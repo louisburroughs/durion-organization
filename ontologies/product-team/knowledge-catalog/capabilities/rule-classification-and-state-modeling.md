@@ -1,0 +1,112 @@
+---
+id: pt:catalog/capability/rule-classification-and-state-modeling
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/rule-classification-and-state-modeling]
+sources:
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - guidelines/product-ontology/README.md
+  - guidelines/product-ontology/03-knowledge-authority.md
+  - guidelines/product-ontology/08-how-to-build.md
+  - mgmt:rag/organizational-operating-model
+  - pt:catalog/policy/rules-classified-by-kind
+  - pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog
+  - pt:catalog/policy/catalog-updated-before-behavior-changes
+---
+
+# Rule classification and state modeling
+
+Classifying each rule found by its kind, separating business meaning from technical choice, and drafting the product's policies, invariants and state models for approval.
+
+This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
+
+## Where it sits
+
+Subdomain **Catalog stewardship & change control**, in the Product Team's **Product Ontology** domain (`pt:subdomain/catalog-stewardship-change-control`). The subdomain says where the responsibility sits; it does not act.
+
+The graph relates the capability to four other subdomains:
+
+- **Specification & contract methods** (Technical Team): "Source of the ADR and DDR practice". The nearest context-map row is "Catalog stewardship & change control | specification & contract templates | Into the Product Team"; whether it carries the decision-record practice is not recorded (Open questions, 5).
+- **Domain agent methods** (Technical Team): "Source of the method for agents' candidate rules for stewards". The context map carries "domain agent methods" to Knowledge acquisition & practitioner research, not to this subdomain (Open questions, 5).
+- **Knowledge acquisition & practitioner research** (Product Team, same domain): "Source citations for external constraints and invariants". Inside one domain the subdomains may share a model; the context-map row between them is "evidence".
+- **Product engineering** (Product Team, Product Development domain): "Destination of technical choices as architecture decisions". No context-map row carries anything from Catalog stewardship & change control to Product engineering (Open questions, 4).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Catalog steward (`pt:role/catalog-steward`).
+- **Contributing:** Domain modeler (`pt:role/domain-modeler`; "Lifecycles and states in the domain model"); Practitioner researcher (`pt:role/practitioner-researcher`; "Evidence behind external constraints and invariants"); Product engineer (`pt:role/product-engineer`; "Separation of technical choices from business rules").
+
+## How it is done
+
+Candidate, from the graph: mode **AI-led, human-approved**; provider **in-house**. Reason given there: "AI can classify rules and draft policies, invariants and state models; separating business meaning from technical choice needs a person's review of each draft."
+
+## Starts when
+
+- Rules have been found in the product's existing knowledge, during the build of an existing product's ontology (`pt:journey/existing-product-ontology-build`, stage 13, "Classification of rules, decision records and state models", after the inventory of existing artifacts and the capabilities and specifications of stage 12), or in a new product's (`pt:journey/initial-ontology-establishment`, stage 12).
+- Guide 8, step 16 (how-to guidance): "For every rule you found". Rules may come from the existing documents and code (`tech:capability/reverse-engineer-existing-product`, same stage), from the specifications ("rules a scenario depends on go to step 16"), or from domain agents' candidate rules (`tech:capability/rule-proposal-for-stewards`, same stage).
+
+## Ends when
+
+Each rule found is classified by its kind, technical choices are set apart from business meaning, and the drafts of the product's policies, invariants and state models have been accepted by the Catalog steward as fit to go forward for approval (graph description: "draft ... for approval"). In the build journey the drafts then go to the team's agreement of the model (stage 15) and the approval of first meaning (stage 16, Meaning approval). Rules that need evidence go to the gathering of evidence (stage 14).
+
+## Exceptions
+
+Settled by the sources:
+
+- **An external constraint or invariant has no cited source.** It is not drafted as one; it is listed as needing evidence ([rules classified by kind](../policies/rules-classified-by-kind.md), point 2; guide 3, Established; the journey's stage 14, "Gathering of evidence for unsupported rules").
+- **An external constraint names no jurisdiction.** It is not drafted until the jurisdiction it applies in is recorded (the same policy, point 2).
+- **A rule is plausible but rests only on AI drafting.** It stays a proposal; it is not treated as an established industry fact (the same policy, point 3; guidelines rule 6, Established).
+- **A rule found states how the software is built** (transport, error envelopes, logging, rendering: guide 8, step 16). It is not drafted as a catalog rule; it is set apart as a technical choice for an architecture decision, linked to the business decision it implements (the same policy, point 4; guidelines rule 10, Established).
+- **The Catalog steward does not accept a draft.** It does not go forward (graph mode reason: "a person's review of each draft").
+- **The capability is asked to approve meaning.** It approves none: it drafts "for approval" (graph description); approval is Meaning approval, and nothing drafted here is a rule of the product until then ([evidence becomes knowledge only through the catalog](../policies/evidence-becomes-knowledge-only-through-the-catalog.md)).
+
+Not settled; each is an open question:
+
+- Whether the decision behind each business rule is recorded in Model decision record (1).
+- Who approves the drafts (2).
+- What follows when the product's documents and its code state a rule differently (3).
+- Where the technical choices go, and how (4).
+- Where a rule depends on the US state or the country a customer, an employee or the data is in: guide 7 proposes leaving the location as an open question or making the rule a configurable policy (*Proposed*); not decided here (6).
+
+## Rules it depends on
+
+- [Every rule of the product is classified by its kind, and technical choices are kept apart from business meaning](../policies/rules-classified-by-kind.md) (Product Team, draft, application policy): written with this entry, from the operating model and guide 3.
+- [Evidence becomes approved knowledge only through the catalog](../policies/evidence-becomes-knowledge-only-through-the-catalog.md) (Product Team, draft): drafts and evidence are not rules until approved.
+- [The catalog is updated before the product's behaviour changes](../policies/catalog-updated-before-behavior-changes.md) (Product Team, draft): point 3, "Meaning, not every fix", is the line between a business rule and an implementation matter.
+
+It also rests on guide 8, step 16 (how-to guidance): a state model gives "states, allowed transitions, guards, and who or what triggers each transition", and describes "meaning, not the enum that implements it".
+
+## Used by
+
+| Journey | Stage |
+| --- | --- |
+| `pt:journey/existing-product-ontology-build`, Building the ontology of an existing product | 13, Classification of rules, decision records and state models |
+| `pt:journey/initial-ontology-establishment`, Establishing a new product's ontology | 12, Classification of rules, decision records and state models |
+
+Only the first journey has been taken through phases 5 to 8 for this capability.
+
+## Specification
+
+[`../specifications/rule-classification-and-state-modeling.feature`](../specifications/rule-classification-and-state-modeling.feature)
+
+## Contract
+
+[`../contracts/rule-classification-and-state-modeling.md`](../contracts/rule-classification-and-state-modeling.md) (draft)
+
+## Open questions
+
+1. **Decisions behind rules.** Whether Model decision record (`pt:capability/model-decision-record`) also holds the decision behind each business rule, or only modeling and context-boundary choices, is not stated (gap on stage 13 of both journeys). Guide 3 favours Domain Decision Records for material behavioural choices (*Proposed*, not mandated).
+2. **Who approves.** Whether the Catalog steward approves meaning alone or the team decides by consensus is not decided (gap on stage 4 of `pt:journey/meaning-approval`), nor what agreement the model needs first (gap on stage 15 of the build journey).
+3. **Disagreeing sources.** What follows when the existing documents, the code and the stories state the same rule differently is not recorded. Guide 8, step 16 proposes that conflicts are reported and put to the steward only when they change a journey, an owner or an outcome (*Proposed*).
+4. **Technical choices.** Where the product's architecture decisions are recorded is not defined (Product Team glossary, "Architecture decision"), and no context-map row carries technical choices from Catalog stewardship & change control to Product engineering.
+5. **Methods from the Technical Team.** Whether the row "specification & contract templates" carries the ADR and DDR practice, and how the method for agents' candidate rules reaches this subdomain (its row goes to Knowledge acquisition & practitioner research), are not recorded.
+6. **Location-dependent rules.** How a rule that depends on the US state or the country involved is drafted (open question or configurable policy) is only proposed (guide 7).
+7. **State models in the graph.** The node and edge types for a product graph's states are not agreed (gap on stage 17 of the build journey); this entry drafts state models in the catalog only.
+8. **The roles are candidates.** Who holds "Catalog steward" is a role question, parked in the Management domain map's open questions.
+9. **Law.** No legal point is stated. The capability records that an external constraint cites a source and names its jurisdiction; it does not say what any US federal, US state (states not listed) or Canadian law requires.

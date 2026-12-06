@@ -1,0 +1,202 @@
+# Tool design for the capability "Ontology rule correction method". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/ontology-rule-correction-method, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: pt:journey/catalog-error-correction, stage 2, and the capability contract only.
+# Kept visible: no operation confirms, approves, corrects, traces or notifies anything in a
+# team's ontology, and none requires a team to follow the method. A drafted revision stands
+# only once the Ontology methodologist approves it.
+
+id: "tech:tools/operations/ontology-rule-correction-method"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/ontology-rule-correction-method"
+contract: "tech:catalog/contract/ontology-rule-correction-method"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+
+operations:
+  - id: "tech:operation/ontology-rule-correction-method/propose-method-revision"
+    purpose: "Draft a revision of the method for correcting an accepted entry found wrong and tracing what was built on it, and put it forward for approval."
+    kind: command
+    when_to_use: >-
+      Use it when a gap in the correction method or a case for revision is named, for example after
+      practice assessment. An AI agent may draft the revision; it stands only once the Ontology
+      methodologist has approved it.
+    when_not_to_use: >-
+      It changes no team's ontology and offers nothing to teams. Do not draw on a team's case the team
+      has not chosen to share, and do not draft a step on the moment a version is in force or on
+      telling customers: both are open.
+    inputs:
+      - fact: "A method gap or a case for revision"
+        from: "tech:role/ontology-methodologist"
+        personal_data: false
+        required: always
+      - fact: "The rule correctness review method"
+        from: "tech:subdomain/ontology-quality-validation-tooling"
+        personal_data: false
+        required: always
+      - fact: "A case a team has chosen to share"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: open
+        note: "Only by the team's choice; no route is defined and whether evidence may come with it is open (contract open question 4)."
+    outputs:
+      - fact: "A drafted method revision"
+        to: "tech:role/ontology-methodologist"
+        personal_data: false
+    preconditions: [2, 3, 4]
+    guarantees: [1, 5]
+    errors:
+      - "tech.undecided.correction-case-sharing-not-defined"
+      - "pt.undecided.version-in-force-not-defined"
+      - "tech.undecided.wrong-answer-customer-notice-not-decided"
+      - "tech.undecided.product-graph-schema-not-agreed"
+      - "tech.declined.outside-ontology-rule-correction-method"
+    permission: "tech:permission/ontology-rule-correction-method/propose-method-revision"
+    callers:
+      roles:
+        - "tech:role/ontology-methodologist"
+        - "tech:role/ontology-quality-toolsmith"
+        - "tech:role/agent-methods-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/ontology-methodologist"
+      moment: before_effect
+      what_is_approved: "That the drafted revision becomes the correction method."
+    open: true
+    open_note: "Contract open questions 2, 3 and 4: the moment a version is in force, telling customers, and shared cases."
+
+  - id: "tech:operation/ontology-rule-correction-method/approve-method-revision"
+    purpose: "Approve a drafted revision so that it becomes the correction method version offered to Product Teams."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Ontology methodologist role has checked the drafted revision
+      and finds it sound.
+    when_not_to_use: >-
+      Never called by an AI agent. Approving offers the method; it requires no team to follow it,
+      corrects nothing in any catalog and makes no rule for every team: that goes through the guidelines.
+    inputs:
+      - fact: "A drafted method revision"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+      - fact: "The Ontology methodologist's approval or decline"
+        from: "tech:role/ontology-methodologist"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved correction method"
+        to: "pt:role/catalog-steward"
+        personal_data: false
+      - fact: "The correction method for agents"
+        to: "tech:subdomain/domain-agent-methods"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3, 4]
+    errors:
+      - "tech.not-found.rule-correction-method-revision-not-found"
+      - "tech.declined.outside-ontology-rule-correction-method"
+      - "tech.undecided.ontology-method-change-notice-not-defined"
+    permission: "tech:permission/ontology-rule-correction-method/approve-method-revision"
+    callers:
+      roles:
+        - "tech:role/ontology-methodologist"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/ontology-methodologist"
+      moment: before_effect
+      what_is_approved: "That the revision becomes the approved correction method version."
+    open: true
+    open_note: "Contract open questions 1, 5 and 6: receiving subdomain, agents' pick-up, and notice of a new version."
+
+  - id: "tech:operation/ontology-rule-correction-method/decline-method-revision"
+    purpose: "Decline a drafted revision, so that the last approved version stays the correction method."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Ontology methodologist role finds a drafted revision unsound.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no approved version.
+    inputs:
+      - fact: "A drafted method revision"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+      - fact: "The Ontology methodologist's approval or decline"
+        from: "tech:role/ontology-methodologist"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That a revision is declined"
+        to: "tech:role/ontology-methodologist"
+        personal_data: false
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "tech.not-found.rule-correction-method-revision-not-found"
+      - "tech.declined.rule-correction-method-revision-not-accepted"
+    permission: "tech:permission/ontology-rule-correction-method/decline-method-revision"
+    callers:
+      roles:
+        - "tech:role/ontology-methodologist"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/ontology-methodologist"
+      moment: before_effect
+      what_is_approved: "That the revision does not stand."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/ontology-rule-correction-method/read-method"
+    purpose: "Read the approved version of the correction method and what it changed."
+    kind: query
+    when_to_use: >-
+      Use it when a Product Team takes up the method to correct an entry found wrong, as at stage 2 of
+      correcting a wrong catalog entry, or when domain agent methods need how a corrected rule is picked up.
+    when_not_to_use: >-
+      It never returns a drafted revision as the method, and it confirms, corrects or traces nothing in
+      any ontology: the team does that in its own catalog stewardship.
+    inputs:
+      - fact: "The approved correction method"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved correction method"
+        to: "pt:role/catalog-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 4]
+    errors:
+      - "tech.not-ready.rule-correction-method-not-approved"
+    permission: "tech:permission/ontology-rule-correction-method/read-method"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+        - "pt:role/practitioner-researcher"
+        - "pt:role/domain-modeler"
+        - "tech:role/ontology-methodologist"
+        - "tech:role/ontology-quality-toolsmith"
+        - "tech:role/agent-methods-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No context-map row carries the method to Catalog stewardship & change control, and the 'ontology methods, coaching' contract does not expose it; no event is emitted (contract open question 1)."
+  - "No operation tells a team of a new approved version: no capability covers notice (contract open question 6)."
+  - "No operation takes in a team's shared case: no route is defined (contract open question 4)."

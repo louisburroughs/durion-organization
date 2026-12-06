@@ -1,0 +1,178 @@
+# Tool design for the capability "Team process improvement" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/team-process-improvement, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here adopts a change on one member's say, an AI agent's output, a vote
+# or another team's walk, changes another team's processes or the work plan, or reads a measure that
+# names a member.
+
+id: "mgmt:tools/operations/team-process-improvement"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/team-process-improvement"
+contract: "mgmt:catalog/contract/team-process-improvement"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team work planning application."
+
+operations:
+  - id: "mgmt:operation/team-process-improvement/read-process-measures"
+    purpose: "Read the measurements that show how the Management Team's own processes perform."
+    kind: query
+    when_to_use: >-
+      Use it to see how the team's own processes perform before proposing a change to one of them.
+    when_not_to_use: >-
+      It changes nothing. It shows no measure that names a member, and no measures are defined yet.
+    inputs:
+      - fact: "How the Management Team's own processes perform"
+        from: "mgmt:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: "What is measured is open (contract open question 1); whether a measure may concern a member is open (open question 2)."
+    outputs:
+      - fact: "Measurements of how the team works"
+        to: "mgmt:role/management-work-coordinator"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [1]
+    errors:
+      - "mgmt.undecided.own-process-measures-not-defined"
+      - "mgmt.undecided.process-measure-names-member"
+    permission: "mgmt:permission/team-process-improvement/read-process-measures"
+    callers:
+      roles:
+        - "mgmt:role/management-work-coordinator"
+        - "mgmt:role/management-consensus-facilitator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "No measures for the team's processes are defined, and whether a measure may show a member's work is open (contract open questions 1 and 2)."
+
+  - id: "mgmt:operation/team-process-improvement/propose-process-change"
+    purpose: "Draft a change to one of the Management Team's own processes and put it to the team's consensus decision."
+    kind: command
+    when_to_use: >-
+      Use it when a measurement, a problem in how the team works or an improvement another team showed at a
+      kaizen and gemba walk points to a process worth changing. A person drives it; AI may help draft.
+    when_not_to_use: >-
+      It puts nothing into effect: the way of working stays as it is until the team adopts the change. Never
+      use it for another team's processes.
+    inputs:
+      - fact: "How the Management Team's own processes perform"
+        from: "mgmt:subdomain/project-management"
+        personal_data: false
+        required: conditional
+        note: "When the change starts from measurement; measures are open (contract open question 1)."
+      - fact: "What prompted a look at how the team works"
+        from: "mgmt:role/management-work-coordinator"
+        personal_data: false
+        required: conditional
+        note: "When the change starts from a problem the members see."
+      - fact: "A process improvement another team showed at a kaizen and gemba walk"
+        from: "mgmt:subdomain/project-management"
+        personal_data: false
+        required: conditional
+        note: "When the change starts from a walk (Cross-team improvement sharing)."
+    outputs:
+      - fact: "A proposed process change"
+        to: "mgmt:role/management-consensus-facilitator"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [1, 3, 5]
+    errors:
+      - "mgmt.not-ready.nothing-to-improve-from"
+      - "mgmt.declined.outside-team-process-improvement"
+    permission: "mgmt:permission/team-process-improvement/propose-process-change"
+    callers:
+      roles:
+        - "mgmt:role/management-work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/team-process-improvement/record-process-change"
+    purpose: "Record a process change the Management Team adopted by consensus and pass the work it needs to team work planning."
+    kind: command
+    when_to_use: >-
+      Use it once the team's consensus decision has adopted the change, and again when the change is in use.
+    when_not_to_use: >-
+      Never use it on one member's say, an AI agent's output, a vote, another team's walk or an outcome the CEO
+      or the CTO decided alone. It changes no work plan and allocates no responsibility.
+    inputs:
+      - fact: "The team's decision on the proposed change"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The adopted process change"
+        to: "mgmt:role/management-work-coordinator"
+        personal_data: false
+      - fact: "The team's process changes"
+        to: "mgmt:subdomain/project-management"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [1, 2, 4, 5]
+    errors:
+      - "mgmt.not-ready.process-change-not-adopted"
+      - "mgmt.declined.consensus-not-reached"
+      - "mgmt.declined.process-change-not-adopted-by-team"
+      - "mgmt.declined.vote-or-tie-breaker"
+      - "mgmt.declined.outside-team-process-improvement"
+      - "mgmt.undecided.executive-outcome-carrying-out"
+    permission: "mgmt:permission/team-process-improvement/record-process-change"
+    callers:
+      roles:
+        - "mgmt:role/management-work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether an outcome the CEO or the CTO decides on a deadlocked process change is recorded as adopted is open (contract open question 3)."
+
+  - id: "mgmt:operation/team-process-improvement/list-process-changes"
+    purpose: "List the process changes the Management Team adopted and whether each is in use."
+    kind: query
+    when_to_use: >-
+      Use it to collect the team's improvements to show at a kaizen and gemba walk, or to see what the team
+      has changed in how it works.
+    when_not_to_use: >-
+      It changes nothing and runs no walk; the walk is organized in Business Support's Team & individual
+      coaching.
+    inputs:
+      - fact: "The team's process changes"
+        from: "mgmt:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The team's process changes"
+        to: "mgmt:role/management-work-coordinator"
+        personal_data: false
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "mgmt.not-found.process-change-not-found"
+    permission: "mgmt:permission/team-process-improvement/list-process-changes"
+    callers:
+      roles:
+        - "mgmt:role/management-work-coordinator"
+        - "mgmt:role/management-consensus-facilitator"
+        - "bss:role/improvement-walk-host"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Whether every adopted change is offered for a walk, or the team chooses what to show, is open (contract open question 4)."
+
+events: []
+
+open_questions:
+  - "No event is written: the context-map row with Business Support's Team & individual coaching is carried by Cross-team improvement sharing, and no cross-domain contract for it exists."
+  - "No approval block: the mode is ai-assisted and adoption is the team's consensus, made in Consensus decision-making, not an approval in this capability."
+  - "No measures are defined for the Management Team's processes (contract open question 1)."

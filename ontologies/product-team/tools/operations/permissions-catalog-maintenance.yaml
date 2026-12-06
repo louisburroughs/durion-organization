@@ -1,0 +1,217 @@
+# Tool design for the capability "Permissions catalog maintenance" (Product Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/permissions-catalog-maintenance, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# The mode is AI-led and human-approved: AI derives permissions from the
+# approved contracts; permissions control access, so nothing changes in the
+# record until the Contract and tool curator approves it. The record grants
+# no access.
+
+id: "pt:tools/operations/permissions-catalog-maintenance"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/permissions-catalog-maintenance"
+contract: "pt:catalog/contract/permissions-catalog-maintenance"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product ontology repository Durion builds."
+
+operations:
+  - id: "pt:operation/permissions-catalog-maintenance/propose-permissions-change"
+    purpose: "Derive, from an approved contract, the permissions each of its operations requires, or a change to them, with a description a person can review."
+    kind: command
+    when_to_use: >-
+      Use it when a contract is approved or changed, or when an operation lacks its permissions entry.
+    when_not_to_use: >-
+      Never for a draft contract. A proposal changes nothing in the record until it is approved, and it
+      grants no access.
+    inputs:
+      - fact: "The approved contracts"
+        from: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+        required: always
+      - fact: "The operations the product exposes"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: conditional
+        note: "For an existing product; no row carries operations back (contract open question 2)."
+    outputs:
+      - fact: "A proposed permissions change"
+        to: "pt:role/contract-and-tool-curator"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "pt.not-ready.contract-not-approved"
+      - "pt.not-found.api-operation-not-found"
+      - "pt.undecided.access-capabilities-placement"
+    permission: "pt:permission/permissions-catalog-maintenance/propose-permissions-change"
+    callers:
+      roles:
+        - "pt:role/contract-and-tool-curator"
+        - "pt:role/product-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/contract-and-tool-curator"
+      moment: before_effect
+      what_is_approved: "That the derived permissions, and their descriptions, are what the operations require."
+    open: true
+    open_note: "Whether permissions are derived from the contracts or the implementation, and where access capabilities sit, are open (contract open questions 1 and 4)."
+
+  - id: "pt:operation/permissions-catalog-maintenance/approve-permissions-change"
+    purpose: "Approve a proposed permissions change, so that permissions.yaml records it."
+    kind: command
+    when_to_use: >-
+      Use it when the Contract and tool curator has reviewed a proposed change and accepts it.
+    when_not_to_use: >-
+      Never called by an AI agent. Approving the record grants nobody access.
+    inputs:
+      - fact: "A proposed permissions change"
+        from: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+        required: always
+      - fact: "The approval"
+        from: "pt:role/contract-and-tool-curator"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The permissions record"
+        to: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+      - fact: "The permissions record"
+        to: "pt:role/product-engineer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 4, 5]
+    errors:
+      - "pt.not-ready.contract-not-approved"
+      - "pt.not-ready.permissions-change-not-approved"
+      - "pt.undecided.permissions-record-route-to-product-engineering"
+    permission: "pt:permission/permissions-catalog-maintenance/approve-permissions-change"
+    callers:
+      roles:
+        - "pt:role/contract-and-tool-curator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/contract-and-tool-curator"
+      moment: before_effect
+      what_is_approved: "That the change stands in permissions.yaml."
+    open: true
+    open_note: "How the record reaches Product engineering is open (contract open question 2)."
+
+  - id: "pt:operation/permissions-catalog-maintenance/decline-permissions-change"
+    purpose: "Decline a proposed permissions change; the record is unchanged."
+    kind: command
+    when_to_use: >-
+      Use it when a proposed permission is wrong, too broad or poorly described.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not remove an entry already recorded.
+    inputs:
+      - fact: "A proposed permissions change"
+        from: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A proposed permissions change"
+        to: "pt:role/contract-and-tool-curator"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "pt.declined.permissions-change-not-accepted"
+    permission: "pt:permission/permissions-catalog-maintenance/decline-permissions-change"
+    callers:
+      roles:
+        - "pt:role/contract-and-tool-curator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/contract-and-tool-curator"
+      moment: before_effect
+      what_is_approved: "That the proposed change does not stand."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/permissions-catalog-maintenance/check-permission-entries"
+    purpose: "List the operations of approved contracts that have no entry in permissions.yaml, or whose entry is out of step with a changed contract."
+    kind: query
+    when_to_use: >-
+      Use it after contracts change, before the MCP tool catalog is generated, or when aligning an existing
+      product's permissions.
+    when_not_to_use: >-
+      It changes nothing and grants nothing; whether CI rejects a gap is not decided.
+    inputs:
+      - fact: "The approved contracts"
+        from: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+        required: always
+      - fact: "The permissions record"
+        from: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Operations lacking an entry"
+        to: "pt:role/contract-and-tool-curator"
+        personal_data: false
+    preconditions: []
+    guarantees: [3, 4]
+    errors:
+      - "pt.not-ready.operation-permission-entry-missing"
+      - "pt.not-found.api-operation-not-found"
+    permission: "pt:permission/permissions-catalog-maintenance/check-permission-entries"
+    callers:
+      roles:
+        - "pt:role/contract-and-tool-curator"
+        - "pt:role/product-engineer"
+        - "pt:role/delivery-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/permissions-catalog-maintenance/read-permissions"
+    purpose: "Read the permissions an operation requires, with their descriptions."
+    kind: query
+    when_to_use: >-
+      Use it to enforce authorization in code, to generate the MCP tool catalog, or to review access as work.
+    when_not_to_use: >-
+      Reading the record is not a grant of access, and a filtered tool list is not access control.
+    inputs:
+      - fact: "Which operation is asked about"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The permissions record"
+        to: "open"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 5]
+    errors:
+      - "pt.not-found.api-operation-not-found"
+      - "pt.not-permitted.permission-record-grants-no-access"
+    permission: "pt:permission/permissions-catalog-maintenance/read-permissions"
+    callers:
+      roles:
+        - "pt:role/contract-and-tool-curator"
+        - "pt:role/product-engineer"
+        - "pt:role/delivery-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No event: the only cross-domain contract on the row to Product engineering does not yet say whether permissions travel on it (contract open question 2); no row links this subdomain with Identity & access management (contract open question 3)."
+  - "Access capabilities and the lexicon are not placed in any capability (contract open question 1)."

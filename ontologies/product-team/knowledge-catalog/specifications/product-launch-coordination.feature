@@ -1,0 +1,47 @@
+# id: pt:catalog/specification/product-launch-coordination
+# status: draft
+# steward: TBD
+# capability: pt:capability/product-launch-coordination
+# sources: ontologies/product-team/knowledge-graph/graph.yaml (the capability, its description, mode and mode reason, its relations and role edges);
+#          ontologies/product-team/domain-models/journey-map.md ("Launching a product or major release to market", trigger, outcome, stages 1 and 4;
+#          "Preparing customers and support for a release", stage 4);
+#          pt:catalog/invariant/consensus-not-voting; pt:catalog/contract/roadmap-item-handoff;
+#          pt:catalog/contract/release-deployment; pt:catalog/contract/release-planning-and-rollback
+# Not specified because undecided: who makes the go or no-go judgement; what counts as ready for each area and what follows
+#          when an area is not ready; whether the market launch waits for deployment; whether launch messages pass the
+#          disclosure gate. See Open questions in capabilities/product-launch-coordination.md.
+Feature: Product launch coordination
+  Preparing and running the market launch of a product or major release,
+  checking that the team is ready for it and reviewing it afterwards.
+
+  Scenario: What is launched and when comes from the roadmap
+    Given the Roadmap steward has handed on a confirmed roadmap item scheduling a release for customers
+    When the Product marketer takes in the launch
+    Then the launch carries the content and timing the roadmap item states
+    And launch coordination changes neither the content nor the timing of the release
+
+  Scenario: A launch is ready only when sales, support and education have each confirmed readiness
+    Given a launch has been taken in
+    And the team's positioning is agreed, the marketing material is approved and the plans for the release are agreed
+    When the Account executive has confirmed sales readiness
+    And Customer Experience has confirmed that support and education are ready
+    Then the launch readiness is recorded as confirmed in every area
+
+  Scenario: An area that has not confirmed is not recorded as ready
+    Given a launch has been taken in
+    When one of sales, support or education has not confirmed its readiness
+    Then the launch readiness is not recorded as confirmed
+    And Marketing does not confirm that area's readiness on its behalf
+
+  Scenario: AI tracks readiness and drafts the review but decides nothing
+    Given AI has tracked the readiness checklists and drafted a launch review
+    When no person has made the launch decision or recorded the review
+    Then the launch has not been decided to go
+    And the drafted review is not the launch review
+
+  Scenario: The launch is reviewed afterwards
+    Given the launch has run
+    And Business analytics has passed post-launch results to Marketing
+    When the Product marketer records the launch review
+    Then the launch review is recorded in Marketing
+    And nothing in the review changes the agreed roadmap

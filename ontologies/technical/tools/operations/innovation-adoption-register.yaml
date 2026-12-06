@@ -1,0 +1,142 @@
+# Tool design for the capability "Innovation adoption reporting". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/innovation-adoption-register, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the mode is deterministic, so no approval block is written. What is passed names
+# teams, never a person. No operation writes into the register itself: the entry is made by the
+# Recommendation and adoption register. No vendor or product is named in this file.
+
+id: "tech:tools/operations/innovation-adoption-register"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/innovation-adoption-register"
+contract: "tech:catalog/contract/innovation-adoption-register"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Technical Team lab register Durion builds."
+
+operations:
+  - id: "tech:operation/innovation-adoption-register/hand-over-recommendation"
+    purpose: "Pass a packaged innovation the Technical Team recommends to the one register in Reusable frameworks & components."
+    kind: command
+    when_to_use: >-
+      Use it when the Technical Team has recommended a packaged innovation, so that the one
+      register can enter it.
+    when_not_to_use: >-
+      Never to make the entry in the register or keep a register here: the register's own
+      capability does that. Never for a shared semantic model, and never to make the item binding
+      on a team.
+    inputs:
+      - fact: "A recommended packaged innovation"
+        from: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+        required: always
+        note: "Open: what makes it recommended and which role decides; whether ontology quality and validation tooling counts (contract open questions 1 and 2)."
+    outputs:
+      - fact: "A recommendation report"
+        to: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 5, 6, 7]
+    errors:
+      - "tech.not-ready.recommendation-not-stated"
+      - "tech.declined.shared-semantic-models-are-registered-separately"
+      - "tech.declined.packaging-is-not-registering"
+      - "tech.declined.recommendation-is-not-a-requirement"
+      - "tech.provider-unavailable.adoption-register-unavailable"
+      - "tech.undecided.what-counts-as-a-recommendation"
+      - "tech.undecided.innovation-recommendation-decision-not-defined"
+    permission: "tech:permission/innovation-adoption-register/hand-over-recommendation"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether the validation tooling is a recommendation, what makes an item recommended, and which context-map row carries the report are open (contract open questions 1 to 3)."
+
+  - id: "tech:operation/innovation-adoption-register/hand-over-adoption"
+    purpose: "Pass a team's adoption of a recommended packaged innovation to the register, against that recommendation."
+    kind: command
+    when_to_use: >-
+      Use it when a team is known to have adopted a packaged innovation the register shows as
+      recommended, so that the team can be reached later.
+    when_not_to_use: >-
+      Never for an item the register does not show, for a shared semantic model, or for what a
+      product ships. It asks nothing of the team and approves nothing in its product.
+    inputs:
+      - fact: "An adoption"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Open: the graph names Product engineering's confirmation; in this journey the team's record sits in Shared asset dependency tracking. No context-map row carries either back. An input fact, never a request the team must have approved."
+      - fact: "The register's standing for an item"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "An adoption report"
+        to: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+    preconditions: [3, 4]
+    guarantees: [2, 3, 4, 5, 6, 7, 8]
+    errors:
+      - "tech.not-ready.adoption-report-incomplete"
+      - "tech.not-found.recommendation-not-in-register"
+      - "tech.declined.shared-semantic-models-are-registered-separately"
+      - "tech.declined.register-is-not-the-shipped-component-record"
+      - "tech.declined.recommendation-is-not-a-requirement"
+      - "tech.provider-unavailable.adoption-register-unavailable"
+      - "tech.undecided.adoption-confirmation-source"
+    permission: "tech:permission/innovation-adoption-register/hand-over-adoption"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What shows an adoption, and how it reaches Packaging & dissemination, are open (contract open question 4)."
+
+  - id: "tech:operation/innovation-adoption-register/check-report-status"
+    purpose: "Check whether a packaged innovation's recommendation, and which adoptions of it, have been passed to the register."
+    kind: query
+    when_to_use: >-
+      Use it to see what has already been passed for an item before passing it again.
+    when_not_to_use: >-
+      It is not the register: what the register shows is read there. It names teams, never a
+      person, and is not proof that every adoption has been reported.
+    inputs:
+      - fact: "A recommended packaged innovation"
+        from: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+        required: always
+        note: "Which item is asked about."
+    outputs:
+      - fact: "The report status of an item"
+        to: "tech:role/innovation-disseminator"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [7]
+    errors:
+      - "tech.not-ready.recommendation-not-stated"
+    permission: "tech:permission/innovation-adoption-register/check-report-status"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+        - "tech:role/component-maintainer"
+      ai_agent: with_person
+      on_behalf_of: required
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row or cross-domain contract carries a recommendation or adoption report from Packaging & dissemination to Reusable frameworks & components, or an adoption back from a Product Team (contract open questions 3 and 4)."
+  - "The mode is deterministic ('a rule-based data transfer'), yet no rule says what makes an item recommended or what shows an adoption, so both commands are called by a role until those are decided."
+  - "No operation passes a change or withdrawal of a recommendation (contract open question 5)."
+  - "No operation reports an adoption back to the originating Product Team, the meaning pt:journey/local-innovation-sharing stage 7 gives this capability; no context-map row carries it."

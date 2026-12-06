@@ -1,0 +1,104 @@
+---
+id: bss:catalog/capability/service-level-definition
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/service-level-definition]
+sources:
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - bss:catalog/policy/usage-is-not-a-basis-for-charging
+  - bss:catalog/policy/marketing-and-analytics-methods-and-training-only
+---
+
+# Service level definition
+
+Setting and publishing the service levels teams can expect for each Business Support service, and keeping them in step with the service agreements. This entry is limited to what the journey *Periodic review of the method library and training offer* uses of it: bringing the service levels of the reviewed marketing and analytics methods and training offer into step with that offer once the review and the capacity planning for the coming period are done.
+
+## Where it sits
+
+Subdomain **Service catalog & service levels**, in the Business Support Team's **Service Management** domain. (A subdomain says where the responsibility sits; it does not act.) The domain map gives the subdomain's responsibility as "The published list of services, how to request them, the service levels teams can expect, and the limits within which a team may buy a service from outside instead".
+
+The graph relates the capability to Shared services management in the Management Team ("agreement of the service agreements") and to Purchasing & outside services in the Product Team ("destination of the service levels"). The Management domain map places "The service agreements with the Business Support and Technical Teams for the services they provide" in Shared services management. Inside the Service Management domain the shared model is "Service, service level, request, usage" (context map, section 2).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Service catalog owner (`bss:role/service-catalog-owner`).
+- **Contributing:** Service demand analyst (`bss:role/service-demand-analyst`): "Service level performance and demand evidence for the review of service levels".
+- **In this journey, stage 4:** the journey map names the Service catalog owner only.
+
+## How it is done
+
+Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "Service levels are commitments agreed with providing domains and teams; a person judges and negotiates them, with AI analysing past performance."
+
+*Proposed (shape only):* a drafted service level for one service, prepared with AI analysis and awaiting the Service catalog owner's judgement, is a **service level proposal**; the level the Service catalog owner has set is the **set service level**; once published with the service catalog it is the **published service level**, the one baseline every team reads and Service level performance reporting measures against.
+
+## Starts when
+
+In `bss:journey/method-library-review`, stage 4, "Update of the offer in the service catalog": the methods, templates, standards and training have been reviewed (stage 2) and capacity for the coming period has been planned (stage 3), and the offer is to be reflected in the service catalog (journey outcome: "the offer reflected in the service catalog"). The journey's trigger is "The domain's scheduled review point is reached"; no review period is recorded. The journey map gives no separate trigger for this capability inside the stage.
+
+## Ends when
+
+The service levels of the marketing and analytics methods and training services are set by the Service catalog owner, in step with the service agreement in force, and published with the one service catalog for every team. Updating the catalog listing itself sits in Service catalog publication, in the same stage.
+
+## Exceptions
+
+Settled by a recorded source:
+
+- **A level out of step with the service agreement.** It is not published: the capability keeps service levels "in step with the service agreements" (graph description; glossary, "Service level"), and the Management Team's journey ends with "A current agreement for the service is in force with matching published service levels" (`mgmt:journey/service-agreement-lifecycle`, outcome). Changing the agreement sits in Shared services management (Management domain map), not here.
+- **AI does not set a level.** AI analyses past performance and demand; a person judges the level (graph, mode reason).
+- **A charge.** No service level states a charge to a team: teams are **not charged** for services (domain map, Service Management; Scope decisions, "Funding").
+- **A gate.** A published service level says what a team can expect; it is never a condition a team must meet to use a service or an approval of what the team does (context map, design principle 2 and section 4).
+- **Doing the team's work.** A service level of the methods and training offer describes what Business Support supplies, never the team's own marketing or analysis ([Marketing and analytics: methods and training only](../policies/marketing-and-analytics-methods-and-training-only.md)).
+
+Not settled; each is an open question:
+
+- What a service level promises (a time to respond, a time to finish, something else) and its values: "No service level has a value yet" (glossary, "Service level").
+- A service for which no service agreement is in force: whether a level may be published at all.
+- A method or training retired or revised in stage 2: what happens to the service level of the offer.
+- How teams are told that a service level changed.
+- How Product Teams, as customers, are heard on service levels beyond satisfaction feedback (gap in `mgmt:journey/service-agreement-lifecycle`, stage 4).
+
+## Rules it depends on
+
+- [Usage is not a basis for charging](../policies/usage-is-not-a-basis-for-charging.md) (Business Support Team, draft): teams are not charged for Business Support's services; no service level states a charge.
+- [Marketing and analytics: methods and training only](../policies/marketing-and-analytics-methods-and-training-only.md) (Business Support Team, draft): the offer whose service levels are set in this journey.
+- "One published catalog and set of service levels for every team. Each team uses it in its own terms." (context map, section 2, Service Management → Product Teams, open host service). Recorded, but no catalog entry exists.
+- "Enable, don't gate" (context map, design principle 2). Recorded, but no catalog entry exists.
+- No rule in any catalog says what a service level is, how it is measured, or how it is agreed with Shared services management.
+
+## Used by
+
+- `bss:journey/method-library-review`, "Periodic review of the method library and training offer", stage 4, Update of the offer in the service catalog.
+- Also, per the graphs (not taken through phase 5): `bss:journey/service-request-fulfilment` stage 1; `bss:journey/new-service-introduction` stage 4; `bss:journey/service-change-or-retirement` stage 5; `bss:journey/key-person-cover-planning` stage 1; `mgmt:journey/service-agreement-lifecycle` stages 2 and 5; `tech:journey/technical-service-offering-cycle` stage 3. Their uses are outside this entry.
+
+## Specification
+
+[`../specifications/service-level-definition.feature`](../specifications/service-level-definition.feature)
+
+## Contract
+
+[`../contracts/service-level-definition.md`](../contracts/service-level-definition.md) (draft). The context-map row that carries service levels to Product Teams is realized, for the catalog only so far, in [`../contracts/service-catalog-service-levels-to-purchasing-outside-services-service-catalog.md`](../contracts/service-catalog-service-levels-to-purchasing-outside-services-service-catalog.md) (draft), which leaves its service-level part open.
+
+## Personal data
+
+A service level describes what a service promises, not a person. No source has it hold anything about a person, and this entry is written with none. Nothing about a person is stored in this repository.
+
+## Open questions
+
+1. **What a service level promises, and its values.** No source says what a service level measures or holds, and none has a value. No scenario states a value or a measure; the same gap stands in Service level performance reporting (`bss.undecided.service-level-performance-measure`).
+2. **A service with no service agreement in force.** No service agreement is recorded for any service. Whether a level may be published before an agreement exists, or only after Shared services management has agreed one, is not decided. The answer would change this specification's outcome.
+3. **How the level and the agreement are kept in step.** The Management Team's journey has a service level *proposed* in stage 2 and *agreed* in stage 4, in Service agreement management, then published in stage 5. Whether a change in this journey must go through that lifecycle first is not recorded.
+4. **What a retired or revised method does to the offer's service level** (stage 2 marks methods "keep, revise or retire"). Not recorded.
+5. **Telling teams of a change.** "No capability covers announcing catalog changes to teams; publication is assumed to include it" (gap in `bss:journey/new-service-introduction`, stage 7).
+6. **How Product Teams are heard** on service levels beyond satisfaction feedback (gap in `mgmt:journey/service-agreement-lifecycle`, stage 4).
+7. **Whether the capacity planned in stage 3 binds the service level** set in stage 4, or only informs it. The graph names "demand evidence for the review of service levels" as a contribution; no source says it is a condition.
+8. **No cross-domain contract** realizes the Management row "Service catalog & service levels | service agreements | Two-way"; the agreements sit in Shared services management, so the contract belongs on the Management side.
+9. **Role question, parked:** who holds the Service catalog owner role is a role question for the Management domain map's open questions.

@@ -1,0 +1,102 @@
+---
+id: mgmt:catalog/capability/backup-and-recovery-requirements-approval
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/backup-and-recovery-requirements-approval]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Shared Operations, Standards row; Decisions from review, "Who owns business continuity?")
+  - ontologies/management/domain-models/context-map.md (Other Durion teams, "Technical Team | Standards | AI agent and backup-and-recovery requirements proposed for approval")
+  - ontologies/technical/domain-models/context-map.md (Management Team, "Technical standards | AI agent and backup-and-recovery requirements proposed for approval")
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and mode; none agreed)
+  - mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk
+  - mgmt:catalog/capability/standards-publication-and-versioning
+---
+
+# Backup and recovery requirements approval
+
+Reviews and approves the product backup and recovery requirements the Technical Team proposes, as standards each Product Team meets.
+
+It approves or returns a proposal; it does not draft the requirements, publish them, run backups or keep the corporate continuity plan. The requirements are proposed in the Technical Team (`tech:capability/backup-and-recovery-requirements-proposal`); approved requirements are published in Standards publication and versioning (`mgmt:capability/standards-publication-and-versioning`); each Product Team meets them in its own product (`pt:capability/backup-and-restore-operation`, `pt:capability/recovery-exercising`); the corporation's own continuity plan sits in Enterprise risk (`mgmt:capability/corporate-continuity-planning`).
+
+## Where it sits
+
+Standards subdomain, Shared Operations domain, Management Team. The domain map's decision on business continuity places it here: "Product backup and recovery requirements follow the standards path (the Technical Team proposes, **Standards** approves) and each Product Team meets them. The corporation's own continuity plan sits with **Enterprise risk**." A subdomain says where the responsibility lives; it does not act.
+
+The graph relates it to Technical standards ("proposal of the backup and recovery requirements"), to Reliability & observability practices ("source of the reliability practices the requirements build on"), to the Product Team's SRE ("fulfilment of the approved requirements for its product") and to Enterprise risk ("the corporation's own continuity plan that the requirements sit beside"). The proposal reaches Standards on the context-map row "AI agent and backup-and-recovery requirements proposed for approval" (Technical Team to Standards, in both teams' maps).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Standards steward (`mgmt:role/standards-steward`).
+- Contributing: Chief technology officer (`mgmt:role/chief-technology-officer`), "technical judgement on the proposed backup and recovery requirements".
+- Upstream, not in this capability: the Standards proposer (`tech:role/standards-proposer`) puts the proposal forward. In `mgmt:journey/corporate-continuity-plan`, stage 2, the Continuity and emergency coordinator (`mgmt:role/continuity-and-emergency-coordinator`) checks the plan against the approved requirements.
+
+## How it is done
+
+Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: AI can assess proposed requirements for completeness and cost; a role holder approves each because they bind every Product Team.
+
+So the work has two parts: AI drafts an assessment of the proposal, and nothing is approved or returned until the accountable role has decided.
+
+## Starts when
+
+The Technical Team puts forward proposed product backup and recovery requirements, new or revised, through Technical standards (`mgmt:journey/technical-standard-approval`, trigger; `pt:journey/backup-and-recovery-assurance`, stages 1 and 2).
+
+## Ends when
+
+One of two outcomes (`mgmt:journey/technical-standard-approval`, outcome):
+
+- the requirements are approved and pass to Standards publication and versioning, to bind every Product Team; or
+- the proposal is returned to the Technical Team with reasons.
+
+## Exceptions
+
+Settled by the sources:
+
+- A proposal that is not approved binds no team (domain map, Standards row, "Only approved standards bind teams").
+- Approving product requirements does not set or change the corporate continuity plan, which sits in Enterprise risk (`mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk`, points 1 and 2).
+- The requirements bind every Product Team; meeting them is each team's own work, not this capability's (decision on business continuity).
+
+Not settled; each is an open question:
+
+- How Standards reviews a proposal, and whether Product Teams comment before approval.
+- Whether the check against Business Support's security policies and Compliance's obligations is a step of the approval.
+- A returned proposal is put forward again.
+- Whether a product may go live before any requirements are approved (`pt:catalog/contract/backup-and-restore-operation`, open question 1).
+
+## Rules it depends on
+
+- [The corporate continuity plan sits in Enterprise risk](../policies/corporate-continuity-plan-sits-in-enterprise-risk.md) (Management Team, draft): point 2 places the product requirements on the standards path; point 1 keeps the corporate plan out of this capability.
+- [Security policies are published once, for every team](../../../business-support/knowledge-catalog/policies/security-policies-published-once-for-every-team.md) (Business Support, draft) and [Obligations are published once, for every domain](../policies/obligations-published-once-for-every-domain.md) (Management Team, draft): approved requirements do not restate or change a security policy or an obligation.
+- "Only approved standards bind teams" (Management domain map, Standards row). Recorded in the domain map; no catalog entry yet.
+
+Laws: none is stated here. Whether any law, insurer or customer contract requires backups or recovery of a given form (US federal and the states involved, which are not listed; Canada) is not in the RAG.
+
+## Used by
+
+- `mgmt:journey/technical-standard-approval`, stage 2, "Receipt and review of the proposal".
+- `mgmt:journey/corporate-continuity-plan`, stage 2, "Check against the approved backup and recovery requirements".
+- `pt:journey/backup-and-recovery-assurance`, stage 2, "Decision in Standards".
+
+## Specification
+
+[`../specifications/backup-and-recovery-requirements-approval.feature`](../specifications/backup-and-recovery-requirements-approval.feature)
+
+## Contract
+
+[`../contracts/backup-and-recovery-requirements-approval.md`](../contracts/backup-and-recovery-requirements-approval.md) (draft). No cross-domain contract is written here: the proposal is exposed by the Technical Team, which owns that side of the row; approved requirements reach teams through Standards publication and versioning.
+
+## Open questions
+
+1. **This capability and Technical standards approval.** In `mgmt:journey/technical-standard-approval` it is used at stage 2 (receipt and review) while the approval decision (stage 4) uses only `mgmt:capability/technical-standards-approval`; in `pt:journey/backup-and-recovery-assurance` it is itself the decision. Which holds changes the journey's stages.
+2. **How a proposal is reviewed** (journey gap, stage 2), including whether Product Teams comment before approval.
+3. **Security and obligations check** (journey gap, stage 3): whether it is a step of approval.
+4. **Who decides.** Consensus or the CEO/CTO list (domain map, open question 6); whether the CTO must agree.
+5. **The decision back.** No context-map row carries Standards' decision back to the Technical Team.
+6. **Where approved requirements land in a Product Team.** The graph names SRE; the Management and Product Team context maps carry approved standards to Product engineering only; the Product Team contracts that rely on the requirements sit in DevOps and SRE (`pt:catalog/contract/backup-and-restore-operation`, open question 5).
+7. **Beside the corporate plan.** The graph relates this capability to Enterprise risk, and the continuity plan is checked against the approved requirements, but no context-map row carries them from Standards to Enterprise risk (`mgmt:catalog/contract/corporate-continuity-planning`, `mgmt.undecided.continuity-input-link-not-agreed`).
+8. **What the requirements hold.** None is proposed or approved; whether backups and recovery results recorded under earlier requirements are re-checked when they change is not stated.
+9. **After a return.** Whether a returned proposal may be revised and put forward again.

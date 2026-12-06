@@ -1,0 +1,187 @@
+# Tool design for the capability "Stopped-service customer handling". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/stopped-service-customer-handling, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: answers come from the stopped-service status central billing
+# shows the team, without a person approving each; the Support specialist
+# reviews afterwards and takes every dispute. The team never stops, resumes or
+# waives service, gives credit or sends billing's notice.
+
+id: "pt:tools/operations/stopped-service-customer-handling"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/stopped-service-customer-handling"
+contract: "pt:catalog/contract/stopped-service-customer-handling"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer support desk."
+
+operations:
+  - id: "pt:operation/stopped-service-customer-handling/read-stopped-service-status"
+    purpose: "Read whether central billing has stopped or resumed a customer's service for non-payment."
+    kind: query
+    when_to_use: >-
+      Use it before answering a customer who asks about stopped or resumed service, or to check an account's status.
+    when_not_to_use: >-
+      It changes nothing. It never stops or resumes service; that sits in Revenue collection & billing operations.
+    inputs:
+      - fact: "The stopped-service status"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+        required: always
+        note: "The row lands in Customer support; how it is read is open (contract open question 1)."
+    outputs:
+      - fact: "The stopped-service status"
+        to: "pt:role/support-specialist"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [5]
+    errors:
+      - "pt.not-found.subscription-payment-terms-not-found"
+      - "pt.provider-unavailable.stopped-service-status-unreadable"
+    permission: "pt:permission/stopped-service-customer-handling/read-stopped-service-status"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+        - "pt:role/customer-success-partner"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "How the team reads the status, directly or through the embedded billing integration, is open (contract open question 1)."
+
+  - id: "pt:operation/stopped-service-customer-handling/issue-stopped-service-answer"
+    purpose: "Answer a customer's question about service stopped or resumed for non-payment from the status, naming payment as what restores it, and record the answer."
+    kind: command
+    when_to_use: >-
+      Use it when a customer asks why its service stopped, how to restore it, or whether it is back.
+    when_not_to_use: >-
+      Never use it to stop, resume or waive service, to give credit or to send billing's notice of a stop.
+      Do not use it for a dispute of the stop or the charge; hand the case to the Support specialist.
+      Do not invent payment steps or an end date for the subscription while they are open.
+    inputs:
+      - fact: "The customer's enquiry"
+        from: "external party: customers"
+        personal_data: true
+        required: always
+      - fact: "The stopped-service status"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+        required: always
+      - fact: "The plan and subscription state"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: true
+        required: open
+        note: "No context-map row carries it (contract open question 3)."
+      - fact: "The restoration steps"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Not published to the team (contract open question 2)."
+    outputs:
+      - fact: "The answer to the enquiry"
+        to: "external party: customers"
+        personal_data: true
+      - fact: "The recorded answer"
+        to: "pt:subdomain/customer-support"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 5]
+    errors:
+      - "pt.not-permitted.service-stop-sits-in-central-billing"
+      - "pt.declined.customer-credit-not-agreed"
+      - "pt.not-found.subscription-payment-terms-not-found"
+      - "pt.provider-unavailable.stopped-service-status-unreadable"
+      - "pt.undecided.restoration-steps-not-published"
+      - "pt.undecided.credit-or-refund-for-stopped-account"
+      - "pt.undecided.off-boarding-after-non-payment"
+      - "pt.undecided.plan-state-handover-not-agreed"
+    permission: "pt:permission/stopped-service-customer-handling/issue-stopped-service-answer"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/support-specialist"
+      moment: after_effect
+      what_is_approved: "The answers given, reviewed after they are given; the reviewing role is proposed, the graph names none."
+    open: true
+    open_note: "The restoration steps, the plan state and what is kept of the answer are open (contract open questions 2, 3 and 7)."
+
+  - id: "pt:operation/stopped-service-customer-handling/hand-over-disputed-enquiry"
+    purpose: "Pass a customer's dispute of the stop or the charge to the Support specialist, with what is known of it."
+    kind: command
+    when_to_use: >-
+      Use it whenever a customer disputes a stop for non-payment or the charge behind it.
+    when_not_to_use: >-
+      It decides nothing about the dispute and passes nothing outside Customer support while the route is open.
+    inputs:
+      - fact: "The customer's enquiry"
+        from: "external party: customers"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "A disputed case taken by a person"
+        to: "pt:role/support-specialist"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [3]
+    errors:
+      - "pt.undecided.stopped-service-dispute-route"
+      - "pt.not-found.support-request-not-found"
+    permission: "pt:permission/stopped-service-customer-handling/hand-over-disputed-enquiry"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/support-specialist"
+      moment: after_effect
+      what_is_approved: "That the case was rightly taken from AI to a person, reviewed when the Support specialist takes it."
+    open: true
+    open_note: "Where a disputed case goes after the Support specialist takes it is open (contract open question 4)."
+
+  - id: "pt:operation/stopped-service-customer-handling/notify-stopped-account"
+    purpose: "Tell Customer success & accounts that an account's service has stopped or resumed for non-payment."
+    kind: event
+    when_to_use: >-
+      Raised when Customer support sees that central billing has stopped or resumed an account's service.
+    when_not_to_use: >-
+      The notice decides nothing for the account; whether customer success acts on it is open.
+    inputs:
+      - fact: "The stopped-service status"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "Notice of the stopped account"
+        to: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [4]
+    errors:
+      - "pt.not-found.subscription-payment-terms-not-found"
+    permission: "pt:permission/stopped-service-customer-handling/notify-stopped-account"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Whether customer success acts on a stopped account is open (contract open question 5)."
+
+events: []
+
+open_questions:
+  - "No event is written: the notice to Customer success & accounts stays inside the Customer Experience domain, and the status row from Revenue collection & billing operations has no cross-domain contract yet (owned by the Management Team)."
+  - "The personal-data flags assume the status and notice may name a customer who is a person; Account health monitoring marks the same status as not personal data. Not reviewed by Data Management & Security."
+  - "The Support specialist as reviewer of AI answers is proposed; the graph's mode reason names no reviewer."

@@ -1,0 +1,211 @@
+# Tool design for the capability "MCP tool catalog generation". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/mcp-tool-catalog-generation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: pt:journey/existing-product-ontology-build, stage 20, and the capability contract only.
+# Kept visible: no operation here runs a generator for a product, generates, holds or changes a
+# product's tool catalog, sets or assumes a permission, decides which tools a product's agent is
+# given or requires a team to use a release. Running the generator is the Product Team's
+# (pt:capability/mcp-catalog-generation).
+
+id: "tech:tools/operations/mcp-tool-catalog-generation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/mcp-tool-catalog-generation"
+contract: "tech:catalog/contract/mcp-tool-catalog-generation"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: API and tool catalog generators."
+
+operations:
+  - id: "tech:operation/mcp-tool-catalog-generation/propose-generator-version"
+    purpose: "Write or update a generator version, test it in a tools-development sandbox and put it forward for release."
+    kind: command
+    when_to_use: >-
+      Use it when a new generator, a new feature, a revision of the input formats or a generator
+      update from a change to the MCP specification is needed. An AI agent may write and test the
+      version; it goes nowhere until the MCP generator maintainer approves its release.
+    when_not_to_use: >-
+      Never write to assumed input formats, never test outside a tools-development sandbox, and
+      never let a version assume a permission for an operation with no permissions entry. It
+      generates no product's catalog.
+    inputs:
+      - fact: "The input formats"
+        from: "tech:subdomain/api-documentation-contract-tooling"
+        personal_data: false
+        required: always
+      - fact: "The need for a version"
+        from: "tech:subdomain/mcp-tool-generation"
+        personal_data: false
+        required: always
+        note: "A stated need, or a generator update proposed by MCP specification tracking (same subdomain)."
+      - fact: "A ready sandbox"
+        from: "tech:subdomain/tools-development-sandboxes"
+        personal_data: false
+        required: always
+        note: "No context-map row from that subdomain to this one (contract open question 5)."
+    outputs:
+      - fact: "A generator version awaiting release"
+        to: "tech:role/mcp-generator-maintainer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2]
+    errors:
+      - "tech.not-ready.generator-input-formats-not-given"
+      - "tech.not-ready.tooling-sandbox-not-ready"
+      - "tech.undecided.missing-permission-entry-handling-not-defined"
+      - "tech.declined.outside-mcp-tool-catalog-generation"
+    permission: "tech:permission/mcp-tool-catalog-generation/propose-generator-version"
+    callers:
+      roles:
+        - "tech:role/mcp-generator-maintainer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/mcp-generator-maintainer"
+      moment: before_effect
+      what_is_approved: "That the tested version may be released to Product Teams."
+    open: true
+    open_note: "Contract open question 1: whether a version stops the run or leaves out an operation with no permissions entry."
+
+  - id: "tech:operation/mcp-tool-catalog-generation/approve-generator-release"
+    purpose: "Approve the release of a tested generator version so that Product Teams may run it."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the MCP generator maintainer role has checked a version tested
+      in a sandbox and finds it turns OpenAPI.yaml and permissions.yaml into a catalog without
+      assuming any permission.
+    when_not_to_use: >-
+      Never called by an AI agent. It generates no team's catalog and requires no team to use the
+      version. Do not describe the permission mapping as checked against security policy while no
+      such check is defined.
+    inputs:
+      - fact: "A generator version awaiting release"
+        from: "tech:subdomain/mcp-tool-generation"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline"
+        from: "tech:role/mcp-generator-maintainer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The released generator version"
+        to: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+    preconditions: [3, 4]
+    guarantees: [3, 4]
+    errors:
+      - "tech.not-found.generator-version-not-found"
+      - "tech.not-ready.generator-version-not-tested"
+      - "tech.undecided.generator-security-check-not-defined"
+      - "tech.undecided.generator-release-route-not-decided"
+    permission: "tech:permission/mcp-tool-catalog-generation/approve-generator-release"
+    callers:
+      roles:
+        - "tech:role/mcp-generator-maintainer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/mcp-generator-maintainer"
+      moment: before_effect
+      what_is_approved: "That the tested version is released to Product Teams."
+    open: true
+    open_note: "Contract open questions 2 and 3: no security-policy check of the permission mapping is defined, and who releases a version is not decided."
+
+  - id: "tech:operation/mcp-tool-catalog-generation/decline-generator-release"
+    purpose: "Decline the release of a generator version, so that it is not released."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the MCP generator maintainer role finds a tested version wrong,
+      for example one that would give a tool a permission permissions.yaml does not list.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no version released earlier.
+    inputs:
+      - fact: "A generator version awaiting release"
+        from: "tech:subdomain/mcp-tool-generation"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline"
+        from: "tech:role/mcp-generator-maintainer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That no version is released"
+        to: "tech:role/mcp-generator-maintainer"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [3]
+    errors:
+      - "tech.not-found.generator-version-not-found"
+      - "tech.declined.generator-release-not-accepted"
+    permission: "tech:permission/mcp-tool-catalog-generation/decline-generator-release"
+    callers:
+      roles:
+        - "tech:role/mcp-generator-maintainer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/mcp-generator-maintainer"
+      moment: before_effect
+      what_is_approved: "That the version is not released."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/mcp-tool-catalog-generation/read-released-generator"
+    purpose: "Read a released generator version and what it reads and produces, for a team to run on its own files."
+    kind: query
+    when_to_use: >-
+      Use it when a Product Team is to generate its MCP tool catalog (stage 20) and needs the
+      released version and what each generated tool carries, or when pipeline tooling packages the
+      refresh.
+    when_not_to_use: >-
+      It never returns an unreleased version as released. Reading it runs nothing and obliges no
+      team to use it.
+    inputs:
+      - fact: "The released generator version"
+        from: "tech:subdomain/mcp-tool-generation"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The released generator version"
+        to: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2, 3]
+    errors:
+      - "tech.not-ready.generator-release-not-approved"
+      - "tech.not-found.generator-version-not-found"
+    permission: "tech:permission/mcp-tool-catalog-generation/read-released-generator"
+    callers:
+      roles:
+        - "tech:role/mcp-generator-maintainer"
+        - "pt:role/contract-and-tool-curator"
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "tech:event/mcp-tool-catalog-generation/generator-version-released"
+    direction: emits
+    fact: "That a generator version has been released and Product Teams may run it"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/mcp-tool-generation-to-contracts-mcp-tool-catalog-mcp-generators"
+    counterpart: "pt:subdomain/contracts-mcp-tool-catalog"
+    operation: "tech:operation/mcp-tool-catalog-generation/approve-generator-release"
+
+open_questions:
+  - "No operation generates a product's catalog: that is pt:capability/mcp-catalog-generation, run by the team."
+  - "No operation checks a permission mapping against Business Support's security policy (contract open question 2)."
+  - "Whether releases go through Component maintenance and release instead (contract open question 3)."
+  - "No review of the personal-data flags by Data Management & Security has been done."

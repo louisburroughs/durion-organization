@@ -1,0 +1,110 @@
+---
+id: tech:catalog/capability/agent-tooling-fault-notification
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/agent-tooling-fault-notification]
+sources:
+  - ontologies/technical/domain-models/domain-map.md (AI & Agent Engineering, Automation & agent tooling; purpose rules "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decisions "Security, identity & compliance" and "Production operations"; Decisions from review, "Who owns AI governance for product AI agents?", "Who watches the risk from AI agents and from the AI model providers they depend on?" and "How many registers does the Technical Team keep of what it has recommended and who adopted it?")
+  - ontologies/technical/domain-models/context-map.md (section 1; section 4, Product Teams and Business Support Team rows)
+  - ontologies/product-team/domain-models/context-map.md (Technical Team rows)
+  - ontologies/technical/domain-models/journey-map.md (Learning from a product agent incident; Correcting faulty agent tooling; Retiring agent tooling or a generator; Revising the customer off-boarding automation)
+  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, roles and relations; basis "proposal"; none agreed)
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - tech:catalog/policy/one-register-of-recommendations-and-adoptions
+  - tech:catalog/capability/recommendation-and-adoption-register
+  - tech:catalog/capability/component-advisory-and-withdrawal
+  - pt:catalog/contract/post-incident-review
+---
+
+# Agent tooling fault notification
+
+Warns the teams that adopted an agent framework, automation tool or model integration when it is found faulty, and supplies the corrected version (graph description). It warns and supplies; each adopting team decides and applies the correction in its own product.
+
+## Where it sits
+
+Subdomain **Automation & agent tooling**, in the Technical Team's **AI & Agent Engineering** domain ("Agent frameworks, automation tools and their integration with models"). The subdomain says where the responsibility sits; it does not act.
+
+The graph relates it to three other subdomains:
+
+- **Reusable frameworks & components** (Architecture & Standards): "the one register of what the Technical Team recommended and who adopted it, which shows whom to warn". No context-map row runs between AI & Agent Engineering and that subdomain (Open questions 4).
+- **Packaging & dissemination** (Experimentation & Innovation): "help for adopting teams to take up the corrected version". No context-map row runs from Automation & agent tooling to it (Open questions 4).
+- **Product engineering** (Product Team): "receipt of the warning and application of the correction in its product". Neither the Technical nor the Product Team context map has a row carrying a fault warning or a corrected version of agent tooling to a Product Team; the only Automation & agent tooling row to Product engineering carries the notice of a model change or end of support, which is Model provider watch's (Open questions 3).
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Agent tooling engineer (`tech:role/agent-tooling-engineer`), whose responsibility includes "fault notices to adopting teams".
+- **Contributing:** Model provider watcher (`tech:role/model-provider-watcher`): "Notice channels to dependent teams shared with the provider watch".
+- **Named beside it in other journeys:** Component maintainer and Model provider watcher (`tech:journey/agent-tooling-fault-correction`, stage 4); Off-boarding automation engineer (`tech:journey/off-boarding-automation-revision`, stages 1 and 4).
+
+## How it is done
+
+Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI drafts the warning and corrected version; a role holder confirms the fault and approves what is sent to teams." The graph does not name the role holder; this entry takes the accountable role, the Agent tooling engineer (Open questions 7).
+
+## Starts when
+
+In `tech:journey/agent-incident-learning` ("Learning from a product agent incident"), at stage 4, "Correction of tooling and notice to adopters", after the Technical Team has analysed what a Product Team's post-incident review shows against its tooling, methods and integrations (stage 3). The journey's trigger is that "a Product Team's post-incident review finds that its AI agent, its tools or its model contributed to an incident". How those findings reach the Technical Team is a gap of stage 2 ("No capability carries post-incident findings about agents from a Product Team to the Technical Team"), and the Product Team's side leaves it open too (`pt:catalog/contract/post-incident-review`, open question 2) (Open questions 1).
+
+Elsewhere the trigger is wider: "A Product Team, a test or a provider notice shows that recommended agent tooling is faulty" (`tech:journey/agent-tooling-fault-correction`).
+
+## Ends when
+
+The Agent tooling engineer has confirmed the fault and approved the warning and the corrected version, and they have been sent to every team the register shows as having adopted the tooling; or the Agent tooling engineer has not confirmed the fault, or has declined the draft, and nothing is sent. Applying the correction is each team's, in its own product (graph relation to Product engineering). The journey goes on to input to revised AI agent requirements (stage 5, Agent requirements drafting).
+
+## Exceptions
+
+Settled by a recorded decision, a domain or context map, the graph (candidate) or a catalog rule:
+
+- **Nothing is sent before a person confirms and approves.** A drafted warning or corrected version reaches no team until the Agent tooling engineer has confirmed the fault and approved what is sent (graph mode reason).
+- **Only agent tooling the Technical Team recommended.** An agent framework, automation tool or model integration (graph description). A fault in a product's own agent is the Product Team's ("Each Product Team owns and oversees its own agent", Technical domain map, Decisions from review); a fault in a shared component is warned of in Component advisory and withdrawal ([entry](component-advisory-and-withdrawal.md)).
+- **The corrected version is built and tested only in the Technical Team's tools-development sandboxes, and changes no product.** ([policy](../policies/tools-development-sandboxes-are-non-production.md), point 1; Technical domain map, scope decision "Production operations"). The adopting team applies it (graph relation to Product engineering).
+- **The warning requires nothing of a team.** Only standards approved by the Management Team's Standards subdomain are binding (Technical domain map, purpose, "Demonstrate, don't police").
+- **It does not judge or oversee a team's agent, and does not replace the team's own risk report.** "Each Product Team owns and oversees its own agent"; "Each Product Team reports its own agents' risk to Enterprise risk" (Technical domain map, Decisions from review).
+- **Security handling is not done here.** Tracking a vulnerability and responding to a security incident moved to Business Support (Technical domain map, scope decision "Security, identity & compliance").
+
+Not settled; each is an open question:
+
+- Whether this journey's stage 4 hands the fault to `tech:journey/agent-tooling-fault-correction` or warns adopters itself (Open questions 2).
+- Whether a warning may go before a corrected version exists, or the recommendation is withdrawn instead (Open questions 5).
+- Whether agent tooling is held in the one register, and how adopters it does not show are reached (Open questions 6).
+- Whether and how a fault with a security effect goes to Business Support (Open questions 8).
+- Which data from an incident may be used in a sandbox to reproduce the fault (Open questions 9).
+
+## Rules it depends on
+
+- [Tools-development sandboxes are non-production and are for the Technical Team's tools development](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft).
+- [The Technical Team keeps one register of what it has recommended and who adopted it](../policies/one-register-of-recommendations-and-adoptions.md) (Technical Team, draft).
+- Technical domain map, Decisions from review, "Who owns AI governance for product AI agents?" and "Who watches the risk from AI agents and from the AI model providers they depend on?": recorded decisions; no catalog entry.
+- No law is stated. Whether any law or customer contract requires notice of a fault in AI tooling to those who use it has no source in the RAG (see the notes' evidence needed).
+
+## Used by
+
+- `tech:journey/agent-incident-learning`, "Learning from a product agent incident", stage 4. The specification and contract are written for this journey.
+- Also, in the Technical graph, not taken through phase 5 here: `tech:journey/agent-tooling-fault-correction` (stages 1 and 4), `tech:journey/agent-tooling-retirement` (stage 3) and `tech:journey/off-boarding-automation-revision` (stages 1 and 4).
+
+## Specification
+
+[`../specifications/agent-tooling-fault-notification.feature`](../specifications/agent-tooling-fault-notification.feature)
+
+## Contract
+
+[`../contracts/agent-tooling-fault-notification.md`](../contracts/agent-tooling-fault-notification.md) (draft). No cross-domain contract is written: no context-map row carries a fault warning or a corrected version of agent tooling to a Product Team, nor the adopting teams from the register, nor help to Packaging & dissemination.
+
+## Personal data
+
+None is needed. A warning names the tooling, the fault and the corrected version, and the teams it goes to are teams, never persons (as the register names teams: register contract, guarantee 8). A Product Team's incident findings may touch customer or member data; that stays with the team. Which incident data may enter a sandbox to reproduce a fault is not stated (sandbox policy, Not settled).
+
+## Open questions
+
+1. **How the incident findings arrive.** Stage 2 of the journey has a gap; no context-map row carries post-incident findings about agents from a Product Team's SRE to the Technical Team. Needs agreement from `pt-product-development` and `tech-experimentation-innovation` (innovation intake is "the nearest route").
+2. **This journey or the fault-correction journey.** `tech:journey/agent-incident-learning` "leads to" `agent-tooling-fault-correction`, which has its own confirmation (with Cross-context validation), security referral, register and adoption-help stages; stage 4 here uses this capability alone. Whether stage 4 hands the fault on or warns adopters itself is not recorded.
+3. **Route to the Product Team.** No context-map row in either team carries a fault warning or a corrected version of agent tooling to Product engineering. Needs agreement from `pt-product-development`.
+4. **Rows inside the Technical Team.** No row carries the adopting teams from Reusable frameworks & components, or the corrected version to Packaging & dissemination for adoption help. Needs agreement from `tech-architecture-standards` and `tech-experimentation-innovation`.
+5. **No corrected version yet.** The description says a corrected version is supplied; `tech:journey/agent-tooling-fault-correction` allows the recommendation to be withdrawn instead (outcome; stage 4 uses Component advisory and withdrawal). Whether a warning may go before a correction exists is not recorded.
+6. **What the register shows.** Whether agent frameworks, automation tools and model integrations are recommendations the one register holds is not settled (register policy, Not settled); models used outside an integration are not recorded anywhere (`tech:journey/model-integration-provision`, stage 6, gap).
+7. **Approver.** The mode reason says "a role holder"; this entry takes the accountable role. Whether the Component maintainer, who keeps the register, also approves is not recorded.
+8. **Security effect.** `tech:journey/agent-tooling-fault-correction` refers a security effect to Business Support's Vulnerability tracking and Security incident response (stage 2); no context-map row carries a fault from Automation & agent tooling to Business Support (the only row carries "access requests"). Needs agreement from `bss-data-management-security`.
+9. **Incident data in a sandbox.** Which data may be used to reproduce a fault (sandbox policy, Not settled).
+10. **Role question, parked:** who holds the Agent tooling engineer role is a role question for the Management domain map's open questions.

@@ -1,0 +1,181 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/escalated-chargeback-takeover.
+# Scope: taking over, as a legal claim, a chargeback the third-party billing provider has handed back
+# (journey pt:journey/customer-dispute-referral, stage 2).
+id: "mgmt:tools/operations/escalated-chargeback-takeover"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/escalated-chargeback-takeover"
+contract: "mgmt:catalog/contract/escalated-chargeback-takeover"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a disputes and claims matter register."
+
+operations:
+  - id: "mgmt:operation/escalated-chargeback-takeover/propose-takeover"
+    purpose: "Assemble a handed-back chargeback's evidence and history into a claim file and put the takeover to the coordinator."
+    kind: command
+    when_to_use: >-
+      Use it when Revenue collection & billing operations hands over a chargeback that the third-party
+      billing provider has handed back to Durion, with the evidence gathered.
+    when_not_to_use: >-
+      Do not use it for a chargeback the billing provider has not handed back, or for a customer dispute
+      a Product Team refers. Nothing stands as a claim until the coordinator accepts it.
+    inputs:
+      - fact: "The handed-back chargeback"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+        required: always
+        note: "May identify the cardholder or the customer's people; held in Disputes & claims once taken over."
+      - fact: "The history of the customer's account"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: open
+        note: "No context-map row carries it (contract open question 4)."
+      - fact: "Advice on whether and how the payment dispute stands as a legal claim"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: conditional
+        note: "When advice is needed."
+    outputs:
+      - fact: "The prepared claim file, for acceptance"
+        to: "mgmt:role/disputes-and-claims-coordinator"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [3, 4, 5, 6, 7]
+    errors:
+      - "mgmt.declined.chargeback-not-handed-back"
+      - "mgmt.not-ready.chargeback-handover-without-evidence"
+      - "mgmt.undecided.customer-account-history-link-not-agreed"
+      - "mgmt.undecided.jurisdictions-not-listed"
+    permission: "mgmt:permission/escalated-chargeback-takeover/propose-takeover"
+    callers:
+      roles:
+        - "mgmt:role/disputes-and-claims-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/disputes-and-claims-coordinator"
+      moment: before_effect
+      what_is_approved: "That the claim file goes forward for acceptance; nothing stands as a claim yet."
+    open: true
+    open_note: "What the hand-over must hold and the account history link are open (contract open questions 3 and 4)."
+
+  - id: "mgmt:operation/escalated-chargeback-takeover/approve-takeover"
+    purpose: "Accept the takeover, so that the chargeback stands as a legal claim in Disputes & claims and is handled from then on as a claim."
+    kind: command
+    when_to_use: >-
+      Use it when the Disputes and claims coordinator has reviewed the claim file of a handed-back
+      chargeback and accepts it as a legal claim.
+    when_not_to_use: >-
+      Never called by an AI agent. Accepting decides nothing about the merits, settles nothing and
+      enters nothing in the books.
+    inputs:
+      - fact: "The prepared claim file, for acceptance"
+        from: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The taken-over claim"
+        to: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+      - fact: "The reversed revenue and the costs of the claim"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 6]
+    errors:
+      - "mgmt.not-permitted.chargeback-takeover-only-by-a-person"
+      - "mgmt.undecided.chargeback-claim-record-route"
+      - "mgmt.undecided.claim-exposure-handover-to-accounting-not-agreed"
+    permission: "mgmt:permission/escalated-chargeback-takeover/approve-takeover"
+    callers:
+      roles:
+        - "mgmt:role/disputes-and-claims-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/disputes-and-claims-coordinator"
+      moment: before_effect
+      what_is_approved: "The takeover of the chargeback as a legal claim of the corporation."
+    open: true
+    open_note: "Whether the claim is recorded through Lawsuit and claim intake, and the link to Accounting & financial reporting, are open (contract open questions 1 and 4)."
+
+  - id: "mgmt:operation/escalated-chargeback-takeover/decline-takeover"
+    purpose: "Decline a prepared claim file, so that it does not stand and nothing stands as a claim."
+    kind: command
+    when_to_use: >-
+      Use it when the Disputes and claims coordinator does not accept a prepared claim file, giving the
+      reason, so that it can be corrected.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not return the chargeback to routine handling: what not
+      accepting means beyond a correction is open.
+    inputs:
+      - fact: "The prepared claim file, for acceptance"
+        from: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The return of a prepared file not accepted"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "mgmt.declined.chargeback-claim-file-not-accepted"
+      - "mgmt.not-permitted.chargeback-takeover-only-by-a-person"
+    permission: "mgmt:permission/escalated-chargeback-takeover/decline-takeover"
+    callers:
+      roles:
+        - "mgmt:role/disputes-and-claims-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/disputes-and-claims-coordinator"
+      moment: before_effect
+      what_is_approved: "That the claim file does not stand, and the reason."
+    open: true
+    open_note: "What not accepting a takeover means is open (contract open question 2)."
+
+  - id: "mgmt:operation/escalated-chargeback-takeover/read-taken-over-claim"
+    purpose: "Read a chargeback taken over as a claim, with its evidence and history."
+    kind: query
+    when_to_use: >-
+      Use it when the defence of a taken-over chargeback is directed, or its end is recorded.
+    when_not_to_use: >-
+      Do not read a claim file not yet accepted as a claim. It changes nothing.
+    inputs:
+      - fact: "The wish to read the taken-over claim"
+        from: "mgmt:role/disputes-and-claims-coordinator"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The taken-over claim"
+        to: "mgmt:role/disputes-and-claims-coordinator"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-ready.chargeback-takeover-not-accepted"
+      - "mgmt.not-found.claim-not-found"
+    permission: "mgmt:permission/escalated-chargeback-takeover/read-taken-over-claim"
+    callers:
+      roles:
+        - "mgmt:role/disputes-and-claims-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No events are defined: the hand-over from Revenue collection & billing operations is consumed as an input fact, and its cross-domain contract belongs on that side."
+  - "Whether a taken-over chargeback is recorded through Lawsuit and claim intake is open; Dispute settlement and resolution relies on intake's claim record."
+  - "The customer's account history and the reversed revenue and costs cross no context-map row."

@@ -1,0 +1,103 @@
+---
+id: pt:catalog/contract/existing-knowledge-inventory
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/existing-knowledge-inventory
+graph_nodes: [pt:capability/existing-knowledge-inventory]
+sources:
+  - pt:catalog/capability/existing-knowledge-inventory
+  - pt:catalog/specification/existing-knowledge-inventory
+  - pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - guidelines/product-ontology/08-how-to-build.md
+---
+
+# Existing knowledge inventory: capability contract
+
+Promises the team that every artifact its product already holds is listed with its kind, its target in the ontology, its authority, its currency and whether it is generated; that authority and currency stand only once a person confirms them; that what is not current is passed to Catalog stewardship & change control to be marked, not brought in as current; and that the inventory approves no meaning. It sits in **Knowledge acquisition & practitioner research** (Product Team, Product Ontology). Written for `pt:journey/existing-product-ontology-build`, stages 5 and 6. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The decision to build | That the team has decided by consensus to build the ontology of the product it runs | Consensus decisions & escalation (journey trigger, stage 1) | no | always |
+| The existing artifacts | The product's documents, code, decision records, stories, contracts, tool artifacts and agent configuration, by where they are held | Product engineering. Open: no context-map row carries them here (open question 1) | open (open question 3) | always |
+| The proposed ontology, for a new venture | The proposed ontology and the proposing team's findings | New product & ontology proposals. Open: the row "proposed ontology" lands in Domain modeling & context mapping (open question 2) | no | in `pt:journey/initial-ontology-establishment` only |
+| The target of each artifact | The concept kind and folder an artifact becomes, or "asset", or "leave where it is and link" | Domain modeler (graph contributing role) | no | always |
+| Generated artifacts | Which artifacts are generated, from what source, by which generator | Product engineer (graph contributing role) | no | when an artifact is generated |
+| Authority and currency | For each artifact, whether it is evidence, a proposal or accepted meaning (and who says so), and whether it is current, stale or historical, as confirmed | Catalog steward (graph contributing role; mode reason) | no | always, before the inventory is complete |
+| The approval or decline | That the Practitioner researcher approves the inventory, or declines it | Practitioner researcher | no | always |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The inventory | Each artifact with its kind, target, confirmed authority, confirmed currency and whether it is generated (source and generator) | Knowledge acquisition & practitioner research; read by the Domain modeler and the Catalog steward | no |
+| Currency judgements | The artifacts confirmed stale or historical, to be marked as superseded or historical | Catalog stewardship & change control (graph relation; journey stage 6) | no |
+
+## Preconditions
+
+1. The team has decided to build the ontology of its product, or a new venture's proposed ontology has been received (journey triggers; scenario "Every existing artifact is listed with its target, authority, currency and whether it is generated").
+2. Before an artifact's authority or currency stands: the Catalog steward has confirmed it (scenario "An artifact's authority and currency stand only once a person confirms them"; graph mode reason).
+3. Before the inventory is used or handed on: the Practitioner researcher has approved it (graph mode; scenario "What is not current is passed on to be marked, not brought in as current").
+
+## Guarantees
+
+1. Every artifact listed carries its kind, its target in the ontology, its authority, its currency and whether it is generated (scenario "Every existing artifact is listed with its target, authority, currency and whether it is generated"; graph description).
+2. No artifact's authority or currency is recorded as confirmed on AI classification alone (scenario "An artifact's authority and currency stand only once a person confirms them").
+3. A generated artifact is recorded with its source and generator, and the source is named as what the ontology curates (scenario "A generated artifact is recorded with its source and generator"; guide 8, step 3).
+4. An artifact confirmed stale or historical is passed to Catalog stewardship & change control to be marked, and is never brought in as current (scenario "What is not current is passed on to be marked, not brought in as current").
+5. The inventory approves no meaning and makes no rule: nothing in an artifact becomes approved knowledge through it (scenario "Listing an artifact as accepted meaning does not approve it into the catalog"; `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`).
+6. Nothing in the inventory stands before the Practitioner researcher approves it (graph mode; candidate).
+
+## Error behaviour
+
+All codes are *new*, reported in the run's notes for the team's `errors.md`.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| An inventory is asked for and none exists for the product | `pt.not-found.inventory-not-found` | Nothing is changed | Start the inventory, or check which product is meant |
+| An existing artifact cannot be read where it is held | `pt.provider-unavailable.existing-artifact-not-readable` | The artifact is listed as not yet read; nothing is assumed about it | Try again, or ask the Product engineer where it is held |
+| The inventory is to be completed or handed on and an artifact's authority or currency is not confirmed | `pt.not-ready.artifact-judgement-not-confirmed` | The artifact stays unconfirmed (guarantee 2) | Take it to the Catalog steward |
+| The inventory is to be used or handed on and has not been approved | `pt.not-ready.inventory-not-approved` | Nothing is handed on (guarantee 6) | Take it to the Practitioner researcher |
+| The Practitioner researcher declines the inventory | `pt.declined.inventory-not-accepted` | Nothing is handed on | Complete or correct it and propose it again |
+| The inventory is asked to approve an artifact's meaning into the catalog | `pt.not-permitted.inventory-approves-no-meaning` | Nothing is approved (guarantee 5) | Take the meaning to the catalog (Evidence handoff, then Meaning approval) |
+| An existing artifact holds personal data and no rule says how it is listed or where it goes | `pt.undecided.existing-artifact-with-personal-data` | It is listed by kind only; its content is not copied into the inventory | Stop and raise the open question (open question 3) |
+| The existing artifacts are to be received from Product engineering and no context-map row carries them | `pt.undecided.existing-artifacts-source-link` | Nothing is assumed about what is handed over | Stop and raise the open question (open question 1) |
+
+## Rules enforced
+
+- `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`: guarantee 5 and the error `pt.not-permitted.inventory-approves-no-meaning`.
+
+## Related capabilities
+
+Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in a graph.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/ontology-bundle-setup` | precedes | `pt:capability/existing-knowledge-inventory` | Stage 4 before stage 5; guide 8, step 2 before step 3. Order only |
+| `pt:capability/existing-knowledge-inventory` | parallel_with | `pt:capability/rag-source-curation` | Both at stage 5 with no order given |
+| `pt:capability/existing-knowledge-inventory` | parallel_with | `tech:capability/reverse-engineer-existing-product` | Both at stage 5 with no order given |
+| `pt:capability/existing-knowledge-inventory` | parallel_with | `pt:capability/catalog-version-history` | Both at stage 6; the graph sends currency judgements to Catalog stewardship, but no source says the history waits on them |
+| `pt:capability/existing-knowledge-inventory` | precedes | `pt:capability/strategic-domain-modeling` | Stage 6 before stage 7; guide 8, step 3: "List every existing artifact before writing anything" |
+
+## Links
+
+- Capability entry: [`../capabilities/existing-knowledge-inventory.md`](../capabilities/existing-knowledge-inventory.md)
+- Specification: [`../specifications/existing-knowledge-inventory.feature`](../specifications/existing-knowledge-inventory.feature)
+- Rules: [`../policies/evidence-becomes-knowledge-only-through-the-catalog.md`](../policies/evidence-becomes-knowledge-only-through-the-catalog.md)
+- Decisions: none recorded.
+- Cross-domain contracts it relies on: none. Currency judgements pass inside the Product Ontology domain (shared kernel). No row carries the existing artifacts from Product engineering, the proposed ontology to this subdomain, or the Technical Team's ontology methods to this subdomain.
+
+## Open questions
+
+1. No context-map row carries the existing artifacts from Product engineering (entry, open question 1).
+2. The row "proposed ontology" lands in Domain modeling & context mapping, not here (entry, open question 2).
+3. Existing artifacts holding personal data (entry, open question 3). The flag on "The existing artifacts" is open until it is answered.
+4. Where the inventory is kept, for how long, and whether it is redone during the build (entry, open question 4).
+5. Whether the Domain modeler's target judgement needs confirming like authority and currency (entry, open question 5).

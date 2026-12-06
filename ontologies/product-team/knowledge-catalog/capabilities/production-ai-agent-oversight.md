@@ -1,0 +1,114 @@
+---
+id: pt:catalog/capability/production-ai-agent-oversight
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/production-ai-agent-oversight]
+sources:
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent
+  - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - bss:catalog/contract/records-disposal
+  - bss:catalog/contract/legal-hold-handling
+  - tech:catalog/policy/model-providers-watched-in-automation-agent-tooling
+  - mgmt:catalog/capability/enterprise-risk-register
+---
+
+# Production AI agent oversight
+
+Watching the product's AI agent in production, keeping a trail of its actions, and halting or restricting it when it acts wrongly. In the journey *Keeping and disposing of records under the retention schedule* (`bss:journey/retention-and-disposal-cycle`) it is where the agent's logs, its action trail, are kept and disposed of under the schedule by their holder (stage 5, "Disposal by each holder").
+
+This is a candidate capability (`props.status: candidate`, `basis: map` in the graph). Nothing in this entry is agreed until its steward approves it.
+
+## Where it sits
+
+Subdomain **SRE**, in the Product Team's **Product Development** domain (`pt:subdomain/sre`): "keeping the product reliable, and handling incidents with Business Support's security operations where security is involved" (domain map). The Product Team "owns and oversees its own agent, within AI standards that the Technical Team proposes and the Management Team approves" ([policy](../policies/team-owns-and-oversees-its-own-ai-agent.md)).
+
+The graph relates the capability to:
+
+- **Technical standards** (Technical Team), proposal of the AI agent standards, and **Standards** (Management Team), their approval. Rows "Product engineering | approved standards" and "technical standards", into the Product Team (they land in Product engineering, not SRE).
+- **Automation & agent tooling** (Technical Team): agent tooling, watch on AI model providers and notice of a model change. Rows "SRE | observability practices & tooling" (Reliability & observability practices) and "Product engineering | Notice when an AI model provider changes a model or ends support".
+- **Catalog stewardship & change control** (Product Team, Product Ontology): correction of the catalog rule an agent acted on. No context-map row links SRE with it.
+- **Enterprise risk** (Management Team): the team's report of its own agents' risk. Row "SRE | The risk from the team's own AI agents | Out to the Management Team", carried by [`sre-to-enterprise-risk-risk-from-own-ai-agents`](../contracts/sre-to-enterprise-risk-risk-from-own-ai-agents.md).
+- **Records management & retention** (Business Support Team): the retention schedule and legal holds the agent's logs are kept under. No context-map row carries either to the Product Team.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- **Accountable:** Site reliability engineer (`pt:role/site-reliability-engineer`).
+- **Contributing:** Product engineer (`pt:role/product-engineer`): the agent action trail and halt controls in the product. Incident coordinator (`pt:role/incident-coordinator`): coordination when an agent's wrong action becomes an incident.
+
+## How it is done
+
+Candidate, from the graph: **mode** AI-led and human-approved, with deterministic as the secondary mode; **provider** in-house. Reason given: "Action trails and automatic halts are rule-based; a person must stay accountable for restricting or restoring the agent."
+
+## Starts when
+
+- The product's AI agent is in production: the trail is kept for as long as it runs.
+- Oversight, a customer or a member finds the agent acting wrongly (`pt:journey/ai-agent-misbehaviour`, stages 1 and 2), or a model it uses changes (`pt:journey/ai-model-change`, stages 2 and 5).
+- In the retention journey: entries of the action trail reach the end of their retention period, and the check against legal holds has been made (stage 4).
+- A report of the agent's risk is due (`pt:journey/ai-agent-misbehaviour`, stage 6; `mgmt:journey/ai-agent-risk-reporting`, stages 1 and 3).
+
+## Ends when
+
+- The agent's restriction, or its restoration, has taken effect on the Site reliability engineer's approval, or been declined.
+- In the retention journey: trail entries past their published period, with no hold, are disposed of; entries under a hold are kept.
+- A report of the agent's risk has gone to Enterprise risk.
+
+## Exceptions
+
+Settled by a recorded decision or a catalog rule:
+
+- **Legal holds** reach AI agent logs ([Business Support policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)): a log under a hold is not disposed of.
+- **The rule an agent acted on is corrected elsewhere**, in Catalog stewardship & change control (graph edge; `pt:journey/ai-agent-misbehaviour`, stage 4).
+- **Model providers are watched by the Technical Team**, not here ([`tech:catalog/policy/model-providers-watched-in-automation-agent-tooling`](../../../technical/knowledge-catalog/policies/model-providers-watched-in-automation-agent-tooling.md)).
+
+Not settled; each is an open question:
+
+- When the agent is halted automatically: the rules for an automatic halt are not recorded.
+- Who agrees that the agent may return to service after a halt (journey gap, `pt:journey/ai-agent-misbehaviour`, stage 5).
+- The AI standards are not written.
+
+## Rules it depends on
+
+- [The team owns and oversees its own AI agent](../policies/team-owns-and-oversees-its-own-ai-agent.md) (`pt`, application policy).
+- [The retention schedule and legal holds reach everything Durion holds](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (`bss`, application policy).
+- [AI model providers are watched in Automation & agent tooling](../../../technical/knowledge-catalog/policies/model-providers-watched-in-automation-agent-tooling.md) (`tech`, application policy).
+
+## Used by
+
+| Journey | Stage |
+| --- | --- |
+| `bss:journey/retention-and-disposal-cycle` | 5, Disposal by each holder |
+| `pt:journey/ai-agent-misbehaviour` | 1, 2 and 6 |
+| `pt:journey/ai-model-change` | 2 and 5 |
+| `pt:journey/security-incident-product-side` | 4 |
+| `pt:journey/external-change-into-roadmap` | 2 |
+| `pt:journey/agent-tool-exposure-request` | 6 |
+
+Other teams' journeys (from their graphs; not examined for this draft): `bss:journey/legal-hold` (4), `bss:journey/agent-and-service-identity-lifecycle` (3), `mgmt:journey/ai-agent-risk-reporting` (1 and 3), `tech:journey/model-change-notice` (6), `tech:journey/agent-evaluation-tooling-release` (5), `tech:journey/agent-control-tooling-release` (5), `tech:journey/agent-action-trail-tooling-release` (5), `tech:journey/agent-incident-learning` (1), `tech:journey/ai-agent-requirements-proposal` (5), `tech:journey/agent-action-observability-provision` (4).
+
+## Specification
+
+[`../specifications/production-ai-agent-oversight.feature`](../specifications/production-ai-agent-oversight.feature)
+
+## Contract
+
+[`../contracts/production-ai-agent-oversight.md`](../contracts/production-ai-agent-oversight.md) (draft)
+
+## Open questions
+
+1. **Who agrees the agent's return to service** after a halt (journey gap). The graph's mode reason makes the Site reliability engineer accountable for restoring; the journey says it is not decided. For the steward.
+2. **Automatic halts.** Which wrong actions halt the agent with no person's approval; the mode reason calls them "rule-based" and no rule is written. Needs agreement from `tech-ai-agent-engineering` (proposal) and `mgmt-shared-operations` (Standards).
+3. **The AI standards** that oversight works within are not written.
+4. **How the schedule and holds reach SRE.** No context-map row carries them (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, open question 2). Needs agreement from `bss-data-management-security`.
+5. **No retention period is published** for AI agent logs; what evidence of disposal is returned is not described (journey gap on stage 6).
+6. **The agent risk report:** its content, how often, and which role sends it (`mgmt:catalog/capability/enterprise-risk-register`, open question 3).
+7. **The trail may hold personal data** (what a customer asked the agent, for instance); no privacy requirement is published to SRE.
+8. **Outside law** on AI systems and on keeping or deleting their logs (US federal and the states involved; Canada): no source in the RAG.

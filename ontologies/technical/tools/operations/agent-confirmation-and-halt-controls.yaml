@@ -1,0 +1,196 @@
+# Tool design for the capability "Agent confirmation and halt controls". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/agent-confirmation-and-halt-controls, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: bss:journey/agent-and-service-identity-lifecycle, stage 3, and the capability contract only.
+# Kept visible: these operations are about DESIGNING and VERIFYING reusable controls. No operation here
+# sets a team's autonomy level, confirms an action, halts, restricts or restores an agent, or grants or
+# revokes an identity: the Product Team and Business Support do that. AI helps; a person verifies.
+
+id: "tech:tools/operations/agent-confirmation-and-halt-controls"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/agent-confirmation-and-halt-controls"
+contract: "tech:catalog/contract/agent-confirmation-and-halt-controls"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: tools-development sandboxes Durion provisions."
+
+operations:
+  - id: "tech:operation/agent-confirmation-and-halt-controls/propose-agent-controls"
+    purpose: "Design confirmation and halt controls with AI help in a tools-development sandbox and put them forward for verification."
+    kind: command
+    when_to_use: >-
+      Use it when AI agent requirements or a Product Team's need call for controls on an agent's
+      autonomy, the autonomy requirements are stated and a sandbox is ready. A person designs the
+      controls; an AI agent may help in a session that person drives.
+    when_not_to_use: >-
+      Never build in an autonomy level, a confirmation requirement or an automatic halt nobody stated.
+      Never build outside a tools-development sandbox or operate a control on a product.
+    inputs:
+      - fact: "The call for controls"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "An input fact. A Product Team's need has no context-map row into this subdomain (contract open question 1)."
+      - fact: "The autonomy requirements"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+        note: "From Agent requirements drafting; none is approved (contract open question 4)."
+      - fact: "The mapping onto the tool catalog"
+        from: "tech:role/mcp-generator-maintainer"
+        personal_data: false
+        required: conditional
+        note: "When the controls are linked to the tool catalog; how a confirmation requirement is declared is open (contract open question 2)."
+      - fact: "A ready sandbox"
+        from: "tech:subdomain/tools-development-sandboxes"
+        personal_data: false
+        required: always
+      - fact: "Test data"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Which data may enter a sandbox is not stated; the flag is false on the footing that no personal data is used."
+    outputs:
+      - fact: "Built controls, awaiting verification"
+        to: "tech:role/agent-tooling-engineer"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 4]
+    errors:
+      - "tech.not-ready.no-control-call-stated"
+      - "tech.undecided.autonomy-levels-not-defined"
+      - "tech.undecided.confirmation-requirement-declaration"
+      - "tech.undecided.automatic-halt-rules-not-written"
+      - "tech.not-ready.tooling-sandbox-not-ready"
+      - "tech.undecided.sandbox-data-rules-not-stated"
+      - "tech.undecided.agent-tooling-for-corporate-systems"
+      - "tech.declined.outside-agent-confirmation-and-halt-controls"
+    permission: "tech:permission/agent-confirmation-and-halt-controls/propose-agent-controls"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+        - "tech:role/mcp-generator-maintainer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/agent-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "The built controls, before any team can rely on them."
+    open: true
+    open_note: "Contract open questions 1 to 5: route of a team's need, declaring confirmation, automatic halts, autonomy levels, corporate systems."
+
+  - id: "tech:operation/agent-confirmation-and-halt-controls/approve-agent-controls"
+    purpose: "Verify built controls, so that Product Teams can rely on them as safeguards over their agents."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Agent tooling engineer role has checked that the controls let a
+      team set an autonomy level, require confirmation and halt its agent, carry no rule of their own
+      and were tested in a tools-development sandbox.
+    when_not_to_use: >-
+      Never called by an AI agent. It operates no control on any agent and requires no team to adopt.
+    inputs:
+      - fact: "Built controls, awaiting verification"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+      - fact: "The verification or the decline"
+        from: "tech:role/agent-tooling-engineer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The verified controls"
+        to: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [1, 3, 4, 5, 6]
+    errors:
+      - "tech.not-found.agent-controls-not-found"
+      - "tech.undecided.agent-controls-route-to-teams"
+    permission: "tech:permission/agent-confirmation-and-halt-controls/approve-agent-controls"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: no context-map row carries the verified controls to a Product Team."
+
+  - id: "tech:operation/agent-confirmation-and-halt-controls/decline-agent-controls"
+    purpose: "Decline built controls, so that they do not stand."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Agent tooling engineer role does not accept the built controls.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no controls verified earlier.
+    inputs:
+      - fact: "Built controls, awaiting verification"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+      - fact: "The verification or the decline"
+        from: "tech:role/agent-tooling-engineer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That no controls stand"
+        to: "tech:role/agent-tooling-engineer"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [1]
+    errors:
+      - "tech.not-found.agent-controls-not-found"
+      - "tech.declined.agent-controls-not-accepted"
+    permission: "tech:permission/agent-confirmation-and-halt-controls/decline-agent-controls"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/agent-confirmation-and-halt-controls/read-agent-controls"
+    purpose: "Read the verified controls and what they let a team do."
+    kind: query
+    when_to_use: >-
+      Use it when a team deploying an agent is to be offered controls, or when the controls are to be
+      mapped onto a generated tool catalog.
+    when_not_to_use: >-
+      It never returns built controls as verified. It returns no team's settings or halts.
+    inputs:
+      - fact: "The call for controls"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The verified controls"
+        to: "tech:role/agent-tooling-engineer"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 3, 6]
+    errors:
+      - "tech.not-ready.agent-controls-not-verified"
+      - "tech.not-found.agent-controls-not-found"
+    permission: "tech:permission/agent-confirmation-and-halt-controls/read-agent-controls"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+        - "tech:role/mcp-generator-maintainer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: no context-map row carries the controls to a Product Team, so the Site reliability engineer and the Contract and tool curator are not callers."
+
+open_questions:
+  - "No event is emitted: no cross-domain contract carries the controls to a Product Team."
+  - "No operation sets, confirms, halts or restores: the Product Team operates its controls on its own agent."
+  - "No review of the personal-data flags by Data Management & Security has been done; test data is open."

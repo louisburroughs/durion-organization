@@ -1,0 +1,243 @@
+# Tool design for the capability "MCP specification tracking". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/mcp-specification-tracking, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/technology-scouting-to-experiment, stage 1, and the capability contract only.
+# Kept visible: no operation here releases a generator, regenerates a product's tool catalog, tells
+# adopting teams or passes a change to Technology research & experiments (no context-map row).
+
+id: "tech:tools/operations/mcp-specification-tracking"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/mcp-specification-tracking"
+contract: "tech:catalog/contract/mcp-specification-tracking"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Technical Team lab register Durion builds."
+
+operations:
+  - id: "tech:operation/mcp-specification-tracking/check-mcp-specification"
+    purpose: "Check whether the MCP specification body has published a new or changed version since the last recorded one."
+    kind: query
+    when_to_use: >-
+      Use it to watch the MCP specification, with or without a person present, within the limits
+      of unattended watching.
+    when_not_to_use: >-
+      It records and changes nothing. It does not watch the OpenAPI specification or knowledge
+      formats. Do not report a change on a guess when the specification cannot be read.
+    inputs:
+      - fact: "The published specification change"
+        from: "external party: specification bodies"
+        personal_data: false
+        required: always
+        note: "Open: through what it is received (contract open question 6)."
+      - fact: "The limits of unattended watching"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Not recorded (contract open question 2)."
+    outputs:
+      - fact: "The published specification change"
+        to: "tech:role/mcp-generator-maintainer"
+        personal_data: false
+    preconditions: []
+    guarantees: [3, 6]
+    errors:
+      - "tech.provider-unavailable.mcp-specification-not-readable"
+      - "tech.undecided.mcp-watch-limits-not-set"
+    permission: "tech:permission/mcp-specification-tracking/check-mcp-specification"
+    callers:
+      roles:
+        - "tech:role/mcp-generator-maintainer"
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 and 6: the limits of the watch, and how the specification is received."
+
+  - id: "tech:operation/mcp-specification-tracking/propose-generator-update"
+    purpose: "Record a published specification change in Durion's own terms, with its effect on the generators and the generator update it calls for, for the MCP generator maintainer to approve."
+    kind: command
+    when_to_use: >-
+      Use it when a new or changed version of the MCP specification is detected. An AI agent may
+      draft it with no person present; nothing takes effect until the MCP generator maintainer
+      approves.
+    when_not_to_use: >-
+      It changes no generator and releases nothing. It does not tell adopting teams, regenerate a
+      product's catalog or track a mandatory change. Do not use it to pass a change to scouting or
+      the research agenda: no link is agreed.
+    inputs:
+      - fact: "The published specification change"
+        from: "external party: specification bodies"
+        personal_data: false
+        required: always
+      - fact: "The current generators"
+        from: "tech:subdomain/mcp-tool-generation"
+        personal_data: false
+        required: always
+      - fact: "The effect on agent frameworks and model integration"
+        from: "tech:role/agent-tooling-engineer"
+        personal_data: false
+        required: conditional
+        note: "When the change touches agent frameworks or model integration; how it arrives is open (entry, open question 8)."
+    outputs:
+      - fact: "The specification change record"
+        to: "tech:role/mcp-generator-maintainer"
+        personal_data: false
+      - fact: "The effect assessment"
+        to: "tech:role/mcp-generator-maintainer"
+        personal_data: false
+      - fact: "The proposed generator update"
+        to: "tech:role/mcp-generator-maintainer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 3, 4, 5, 6]
+    errors:
+      - "tech.not-ready.mcp-change-effect-not-assessed"
+      - "tech.undecided.mcp-watch-limits-not-set"
+      - "tech.undecided.mcp-change-handover-not-agreed"
+      - "tech.declined.outside-mcp-specification-tracking"
+      - "tech.provider-unavailable.mcp-specification-not-readable"
+    permission: "tech:permission/mcp-specification-tracking/propose-generator-update"
+    callers:
+      roles:
+        - "tech:role/mcp-generator-maintainer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/mcp-generator-maintainer"
+      moment: before_effect
+      what_is_approved: "That the change is read right, its effect on the generators is assessed right and the proposed update is the one to make."
+    open: true
+    open_note: "Contract open questions 2, 3 and 4: the limits, the boundary with generation, and passing a change on."
+
+  - id: "tech:operation/mcp-specification-tracking/approve-generator-update"
+    purpose: "Approve a proposed generator update so that it can be taken forward to release."
+    kind: command
+    when_to_use: >-
+      Use it when the MCP generator maintainer has reviewed a proposed generator update and agrees
+      it. The approved update is taken up in MCP tool catalog generation.
+    when_not_to_use: >-
+      Never unattended. Approving releases no generator by itself, regenerates no product's catalog
+      and asks nothing of any team.
+    inputs:
+      - fact: "The proposed generator update"
+        from: "tech:subdomain/mcp-tool-generation"
+        personal_data: false
+        required: always
+      - fact: "The approval or decline of a generator update"
+        from: "tech:role/mcp-generator-maintainer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved generator update"
+        to: "tech:subdomain/mcp-tool-generation"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 4]
+    errors:
+      - "tech.not-found.mcp-specification-change-not-found"
+      - "tech.not-ready.mcp-change-effect-not-assessed"
+    permission: "tech:permission/mcp-specification-tracking/approve-generator-update"
+    callers:
+      roles:
+        - "tech:role/mcp-generator-maintainer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/mcp-generator-maintainer"
+      moment: before_effect
+      what_is_approved: "The generator update, before it goes to release."
+    open: true
+    open_note: "Contract open question 3: where tracking stops and generator update begins."
+
+  - id: "tech:operation/mcp-specification-tracking/decline-generator-update"
+    purpose: "Decline a proposed generator update, so that it does not go to release."
+    kind: command
+    when_to_use: >-
+      Use it when the MCP generator maintainer does not agree a proposed generator update. The
+      specification change record stands.
+    when_not_to_use: >-
+      Never unattended. What follows a decline is not recorded: do not assume a revised proposal or
+      a notice to anyone.
+    inputs:
+      - fact: "The proposed generator update"
+        from: "tech:subdomain/mcp-tool-generation"
+        personal_data: false
+        required: always
+      - fact: "The approval or decline of a generator update"
+        from: "tech:role/mcp-generator-maintainer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The specification change record"
+        to: "tech:role/mcp-generator-maintainer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2]
+    errors:
+      - "tech.not-found.mcp-specification-change-not-found"
+      - "tech.declined.generator-update-declined"
+    permission: "tech:permission/mcp-specification-tracking/decline-generator-update"
+    callers:
+      roles:
+        - "tech:role/mcp-generator-maintainer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/mcp-generator-maintainer"
+      moment: before_effect
+      what_is_approved: "The decision not to take the generator update to release."
+    open: true
+    open_note: "Contract open question 5: what follows a declined update."
+
+  - id: "tech:operation/mcp-specification-tracking/list-specification-changes"
+    purpose: "List the specification changes recorded, with their effect assessments and whether each update was approved or declined."
+    kind: query
+    when_to_use: >-
+      Use it to see which MCP specification changes are recorded and where each stands, or for the
+      Agent tooling engineer to see changes that may bear on agent frameworks and model integration.
+    when_not_to_use: >-
+      It changes nothing. It is not a notice to adopting teams and not a list of what any Product
+      Team has regenerated.
+    inputs:
+      - fact: "The specification change record"
+        from: "tech:subdomain/mcp-tool-generation"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The specification change record"
+        to: "tech:role/mcp-generator-maintainer"
+        personal_data: false
+      - fact: "The effect assessment"
+        to: "tech:role/agent-tooling-engineer"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "tech.not-found.mcp-specification-change-not-found"
+      - "tech.not-ready.generator-update-not-approved"
+    permission: "tech:permission/mcp-specification-tracking/list-specification-changes"
+    callers:
+      roles:
+        - "tech:role/mcp-generator-maintainer"
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No operation passes a specification change to scouting or the research agenda: no context-map row runs from MCP tool generation to Technology research & experiments (contract open question 4)."
+  - "No operation releases a generator or tells adopting teams: those sit in MCP tool catalog generation and Component adoption support (tech:journey/mcp-specification-change-uptake, stages 3 and 4)."
+  - "The secondary mode (AI-autonomous) shows only as unattended checking and drafting; whether any recording takes effect without approval is not recorded (contract open question 2)."
+  - "Other journeys use this capability; those uses are outside this design."

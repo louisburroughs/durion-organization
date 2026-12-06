@@ -1,0 +1,152 @@
+# Tool design for the capability "Marketing goal setting". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/marketing-goal-setting, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a draft is not the team's goals until the team has agreed it by
+# consensus; Business Support sets no goal; nothing AI supplies is a goal.
+
+id: "pt:tools/operations/marketing-goal-setting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/marketing-goal-setting"
+contract: "pt:catalog/contract/marketing-goal-setting"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a customer sales and contract application."
+
+operations:
+  - id: "pt:operation/marketing-goal-setting/propose-marketing-goals"
+    purpose: "Record a draft of the marketing goals and their measures, per segment and channel, for the team to agree."
+    kind: command
+    when_to_use: >-
+      Use it when the Product marketer has drafted the marketing goals, with data and candidate measures from an AI agent if wanted.
+      The draft is marked as one the team has not agreed.
+    when_not_to_use: >-
+      Never use it with no person present.
+      It does not make the goals the team's: that needs the team's consensus.
+      Do not use it to ask Business Support to choose the goals; it supplies the method only.
+    inputs:
+      - fact: "Baselines (commercial)"
+        from: "pt:subdomain/business-analytics"
+        personal_data: false
+        required: open
+        note: "Whether baselines are a condition is open (contract open question 4)."
+      - fact: "The method for choosing goals and measures"
+        from: "bss:subdomain/marketing-methods-training"
+        personal_data: false
+        required: conditional
+        note: "When the team uses it; not a condition."
+      - fact: "Data and candidate measures"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "Supplied by AI for the Product marketer to choose from."
+      - fact: "The marketing fund committed"
+        from: "pt:subdomain/profit-participation-allocation"
+        personal_data: false
+        required: open
+        note: "How the fund bears on the goals is open (contract open question 5)."
+    outputs:
+      - fact: "The draft of the marketing goals"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 4, 5]
+    errors:
+      - "pt.undecided.commercial-goal-period-undefined"
+      - "pt.undecided.goal-measure-definitions-undefined"
+    permission: "pt:permission/marketing-goal-setting/propose-marketing-goals"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+        - "pt:role/business-analyst"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Period, measures, segments and channels, baselines and the marketing fund are open (contract open questions 1, 2, 4 and 5)."
+
+  - id: "pt:operation/marketing-goal-setting/publish-agreed-marketing-goals"
+    purpose: "Make the marketing goals and measures the team has agreed by consensus stand as the team's marketing goals and agreed measures."
+    kind: command
+    when_to_use: >-
+      Use it once the team has reached consensus on a recorded draft.
+    when_not_to_use: >-
+      Never use it for a draft the team has not agreed, or on a vote or a tie-breaker.
+      Never use it with no person present.
+      It does not change goals already agreed: how they are changed is open.
+    inputs:
+      - fact: "The draft of the marketing goals"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+      - fact: "The team's consensus decision on the draft"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The team's marketing goals and agreed measures"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+      - fact: "The team's marketing goals and agreed measures"
+        to: "pt:subdomain/business-analytics"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 3]
+    errors:
+      - "pt.not-ready.marketing-goals-not-drafted"
+      - "pt.declined.consensus-not-reached"
+      - "pt.declined.vote-or-tie-breaker"
+      - "pt.undecided.decision-revisiting"
+    permission: "pt:permission/marketing-goal-setting/publish-agreed-marketing-goals"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Changing agreed goals is open (contract open question 3)."
+
+  - id: "pt:operation/marketing-goal-setting/read-marketing-goals"
+    purpose: "Read the team's marketing goals and agreed measures, or a draft marked as a draft."
+    kind: query
+    when_to_use: >-
+      Use it when marketing effectiveness, channel performance or commercial results are measured against the goals, or when a draft is reviewed.
+    when_not_to_use: >-
+      It changes nothing and never gives a draft as the team's goals.
+    inputs:
+      - fact: "Which marketing goals are asked about"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The marketing goals and their measures, and whether the team has agreed them"
+        to: "pt:subdomain/business-analytics"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.marketing-goals-not-found"
+      - "pt.not-ready.marketing-goals-not-agreed"
+    permission: "pt:permission/marketing-goal-setting/read-marketing-goals"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+        - "pt:role/business-analyst"
+        - "pt:role/account-executive"
+        - "pt:role/consensus-facilitator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: the goals stay inside Go-to-Market, and no context-map row carries the draft to Consensus decisions & escalation (contract open question 6)."
+  - "The personal-data flags assume goals are set per segment and channel and name no person; not reviewed by Data Management & Security."

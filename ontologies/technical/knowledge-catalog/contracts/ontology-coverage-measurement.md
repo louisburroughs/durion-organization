@@ -1,0 +1,116 @@
+---
+id: tech:catalog/contract/ontology-coverage-measurement
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/ontology-coverage-measurement
+graph_nodes: [tech:capability/ontology-coverage-measurement]
+sources:
+  - tech:catalog/capability/ontology-coverage-measurement
+  - tech:catalog/specification/ontology-coverage-measurement
+  - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - tech:catalog/contract/migration-method-development
+  - tech:catalog/contract/technology-transfer-experiments
+  - tech:catalog/contract/sandbox-provisioning
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/context-map.md
+---
+
+# Ontology coverage measurement: capability contract
+
+Promises the Technical Team, and the Product Teams that take up the tooling, that a coverage measurement states how much of a domain an ontology covers against a named coverage definition, changes nothing in the ontology and requires nothing of its team; that the Technical Team measures only in its tools-development sandboxes; and that coverage tooling is offered only once validated, for teams to run by their own choice. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The ontology to measure | A product ontology, or the ontology of an application after a trial transfer, in a tools-development sandbox | A Product Team's Product Ontology domain, held there; in the migration journey, Technology transfer experiments (Experimentation & Innovation). Open: no context-map row carries a trial's ontology here (entry, open question 5) | no. Open: whether a product ontology's RAG holds personal data (entry, open question 8) | always |
+| The coverage definition | What coverage is measured against | Ontology engineering methods, Ontology methodologist (row "quality criteria"; graph contributing role). Open: what it holds (entry, open question 1) | no | always |
+| The sources the AI compares against, and the limits of the comparison | Which sources an ontology is compared with, and within which limits | Open (entry, open question 3) | no | Open |
+| That a tools-development sandbox is ready | An isolated, non-production sandbox for the Technical Team's own measurement | Tools-development sandboxes (`tech:catalog/contract/sandbox-provisioning`) | no | when the Technical Team measures |
+| That a tooling version is validated | That the coverage tooling has been validated on more than one ontology | Generalization & validation, Cross-context validation (`tech:journey/ontology-quality-tool-release`, stage 3; candidate) | no | for tooling to be offered |
+| The Ontology quality toolsmith's review | The toolsmith's view, afterwards, of whether an AI estimate is sound | Ontology quality toolsmith (`tech:role/ontology-quality-toolsmith`) | no | after a measurement is recorded |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The coverage measurement | How much of the domain an ontology covers, with the coverage definition it was measured against and whether AI estimated it | The role that asked for it, inside the subdomain. To Technology portability & migration methods: open, no context-map row (entry, open question 5) | no |
+| The offered coverage tooling | A validated version of the tooling a Product Team may run on its own ontology | Catalog stewardship & change control, Product Teams (cross-domain contract on the row "ontology validation tooling") | no |
+
+## Preconditions
+
+1. An ontology to measure is given (entry, Starts when; first scenario).
+2. A coverage definition exists for it, from Ontology engineering methods ("Coverage is measured against the coverage definition"; row "quality criteria"). Open: what it holds (entry, open question 1).
+3. For the Technical Team's own measurement: a tools-development sandbox is ready for it ("The Technical Team measures coverage only in its tools-development sandboxes"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`).
+4. For tooling to be offered: the version has been validated on more than one ontology ("Coverage tooling is offered for Product Teams to run themselves"; `tech:journey/ontology-quality-tool-release`, stage 3, candidate).
+5. For a measurement to be read: it has been recorded (guarantee 1).
+
+## Guarantees
+
+1. A coverage measurement states how much of the domain the ontology covers and names the coverage definition it was measured against ("Coverage is measured against the coverage definition").
+2. Measuring changes no entry of the ontology, approves nothing and requires nothing of the Product Team, which remains accountable for its ontology ("Measuring coverage changes nothing in the ontology measured"; `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`).
+3. An AI estimate is recorded as such without waiting for a person, and the Ontology quality toolsmith reviews it afterwards ("An AI estimate of coverage is reviewed after it is recorded"). Rests on the graph's candidate mode.
+4. The Technical Team's own measurements run only in a tools-development sandbox; nothing is run in production ("The Technical Team measures coverage only in its tools-development sandboxes").
+5. Coverage tooling is offered only once validated, for each Product Team to run on its own ontology by its own choice; the offer is not an approval gate ("Coverage tooling is offered for Product Teams to run themselves"; Technical context map, domain coupling, "Open host service").
+
+Not promised, because nothing recorded supports it: that a measurement shows an ontology preserved after a transfer (entry, open question 2); which meaning of coverage is measured (entry, open question 1); that a Product Team's results reach the Technical Team (entry, open question 4); what follows an estimate found wrong (entry, open question 6).
+
+## Error behaviour
+
+Codes marked (existing) are in the Technical `errors.md`; the others are new and are reported in the run notes.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A measurement is asked for and no ontology to measure is given or found | `tech.not-found.ontology-to-measure-not-found` | Nothing is measured | States which ontology is meant |
+| No coverage definition exists for what is to be measured | `tech.not-ready.coverage-definition-not-available` | Nothing is measured | Asks the Ontology methodologist for a definition (Ontology engineering methods) |
+| It is needed whether coverage means the domain covered or the artefacts complete (guide 6) | `tech.undecided.coverage-meaning-not-agreed` | No measurement is recorded under the meaning in doubt | Stops and raises the open question (entry, open question 1) |
+| An AI comparison is to run and its sources and limits are not set | `tech.undecided.coverage-comparison-limits-not-set` | No AI estimate is recorded; a plain count of entries may still be | Stops and raises the open question (entry, open question 3) |
+| The Technical Team is to measure and no tools-development sandbox is ready | `tech.not-ready.measurement-sandbox-not-available` | Nothing is measured anywhere else (guarantee 4) | Asks the Sandbox steward for a sandbox |
+| A product's ontology or data is to enter a Technical Team sandbox for measurement | `tech.undecided.sandbox-data-rules-not-stated` (existing) | No product data enters the sandbox | Stops and raises the open question |
+| A measurement of a trial transfer is to be shown as preserving the ontology | `tech.undecided.ontology-preservation-measure-not-defined` (existing) | The measurement stands as a measurement; nothing is shown as preserving the ontology | Stops and raises the open question (entry, open question 2) |
+| A trial's ontology is to arrive from Technology transfer experiments, or a measurement to go to Technology portability & migration methods, by a link no context-map row carries | `tech.undecided.coverage-measurement-route-not-agreed` | Nothing crosses on an assumed link | Stops and raises the open question (entry, open question 5). The receiving side raises `tech.undecided.migration-method-input-not-agreed` (existing) |
+| Tooling is to be offered and the version has not been validated on more than one ontology | `tech.not-ready.coverage-tooling-not-validated` | Nothing is offered (guarantee 5) | Asks Cross-context validation to validate it |
+| A Product Team's results are to be passed to the Technical Team | `tech.undecided.coverage-results-sharing-not-defined` | Nothing is passed | Stops and raises the open question (entry, open question 4) |
+| The Ontology quality toolsmith finds an AI estimate wrong at the review | `tech.undecided.coverage-measurement-found-wrong-at-review` | The finding is recorded with the measurement; nothing else changes | Stops and raises the open question (entry, open question 6) |
+| The measurement is asked to change an ontology's entries, approve or hold a team's ontology or release, require anything of a team, or run in production | `tech.declined.outside-ontology-coverage-measurement` | Nothing of it is done (guarantees 2 and 4) | The Product Team's Catalog stewardship & change control changes its own ontology and decides its own release |
+| A measurement is asked for and none is recorded for the ontology meant | `tech.not-found.coverage-measurement-not-found` | Nothing changes | Checks which ontology or measurement is meant |
+
+## Rules enforced
+
+- `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`: guarantees 2 and 5 and `tech.declined.outside-ontology-coverage-measurement`.
+- `tech:catalog/policy/tools-development-sandboxes-are-non-production`: precondition 3, guarantee 4 and the two sandbox errors.
+
+## Related capabilities
+
+Edges to other capabilities of `tech:journey/migration-method-development` only. Report only; proposed.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `tech:capability/technology-transfer-experiments` | precedes | `tech:capability/ontology-coverage-measurement` | Journey order (stage 3, then stage 4). Not `requires`: no context-map row carries a trial's ontology here and what a transfer is measured against is not defined (entry, open questions 2 and 5) |
+| `tech:capability/ontology-coverage-measurement` | requires | `tech:capability/sandbox-provisioning` | Precondition 3 (for the Technical Team's own measurement) holds only because Sandbox provisioning made a tools-development sandbox ready (stage 3) |
+| `tech:capability/ontology-coverage-measurement` | parallel_with | `tech:capability/ontology-consistency-checking` | Both in stage 4, "Check that the ontology survived the transfer" |
+| `tech:capability/ontology-coverage-measurement` | precedes | `tech:capability/portability-pattern-capture` | Journey order (stage 4, then stage 5). Not `requires`: no row carries the measurement to Technology portability & migration methods, and preservation is not defined |
+
+## Links
+
+- Capability entry: [`../capabilities/ontology-coverage-measurement.md`](../capabilities/ontology-coverage-measurement.md)
+- Specification: [`../specifications/ontology-coverage-measurement.feature`](../specifications/ontology-coverage-measurement.feature)
+- Rules: [`product-teams-stay-accountable-for-their-ontologies`](../policies/product-teams-stay-accountable-for-their-ontologies.md); [`tools-development-sandboxes-are-non-production`](../policies/tools-development-sandboxes-are-non-production.md)
+- Decisions: Technical domain map, Knowledge Engineering and purpose; scope decision "Production operations"; Decisions from review, "Lab environments"
+- Cross-domain contracts it relies on: [`ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling`](ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling.md) (the offered tooling). None for the migration journey's hand-overs (entry, open question 5).
+
+## Open questions
+
+1. What coverage means and what the coverage definition holds (entry, open question 1): precondition 2 cannot be traced to a capability with a contract.
+2. What "without losing its ontology" is measured against (entry, open question 2): nothing is promised about preservation.
+3. The sources and limits of the AI comparison (entry, open question 3): the third input is open.
+4. Whether a Product Team's results are shared back (entry, open question 4).
+5. The migration journey's hand-overs with no context-map row (entry, open question 5).
+6. What follows an estimate found wrong at the review (entry, open question 6).
+7. Guarantee 3 rests on the graph's candidate mode; guarantees 2, 4 and 5 on recorded decisions and draft policies; precondition 4 on a candidate journey.

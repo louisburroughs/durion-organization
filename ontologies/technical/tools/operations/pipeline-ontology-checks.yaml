@@ -1,0 +1,158 @@
+# Tool design for the capability "Pipeline ontology checks". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/pipeline-ontology-checks, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: pt:journey/feature-delivery, stage 6, and the capability contract.
+# Kept visible: the Technical Team runs no team's pipeline. The check operation is what the
+# released checks offer a Product Team that runs them in its own pipeline; its findings stay
+# with the team and approve or block nothing. Packaging the checks as pipeline steps is
+# Ontology check integration's (CI/CD practices & pipeline tooling), not an operation here.
+
+id: "tech:tools/operations/pipeline-ontology-checks"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/pipeline-ontology-checks"
+contract: "tech:catalog/contract/pipeline-ontology-checks"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: ontology quality tooling Durion builds."
+
+operations:
+  - id: "tech:operation/pipeline-ontology-checks/publish-pipeline-ontology-checks"
+    purpose: "Make a release of ontology checks, packaged from validated measurements, available to CI/CD practices & pipeline tooling."
+    kind: command
+    when_to_use: >-
+      Use it when coverage, freshness or consistency measurements have been validated on more than
+      one ontology and packaged as checks in a tools-development sandbox, so that CI/CD practices &
+      pipeline tooling can turn them into pipeline steps.
+    when_not_to_use: >-
+      Do not include a measurement that has not been validated. It does not package pipeline steps,
+      run any team's pipeline or require a team to adopt the checks, and it reaches no Product
+      Team directly while the route is open.
+    inputs:
+      - fact: "A validated measurement"
+        from: "tech:subdomain/ontology-quality-validation-tooling"
+        personal_data: false
+        required: always
+      - fact: "A tools-development sandbox ready for the packaging"
+        from: "tech:subdomain/tools-development-sandboxes"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A release of the pipeline ontology checks"
+        to: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2]
+    errors:
+      - "tech.not-ready.ontology-measurement-not-validated"
+      - "tech.not-ready.measurement-sandbox-not-available"
+      - "tech.undecided.coverage-meaning-not-agreed"
+      - "tech.undecided.pipeline-ontology-checks-route-to-teams"
+      - "tech.declined.outside-pipeline-ontology-checks"
+    permission: "tech:permission/pipeline-ontology-checks/publish-pipeline-ontology-checks"
+    callers:
+      roles:
+        - "tech:role/ontology-quality-toolsmith"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 and 3: the onward route to Product Teams and the line with Ontology check integration."
+
+  - id: "tech:operation/pipeline-ontology-checks/check-ontology"
+    purpose: "Run the released ontology checks on a team's own ontology in the team's pipeline and give the team the findings."
+    kind: query
+    when_to_use: >-
+      Use it in a Product Team's own pipeline when a built feature is tested against the product's
+      contracts and catalog rules, or whenever the team chooses to check its ontology.
+    when_not_to_use: >-
+      It changes no entry of the ontology and approves or blocks no release; what a failed check
+      means for the release is the team's decision and is not yet defined. The Technical Team never
+      runs it for a team, and the findings are not passed to the Technical Team.
+    inputs:
+      - fact: "The team's own ontology"
+        from: "pt:role/catalog-steward"
+        personal_data: false
+        required: always
+        note: "The product ontology stays with the team. Whether its RAG holds personal data is open."
+      - fact: "A release of the pipeline ontology checks"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Which row carries the release to the team is open (contract open question 1)."
+    outputs:
+      - fact: "Ontology check findings"
+        to: "pt:role/delivery-engineer"
+        personal_data: false
+    preconditions: [3, 4]
+    guarantees: [3, 4, 5]
+    errors:
+      - "tech.not-found.ontology-to-measure-not-found"
+      - "tech.not-ready.pipeline-ontology-checks-not-published"
+      - "tech.undecided.ontology-check-failure-effect-not-defined"
+      - "tech.undecided.ontology-check-findings-sharing-not-defined"
+      - "tech.declined.outside-pipeline-ontology-checks"
+    permission: "tech:permission/pipeline-ontology-checks/check-ontology"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+        - "pt:role/product-engineer"
+        - "pt:role/catalog-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2: how a failed check bears on the team's release decision."
+
+  - id: "tech:operation/pipeline-ontology-checks/list-pipeline-ontology-checks"
+    purpose: "List the released pipeline ontology checks and what each tests, or that none is released yet."
+    kind: query
+    when_to_use: >-
+      Use it when CI/CD practices & pipeline tooling, or a Product Team, wants to know which ontology
+      checks are released and what each tests.
+    when_not_to_use: >-
+      It changes nothing and shows no team's findings or which teams run the checks.
+    inputs:
+      - fact: "A release of the pipeline ontology checks"
+        from: "tech:subdomain/ontology-quality-validation-tooling"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A release of the pipeline ontology checks"
+        to: "tech:role/pipeline-tooling-engineer"
+        personal_data: false
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "tech.not-ready.pipeline-ontology-checks-not-published"
+    permission: "tech:permission/pipeline-ontology-checks/list-pipeline-ontology-checks"
+    callers:
+      roles:
+        - "tech:role/ontology-quality-toolsmith"
+        - "tech:role/pipeline-tooling-engineer"
+        - "pt:role/delivery-engineer"
+        - "pt:role/catalog-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "tech:event/pipeline-ontology-checks/ontology-checks-released"
+    direction: emits
+    fact: "That a release of the pipeline ontology checks is available, with what each check tests"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ontology-quality-validation-tooling-to-ci-cd-practices-pipeline-tooling-ontology-checks"
+    counterpart: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+    operation: "tech:operation/pipeline-ontology-checks/publish-pipeline-ontology-checks"
+
+open_questions:
+  - "No event goes to a Product Team: which row carries the checks on to a team is not recorded (contract open question 1)."
+  - "No operation warns teams running a faulty check or withdraws a release: no validation-tooling fault notification capability exists (contract open question 5)."
+  - "The check operation is a query because it changes nothing; whether a team's pipeline stops on a failed check is the team's and is not defined."
+  - "Other journeys use this capability (guideline revision, pre-release check, ontology build and others); only their shared needs are designed here."

@@ -1,0 +1,164 @@
+# Tool design for the capability "OpenAPI specification generation". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/openapi-specification-generation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: pt:journey/existing-product-ontology-build, stage 19, and the capability contract.
+# Kept visible: the Technical Team runs no team's pipeline. The issue operation is what the
+# released tooling offers a Product Team that runs it in its own pipeline; the document stays
+# with the team. Rejecting missing or stale documentation is Documentation and permissions
+# checks' (CI/CD practices & pipeline tooling), not an operation here.
+
+id: "tech:tools/operations/openapi-specification-generation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/openapi-specification-generation"
+contract: "tech:catalog/contract/openapi-specification-generation"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: API and tool catalog generators."
+
+operations:
+  - id: "tech:operation/openapi-specification-generation/publish-openapi-generation-tooling"
+    purpose: "Make a release of the OpenAPI generation tooling available, saying what it generates from and what the OpenAPI document holds."
+    kind: command
+    when_to_use: >-
+      Use it when the OpenAPI generation tooling has been built or revised, to the API documentation
+      standards and the OpenAPI specification, and tested in a tools-development sandbox.
+    when_not_to_use: >-
+      Do not release tooling that has not been tested in a sandbox. It runs no team's pipeline,
+      requires no team to adopt the tooling and reaches no Product Team directly while the route is open.
+    inputs:
+      - fact: "The API documentation standards"
+        from: "tech:subdomain/technical-standards"
+        personal_data: false
+        required: always
+        note: "Binding on teams only once approved by the Management Team's Standards subdomain."
+      - fact: "The OpenAPI specification"
+        from: "external party: specification body"
+        personal_data: false
+        required: always
+        note: "Which version is open (contract open question 4)."
+      - fact: "The MCP generators' requirements on the document"
+        from: "tech:subdomain/mcp-tool-generation"
+        personal_data: false
+        required: open
+        note: "Not recorded (contract open question 4)."
+      - fact: "A tools-development sandbox"
+        from: "tech:subdomain/tools-development-sandboxes"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A release of the OpenAPI generation tooling"
+        to: "tech:subdomain/mcp-tool-generation"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "tech.not-ready.api-tooling-sandbox-not-available"
+      - "tech.undecided.api-contract-tooling-route-to-teams"
+      - "tech.declined.outside-api-contract-tooling"
+    permission: "tech:permission/openapi-specification-generation/publish-openapi-generation-tooling"
+    callers:
+      roles:
+        - "tech:role/api-contract-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 and 4: the route to Product Teams, the OpenAPI version and the MCP generators' requirements."
+
+  - id: "tech:operation/openapi-specification-generation/issue-openapi-document"
+    purpose: "Generate a product's OpenAPI document from its API source in the team's own pipeline."
+    kind: command
+    when_to_use: >-
+      Use it in a Product Team's own pipeline when the product's API source or its documentation
+      annotations change, or when the team aligns its existing API documentation.
+    when_not_to_use: >-
+      It describes only what the API source declares and changes nothing in the source or the
+      contracts; it does not decide whether incomplete documentation is rejected. The Technical
+      Team never runs it for a team, and the document stays with the team.
+    inputs:
+      - fact: "The product's API source"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+      - fact: "A release of the OpenAPI generation tooling"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Which row carries the tooling to the team is open (contract open question 1)."
+    outputs:
+      - fact: "The OpenAPI document"
+        to: "pt:role/contract-and-tool-curator"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [2, 3, 4, 5]
+    errors:
+      - "tech.not-ready.openapi-generation-tooling-not-released"
+      - "tech.not-found.api-source-not-found"
+      - "tech.undecided.generation-on-incomplete-documentation"
+      - "tech.undecided.generation-for-other-technologies"
+      - "tech.declined.outside-api-contract-tooling"
+    permission: "tech:permission/openapi-specification-generation/issue-openapi-document"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+        - "pt:role/delivery-engineer"
+        - "pt:role/contract-and-tool-curator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 3: what generation does when an operation's documentation is incomplete."
+
+  - id: "tech:operation/openapi-specification-generation/list-openapi-generation-tooling"
+    purpose: "List the released OpenAPI generation tooling and what each release generates, or that none is released yet."
+    kind: query
+    when_to_use: >-
+      Use it when MCP tool generation or a Product Team wants to know which release of the
+      generation tooling is current and what the OpenAPI document it produces holds.
+    when_not_to_use: >-
+      It changes nothing and shows no team's API source, document or which teams use the tooling.
+    inputs:
+      - fact: "A release of the OpenAPI generation tooling"
+        from: "tech:subdomain/api-documentation-contract-tooling"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A release of the OpenAPI generation tooling"
+        to: "tech:role/mcp-generator-maintainer"
+        personal_data: false
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "tech.not-ready.openapi-generation-tooling-not-released"
+    permission: "tech:permission/openapi-specification-generation/list-openapi-generation-tooling"
+    callers:
+      roles:
+        - "tech:role/api-contract-steward"
+        - "tech:role/mcp-generator-maintainer"
+        - "pt:role/contract-and-tool-curator"
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "tech:event/openapi-specification-generation/openapi-generation-tooling-released"
+    direction: emits
+    fact: "That a release of the OpenAPI generation tooling is available, with what the OpenAPI document holds"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/api-documentation-contract-tooling-to-mcp-tool-generation-openapi-yaml-permissions-yaml"
+    counterpart: "tech:subdomain/mcp-tool-generation"
+    operation: "tech:operation/openapi-specification-generation/publish-openapi-generation-tooling"
+
+open_questions:
+  - "No event goes to a Product Team: no context-map row carries API documentation & contract tooling to a team (contract open question 1)."
+  - "The issue operation is a command because it writes the team's own document; it needs no approval in deterministic mode, and the team's Contract and tool curator reviews the API documentation in the Product Team's own capability."
+  - "No operation withdraws a faulty release or warns teams using it; no capability for it is recorded."
+  - "Other journeys use this capability (generator release, catalog refresh set-up, standards revision, contract release cycle); only their shared needs are designed here."

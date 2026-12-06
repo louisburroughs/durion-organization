@@ -1,0 +1,48 @@
+# id: tech:catalog/specification/technology-transfer-support
+# status: draft
+# steward: TBD
+# capability: tech:capability/technology-transfer-support
+# sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
+#          ontologies/technical/domain-models/domain-map.md (Technology portability & migration methods;
+#          purpose; Decisions from review), ontologies/technical/domain-models/context-map.md and
+#          ontologies/product-team/domain-models/context-map.md (the row "technology transfer support"),
+#          ontologies/technical/domain-models/journey-map.md (Supplying the method for a mandatory
+#          cross-team change, stages 5 to 8; Supporting a Product Team's technology transfer)
+# rules: mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management (points 1 to 3);
+#        context-map design rules (no routine approval gates)
+# The third scenario rests on the graph's candidate mode (AI-assisted) and its reason, not on a recorded
+# decision.
+# Not covered, because undecided: support for teams other than Product Teams; what flows back on the
+# two-way row; help for a team that is stuck or late; whether teams must follow the method; advice
+# before a team has decided to transfer. See Open questions in capabilities/technology-transfer-support.md.
+Feature: Technology transfer support
+
+  Scenario: A Product Team applying the method for a mandatory change is supported on its request
+    Given the method for a declared mandatory change has been supplied
+    And a Product Team applying the method in its own product asks for help
+    When the Portability method steward gives the team guidance on applying the method
+    Then the team has the guidance for its own work
+    And the support given is recorded with the team and the method
+
+  Scenario: The team carries out its own transfer
+    Given a Product Team is being supported in moving its application to another technology
+    When the work of the transfer is to be done
+    Then the team does the work in its own product
+    And the Technical Team does no work in the product and runs nothing in production
+
+  Scenario: Analysis prepared with AI is not guidance until the Portability method steward gives it
+    Given an AI agent has prepared analysis and examples for a team's transfer
+    When the Portability method steward has not given them to the team
+    Then the team has received no guidance from them
+
+  Scenario: Support approves, requires and stops nothing
+    Given a Product Team is being supported in its transfer
+    When the team chooses how to carry out its transfer
+    Then nothing the support gives approves, requires or stops the team's choice
+    And the mandatory change is tracked to its fixed date in Shared services management, not in the Technical Team
+
+  Scenario: Help during a transfer follows the team's own decision to transfer
+    Given a Product Team has not decided to move its application to another technology
+    And no mandatory change has been declared
+    When help during a transfer is asked for
+    Then no migration method is matched to a transfer for the team

@@ -1,0 +1,51 @@
+# id: mgmt:catalog/specification/complaint-investigation
+# status: draft
+# steward: TBD
+# capability: mgmt:capability/complaint-investigation
+# sources: ontologies/management/knowledge-graph/graph.yaml (description, mode and edges of the capability),
+#          ontologies/management/domain-models/domain-map.md (Employment & separation; Governance; Decisions
+#          from review: employee relations; investigating a complaint about a Management Team member; nobody
+#          investigates a complaint about themselves; who decides the outcome; the code of conduct),
+#          ontologies/management/domain-models/context-map.md (Governance to Employment & separation),
+#          ontologies/management/domain-models/journey-map.md (mgmt:journey/management-member-complaint stages
+#          3 to 5; mgmt:journey/conduct-complaint stage 4)
+# rules: mgmt:catalog/policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
+# Not covered, because undecided: who steps in when the investigator is the subject; how findings reach the
+# C-level executives; how employment rules reach the investigation from Compliance; a payroll administrator's
+# own work in question; what the people concerned are told; what an investigation must contain and how long
+# it takes. See Open questions in capabilities/complaint-investigation.md.
+Feature: Complaint investigation
+
+  Scenario: A complaint about a Management Team member below C-level is investigated in Employment & separation
+    Given a complaint about a Management Team member below C-level has been received in Governance
+    And Governance has passed it on for investigation
+    When the complaint is investigated
+    Then it is investigated in Employment & separation
+    And the investigation findings, including whether the complaint is upheld, are recorded there
+    And the findings are for the C-level executives to decide the outcome
+    And the investigation does not decide the outcome
+
+  Scenario: A complaint about a C-level executive is not investigated in Employment & separation
+    Given a complaint about a C-level executive
+    When an investigation is asked for
+    Then it is not investigated in Employment & separation
+    And it is investigated by an external investigator managed by the board
+
+  Scenario: Nobody investigates a complaint about themselves
+    Given a complaint has been passed on for investigation
+    And the person who would investigate it is the person the complaint is about
+    When the investigation is to start
+    Then that person does not investigate it
+
+  Scenario: Conduct is measured against the code of conduct Governance sets
+    Given a conduct complaint is being investigated
+    When conduct is measured
+    Then it is measured against the code of conduct in force that Governance sets
+    And no other text is used as if it were the code
+
+  Scenario: A person makes the findings, with AI help only in organising evidence and drafting the record
+    Given a complaint is being investigated
+    When the findings are recorded
+    Then a person has made and confirmed the findings
+    And an AI agent has at most organised evidence and drafted the record in a session that person drives
+    And nothing about the individuals concerned leaves Human Resources except for the decision on the outcome

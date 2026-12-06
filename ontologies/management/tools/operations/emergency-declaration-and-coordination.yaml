@@ -1,0 +1,254 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/emergency-declaration-and-coordination.
+# Scope: recording the declaration of an emergency on a referral, or the decision not to declare,
+# recording binding decisions, and giving notice of a loss that may be insured
+# (journey mgmt:journey/insurance-claim, stage 1).
+id: "mgmt:tools/operations/emergency-declaration-and-coordination"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/emergency-declaration-and-coordination"
+contract: "mgmt:catalog/contract/emergency-declaration-and-coordination"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: manual
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an enterprise risk register application."
+
+operations:
+  - id: "mgmt:operation/emergency-declaration-and-coordination/record-emergency-declaration"
+    purpose: "Record that a person in the Management Team has declared a referred incident an emergency, coordinated from Enterprise risk."
+    kind: command
+    when_to_use: >-
+      Use it when an incident that crosses teams or cannot wait for consensus has been referred
+      and a person in the Management Team has declared the emergency. The referring team and
+      Brand & corporate communications are then told.
+    when_not_to_use: >-
+      Never called by an AI agent, and never without a referral. It approves no outside message,
+      uses no emergency access and notifies no insurer or regulator.
+    inputs:
+      - fact: "The emergency referral"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From the referring team's subdomain over its context-map row (Product Teams and the Technical Team, Consensus decisions & escalation; Business Support, Security operations & incident response). A Management domain's referral has no agreed message (contract open question 6). What about people may be recorded is open (open question 7)."
+      - fact: "The decision to declare"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Who may declare is open (contract open question 1)."
+    outputs:
+      - fact: "The declared emergency"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-ready.emergency-referral-not-received"
+      - "mgmt.not-permitted.emergency-decision-only-by-a-person"
+      - "mgmt.undecided.emergency-declaration-criteria"
+      - "mgmt.undecided.emergency-declaring-authority"
+      - "mgmt.undecided.emergency-referral-route-not-agreed"
+      - "mgmt.undecided.personal-data-in-emergency-record"
+    permission: "mgmt:permission/emergency-declaration-and-coordination/record-emergency-declaration"
+    callers:
+      roles:
+        - "mgmt:role/continuity-and-emergency-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who may declare and the criteria for declaring are open (contract open questions 1 and 2); the calling role records a declaration and is not thereby the one who may declare."
+
+  - id: "mgmt:operation/emergency-declaration-and-coordination/decline-emergency-referral"
+    purpose: "Record that a person has decided a referred incident is not a declared emergency, so that it stays with the team that handles it."
+    kind: command
+    when_to_use: >-
+      Use it when a person in the Management Team has decided not to declare a referred incident
+      an emergency. The referring team keeps handling it below that level.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not take the incident over or close it for the team.
+    inputs:
+      - fact: "The emergency referral"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "As for the declaration."
+      - fact: "The decision not to declare"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Who decides is open (contract open question 1)."
+    outputs:
+      - fact: "The record that a referral was not declared"
+        to: "open"
+        personal_data: false
+        note: "To the referring team, over its context-map row."
+    preconditions: [1]
+    guarantees: [1, 3]
+    errors:
+      - "mgmt.declined.incident-not-declared-an-emergency"
+      - "mgmt.not-ready.emergency-referral-not-received"
+      - "mgmt.not-permitted.emergency-decision-only-by-a-person"
+      - "mgmt.undecided.emergency-declaration-criteria"
+      - "mgmt.undecided.emergency-declaring-authority"
+    permission: "mgmt:permission/emergency-declaration-and-coordination/decline-emergency-referral"
+    callers:
+      roles:
+        - "mgmt:role/continuity-and-emergency-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who decides and on which criteria are open (contract open questions 1 and 2)."
+
+  - id: "mgmt:operation/emergency-declaration-and-coordination/record-binding-decision"
+    purpose: "Record a binding decision a person made in coordinating a declared emergency, and the teams it binds."
+    kind: command
+    when_to_use: >-
+      Use it during a declared emergency, each time a person makes a decision that binds one or
+      more teams. The teams it binds are told of it.
+    when_not_to_use: >-
+      Never called by an AI agent, and never outside a declared emergency. It does not approve an
+      outside message, direct a defence or use emergency access.
+    inputs:
+      - fact: "A binding decision"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Who decides and what it may cover are open (contract open questions 1 and 4)."
+      - fact: "The declared emergency"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+      - fact: "The corporate continuity plan"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: conditional
+        note: "When the response uses it."
+    outputs:
+      - fact: "The record of binding decisions"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [1, 5, 6, 7]
+    errors:
+      - "mgmt.not-found.declared-emergency-not-found"
+      - "mgmt.not-permitted.emergency-decision-only-by-a-person"
+      - "mgmt.not-permitted.outside-message-not-approved-in-enterprise-risk"
+      - "mgmt.not-permitted.defence-not-directed-from-enterprise-risk"
+      - "mgmt.undecided.emergency-binding-decision-scope"
+      - "mgmt.undecided.emergency-declaring-authority"
+      - "mgmt.undecided.personal-data-in-emergency-record"
+    permission: "mgmt:permission/emergency-declaration-and-coordination/record-binding-decision"
+    callers:
+      roles:
+        - "mgmt:role/continuity-and-emergency-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who makes binding decisions and what they may cover are open (contract open questions 1 and 4); whether a decision may name people is open (open question 7)."
+
+  - id: "mgmt:operation/emergency-declaration-and-coordination/hand-over-emergency-loss-notice"
+    purpose: "Give the Enterprise risk officer notice of a loss or incident from a declared emergency that may be covered by insurance."
+    kind: command
+    when_to_use: >-
+      Use it when a declared emergency has brought a loss or incident that may be insured, so that
+      Insurance programme management can decide whether the insurer is notified.
+    when_not_to_use: >-
+      Never called by an AI agent. It notifies no insurer and decides nothing about cover; a loss
+      that is not from a declared emergency is reported by its own route.
+    inputs:
+      - fact: "A loss or incident the emergency brought"
+        from: "mgmt:role/continuity-and-emergency-coordinator"
+        personal_data: false
+        required: always
+      - fact: "The declared emergency"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Notice of a loss from the emergency"
+        to: "mgmt:role/enterprise-risk-officer"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [4, 7]
+    errors:
+      - "mgmt.not-found.declared-emergency-not-found"
+      - "mgmt.not-permitted.emergency-decision-only-by-a-person"
+      - "mgmt.undecided.emergency-loss-notice-content"
+    permission: "mgmt:permission/emergency-declaration-and-coordination/hand-over-emergency-loss-notice"
+    callers:
+      roles:
+        - "mgmt:role/continuity-and-emergency-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "What a notice of a loss must hold is open (contract open question 5)."
+
+  - id: "mgmt:operation/emergency-declaration-and-coordination/read-declared-emergency"
+    purpose: "Read a declared emergency, its scope as known and the binding decisions recorded with it."
+    kind: query
+    when_to_use: >-
+      Use it in Enterprise risk while coordinating the response, and when a loss from the emergency
+      is weighed for insurance or the risk register.
+    when_not_to_use: >-
+      An absent record is not a statement that no emergency exists elsewhere. It changes nothing.
+    inputs:
+      - fact: "Which emergency is asked about"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The declared emergency and its binding decisions"
+        to: "open"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [2, 6]
+    errors:
+      - "mgmt.not-found.declared-emergency-not-found"
+    permission: "mgmt:permission/emergency-declaration-and-coordination/read-declared-emergency"
+    callers:
+      roles:
+        - "mgmt:role/continuity-and-emergency-coordinator"
+        - "mgmt:role/enterprise-risk-officer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who else may read an emergency record, which may hold facts about people, is not recorded (contract open question 7)."
+
+events:
+  - id: "mgmt:event/emergency-declaration-and-coordination/emergency-declared-for-communications"
+    direction: emits
+    fact: "That an emergency is declared"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-brand-corporate-communications-declared-emergencies"
+    counterpart: "mgmt:subdomain/brand-corporate-communications"
+    operation: "mgmt:operation/emergency-declaration-and-coordination/record-emergency-declaration"
+  - id: "mgmt:event/emergency-declaration-and-coordination/emergency-declared-for-product-team"
+    direction: emits
+    fact: "That the referred incident is declared an emergency, coordinated from Enterprise risk"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination"
+    counterpart: "pt:subdomain/consensus-decisions-escalation"
+    operation: "mgmt:operation/emergency-declaration-and-coordination/record-emergency-declaration"
+  - id: "mgmt:event/emergency-declaration-and-coordination/emergency-declared-for-security-operations"
+    direction: emits
+    fact: "That the referred incident is declared an emergency, coordinated from Enterprise risk"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination"
+    counterpart: "bss:subdomain/security-operations-incident-response"
+    operation: "mgmt:operation/emergency-declaration-and-coordination/record-emergency-declaration"
+  - id: "mgmt:event/emergency-declaration-and-coordination/emergency-declared-for-technical-team"
+    direction: emits
+    fact: "That the referred matter is declared an emergency, coordinated from Enterprise risk"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-tech-consensus-decisions-escalation-emergency-declaration-and-coordination"
+    counterpart: "tech:subdomain/consensus-decisions-escalation"
+    operation: "mgmt:operation/emergency-declaration-and-coordination/record-emergency-declaration"
+
+open_questions:
+  - "The capability is human-only, so every operation, the query included, allows no AI agent. The graph's secondary mode (AI-assisted: coordination support and record-keeping) has no operation until its limits are set (entry, open question 7)."
+  - "No operation closes an emergency: how it is closed and returned to the teams is not defined (contract open question 3; mgmt.undecided.emergency-closure)."
+  - "No event is written for the decision not to declare or for binding decisions reaching the teams; the cross-domain contracts expose them, and the referring teams' tool designs do not yet consume any emitted fact."
+  - "The notice of a loss stays inside Enterprise risk; no cross-domain contract or event is needed."

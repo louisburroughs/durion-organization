@@ -1,0 +1,40 @@
+# id: tech:catalog/specification/cross-context-validation
+# status: draft
+# steward: TBD
+# capability: tech:capability/cross-context-validation
+# sources: ontologies/technical/domain-models/domain-map.md (Generalization & validation; purpose; scope decision
+#          "Production operations"; Decisions from review, "Lab environments"),
+#          ontologies/technical/domain-models/context-map.md (row "validated innovations"),
+#          ontologies/technical/domain-models/journey-map.md (Turning agent methods into reusable tooling, stage 4),
+#          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; role relations),
+#          tech:catalog/contract/non-production-isolation (guarantees 1, 2 and 4)
+# rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
+# Not covered, because undecided: which contexts count as beyond the origin; whether a Product Team's own sandbox
+# may be used; what happens to an item that does not hold up; which data may be used in a run; how the tooling
+# reaches Generalization & validation.
+# See Open questions in capabilities/cross-context-validation.md.
+Feature: Cross-context validation
+
+  Scenario: An approved validation result passes a validated innovation on for packaging
+    Given agent tooling built and tested in a tools-development sandbox is to be validated beyond its originating team
+    And trials have been run in other contexts and a validation result has been prepared
+    When the Innovation generalizer approves the validation result
+    Then the result states where the tooling was shown to work beyond its origin and where it was not
+    And tooling shown to work passes to Packaging & dissemination as a validated innovation
+
+  Scenario: A prepared validation result is not a validation until the Innovation generalizer approves it
+    Given a validation result has been prepared
+    When the Innovation generalizer has not approved it, or declines it
+    Then the item is not a validated innovation
+    And nothing passes to Packaging & dissemination on that result
+
+  Scenario: Validation runs only in the Technical Team's isolated tools-development sandboxes
+    Given an item is to be validated
+    When a validation run is asked for in production or in a product's environment
+    Then no validation runs there
+    And validation runs only in a tools-development sandbox kept separate from production and from Product Teams' sandboxes
+
+  Scenario: An item not shown to work beyond its origin is not handed on
+    Given the Innovation generalizer has approved a validation result
+    When the result does not show the item working beyond its origin
+    Then the item is not handed to Packaging & dissemination as a validated innovation

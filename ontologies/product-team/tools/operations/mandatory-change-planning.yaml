@@ -1,0 +1,263 @@
+# Tool design for the capability "Mandatory change planning" (Product Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/mandatory-change-planning, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the mode is ai-led-human-approved. An AI agent may fit the change against
+# other commitments and draft the plan and the progress report; nothing takes effect until a
+# person approves it. No operation puts the plan to the Management Team for approval, sets the
+# mandatory change aside, decides a trade-off, or does work in the product.
+
+id: "pt:tools/operations/mandatory-change-planning"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/mandatory-change-planning"
+contract: "pt:catalog/contract/mandatory-change-planning"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team work planning application."
+
+operations:
+  - id: "pt:operation/mandatory-change-planning/propose-plan"
+    purpose: "Draft a plan that fits a declared mandatory change against the team's other commitments, toward its fixed date."
+    kind: command
+    when_to_use: >-
+      Use it when Shared services management has published a change declared mandatory with its fixed date.
+      An AI agent may fit the change against the work already planned and members' commitments; the draft
+      shows any other planned work the change would displace.
+    when_not_to_use: >-
+      Never for a change that has not been declared mandatory. A draft is not the team's planned work and
+      re-plans nothing. It decides no trade-off (Trade-off reporting, then the team's consensus) and changes
+      no TMLU or allocation. It is never sent to the Management Team for approval.
+    inputs:
+      - fact: "That a change is mandatory for every Product Team, and what the change is"
+        from: "mgmt:subdomain/shared-services-management"
+        personal_data: false
+        required: always
+        note: "Received by the Team governance liaison."
+      - fact: "The date by which every Product Team must have made and shown the change"
+        from: "mgmt:subdomain/shared-services-management"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The team's planned work and the commitments it is matched to"
+        from: "pt:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The change fitted against other commitments, not yet approved"
+        to: "pt:role/work-coordinator"
+        personal_data: false
+      - fact: "That the change would displace other planned work, for the team's consensus"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 5, 6]
+    errors:
+      - "mgmt.not-ready.mandatory-change-not-declared"
+      - "mgmt.not-found.mandatory-change-not-found"
+      - "mgmt.undecided.mandatory-change-method-and-tooling-route"
+      - "pt.declined.planning-changes-no-roadmap-or-commitment"
+    permission: "pt:permission/mandatory-change-planning/propose-plan"
+    callers:
+      roles:
+        - "pt:role/work-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/work-coordinator"
+      moment: before_effect
+      what_is_approved: "The drafted plan for the mandatory change, before any of it becomes the team's planned work."
+    open: true
+    open_note: "Whether a mandatory change enters the roadmap first, and how the method and tooling reach the team, are open (contract open questions 5 and 6)."
+
+  - id: "pt:operation/mandatory-change-planning/approve-plan"
+    purpose: "Approve the drafted plan, so that the mandatory change, and any re-planning the team has decided, become the team's planned work."
+    kind: command
+    when_to_use: >-
+      Use it when the members have approved the drafted plan and a person holding the Work coordinator role
+      records that for the team. Where the plan displaces other planned work, the team must first have
+      decided the trade-off by consensus.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not submit the plan to Shared services management, set the
+      mandatory change aside or decide a trade-off. A plan that is not approved leaves planned work unchanged.
+    inputs:
+      - fact: "The change fitted against other commitments, not yet approved"
+        from: "pt:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "That the drafted plan is approved, or is not"
+        from: "pt:role/work-coordinator"
+        personal_data: false
+        required: always
+        note: "For the members. How the members approve is open (contract open question 3)."
+      - fact: "That the team has decided, by consensus, how other planned work gives way to the change"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: conditional
+        note: "When the plan displaces other planned work."
+    outputs:
+      - fact: "The change as part of the team's approved planned work, toward the fixed date"
+        to: "pt:subdomain/project-management"
+        personal_data: false
+      - fact: "The change as part of the team's approved planned work, toward the fixed date"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 3, 4]
+    errors:
+      - "pt.not-ready.work-plan-not-approved"
+      - "pt.declined.work-plan-not-accepted"
+      - "pt.undecided.work-plan-approval-by-members"
+      - "pt.not-ready.mandatory-change-trade-off-not-decided"
+      - "pt.not-permitted.mandatory-change-not-set-aside-in-team"
+      - "mgmt.not-permitted.team-plan-approval-for-mandatory-change"
+    permission: "pt:permission/mandatory-change-planning/approve-plan"
+    callers:
+      roles:
+        - "pt:role/work-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/work-coordinator"
+      moment: before_effect
+      what_is_approved: "That the drafted plan becomes the team's planned work for the mandatory change."
+    open: true
+    open_note: "The graph says the members approve; whether that is a consensus decision, each member's own approval or the accountable role's is open (contract open question 3)."
+
+  - id: "pt:operation/mandatory-change-planning/propose-progress-report"
+    purpose: "Draft the team's report of progress toward making and showing the mandatory change by the fixed date."
+    kind: command
+    when_to_use: >-
+      Use it once the change is part of the team's approved planned work, to prepare the progress that goes
+      back to Shared services management. An AI agent may draft it from the state of the work.
+    when_not_to_use: >-
+      A draft reports nothing. It does not ask for a later date or an exception, and does not decide what
+      follows a missed date: both are open.
+    inputs:
+      - fact: "The state of the change's work in the product"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: "What progress consists of is open (contract open question 1)."
+    outputs:
+      - fact: "A drafted report of the team's progress toward the fixed date"
+        to: "pt:role/work-coordinator"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [2]
+    errors:
+      - "mgmt.not-found.mandatory-change-not-found"
+      - "pt.undecided.mandatory-change-progress-content"
+      - "mgmt.undecided.fixed-date-choice-and-change"
+      - "mgmt.undecided.missed-fixed-date-handling"
+    permission: "pt:permission/mandatory-change-planning/propose-progress-report"
+    callers:
+      roles:
+        - "pt:role/work-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/work-coordinator"
+      moment: before_effect
+      what_is_approved: "The drafted progress report, before it goes to Shared services management."
+    open: true
+    open_note: "What progress holds, how often it is reported and what shows the change done are open (contract open question 1)."
+
+  - id: "pt:operation/mandatory-change-planning/approve-progress-report"
+    purpose: "Approve the drafted progress report and send it back to Shared services management."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Work coordinator role has checked the drafted progress report; the
+      Team governance liaison routes it back to Shared services management.
+    when_not_to_use: >-
+      Never called by an AI agent. It reports progress only; it does not submit the plan for approval or ask
+      for a later date.
+    inputs:
+      - fact: "A drafted report of the team's progress toward the fixed date"
+        from: "pt:role/work-coordinator"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "How far the team has come toward making and showing the change by the fixed date"
+        to: "mgmt:subdomain/shared-services-management"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [4]
+    errors:
+      - "pt.undecided.mandatory-change-progress-content"
+      - "mgmt.undecided.missed-fixed-date-handling"
+    permission: "pt:permission/mandatory-change-planning/approve-progress-report"
+    callers:
+      roles:
+        - "pt:role/work-coordinator"
+        - "pt:role/team-governance-liaison"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/work-coordinator"
+      moment: before_effect
+      what_is_approved: "That the progress report is the team's and goes to Shared services management."
+    open: true
+    open_note: "What progress holds and how often it is reported are open (contract open question 1)."
+
+  - id: "pt:operation/mandatory-change-planning/read-plan"
+    purpose: "Read where the team's plan for a mandatory change stands: drafted, approved as planned work, and the progress last reported."
+    kind: query
+    when_to_use: >-
+      Use it to see the team's plan for a declared mandatory change and its progress toward the fixed date,
+      for example before deciding a trade-off or drafting a progress report.
+    when_not_to_use: >-
+      It changes nothing. A draft is not shown as planned work, and it says nothing of which member does the
+      work (a commitment match) or of any TMLU.
+    inputs:
+      - fact: "That a change is mandatory for every Product Team, and what the change is"
+        from: "pt:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The plan for the change, whether approved, and the progress last reported"
+        to: "pt:role/work-coordinator"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "mgmt.not-found.mandatory-change-not-found"
+    permission: "pt:permission/mandatory-change-planning/read-plan"
+    callers:
+      roles:
+        - "pt:role/work-coordinator"
+        - "pt:role/team-governance-liaison"
+        - "pt:role/consensus-facilitator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "pt:event/mandatory-change-planning/progress-reported"
+    direction: emits
+    fact: "How far the team has come toward making and showing the change by the fixed date"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/shared-services-management-to-project-management-mandatory-cross-team-changes-and-their-dates"
+    counterpart: "mgmt:subdomain/shared-services-management"
+    operation: "pt:operation/mandatory-change-planning/approve-progress-report"
+
+open_questions:
+  - "The declared change and its fixed date are named as input facts of propose-plan, not as a consumed event; the emitting side is Shared services management (mgmt:event/mandatory-cross-team-change-coordination/mandatory-change-published)."
+  - "The graph has no role id for a team member as such, so 'members approve the plan' cannot be expressed in callers.roles or approver_role; the Work coordinator stands in, as a proposal shared with Work planning."
+  - "No operation asks for a later date or an exception, or handles a missed date: both are open (contract open questions 2 and 4)."
+  - "Whether a progress report needs approval at all rests only on the capability's candidate mode; the mode reason speaks of approving the plan."

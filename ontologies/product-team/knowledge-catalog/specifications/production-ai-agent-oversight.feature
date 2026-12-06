@@ -1,0 +1,47 @@
+# id: pt:catalog/specification/production-ai-agent-oversight
+# status: draft
+# steward: TBD
+# capability: pt:capability/production-ai-agent-oversight
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/business-support/domain-models/journey-map.md; pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+# Roles are candidates from the Product Team and Management graphs. No periods, times or thresholds are stated because none is recorded.
+# The Site reliability engineer's approval rests on the graph's candidate mode and its reason ("a person must stay accountable").
+# Not specified because undecided: which wrong actions halt the agent automatically; who agrees its return to service
+#          after a halt; what the AI standards require; what an agent risk report contains; how the schedule and holds
+#          reach SRE; what evidence of disposal is returned.
+Feature: Production AI agent oversight
+  Watching the product's AI agent in production, keeping a trail of its actions,
+  and halting or restricting it when it acts wrongly.
+
+  # Graph description; graph mode reason ("Action trails ... are rule-based").
+  Scenario: The agent's actions in production are kept in its action trail
+    Given the product's AI agent is running in production
+    When the agent takes an action
+    Then the action is recorded in the agent's action trail
+    And the trail is available to the Site reliability engineer
+
+  # Graph mode reason ("a person must stay accountable for restricting ... the agent").
+  Scenario: A restriction of the agent takes effect only once the Site reliability engineer has approved it
+    Given the agent has been found acting wrongly
+    And a restriction of the agent has been drafted
+    When the Site reliability engineer approves the restriction
+    Then the agent is restricted as approved
+
+  # Journey bss:journey/retention-and-disposal-cycle, stage 5. Rule: bss policies/retention-schedule-and-legal-holds-reach-everything ("AI agent logs").
+  Scenario: Trail entries are disposed of only once their published period has passed and no hold covers them
+    Given the retention schedule publishes a period for AI agent logs
+    And that period has passed for entries of the action trail
+    And no legal hold covers those entries
+    When the Site reliability engineer approves their disposal
+    Then the entries are disposed of
+
+  Scenario: A legal hold keeps the agent's action trail
+    Given a legal hold covers entries of the agent's action trail
+    When their disposal is considered
+    Then the entries are kept while the hold applies
+
+  # Decisions from review: "Who watches the risk from AI agents ...?" Context map: "SRE | The risk from the team's own AI agents".
+  Scenario: The team reports its own agent's risk to Enterprise risk
+    Given the product's AI agent carries a risk the team has identified
+    When the Site reliability engineer approves the report
+    Then the report of the agent's risk goes to Enterprise risk in the Management Team
+    And the Technical Team's watch on model providers does not replace it

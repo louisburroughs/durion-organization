@@ -1,0 +1,179 @@
+# Tool design for the capability "Practitioner interviews and observation" (Product Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/practitioner-interviews-and-observation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# The mode is AI-assisted: a person leads the relationship with practitioners;
+# AI helps run, transcribe and analyse sessions. No command is unattended.
+# Nothing here obtains or records consent, which is not defined.
+
+id: "pt:tools/operations/practitioner-interviews-and-observation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/practitioner-interviews-and-observation"
+contract: "pt:catalog/contract/practitioner-interviews-and-observation"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a product research repository."
+
+operations:
+  - id: "pt:operation/practitioner-interviews-and-observation/check-research-readiness"
+    purpose: "Show whether a round of practitioner research may start: a framed research question, recorded safeguards, and what is still undefined (consent, recruitment)."
+    kind: query
+    when_to_use: >-
+      Use it before practitioners are recruited, interviewed or observed.
+    when_not_to_use: >-
+      It approves nothing and does not say which US state or Canadian law applies.
+    inputs:
+      - fact: "The research question"
+        from: "pt:role/domain-modeler"
+        personal_data: false
+        required: always
+      - fact: "The safeguards applied to the research"
+        from: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "What is missing before the research may start"
+        to: "pt:role/practitioner-researcher"
+        personal_data: false
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "pt.not-ready.practitioner-research-question-not-framed"
+      - "pt.not-ready.research-safeguards-not-applied"
+      - "pt.undecided.practitioner-consent-recording"
+      - "pt.undecided.practitioner-recruitment"
+      - "bss.undecided.privacy-jurisdictions-in-scope"
+    permission: "pt:permission/practitioner-interviews-and-observation/check-research-readiness"
+    callers:
+      roles:
+        - "pt:role/practitioner-researcher"
+        - "pt:role/domain-modeler"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Consent, recruitment and the jurisdictions in scope are open (contract open questions 1 to 3)."
+
+  - id: "pt:operation/practitioner-interviews-and-observation/record-session"
+    purpose: "Record what was said and observed in an interview or observation session, as a research record held in Knowledge acquisition & practitioner research."
+    kind: command
+    when_to_use: >-
+      Use it after a session the Practitioner researcher led, with AI help to transcribe it.
+    when_not_to_use: >-
+      Never by an AI agent alone, and never before the safeguards are recorded or while how consent is
+      recorded is undefined. The record stays in this subdomain and is not evidence until findings are drawn.
+    inputs:
+      - fact: "The practitioners' accounts and observed work"
+        from: "external party: domain practitioners"
+        personal_data: true
+        required: always
+      - fact: "The practitioner's consent"
+        from: "open"
+        personal_data: true
+        required: open
+        note: "How consent is obtained and recorded is not defined (contract open question 1)."
+    outputs:
+      - fact: "The research records"
+        to: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [4, 5]
+    errors:
+      - "pt.not-ready.practitioner-research-question-not-framed"
+      - "pt.not-ready.research-safeguards-not-applied"
+      - "pt.undecided.practitioner-consent-recording"
+      - "pt.undecided.practitioner-participation-shortfall-or-withdrawal"
+      - "pt.undecided.technical-research-safeguards-binding"
+    permission: "pt:permission/practitioner-interviews-and-observation/record-session"
+    callers:
+      roles:
+        - "pt:role/practitioner-researcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Consent and what follows a withdrawal are open (contract open questions 1 and 4)."
+
+  - id: "pt:operation/practitioner-interviews-and-observation/record-findings"
+    purpose: "Record the findings drawn from research records (goal, value, decisions, inputs, outcomes, exceptions, constraints, and differences between what is said and done), with provenance and no practitioner's personal details."
+    kind: command
+    when_to_use: >-
+      Use it when the Practitioner researcher has analysed sessions, with AI help, and is ready to state what
+      they show.
+    when_not_to_use: >-
+      A finding is never a rule and approves no meaning. Never include a practitioner's personal details.
+    inputs:
+      - fact: "The research records"
+        from: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: true
+        required: always
+      - fact: "The research question"
+        from: "pt:role/domain-modeler"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The findings"
+        to: "pt:role/practitioner-researcher"
+        personal_data: false
+      - fact: "Differences to investigate"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+      - fact: "Candidate interpretations"
+        to: "pt:role/domain-modeler"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "pt.not-found.research-records-not-found"
+      - "pt.not-permitted.research-finding-is-not-a-rule"
+      - "pt.not-permitted.practitioner-details-in-findings"
+    permission: "pt:permission/practitioner-interviews-and-observation/record-findings"
+    callers:
+      roles:
+        - "pt:role/practitioner-researcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What attributed evidence names is open (contract open question 5)."
+
+  - id: "pt:operation/practitioner-interviews-and-observation/list-findings"
+    purpose: "List the findings of a round of practitioner research, with their provenance and whether their interpretations have been validated."
+    kind: query
+    when_to_use: >-
+      Use it to see what the research has found for a research question, before handing it on as evidence.
+    when_not_to_use: >-
+      What it returns is evidence, not approved knowledge. It never returns research records or a
+      practitioner's personal details.
+    inputs:
+      - fact: "The research question"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The findings"
+        to: "open"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 3, 5]
+    errors:
+      - "pt.not-permitted.research-finding-is-not-a-rule"
+    permission: "pt:permission/practitioner-interviews-and-observation/list-findings"
+    callers:
+      roles:
+        - "pt:role/practitioner-researcher"
+        - "pt:role/domain-modeler"
+        - "pt:role/catalog-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No event: findings pass to Catalog stewardship & change control inside the Product Ontology domain, and the Technical Team's method rows have no cross-domain contract."
+  - "No operation recruits practitioners or obtains consent: neither is defined (contract open questions 1 and 2)."
+  - "The personal-data flags on research records and practitioners' accounts have not been reviewed by Data Management & Security."

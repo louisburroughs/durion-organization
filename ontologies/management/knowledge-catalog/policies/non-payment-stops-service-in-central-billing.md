@@ -1,0 +1,42 @@
+---
+id: mgmt:catalog/policy/non-payment-stops-service-in-central-billing
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+graph_nodes: [mgmt:capability/non-payment-service-stop, mgmt:capability/overdue-payment-follow-up, mgmt:subdomain/revenue-collection-billing-operations]
+rule_kind: application-policy
+sources:
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - mgmt:catalog/policy/billing-and-collection-through-the-standard-billing-service
+  - pt:catalog/policy/subscription-fees-by-card-on-file-or-prepayment
+---
+
+# Non-payment stops service, and Revenue collection & billing operations stops, resumes and tells the customer
+
+Draft. Not agreed until the steward approves it.
+
+The Management Team's side of what happens when a subscription fee is not paid. The Product Team's side is in its own catalog ([subscription fees by card on file or prepayment](../../../product-team/knowledge-catalog/policies/subscription-fees-by-card-on-file-or-prepayment.md)); it is not restated here.
+
+1. **Not case by case.** Non-payment stops service. What happens on non-payment is not a case-by-case decision, and there is no customer credit to fall back on.[^1]
+2. **Where it sits.** Stopping and resuming service for non-payment sit in Revenue collection & billing operations (Finance & Investor Relations, Management Team). The process is mostly automated.[^2]
+3. **The customer is told here.** Telling the customer that service has stopped or resumed is done in the same subdomain, mostly in-app.[^2]
+4. **The Product Team sees, and does not act.** The Product Team does not act on non-payment, but can see what has happened to its customers. The status of service stopped or resumed for non-payment goes out to the team, where it lands in Customer support.[^3]
+
+## Classification
+
+`application-policy`: a choice recorded in the domain maps and confirmed in review, which a later decision could change. It states no law.
+
+## What this entry does not say
+
+- How many times, and when, a failed payment is retried before service stops (gap in `mgmt:journey/non-payment-stop-and-resume`, stage 2).
+- What a stop withholds from the customer, and what the notice to the customer says.
+- When a subscription that stays stopped ends and passes to customer off-boarding (gap at stage 5).
+- How this capability and the Product Team's subscription payment terms capability divide the work (gap at stage 3).
+- Any law on stopping a service, on notice to a customer or on retrying a card payment (US federal and the customers' states, which are not listed; then Canada). None is in the RAG.
+
+[^1]: `ontologies/management/domain-models/domain-map.md`, Decisions from review, "Who decides customer credit and what happens on non-payment?".
+[^2]: Same table, "Who stops and resumes service on non-payment, and who tells the customer?"; Finance & Investor Relations, Revenue collection & billing operations row.
+[^3]: Same row; `ontologies/management/domain-models/context-map.md`, section 3, "Product Teams | Revenue collection & billing operations | Status of service stopped or resumed for non-payment, for the team to see | Out to the team"; `ontologies/product-team/domain-models/context-map.md`, "Customer support | Status of service stopped or resumed for non-payment, for the team to see | Into the Product Team".

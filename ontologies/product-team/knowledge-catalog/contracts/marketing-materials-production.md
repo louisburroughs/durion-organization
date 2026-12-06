@@ -1,0 +1,113 @@
+---
+id: pt:catalog/contract/marketing-materials-production
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/marketing-materials-production
+graph_nodes: [pt:capability/marketing-materials-production]
+sources:
+  - pt:catalog/capability/marketing-materials-production
+  - pt:catalog/specification/marketing-materials-production
+  - pt:catalog/contract/catalog-stewardship-change-control-to-marketing-accurate-positioning
+  - bss:catalog/policy/marketing-and-analytics-methods-and-training-only
+  - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Marketing materials production: capability contract
+
+Promises whoever releases or uses the team's marketing material (campaigns, sales) that each piece has been checked and approved by the accountable role, describes the product only in the published language of the approved catalog, and is the team's own work. It sits in **Marketing** (Product Team, Go-to-Market). Written for `bss:journey/marketing-method-lifecycle`, stage 6, and to hold for `pt:journey/marketing-campaign`, `pt:journey/product-launch` and `pt:journey/catalog-change-to-market-material`. The grouping of inputs and outputs, and the terms "material need" and "piece of marketing material", are *Proposed*. It states no law.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The material need | What the piece is for and where it will be used | Product marketer (candidate role); Campaign management (same subdomain) | no | always |
+| The published language | The approved catalog, as the product's language | Catalog stewardship & change control (`pt:catalog/contract/catalog-stewardship-change-control-to-marketing-accurate-positioning`) | no | always, for any description of what the product does |
+| The team's positioning | Who the product is for and how it is described, as the team agreed it | Marketing (`pt:capability/product-positioning`, same subdomain) | no | Open: whether it is a condition is not recorded (open question 5) |
+| Marketing methods and templates | Shared methods and templates, with the constraints Business Support has built into them | Marketing methods & training, Business Support Team (row "marketing methods, training") | no | when the team uses them; not a condition (Business Support policy) |
+| Corporate brand usage rules | The rules for using the corporate brand | Brand & corporate communications, Management Team. Open: no context-map row carries them (open question 3) | no | Open |
+| The approval of the piece | That the accountable role, having checked the piece, approves or declines it | Product marketer (candidate role) | no | always, before release |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The draft piece | A piece of marketing material awaiting the accountable role's check | Product marketer | no, as *Proposed*; Open (open question 6) |
+| The approved piece | A piece of marketing material the accountable role approved for release | Marketing (`pt:capability/campaign-management`, same subdomain); Sales & customer contracts (Go-to-Market shared kernel); through campaigns, to prospects and to marketing channels and agencies (Product Team context map, external parties, through Marketing's anti-corruption layer) | no, as *Proposed*; Open (open question 6) |
+
+## Preconditions
+
+1. A material need has been stated (scenario "An approved piece of material can be released", first Given; entry, Starts when).
+2. Before release or use in a campaign: the Product marketer has checked and approved the piece (same scenario, When; "A piece that is not approved is not released"; rests on the candidate mode).
+
+## Guarantees
+
+1. An approved piece can be released for the team's marketing ("An approved piece of material can be released").
+2. A piece that is not approved is never released or used in a campaign ("A piece that is not approved is not released").
+3. A declined piece does not stand; a piece approved earlier for the same need stays as it was ("A declined piece does not stand").
+4. What a piece says the product does comes only from the approved catalog; evidence, proposals and drafts are not described as the product's behaviour ("Material describes the product only in the published language"; cross-domain contract).
+5. The material is the team's own: Business Support provides methods, templates and training and does not produce it ("The team produces its own material with Business Support's methods"; Business Support policy).
+
+It promises nothing about a check against advertising or marketing-consent rules beyond the accountable role's approval, about the disclosure gate, about the corporate brand's rules, or about finding material in circulation (open questions 1 to 4).
+
+## Error behaviour
+
+Codes marked *new* are proposed in the notes for the team's `contracts/errors.md`; the others exist.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A piece is to be drafted and no material need has been stated | `pt.not-ready.marketing-material-need-not-stated` (*new*) | Nothing is drafted | State what the piece is for and where it will be used |
+| A piece is to be released or used and has not been approved | `pt.not-ready.marketing-material-not-approved` (*new*) | It is not released or used (guarantee 2) | Take the draft to the accountable role's check |
+| The piece is declined at the check | `pt.declined.marketing-material-not-accepted` (*new*) | The draft does not stand (guarantee 3) | Change the piece and propose it again |
+| A piece is looked for and none is recorded | `pt.not-found.marketing-material-not-found` (*new*) | Nothing is returned | State the material need |
+| A term or rule the piece would use is not in the published language | `pt.not-found.published-language-entry-not-found` | The product is not described with it (guarantee 4) | Check whether the entry is approved |
+| The piece would rest on an entry not yet approved | `pt.not-ready.entry-not-approved-for-publishing` | The entry is treated as evidence or a proposal (guarantee 4) | Wait for approval, or write the piece without it |
+| Catalog content itself would be published outside the team in a piece | `pt.undecided.publication-outside-the-team` | Nothing is published on a guess | Stop and raise the open question (open question 7) |
+| Business Support is asked to produce the material | `bss.declined.marketing-and-analysis-stay-with-team` | The team still holds the methods and templates (guarantee 5) | Produce the material itself; may ask for training or help applying a method |
+| It must be known who checks the piece against advertising and marketing-consent rules before release | `pt.undecided.marketing-compliance-check-before-release` (*new*) | No piece is presented as having passed such a check | Stop and raise the open question (open question 1) |
+| It must be known whether the piece passes Governance's disclosure gate | `pt.undecided.product-marketing-disclosure-gate` (*new*) | Nothing is released as having passed the gate | Stop and raise the open question (open question 2) |
+| It must be known how far the corporate brand's usage rules bind the piece | `pt.undecided.corporate-brand-rules-for-product-marketing` (*new*) | No corporate brand rule is applied or set aside on a guess | Stop and raise the open question (open question 3) |
+
+## Rules enforced
+
+- `bss:catalog/policy/marketing-and-analytics-methods-and-training-only`: guarantee 5 and the Business Support row.
+- Guarantee 4 rests on `pt:catalog/contract/catalog-stewardship-change-control-to-marketing-accurate-positioning` and the Product Team context map ("Published language").
+- Guarantees 1 to 3 rest on the graph's mode and mode reason (candidate), not on a catalog rule.
+- `mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company` is not applied: whether it reaches a Product Team's own marketing is open (error `pt.undecided.product-marketing-disclosure-gate`).
+
+## Related capabilities
+
+Edges within `bss:journey/marketing-method-lifecycle` only.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `bss:capability/marketing-method-library` | precedes | `pt:capability/marketing-materials-production` | Stage 5 before stage 6. Not `requires`: the team needs no method to produce material |
+| `bss:capability/marketing-template-provision` | precedes | `pt:capability/marketing-materials-production` | Stage 2 (templates drafted) before stage 6 (use). Mere order; templates are not a condition |
+| `pt:capability/marketing-materials-production` | parallel_with | `pt:capability/campaign-management` | Same stage (6). In `pt:journey/marketing-campaign` planning (stage 2) comes before materials (stage 3) and delivery (stage 5) after; no single order holds, so none is reported |
+
+`pt:capability/product-positioning` parallel_with this capability is reported in that contract.
+
+## Links
+
+- Capability entry: [`../capabilities/marketing-materials-production.md`](../capabilities/marketing-materials-production.md)
+- Specification: [`../specifications/marketing-materials-production.feature`](../specifications/marketing-materials-production.feature)
+- Rules: [`marketing-and-analytics-methods-and-training-only`](../../../business-support/knowledge-catalog/policies/marketing-and-analytics-methods-and-training-only.md); [`disclosure-gate-for-what-leaves-the-company`](../../../management/knowledge-catalog/policies/disclosure-gate-for-what-leaves-the-company.md) (not applied; open)
+- Decisions: none recorded for this capability. Product Team domain map, authority table; Management Team domain map, Decisions from review (product brands stay with Product Teams).
+- Cross-domain contracts it relies on: [`catalog-stewardship-change-control-to-marketing-accurate-positioning.md`](catalog-stewardship-change-control-to-marketing-accurate-positioning.md) (receiving side; its "Links" note that no capability contract existed on this side is now answered by this contract). The row "Marketing | marketing methods, training" is owned on Business Support's side; no cross-domain contract exists for it.
+
+## Open questions
+
+1. Who checks material against advertising and marketing-consent rules before release; the rules themselves (US federal and state first, then Canada) are not in the RAG.
+2. Whether the team's own marketing material passes Governance's disclosure gate. Needs agreement from `mgmt-strategy-governance`.
+3. How far the corporate brand's usage rules bind product material. Needs agreement from `mgmt-strategy-governance`.
+4. How material in circulation is tracked so that it can be found and corrected after a change of meaning.
+5. Whether the agreed positioning is a condition of producing material.
+6. Whether material may name or show a person, and on what consent.
+7. Where describing the product ends and publishing catalog content outside the team begins.

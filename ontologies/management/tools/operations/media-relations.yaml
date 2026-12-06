@@ -1,0 +1,215 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/media-relations"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/media-relations"
+contract: "mgmt:catalog/contract/media-relations"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a publishing application."
+
+operations:
+  - id: "mgmt:operation/media-relations/record-enquiry"
+    purpose: "Record a journalist's enquiry, and whether it is about the corporation or a product brand."
+    kind: command
+    when_to_use: >-
+      Use it when a journalist asks Durion for comment, so that every enquiry is recorded and routed.
+      An enquiry about a product brand is recorded and referred to the Product Team, not answered here.
+    when_not_to_use: >-
+      Do not use it to answer or decline the enquiry. It does not define how a team member approached
+      directly passes an enquiry on.
+    inputs:
+      - fact: "The media enquiry"
+        from: "external party: journalists"
+        personal_data: true
+        required: always
+        note: "No context-map row names journalists. When a team member is approached directly, how the enquiry is passed on is open."
+    outputs:
+      - fact: "The enquiry record"
+        to: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: true
+      - fact: "The referred product-brand enquiry"
+        to: "pt:subdomain/marketing"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 4]
+    errors:
+      - "mgmt.not-permitted.product-brand-communication"
+      - "mgmt.undecided.media-enquiry-routing-from-member"
+      - "mgmt.undecided.media-enquiry-referral-link-not-agreed"
+    permission: "mgmt:permission/media-relations/record-enquiry"
+    callers:
+      roles:
+        - "mgmt:role/brand-communications-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No row carries the referral to a Product Team or names the press; the route from a member approached directly is a journey gap (entry open questions 3 to 5)."
+
+  - id: "mgmt:operation/media-relations/propose-answer"
+    purpose: "Draft an answer to an enquiry and brief the spokesperson who will give it."
+    kind: command
+    when_to_use: >-
+      Use it to prepare an answer and a spokesperson briefing for an enquiry about the corporation. In a
+      declared emergency the draft is the outside message approved for the press, and nothing beyond it.
+    when_not_to_use: >-
+      Nothing reaches a journalist on a draft. Do not use it for a product brand, or to approve an
+      emergency message, which is done in Emergency communications coordination.
+    inputs:
+      - fact: "The media enquiry"
+        from: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: true
+        required: always
+      - fact: "The approved outside message for the press"
+        from: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+        required: conditional
+        note: "In a declared emergency only, from Emergency communications coordination."
+      - fact: "The spokesperson for the enquiry"
+        from: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: true
+        required: always
+        note: "Who assigns the spokesperson is open."
+    outputs:
+      - fact: "The drafted answer and spokesperson briefing"
+        to: "mgmt:role/brand-communications-steward"
+        personal_data: false
+    preconditions: [1, 3, 4]
+    guarantees: [5, 6]
+    errors:
+      - "mgmt.not-permitted.product-brand-communication"
+      - "mgmt.not-ready.communication-not-approved"
+      - "mgmt.undecided.spokesperson-assignment"
+    permission: "mgmt:permission/media-relations/propose-answer"
+    callers:
+      roles:
+        - "mgmt:role/brand-communications-steward"
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who is the spokesperson for which enquiry is not decided (entry open question 2)."
+
+  - id: "mgmt:operation/media-relations/publish-answer"
+    purpose: "Give a journalist the answer that has passed the disclosure gate, through the spokesperson, and record it."
+    kind: command
+    when_to_use: >-
+      Use it when the spokesperson gives the answer, written or spoken, and the answer has passed the
+      disclosure gate. In a declared emergency, use it only for the outside message approved for the press.
+    when_not_to_use: >-
+      Never called by an AI agent: the answer is given and the relationship held by a person. Do not use
+      it to correct an answer already given; how that is done is open.
+    inputs:
+      - fact: "The drafted answer and spokesperson briefing"
+        from: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: false
+        required: always
+      - fact: "That the answer has passed the disclosure gate"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+        note: "Compliance's half of the gate comes from mgmt:subdomain/compliance; how the halves combine is open."
+      - fact: "The approval of the answer"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Whether an approval beyond the gate is needed, and whose, is open (entry open question 1)."
+    outputs:
+      - fact: "The answer given"
+        to: "external party: journalists"
+        personal_data: true
+      - fact: "The enquiry record"
+        to: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: true
+    preconditions: [2, 3, 4]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "mgmt.not-ready.communication-not-cleared-at-disclosure-gate"
+      - "mgmt.not-ready.communication-not-approved"
+      - "mgmt.undecided.communication-approver-by-kind"
+      - "mgmt.undecided.communication-correction-or-withdrawal"
+    permission: "mgmt:permission/media-relations/publish-answer"
+    callers:
+      roles:
+        - "mgmt:role/brand-communications-steward"
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Whether an answer needs approval beyond the gate is open, and no row names the press as an external party (entry open questions 1 and 4)."
+
+  - id: "mgmt:operation/media-relations/decline-enquiry"
+    purpose: "Decline to comment on an enquiry, and record that it was declined."
+    kind: command
+    when_to_use: >-
+      Use it when it is decided that the corporation will not comment on an enquiry about it.
+    when_not_to_use: >-
+      Never called by an AI agent. Do not use it for an enquiry about a product brand, which is referred
+      to the Product Team instead.
+    inputs:
+      - fact: "The media enquiry"
+        from: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The declining of the enquiry"
+        to: "external party: journalists"
+        personal_data: true
+      - fact: "The enquiry record"
+        to: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: true
+    preconditions: [1, 4]
+    guarantees: [1]
+    errors:
+      - "mgmt.declined.media-enquiry-declined"
+      - "mgmt.not-permitted.product-brand-communication"
+    permission: "mgmt:permission/media-relations/decline-enquiry"
+    callers:
+      roles:
+        - "mgmt:role/brand-communications-steward"
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/media-relations/list-enquiries"
+    purpose: "List the media enquiries received, their outcomes, and what was said to the press."
+    kind: query
+    when_to_use: >-
+      Use it to see where an enquiry stands, or what the press was told, including for the review of a
+      declared emergency.
+    when_not_to_use: >-
+      Do not use it to read the decision behind what was said. It holds journalists' contact details, so
+      it is not for general reading.
+    inputs: []
+    outputs:
+      - fact: "The enquiry record"
+        to: "mgmt:subdomain/brand-corporate-communications"
+        personal_data: true
+    preconditions: []
+    guarantees: [1, 3]
+    errors:
+      - "mgmt.not-found.media-enquiry-not-found"
+    permission: "mgmt:permission/media-relations/list-enquiries"
+    callers:
+      roles:
+        - "mgmt:role/brand-communications-steward"
+        - "mgmt:role/chief-executive-officer"
+        - "mgmt:role/chief-technology-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What an enquiry record holds and how long it is kept are not recorded (entry open question 7)."
+
+open_questions:
+  - "No operation corrects or withdraws an answer already given (mgmt.undecided.communication-correction-or-withdrawal)."
+  - "No cross-domain contract carries the referral of a product-brand enquiry to a Product Team's Marketing, so no event is emitted for it."
+  - "The secondary mode, human-only, is why publish-answer and decline-enquiry admit no AI agent."

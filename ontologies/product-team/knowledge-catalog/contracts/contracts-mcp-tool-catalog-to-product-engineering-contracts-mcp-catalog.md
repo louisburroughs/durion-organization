@@ -1,0 +1,83 @@
+---
+id: pt:catalog/contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: pt:subdomain/contracts-mcp-tool-catalog
+  to: pt:subdomain/product-engineering
+  carries: contracts, MCP catalog
+  maps: [ontologies/product-team/domain-models/context-map.md]
+graph_nodes: [pt:subdomain/contracts-mcp-tool-catalog, pt:subdomain/product-engineering]
+sources: [ontologies/product-team/domain-models/context-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/product-team/knowledge-graph/graph.yaml, pt:catalog/capability/contract-definition, pt:catalog/specification/contract-definition, pt:catalog/contract/contract-definition, pt:catalog/contract/feature-implementation, pt:catalog/policy/catalog-updated-before-behavior-changes, guidelines/product-ontology/05-contracts-and-tools.md]
+---
+
+# Contracts & MCP tool catalog to Product engineering, contracts and MCP catalog: cross-domain contract
+
+Promises Product engineering (Product Team, Product Development domain) the approved contracts it builds the product to, and that a contract it builds to is approved and enforces only approved catalog meaning. The link is inside one team but between two of its domains (Product Ontology and Product Development), so only an agreed message crosses.
+
+## Context-map link realized
+
+- Product Team context map, section 1, Subdomain connections: "Contracts & MCP tool catalog | Product engineering | contracts, MCP catalog | Code is built to the contracts; the MCP catalog is generated from them" (`ontologies/product-team/domain-models/context-map.md`).
+- The same map, between domains: "Product Ontology ↔ Product Development | Partnership | The catalog guides code; what building reveals feeds back into the catalog."
+
+The graph has the same relation from the other side: Contract definition relates to Product engineering as "code built to the contracts".
+
+## Owner
+
+Contracts & MCP tool catalog (Product Team, Product Ontology) owns the meaning of what is exposed. Product engineering is its customer. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| The approved contracts | Capability and cross-domain contracts that stand, each linked to its capability, scenarios and rules | no | Once the Contract and tool curator has approved them (`pt:catalog/contract/contract-definition`, guarantee 2) |
+| That a contract has changed | A fact about a contract, after the catalog changed | no | When an approved contract is updated (same contract, guarantee 4) |
+| The MCP catalog | The tool catalog generated from the contracts | no | Open: MCP catalog generation (`pt:capability/mcp-catalog-generation`) has no contract yet (open question 1) |
+
+## Required
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+| Open | The row runs one way. What building reveals feeds back into the catalog (domain coupling, Partnership), but no row carries it back to this subdomain or to Catalog stewardship & change control (open question 2) | no | Open |
+
+## Permitted interactions
+
+A **partnership** between two domains of the same team, as the context map names the coupling; an agreed message crosses, not a shared model. It is not an approval gate on Product engineering's work.
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| Contracts & MCP tool catalog | Make approved contracts available; say when one has changed | Make a draft available as a contract to build to; add a rule the catalog does not hold; choose the architectures or frameworks the product is built with (Product engineering's, domain map) |
+| Product engineering | Build the product to the approved contracts; read them | Build to a draft or unapproved contract; change a contract's meaning; build behaviour no approved contract describes (`pt:catalog/contract/feature-implementation`, guarantee 3) |
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| Approved catalog | Product Team | In the glossary (candidate term) |
+| Capability contract | Product Team | Not in a glossary yet; proposed in this run |
+| Cross-domain contract | Product Team | Not in a glossary yet; proposed in this run |
+| MCP tool catalog | Product Team | Not in a glossary yet; proposed in this run |
+
+## Error behaviour
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| A contract is looked for and none exists | `pt.not-found.contract-not-found` | Asks for one through Contract definition; builds nothing on an assumed contract |
+| A contract is to be built to and has not been approved | `pt.not-ready.contract-not-approved` | Waits for the approval |
+| Planned work needs behaviour no approved contract describes | `pt.not-ready.behaviour-not-in-approved-catalog` | Takes it to catalog change first |
+
+## Links
+
+- Capability contracts on each side: [`contract-definition.md`](contract-definition.md) (exposing side); [`feature-implementation.md`](feature-implementation.md) (receiving side, input "The approved catalog and contracts"). None yet for MCP catalog generation or API documentation's part ([`api-documentation.md`](api-documentation.md) does not use this link).
+- Specifications: [`../specifications/contract-definition.feature`](../specifications/contract-definition.feature)
+- Rules: [`../policies/catalog-updated-before-behavior-changes.md`](../policies/catalog-updated-before-behavior-changes.md); guidelines rule 7 (*Established*)
+- Decisions: none.
+
+## Open questions
+
+1. The MCP catalog is part of what the row carries, and MCP catalog generation has no contract; what it exposes and when is not recorded here.
+2. Nothing runs back: a discovery while building (for example behaviour the contracts lack) reaches the catalog by no recorded row (`pt:catalog/contract/feature-implementation`, open question 7).
+3. Whether API documentation and `permissions.yaml` travel on this row as well, or are Product engineering's own output from implementation metadata (guide 5 generates OpenAPI "from the same implementation metadata"), is not recorded.
