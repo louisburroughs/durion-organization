@@ -92,6 +92,7 @@ entries:
   - bss:contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice
   - bss:contract/sourcing-purchasing-to-contract-support-vendor-contracts
   - bss:contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
+  - tech:contract/technical-standards-to-product-engineering-technical-standards
   related: []
 - key: bss:term/affected-contracts
   terms:

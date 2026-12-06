@@ -13747,6 +13747,83 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["mgmt:catalog/contract/backup-and-recovery-requirements-approval"]
+  - id: mgmt:term/product-ontology-guideline
+    type: Concept
+    label: "Product-ontology guideline"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/established-guideline
+    type: Concept
+    label: "Established (guideline)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/proposed-guideline
+    type: Concept
+    label: "Proposed (guideline)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/guideline-decision
+    type: Concept
+    label: "Guideline decision"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/review-findings-guideline
+    type: Concept
+    label: "Review findings (guideline)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/review-of-a-proposal-standard
+    type: Concept
+    label: "Review of a proposal (standard)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/returned-proposal-standard
+    type: Concept
+    label: "Returned proposal (standard)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/decision-record-standards
+    type: Concept
+    label: "Decision record (standards)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/approved-ai-agent-requirements
+    type: Concept
+    label: "Approved AI agent requirements"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/approved-backup-and-recovery-requirements
+    type: Concept
+    label: "Approved backup and recovery requirements"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:term/return-of-a-proposal-standards
+    type: Concept
+    label: "Return of a proposal (standards)"
+    props:
+      status: draft
+      glossary: mgmt:catalog/glossary
+    sources: ["mgmt:catalog/glossary"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -35117,3 +35194,69 @@ edges:
   - from: mgmt:subdomain/standards
     to: tech:contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements
     type: documented_by
+  - from: mgmt:capability/product-ontology-guideline-approval
+    to: tech:capability/product-ontology-guideline-drafting
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/product-ontology-guideline-approval; journey stages 1 and 2"
+      note: "Precondition 1 (a Technical Team proposal) holds only because drafting produced it."
+  - from: mgmt:capability/product-ontology-guideline-approval
+    to: tech:capability/ontology-consistency-checking
+    type: parallel_with
+    props:
+      basis: "mgmt:journey/product-ontology-guideline-approval, stage 2 (graph)"
+      note: "Both are used in stage 2 of the journey; whether checks must pass first is open."
+  - from: mgmt:capability/standards-publication-and-versioning
+    to: mgmt:capability/product-ontology-guideline-approval
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/standards-publication-and-versioning, precondition 1"
+      note: "Publication's precondition 1 (Standards has approved the standard) holds for a guideline only because this capability approved it."
+  - from: mgmt:capability/organization-ontology-stewardship
+    to: mgmt:capability/product-ontology-guideline-approval
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/organization-ontology-stewardship, precondition 4"
+      note: "A guideline is marked Established only once approved in Standards."
+  - from: mgmt:capability/technical-standards-approval
+    to: tech:capability/standards-proposal-drafting
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/technical-standards-approval precondition 1; tech:catalog/contract/standards-proposal-drafting guarantees 1 and 2"
+      note: "A proposal Standards decides exists only because Standards proposal drafting submitted it with the Standards proposer's approval."
+  - from: mgmt:capability/technical-standards-approval
+    to: tech:capability/standards-check-definition
+    type: precedes
+    props:
+      basis: "tech:catalog/contract/standards-check-definition Inputs; bss:journey/security-policy-lifecycle stages 4 and 6"
+      note: "Stage 4 before stage 6; checks are defined from the approved standard as published, so publication comes between."
+  - from: mgmt:capability/ai-agent-standards-approval
+    to: tech:capability/ai-agent-standards-proposal
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/ai-agent-standards-approval precondition 1"
+      note: "There is nothing to decide without the proposal (precondition 1)."
+  - from: mgmt:capability/standards-publication-and-versioning
+    to: mgmt:capability/ai-agent-standards-approval
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/standards-publication-and-versioning precondition 1; mgmt:catalog/contract/ai-agent-standards-approval guarantee 1"
+      note: "Publication's precondition 1 is approval by an approving capability; approved requirements pass to it (guarantee 1)."
+  - from: mgmt:capability/backup-and-recovery-requirements-approval
+    to: tech:capability/backup-and-recovery-requirements-proposal
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/backup-and-recovery-requirements-approval precondition 1"
+      note: "There is nothing to decide without the proposal (precondition 1)."
+  - from: mgmt:capability/standards-publication-and-versioning
+    to: mgmt:capability/backup-and-recovery-requirements-approval
+    type: requires
+    props:
+      basis: "mgmt:catalog/contract/standards-publication-and-versioning precondition 1; mgmt:catalog/contract/backup-and-recovery-requirements-approval guarantee 1"
+      note: "Publication's precondition 1 is approval by an approving capability; approved requirements pass to it (guarantee 1)."
+  - from: mgmt:capability/backup-and-recovery-requirements-approval
+    to: tech:capability/standards-check-definition
+    type: precedes
+    props:
+      basis: "pt:journey/backup-and-recovery-assurance stages 2-3; mgmt:journey/technical-standard-approval stages 2 and 6"
+      note: "Testable checks are defined after the decision in Standards."

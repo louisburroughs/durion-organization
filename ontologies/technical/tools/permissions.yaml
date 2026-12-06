@@ -134,8 +134,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft a new or revised ADR method and templates, with AI help in a session a person drives, for the Reference architect to adopt or set aside.
+  described: true
 - id: tech:permission/adr-method-and-templates/approve-adr-method
   capability: tech:capability/adr-method-and-templates
   kind: command
@@ -144,8 +144,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Adopt a drafted ADR method so that it becomes the method teams read; held only by a person in the Reference architect role.
+  described: true
 - id: tech:permission/adr-method-and-templates/decline-adr-method
   capability: tech:capability/adr-method-and-templates
   kind: command
@@ -154,8 +154,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Set a drafted ADR method aside so that it does not stand; held only by a person in the Reference architect role.
+  described: true
 - id: tech:permission/adr-method-and-templates/read-adr-method
   capability: tech:capability/adr-method-and-templates
   kind: query
@@ -164,8 +164,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read the adopted ADR method, its templates and guidance; it holds no personal data.
+  described: true
 - id: tech:permission/advancement-and-transfer-reporting/list-outcomes-to-report
   capability: tech:capability/advancement-and-transfer-reporting
   kind: query
@@ -524,8 +524,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Write and record a draft of the requirements for product AI agents, with AI help, before anyone confirms it.
+  described: true
 - id: tech:permission/agent-requirements-drafting/approve-agent-requirements-draft
   capability: tech:capability/agent-requirements-drafting
   kind: command
@@ -534,8 +534,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Confirm, as a person, that a draft of the AI agent requirements is ready to go forward; it still binds no team.
+  described: true
 - id: tech:permission/agent-requirements-drafting/propose-agent-requirements
   capability: tech:capability/agent-requirements-drafting
   kind: command
@@ -544,8 +544,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Put a confirmed draft of the AI agent requirements forward to Technical standards for proposal.
+  described: true
 - id: tech:permission/agent-requirements-drafting/read-agent-requirements
   capability: tech:capability/agent-requirements-drafting
   kind: query
@@ -554,8 +554,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the confirmed drafts of the AI agent requirements.
+  described: true
 - id: tech:permission/agent-tooling-fault-notification/propose-agent-tooling-fault-notice
   capability: tech:capability/agent-tooling-fault-notification
   kind: command
@@ -564,8 +564,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft, with AI, a warning and a corrected version of faulty recommended agent tooling in a tools-development sandbox and put them to the Agent tooling engineer; nothing is sent to any team.
+  described: true
 - id: tech:permission/agent-tooling-fault-notification/approve-agent-tooling-fault-notice
   capability: tech:capability/agent-tooling-fault-notification
   kind: command
@@ -574,8 +574,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Confirm a fault in recommended agent tooling and approve the warning and corrected version, so that they are sent to the adopting teams the register shows.
+  described: true
 - id: tech:permission/agent-tooling-fault-notification/decline-agent-tooling-fault-notice
   capability: tech:capability/agent-tooling-fault-notification
   kind: command
@@ -584,8 +584,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that a suspected fault in agent tooling is not confirmed, or that a drafted warning or corrected version is not accepted, so that nothing is sent.
+  described: true
 - id: tech:permission/agent-tooling-fault-notification/list-agent-tooling-adopters
   capability: tech:capability/agent-tooling-fault-notification
   kind: query
@@ -594,8 +594,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which teams the register shows as having adopted a piece of recommended agent tooling; teams only, never persons.
+  described: true
 - id: tech:permission/agent-tooling-fault-notification/read-agent-tooling-fault-notice
   capability: tech:capability/agent-tooling-fault-notification
   kind: query
@@ -604,8 +604,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See drafted and issued agent tooling fault notices, their standing and the teams they went to.
+  described: true
 - id: tech:permission/agent-tooling-from-methods/record-method-selection
   capability: tech:capability/agent-tooling-from-methods
   kind: command
@@ -664,8 +664,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft, with AI help in a session a person drives, requirements for how product AI agents behave, how much autonomy they have and how they are checked, for the Standards proposer to weigh; sends nothing to the Management Team.
+  described: true
 - id: tech:permission/ai-agent-standards-proposal/approve-agent-requirements-proposal
   capability: tech:capability/ai-agent-standards-proposal
   kind: command
@@ -674,8 +674,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve drafted AI agent requirements as the Technical Team's proposal and send them to the Management Team's Standards subdomain; approves no standard and binds no team.
+  described: true
 - id: tech:permission/ai-agent-standards-proposal/decline-agent-requirements-draft
   capability: tech:capability/ai-agent-standards-proposal
   kind: command
@@ -684,8 +684,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline drafted AI agent requirements so that nothing is sent to Standards.
+  described: true
 - id: tech:permission/ai-agent-standards-proposal/read-agent-requirements-proposal
   capability: tech:capability/ai-agent-standards-proposal
   kind: query
@@ -694,8 +694,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the AI agent requirements the Technical Team proposed and the decision Standards returned on them.
+  described: true
 - id: tech:permission/ai-assisted-interview-method/propose-interview-method
   capability: tech:capability/ai-assisted-interview-method
   kind: command
@@ -864,8 +864,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft, with AI, the backup and recovery requirements every product must meet, for the Standards proposer to approve before anything goes further.
+  described: true
 - id: tech:permission/backup-and-recovery-requirements-proposal/approve-backup-requirements-proposal
   capability: tech:capability/backup-and-recovery-requirements-proposal
   kind: command
@@ -874,8 +874,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve drafted backup and recovery requirements as the Technical Team's proposal and send them to the Management Team's Standards subdomain; approves no standard and binds no team.
+  described: true
 - id: tech:permission/backup-and-recovery-requirements-proposal/decline-backup-requirements-draft
   capability: tech:capability/backup-and-recovery-requirements-proposal
   kind: command
@@ -884,8 +884,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline drafted backup and recovery requirements so that nothing is sent to Standards.
+  described: true
 - id: tech:permission/backup-and-recovery-requirements-proposal/read-backup-requirements-proposal
   capability: tech:capability/backup-and-recovery-requirements-proposal
   kind: query
@@ -894,8 +894,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the backup and recovery requirements the Technical Team proposed and the decision Standards returned on them.
+  described: true
 - id: tech:permission/billing-service-sourcing/check-billing-service-candidates
   capability: tech:capability/billing-service-sourcing
   kind: query
@@ -1494,8 +1494,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Pass recorded architecture decisions flagged as recurring or significant to Technical standards as input for drafting; proposes no standard and binds no team.
+  described: true
 - id: tech:permission/decision-input-to-standards/list-decision-input
   capability: tech:capability/decision-input-to-standards
   kind: query
@@ -1504,8 +1504,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the list of input to standards passed on, including what was passed on since the last review.
+  described: true
 - id: tech:permission/decision-input-to-standards/read-decision-input
   capability: tech:capability/decision-input-to-standards
   kind: query
@@ -1514,8 +1514,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read one input to standards and the recorded decisions it rests on.
+  described: true
 - id: tech:permission/dependency-watch-tooling/publish-watch-tooling
   capability: tech:capability/dependency-watch-tooling
   kind: command
@@ -2024,8 +2024,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a general restatement of an innovation a Product Team shared, for the Innovation generalizer to approve; the draft counts for nothing until approved.
+  described: true
 - id: tech:permission/innovation-generalization/approve-generalization
   capability: tech:capability/innovation-generalization
   kind: command
@@ -2034,8 +2034,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted general form of an innovation as keeping its original meaning, so it stands as a generalized innovation ready for validation.
+  described: true
 - id: tech:permission/innovation-generalization/decline-generalization
   capability: tech:capability/innovation-generalization
   kind: command
@@ -2044,8 +2044,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted general form of an innovation that does not keep its original meaning, so it counts for nothing.
+  described: true
 - id: tech:permission/innovation-generalization/read-generalized-innovation
   capability: tech:capability/innovation-generalization
   kind: query
@@ -2054,8 +2054,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the approved general form of an innovation and its origin team.
+  described: true
 - id: tech:permission/innovation-packaging/propose-package
   capability: tech:capability/innovation-packaging
   kind: command
@@ -2284,8 +2284,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Offer a catalog refresh step, as made available by MCP tool generation, to the Product Teams as pipeline tooling they may take into their own pipelines.
+  described: true
 - id: tech:permission/mcp-catalog-refresh/list-refresh-steps
   capability: tech:capability/mcp-catalog-refresh
   kind: query
@@ -2294,8 +2294,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which catalog refresh steps are offered and which released generator version each runs; shows no team's catalog or files.
+  described: true
 - id: tech:permission/mcp-catalog-refresh/withdraw-refresh-step
   capability: tech:capability/mcp-catalog-refresh
   kind: command
@@ -2304,8 +2304,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Withdraw from the offer a catalog refresh step whose generator version was found faulty or withdrawn; touches no team's pipeline (open until a rule exists).
+  described: true
 - id: tech:permission/mcp-specification-tracking/check-mcp-specification
   capability: tech:capability/mcp-specification-tracking
   kind: query
@@ -2714,8 +2714,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Put forward a version of the monitoring tooling, built with AI, for the Observability tooling engineer to approve; nothing is offered to teams by this alone.
+  described: true
 - id: tech:permission/monitoring-tooling-provision/approve-monitoring-tooling-version
   capability: tech:capability/monitoring-tooling-provision
   kind: command
@@ -2724,8 +2724,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a built version of the monitoring tooling so that it is offered to every Product Team; held only by a person, never an AI agent.
+  described: true
 - id: tech:permission/monitoring-tooling-provision/decline-monitoring-tooling-version
   capability: tech:capability/monitoring-tooling-provision
   kind: command
@@ -2734,8 +2734,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a built version of the monitoring tooling so that no team is offered it; held only by a person, never an AI agent.
+  described: true
 - id: tech:permission/monitoring-tooling-provision/list-monitoring-tooling
   capability: tech:capability/monitoring-tooling-provision
   kind: query
@@ -2744,8 +2744,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which versions of the monitoring tooling are offered to Product Teams; shows no product's signals or logs.
+  described: true
 - id: tech:permission/new-hire-onboarding/record-handover-received
   capability: tech:capability/new-hire-onboarding
   kind: command
@@ -3114,8 +3114,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a revision of the Technical Team's method for correcting a wrong catalog entry and put it forward for the Ontology methodologist's approval; it changes no team's ontology.
+  described: true
 - id: tech:permission/ontology-rule-correction-method/approve-method-revision
   capability: tech:capability/ontology-rule-correction-method
   kind: command
@@ -3124,8 +3124,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted revision so it becomes the correction method offered to Product Teams; a person holding the Ontology methodologist role only.
+  described: true
 - id: tech:permission/ontology-rule-correction-method/decline-method-revision
   capability: tech:capability/ontology-rule-correction-method
   kind: command
@@ -3134,8 +3134,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted revision of the correction method, so the last approved version stays the method; a person holding the Ontology methodologist role only.
+  described: true
 - id: tech:permission/ontology-rule-correction-method/read-method
   capability: tech:capability/ontology-rule-correction-method
   kind: query
@@ -3144,8 +3144,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read the approved version of the method for correcting a wrong catalog entry and tracing what was built on it.
+  described: true
 - id: tech:permission/openapi-specification-generation/publish-openapi-generation-tooling
   capability: tech:capability/openapi-specification-generation
   kind: command
@@ -3264,8 +3264,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Build a release of pipeline automation in a tools-development sandbox and put it forward for approval.
+  described: true
 - id: tech:permission/pipeline-automation/approve-pipeline-automation
   capability: tech:capability/pipeline-automation
   kind: command
@@ -3274,8 +3274,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a built release of pipeline automation so that it can be handed to pipeline tooling.
+  described: true
 - id: tech:permission/pipeline-automation/decline-pipeline-automation
   capability: tech:capability/pipeline-automation
   kind: command
@@ -3284,8 +3284,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a built release of pipeline automation so that it does not stand.
+  described: true
 - id: tech:permission/pipeline-automation/hand-over-pipeline-automation
   capability: tech:capability/pipeline-automation
   kind: command
@@ -3294,8 +3294,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Hand an approved release of pipeline automation to CI/CD practices & pipeline tooling.
+  described: true
 - id: tech:permission/pipeline-automation/read-pipeline-automation
   capability: tech:capability/pipeline-automation
   kind: query
@@ -3304,8 +3304,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the approved releases of pipeline automation and what each runs.
+  described: true
 - id: tech:permission/pipeline-ontology-checks/publish-pipeline-ontology-checks
   capability: tech:capability/pipeline-ontology-checks
   kind: command
@@ -3554,8 +3554,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Draft a new or changed product-ontology rule, with its source and tag, and put it to the Ontology methodologist; it goes nowhere until approved.
+  described: true
 - id: tech:permission/product-ontology-guideline-drafting/approve-guideline-change
   capability: tech:capability/product-ontology-guideline-drafting
   kind: command
@@ -3564,8 +3564,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a drafted guideline change so it can go forward to Standards; binds no team and makes no rule Established.
+  described: true
 - id: tech:permission/product-ontology-guideline-drafting/decline-guideline-change
   capability: tech:capability/product-ontology-guideline-drafting
   kind: command
@@ -3574,8 +3574,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted guideline change so that it does not go forward.
+  described: true
 - id: tech:permission/product-ontology-guideline-drafting/hand-over-guideline-change
   capability: tech:capability/product-ontology-guideline-drafting
   kind: command
@@ -3584,8 +3584,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Put an approved guideline change forward to the Management Team's Standards subdomain for approval as a standard.
+  described: true
 - id: tech:permission/product-ontology-guideline-drafting/read-guideline-change
   capability: tech:capability/product-ontology-guideline-drafting
   kind: query
@@ -3594,8 +3594,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Read an approved guideline change with its case for change and the source of each rule.
+  described: true
 - id: tech:permission/product-team-innovation-intake/record-innovation-received
   capability: tech:capability/product-team-innovation-intake
   kind: command
@@ -3904,8 +3904,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Draft or revise a practice for planning releases, judging their deployment risk and rolling them back, possibly with AI help; the draft reaches no team until it is accepted.
+  described: true
 - id: tech:permission/release-and-roll-back-practice/publish-release-practice
   capability: tech:capability/release-and-roll-back-practice
   kind: command
@@ -3914,8 +3914,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Accept a drafted release and roll-back practice and offer it, with any roll-back tooling it carries, to every Product Team; a person only, never an AI agent.
+  described: true
 - id: tech:permission/release-and-roll-back-practice/decline-release-practice
   capability: tech:capability/release-and-roll-back-practice
   kind: command
@@ -3924,8 +3924,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a drafted release and roll-back practice so that no team is offered it; a person only, never an AI agent.
+  described: true
 - id: tech:permission/release-and-roll-back-practice/list-release-practices
   capability: tech:capability/release-and-roll-back-practice
   kind: query
@@ -3934,8 +3934,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which release and roll-back practices and tooling are on offer to Product Teams; shows no team's releases.
+  described: true
 - id: tech:permission/research-agenda-setting/list-candidate-topics
   capability: tech:capability/research-agenda-setting
   kind: query
@@ -4154,8 +4154,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See a summary of the validation evidence for a generalized innovation, gathered to help judge whether it is ready to package.
+  described: true
 - id: tech:permission/reuse-readiness-assessment/record-readiness-judgement
   capability: tech:capability/reuse-readiness-assessment
   kind: command
@@ -4164,8 +4164,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record the judgement that a generalized, validated innovation is ready, or not ready, to be packaged for other teams.
+  described: true
 - id: tech:permission/reuse-readiness-assessment/read-readiness-judgement
   capability: tech:capability/reuse-readiness-assessment
   kind: query
@@ -4174,8 +4174,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See whether an innovation was judged ready to package, and on what evidence.
+  described: true
 - id: tech:permission/reverse-engineer-existing-product/propose-method-revision
   capability: tech:capability/reverse-engineer-existing-product
   kind: command
@@ -4434,8 +4434,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Send the governing team's warning that a registered shared model is faulty or withdrawn to every team recorded as having adopted it, and record what was sent.
+  described: true
 - id: tech:permission/shared-model-fault-notification/list-fault-warnings
   capability: tech:capability/shared-model-fault-notification
   kind: query
@@ -4444,8 +4444,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which adopting teams were warned about a registered shared model, or that none was recorded as adopting it.
+  described: true
 - id: tech:permission/shared-model-fault-notification/read-fault-warning
   capability: tech:capability/shared-model-fault-notification
   kind: query
@@ -4454,8 +4454,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Read a warning your team received that a shared model it adopted is faulty or withdrawn.
+  described: true
 - id: tech:permission/shared-vendor-selection/check-vendor-candidates
   capability: tech:capability/shared-vendor-selection
   kind: query
@@ -4674,8 +4674,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Publish guidance to the Product Teams on meeting an approved, published standard; adds no requirement and approves no choice.
+  described: true
 - id: tech:permission/standards-publication-and-guidance/publish-proposal-as-advice
   capability: tech:capability/standards-publication-and-guidance
   kind: command
@@ -4684,8 +4684,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Show a proposed standard to the Product Teams, marked as advice that binds nobody.
+  described: true
 - id: tech:permission/standards-publication-and-guidance/issue-guidance-answer
   capability: tech:capability/standards-publication-and-guidance
   kind: command
@@ -4694,8 +4694,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Answer a team's question on meeting an approved standard; decides no exception and approves no choice.
+  described: true
 - id: tech:permission/standards-publication-and-guidance/list-standards-guidance
   capability: tech:capability/standards-publication-and-guidance
   kind: query
@@ -4704,8 +4704,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which approved standards have guidance and which proposals are shown as advice.
+  described: true
 - id: tech:permission/story-to-capability-decomposition-method/propose-method-revision
   capability: tech:capability/story-to-capability-decomposition-method
   kind: command

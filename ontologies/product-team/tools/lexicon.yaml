@@ -205,7 +205,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements
   related: []
 - key: pt:term/approved-backup-and-recovery-requirements
   terms:
@@ -214,7 +215,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements
   related: []
 - key: pt:term/approved-catalog
   terms:
@@ -665,6 +667,15 @@ entries:
   terms:
     en:
     - Configurable policy
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/confirmed-scope-change
+  terms:
+    en:
+    - Confirmed scope change
   capabilities: []
   rules: []
   operations: []
@@ -1315,7 +1326,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - pt:contract/product-roadmap-improvement-to-domain-modeling-context-mapping-scope-changes
   related: []
 - key: pt:term/expansion-opportunity
   terms:
@@ -1425,6 +1437,15 @@ entries:
   operations: []
   documents:
   - bss:contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
+  related: []
+- key: pt:term/flagged-scope-change
+  terms:
+    en:
+    - Flagged scope change
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: pt:term/forecast-assumptions
   terms:
@@ -1623,7 +1644,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - pt:contract/product-roadmap-improvement-to-domain-modeling-context-mapping-scope-changes
   related: []
 - key: pt:term/incoming-member
   terms:
@@ -2497,6 +2519,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/product-mandate
+  terms:
+    en:
+    - Product mandate
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/product-ontology-guidelines
   terms:
     en:
@@ -2756,6 +2787,15 @@ entries:
   terms:
     en:
     - Reading of the product P&L
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/real-case
+  terms:
+    en:
+    - Real case
   capabilities: []
   rules: []
   operations: []
@@ -3117,6 +3157,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/reusable-answer
+  terms:
+    en:
+    - Reusable answer
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/revenue-expectation-assumptions
   terms:
     en:
@@ -3145,10 +3194,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: pt:term/review-outcome-rule-correctness-review
+  terms:
+    en:
+    - Review outcome (rule correctness review)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: pt:term/review-result
   terms:
     en:
     - Review result
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/reworked-model
+  terms:
+    en:
+    - Reworked model
   capabilities: []
   rules: []
   operations: []
@@ -3181,6 +3248,15 @@ entries:
   terms:
     en:
     - Roll-back
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: pt:term/rule-correctness-review
+  terms:
+    en:
+    - Rule correctness review
   capabilities: []
   rules: []
   operations: []
@@ -3266,6 +3342,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: pt:term/scope-change
+  terms:
+    en:
+    - Scope change
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - pt:contract/product-roadmap-improvement-to-domain-modeling-context-mapping-scope-changes
   related: []
 - key: pt:term/screening-referral
   terms:

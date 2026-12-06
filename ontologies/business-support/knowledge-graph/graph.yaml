@@ -26841,3 +26841,9 @@ edges:
     props:
       basis: "ontologies/business-support/domain-models/journey-map.md (Bringing a business data asset under governance)"
       note: "Stage 2 before stage 4; no precondition of alignment rests on it."
+  - from: bss:capability/security-policy-and-standards
+    to: mgmt:capability/technical-standards-approval
+    type: precedes
+    props:
+      basis: "Business Support journey map, Setting and maintaining a security policy, stages 3 and 4"
+      note: "Stage 3 (publication of the policy) before stage 4; not requires, as no context-map row carries the policy to Standards."

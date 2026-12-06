@@ -118,6 +118,24 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/approved-ai-agent-requirements
+  terms:
+    en:
+    - Approved AI agent requirements
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/approved-backup-and-recovery-requirements
+  terms:
+    en:
+    - Approved backup and recovery requirements
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/approved-outside-message
   terms:
     en:
@@ -137,6 +155,7 @@ entries:
   rules: []
   operations: []
   documents:
+  - tech:contract/technical-standards-to-product-engineering-technical-standards
   - tech:contract/technical-standards-to-standards-retirement-proposals-and-exception-advice
   related: []
 - key: mgmt:term/arranged-auditor
@@ -1325,6 +1344,15 @@ entries:
   documents:
   - mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-screening
   related: []
+- key: mgmt:term/decision-record-standards
+  terms:
+    en:
+    - Decision record (standards)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/decisions-from-review
   terms:
     en:
@@ -1716,6 +1744,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/established-guideline
+  terms:
+    en:
+    - Established (guideline)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/exception-to-an-approved-standard
   terms:
     en:
@@ -2015,6 +2052,15 @@ entries:
   operations: []
   documents:
   - mgmt:contract/tax-statutory-filings-to-compliance-facts-and-records-for-a-government-inquiry
+  related: []
+- key: mgmt:term/guideline-decision
+  terms:
+    en:
+    - Guideline decision
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: mgmt:term/hand-back-by-the-billing-provider
   terms:
@@ -3268,6 +3314,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/product-ontology-guideline
+  terms:
+    en:
+    - Product-ontology guideline
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/product-portfolio-management
   terms:
     en:
@@ -3342,6 +3397,15 @@ entries:
   terms:
     en:
     - Proposed close
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/proposed-guideline
+  terms:
+    en:
+    - Proposed (guideline)
   capabilities: []
   rules: []
   operations: []
@@ -3717,6 +3781,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/return-of-a-proposal-standards
+  terms:
+    en:
+    - Return of a proposal (standards)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/return-of-hiring-to-a-team
   terms:
     en:
@@ -3745,6 +3818,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: mgmt:term/returned-proposal-standard
+  terms:
+    en:
+    - Returned proposal (standard)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: mgmt:term/revenue-by-team
   terms:
     en:
@@ -3767,6 +3849,24 @@ entries:
   terms:
     en:
     - Revenue concentration exposure
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/review-findings-guideline
+  terms:
+    en:
+    - Review findings (guideline)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: mgmt:term/review-of-a-proposal-standard
+  terms:
+    en:
+    - Review of a proposal (standard)
   capabilities: []
   rules: []
   operations: []

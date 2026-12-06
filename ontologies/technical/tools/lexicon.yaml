@@ -62,6 +62,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/adr-method
+  terms:
+    en:
+    - ADR method
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/advancement-of-a-member
   terms:
     en:
@@ -105,12 +114,22 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/automation-agent-tooling-to-ci-cd-practices-pipeline-tooling-automation
   related: []
 - key: tech:term/agent-observability-tooling
   terms:
     en:
     - Agent observability tooling
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/agent-tooling-fault-notice
+  terms:
+    en:
+    - Agent tooling fault notice
   capabilities: []
   rules: []
   operations: []
@@ -150,7 +169,8 @@ entries:
   capabilities: []
   rules: []
   operations: []
-  documents: []
+  documents:
+  - tech:contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements
   related: []
 - key: tech:term/ai-assisted-interview-method
   terms:
@@ -401,6 +421,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/case-for-change-guidelines
+  terms:
+    en:
+    - Case for change (guidelines)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/catalog-refresh-step
   terms:
     en:
@@ -600,6 +629,15 @@ entries:
   terms:
     en:
     - Corrected release
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/corrected-version-of-agent-tooling
+  terms:
+    en:
+    - Corrected version (of agent tooling)
   capabilities: []
   rules: []
   operations: []
@@ -830,10 +868,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/draft-generalization
+  terms:
+    en:
+    - Draft generalization
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/drafted-agent-conducted-method-version
   terms:
     en:
     - Drafted agent-conducted method version
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/drafted-ai-agent-requirements
+  terms:
+    en:
+    - Drafted AI agent requirements
   capabilities: []
   rules: []
   operations: []
@@ -1072,6 +1128,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/generalized-innovation
+  terms:
+    en:
+    - Generalized innovation
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/generator-update
   terms:
     en:
@@ -1123,6 +1188,15 @@ entries:
   terms:
     en:
     - Graduate intake
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/guideline-change
+  terms:
+    en:
+    - Guideline change
   capabilities: []
   rules: []
   operations: []
@@ -1186,6 +1260,15 @@ entries:
   terms:
     en:
     - Initial assessment
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/input-to-standards
+  terms:
+    en:
+    - Input to standards
   capabilities: []
   rules: []
   operations: []
@@ -1564,6 +1647,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/monitoring-tooling
+  terms:
+    en:
+    - Monitoring tooling
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/move-date
   terms:
     en:
@@ -1644,6 +1736,15 @@ entries:
   documents:
   - tech:contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
   related: []
+- key: tech:term/offered-catalog-refresh-step
+  terms:
+    en:
+    - Offered catalog refresh step
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/onboarded-person
   terms:
     en:
@@ -1673,6 +1774,15 @@ entries:
   operations: []
   documents:
   - tech:contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching
+  related: []
+- key: tech:term/ontology-rule-correction-method
+  terms:
+    en:
+    - Ontology rule correction method
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
   related: []
 - key: tech:term/ontology-validation-tooling
   terms:
@@ -1815,6 +1925,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: tech:term/pipeline-automation
+  terms:
+    en:
+    - Pipeline automation
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/automation-agent-tooling-to-ci-cd-practices-pipeline-tooling-automation
   related: []
 - key: tech:term/pipeline-ontology-checks
   terms:
@@ -1959,6 +2079,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/proposal-marked-as-advice
+  terms:
+    en:
+    - Proposal marked as advice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/proposal-to-retire-a-standard
   terms:
     en:
@@ -1969,6 +2098,15 @@ entries:
   documents:
   - tech:contract/technical-standards-to-standards-retirement-proposals-and-exception-advice
   related: []
+- key: tech:term/proposed-ai-agent-requirements
+  terms:
+    en:
+    - Proposed AI agent requirements
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/proposed-alignment
   terms:
     en:
@@ -1977,6 +2115,16 @@ entries:
   rules: []
   operations: []
   documents: []
+  related: []
+- key: tech:term/proposed-backup-and-recovery-requirements
+  terms:
+    en:
+    - Proposed backup and recovery requirements
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements
   related: []
 - key: tech:term/proposed-match
   terms:
@@ -2004,6 +2152,8 @@ entries:
   rules: []
   operations: []
   documents:
+  - tech:contract/technical-standards-to-product-engineering-technical-standards
+  - tech:contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements
   - tech:contract/technical-standards-to-standards-proposed-and-approved-standards
   related: []
 - key: tech:term/proven-in-use
@@ -2046,6 +2196,15 @@ entries:
   terms:
     en:
     - Readiness finding
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/readiness-judgement-innovation
+  terms:
+    en:
+    - Readiness judgement (innovation)
   capabilities: []
   rules: []
   operations: []
@@ -2153,6 +2312,15 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/recorded-adopter-of-a-shared-model
+  terms:
+    en:
+    - Recorded adopter (of a shared model)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/recorded-commitments
   terms:
     en:
@@ -2175,6 +2343,24 @@ entries:
   terms:
     en:
     - Registry entry
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/release-and-roll-back-practice
+  terms:
+    en:
+    - Release and roll-back practice
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/release-and-roll-back-tooling
+  terms:
+    en:
+    - Release and roll-back tooling
   capabilities: []
   rules: []
   operations: []
@@ -2441,10 +2627,28 @@ entries:
   operations: []
   documents: []
   related: []
+- key: tech:term/shared-correction-case
+  terms:
+    en:
+    - Shared correction case
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
 - key: tech:term/shared-model-adoption-help
   terms:
     en:
     - Shared model adoption help
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/shared-model-fault-warning
+  terms:
+    en:
+    - Shared model fault warning
   capabilities: []
   rules: []
   operations: []
@@ -2573,6 +2777,16 @@ entries:
   documents:
   - tech:contract/technical-standards-to-ci-cd-practices-pipeline-tooling-standards-checks
   related: []
+- key: tech:term/standards-guidance
+  terms:
+    en:
+    - Standards guidance
+  capabilities: []
+  rules: []
+  operations: []
+  documents:
+  - tech:contract/technical-standards-to-product-engineering-technical-standards
+  related: []
 - key: tech:term/standing-aside
   terms:
     en:
@@ -2604,6 +2818,24 @@ entries:
   terms:
     en:
     - Story-to-capability decomposition method
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/summary-of-the-validation-evidence
+  terms:
+    en:
+    - Summary of the validation evidence
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/suspected-fault-in-agent-tooling
+  terms:
+    en:
+    - Suspected fault (in agent tooling)
   capabilities: []
   rules: []
   operations: []
@@ -2729,6 +2961,7 @@ entries:
   rules: []
   operations: []
   documents:
+  - tech:contract/automation-agent-tooling-to-ci-cd-practices-pipeline-tooling-automation
   - tech:contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding
   related: []
 - key: tech:term/transfer-guidance
@@ -2855,6 +3088,15 @@ entries:
   terms:
     en:
     - Version (of a release)
+  capabilities: []
+  rules: []
+  operations: []
+  documents: []
+  related: []
+- key: tech:term/version-of-the-monitoring-tooling
+  terms:
+    en:
+    - Version of the monitoring tooling
   capabilities: []
   rules: []
   operations: []

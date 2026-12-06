@@ -3424,8 +3424,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Check whether the product's approved catalog answers a customer's question; reads the question, which may name the customer contact, and changes nothing.
+  described: true
 - id: pt:permission/ontology-grounded-answering/issue-answer
   capability: pt:capability/ontology-grounded-answering
   kind: command
@@ -3434,8 +3434,8 @@ permissions:
   personal_data: true
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Compose and give a customer an answer from the product's approved catalog, without a person approving it first; the answer may sit in a request that names the customer contact.
+  described: true
 - id: pt:permission/ontology-grounded-answering/list-answers-on-entry
   capability: pt:capability/ontology-grounded-answering
   kind: query
@@ -3444,8 +3444,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: List the reusable support answers that rest on a given approved catalog entry, to follow a correction; changes nothing.
+  described: true
 - id: pt:permission/ontology-grounded-answering/record-reusable-answer
   capability: pt:capability/ontology-grounded-answering
   kind: command
@@ -3454,8 +3454,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Record a reusable support answer from the approved catalog, or recompose one after an approved correction of an entry it rests on.
+  described: true
 - id: pt:permission/ontology-grounded-answering/withdraw-reusable-answer
   capability: pt:capability/ontology-grounded-answering
   kind: command
@@ -3464,8 +3464,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Withdraw a reusable support answer that a corrected catalog entry no longer supports.
+  described: true
 - id: pt:permission/operating-budget-planning/check-hire-budget-fit
   capability: pt:capability/operating-budget-planning
   kind: query
@@ -5214,8 +5214,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Open the review of an approved rule of the product's catalog, stating why it is reviewed.
+  described: true
 - id: pt:permission/rule-correctness-review/check-rule-against-evidence
   capability: pt:capability/rule-correctness-review
   kind: query
@@ -5224,8 +5224,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Have practitioner evidence and real cases gathered and compared with an approved rule, which may show details from customers' questions or incidents.
+  described: true
 - id: pt:permission/rule-correctness-review/record-review-outcome
   capability: pt:capability/rule-correctness-review
   kind: command
@@ -5234,8 +5234,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record the judgement that a reviewed rule is confirmed, found wrong, or must be remodeled; a person only, never an AI agent.
+  described: true
 - id: pt:permission/rule-correctness-review/hand-over-rule-finding
   capability: pt:capability/rule-correctness-review
   kind: command
@@ -5244,8 +5244,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Pass a rule found wrong, or one to be remodeled, with its evidence to Catalog error correction or to Domain modeling & context mapping.
+  described: true
 - id: pt:permission/rule-correctness-review/read-review-outcome
   capability: pt:capability/rule-correctness-review
   kind: query
@@ -5254,8 +5254,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See the outcome of a rule's correctness review.
+  described: true
 - id: pt:permission/sales-target-setting/propose-sales-targets
   capability: pt:capability/sales-target-setting
   kind: command
@@ -5334,8 +5334,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Flag a candidate improvement or customer need as changing what the product covers, for the Roadmap steward to confirm; the flag starts nothing by itself.
+  described: true
 - id: pt:permission/scope-change-initiation/approve-scope-change
   capability: pt:capability/scope-change-initiation
   kind: command
@@ -5344,8 +5344,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Confirm that a flagged candidate is a scope change to start with the domain model.
+  described: true
 - id: pt:permission/scope-change-initiation/decline-scope-change
   capability: pt:capability/scope-change-initiation
   kind: command
@@ -5354,8 +5354,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Decline a flagged scope change so that nothing starts.
+  described: true
 - id: pt:permission/scope-change-initiation/hand-over-scope-change
   capability: pt:capability/scope-change-initiation
   kind: command
@@ -5364,8 +5364,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Hand a confirmed scope change to Domain modeling & context mapping so that its modelling can start.
+  described: true
 - id: pt:permission/scope-change-initiation/list-scope-changes
   capability: pt:capability/scope-change-initiation
   kind: query
@@ -5374,8 +5374,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which candidates have been flagged as scope changes, which were confirmed or declined, and which have been handed on to modelling.
+  described: true
 - id: pt:permission/scope-change-modeling/propose-reworked-model
   capability: pt:capability/scope-change-modeling
   kind: command
@@ -5384,8 +5384,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Put forward a drafted rework of the product's domain model for a confirmed scope change or an approved proposed ontology; it agrees nothing and changes nothing in the catalog.
+  described: true
 - id: pt:permission/scope-change-modeling/record-reworked-model-agreed
   capability: pt:capability/scope-change-modeling
   kind: command
@@ -5394,8 +5394,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record that the team has agreed a reworked domain model by consensus, which makes it the agreed model for catalog change control.
+  described: true
 - id: pt:permission/scope-change-modeling/read-reworked-model
   capability: pt:capability/scope-change-modeling
   kind: query
@@ -5404,8 +5404,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See a reworked domain model and whether it is agreed or still a draft.
+  described: true
 - id: pt:permission/secure-coding/propose-security-change
   capability: pt:capability/secure-coding
   kind: command

@@ -11279,6 +11279,69 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["pt:catalog/contract/scope-change-modeling"]
+  - id: pt:term/scope-change
+    type: Concept
+    label: "Scope change"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/flagged-scope-change
+    type: Concept
+    label: "Flagged scope change"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/confirmed-scope-change
+    type: Concept
+    label: "Confirmed scope change"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/reworked-model
+    type: Concept
+    label: "Reworked model"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/product-mandate
+    type: Concept
+    label: "Product mandate"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/reusable-answer
+    type: Concept
+    label: "Reusable answer"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/rule-correctness-review
+    type: Concept
+    label: "Rule correctness review"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/review-outcome-rule-correctness-review
+    type: Concept
+    label: "Review outcome (rule correctness review)"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
+  - id: pt:term/real-case
+    type: Concept
+    label: "Real case"
+    props:
+      status: draft
+      glossary: pt:catalog/glossary
+    sources: ["pt:catalog/glossary"]
 
 edges:
   - from: pt:domain/product-development
@@ -29116,3 +29179,102 @@ edges:
   - from: pt:subdomain/product-engineering
     to: tech:contract/technical-standards-to-product-engineering-technical-standards
     type: documented_by
+  - from: pt:capability/scope-change-initiation
+    to: pt:capability/scope-change-modeling
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/context-map.md ('A change of scope starts with the model'); trigger of pt:journey/scope-change-remodeling"
+      note: "The confirmed scope change handed over the row 'scope changes' starts the modelling."
+  - from: pt:capability/scope-change-initiation
+    to: pt:capability/bounded-context-mapping
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 1 before stage 2 of pt:journey/product-scope-change; mere order."
+  - from: pt:capability/scope-change-initiation
+    to: pt:capability/change-impact-tracing
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 1 before stage 2 of pt:journey/product-scope-change; mere order."
+  - from: pt:capability/scope-change-modeling
+    to: pt:capability/bounded-context-mapping
+    type: parallel_with
+    props:
+      basis: "pt:journey/product-scope-change stage 2; pt:journey/scope-change-remodeling stage 2"
+      note: "Both at stage 2, no order; model and contexts are reworked together."
+  - from: pt:capability/scope-change-modeling
+    to: pt:capability/roadmap-prioritization
+    type: precedes
+    props:
+      basis: "pt:journey/product-scope-change"
+      note: "Order only: stage 2 before stage 3, check against the product mandate."
+  - from: pt:capability/scope-change-modeling
+    to: pt:capability/consensus-decision-making
+    type: precedes
+    props:
+      basis: "pt:journey/product-scope-change"
+      note: "Order only: the rework drafted at stage 2 is decided at stage 5."
+  - from: pt:capability/scope-change-modeling
+    to: pt:capability/model-decision-record
+    type: precedes
+    props:
+      basis: "pt:journey/product-scope-change"
+      note: "Order only: the reasons for the rework are recorded at stage 5."
+  - from: pt:contract/product-roadmap-improvement-to-domain-modeling-context-mapping-scope-changes
+    to: pt:term/scope-change
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/product-roadmap-improvement-to-domain-modeling-context-mapping-scope-changes
+    to: pt:term/existing-product-scope
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:contract/product-roadmap-improvement-to-domain-modeling-context-mapping-scope-changes
+    to: pt:term/improvement-to-the-product
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: pt:capability/ontology-grounded-answering
+    to: pt:capability/catalog-error-correction
+    type: requires
+    props:
+      basis: "ontologies/product-team/knowledge-catalog/contracts/ontology-grounded-answering.md"
+      note: "Precondition 3: reusable answers follow a correction only because Catalog error correction approved it and told Customer support (its guarantees 1 and 3)."
+  - from: pt:capability/ontology-grounded-answering
+    to: pt:capability/help-content-currency
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md (Correcting a wrong catalog entry, stage 7)"
+      note: "Both at stage 7, 'Correction of support answers and help content'."
+  - from: pt:capability/support-issue-pattern-capture
+    to: pt:capability/rule-correctness-review
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/rule-correctness-review"
+      note: "Stage 1 before stage 2 of Correcting a wrong catalog entry; order only, no context-map row carries the suspected error"
+  - from: pt:capability/incident-intake-and-reporting
+    to: pt:capability/rule-correctness-review
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/rule-correctness-review"
+      note: "Stage 1 before stage 2; order only"
+  - from: pt:capability/rule-correctness-review
+    to: tech:capability/ontology-rule-correction-method
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Both at stage 2, 'Confirmation against evidence'; which method applies is open"
+  - from: pt:capability/rule-correctness-review
+    to: pt:capability/catalog-version-history
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Stage 2 before stage 3: when the error was in force is established once it is confirmed"
+  - from: pt:capability/rule-correctness-review
+    to: pt:capability/catalog-error-correction
+    type: triggers
+    props:
+      basis: "pt:journey/rule-correctness-review outcome; pt:catalog/contract/rule-correctness-review guarantee 5"
+      note: "A rule found wrong is passed to error correction; not requires, since in pt:journey/ai-agent-misbehaviour the finding comes from finding the cause"

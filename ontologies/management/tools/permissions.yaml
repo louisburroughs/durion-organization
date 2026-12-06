@@ -164,8 +164,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Prepare, with AI help, a review of AI agent requirements the Technical Team has proposed, for the Standards steward's decision; it approves nothing.
+  described: true
 - id: mgmt:permission/ai-agent-standards-approval/approve-requirements
   capability: mgmt:capability/ai-agent-standards-approval
   kind: command
@@ -174,8 +174,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve proposed AI agent requirements as a standard every Product Team's agent works within, passing them to publication.
+  described: true
 - id: mgmt:permission/ai-agent-standards-approval/decline-requirements
   capability: mgmt:capability/ai-agent-standards-approval
   kind: command
@@ -184,8 +184,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Return proposed AI agent requirements to the Technical Team with reasons, so that nothing of them is published.
+  described: true
 - id: mgmt:permission/ai-agent-standards-approval/check-requirements
   capability: mgmt:capability/ai-agent-standards-approval
   kind: query
@@ -194,8 +194,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See which approved AI agent requirements apply, to check an agent, a tool exposure or a risk report against them.
+  described: true
 - id: mgmt:permission/backup-and-recovery-requirements-approval/propose-assessment
   capability: mgmt:capability/backup-and-recovery-requirements-approval
   kind: command
@@ -204,8 +204,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Have AI draft an assessment of proposed product backup and recovery requirements for completeness and cost, for the Standards steward's approval.
+  described: true
 - id: mgmt:permission/backup-and-recovery-requirements-approval/approve-requirements
   capability: mgmt:capability/backup-and-recovery-requirements-approval
   kind: command
@@ -214,8 +214,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve proposed product backup and recovery requirements as a standard every Product Team meets, passing them to publication.
+  described: true
 - id: mgmt:permission/backup-and-recovery-requirements-approval/decline-requirements
   capability: mgmt:capability/backup-and-recovery-requirements-approval
   kind: command
@@ -224,8 +224,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Return proposed backup and recovery requirements to the Technical Team with reasons, so that nothing of them is published.
+  described: true
 - id: mgmt:permission/backup-and-recovery-requirements-approval/check-requirements
   capability: mgmt:capability/backup-and-recovery-requirements-approval
   kind: query
@@ -234,8 +234,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: See which approved backup and recovery requirements apply, to check the corporate continuity plan or a product's backups against them.
+  described: true
 - id: mgmt:permission/benefits-administration/list-plans-on-offer
   capability: mgmt:capability/benefits-administration
   kind: query
@@ -4854,8 +4854,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Lets the holder, or an AI agent working for them, review a proposed product-ontology guideline against the existing guidelines and recorded decisions; it changes nothing.
+  described: true
 - id: mgmt:permission/product-ontology-guideline-approval/propose-guideline-decision
   capability: mgmt:capability/product-ontology-guideline-approval
   kind: command
@@ -4864,8 +4864,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the holder put a recommended decision on a reviewed guideline, with the reasons, to the Standards steward; it decides nothing.
+  described: true
 - id: mgmt:permission/product-ontology-guideline-approval/approve-guideline
   capability: mgmt:capability/product-ontology-guideline-approval
   kind: command
@@ -4874,8 +4874,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Standards steward approve a proposed product-ontology guideline as a standard every product ontology follows and pass it to publication.
+  described: true
 - id: mgmt:permission/product-ontology-guideline-approval/decline-guideline
   capability: mgmt:capability/product-ontology-guideline-approval
   kind: command
@@ -4884,8 +4884,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Lets the Standards steward leave a proposed product-ontology guideline Proposed and send the reasons back to the Technical Team.
+  described: true
 - id: mgmt:permission/product-sale-and-spin-off/read-product-sale
   capability: mgmt:capability/product-sale-and-spin-off
   kind: query
@@ -6864,8 +6864,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: TODO
-  described: false
+  description: Prepare, with AI help, a review and recommendation on a standard, revision or retirement the Technical Team has proposed; the review decides nothing until the Standards steward does.
+  described: true
 - id: mgmt:permission/technical-standards-approval/approve-standard
   capability: mgmt:capability/technical-standards-approval
   kind: command
@@ -6874,8 +6874,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Approve a proposed technical standard, revision or retirement so that it passes to publication and can bind teams.
+  described: true
 - id: mgmt:permission/technical-standards-approval/decline-proposal
   capability: mgmt:capability/technical-standards-approval
   kind: command
@@ -6884,8 +6884,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: none
-  description: TODO
-  described: false
+  description: Return a proposed technical standard or revision to the Technical Team with reasons, or refuse a proposed retirement.
+  described: true
 - id: mgmt:permission/technical-standards-approval/read-decision
   capability: mgmt:capability/technical-standards-approval
   kind: query
@@ -6894,8 +6894,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: See whether a proposal submitted to Standards was approved or returned, and the reasons for a return.
+  described: true
 - id: mgmt:permission/technical-team-placement/propose-placement-options
   capability: mgmt:capability/technical-team-placement
   kind: command

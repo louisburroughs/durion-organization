@@ -9708,6 +9708,188 @@ nodes:
       kind: contract
       contract_kind: cross-domain
     sources: ["tech:catalog/contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements"]
+  - id: tech:term/adr-method
+    type: Concept
+    label: "ADR method"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/pipeline-automation
+    type: Concept
+    label: "Pipeline automation"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/drafted-ai-agent-requirements
+    type: Concept
+    label: "Drafted AI agent requirements"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/agent-tooling-fault-notice
+    type: Concept
+    label: "Agent tooling fault notice"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/corrected-version-of-agent-tooling
+    type: Concept
+    label: "Corrected version (of agent tooling)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/suspected-fault-in-agent-tooling
+    type: Concept
+    label: "Suspected fault (in agent tooling)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/offered-catalog-refresh-step
+    type: Concept
+    label: "Offered catalog refresh step"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/shared-model-fault-warning
+    type: Concept
+    label: "Shared model fault warning"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/recorded-adopter-of-a-shared-model
+    type: Concept
+    label: "Recorded adopter (of a shared model)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/ontology-rule-correction-method
+    type: Concept
+    label: "Ontology rule correction method"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/shared-correction-case
+    type: Concept
+    label: "Shared correction case"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/release-and-roll-back-practice
+    type: Concept
+    label: "Release and roll-back practice"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/release-and-roll-back-tooling
+    type: Concept
+    label: "Release and roll-back tooling"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/guideline-change
+    type: Concept
+    label: "Guideline change"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/case-for-change-guidelines
+    type: Concept
+    label: "Case for change (guidelines)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/draft-generalization
+    type: Concept
+    label: "Draft generalization"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/generalized-innovation
+    type: Concept
+    label: "Generalized innovation"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/summary-of-the-validation-evidence
+    type: Concept
+    label: "Summary of the validation evidence"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/readiness-judgement-innovation
+    type: Concept
+    label: "Readiness judgement (innovation)"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/input-to-standards
+    type: Concept
+    label: "Input to standards"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/standards-guidance
+    type: Concept
+    label: "Standards guidance"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/proposal-marked-as-advice
+    type: Concept
+    label: "Proposal marked as advice"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/proposed-backup-and-recovery-requirements
+    type: Concept
+    label: "Proposed backup and recovery requirements"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/proposed-ai-agent-requirements
+    type: Concept
+    label: "Proposed AI agent requirements"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/monitoring-tooling
+    type: Concept
+    label: "Monitoring tooling"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
+  - id: tech:term/version-of-the-monitoring-tooling
+    type: Concept
+    label: "Version of the monitoring tooling"
+    props:
+      status: draft
+      glossary: tech:catalog/glossary
+    sources: ["tech:catalog/glossary"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -23446,3 +23628,261 @@ edges:
   - from: tech:subdomain/technical-standards
     to: tech:contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements
     type: documented_by
+  - from: tech:capability/adr-method-and-templates
+    to: tech:capability/adr-and-ddr-practice
+    type: parallel_with
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md; tech:catalog/contract/adr-method-and-templates"
+      note: "Both at stage 3 of tech:journey/specification-method-release, 'Alignment of DDR practice with ADR practice', with no order given; not requires because where ADR practice sits is not settled."
+  - from: tech:capability/agent-requirements-drafting
+    to: tech:capability/standards-check-definition
+    type: parallel_with
+    props:
+      basis: "tech:catalog/contract/agent-requirements-drafting; tech:catalog/contract/standards-check-definition precondition 1"
+      note: "Both in stage 1; check definition works only on approved standards, drafting on requirements not yet approved; neither uses the other's output."
+  - from: tech:capability/agent-requirements-drafting
+    to: tech:capability/agent-evaluation-tooling
+    type: precedes
+    props:
+      basis: "tech:catalog/contract/agent-evaluation-tooling, Inputs; tech:journey/agent-evaluation-tooling-release"
+      note: "Stage 1 before stage 2; drafted requirements are one source of evaluation criteria. Not requires: a team's request or ontology rules can also supply criteria, and whether a draft may serve is open."
+  - from: tech:capability/pipeline-automation
+    to: tech:capability/agent-evaluation-tooling
+    type: requires
+    props:
+      basis: "tech:catalog/contract/pipeline-automation precondition 2; tech:catalog/contract/agent-evaluation-tooling guarantee 1"
+      note: "Pipeline automation precondition 2 holds only because the evaluation tooling was approved (its guarantee 1)."
+  - from: tech:capability/ontology-check-integration
+    to: tech:capability/pipeline-automation
+    type: requires
+    props:
+      basis: "tech:catalog/contract/ontology-check-integration precondition 2; tech:catalog/contract/pipeline-automation guarantee 4"
+      note: "Ontology check integration precondition 2 holds only because automation was received on the row 'automation'."
+  - from: tech:capability/practical-experimentation
+    to: tech:capability/pipeline-automation
+    type: precedes
+    props:
+      basis: "tech:journey/agent-evaluation-tooling-release"
+      note: "Stage 3 sandbox demonstration before stage 4. Not requires: no precondition rests on a demonstration's result."
+  - from: tech:capability/pipeline-automation
+    to: pt:capability/automated-testing
+    type: precedes
+    props:
+      basis: "tech:journey/agent-evaluation-tooling-release; tech:catalog/contract/pipeline-automation open question 1"
+      note: "Stage 4 before stage 5. Not requires: a team adopts by its own choice and the route to it is open."
+  - from: tech:contract/automation-agent-tooling-to-ci-cd-practices-pipeline-tooling-automation
+    to: tech:term/pipeline-automation
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/automation-agent-tooling-to-ci-cd-practices-pipeline-tooling-automation
+    to: tech:term/agent-evaluation-tooling
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/automation-agent-tooling-to-ci-cd-practices-pipeline-tooling-automation
+    to: tech:term/tools-development-sandbox
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/agent-evaluation-tooling
+    to: tech:capability/agent-tooling-fault-notification
+    type: precedes
+    props:
+      basis: "tech:catalog/contract/agent-tooling-fault-notification; tech:journey/agent-incident-learning"
+      note: "Stage 3 before stage 4; a fault can also come from a test or a provider notice, so not requires"
+  - from: tech:capability/agent-led-domain-research
+    to: tech:capability/agent-tooling-fault-notification
+    type: precedes
+    props:
+      basis: "tech:catalog/contract/agent-tooling-fault-notification; tech:journey/agent-incident-learning"
+      note: "Stage 3 before stage 4; order only"
+  - from: tech:capability/model-integration
+    to: tech:capability/agent-tooling-fault-notification
+    type: precedes
+    props:
+      basis: "tech:catalog/contract/agent-tooling-fault-notification; tech:journey/agent-incident-learning"
+      note: "Stage 3 before stage 4; order only"
+  - from: tech:capability/agent-tooling-fault-notification
+    to: tech:capability/agent-requirements-drafting
+    type: precedes
+    props:
+      basis: "tech:catalog/contract/agent-tooling-fault-notification; tech:journey/agent-incident-learning"
+      note: "Stage 4 before stage 5; the outcome is revised tooling or a requirements proposal, no source shows one using the other's output"
+  - from: tech:capability/mcp-catalog-refresh
+    to: pt:capability/mcp-catalog-generation
+    type: parallel_with
+    props:
+      basis: "tech:catalog/contract/mcp-catalog-refresh, Related capabilities; pt:catalog/contract/mcp-catalog-generation guarantee 2"
+      note: "Both in stage 4, 'Regeneration of contracts and MCP catalog'; the team regenerates its catalog in its pipeline, and the offered step is what its pipeline can run for that."
+  - from: tech:capability/mcp-catalog-refresh
+    to: pt:capability/catalog-change-control
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md, pt:journey/shared-asset-change-response stages 4 and 5"
+      note: "Journey order: the refreshed catalog (stage 4) is the team's to revalidate (stage 5); not requires, as revalidation does not depend on the step being offered."
+  - from: tech:capability/shared-model-fault-notification
+    to: pt:capability/shared-asset-dependency-tracking
+    type: triggers
+    props:
+      basis: "ontologies/technical/knowledge-catalog/contracts/shared-model-fault-notification.md; pt:catalog/contract/shared-asset-dependency-tracking; pt:journey/shared-asset-change-response trigger, stages 1 and 2"
+      note: "The warning is a notice about a shared asset that starts the adopting team's response (dependency tracking's input 'A notice about a shared asset ... to start a response')."
+  - from: tech:capability/ontology-rule-correction-method
+    to: pt:capability/rule-correctness-review
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md"
+      note: "Both used at stage 2 of pt:journey/catalog-error-correction, Confirmation against evidence, with no order given"
+  - from: tech:capability/ontology-rule-correction-method
+    to: pt:capability/catalog-error-correction
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/catalog-error-correction preconditions 1 to 4"
+      note: "Journey order, stage 2 then stage 5; not requires, as no precondition of Catalog error correction rests on the method"
+  - from: tech:capability/security-policy-incorporation
+    to: mgmt:capability/technical-standards-approval
+    type: precedes
+    props:
+      basis: "tech:catalog/contract/security-policy-incorporation Outputs; bss:journey/security-policy-lifecycle stage 4"
+      note: "Stage 4: a confirmed incorporation goes on in the proposal that Standards decides; not requires, as not every proposal carries a security policy."
+  - from: tech:capability/release-and-roll-back-practice
+    to: pt:capability/release-planning-and-rollback
+    type: parallel_with
+    props:
+      basis: "tech:catalog/contract/release-and-roll-back-practice guarantee 6; pt:catalog/contract/release-planning-and-rollback guarantee 6 and input 'Release and roll-back practices' ('when the team chooses')"
+      note: "Both at stage 1 of pt:journey/production-release; the team uses an offered practice by choice, so no requires."
+  - from: tech:capability/ontology-practice-assessment
+    to: tech:capability/product-ontology-guideline-drafting
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Revising the product-ontology guidelines); tech:catalog/contract/ontology-practice-assessment (Outputs)"
+      note: "Practice assessment findings are one of four triggers of guideline revision; assessment at stage 1, drafting at stage 2; the assessment contract outputs 'A finding for the guidelines' to drafting. Not requires: other triggers suffice."
+  - from: tech:capability/product-ontology-guideline-drafting
+    to: mgmt:capability/standards-publication-and-versioning
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Revising the product-ontology guidelines); mgmt:catalog/contract/standards-publication-and-versioning precondition 1"
+      note: "Drafting (stage 2) before publication (stage 5). Not requires: publication requires Standards' approval, not the draft."
+  - from: tech:capability/innovation-generalization
+    to: tech:capability/product-team-innovation-intake
+    type: requires
+    props:
+      basis: "tech:catalog/contract/innovation-generalization (precondition 1); tech:catalog/contract/product-team-innovation-intake (guarantees 1 and 5); pt:journey/local-innovation-sharing stages 5 and 6"
+      note: "Generalization's precondition 1 (an innovation recorded as received, with its origin team and in its own terms) holds only because intake produced it (intake guarantees 1 and 5)."
+  - from: tech:capability/innovation-generalization
+    to: tech:capability/reuse-readiness-assessment
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Generalizing and validating an innovation); tech:catalog/contract/innovation-generalization"
+      note: "Order only: generalization at stage 1 before readiness at stage 4 of the Technical journey; both at stage 6 here. Not requires: cross-context validation stands between them and is not in this journey."
+  - from: tech:capability/innovation-generalization
+    to: tech:capability/innovation-packaging
+    type: precedes
+    props:
+      basis: "tech:catalog/contract/innovation-packaging (precondition 1); graph description of tech:capability/cross-context-validation"
+      note: "Order only: packaging takes a validated innovation (its precondition 1) and validation tests a generalized one; both at stage 6 here."
+  - from: tech:capability/reuse-readiness-assessment
+    to: tech:capability/innovation-packaging
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Packaging and releasing a validated innovation, trigger); tech.undecided.reuse-readiness-before-packaging"
+      note: "Order only: Packaging and releasing a validated innovation starts when an innovation is judged ready for reuse. Not requires: whether packaging must wait for a judgement is undecided."
+  - from: tech:capability/decision-input-to-standards
+    to: tech:capability/standards-proposal-drafting
+    type: precedes
+    props:
+      basis: "tech:catalog/contract/decision-input-to-standards; tech:catalog/contract/standards-proposal-drafting Inputs; Technical context map section 1"
+      note: "Stage 1 before stage 2; recorded decisions reach Technical standards on the row 'decisions' and are a drafting input 'when the draft starts from them'. Not requires: a draft may start from a proven pattern."
+  - from: tech:capability/standards-publication-and-guidance
+    to: mgmt:capability/technical-standards-approval
+    type: requires
+    props:
+      basis: "tech:catalog/contract/standards-publication-and-guidance precondition 1; Technical domain map, Decisions from review 'Who approves technical standards?'"
+      note: "Guidance is given only for a standard Standards has approved (precondition 1)."
+  - from: tech:contract/technical-standards-to-product-engineering-technical-standards
+    to: mgmt:term/approved-standard
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/technical-standards-to-product-engineering-technical-standards
+    to: tech:term/proposed-standard
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/technical-standards-to-product-engineering-technical-standards
+    to: bss:term/advice-as-opposed-to-approval
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/technical-standards-to-product-engineering-technical-standards
+    to: tech:term/standards-guidance
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/security-policy-incorporation
+    to: mgmt:capability/ai-agent-standards-approval
+    type: precedes
+    props:
+      basis: "mgmt:journey/technical-standard-approval stages 1-2; tech:journey/ai-agent-requirements-proposal stages 2-3"
+      note: "Stage 1 before stage 2; incorporation before the decision in the Technical journey."
+  - from: tech:capability/security-policy-incorporation
+    to: mgmt:capability/backup-and-recovery-requirements-approval
+    type: precedes
+    props:
+      basis: "mgmt:journey/technical-standard-approval stages 1-2"
+      note: "Stage 1 before stage 2."
+  - from: tech:capability/security-policy-incorporation
+    to: tech:capability/ai-agent-standards-proposal
+    type: precedes
+    props:
+      basis: "tech:catalog/contract/ai-agent-standards-proposal, input 'Security and privacy policies built into the draft'"
+      note: "Published security policies are built into the draft before the Standards proposer approves it; not requires, only when a policy applies."
+  - from: tech:capability/security-policy-incorporation
+    to: tech:capability/backup-and-recovery-requirements-proposal
+    type: precedes
+    props:
+      basis: "tech:catalog/contract/backup-and-recovery-requirements-proposal, input 'Security and privacy policies built into the draft'"
+      note: "Same as above for backup and recovery requirements."
+  - from: tech:contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements
+    to: tech:term/ai-agent-requirements
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements
+    to: pt:term/approved-ai-standards
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements
+    to: tech:term/proposed-backup-and-recovery-requirements
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements
+    to: pt:term/approved-backup-and-recovery-requirements
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements
+    to: tech:term/proposed-standard
+    type: relates_to
+    props:
+      role: "shared-meaning"
+  - from: tech:capability/agent-action-trail-tooling
+    to: tech:capability/monitoring-tooling-provision
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/journey-map.md (Providing agent action trail tooling); tech:catalog/contract/agent-action-trail-tooling Inputs"
+      note: "Stage 2 builds the trail tooling, stage 3 fits it to the monitoring tooling; not requires because no row carries either side and the split is open."
+  - from: tech:capability/monitoring-tooling-provision
+    to: tech:capability/agent-action-observability
+    type: parallel_with
+    props:
+      basis: "tech:catalog/contract/monitoring-tooling-provision; tech:catalog/contract/agent-action-observability"
+      note: "Both in stage 3 of tech:journey/agent-action-trail-tooling-release, same subdomain; neither contract names an input from the other."
+  - from: tech:capability/monitoring-tooling-provision
+    to: pt:capability/reliability-monitoring
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/reliability-monitoring Inputs; journey-map stages"
+      note: "Stage 3 before stage 5; Reliability monitoring's input 'Observability practices and tooling' has need Open, so not requires."

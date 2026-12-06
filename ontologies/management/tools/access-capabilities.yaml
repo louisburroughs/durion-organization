@@ -94,18 +94,29 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/people-and-pay-framework-steward
-- id: mgmt:access/ai-agent-standards-approval
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/agent-and-recovery-requirements-decision
+  label: Deciding AI agent and backup and recovery requirements
+  description: Review proposed AI agent and product backup and recovery requirements with AI help, and approve or return them in Standards.
+  described: true
   permissions:
   - mgmt:permission/ai-agent-standards-approval/propose-review
   - mgmt:permission/ai-agent-standards-approval/approve-requirements
   - mgmt:permission/ai-agent-standards-approval/decline-requirements
-  - mgmt:permission/ai-agent-standards-approval/check-requirements
+  - mgmt:permission/backup-and-recovery-requirements-approval/propose-assessment
+  - mgmt:permission/backup-and-recovery-requirements-approval/approve-requirements
+  - mgmt:permission/backup-and-recovery-requirements-approval/decline-requirements
   basis: owned_by
   roles:
   - mgmt:role/standards-steward
+- id: mgmt:access/agent-requirements-technical-review
+  label: Giving technical judgement on proposed AI agent requirements
+  description: Prepare the review of proposed AI agent requirements with AI help, as technical judgement for the Standards steward; no approval.
+  described: true
+  permissions:
+  - mgmt:permission/ai-agent-standards-approval/propose-review
+  basis: contributes
+  roles:
+  - mgmt:role/chief-technology-officer
 - id: mgmt:access/answer-due-diligence-requests
   label: Answer due diligence requests
   description: Draft answers to prospective investors' due diligence requests, approve or decline their release, and release what was approved.
@@ -118,6 +129,22 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/investor-relations-officer
+- id: mgmt:access/approved-agent-and-recovery-requirements-checking
+  label: Checking against approved AI agent and backup and recovery requirements
+  description: See which approved AI agent or backup and recovery requirements apply, to check a plan, a product, an agent or a tool exposure against them.
+  described: true
+  permissions:
+  - mgmt:permission/ai-agent-standards-approval/check-requirements
+  - mgmt:permission/backup-and-recovery-requirements-approval/check-requirements
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/standards-steward
+  - mgmt:role/compliance-officer
+  - mgmt:role/continuity-and-emergency-coordinator
+  - pt:role/site-reliability-engineer
+  - pt:role/contract-and-tool-curator
+  - tech:role/standards-proposer
+  - tech:role/reliability-practice-engineer
 - id: mgmt:access/auditor-control-test-results
   label: Hand in the outside auditor's control test results
   description: Give Compliance the result of the outside auditor's testing of a control.
@@ -127,18 +154,6 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/outside-auditor
-- id: mgmt:access/backup-and-recovery-requirements-approval
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - mgmt:permission/backup-and-recovery-requirements-approval/propose-assessment
-  - mgmt:permission/backup-and-recovery-requirements-approval/approve-requirements
-  - mgmt:permission/backup-and-recovery-requirements-approval/decline-requirements
-  - mgmt:permission/backup-and-recovery-requirements-approval/check-requirements
-  basis: owned_by
-  roles:
-  - mgmt:role/standards-steward
 - id: mgmt:access/benefit-plans-on-offer-reading
   label: Seeing the benefit plans on offer
   description: Reading the list of benefit plans being administered, for the role that designs the programmes.
@@ -3149,10 +3164,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/portfolio-steward
-- id: mgmt:access/product-ontology-guideline-approval
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/product-ontology-guideline-decision
+  label: Deciding product-ontology guidelines
+  description: Review proposed product-ontology guidelines and approve them as standards or leave them Proposed with reasons.
+  described: true
   permissions:
   - mgmt:permission/product-ontology-guideline-approval/check-guideline-proposal
   - mgmt:permission/product-ontology-guideline-approval/propose-guideline-decision
@@ -3161,6 +3176,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/standards-steward
+- id: mgmt:access/product-ontology-guideline-technical-review
+  label: Technical review of product-ontology guidelines
+  description: Review a proposed product-ontology guideline and give technical judgement on the recommended decision, without deciding it.
+  described: true
+  permissions:
+  - mgmt:permission/product-ontology-guideline-approval/check-guideline-proposal
+  - mgmt:permission/product-ontology-guideline-approval/propose-guideline-decision
+  basis: contributes
+  roles:
+  - mgmt:role/chief-technology-officer
 - id: mgmt:access/product-sale-negotiation-lead
   label: Leading the negotiation of a product sale
   description: 'The Chief executive officer''s contribution to a product sale or spin-off (leadership of negotiations): reading it and contributing to its case, and reading a product''s succession decision.'
@@ -4107,10 +4132,10 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/payables-specialist
-- id: mgmt:access/technical-standards-approval
-  label: TODO
-  description: TODO
-  described: false
+- id: mgmt:access/technical-standards-decision
+  label: Deciding proposed technical standards
+  description: Reviewing proposed technical standards, revisions and retirements from the Technical Team and approving or returning each one.
+  described: true
   permissions:
   - mgmt:permission/technical-standards-approval/propose-decision
   - mgmt:permission/technical-standards-approval/approve-standard
@@ -4119,6 +4144,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/standards-steward
+- id: mgmt:access/technical-standards-decision-reading
+  label: Following decisions on proposed technical standards
+  description: Seeing what Standards decided on a proposal, for technical judgement in the Management Team or to follow up a proposal in the Technical Team.
+  described: true
+  permissions:
+  - mgmt:permission/technical-standards-approval/read-decision
+  basis: cross-team-caller
+  roles:
+  - mgmt:role/chief-technology-officer
+  - tech:role/standards-proposer
 - id: mgmt:access/technical-team-placement-deciding
   label: Placing people in the Technical Team
   description: Have options prepared, record the decision to place a new hire or a developing employee in the Technical Team, and pass the placed person to the Technical Team.

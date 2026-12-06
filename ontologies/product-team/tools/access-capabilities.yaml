@@ -82,6 +82,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/business-analyst
+- id: pt:access/answering-customers-from-the-catalog
+  label: Answering customers from the catalog
+  description: Interpret customers' questions against the product's approved catalog and give answers grounded in it.
+  described: true
+  permissions:
+  - pt:permission/ontology-grounded-answering/check-grounding
+  - pt:permission/ontology-grounded-answering/issue-answer
+  basis: owned_by
+  roles:
+  - pt:role/support-specialist
 - id: pt:access/api-documentation-generation
   label: Generate the API documentation from the build
   description: Generate the product's API documentation from its implementation metadata as part of building.
@@ -1172,6 +1182,16 @@ access_capabilities:
   - pt:role/catalog-steward
   - pt:role/practitioner-researcher
   - pt:role/venture-proposer
+- id: pt:access/drafting-reusable-answers
+  label: Drafting reusable answers
+  description: Draft reusable support answers from the approved catalog and find those resting on an entry.
+  described: true
+  permissions:
+  - pt:permission/ontology-grounded-answering/list-answers-on-entry
+  - pt:permission/ontology-grounded-answering/record-reusable-answer
+  basis: contributes
+  roles:
+  - pt:role/education-content-author
 - id: pt:access/emergency-answer-recording
   label: Record the Management Team's answer and binding decisions
   description: Keep the team's record of whether its referral was declared and of the binding decisions received, as decisions received and not as the team's own.
@@ -1577,6 +1597,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/team-purchasing-coordinator
+- id: pt:access/keeping-reusable-answers-in-step
+  label: Keeping reusable answers in step with the catalog
+  description: Find, recompose and withdraw the reusable support answers that rest on a catalog entry, including after an approved correction.
+  described: true
+  permissions:
+  - pt:permission/ontology-grounded-answering/list-answers-on-entry
+  - pt:permission/ontology-grounded-answering/record-reusable-answer
+  - pt:permission/ontology-grounded-answering/withdraw-reusable-answer
+  basis: owned_by
+  roles:
+  - pt:role/support-specialist
 - id: pt:access/key-dependency-contribution
   label: Contribute to key dependency findings
   description: Point out single-holder production access and operational knowledge, see the agreed findings, and report that a remedy has been carried out.
@@ -2172,19 +2203,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/catalog-steward
-- id: pt:access/ontology-grounded-answering
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - pt:permission/ontology-grounded-answering/check-grounding
-  - pt:permission/ontology-grounded-answering/issue-answer
-  - pt:permission/ontology-grounded-answering/list-answers-on-entry
-  - pt:permission/ontology-grounded-answering/record-reusable-answer
-  - pt:permission/ontology-grounded-answering/withdraw-reusable-answer
-  basis: owned_by
-  roles:
-  - pt:role/support-specialist
 - id: pt:access/ordering-for-the-product
   label: Ordering for the product
   description: Checking, drafting, approving or declining the team's orders for goods and outside services, and reading them.
@@ -3253,10 +3271,21 @@ access_capabilities:
   - pt:role/business-analyst
   - pt:role/profit-participation-steward
   - pt:role/consensus-facilitator
-- id: pt:access/rule-correctness-review
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/rule-correctness-review-evidence
+  label: Contribute evidence and model fit to rule reviews
+  description: Compare practitioner evidence, real cases and the domain model with a rule under review, and see the outcome; no judgement is recorded.
+  described: true
+  permissions:
+  - pt:permission/rule-correctness-review/check-rule-against-evidence
+  - pt:permission/rule-correctness-review/read-review-outcome
+  basis: contributes
+  roles:
+  - pt:role/practitioner-researcher
+  - pt:role/domain-modeler
+- id: pt:access/rule-correctness-review-judgement
+  label: Judge whether approved rules are right in practice
+  description: Open reviews of approved rules, weigh the evidence against them, record the outcome and pass rules found wrong or to be remodeled on.
+  described: true
   permissions:
   - pt:permission/rule-correctness-review/request-rule-review
   - pt:permission/rule-correctness-review/check-rule-against-evidence
@@ -3397,9 +3426,9 @@ access_capabilities:
   - pt:role/innovation-liaison
   - pt:role/delivery-engineer
 - id: pt:access/scope-change-initiation
-  label: TODO
-  description: TODO
-  described: false
+  label: Starting a change of the product's scope
+  description: Flagging, confirming or declining a candidate that changes what the product covers, handing confirmed scope changes to modelling, and seeing where each stands.
+  described: true
   permissions:
   - pt:permission/scope-change-initiation/propose-scope-change
   - pt:permission/scope-change-initiation/approve-scope-change
@@ -3409,15 +3438,35 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/roadmap-steward
-- id: pt:access/scope-change-modeling
-  label: TODO
-  description: TODO
-  described: false
+- id: pt:access/scope-change-model-rework
+  label: Rework the domain model for a scope change
+  description: Draft a rework of the product's domain model for a confirmed scope change or a proposed ontology, and record the team's agreement of it.
+  described: true
   permissions:
   - pt:permission/scope-change-modeling/propose-reworked-model
   - pt:permission/scope-change-modeling/record-reworked-model-agreed
   - pt:permission/scope-change-modeling/read-reworked-model
   basis: owned_by
+  roles:
+  - pt:role/domain-modeler
+- id: pt:access/scope-change-model-view
+  label: Follow a scope change's reworked model
+  description: See the reworked domain model for a scope change or a proposed ontology, to take it into change control, check it against the product mandate or supply a starting model.
+  described: true
+  permissions:
+  - pt:permission/scope-change-modeling/read-reworked-model
+  basis: contributes
+  roles:
+  - pt:role/catalog-steward
+  - pt:role/venture-proposer
+  - pt:role/roadmap-steward
+- id: pt:access/scope-change-reading-for-modeling
+  label: Reading scope changes to model
+  description: Seeing which scope changes have been confirmed and handed on, when the modelling of a change starts.
+  described: true
+  permissions:
+  - pt:permission/scope-change-initiation/list-scope-changes
+  basis: contributes
   roles:
   - pt:role/domain-modeler
 - id: pt:access/screening-status-before-activation
