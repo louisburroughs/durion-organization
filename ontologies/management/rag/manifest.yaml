@@ -13,7 +13,23 @@
 #   notes     anything a reader should know (optional)
 sources:
   - id: mgmt:rag/organizational-operating-model
-    title: "Durion Organizational and Operating Model (Rev 8)"
+    title: "Durion Organizational and Operating Model (Rev 9)"
+    kind: other
+    path: sources/Durion_Organizational_Operating_Model_Rev9.docx
+    text: sources/Durion_Organizational_Operating_Model_Rev9.md
+    area: strategy-and-governance
+    owner: TBD
+    licence: Internal Durion document
+    reviewed: 2026-12-06
+    notes: >-
+      Working draft, not yet ratified corporate policy. Rev 9 adopts the company's name,
+      Durion Software Solutions (short name Durion), in the text and the page header, uses
+      the updated poster as Figure 1, describes Business Support's coaching as coaching and
+      advice rather than mediation, and notes that founder-level and executive decisions may
+      have a tie-breaker (Management decisions, 6 December 2026). Otherwise unchanged from
+      Rev 8. The .md file is a text copy for retrieval.
+  - id: mgmt:rag/organizational-operating-model-rev8
+    title: "Durion Organizational and Operating Model (Rev 8, superseded)"
     kind: other
     path: sources/Durion_Organizational_Operating_Model_Rev8.docx
     text: sources/Durion_Organizational_Operating_Model_Rev8.md
@@ -22,11 +38,10 @@ sources:
     licence: Internal Durion document
     reviewed: 2026-12-03
     notes: >-
-      Working draft, not yet ratified corporate policy. Rev 8 brings the text into line with
-      the decisions recorded in the team domain maps, uses the current (v2) poster as
-      Figure 1, corrects the page header to Durion Support Services, and gives the Technical
-      Team and corporate governance their own pages (16 pages). Rev 7 replaced "Pod" with
-      "Team" and PMLU with TMLU. The .md file is a text copy for retrieval.
+      Superseded by Rev 9 (mgmt:rag/organizational-operating-model). Kept because catalog
+      entries and review notes written before 6 December 2026 cite it. Rev 8 brought the
+      text into line with the decisions recorded in the team domain maps, used the v2 poster
+      as Figure 1 and gave the Technical Team and corporate governance their own pages.
   - id: mgmt:rag/company-charter
     title: "Durion Software Solutions: Company Charter (draft)"
     kind: other

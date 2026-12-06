@@ -27,7 +27,7 @@ Support and customer relationships.
 2. `ontologies/product-team/domain-models/domain-map.md`: your section, the scope decisions and "Decisions from review". This is the most current statement of your scope.
 3. `ontologies/product-team/domain-models/context-map.md`: every link, external party and team interface that touches your subdomains.
 4. `ontologies/product-team/knowledge-catalog/` and `ontologies/product-team/rag/manifest.yaml`, for accepted meaning and the evidence already gathered.
-5. `ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev8.md`, the operating model (a working draft). Where it and a domain map disagree, the domain map records the later decision.
+5. `ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev9.md`, the operating model (a working draft). Where it and a domain map disagree, the domain map records the later decision.
 
 ## Boundaries
 

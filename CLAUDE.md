@@ -12,7 +12,7 @@ Durion's operating model, in one paragraph: Durion is an industry-agnostic softw
 - **Business Support Team:** a back office that Product Teams use as customers. It provides advice and services (financial advice, legal, coaching and advice, people enablement, marketing and analytics methods, procurement advice, data and security). It enables rather than gates.
 - **Technical Team:** a lab and talent pipeline. It owns practices and tooling, not execution, and runs nothing in production. It demonstrates rather than polices.
 
-The source document is [`ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev8.md`](ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev8.md). It is a working draft, not ratified policy. Where it and a domain map disagree, the domain map records the later decision.
+The source document is [`ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev9.md`](ontologies/management/rag/sources/Durion_Organizational_Operating_Model_Rev9.md). It is a working draft, not ratified policy. Where it and a domain map disagree, the domain map records the later decision.
 
 ## Layout
 
