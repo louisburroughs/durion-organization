@@ -1079,7 +1079,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Publishing approved text and marking proposals as advice is rule-driven; AI can answer teams' questions on meeting a standard."
-    sources: ["tech:catalog/capability/standards-publication-and-guidance"]
+    sources: ["tech:catalog/capability/standards-publication-and-guidance", "tech:catalog/contract/standards-publication-and-guidance"]
   - id: tech:capability/ai-agent-standards-proposal
     type: Capability
     label: "AI agent standards proposal"
@@ -9676,6 +9676,38 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["tech:catalog/contract/shared-model-fault-notification"]
+  - id: tech:contract/automation-agent-tooling-to-ci-cd-practices-pipeline-tooling-automation
+    type: Document
+    label: "Automation & agent tooling to CI/CD practices & pipeline tooling, automation: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/automation-agent-tooling-to-ci-cd-practices-pipeline-tooling-automation"]
+  - id: tech:contract/standards-publication-and-guidance
+    type: Document
+    label: "Standards publication and guidance: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/standards-publication-and-guidance"]
+  - id: tech:contract/technical-standards-to-product-engineering-technical-standards
+    type: Document
+    label: "Technical standards to Product engineering, technical standards: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/technical-standards-to-product-engineering-technical-standards"]
+  - id: tech:contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements
+    type: Document
+    label: "Technical standards to Standards, AI agent and backup-and-recovery requirements: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -23398,4 +23430,19 @@ edges:
     type: documented_by
   - from: tech:capability/shared-model-fault-notification
     to: tech:contract/shared-model-fault-notification
+    type: documented_by
+  - from: tech:subdomain/automation-agent-tooling
+    to: tech:contract/automation-agent-tooling-to-ci-cd-practices-pipeline-tooling-automation
+    type: documented_by
+  - from: tech:subdomain/ci-cd-practices-pipeline-tooling
+    to: tech:contract/automation-agent-tooling-to-ci-cd-practices-pipeline-tooling-automation
+    type: documented_by
+  - from: tech:capability/standards-publication-and-guidance
+    to: tech:contract/standards-publication-and-guidance
+    type: documented_by
+  - from: tech:subdomain/technical-standards
+    to: tech:contract/technical-standards-to-product-engineering-technical-standards
+    type: documented_by
+  - from: tech:subdomain/technical-standards
+    to: tech:contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements
     type: documented_by

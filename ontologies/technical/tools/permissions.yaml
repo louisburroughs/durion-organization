@@ -3256,6 +3256,56 @@ permissions:
   ai_agent: with_person
   description: See which releases of the permissions file tooling exist and what each checks.
   described: true
+- id: tech:permission/pipeline-automation/propose-pipeline-automation
+  capability: tech:capability/pipeline-automation
+  kind: command
+  operations:
+  - tech:operation/pipeline-automation/propose-pipeline-automation
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/pipeline-automation/approve-pipeline-automation
+  capability: tech:capability/pipeline-automation
+  kind: command
+  operations:
+  - tech:operation/pipeline-automation/approve-pipeline-automation
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/pipeline-automation/decline-pipeline-automation
+  capability: tech:capability/pipeline-automation
+  kind: command
+  operations:
+  - tech:operation/pipeline-automation/decline-pipeline-automation
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/pipeline-automation/hand-over-pipeline-automation
+  capability: tech:capability/pipeline-automation
+  kind: command
+  operations:
+  - tech:operation/pipeline-automation/hand-over-pipeline-automation
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/pipeline-automation/read-pipeline-automation
+  capability: tech:capability/pipeline-automation
+  kind: query
+  operations:
+  - tech:operation/pipeline-automation/read-pipeline-automation
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/pipeline-ontology-checks/publish-pipeline-ontology-checks
   capability: tech:capability/pipeline-ontology-checks
   kind: command
@@ -4616,6 +4666,46 @@ permissions:
   ai_agent: with_person
   description: See a proposal the Technical Team submitted and the decision Standards returned on it.
   described: true
+- id: tech:permission/standards-publication-and-guidance/publish-standard-guidance
+  capability: tech:capability/standards-publication-and-guidance
+  kind: command
+  operations:
+  - tech:operation/standards-publication-and-guidance/publish-standard-guidance
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/standards-publication-and-guidance/publish-proposal-as-advice
+  capability: tech:capability/standards-publication-and-guidance
+  kind: command
+  operations:
+  - tech:operation/standards-publication-and-guidance/publish-proposal-as-advice
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/standards-publication-and-guidance/issue-guidance-answer
+  capability: tech:capability/standards-publication-and-guidance
+  kind: command
+  operations:
+  - tech:operation/standards-publication-and-guidance/issue-guidance-answer
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/standards-publication-and-guidance/list-standards-guidance
+  capability: tech:capability/standards-publication-and-guidance
+  kind: query
+  operations:
+  - tech:operation/standards-publication-and-guidance/list-standards-guidance
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/story-to-capability-decomposition-method/propose-method-revision
   capability: tech:capability/story-to-capability-decomposition-method
   kind: command

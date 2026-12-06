@@ -2108,6 +2108,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/reference-architect
+- id: tech:access/pipeline-automation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/pipeline-automation/propose-pipeline-automation
+  - tech:permission/pipeline-automation/approve-pipeline-automation
+  - tech:permission/pipeline-automation/decline-pipeline-automation
+  - tech:permission/pipeline-automation/hand-over-pipeline-automation
+  - tech:permission/pipeline-automation/read-pipeline-automation
+  basis: owned_by
+  roles:
+  - tech:role/agent-tooling-engineer
 - id: tech:access/pipeline-ontology-check-packaging
   label: Packaging ontology checks as pipeline steps
   description: See which ontology checks are released, to turn them into pipeline steps for Product Teams.
@@ -2930,6 +2943,18 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/reference-architect
+- id: tech:access/standards-publication-and-guidance
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/standards-publication-and-guidance/publish-standard-guidance
+  - tech:permission/standards-publication-and-guidance/publish-proposal-as-advice
+  - tech:permission/standards-publication-and-guidance/issue-guidance-answer
+  - tech:permission/standards-publication-and-guidance/list-standards-guidance
+  basis: owned_by
+  roles:
+  - tech:role/standards-proposer
 - id: tech:access/steward-tmlu-negotiations
   label: Steward TMLU negotiations
   description: Record that a member's TMLU negotiation with the team has been opened or has concluded, and see its status. Never the content of a TMLU outside the team's own records; no AI agent.

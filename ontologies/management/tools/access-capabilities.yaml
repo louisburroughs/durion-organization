@@ -127,6 +127,18 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/outside-auditor
+- id: mgmt:access/backup-and-recovery-requirements-approval
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/backup-and-recovery-requirements-approval/propose-assessment
+  - mgmt:permission/backup-and-recovery-requirements-approval/approve-requirements
+  - mgmt:permission/backup-and-recovery-requirements-approval/decline-requirements
+  - mgmt:permission/backup-and-recovery-requirements-approval/check-requirements
+  basis: owned_by
+  roles:
+  - mgmt:role/standards-steward
 - id: mgmt:access/benefit-plans-on-offer-reading
   label: Seeing the benefit plans on offer
   description: Reading the list of benefit plans being administered, for the role that designs the programmes.

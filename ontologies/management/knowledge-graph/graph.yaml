@@ -1889,7 +1889,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can assess proposed requirements for completeness and cost; a role holder approves each because they bind every Product Team."
-    sources: ["mgmt:catalog/capability/backup-and-recovery-requirements-approval"]
+    sources: ["mgmt:catalog/capability/backup-and-recovery-requirements-approval", "mgmt:catalog/contract/backup-and-recovery-requirements-approval"]
   - id: mgmt:capability/standards-exception-and-non-conformance-handling
     type: Capability
     label: "Standards exception and non-conformance handling"
@@ -13739,6 +13739,14 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["mgmt:catalog/contract/technical-standards-approval"]
+  - id: mgmt:contract/backup-and-recovery-requirements-approval
+    type: Document
+    label: "Backup and recovery requirements approval: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/backup-and-recovery-requirements-approval"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -35102,4 +35110,10 @@ edges:
     type: documented_by
   - from: mgmt:capability/technical-standards-approval
     to: mgmt:contract/technical-standards-approval
+    type: documented_by
+  - from: mgmt:capability/backup-and-recovery-requirements-approval
+    to: mgmt:contract/backup-and-recovery-requirements-approval
+    type: documented_by
+  - from: mgmt:subdomain/standards
+    to: tech:contract/technical-standards-to-standards-ai-agent-and-backup-and-recovery-requirements
     type: documented_by

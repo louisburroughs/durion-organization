@@ -196,6 +196,46 @@ permissions:
   ai_agent: with_person
   description: TODO
   described: false
+- id: mgmt:permission/backup-and-recovery-requirements-approval/propose-assessment
+  capability: mgmt:capability/backup-and-recovery-requirements-approval
+  kind: command
+  operations:
+  - mgmt:operation/backup-and-recovery-requirements-approval/propose-assessment
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/backup-and-recovery-requirements-approval/approve-requirements
+  capability: mgmt:capability/backup-and-recovery-requirements-approval
+  kind: command
+  operations:
+  - mgmt:operation/backup-and-recovery-requirements-approval/approve-requirements
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/backup-and-recovery-requirements-approval/decline-requirements
+  capability: mgmt:capability/backup-and-recovery-requirements-approval
+  kind: command
+  operations:
+  - mgmt:operation/backup-and-recovery-requirements-approval/decline-requirements
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/backup-and-recovery-requirements-approval/check-requirements
+  capability: mgmt:capability/backup-and-recovery-requirements-approval
+  kind: query
+  operations:
+  - mgmt:operation/backup-and-recovery-requirements-approval/check-requirements
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/benefits-administration/list-plans-on-offer
   capability: mgmt:capability/benefits-administration
   kind: query

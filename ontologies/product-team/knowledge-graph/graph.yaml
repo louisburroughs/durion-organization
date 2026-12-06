@@ -29113,3 +29113,6 @@ edges:
   - from: pt:capability/scope-change-modeling
     to: pt:contract/scope-change-modeling
     type: documented_by
+  - from: pt:subdomain/product-engineering
+    to: tech:contract/technical-standards-to-product-engineering-technical-standards
+    type: documented_by

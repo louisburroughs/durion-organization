@@ -11,6 +11,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Advancement outcome intake](advancement-outcome-intake.feature) | 4 scenarios. | draft |
 | [Aggregate people-risk reporting](aggregate-people-risk-reporting.feature) | 5 scenarios. | draft |
 | [AI agent standards approval](ai-agent-standards-approval.feature) | 5 scenarios. | draft |
+| [Backup and recovery requirements approval](backup-and-recovery-requirements-approval.feature) | 4 scenarios. | draft |
 | [Benefits administration](benefits-administration.feature) | 3 scenarios. | draft |
 | [Benefits programme design](benefits-programme-design.feature) | 4 scenarios. | draft |
 | [Billing operations](billing-operations.feature) | 5 scenarios. | draft |
