@@ -446,6 +446,26 @@ permissions:
   ai_agent: with_person
   description: Lets the Data steward read the owner and steward recorded for the assets involved in a customer data loss, or learn that none is recorded.
   described: true
+- id: bss:permission/complaint-route-signposting/read-complaint-routes
+  capability: bss:capability/complaint-route-signposting
+  kind: query
+  operations:
+  - bss:operation/complaint-route-signposting/read-complaint-routes
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/complaint-route-signposting/check-complaint-route
+  capability: bss:capability/complaint-route-signposting
+  kind: query
+  operations:
+  - bss:operation/complaint-route-signposting/check-complaint-route
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/compliant-path-design/hand-over-path-question
   capability: bss:capability/compliant-path-design
   kind: command
@@ -876,6 +896,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder list the advice given to teams on service credits and refunds, in order to review it afterwards.
   described: true
+- id: bss:permission/cross-team-improvement-sharing/list-improvements-to-show
+  capability: bss:capability/cross-team-improvement-sharing
+  kind: query
+  operations:
+  - bss:operation/cross-team-improvement-sharing/list-improvements-to-show
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/cross-team-improvement-sharing/propose-improvement-for-walk
+  capability: bss:capability/cross-team-improvement-sharing
+  kind: command
+  operations:
+  - bss:operation/cross-team-improvement-sharing/propose-improvement-for-walk
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/cross-team-improvement-sharing/record-improvement-brought-back
+  capability: bss:capability/cross-team-improvement-sharing
+  kind: command
+  operations:
+  - bss:operation/cross-team-improvement-sharing/record-improvement-brought-back
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/cross-team-improvement-sharing/list-improvements-brought-back
+  capability: bss:capability/cross-team-improvement-sharing
+  kind: query
+  operations:
+  - bss:operation/cross-team-improvement-sharing/list-improvements-brought-back
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/data-catalog-maintenance/record-catalog-entry
   capability: bss:capability/data-catalog-maintenance
   kind: command
@@ -1666,6 +1726,106 @@ permissions:
   ai_agent: with_person
   description: Lets the IP recorder list the entries recorded since the last review, to review them after they were recorded.
   described: true
+- id: bss:permission/ip-registration-preparation/hand-over-ip-registration-instruction
+  capability: bss:capability/ip-registration-preparation
+  kind: command
+  operations:
+  - bss:operation/ip-registration-preparation/hand-over-ip-registration-instruction
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/ip-registration-preparation/record-prepared-ip-registration-application
+  capability: bss:capability/ip-registration-preparation
+  kind: command
+  operations:
+  - bss:operation/ip-registration-preparation/record-prepared-ip-registration-application
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/ip-registration-preparation/approve-prepared-ip-registration-application
+  capability: bss:capability/ip-registration-preparation
+  kind: command
+  operations:
+  - bss:operation/ip-registration-preparation/approve-prepared-ip-registration-application
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/ip-registration-preparation/hand-over-ip-registration-filing
+  capability: bss:capability/ip-registration-preparation
+  kind: command
+  operations:
+  - bss:operation/ip-registration-preparation/hand-over-ip-registration-filing
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/ip-registration-preparation/record-ip-registration-outcome
+  capability: bss:capability/ip-registration-preparation
+  kind: command
+  operations:
+  - bss:operation/ip-registration-preparation/record-ip-registration-outcome
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/ip-registration-preparation/read-prepared-ip-registration-application
+  capability: bss:capability/ip-registration-preparation
+  kind: query
+  operations:
+  - bss:operation/ip-registration-preparation/read-prepared-ip-registration-application
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/kaizen-and-gemba-walk-organization/propose-walk-plan
+  capability: bss:capability/kaizen-and-gemba-walk-organization
+  kind: command
+  operations:
+  - bss:operation/kaizen-and-gemba-walk-organization/propose-walk-plan
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/kaizen-and-gemba-walk-organization/issue-walk-invitation
+  capability: bss:capability/kaizen-and-gemba-walk-organization
+  kind: command
+  operations:
+  - bss:operation/kaizen-and-gemba-walk-organization/issue-walk-invitation
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/kaizen-and-gemba-walk-organization/record-walk-held
+  capability: bss:capability/kaizen-and-gemba-walk-organization
+  kind: command
+  operations:
+  - bss:operation/kaizen-and-gemba-walk-organization/record-walk-held
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/kaizen-and-gemba-walk-organization/list-walks
+  capability: bss:capability/kaizen-and-gemba-walk-organization
+  kind: query
+  operations:
+  - bss:operation/kaizen-and-gemba-walk-organization/list-walks
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/legal-awareness-training/hand-over-training-content
   capability: bss:capability/legal-awareness-training
   kind: command

@@ -1126,6 +1126,96 @@ permissions:
   ai_agent: unattended
   description: Lets the holder see where the set-up of a new employee's company software stands; shows no access the person holds.
   described: true
+- id: mgmt:permission/complainant-protection-and-support/record-protection-taken-up
+  capability: mgmt:capability/complainant-protection-and-support
+  kind: command
+  operations:
+  - mgmt:operation/complainant-protection-and-support/record-protection-taken-up
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/complainant-protection-and-support/record-follow-up-after-outcome
+  capability: mgmt:capability/complainant-protection-and-support
+  kind: command
+  operations:
+  - mgmt:operation/complainant-protection-and-support/record-follow-up-after-outcome
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/complainant-protection-and-support/record-protection-ended
+  capability: mgmt:capability/complainant-protection-and-support
+  kind: command
+  operations:
+  - mgmt:operation/complainant-protection-and-support/record-protection-ended
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/complainant-protection-and-support/read-protection-record
+  capability: mgmt:capability/complainant-protection-and-support
+  kind: query
+  operations:
+  - mgmt:operation/complainant-protection-and-support/read-protection-record
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/complaint-investigation/check-investigator-independence
+  capability: mgmt:capability/complaint-investigation
+  kind: query
+  operations:
+  - mgmt:operation/complaint-investigation/check-investigator-independence
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/complaint-investigation/record-investigation-opened
+  capability: mgmt:capability/complaint-investigation
+  kind: command
+  operations:
+  - mgmt:operation/complaint-investigation/record-investigation-opened
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/complaint-investigation/record-findings
+  capability: mgmt:capability/complaint-investigation
+  kind: command
+  operations:
+  - mgmt:operation/complaint-investigation/record-findings
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/complaint-investigation/hand-over-findings-to-executives
+  capability: mgmt:capability/complaint-investigation
+  kind: command
+  operations:
+  - mgmt:operation/complaint-investigation/hand-over-findings-to-executives
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/complaint-investigation/read-findings
+  capability: mgmt:capability/complaint-investigation
+  kind: query
+  operations:
+  - mgmt:operation/complaint-investigation/read-findings
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/conditions-of-employment-publication/list-published-conditions
   capability: mgmt:capability/conditions-of-employment-publication
   kind: query
@@ -1836,6 +1926,46 @@ permissions:
   ai_agent: with_person
   description: Send an approved covenant report to the lender once it has passed the disclosure gate.
   described: true
+- id: mgmt:permission/cross-team-improvement-sharing/propose-improvement-to-show
+  capability: mgmt:capability/cross-team-improvement-sharing
+  kind: command
+  operations:
+  - mgmt:operation/cross-team-improvement-sharing/propose-improvement-to-show
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/cross-team-improvement-sharing/hand-over-improvement-to-walk
+  capability: mgmt:capability/cross-team-improvement-sharing
+  kind: command
+  operations:
+  - mgmt:operation/cross-team-improvement-sharing/hand-over-improvement-to-walk
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/cross-team-improvement-sharing/record-improvement-taken-back
+  capability: mgmt:capability/cross-team-improvement-sharing
+  kind: command
+  operations:
+  - mgmt:operation/cross-team-improvement-sharing/record-improvement-taken-back
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/cross-team-improvement-sharing/list-shared-improvements
+  capability: mgmt:capability/cross-team-improvement-sharing
+  kind: query
+  operations:
+  - mgmt:operation/cross-team-improvement-sharing/list-shared-improvements
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/decision-conflict-handling/record-personal-stake
   capability: mgmt:capability/decision-conflict-handling
   kind: command
@@ -3676,6 +3806,56 @@ permissions:
   ai_agent: with_person
   description: Lets the holder record that an employee is on a long absence, and the return, so that the leave is administered.
   described: true
+- id: mgmt:permission/management-member-complaint-intake/record-complaint
+  capability: mgmt:capability/management-member-complaint-intake
+  kind: command
+  operations:
+  - mgmt:operation/management-member-complaint-intake/record-complaint
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/management-member-complaint-intake/check-complaint-route
+  capability: mgmt:capability/management-member-complaint-intake
+  kind: query
+  operations:
+  - mgmt:operation/management-member-complaint-intake/check-complaint-route
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/management-member-complaint-intake/hand-over-complaint
+  capability: mgmt:capability/management-member-complaint-intake
+  kind: command
+  operations:
+  - mgmt:operation/management-member-complaint-intake/hand-over-complaint
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/management-member-complaint-intake/hand-over-complaint-to-board
+  capability: mgmt:capability/management-member-complaint-intake
+  kind: command
+  operations:
+  - mgmt:operation/management-member-complaint-intake/hand-over-complaint-to-board
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/management-member-complaint-intake/read-complaint
+  capability: mgmt:capability/management-member-complaint-intake
+  kind: query
+  operations:
+  - mgmt:operation/management-member-complaint-intake/read-complaint
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/mandatory-cross-team-change-coordination/propose-mandatory-change
   capability: mgmt:capability/mandatory-cross-team-change-coordination
   kind: command
@@ -4006,6 +4186,46 @@ permissions:
   ai_agent: with_person
   description: Return the recorded venture decision, with reasons for a decline, to the team that proposed it.
   described: true
+- id: mgmt:permission/non-payment-service-stop/record-service-stop
+  capability: mgmt:capability/non-payment-service-stop
+  kind: command
+  operations:
+  - mgmt:operation/non-payment-service-stop/record-service-stop
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/non-payment-service-stop/record-service-resumption
+  capability: mgmt:capability/non-payment-service-stop
+  kind: command
+  operations:
+  - mgmt:operation/non-payment-service-stop/record-service-resumption
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/non-payment-service-stop/issue-customer-notice
+  capability: mgmt:capability/non-payment-service-stop
+  kind: command
+  operations:
+  - mgmt:operation/non-payment-service-stop/issue-customer-notice
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/non-payment-service-stop/read-stopped-service-status
+  capability: mgmt:capability/non-payment-service-stop
+  kind: query
+  operations:
+  - mgmt:operation/non-payment-service-stop/read-stopped-service-status
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/obligations-register-publication/hand-over-identification-request
   capability: mgmt:capability/obligations-register-publication
   kind: command
@@ -4466,6 +4686,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder read which outside counsel is instructed for a claim, on what, and the reviews of its bills.
   described: true
+- id: mgmt:permission/overdue-payment-follow-up/record-payment-retry
+  capability: mgmt:capability/overdue-payment-follow-up
+  kind: command
+  operations:
+  - mgmt:operation/overdue-payment-follow-up/record-payment-retry
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/overdue-payment-follow-up/record-follow-up-outcome
+  capability: mgmt:capability/overdue-payment-follow-up
+  kind: command
+  operations:
+  - mgmt:operation/overdue-payment-follow-up/record-follow-up-outcome
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/overdue-payment-follow-up/issue-payment-reminder
+  capability: mgmt:capability/overdue-payment-follow-up
+  kind: command
+  operations:
+  - mgmt:operation/overdue-payment-follow-up/issue-payment-reminder
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/overdue-payment-follow-up/read-failed-payment
+  capability: mgmt:capability/overdue-payment-follow-up
+  kind: query
+  operations:
+  - mgmt:operation/overdue-payment-follow-up/read-failed-payment
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/own-deadlock-handling/record-deadlock
   capability: mgmt:capability/own-deadlock-handling
   kind: command
@@ -5576,6 +5836,46 @@ permissions:
   ai_agent: with_person
   description: Record that the named deputies have stepped in for a Management Team member who is suddenly unavailable.
   described: true
+- id: mgmt:permission/retention-risk-review/propose-retention-risk-review
+  capability: mgmt:capability/retention-risk-review
+  kind: command
+  operations:
+  - mgmt:operation/retention-risk-review/propose-retention-risk-review
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/retention-risk-review/approve-retention-risk-review
+  capability: mgmt:capability/retention-risk-review
+  kind: command
+  operations:
+  - mgmt:operation/retention-risk-review/approve-retention-risk-review
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/retention-risk-review/decline-retention-risk-review
+  capability: mgmt:capability/retention-risk-review
+  kind: command
+  operations:
+  - mgmt:operation/retention-risk-review/decline-retention-risk-review
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/retention-risk-review/read-retention-risk-review
+  capability: mgmt:capability/retention-risk-review
+  kind: query
+  operations:
+  - mgmt:operation/retention-risk-review/read-retention-risk-review
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/revenue-concentration-monitoring/record-concentration-thresholds
   capability: mgmt:capability/revenue-concentration-monitoring
   kind: command
@@ -6896,6 +7196,46 @@ permissions:
   ai_agent: with_person
   description: Pass the person the Management Team has selected, and the published role, to Talent acquisition to be employed. Passes on the selected person's identity.
   described: true
+- id: mgmt:permission/team-process-improvement/read-process-measures
+  capability: mgmt:capability/team-process-improvement
+  kind: query
+  operations:
+  - mgmt:operation/team-process-improvement/read-process-measures
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/team-process-improvement/propose-process-change
+  capability: mgmt:capability/team-process-improvement
+  kind: command
+  operations:
+  - mgmt:operation/team-process-improvement/propose-process-change
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/team-process-improvement/record-process-change
+  capability: mgmt:capability/team-process-improvement
+  kind: command
+  operations:
+  - mgmt:operation/team-process-improvement/record-process-change
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/team-process-improvement/list-process-changes
+  capability: mgmt:capability/team-process-improvement
+  kind: query
+  operations:
+  - mgmt:operation/team-process-improvement/list-process-changes
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/team-purchase-payment/record-team-purchase-for-payment
   capability: mgmt:capability/team-purchase-payment
   kind: command
@@ -7296,6 +7636,66 @@ permissions:
   ai_agent: none
   description: Supply an original TMLU held in Governance to Employment & separation for a termination case. Touches a confidential personal record; only a person, never an AI agent.
   described: true
+- id: mgmt:permission/trade-compliance-programme/hand-over-counsel-question
+  capability: mgmt:capability/trade-compliance-programme
+  kind: command
+  operations:
+  - mgmt:operation/trade-compliance-programme/hand-over-counsel-question
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/trade-compliance-programme/record-counsel-identification
+  capability: mgmt:capability/trade-compliance-programme
+  kind: command
+  operations:
+  - mgmt:operation/trade-compliance-programme/record-counsel-identification
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/trade-compliance-programme/publish-programme-version
+  capability: mgmt:capability/trade-compliance-programme
+  kind: command
+  operations:
+  - mgmt:operation/trade-compliance-programme/publish-programme-version
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/trade-compliance-programme/record-product-classification
+  capability: mgmt:capability/trade-compliance-programme
+  kind: command
+  operations:
+  - mgmt:operation/trade-compliance-programme/record-product-classification
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/trade-compliance-programme/read-programme
+  capability: mgmt:capability/trade-compliance-programme
+  kind: query
+  operations:
+  - mgmt:operation/trade-compliance-programme/read-programme
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/trade-compliance-programme/read-product-classification
+  capability: mgmt:capability/trade-compliance-programme
+  kind: query
+  operations:
+  - mgmt:operation/trade-compliance-programme/read-product-classification
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/treasury-controls-administration/check-bank-controls-against-authority
   capability: mgmt:capability/treasury-controls-administration
   kind: query

@@ -1,0 +1,170 @@
+# Tool design for the capability "Failed payment follow-up" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/overdue-payment-follow-up, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: follow-up never gives credit, is the same for every customer, and
+# stops no service; the retry schedule is not decided.
+
+id: "mgmt:tools/operations/overdue-payment-follow-up"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/overdue-payment-follow-up"
+contract: "mgmt:catalog/contract/overdue-payment-follow-up"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/overdue-payment-follow-up/record-payment-retry"
+    purpose: "Retry a failed card payment or prepayment draw-down and record whether the overdue fee was collected."
+    kind: command
+    when_to_use: >-
+      Use it when a failed payment has been passed on for follow-up and a retry is due
+      under the retry schedule. It runs by the same rule for every customer.
+    when_not_to_use: >-
+      It never gives credit or agrees a later payment, and grants no exception for one
+      customer. It stops no service. While the retry schedule is not decided, it stops.
+    inputs:
+      - fact: "The failed payment"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+        required: always
+        note: "Flagged because a customer may be a person."
+      - fact: "The result of a retry"
+        from: "external party: billing service provider"
+        personal_data: true
+        required: always
+      - fact: "The retry schedule"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: the number and timing of retries are not decided (contract open question 1)."
+    outputs:
+      - fact: "The collected payment"
+        to: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 4, 5]
+    errors:
+      - "mgmt.declined.payment-not-collected"
+      - "mgmt.not-ready.no-payment-method-for-billing"
+      - "mgmt.not-permitted.customer-credit-in-billing"
+      - "mgmt.not-permitted.case-by-case-non-payment-exception"
+      - "mgmt.provider-unavailable.billing-run-not-completed"
+      - "mgmt.undecided.payment-retry-schedule-not-defined"
+    permission: "mgmt:permission/overdue-payment-follow-up/record-payment-retry"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The retry schedule is not decided (contract open question 1)."
+
+  - id: "mgmt:operation/overdue-payment-follow-up/record-follow-up-outcome"
+    purpose: "Record that follow-up of a failed payment has ended, paid or unpaid, and pass an unpaid one to the non-payment service stop."
+    kind: command
+    when_to_use: >-
+      Use it when the overdue fee has been collected, or when follow-up ends without
+      payment. An unpaid outcome goes to the non-payment service stop in the same subdomain.
+    when_not_to_use: >-
+      It does not stop service or tell the customer of a stop. It does not close a
+      follow-up as resolved other than by payment, which is not defined.
+    inputs:
+      - fact: "The billing record of the subscription"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The follow-up outcome"
+        to: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 3, 4]
+    errors:
+      - "mgmt.not-found.failed-payment-not-found"
+      - "mgmt.not-permitted.case-by-case-non-payment-exception"
+      - "mgmt.undecided.payment-retry-schedule-not-defined"
+      - "mgmt.undecided.failed-payment-resolution-not-defined"
+    permission: "mgmt:permission/overdue-payment-follow-up/record-follow-up-outcome"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "When follow-up ends, and what resolves it beside payment, are not decided (contract open questions 1 and 2)."
+
+  - id: "mgmt:operation/overdue-payment-follow-up/issue-payment-reminder"
+    purpose: "Remind a customer that a fee is overdue while it is followed up."
+    kind: command
+    when_to_use: >-
+      Use it only once it is decided whether, how and when a customer is reminded during
+      follow-up. Until then it stops.
+    when_not_to_use: >-
+      It is not the notice that service has stopped or resumed, which the non-payment
+      service stop sends. It offers no credit or later payment.
+    inputs:
+      - fact: "The failed payment"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "A payment reminder to the customer"
+        to: "external party: customers"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2, 4]
+    errors:
+      - "mgmt.undecided.payment-reminder-not-defined"
+      - "mgmt.not-found.failed-payment-not-found"
+    permission: "mgmt:permission/overdue-payment-follow-up/issue-payment-reminder"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether a reminder is sent, its content, channel and timing are open (contract open question 3)."
+
+  - id: "mgmt:operation/overdue-payment-follow-up/read-failed-payment"
+    purpose: "Read where the follow-up of a subscription's failed payment stands."
+    kind: query
+    when_to_use: >-
+      Use it inside Revenue collection & billing operations to see a failed payment, its
+      retries and its outcome, including to answer a customer's payment question.
+    when_not_to_use: >-
+      It changes nothing and is not the stopped-service status the Product Team sees.
+      Answers to customers by AI wait until their limits are defined.
+    inputs:
+      - fact: "The billing record of the subscription"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The follow-up outcome"
+        to: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+    preconditions: [1]
+    guarantees: []
+    errors:
+      - "mgmt.not-found.failed-payment-not-found"
+      - "mgmt.undecided.payment-question-answer-limits"
+    permission: "mgmt:permission/overdue-payment-follow-up/read-failed-payment"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "The graph's secondary mode lets AI answer customers' payment questions within limits that are not defined (contract open question 4)."
+
+open_questions:
+  - "No event is defined: everything this capability hands on stays inside Revenue collection & billing operations; the customer and the billing service provider are external parties."
+  - "The graph gives AI-autonomous as a secondary mode for answering customers' payment questions; no operation answers a customer until the limits and the after-the-fact review are defined."

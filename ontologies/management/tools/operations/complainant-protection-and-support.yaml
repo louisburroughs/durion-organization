@@ -1,0 +1,159 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/complainant-protection-and-support"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/complainant-protection-and-support"
+contract: "mgmt:catalog/contract/complainant-protection-and-support"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/complainant-protection-and-support/record-protection-taken-up"
+    purpose: "Record that a person has taken up protection and support for someone who raised a complaint."
+    kind: command
+    when_to_use: >-
+      Use it when a complaint has been received and the person who raised it has been handed
+      over for protection and support, whoever the complaint is about.
+    when_not_to_use: >-
+      It does not investigate the complaint or decide its outcome. Do not use it before the
+      complaint is received. Never called by an AI agent.
+    inputs:
+      - fact: "That a complaint has been received"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+        note: "For a complaint about a Management Team member it is received in Governance; that route has no context-map row."
+      - fact: "The complainant needing protection and support"
+        from: "mgmt:role/employee-relations-investigator"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The protection and support record"
+        to: "mgmt:subdomain/organizational-well-being"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "mgmt.not-ready.complaint-not-received"
+      - "mgmt.undecided.complainant-handover-from-governance-not-agreed"
+      - "mgmt.undecided.protection-measures-not-defined"
+      - "mgmt.undecided.protection-provider-party-to-complaint"
+    permission: "mgmt:permission/complainant-protection-and-support/record-protection-taken-up"
+    callers:
+      roles:
+        - "mgmt:role/well-being-and-safety-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Which measures exist, how a complainant reaches Organizational well-being from Governance, and who protects when the protecting role is named in the complaint are open (entry open questions 1, 3 and 4)."
+
+  - id: "mgmt:operation/complainant-protection-and-support/record-follow-up-after-outcome"
+    purpose: "Record the follow-up of protection and support once an outcome has been reached on the complaint."
+    kind: command
+    when_to_use: >-
+      Use it when Organizational well-being has been told that an outcome has been reached, so
+      that protection and support continue after it.
+    when_not_to_use: >-
+      It never decides or changes the outcome, and it does not end protection. Never called by
+      an AI agent.
+    inputs:
+      - fact: "That an outcome has been reached"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+        note: "From corrective outcome decisions (its contract's guarantee 5)."
+    outputs:
+      - fact: "The protection and support record"
+        to: "mgmt:subdomain/organizational-well-being"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [1, 3, 4, 5]
+    errors:
+      - "mgmt.not-ready.outcome-not-reached"
+      - "mgmt.not-found.protection-record-not-found"
+      - "mgmt.undecided.protection-measures-not-defined"
+    permission: "mgmt:permission/complainant-protection-and-support/record-follow-up-after-outcome"
+    callers:
+      roles:
+        - "mgmt:role/well-being-and-safety-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "What a follow-up consists of is open (entry open question 1)."
+
+  - id: "mgmt:operation/complainant-protection-and-support/record-protection-ended"
+    purpose: "Record that protection and support for a complainant have ended."
+    kind: command
+    when_to_use: >-
+      Reserved for when a rule says when protection and support end; until then every call
+      stops on the open question.
+    when_not_to_use: >-
+      Do not use it to close protection because the outcome is reached: protection is followed
+      up after the outcome. Never called by an AI agent.
+    inputs:
+      - fact: "The protection and support record"
+        from: "mgmt:subdomain/organizational-well-being"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The protection and support record"
+        to: "mgmt:subdomain/organizational-well-being"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 5]
+    errors:
+      - "mgmt.undecided.protection-end-not-defined"
+      - "mgmt.not-found.protection-record-not-found"
+    permission: "mgmt:permission/complainant-protection-and-support/record-protection-ended"
+    callers:
+      roles:
+        - "mgmt:role/well-being-and-safety-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "When protection and support end is not recorded (entry open question 2)."
+
+  - id: "mgmt:operation/complainant-protection-and-support/read-protection-record"
+    purpose: "Read the protection and support record for a complaint, inside Human Resources."
+    kind: query
+    when_to_use: >-
+      Use it inside Organizational well-being, or by the employee relations investigator handing
+      a complainant over, to see whether protection has been taken up.
+    when_not_to_use: >-
+      It is not a way for a team, another domain or Enterprise risk to learn about a complainant;
+      they receive aggregates only. Never called by an AI agent.
+    inputs:
+      - fact: "Which complaint"
+        from: "mgmt:subdomain/organizational-well-being"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The protection and support record"
+        to: "mgmt:subdomain/organizational-well-being"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1, 5]
+    errors:
+      - "mgmt.not-found.protection-record-not-found"
+      - "mgmt.not-permitted.complainant-protection-record-requested"
+    permission: "mgmt:permission/complainant-protection-and-support/read-protection-record"
+    callers:
+      roles:
+        - "mgmt:role/well-being-and-safety-coordinator"
+        - "mgmt:role/employee-relations-investigator"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No operation takes in a complainant from Governance: no context-map row carries it (contract open question 2)."
+  - "No operation records a concern of adverse treatment for complaining: where it goes is open (contract open question 3)."
+  - "No event is defined: every hand-over stays inside Human Resources, except the one from Governance, which has no cross-domain contract."
+  - "The capability is human-only, so every operation, the query included, allows no AI agent."

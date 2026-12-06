@@ -256,6 +256,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can match technical characteristics to classification criteria; a role approves each result because a wrong classification has legal consequences."
+    sources: ["pt:catalog/capability/product-trade-classification", "pt:catalog/contract/product-trade-classification"]
   - id: pt:capability/customer-integration-building
     type: Capability
     label: "Customer integration building"
@@ -876,6 +877,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "Measures and satisfaction scores are computed by rules from support records; deciding what to improve takes a person with AI help."
+    sources: ["pt:catalog/capability/support-performance-measurement", "pt:catalog/contract/support-performance-measurement"]
   - id: pt:capability/support-demand-planning
     type: Capability
     label: "Support demand planning"
@@ -899,6 +901,7 @@ nodes:
       mode_reason: "Answers come from the billing status the team can see and a fixed path to restoration; disputes escalate to a person."
 
   # Capabilities of Customer success & accounts
+    sources: ["pt:catalog/capability/stopped-service-customer-handling", "pt:catalog/contract/stopped-service-customer-handling"]
   - id: pt:capability/account-health-monitoring
     type: Capability
     label: "Account health monitoring"
@@ -1703,6 +1706,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "AI can surface patterns in how work went, but members must reflect honestly together and agree to change their own habits."
+    sources: ["pt:catalog/capability/team-process-improvement", "pt:catalog/contract/team-process-improvement"]
   - id: pt:capability/cross-team-improvement-sharing
     type: Capability
     label: "Cross-team improvement sharing"
@@ -1715,6 +1719,7 @@ nodes:
       mode_reason: "Kaizen and gemba walks are people showing and observing real work; AI can prepare material and capture what was learned."
 
   # Capabilities of Team budget & P&L
+    sources: ["pt:catalog/capability/cross-team-improvement-sharing", "pt:catalog/contract/cross-team-improvement-sharing"]
   - id: pt:capability/operating-budget-planning
     type: Capability
     label: "Operating budget planning"
@@ -11342,6 +11347,81 @@ nodes:
       status: draft
       glossary: pt:catalog/glossary
     sources: ["pt:catalog/glossary"]
+  - id: pt:specification/product-trade-classification
+    type: Document
+    label: "Product trade classification (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/product-trade-classification"]
+  - id: pt:specification/stopped-service-customer-handling
+    type: Document
+    label: "Stopped-service customer handling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/stopped-service-customer-handling"]
+  - id: pt:specification/support-performance-measurement
+    type: Document
+    label: "Support performance measurement (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/support-performance-measurement"]
+  - id: pt:specification/team-process-improvement
+    type: Document
+    label: "Team process improvement (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/team-process-improvement"]
+  - id: pt:contract/support-performance-measurement
+    type: Document
+    label: "Support performance measurement: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/support-performance-measurement"]
+  - id: pt:specification/cross-team-improvement-sharing
+    type: Document
+    label: "Cross-team improvement sharing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/cross-team-improvement-sharing"]
+  - id: pt:contract/product-trade-classification
+    type: Document
+    label: "Product trade classification: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/product-trade-classification"]
+  - id: pt:contract/stopped-service-customer-handling
+    type: Document
+    label: "Stopped-service customer handling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/stopped-service-customer-handling"]
+  - id: pt:contract/team-process-improvement
+    type: Document
+    label: "Team process improvement: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/team-process-improvement"]
+  - id: pt:contract/cross-team-improvement-sharing
+    type: Document
+    label: "Cross-team improvement sharing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/cross-team-improvement-sharing"]
 
 edges:
   - from: pt:domain/product-development
@@ -29290,3 +29370,72 @@ edges:
     props:
       basis: "pt:catalog/contract/rule-correctness-review precondition 4; tech:catalog/contract/rule-correctness-review-method guarantee 1; Product Team domain map, Decisions from review"
       note: "The review's precondition 4 ('The Technical Team's method for checking that a rule is right is available') holds only because the method capability set and offered a version (its guarantee 1)."
+  - from: pt:capability/product-trade-classification
+    to: mgmt:policy/trade-compliance-programme-and-screening-sit-in-compliance
+    type: governed_by
+  - from: pt:capability/product-trade-classification
+    to: pt:specification/product-trade-classification
+    type: documented_by
+  - from: pt:capability/stopped-service-customer-handling
+    to: pt:policy/subscription-fees-by-card-on-file-or-prepayment
+    type: governed_by
+  - from: pt:capability/stopped-service-customer-handling
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: pt:capability/stopped-service-customer-handling
+    to: pt:specification/stopped-service-customer-handling
+    type: documented_by
+  - from: pt:capability/support-performance-measurement
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/support-performance-measurement
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: pt:capability/support-performance-measurement
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: pt:capability/support-performance-measurement
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: pt:capability/support-performance-measurement
+    to: pt:specification/support-performance-measurement
+    type: documented_by
+  - from: pt:capability/team-process-improvement
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/team-process-improvement
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: pt:capability/team-process-improvement
+    to: pt:specification/team-process-improvement
+    type: documented_by
+  - from: pt:capability/support-performance-measurement
+    to: pt:contract/support-performance-measurement
+    type: documented_by
+  - from: pt:subdomain/product-engineering
+    to: mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-classification
+    type: documented_by
+  - from: pt:capability/cross-team-improvement-sharing
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/cross-team-improvement-sharing
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: pt:capability/cross-team-improvement-sharing
+    to: pt:specification/cross-team-improvement-sharing
+    type: documented_by
+  - from: pt:capability/product-trade-classification
+    to: pt:contract/product-trade-classification
+    type: documented_by
+  - from: pt:capability/stopped-service-customer-handling
+    to: pt:contract/stopped-service-customer-handling
+    type: documented_by
+  - from: pt:capability/team-process-improvement
+    to: pt:contract/team-process-improvement
+    type: documented_by
+  - from: pt:subdomain/customer-support
+    to: mgmt:contract/revenue-collection-billing-operations-to-customer-support-stopped-service-status
+    type: documented_by
+  - from: pt:capability/cross-team-improvement-sharing
+    to: pt:contract/cross-team-improvement-sharing
+    type: documented_by

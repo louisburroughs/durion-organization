@@ -755,6 +755,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/customer-success-partner
+- id: pt:access/cross-team-improvement-sharing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/cross-team-improvement-sharing/list-improvements-to-show
+  - pt:permission/cross-team-improvement-sharing/propose-improvement-to-show
+  - pt:permission/cross-team-improvement-sharing/record-walk-lesson
+  - pt:permission/cross-team-improvement-sharing/hand-over-walk-lesson-for-decision
+  basis: owned_by
+  roles:
+  - pt:role/work-coordinator
 - id: pt:access/customer-base-analysis
   label: Analyse the customer base
   description: Run customer analysis on prepared data, record the findings and review them afterwards.
@@ -2716,6 +2728,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/product-engineer
+- id: pt:access/product-trade-classification
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/product-trade-classification/propose-classification
+  - pt:permission/product-trade-classification/approve-classification
+  - pt:permission/product-trade-classification/decline-classification
+  - pt:permission/product-trade-classification/hand-over-classification
+  - pt:permission/product-trade-classification/read-classification
+  basis: owned_by
+  roles:
+  - pt:role/product-engineer
 - id: pt:access/product-usage-analysis
   label: Analyse product usage
   description: Run usage analysis on prepared data, record the insights and look at them afterwards.
@@ -3643,6 +3668,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/profit-participation-steward
+- id: pt:access/stopped-service-customer-handling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/stopped-service-customer-handling/read-stopped-service-status
+  - pt:permission/stopped-service-customer-handling/issue-stopped-service-answer
+  - pt:permission/stopped-service-customer-handling/hand-over-disputed-enquiry
+  - pt:permission/stopped-service-customer-handling/notify-stopped-account
+  basis: owned_by
+  roles:
+  - pt:role/support-specialist
 - id: pt:access/stopped-service-visibility
   label: See service stopped or resumed for non-payment
   description: See what central billing has done to a customer's service for non-payment, to answer the customer.
@@ -3813,6 +3850,18 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/customer-insight-steward
+- id: pt:access/support-performance-measurement
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/support-performance-measurement/record-satisfaction-response
+  - pt:permission/support-performance-measurement/record-results
+  - pt:permission/support-performance-measurement/list-results
+  - pt:permission/support-performance-measurement/propose-improvement
+  basis: owned_by
+  roles:
+  - pt:role/support-specialist
 - id: pt:access/take-in-reasons-for-leaving
   label: Take in reasons for leaving
   description: Record and read the reasons departing customers give, as customer signals.
@@ -3867,6 +3916,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/consensus-facilitator
+- id: pt:access/team-process-improvement
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/team-process-improvement/list-process-changes
+  - pt:permission/team-process-improvement/propose-process-change
+  - pt:permission/team-process-improvement/record-agreed-process-change
+  - pt:permission/team-process-improvement/hand-over-agreed-change-for-sharing
+  basis: owned_by
+  roles:
+  - pt:role/work-coordinator
 - id: pt:access/team-progress-tracking
   label: Track the team's progress
   description: Gather and record how the team's planned work stands, show it to the members, read it for trade-off reports, and review its accuracy afterwards.

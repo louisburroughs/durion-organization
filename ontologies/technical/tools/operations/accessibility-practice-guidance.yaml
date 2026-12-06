@@ -1,0 +1,251 @@
+# Tool design for the capability "Accessibility practice guidance". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/accessibility-practice-guidance, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: pt:journey/help-content-update, stage 4, and the capability contract only.
+# Kept visible: no operation here checks a team's design or content for accessibility, approves a
+# team's design or content, or requires a team to apply the practice. A team's request for the
+# practice on offer is an input fact, never a command that needs approval. Every command waits for
+# the Design system steward BEFORE it takes effect.
+
+id: "tech:tools/operations/accessibility-practice-guidance"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/accessibility-practice-guidance"
+contract: "tech:catalog/contract/accessibility-practice-guidance"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/accessibility-practice-guidance/propose-accessibility-practice"
+    purpose: "Draft accessibility practice with AI from published accessibility standards and put it to the Design system steward."
+    kind: command
+    when_to_use: >-
+      Use it when accessibility practice is to be offered, or offered practice must change because an
+      accessibility rule or standard changed. The draft is a proposal only and is offered to no team
+      until it is approved.
+    when_not_to_use: >-
+      Do not use it to check or approve a team's design or content, or to set a requirement on teams:
+      a requirement goes the standards path. Do not use it for help content, or as meeting a legal
+      duty, while those questions are open.
+    inputs:
+      - fact: "Drafted accessibility practice"
+        from: "tech:subdomain/design-systems-ux-practices"
+        personal_data: false
+        required: always
+      - fact: "The accessibility rules and standards the practice draws on"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "No capability watches accessibility law; Legal advice is needed (contract open question 2)."
+    outputs:
+      - fact: "The drafted practice, awaiting approval"
+        to: "tech:role/design-system-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "tech.undecided.accessibility-rules-and-jurisdictions"
+      - "tech.undecided.accessibility-practice-for-help-content"
+      - "tech.undecided.accessibility-practice-involving-users-privacy"
+    permission: "tech:permission/accessibility-practice-guidance/propose-accessibility-practice"
+    callers:
+      roles:
+        - "tech:role/design-system-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/design-system-steward"
+      moment: before_effect
+      what_is_approved: "The drafted accessibility practice, before it is offered to any team."
+    open: true
+    open_note: "Contract open questions 1, 2 and 6: help content, the rules drawn on and their jurisdictions, practice involving testing with people."
+
+  - id: "tech:operation/accessibility-practice-guidance/approve-accessibility-practice"
+    purpose: "Approve drafted accessibility practice and offer it to every Product Team's Product design & UX."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Design system steward role has checked the drafted practice
+      and approves it.
+    when_not_to_use: >-
+      Never called by an AI agent. It checks and approves nothing in a team's product and requires no
+      team to apply the practice.
+    inputs:
+      - fact: "Drafted accessibility practice"
+        from: "tech:subdomain/design-systems-ux-practices"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline of the practice"
+        from: "tech:role/design-system-steward"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Offered accessibility practice"
+        to: "pt:subdomain/product-design-ux"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 3, 4, 6]
+    errors:
+      - "tech.not-found.accessibility-practice-draft-not-found"
+      - "tech.not-ready.accessibility-practice-not-approved"
+      - "tech.declined.accessibility-practice-is-not-a-requirement"
+      - "tech.undecided.accessibility-rules-and-jurisdictions"
+    permission: "tech:permission/accessibility-practice-guidance/approve-accessibility-practice"
+    callers:
+      roles:
+        - "tech:role/design-system-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/design-system-steward"
+      moment: before_effect
+      what_is_approved: "That the drafted practice is offered to every Product Team, to apply where it helps."
+    open: true
+    open_note: "Contract open questions 2, 3 and 5: the rules drawn on, the row it travels on, the one register."
+
+  - id: "tech:operation/accessibility-practice-guidance/decline-accessibility-practice"
+    purpose: "Decline drafted accessibility practice, so that no team is offered it."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Design system steward role does not approve the drafted
+      practice.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no practice already offered and changes nothing in any
+      product.
+    inputs:
+      - fact: "Drafted accessibility practice"
+        from: "tech:subdomain/design-systems-ux-practices"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline of the practice"
+        from: "tech:role/design-system-steward"
+        personal_data: false
+        required: always
+        note: "Here: declined."
+    outputs:
+      - fact: "That practice is offered to no team"
+        to: "tech:subdomain/design-systems-ux-practices"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "tech.not-found.accessibility-practice-draft-not-found"
+      - "tech.declined.accessibility-practice-not-approved"
+    permission: "tech:permission/accessibility-practice-guidance/decline-accessibility-practice"
+    callers:
+      roles:
+        - "tech:role/design-system-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/design-system-steward"
+      moment: before_effect
+      what_is_approved: "That the drafted practice does not stand."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/accessibility-practice-guidance/hand-over-accessibility-requirement"
+    purpose: "Pass an accessibility requirement judged to be needed by every team to the Standards proposer, for the standards path."
+    kind: command
+    when_to_use: >-
+      Use it when the Design system steward judges that an accessibility requirement should bind every
+      Product Team. An AI agent may prepare the hand-over in a session a person is driving.
+    when_not_to_use: >-
+      It makes nothing binding: only a standard approved in Standards binds a team. It submits no
+      proposal to Standards itself.
+    inputs:
+      - fact: "Offered accessibility practice"
+        from: "tech:subdomain/design-systems-ux-practices"
+        personal_data: false
+        required: conditional
+        note: "When the requirement comes from practice already offered."
+    outputs:
+      - fact: "An accessibility requirement for the standards path"
+        to: "tech:role/standards-proposer"
+        personal_data: false
+    preconditions: []
+    guarantees: [4, 5]
+    errors:
+      - "tech.declined.accessibility-practice-is-not-a-requirement"
+      - "tech.undecided.accessibility-rules-and-jurisdictions"
+    permission: "tech:permission/accessibility-practice-guidance/hand-over-accessibility-requirement"
+    callers:
+      roles:
+        - "tech:role/design-system-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/design-system-steward"
+      moment: before_effect
+      what_is_approved: "That the requirement goes to the Standards proposer."
+    open: true
+    open_note: "What the hand-over holds and what the Standards proposer returns are not recorded; the rules drawn on are open (contract open question 2)."
+
+  - id: "tech:operation/accessibility-practice-guidance/list-accessibility-practice"
+    purpose: "List the accessibility practice offered to Product Teams."
+    kind: query
+    when_to_use: >-
+      Use it when a Product Team reviews the accessibility of its own design and looks for the
+      practice on offer, or when the Technical Team reviews what it offers.
+    when_not_to_use: >-
+      It never returns a draft as offered practice, checks nothing in a team's design or content and
+      says nothing about whether a team applies the practice. Practice for help content is open.
+    inputs:
+      - fact: "That the offered practice is asked for"
+        from: "pt:subdomain/product-design-ux"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to approve. Also asked from within the Technical Team."
+      - fact: "That the offered practice is asked for help content"
+        from: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
+        required: open
+        note: "No context-map row carries it (contract open question 1)."
+    outputs:
+      - fact: "Offered accessibility practice"
+        to: "pt:subdomain/product-design-ux"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 2, 4, 6]
+    errors:
+      - "tech.not-found.no-accessibility-practice-offered"
+      - "tech.declined.accessibility-checks-are-made-by-the-team"
+      - "tech.declined.products-are-designed-by-the-product-team"
+      - "tech.undecided.accessibility-practice-for-help-content"
+    permission: "tech:permission/accessibility-practice-guidance/list-accessibility-practice"
+    callers:
+      roles:
+        - "tech:role/design-system-steward"
+        - "tech:role/standards-proposer"
+        - "pt:role/product-designer"
+        - "pt:role/education-content-author"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether help content is covered and how the Education content author reaches the practice are open (contract open question 1)."
+
+events:
+  - id: "tech:event/accessibility-practice-guidance/accessibility-practice-offered"
+    direction: emits
+    fact: "Offered accessibility practice"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/design-systems-ux-practices-to-product-design-ux-design-methods-systems"
+    counterpart: "pt:subdomain/product-design-ux"
+    operation: "tech:operation/accessibility-practice-guidance/approve-accessibility-practice"
+
+open_questions:
+  - "The cross-domain contract for 'design methods & systems' exposes design methods only; accessibility practice is not yet in its Exposed table (contract open question 3)."
+  - "No operation offers practice to Customer onboarding & education: no context-map row carries it (contract open question 1)."
+  - "No operation demonstrates practice on a team's own work, records an adoption in the one register, or withdraws superseded practice (contract open questions 4, 5 and 7)."
+  - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the capability offers practice and handles no user's data."

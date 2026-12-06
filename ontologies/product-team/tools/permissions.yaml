@@ -1326,6 +1326,46 @@ permissions:
   ai_agent: with_person
   description: Record that a routed customer contract was signed, and by whom, or was returned unsigned with reasons.
   described: true
+- id: pt:permission/cross-team-improvement-sharing/list-improvements-to-show
+  capability: pt:capability/cross-team-improvement-sharing
+  kind: query
+  operations:
+  - pt:operation/cross-team-improvement-sharing/list-improvements-to-show
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/cross-team-improvement-sharing/propose-improvement-to-show
+  capability: pt:capability/cross-team-improvement-sharing
+  kind: command
+  operations:
+  - pt:operation/cross-team-improvement-sharing/propose-improvement-to-show
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/cross-team-improvement-sharing/record-walk-lesson
+  capability: pt:capability/cross-team-improvement-sharing
+  kind: command
+  operations:
+  - pt:operation/cross-team-improvement-sharing/record-walk-lesson
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/cross-team-improvement-sharing/hand-over-walk-lesson-for-decision
+  capability: pt:capability/cross-team-improvement-sharing
+  kind: command
+  operations:
+  - pt:operation/cross-team-improvement-sharing/hand-over-walk-lesson-for-decision
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/customer-analysis/record-customer-findings
   capability: pt:capability/customer-analysis
   kind: command
@@ -4326,6 +4366,56 @@ permissions:
   ai_agent: unattended
   description: 'Lets the holder see where a retirement stands: decided, which parts are done, complete. Shows no customer data and no contract terms.'
   described: true
+- id: pt:permission/product-trade-classification/propose-classification
+  capability: pt:capability/product-trade-classification
+  kind: command
+  operations:
+  - pt:operation/product-trade-classification/propose-classification
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/product-trade-classification/approve-classification
+  capability: pt:capability/product-trade-classification
+  kind: command
+  operations:
+  - pt:operation/product-trade-classification/approve-classification
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/product-trade-classification/decline-classification
+  capability: pt:capability/product-trade-classification
+  kind: command
+  operations:
+  - pt:operation/product-trade-classification/decline-classification
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/product-trade-classification/hand-over-classification
+  capability: pt:capability/product-trade-classification
+  kind: command
+  operations:
+  - pt:operation/product-trade-classification/hand-over-classification
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/product-trade-classification/read-classification
+  capability: pt:capability/product-trade-classification
+  kind: query
+  operations:
+  - pt:operation/product-trade-classification/read-classification
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/production-ai-agent-oversight/propose-agent-control-change
   capability: pt:capability/production-ai-agent-oversight
   kind: command
@@ -5656,6 +5746,46 @@ permissions:
   ai_agent: unattended
   description: Read the whole inventory of components and versions the product ships.
   described: true
+- id: pt:permission/stopped-service-customer-handling/read-stopped-service-status
+  capability: pt:capability/stopped-service-customer-handling
+  kind: query
+  operations:
+  - pt:operation/stopped-service-customer-handling/read-stopped-service-status
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/stopped-service-customer-handling/issue-stopped-service-answer
+  capability: pt:capability/stopped-service-customer-handling
+  kind: command
+  operations:
+  - pt:operation/stopped-service-customer-handling/issue-stopped-service-answer
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/stopped-service-customer-handling/hand-over-disputed-enquiry
+  capability: pt:capability/stopped-service-customer-handling
+  kind: command
+  operations:
+  - pt:operation/stopped-service-customer-handling/hand-over-disputed-enquiry
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/stopped-service-customer-handling/notify-stopped-account
+  capability: pt:capability/stopped-service-customer-handling
+  kind: event
+  operations:
+  - pt:operation/stopped-service-customer-handling/notify-stopped-account
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/strategic-domain-modeling/propose-domain-model-draft
   capability: pt:capability/strategic-domain-modeling
   kind: command
@@ -5796,6 +5926,46 @@ permissions:
   ai_agent: with_person
   description: Read the recurring customer questions support could not answer from the approved catalog, for competency testing before a release.
   described: true
+- id: pt:permission/support-performance-measurement/record-satisfaction-response
+  capability: pt:capability/support-performance-measurement
+  kind: command
+  operations:
+  - pt:operation/support-performance-measurement/record-satisfaction-response
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/support-performance-measurement/record-results
+  capability: pt:capability/support-performance-measurement
+  kind: command
+  operations:
+  - pt:operation/support-performance-measurement/record-results
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/support-performance-measurement/list-results
+  capability: pt:capability/support-performance-measurement
+  kind: query
+  operations:
+  - pt:operation/support-performance-measurement/list-results
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/support-performance-measurement/propose-improvement
+  capability: pt:capability/support-performance-measurement
+  kind: command
+  operations:
+  - pt:operation/support-performance-measurement/propose-improvement
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/support-request-handling/record-request
   capability: pt:capability/support-request-handling
   kind: command
@@ -5896,6 +6066,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder dispose of the part of the team's decision record that the retention schedule no longer requires, never while a legal hold covers it.
   described: true
+- id: pt:permission/team-process-improvement/list-process-changes
+  capability: pt:capability/team-process-improvement
+  kind: query
+  operations:
+  - pt:operation/team-process-improvement/list-process-changes
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/team-process-improvement/propose-process-change
+  capability: pt:capability/team-process-improvement
+  kind: command
+  operations:
+  - pt:operation/team-process-improvement/propose-process-change
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/team-process-improvement/record-agreed-process-change
+  capability: pt:capability/team-process-improvement
+  kind: command
+  operations:
+  - pt:operation/team-process-improvement/record-agreed-process-change
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/team-process-improvement/hand-over-agreed-change-for-sharing
+  capability: pt:capability/team-process-improvement
+  kind: command
+  operations:
+  - pt:operation/team-process-improvement/hand-over-agreed-change-for-sharing
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/team-rebuild-cooperation/check-formation-or-rebuild
   capability: pt:capability/team-rebuild-cooperation
   kind: query

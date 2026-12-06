@@ -694,6 +694,31 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/corporate-buyer
+- id: mgmt:access/complainant-protection-and-support
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/complainant-protection-and-support/record-protection-taken-up
+  - mgmt:permission/complainant-protection-and-support/record-follow-up-after-outcome
+  - mgmt:permission/complainant-protection-and-support/record-protection-ended
+  - mgmt:permission/complainant-protection-and-support/read-protection-record
+  basis: owned_by
+  roles:
+  - mgmt:role/well-being-and-safety-coordinator
+- id: mgmt:access/complaint-investigation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/complaint-investigation/check-investigator-independence
+  - mgmt:permission/complaint-investigation/record-investigation-opened
+  - mgmt:permission/complaint-investigation/record-findings
+  - mgmt:permission/complaint-investigation/hand-over-findings-to-executives
+  - mgmt:permission/complaint-investigation/read-findings
+  basis: owned_by
+  roles:
+  - mgmt:role/employee-relations-investigator
 - id: mgmt:access/condition-sourcing
   label: Bringing a required condition to be published
   description: Proposing a condition of employment that an insurer, the risk position or a law requires, with its source, and reading the published list.
@@ -1162,6 +1187,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/treasurer
+- id: mgmt:access/cross-team-improvement-sharing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/cross-team-improvement-sharing/propose-improvement-to-show
+  - mgmt:permission/cross-team-improvement-sharing/hand-over-improvement-to-walk
+  - mgmt:permission/cross-team-improvement-sharing/record-improvement-taken-back
+  - mgmt:permission/cross-team-improvement-sharing/list-shared-improvements
+  basis: owned_by
+  roles:
+  - mgmt:role/management-work-coordinator
 - id: mgmt:access/decision-framing-rules
   label: Decision framing rules
   description: 'Reads the rules a consensus facilitator needs when framing a team decision: the conflict-of-interest rule, the code of conduct, and whether a matter is the team''s to decide.'
@@ -2388,6 +2425,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/management-responsibilities-steward
+- id: mgmt:access/management-member-complaint-intake
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/management-member-complaint-intake/record-complaint
+  - mgmt:permission/management-member-complaint-intake/check-complaint-route
+  - mgmt:permission/management-member-complaint-intake/hand-over-complaint
+  - mgmt:permission/management-member-complaint-intake/hand-over-complaint-to-board
+  - mgmt:permission/management-member-complaint-intake/read-complaint
+  basis: owned_by
+  roles:
+  - mgmt:role/corporate-secretary
 - id: mgmt:access/management-profit-share-board-record
   label: Recording the board's decision on the Management Team's profit share
   description: See where the allocation stands and record whether the board approved it. The role is named in the journey's board-approval stage; the graph has no contributing edge from it to this capability.
@@ -2675,6 +2725,18 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/people-and-pay-framework-steward
+- id: mgmt:access/non-payment-service-stop
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/non-payment-service-stop/record-service-stop
+  - mgmt:permission/non-payment-service-stop/record-service-resumption
+  - mgmt:permission/non-payment-service-stop/issue-customer-notice
+  - mgmt:permission/non-payment-service-stop/read-stopped-service-status
+  basis: owned_by
+  roles:
+  - mgmt:role/billing-operations-specialist
 - id: mgmt:access/obligations-register-contributing
   label: Bringing trade-compliance obligations to the register
   description: Putting a sanctions or export-control question to outside counsel and drafting the register entries that follow, for the Compliance officer's approval, and reading what is published.
@@ -2843,6 +2905,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/disputes-and-claims-coordinator
+- id: mgmt:access/overdue-payment-follow-up
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/overdue-payment-follow-up/record-payment-retry
+  - mgmt:permission/overdue-payment-follow-up/record-follow-up-outcome
+  - mgmt:permission/overdue-payment-follow-up/issue-payment-reminder
+  - mgmt:permission/overdue-payment-follow-up/read-failed-payment
+  basis: owned_by
+  roles:
+  - mgmt:role/billing-operations-specialist
 - id: mgmt:access/own-deadlock-executive-decision
   label: Deciding a referred Management Team deadlock
   description: Recording the decision the CEO or the CTO takes on a deadlocked matter referred after coaching.
@@ -3428,6 +3502,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/investor-relations-officer
+- id: mgmt:access/retention-risk-review
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/retention-risk-review/propose-retention-risk-review
+  - mgmt:permission/retention-risk-review/approve-retention-risk-review
+  - mgmt:permission/retention-risk-review/decline-retention-risk-review
+  - mgmt:permission/retention-risk-review/read-retention-risk-review
+  basis: owned_by
+  roles:
+  - mgmt:role/reward-and-retention-specialist
 - id: mgmt:access/revenue-concentration-monitoring
   label: Monitor revenue concentration
   description: Set the concentration thresholds, have the concentration measured and read the exposure.
@@ -4150,6 +4236,18 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/chief-technology-officer
+- id: mgmt:access/team-process-improvement
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/team-process-improvement/read-process-measures
+  - mgmt:permission/team-process-improvement/propose-process-change
+  - mgmt:permission/team-process-improvement/record-process-change
+  - mgmt:permission/team-process-improvement/list-process-changes
+  basis: owned_by
+  roles:
+  - mgmt:role/management-work-coordinator
 - id: mgmt:access/team-purchase-passing-on
   label: Pass the team's purchases on for payment
   description: Pass a purchase the team has made on to Payables and see whether its supplier has been paid.
@@ -4350,6 +4448,20 @@ access_capabilities:
   - tech:role/tmlu-steward
   - pt:role/tmlu-steward
   - mgmt:role/management-responsibilities-steward
+- id: mgmt:access/trade-compliance-programme
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/trade-compliance-programme/hand-over-counsel-question
+  - mgmt:permission/trade-compliance-programme/record-counsel-identification
+  - mgmt:permission/trade-compliance-programme/publish-programme-version
+  - mgmt:permission/trade-compliance-programme/record-product-classification
+  - mgmt:permission/trade-compliance-programme/read-programme
+  - mgmt:permission/trade-compliance-programme/read-product-classification
+  basis: owned_by
+  roles:
+  - mgmt:role/trade-compliance-officer
 - id: mgmt:access/trade-screening-and-match-decisions
   label: Screen parties and decide matches
   description: Screen referred parties under the trade-compliance programme, decide what follows a match and read the screening record.

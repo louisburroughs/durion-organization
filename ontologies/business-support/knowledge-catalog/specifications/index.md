@@ -19,6 +19,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Budget planning advice](budget-planning-advice.feature) | 4 scenarios. | draft |
 | [Budget-to-actuals tracking](budget-to-actuals-tracking.feature) | 4 scenarios. | draft |
 | [Business data ownership assignment](business-data-ownership-assignment.feature) | 5 scenarios. | draft |
+| [Complaint route signposting](complaint-route-signposting.feature) | 4 scenarios. | draft |
 | [Compliant-path design](compliant-path-design.feature) | 4 scenarios. | draft |
 | [Consensus decision-making](consensus-decision-making.feature) | 8 scenarios. | draft |
 | [Consensus facilitation](consensus-facilitation.feature) | 5 scenarios. | draft |
@@ -30,6 +31,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Cost allocation](cost-allocation.feature) | 4 scenarios. | draft |
 | [Cost driver analysis](cost-driver-analysis.feature) | 4 scenarios. | draft |
 | [Credit and refund advice](credit-and-refund-advice.feature) | 5 scenarios. | draft |
+| [Cross-team improvement sharing](cross-team-improvement-sharing.feature) | 5 scenarios. | draft |
 | [Data catalog maintenance](data-catalog-maintenance.feature) | 4 scenarios. | draft |
 | [Data classification](data-classification.feature) | 4 scenarios. | draft |
 | [Data loss recovery support](data-loss-recovery-support.feature) | 5 scenarios. | draft |
@@ -52,6 +54,8 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Individual management coaching](individual-management-coaching.feature) | 5 scenarios. | draft |
 | [IP assignment preparation](ip-assignment-preparation.feature) | 5 scenarios. | draft |
 | [IP recording](ip-recording.feature) | 5 scenarios. | draft |
+| [IP registration preparation](ip-registration-preparation.feature) | 5 scenarios. | draft |
+| [Kaizen and gemba walk organization](kaizen-and-gemba-walk-organization.feature) | 5 scenarios. | draft |
 | [Legal awareness training](legal-awareness-training.feature) | 5 scenarios. | draft |
 | [Legal constraint explanation](legal-constraint-explanation.feature) | 5 scenarios. | draft |
 | [Legal hold handling](legal-hold-handling.feature) | 5 scenarios. | draft |

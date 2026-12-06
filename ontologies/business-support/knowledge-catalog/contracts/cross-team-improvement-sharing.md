@@ -1,0 +1,100 @@
+---
+id: bss:catalog/contract/cross-team-improvement-sharing
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: bss:capability/cross-team-improvement-sharing
+graph_nodes: [bss:capability/cross-team-improvement-sharing]
+sources:
+  - bss:catalog/capability/cross-team-improvement-sharing
+  - bss:catalog/specification/cross-team-improvement-sharing
+  - bss:catalog/contract/team-process-improvement
+  - pt:catalog/invariant/consensus-not-voting
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/knowledge-graph/graph.yaml
+---
+
+# Cross-team improvement sharing: capability contract
+
+Promises the Business Support Team that it shows at kaizen and gemba walks only process changes it adopted and carried out, that what it brings back from a walk changes nothing until the team adopts a change by consensus, and that no other team, walk host or central function decides what it adopts. It sits in **Project management** (Business Support Team, Team Management). In `bss:journey/team-process-improvement` it is used at stage 4. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The team's process changes | The changes the team adopted and whether each has been carried out | Project management (`bss:capability/team-process-improvement`, output "The team's process changes") | no | when the team shows an improvement |
+| A walk organized | That a kaizen and gemba walk is organized, and when | Team & individual coaching (`bss:capability/kaizen-and-gemba-walk-organization`; domain map, Decisions from review). No context-map row (open question 1) | no | always |
+| Improvements other teams show | Process improvements another team showed at the walk | The other teams' work coordinators, at a walk hosted in Team & individual coaching (`bss:journey/kaizen-gemba-walk`, stage 3). No context-map row for Business Support's Project management (open question 1) | no | when the team brings an improvement back |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| An improvement to show | A process change the team adopted and carried out, offered to show at a walk | Team & individual coaching (Improvement walk host). No context-map row (open question 1) | Open (open question 3) |
+| An improvement brought back from a walk | A process improvement another team showed at a walk, recorded as a starting point for a proposal | Project management (`bss:capability/team-process-improvement`, input of the same name) | no |
+
+## Preconditions
+
+1. To offer an improvement to show: it is a process change the team adopted by consensus and carried out ("A carried-out process change is shown at a kaizen and gemba walk", Given; made true in `bss:capability/team-process-improvement`, its guarantees 1 and 4).
+2. A kaizen and gemba walk is organized in Team & individual coaching (same scenario, Given; made true in `bss:capability/kaizen-and-gemba-walk-organization`; domain map, Decisions from review).
+3. To record an improvement as brought back: another team showed it at a walk ("An improvement brought back is a starting point, not a change", Given; graph description).
+
+## Guarantees
+
+1. Only a process change the team adopted by consensus and carried out is shown as one of the team's improvements ("A carried-out process change is shown at a kaizen and gemba walk"; "A process change not yet adopted or carried out is not shown").
+2. An improvement brought back is passed to Team process improvement as a starting point for a proposal; it changes nothing in the team's way of working until the team adopts a change by consensus, never by a vote or a tie-breaker ("An improvement brought back is a starting point, not a change"; `bss:journey/kaizen-gemba-walk`, stage 4 gap; `pt:catalog/invariant/consensus-not-voting`).
+3. No other team, walk host or central function decides what the Business Support Team adopts, and the team decides nothing for another team ("No other team or central function decides what the team adopts"; domain map, Decisions from review, "There is no central quality function"; `bss:journey/kaizen-gemba-walk`, outcome).
+4. No AI agent shows an improvement or chooses what to bring back for the team; members take part in person ("No AI agent takes part in a walk for the team"; graph mode human-only). Whether an AI agent may prepare or record, as the graph's mode reason allows, is open (open question 4).
+
+## Error behaviour
+
+All codes below are new with this contract, except where marked (exists).
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| An improvement is offered to show and it is not a process change the team adopted and carried out | `bss.not-ready.own-improvement-not-carried-out` | Nothing is shown (guarantee 1) | Take it through Team process improvement first |
+| The team's improvements are asked for and none is recorded | `bss.not-found.own-process-change-not-found` (exists) | Nothing changes | Propose a change, or ask again after the team has adopted one |
+| An improvement is to be offered or brought back and no walk is organized | `bss.not-ready.no-kaizen-walk-organized` | Nothing is offered or recorded | Ask Team & individual coaching when the next walk is |
+| Improvements brought back are asked for and none is recorded | `bss.not-found.own-improvement-brought-back-not-found` | Nothing changes | Ask again after a walk |
+| An improvement brought back is to be put into effect without the team's consensus | `bss.declined.own-process-change-not-adopted-by-team` (exists) | Nothing changes (guarantee 2) | Put a proposal to the team through Team process improvement |
+| Another team, the walk host or anyone outside the team directs the team to adopt an improvement | `bss.not-permitted.own-improvement-adoption-directed-from-outside` | The direction adopts nothing (guarantee 3) | Offer it to the team as an improvement brought back |
+| An AI agent is asked to show an improvement or choose what to bring back for the team | `bss.not-permitted.own-walk-participation-by-ai-agent` | Nothing is shown or brought back on its output (guarantee 4) | A member does it in person |
+| An improvement is to be shown and the team has not agreed whether showing needs its consensus | `bss.undecided.own-improvement-showing-consent` | Open; nothing is shown on an assumed rule | Stop and raise the open question (open question 2) |
+| An improvement to show touches confidential coaching or conflict-coaching work, or shows a member's work | `bss.undecided.own-improvement-showable-content` | Open; it is not shown on an assumption | Stop and raise the open question (open question 3) |
+| An improvement is to pass from Project management to Team & individual coaching, or back | `bss.undecided.own-walk-handover-route` | Open; nothing crosses on an assumed message | Stop and raise the open question (open question 1) |
+
+## Rules enforced
+
+- `pt:catalog/invariant/consensus-not-voting`: an improvement brought back becomes the team's only by consensus (guarantee 2; the code `bss.declined.own-process-change-not-adopted-by-team`).
+
+Guarantee 3 rests on the domain maps' Decisions from review, not on a catalog entry (`bss:catalog/capability/team-process-improvement`, open question 6).
+
+## Related capabilities
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `bss:capability/cross-team-improvement-sharing` | requires | `bss:capability/team-process-improvement` | Precondition 1 holds only because Team process improvement adopted and carried out the change (its guarantees 1 and 4); stage 3 before stage 4 |
+| `bss:capability/cross-team-improvement-sharing` | requires | `bss:capability/kaizen-and-gemba-walk-organization` | Precondition 2 holds only because the walk is organized there (domain map, Decisions from review) |
+| `bss:capability/cross-team-improvement-sharing` | parallel_with | `mgmt:capability/cross-team-improvement-sharing` | Same stage; each team shows and brings back for itself (domain maps, Decisions from review) |
+
+Not reported: the return of an improvement brought back to Team process improvement (stage 4 to stage 1 of the next cycle). It would read as the reverse of the `requires` above; Team process improvement's contract already names it as an input.
+
+## Links
+
+- Capability entry: [`../capabilities/cross-team-improvement-sharing.md`](../capabilities/cross-team-improvement-sharing.md)
+- Specification: [`../specifications/cross-team-improvement-sharing.feature`](../specifications/cross-team-improvement-sharing.feature)
+- Rules: [`consensus-not-voting`](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md)
+- Decisions: Business Support domain map, Decisions from review, "Who measures and improves the company's own processes, and is there a company-wide quality system?", "Who organizes the kaizen and gemba walks through which teams share process improvements?" and "Which Coaching & Advice subdomain organizes the kaizen and gemba walks?".
+- Capability contracts it follows or feeds: [`team-process-improvement.md`](team-process-improvement.md).
+- Cross-domain contracts it relies on: none exists, and none was written. No context-map row links Business Support's Project management with Team & individual coaching.
+
+## Open questions
+
+1. No context-map row carries improvements between Project management and Team & individual coaching (both directions).
+2. Whether the team must agree by consensus which of its process changes are shown.
+3. Whether a change touching confidential coaching or conflict-coaching work, or showing a member's work, may be shown.
+4. Whether an AI agent may prepare the team's material or record what was brought back (graph mode reason against mode human-only).
+5. How often walks are held and their form for a remote workforce (Team & individual coaching's question).

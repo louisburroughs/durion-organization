@@ -1,0 +1,231 @@
+# Tool design for the capability "Product trade classification". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/product-trade-classification, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the team classifies its own product; advice is advice; the
+# classification screens nobody. No personal data is involved.
+
+id: "pt:tools/operations/product-trade-classification"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/product-trade-classification"
+contract: "pt:catalog/contract/product-trade-classification"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/product-trade-classification/propose-classification"
+    purpose: "Prepare a trade classification of the team's product from its described technical characteristics."
+    kind: command
+    when_to_use: >-
+      Use it when a new product, a change to the product's technical characteristics or a change
+      to the programme calls for a classification, and the characteristics are described.
+    when_not_to_use: >-
+      A proposal is not the product's classification and is never passed on until approved.
+      Do not use it to screen a party or to record advice as the classification.
+    inputs:
+      - fact: "What calls for a classification"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: "Open: which product changes count (contract open question 1)."
+      - fact: "The product's technical characteristics"
+        from: "pt:role/product-engineer"
+        personal_data: false
+        required: always
+      - fact: "The shipped component inventory"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: open
+        note: "Open: when the classification rests on shipped components."
+      - fact: "The programme's classification guidance"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: open
+        note: "Open: what the programme publishes (contract open question 4)."
+      - fact: "The approved trade-compliance advice"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: conditional
+        note: "When the team asked for it. Open: no context-map row carries it (contract open question 5)."
+    outputs:
+      - fact: "The proposed classification"
+        to: "pt:role/product-engineer"
+        personal_data: false
+    preconditions: [1, 2, 4]
+    guarantees: [1, 3, 4, 6]
+    errors:
+      - "pt.not-ready.product-characteristics-not-described"
+      - "pt.not-permitted.classification-stays-with-the-team"
+      - "pt.not-permitted.screening-sits-in-compliance"
+      - "pt.undecided.classification-guidance-not-published"
+      - "pt.undecided.reclassification-triggers-not-defined"
+      - "bss.undecided.trade-advice-handover-message"
+    permission: "pt:permission/product-trade-classification/propose-classification"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-engineer"
+      moment: before_effect
+      what_is_approved: "That the proposed classification may go forward for approval as the product's classification."
+    open: true
+    open_note: "What the team classifies against, and which changes call for reclassification, are open (contract open questions 1 and 4)."
+
+  - id: "pt:operation/product-trade-classification/approve-classification"
+    purpose: "Approve a proposed classification and record it as the product's trade classification."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role accepts the proposed classification
+      and what it rests on.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not screen anyone and does not decide what Compliance
+      does with the classification.
+    inputs:
+      - fact: "The proposed classification"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The product's trade classification"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+      - fact: "The record of the approval"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [1, 2, 6]
+    errors:
+      - "pt.not-ready.product-classification-not-approved"
+      - "pt.not-permitted.classification-stays-with-the-team"
+    permission: "pt:permission/product-trade-classification/approve-classification"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-engineer"
+      moment: before_effect
+      what_is_approved: "The product's trade classification and what it rests on."
+    open: true
+    open_note: "Whether the approving person may be the one who described the product is open (contract open question 6)."
+
+  - id: "pt:operation/product-trade-classification/decline-classification"
+    purpose: "Decline a proposed classification, so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when the person holding the approving role does not accept the proposed classification.
+    when_not_to_use: >-
+      Never called by an AI agent. It leaves an earlier recorded classification unchanged.
+    inputs:
+      - fact: "The proposed classification"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The decline of the proposal"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2]
+    errors:
+      - "pt.declined.product-classification-not-accepted"
+    permission: "pt:permission/product-trade-classification/decline-classification"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-engineer"
+      moment: before_effect
+      what_is_approved: "That the proposed classification is not accepted."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/product-trade-classification/hand-over-classification"
+    purpose: "Pass the product's approved classification back to Compliance under the trade-compliance programme."
+    kind: command
+    when_to_use: >-
+      Use it once a classification is approved and recorded, including after a reclassification.
+    when_not_to_use: >-
+      Never use it for a proposal that is not approved. It asks Compliance for no approval and
+      does not refer any party for screening.
+    inputs:
+      - fact: "The product's trade classification"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The classification passed back"
+        to: "mgmt:subdomain/compliance"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [5]
+    errors:
+      - "pt.not-ready.product-classification-not-approved"
+      - "pt.undecided.classification-review-by-compliance"
+      - "pt.undecided.classification-handback-not-agreed"
+    permission: "pt:permission/product-trade-classification/hand-over-classification"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-engineer"
+      moment: before_effect
+      what_is_approved: "That the approved classification is the one passed to Compliance."
+    open: true
+    open_note: "No cross-domain contract governs the classification half of the row, and whether Compliance reviews it or records it as given is open (contract open questions 2 and 3)."
+
+  - id: "pt:operation/product-trade-classification/read-classification"
+    purpose: "Show the product's current trade classification, what it rests on and whether a proposal awaits approval."
+    kind: query
+    when_to_use: >-
+      Use it when the product's classification is needed, for instance before the product changes
+      or when Compliance asks for the current classification.
+    when_not_to_use: >-
+      It changes nothing, gives no proposal as the classification and is not a screening result.
+    inputs:
+      - fact: "The product asked about"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The product's trade classification"
+        to: "pt:role/product-engineer"
+        personal_data: false
+    preconditions: []
+    guarantees: [2]
+    errors:
+      - "pt.not-found.product-classification-not-found"
+      - "pt.not-ready.product-classification-not-approved"
+    permission: "pt:permission/product-trade-classification/read-classification"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+        - "mgmt:role/trade-compliance-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How Compliance reaches the classification is not governed by a cross-domain contract (contract open question 2)."
+
+open_questions:
+  - "No event is defined: no cross-domain contract governs the classification passed back to Compliance; the existing contract for the row covers screening only."
+  - "No operation sends a question for advice: it enters through Business Support's service request intake, and no context-map row links Product engineering with Regulatory & compliance advisory."
+  - "The mode's rule puts an approval on propose-classification and hand-over-classification; the approver is the same candidate role that owns the capability."

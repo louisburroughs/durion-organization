@@ -1,0 +1,255 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/ip-registration-preparation.
+
+id: "bss:tools/operations/ip-registration-preparation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/ip-registration-preparation"
+contract: "bss:catalog/contract/ip-registration-preparation"
+
+mode: "ai-led-human-approved"
+provider: "third-party"
+
+realization: provider_handover
+realization_note: "The preparation, and possibly the filing, are handed to the third-party expert service; the operations describe the hand-over, the hand-back and what is recorded."
+
+operations:
+  - id: "bss:operation/ip-registration-preparation/hand-over-ip-registration-instruction"
+    purpose: "Instruct the third-party expert service to prepare an application to register a recorded IP asset."
+    kind: command
+    when_to_use: >-
+      Use it when a recorded IP asset has been proposed for registration, with the kind of
+      right and where it is to be registered stated.
+    when_not_to_use: >-
+      Do not use it to choose which IP Durion registers or where: that is not decided. It
+      assigns nothing, decides no ownership and is never used for a licence to others.
+    inputs:
+      - fact: "The proposal to register"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Open: no context-map row carries a proposal from another domain, and which IP is registered and where is not decided (contract open questions 1 and 2)."
+      - fact: "The IP record entry for the asset"
+        from: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+        required: always
+        note: "Open: where the record is kept, and whether the origin names a person."
+    outputs:
+      - fact: "The instruction to the outside service"
+        to: "external party: third-party legal expert service"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [4, 5]
+    errors:
+      - "bss.not-ready.ip-to-register-not-stated"
+      - "bss.not-found.ip-asset-not-in-record"
+      - "bss.undecided.ip-registration-scope"
+      - "mgmt.undecided.ip-record-holder"
+      - "bss.undecided.personal-data-to-legal-expert-service"
+      - "mgmt.not-permitted.ip-assignment-outside-management-team"
+      - "mgmt.not-permitted.ip-licensing-out-of-scope"
+    permission: "bss:permission/ip-registration-preparation/hand-over-ip-registration-instruction"
+    callers:
+      roles:
+        - "bss:role/ip-recorder"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/ip-recorder"
+      moment: before_effect
+      what_is_approved: "That the instruction, as worded, goes to the third-party expert service."
+    open: true
+    open_note: "How a proposal arrives, who chooses what is registered and where, and what may go to the service when a person is identified are open (contract open questions 1, 2 and 5)."
+
+  - id: "bss:operation/ip-registration-preparation/record-prepared-ip-registration-application"
+    purpose: "Record the application the third-party expert service prepared for an instruction that was handed over."
+    kind: command
+    when_to_use: >-
+      Use it when the service returns its prepared application.
+    when_not_to_use: >-
+      Do not use it to put anything to the Management Team: a recorded application is not
+      put forward until the IP recorder has approved it.
+    inputs:
+      - fact: "The outside service's prepared application"
+        from: "external party: third-party legal expert service"
+        personal_data: false
+        required: always
+        note: "Open: whether it identifies a person (entry open question 9)."
+    outputs:
+      - fact: "The prepared application, held where the capability sits"
+        to: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1]
+    errors:
+      - "bss.provider-unavailable.legal-expert-service-not-delivered"
+    permission: "bss:permission/ip-registration-preparation/record-prepared-ip-registration-application"
+    callers:
+      roles:
+        - "bss:role/ip-recorder"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/ip-recorder"
+      moment: before_effect
+      what_is_approved: "That what is recorded is the service's prepared application for this instruction."
+    open: true
+    open_note: "Whether the application is kept, where and for how long is open (entry open question 11)."
+
+  - id: "bss:operation/ip-registration-preparation/approve-prepared-ip-registration-application"
+    purpose: "The IP recorder approves the prepared application, so that it is put forward for Management Team approval."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the IP recorder role has checked the recorded application.
+      It is the check before the application is put forward, not the Management Team's approval.
+    when_not_to_use: >-
+      An AI agent never calls it. It does not file anything with the offices and does not
+      approve the registration for the corporation.
+    inputs:
+      - fact: "The prepared application, held where the capability sits"
+        from: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The prepared IP registration application"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [1]
+    errors:
+      - "bss.declined.ip-registration-application-not-accepted"
+      - "mgmt.undecided.ip-registration-approval"
+    permission: "bss:permission/ip-registration-preparation/approve-prepared-ip-registration-application"
+    callers:
+      roles:
+        - "bss:role/ip-recorder"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/ip-recorder"
+      moment: before_effect
+      what_is_approved: "The prepared application, before it is put forward for Management Team approval."
+    open: true
+    open_note: "Where the application goes for approval and by which message is open; the graph names Product portfolio management, no context-map row carries it (contract open question 1)."
+
+  - id: "bss:operation/ip-registration-preparation/hand-over-ip-registration-filing"
+    purpose: "File an application the Management Team has approved with the offices."
+    kind: command
+    when_to_use: >-
+      Use it when the Management Team's approval of the application has been received.
+    when_not_to_use: >-
+      Never use it before that approval, or where the asset may first need to be assigned to
+      Durion. It does not answer the offices' objections or pay office fees.
+    inputs:
+      - fact: "The Management Team's decision on the application"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: always
+        note: "Open: no context-map row carries the decision back, and whether registrations are approved there is open."
+      - fact: "The prepared application, held where the capability sits"
+        from: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The filing"
+        to: "external party: patent and trademark offices"
+        personal_data: false
+    preconditions: [3, 4]
+    guarantees: [2]
+    errors:
+      - "bss.not-ready.ip-registration-not-approved-by-management"
+      - "mgmt.undecided.ip-registration-approval"
+      - "bss.undecided.ip-registration-before-assignment"
+      - "bss.undecided.ip-registration-fee-payment-route"
+      - "bss.undecided.personal-data-to-legal-expert-service"
+    permission: "bss:permission/ip-registration-preparation/hand-over-ip-registration-filing"
+    callers:
+      roles:
+        - "bss:role/ip-recorder"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/ip-recorder"
+      moment: before_effect
+      what_is_approved: "That the approved application, as worded, is filed with the offices."
+    open: true
+    open_note: "Who files (the outside service or Intellectual property support), whether filing waits for an executed assignment, and how fees reach Payables are open (contract open questions 3 and 4)."
+
+  - id: "bss:operation/ip-registration-preparation/record-ip-registration-outcome"
+    purpose: "Record the offices' outcome, granted or refused, and pass it to IP recording."
+    kind: command
+    when_to_use: >-
+      Use it when the offices grant or refuse a registration that was filed.
+    when_not_to_use: >-
+      Do not use it to answer an objection or request from the offices, which is undecided,
+      or to track renewals, which no capability does yet.
+    inputs:
+      - fact: "The offices' outcome"
+        from: "external party: patent and trademark offices"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The registration outcome"
+        to: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [3]
+    errors:
+      - "bss.undecided.ip-registration-office-action-handling"
+      - "mgmt.undecided.ip-record-holder"
+    permission: "bss:permission/ip-registration-preparation/record-ip-registration-outcome"
+    callers:
+      roles:
+        - "bss:role/ip-recorder"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/ip-recorder"
+      moment: before_effect
+      what_is_approved: "That the outcome recorded is the offices' outcome for this filing."
+    open: true
+    open_note: "Prosecution (the offices' objections and requests) is open (contract open question 4)."
+
+  - id: "bss:operation/ip-registration-preparation/read-prepared-ip-registration-application"
+    purpose: "Read a prepared application the IP recorder has approved, with its filing state and outcome."
+    kind: query
+    when_to_use: >-
+      Use it when the IP recorder or the Portfolio steward needs the application as it was
+      put forward, or whether it was filed and what the offices decided.
+    when_not_to_use: >-
+      It never returns an application the IP recorder has not approved, and it does not say
+      whether the Management Team approved it.
+    inputs:
+      - fact: "The proposal to register"
+        from: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The prepared IP registration application"
+        to: "mgmt:role/portfolio-steward"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1, 3]
+    errors:
+      - "bss.not-ready.ip-registration-application-not-approved"
+    permission: "bss:permission/ip-registration-preparation/read-prepared-ip-registration-application"
+    callers:
+      roles:
+        - "bss:role/ip-recorder"
+        - "mgmt:role/portfolio-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No context-map row carries a registration to the Management Team or the decision back, and no cross-domain contract exists, so no event is defined (contract open question 1)."
+  - "Which IP Durion registers and where, who files, prosecution and office fees are open (contract open questions 2 to 4)."
+  - "Personal data is marked false pending the open question on applications that identify a person; to be reviewed by Data Management & Security."

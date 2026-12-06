@@ -1,0 +1,232 @@
+# Tool design for the capability "Management member complaint intake" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/management-member-complaint-intake, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the capability is human-only. No AI agent may call any operation
+# here, and no operation investigates a complaint, decides or records an outcome,
+# or takes a complaint to the Management Team's consensus.
+
+id: "mgmt:tools/operations/management-member-complaint-intake"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/management-member-complaint-intake"
+contract: "mgmt:catalog/contract/management-member-complaint-intake"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/management-member-complaint-intake/record-complaint"
+    purpose: "Record that a complaint about a Management Team member has been received in Governance."
+    kind: command
+    when_to_use: >-
+      Use it when a complaint about a Management Team member has been brought to Governance and is to be received here.
+    when_not_to_use: >-
+      Do not use it for a report about Governance itself, which Human Resources takes, or for a complaint about someone
+      who is not a Management Team member, which complaint intake in Employment & separation receives.
+      It passes nothing on and investigates nothing.
+      Never called by an AI agent.
+    inputs:
+      - fact: "The complaint: that it is raised, what it is about, and the Management Team member it concerns"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Anyone may raise it; a referral from the Management Team has no context-map row. What else it holds is open (contract open question 2)."
+    outputs:
+      - fact: "Where a received complaint stands in Governance"
+        to: "mgmt:role/corporate-secretary"
+        personal_data: true
+      - fact: "That a matter is not received here, and where it belongs"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [4, 5, 7]
+    errors:
+      - "mgmt.not-permitted.complaint-not-about-management-member"
+      - "mgmt.not-permitted.report-about-governance-received-in-governance"
+      - "mgmt.undecided.management-member-complaint-recipient"
+      - "mgmt.undecided.management-member-complaint-content"
+    permission: "mgmt:permission/management-member-complaint-intake/record-complaint"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 and 2: who receives a complaint and what it holds."
+
+  - id: "mgmt:operation/management-member-complaint-intake/check-complaint-route"
+    purpose: "Check which route a received complaint takes: Employment & separation with the C-level executives as deciders, or the board."
+    kind: query
+    when_to_use: >-
+      Use it once a complaint is received, to know from the member's level and the executive decision list in force
+      where the complaint goes and who decides its outcome.
+    when_not_to_use: >-
+      It routes nothing and changes nothing; passing the complaint on is a hand-over.
+      It never names the Management Team's consensus as a decider.
+      Never called by an AI agent.
+    inputs:
+      - fact: "Where a received complaint stands in Governance"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "The level of the member complained about"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Who decides the outcome for a member below C-level"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: conditional
+        note: "From the executive decision list, for a member below C-level."
+    outputs:
+      - fact: "The route of the complaint and the deciders of its outcome"
+        to: "mgmt:role/corporate-secretary"
+        personal_data: false
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 6]
+    errors:
+      - "mgmt.not-found.management-member-complaint-not-found"
+      - "mgmt.undecided.complaint-about-members-at-several-levels"
+      - "mgmt.undecided.listed-decider-party-to-matter"
+    permission: "mgmt:permission/management-member-complaint-intake/check-complaint-route"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 4: members at several levels, and a decider who is party to the matter."
+
+  - id: "mgmt:operation/management-member-complaint-intake/hand-over-complaint"
+    purpose: "Pass a received complaint about a member below C-level to Employment & separation for investigation, naming the C-level executives as deciders."
+    kind: command
+    when_to_use: >-
+      Use it once the route of a complaint about a member below C-level is known.
+      It is a message, not a request for approval.
+    when_not_to_use: >-
+      Never use it for a complaint about a C-level executive, which goes to the board.
+      It never passes a complaint to the member it is about, and decides no outcome.
+      Never called by an AI agent.
+    inputs:
+      - fact: "Where a received complaint stands in Governance"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "The route of the complaint and the deciders of its outcome"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "A complaint about a member below C-level, for investigation"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 6, 7]
+    errors:
+      - "mgmt.not-ready.management-member-complaint-not-received"
+      - "mgmt.not-permitted.c-level-complaint-outside-board"
+      - "mgmt.undecided.management-member-complaint-withdrawn"
+      - "mgmt.undecided.listed-decider-party-to-matter"
+      - "mgmt.undecided.complainant-protection-handover-not-agreed"
+    permission: "mgmt:permission/management-member-complaint-intake/hand-over-complaint"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2, 3 and 4: what the complaint holds, protection of the complainant, a withdrawn complaint."
+
+  - id: "mgmt:operation/management-member-complaint-intake/hand-over-complaint-to-board"
+    purpose: "Take a received complaint about a C-level executive to the board, which manages an external investigator and decides the outcome."
+    kind: command
+    when_to_use: >-
+      Use it once a received complaint is known to be about a C-level executive.
+    when_not_to_use: >-
+      Never use it for a member below C-level.
+      It does not engage or instruct the external investigator; the board manages the investigator.
+      Never called by an AI agent.
+    inputs:
+      - fact: "Where a received complaint stands in Governance"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "A complaint about a C-level executive"
+        to: "mgmt:role/board-member"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [2, 3, 7]
+    errors:
+      - "mgmt.not-ready.management-member-complaint-not-received"
+      - "mgmt.undecided.management-member-complaint-withdrawn"
+      - "mgmt.undecided.complaint-about-members-at-several-levels"
+    permission: "mgmt:permission/management-member-complaint-intake/hand-over-complaint-to-board"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 5: how a complaint reaches the board and what it hands the external investigator."
+
+  - id: "mgmt:operation/management-member-complaint-intake/read-complaint"
+    purpose: "Read where a complaint about a Management Team member stands in Governance: received, passed to Employment & separation, taken to the board."
+    kind: query
+    when_to_use: >-
+      Use it to see whether a received complaint has been routed.
+    when_not_to_use: >-
+      It shows nothing of the investigation or the outcome, which sit in Employment & separation, with the C-level
+      executives or with the board.
+      Never called by an AI agent.
+    inputs:
+      - fact: "The complaint asked about"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "Where a received complaint stands in Governance"
+        to: "mgmt:role/corporate-secretary"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [7]
+    errors:
+      - "mgmt.not-found.management-member-complaint-not-found"
+    permission: "mgmt:permission/management-member-complaint-intake/read-complaint"
+    callers:
+      roles:
+        - "mgmt:role/corporate-secretary"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "mgmt:event/management-member-complaint-intake/complaint-about-a-management-team-member"
+    direction: emits
+    fact: "A complaint about a Management Team member below C-level, for investigation"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-employment-separation-complaints-about-management-team-members"
+    counterpart: "mgmt:subdomain/employment-separation"
+    operation: "mgmt:operation/management-member-complaint-intake/hand-over-complaint"
+
+open_questions:
+  - "Who receives a complaint is a parked role question; the Corporate secretary is the graph's candidate owner and the only caller named."
+  - "No operation starts the complainant's protection: no context-map row carries anything from Governance to Organizational well-being."
+  - "No operation withdraws a complaint: the handling is open (contract, error mgmt.undecided.management-member-complaint-withdrawn). The withdraw verb is not used."
+  - "The graph's secondary mode is deterministic (routing follows fixed rules); the route check is a query a person runs, and no automatic routing is designed."
+  - "The board is an external party; no cross-domain contract carries the hand-over to it, so no event is emitted for it."
+  - "A complaint is personal data about at least two people; where it is kept in Governance and for how long is open, and no review of the personal-data flags by Data Management & Security has been done."

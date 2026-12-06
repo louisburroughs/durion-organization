@@ -279,6 +279,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft the service descriptions from what exists; a role holder approves each because agreements commit the team."
+    sources: ["tech:catalog/capability/technical-service-offering", "tech:catalog/contract/technical-service-offering"]
   - id: tech:capability/innovation-adoption-register
     type: Capability
     label: "Innovation adoption reporting"
@@ -549,6 +550,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Recording which team adopted which model version is plain record keeping that rules or code can do without judgement."
+    sources: ["tech:catalog/capability/model-adoption-record", "tech:catalog/contract/model-adoption-record"]
   - id: tech:capability/shared-model-fault-notification
     type: Capability
     label: "Shared model fault notification"
@@ -1272,6 +1274,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "Agents can build and update design-system components; a role approves each release for design quality and consistency."
+    sources: ["tech:catalog/capability/design-system-maintenance", "tech:catalog/contract/design-system-maintenance"]
   - id: tech:capability/design-method-guidance
     type: Capability
     label: "Design method guidance"
@@ -1295,6 +1298,7 @@ nodes:
       mode_reason: "AI can draft guidance from published accessibility standards; a role approves it because teams may rely on it for legal duties."
 
   # Capabilities of CI/CD practices & pipeline tooling
+    sources: ["tech:catalog/capability/accessibility-practice-guidance", "tech:catalog/contract/accessibility-practice-guidance"]
   - id: tech:capability/pipeline-tooling-provision
     type: Capability
     label: "Pipeline tooling provision"
@@ -1610,6 +1614,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can find and arrange suitable courses; a role approves each one because it spends budget and the member's time."
+    sources: ["tech:catalog/capability/external-training-and-certification", "tech:catalog/contract/external-training-and-certification"]
   - id: tech:capability/mentor-capacity-monitoring
     type: Capability
     label: "Mentor capacity monitoring"
@@ -1939,6 +1944,7 @@ nodes:
       mode_reason: "Kaizen and gemba walks depend on people observing and talking with other teams; AI can prepare and write up material."
 
   # Capabilities of Team budget & profit-share allocation
+    sources: ["tech:catalog/capability/cross-team-improvement-sharing", "tech:catalog/contract/cross-team-improvement-sharing"]
   - id: tech:capability/operating-budget-planning
     type: Capability
     label: "Operating budget planning"
@@ -10279,6 +10285,96 @@ nodes:
       status: draft
       glossary: tech:catalog/glossary
     sources: ["tech:catalog/glossary"]
+  - id: tech:specification/accessibility-practice-guidance
+    type: Document
+    label: "Accessibility practice guidance (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/accessibility-practice-guidance"]
+  - id: tech:specification/cross-team-improvement-sharing
+    type: Document
+    label: "Cross-team improvement sharing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/cross-team-improvement-sharing"]
+  - id: tech:specification/design-system-maintenance
+    type: Document
+    label: "Design system maintenance (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/design-system-maintenance"]
+  - id: tech:specification/model-adoption-record
+    type: Document
+    label: "Model adoption record (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/model-adoption-record"]
+  - id: tech:contract/model-adoption-record
+    type: Document
+    label: "Model adoption record: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/model-adoption-record"]
+  - id: tech:specification/external-training-and-certification
+    type: Document
+    label: "External training and certification (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/external-training-and-certification"]
+  - id: tech:specification/technical-service-offering
+    type: Document
+    label: "Technical service offering (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/technical-service-offering"]
+  - id: tech:contract/accessibility-practice-guidance
+    type: Document
+    label: "Accessibility practice guidance: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/accessibility-practice-guidance"]
+  - id: tech:contract/cross-team-improvement-sharing
+    type: Document
+    label: "Cross-team improvement sharing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/cross-team-improvement-sharing"]
+  - id: tech:contract/design-system-maintenance
+    type: Document
+    label: "Design system maintenance: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/design-system-maintenance"]
+  - id: tech:contract/external-training-and-certification
+    type: Document
+    label: "External training and certification: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/external-training-and-certification"]
+  - id: tech:contract/technical-service-offering
+    type: Document
+    label: "Technical service offering: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/technical-service-offering"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -24673,3 +24769,78 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
+  - from: tech:capability/accessibility-practice-guidance
+    to: pt:policy/team-designs-its-own-product
+    type: governed_by
+  - from: tech:capability/accessibility-practice-guidance
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/accessibility-practice-guidance
+    to: tech:specification/accessibility-practice-guidance
+    type: documented_by
+  - from: tech:capability/cross-team-improvement-sharing
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: tech:capability/cross-team-improvement-sharing
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/cross-team-improvement-sharing
+    to: tech:specification/cross-team-improvement-sharing
+    type: documented_by
+  - from: tech:capability/design-system-maintenance
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/design-system-maintenance
+    to: tech:specification/design-system-maintenance
+    type: documented_by
+  - from: tech:capability/model-adoption-record
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/model-adoption-record
+    to: tech:policy/shared-semantic-models-are-governed-by-the-team-that-built-them
+    type: governed_by
+  - from: tech:capability/model-adoption-record
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/model-adoption-record
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/model-adoption-record
+    to: tech:specification/model-adoption-record
+    type: documented_by
+  - from: tech:capability/technical-service-offering
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/model-adoption-record
+    to: tech:contract/model-adoption-record
+    type: documented_by
+  - from: tech:capability/external-training-and-certification
+    to: mgmt:invariant/only-management-ends-employment
+    type: governed_by
+  - from: tech:capability/external-training-and-certification
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: tech:capability/external-training-and-certification
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: tech:capability/external-training-and-certification
+    to: tech:specification/external-training-and-certification
+    type: documented_by
+  - from: tech:capability/technical-service-offering
+    to: tech:specification/technical-service-offering
+    type: documented_by
+  - from: tech:capability/accessibility-practice-guidance
+    to: tech:contract/accessibility-practice-guidance
+    type: documented_by
+  - from: tech:capability/cross-team-improvement-sharing
+    to: tech:contract/cross-team-improvement-sharing
+    type: documented_by
+  - from: tech:capability/design-system-maintenance
+    to: tech:contract/design-system-maintenance
+    type: documented_by
+  - from: tech:capability/external-training-and-certification
+    to: tech:contract/external-training-and-certification
+    type: documented_by
+  - from: tech:capability/technical-service-offering
+    to: tech:contract/technical-service-offering
+    type: documented_by

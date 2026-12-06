@@ -578,6 +578,7 @@ nodes:
       mode: ai-led-human-approved
       provider: third-party
       mode_reason: "Patent and trademark filings need specialist practitioners, who may be required by law (jurisdiction to check); Durion reviews and approves."
+    sources: ["bss:catalog/capability/ip-registration-preparation", "bss:catalog/contract/ip-registration-preparation"]
   - id: bss:capability/open-source-licence-advice
     type: Capability
     label: "Open-source licence advice"
@@ -657,6 +658,7 @@ nodes:
       mode_secondary: [human-only]
       provider: in-house
       mode_reason: "The routes are fixed published rules needing no judgement; the coach states them in the confidential session where the concern arises."
+    sources: ["bss:catalog/capability/complaint-route-signposting", "bss:catalog/contract/complaint-route-signposting"]
   - id: bss:capability/kaizen-and-gemba-walk-organization
     type: Capability
     label: "Kaizen and gemba walk organization"
@@ -670,6 +672,7 @@ nodes:
       mode_reason: "Scheduling, invitations and logistics can run by AI within limits; hosting the walk between teams needs a person."
 
   # Capabilities of Conflict coaching & advice
+    sources: ["bss:catalog/capability/kaizen-and-gemba-walk-organization", "bss:catalog/contract/kaizen-and-gemba-walk-organization"]
   - id: bss:capability/disagreement-mediation
     type: Capability
     label: "Conflict coaching"
@@ -1816,6 +1819,7 @@ nodes:
       mode_reason: "Kaizen and gemba walks are people from different teams seeing each other's work; AI can only prepare and record."
 
   # Capabilities of Team budget & profit-share allocation
+    sources: ["bss:catalog/capability/cross-team-improvement-sharing", "bss:catalog/contract/cross-team-improvement-sharing"]
   - id: bss:capability/operating-budget-management
     type: Capability
     label: "Operating budget management"
@@ -10672,6 +10676,74 @@ nodes:
       status: draft
       glossary: bss:catalog/glossary
     sources: ["bss:catalog/glossary"]
+  - id: bss:specification/complaint-route-signposting
+    type: Document
+    label: "Complaint route signposting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/complaint-route-signposting"]
+  - id: bss:specification/cross-team-improvement-sharing
+    type: Document
+    label: "Cross-team improvement sharing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/cross-team-improvement-sharing"]
+  - id: bss:specification/ip-registration-preparation
+    type: Document
+    label: "IP registration preparation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/ip-registration-preparation"]
+  - id: bss:contract/complaint-route-signposting
+    type: Document
+    label: "Complaint route signposting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/complaint-route-signposting"]
+  - id: bss:specification/kaizen-and-gemba-walk-organization
+    type: Document
+    label: "Kaizen and gemba walk organization (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/kaizen-and-gemba-walk-organization"]
+  - id: bss:contract/cross-team-improvement-sharing
+    type: Document
+    label: "Cross-team improvement sharing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/cross-team-improvement-sharing"]
+  - id: bss:contract/ip-registration-preparation
+    type: Document
+    label: "IP registration preparation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/ip-registration-preparation"]
+  - id: bss:contract/kaizen-and-gemba-walk-organization
+    type: Document
+    label: "Kaizen and gemba walk organization: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/kaizen-and-gemba-walk-organization"]
+  - id: bss:contract/team-individual-coaching-to-project-management-kaizen-and-gemba-walks
+    type: Document
+    label: "Team & individual coaching to Project management (Management Team), kaizen and gemba walks: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/team-individual-coaching-to-project-management-kaizen-and-gemba-walks"]
 
 edges:
   - from: bss:domain/service-management
@@ -26931,3 +27003,48 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md (Reviewing shared-service performance)"
       note: "Stage 2 then stage 3; whether the review needs a satisfaction result is open."
+  - from: bss:capability/complaint-route-signposting
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: bss:capability/complaint-route-signposting
+    to: bss:specification/complaint-route-signposting
+    type: documented_by
+  - from: bss:capability/cross-team-improvement-sharing
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/cross-team-improvement-sharing
+    to: bss:specification/cross-team-improvement-sharing
+    type: documented_by
+  - from: bss:capability/ip-registration-preparation
+    to: bss:policy/legal-advice-from-third-party-expert-service
+    type: governed_by
+  - from: bss:capability/ip-registration-preparation
+    to: mgmt:policy/ip-assignment-reserved-to-the-management-team
+    type: governed_by
+  - from: bss:capability/ip-registration-preparation
+    to: bss:specification/ip-registration-preparation
+    type: documented_by
+  - from: bss:capability/complaint-route-signposting
+    to: bss:contract/complaint-route-signposting
+    type: documented_by
+  - from: bss:capability/kaizen-and-gemba-walk-organization
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: bss:capability/kaizen-and-gemba-walk-organization
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: bss:capability/kaizen-and-gemba-walk-organization
+    to: bss:specification/kaizen-and-gemba-walk-organization
+    type: documented_by
+  - from: bss:capability/cross-team-improvement-sharing
+    to: bss:contract/cross-team-improvement-sharing
+    type: documented_by
+  - from: bss:capability/ip-registration-preparation
+    to: bss:contract/ip-registration-preparation
+    type: documented_by
+  - from: bss:capability/kaizen-and-gemba-walk-organization
+    to: bss:contract/kaizen-and-gemba-walk-organization
+    type: documented_by
+  - from: bss:subdomain/team-individual-coaching
+    to: bss:contract/team-individual-coaching-to-project-management-kaizen-and-gemba-walks
+    type: documented_by

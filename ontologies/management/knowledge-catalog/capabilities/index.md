@@ -40,6 +40,8 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Company benchmarking](company-benchmarking.md) | Compares the corporation's performance and practices with those of other companies and feeds the results into strategy. | draft |
 | [Company card administration](company-card-administration.md) | Issues company cards, controls and withdraws them, and settles and reconciles the spend made on them. | draft |
 | [Company software administration](company-software-administration.md) | Running the company software and services people use for work, and administering the platform of the HR/payroll and finance systems (accounts, integrations, vendor contact) and staff accounts and access to the billing provider's... | draft |
+| [Complainant protection and support](complainant-protection-and-support.md) | Protects and supports people who raise a complaint, during and after its handling. | draft |
+| [Complaint investigation](complaint-investigation.md) | Investigates conduct and wage complaints, and complaints about Management Team members other than C-level executives, whose complaints go to an external investigator managed by the board, and establishes what happened, with nobody... | draft |
 | [Conditions of employment publication](conditions-of-employment-publication.md) | **Proposal.** This capability is proposed by the Human Resources domain agent to close a gap; it is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Conflict-of-interest rule setting](conflict-of-interest-rule-setting.md) | Sets and maintains the conflict-of-interest rule that every team applies in its consensus decisions. | draft |
 | [Consensus decision-making](consensus-decision-making.md) | Making the Management Team's own collective decisions by consensus among its members, apart from the decisions listed in Governance as belonging to the CEO or the CTO. | draft |
@@ -57,6 +59,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Corporate vendor management](corporate-vendor-management.md) | Manages the relationship with, and the performance of, the corporation's own vendors. | draft |
 | [Corrective outcome decisions](corrective-outcome-decisions.md) | Decides and applies the outcome of an investigated complaint where it falls short of termination. | draft |
 | [Credit facility management](credit-facility-management.md) | Arranges and maintains credit facilities with banks and lenders, including covenant reporting. | draft |
+| [Cross-team improvement sharing](cross-team-improvement-sharing.md) | Sharing the Management Team's process improvements with the other teams, and taking up theirs, through the kaizen and gemba walks organized in Business Support's Team & individual coaching (graph description). | draft |
 | [Decision conflict handling](decision-conflict-handling.md) | Recognizing when a Management Team member has a personal stake in one of the team's own decisions and handling that member's part in the decision under the conflict-of-interest rule set in Governance. | draft |
 | [Defence direction](defence-direction.md) | Directs the corporation's defence of a lawsuit or claim from intake to its resolution, deciding how the case is run. | draft |
 | [Delegated limit setting](delegated-limit-setting.md) | Sets the limits for outside buying, delegated contract signature and team pricing that every team works within. | draft |
@@ -102,6 +105,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Key-person dependency management](key-person-dependency-management.md) | Identifying where the Management Team's own work depends on a single member's knowledge, access or relationships, and reducing that dependency beyond the cover a named deputy gives. | draft |
 | [Lawsuit and claim intake](lawsuit-and-claim-intake.md) | Receives lawsuits, claims and legal demands made against the corporation, and the claims the corporation has against others, records them, requests a legal hold directly from Records management & retention and starts their handling. | draft |
 | [Leave administration](leave-administration.md) | Records leave requested, taken and remaining for each employee, administers the leave in a long absence, and applies it to pay and benefits. | draft |
+| [Management member complaint intake](management-member-complaint-intake.md) | Receives complaints about Management Team members and takes each one to whoever decides its outcome: the C-level executives for a member below C-level, and the board, which manages an external investigator, for a C-level executive. | draft |
 | [Mandatory cross-team change coordination](mandatory-cross-team-change-coordination.md) | Declares a change that every Product Team must make by a fixed date as mandatory, and tracks each team's progress to that date. | draft |
 | [Market intelligence gathering](market-intelligence-gathering.md) | Collects and interprets market intelligence from industry analysts, associations and key accounts to inform strategy. | draft |
 | [Media relations](media-relations.md) | Manages the corporation's relationship with journalists, answers media enquiries and prepares its spokespeople. | draft |
@@ -113,6 +117,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [New-hire intake](new-hire-intake.md) | Takes on the people a team has selected and hands them over as employees. | draft |
 | [New member onboarding](new-member-onboarding.md) | Bringing a newly hired Management Team member into the team's own work, decisions and ways of working until they can carry their responsibilities. | draft |
 | [New venture authorization](new-venture-authorization.md) | Decides whether a proposed new product or ontology becomes a funded venture with its own Product Team. | draft |
+| [Non-payment service stop](non-payment-service-stop.md) | Stops service, mostly automatically, when a customer's card payment fails or prepayment runs out, resumes it once payment is received, and tells the customer, mostly in-app, in a way the Product Team can see. | draft |
 | [Obligations register publication](obligations-register-publication.md) | Identifies the legal and regulatory obligations that bind the corporation and publishes them, with their required controls, once in a stable versioned form for every domain. | draft |
 | [Offboarding](offboarding.md) | Closes out the employment of anyone who leaves, whether by resignation passed on by the member's team, retirement, termination or death, including pay, benefits and company equipment. | draft |
 | [Offer of employment](offer-of-employment.md) | **Proposal.** This capability is proposed by the Human Resources domain agent to carry a recorded decision; it is a candidate in the graph (`basis: proposal`) and is not agreed. | draft |
@@ -124,6 +129,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Outplacement support](outplacement-support.md) | Arranges help for departing employees to find their next work. | draft |
 | [Outside auditor arrangement](outside-auditor-arrangement.md) | Arranges the independent audit of Durion's books and controls by an outside auditor who reports to the board. | draft |
 | [Outside counsel instruction](outside-counsel-instruction.md) | Selects, instructs and oversees the outside lawyers who act for the corporation in a dispute. | draft |
+| [Failed payment follow-up](overdue-payment-follow-up.md) | Follows up customers' failed card payments and exhausted prepayments until they are paid or resolved. | draft |
 | [Own-deadlock handling](own-deadlock-handling.md) | Recognizing when the Management Team cannot reach consensus, taking the matter first to Business Support for coaching through it, and, if that does not resolve it, to the CEO or the CTO to decide, by the domain the matter belongs to and... | draft |
 | [Pay and reward decisions](pay-and-reward-decisions.md) | Decides pay and rewards for employees within the published pay rates, including the yearly inflation adjustment. | draft |
 | [Payment dispute handling](payment-dispute-handling.md) | Handles card chargebacks and other payment disputes raised through the billing provider as routine, gathering the evidence from the Product Team concerned and recording the outcome, and hands a chargeback to Disputes & claims when the... | draft |
@@ -152,6 +158,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Responsibility allocation](responsibility-allocation.md) | Allocating the Management Team's responsibilities among its members. | draft |
 | [Responsibility coverage review](responsibility-coverage-review.md) | Checking periodically that every Management Team subdomain has a member responsible for it and that no member is overcommitted. | draft |
 | [Responsibility deputy cover](responsibility-deputy-cover.md) | Naming, for each responsibility a Management Team member holds, who steps in when that member is suddenly unavailable, and keeping that cover current. | draft |
+| [Retention risk review](retention-risk-review.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Revenue concentration monitoring](revenue-concentration-monitoring.md) | Watches the exposure created by dependence on large clients and key accounts and feeds it into the enterprise risk picture. | draft |
 | [Risk appetite reporting](risk-appetite-reporting.md) | Reports the corporation's aggregate risk position against the risk appetite that is set and checked in Governance. | draft |
 | [Risk assessment and treatment](risk-assessment-and-treatment.md) | Assesses and ranks the risks in the enterprise risk register, agrees with the owning domain or team how each is to be treated, and follows the treatment up until it is done. | draft |
@@ -183,6 +190,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Team decision recording](team-decision-recording.md) | Keeping a record of the Management Team's own decisions and the reasoning behind them so members and later work can rely on them. | draft |
 | [Team failure determination](team-failure-determination.md) | Determines, from product results and risk signals, whether a Product Team is failing. | draft |
 | [Team hiring within procedures](team-hiring-within-procedures.md) | Hiring the Management Team's selected members within corporate personnel and budget procedures. | draft |
+| [Team process improvement](team-process-improvement.md) | Measuring and improving the Management Team's own working processes (graph description). | draft |
 | [Team purchase payment](team-purchase-payment.md) | Pays suppliers for the purchases Product Teams have made within their limits. | draft |
 | [Team spend reporting](team-spend-reporting.md) | Reports expense, card and supplier spend back to each team against its budget. | draft |
 | [Team spending decisions](team-spending-decisions.md) | Deciding what the Management Team spends its own operating budget on, as distinct from corporate retained funds, which belong to Capital planning. | draft |
@@ -194,6 +202,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Termination execution](termination-execution.md) | Carries out a termination once it has been decided. | draft |
 | [Time recording](time-recording.md) | Records the time employees work and supplies it to payroll. | draft |
 | [TMLU procedure stewardship](tmlu-procedure-stewardship.md) | Maintains the TMLU procedures and holds the original TMLUs for cases that lead to termination. | draft |
+| [Trade-compliance programme](trade-compliance-programme.md) | Maintains the corporation's trade-compliance programme for sanctions and export control, and gives Product Teams what they need to classify their own products under it. | draft |
 | [Treasury controls administration](treasury-controls-administration.md) | Maintains the corporation's treasury procedures, bank accounts and payment-release controls, operating them under the list of signatories and the bank mandate kept in Governance. | draft |
 | [Vacancy definition](vacancy-definition.md) | Describing the role the Management Team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |
 | [Vendor sourcing and selection](vendor-sourcing-and-selection.md) | Finds, compares and chooses suppliers for the corporation's needs from quotes and proposals. | draft |

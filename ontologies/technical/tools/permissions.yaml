@@ -6,6 +6,56 @@ status: draft
 generated_from:
 - operations/*.yaml
 permissions:
+- id: tech:permission/accessibility-practice-guidance/propose-accessibility-practice
+  capability: tech:capability/accessibility-practice-guidance
+  kind: command
+  operations:
+  - tech:operation/accessibility-practice-guidance/propose-accessibility-practice
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/accessibility-practice-guidance/approve-accessibility-practice
+  capability: tech:capability/accessibility-practice-guidance
+  kind: command
+  operations:
+  - tech:operation/accessibility-practice-guidance/approve-accessibility-practice
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/accessibility-practice-guidance/decline-accessibility-practice
+  capability: tech:capability/accessibility-practice-guidance
+  kind: command
+  operations:
+  - tech:operation/accessibility-practice-guidance/decline-accessibility-practice
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/accessibility-practice-guidance/hand-over-accessibility-requirement
+  capability: tech:capability/accessibility-practice-guidance
+  kind: command
+  operations:
+  - tech:operation/accessibility-practice-guidance/hand-over-accessibility-requirement
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/accessibility-practice-guidance/list-accessibility-practice
+  capability: tech:capability/accessibility-practice-guidance
+  kind: query
+  operations:
+  - tech:operation/accessibility-practice-guidance/list-accessibility-practice
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/adopter-fault-notification/propose-adopter-fault-warning
   capability: tech:capability/adopter-fault-notification
   kind: command
@@ -1556,6 +1606,36 @@ permissions:
   ai_agent: with_person
   description: 'See the approved validation result for an item: where it was shown to work beyond its origin and where it was not.'
   described: true
+- id: tech:permission/cross-team-improvement-sharing/list-improvements-to-show
+  capability: tech:capability/cross-team-improvement-sharing
+  kind: query
+  operations:
+  - tech:operation/cross-team-improvement-sharing/list-improvements-to-show
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/cross-team-improvement-sharing/hand-over-improvements-for-walk
+  capability: tech:capability/cross-team-improvement-sharing
+  kind: command
+  operations:
+  - tech:operation/cross-team-improvement-sharing/hand-over-improvements-for-walk
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/cross-team-improvement-sharing/record-lesson-from-walk
+  capability: tech:capability/cross-team-improvement-sharing
+  kind: command
+  operations:
+  - tech:operation/cross-team-improvement-sharing/record-lesson-from-walk
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/cross-team-migration-method/propose-migration-method
   capability: tech:capability/cross-team-migration-method
   kind: command
@@ -1736,6 +1816,46 @@ permissions:
   ai_agent: with_person
   description: See the design methods currently offered to Product Teams.
   described: true
+- id: tech:permission/design-system-maintenance/propose-design-system-change
+  capability: tech:capability/design-system-maintenance
+  kind: command
+  operations:
+  - tech:operation/design-system-maintenance/propose-design-system-change
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/design-system-maintenance/approve-design-system-release
+  capability: tech:capability/design-system-maintenance
+  kind: command
+  operations:
+  - tech:operation/design-system-maintenance/approve-design-system-release
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/design-system-maintenance/decline-design-system-change
+  capability: tech:capability/design-system-maintenance
+  kind: command
+  operations:
+  - tech:operation/design-system-maintenance/decline-design-system-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/design-system-maintenance/read-design-system
+  capability: tech:capability/design-system-maintenance
+  kind: query
+  operations:
+  - tech:operation/design-system-maintenance/read-design-system
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/development-planning/propose-development-plan
   capability: tech:capability/development-planning
   kind: command
@@ -1966,6 +2086,46 @@ permissions:
   ai_agent: with_person
   description: See which experiments a member is learning on, with which Mentor, and the evidence of growth recorded.
   described: true
+- id: tech:permission/external-training-and-certification/propose-training-arrangement
+  capability: tech:capability/external-training-and-certification
+  kind: command
+  operations:
+  - tech:operation/external-training-and-certification/propose-training-arrangement
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/external-training-and-certification/approve-training-arrangement
+  capability: tech:capability/external-training-and-certification
+  kind: command
+  operations:
+  - tech:operation/external-training-and-certification/approve-training-arrangement
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/external-training-and-certification/record-training-completion
+  capability: tech:capability/external-training-and-certification
+  kind: command
+  operations:
+  - tech:operation/external-training-and-certification/record-training-completion
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/external-training-and-certification/read-training-arrangement
+  capability: tech:capability/external-training-and-certification
+  kind: query
+  operations:
+  - tech:operation/external-training-and-certification/read-training-arrangement
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/generator-fault-notification/propose-generator-fault-warning
   capability: tech:capability/generator-fault-notification
   kind: command
@@ -2826,6 +2986,36 @@ permissions:
   ai_agent: with_person
   description: Read a recorded migration method, the need it answers and whether it has been tried.
   described: true
+- id: tech:permission/model-adoption-record/record-adoption
+  capability: tech:capability/model-adoption-record
+  kind: command
+  operations:
+  - tech:operation/model-adoption-record/record-adoption
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/model-adoption-record/list-recorded-adopters
+  capability: tech:capability/model-adoption-record
+  kind: query
+  operations:
+  - tech:operation/model-adoption-record/list-recorded-adopters
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/model-adoption-record/read-adoption
+  capability: tech:capability/model-adoption-record
+  kind: query
+  operations:
+  - tech:operation/model-adoption-record/read-adoption
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/model-integration/request-provider-sandbox-access
   capability: tech:capability/model-integration
   kind: command
@@ -5406,6 +5596,46 @@ permissions:
   ai_agent: with_person
   description: See an approved report of technical risk found in architecture decisions. Never shows an unapproved draft.
   described: true
+- id: tech:permission/technical-service-offering/propose-offering-description
+  capability: tech:capability/technical-service-offering
+  kind: command
+  operations:
+  - tech:operation/technical-service-offering/propose-offering-description
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/technical-service-offering/approve-offering-description
+  capability: tech:capability/technical-service-offering
+  kind: command
+  operations:
+  - tech:operation/technical-service-offering/approve-offering-description
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/technical-service-offering/decline-offering-description
+  capability: tech:capability/technical-service-offering
+  kind: command
+  operations:
+  - tech:operation/technical-service-offering/decline-offering-description
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/technical-service-offering/read-offering-description
+  capability: tech:capability/technical-service-offering
+  kind: query
+  operations:
+  - tech:operation/technical-service-offering/read-offering-description
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/technical-skills-framework/read-skills-framework
   capability: tech:capability/technical-skills-framework
   kind: query

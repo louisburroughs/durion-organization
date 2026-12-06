@@ -1,0 +1,165 @@
+# Tool design for the capability "Cross-team improvement sharing". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/cross-team-improvement-sharing, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: bss:journey/kaizen-gemba-walk, stage 3, and the capability contract (which also covers
+# pt:journey/team-process-improvement stage 4). Mode AI-assisted: no command runs unattended; an AI
+# agent may prepare material and capture lessons only in a session a person drives. No operation
+# organizes a walk, adopts a lesson, or shares a product or technical innovation. No events: no
+# cross-domain contract exists yet for the walk row.
+
+id: "pt:tools/operations/cross-team-improvement-sharing"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/cross-team-improvement-sharing"
+contract: "pt:catalog/contract/cross-team-improvement-sharing"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/cross-team-improvement-sharing/list-improvements-to-show"
+    purpose: "List the agreed process changes the team could show at a kaizen and gemba walk."
+    kind: query
+    when_to_use: >-
+      Use it when a walk is due and the Work coordinator prepares what the team may offer to show.
+    when_not_to_use: >-
+      It changes nothing and offers nothing. It lists only changes the team has agreed, never drafts.
+    inputs:
+      - fact: "The agreed process change"
+        from: "pt:subdomain/project-management"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The agreed process change"
+        to: "pt:role/work-coordinator"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "pt.not-ready.process-change-not-agreed-to-show"
+    permission: "pt:permission/cross-team-improvement-sharing/list-improvements-to-show"
+    callers:
+      roles:
+        - "pt:role/work-coordinator"
+        - "pt:role/consensus-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/cross-team-improvement-sharing/propose-improvement-to-show"
+    purpose: "Offer an agreed process change to the walk host to show at a kaizen and gemba walk; an AI agent may help prepare the material."
+    kind: command
+    when_to_use: >-
+      Use it when a walk organized in Team & individual coaching is due, or to offer an improvement so that a
+      walk can be organized.
+    when_not_to_use: >-
+      Never for a change the team has not agreed, or for a product or technical innovation (Innovation
+      sharing). It organizes no walk. Who decides what the team shows, and what may be shown when real work
+      touches customer or personal data, are open.
+    inputs:
+      - fact: "The agreed process change"
+        from: "pt:subdomain/project-management"
+        personal_data: false
+        required: always
+      - fact: "A walk organized for the teams"
+        from: "bss:subdomain/team-individual-coaching"
+        personal_data: false
+        required: conditional
+        note: "Taking part needs an organized walk; offering an improvement can be what starts one (walk journey trigger)."
+    outputs:
+      - fact: "An improvement offered to show"
+        to: "bss:role/improvement-walk-host"
+        personal_data: false
+        # Whether material shown may touch personal data is open (contract open question 2).
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 5]
+    errors:
+      - "pt.not-ready.process-change-not-agreed-to-show"
+      - "pt.not-ready.no-walk-organized"
+      - "pt.undecided.what-team-shows-at-walk"
+      - "pt.undecided.walk-material-confidentiality"
+      - "pt.declined.outside-cross-team-improvement-sharing"
+    permission: "pt:permission/cross-team-improvement-sharing/propose-improvement-to-show"
+    callers:
+      roles:
+        - "pt:role/work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 1 and 2: who decides what the team shows, and what may be shown."
+
+  - id: "pt:operation/cross-team-improvement-sharing/record-walk-lesson"
+    purpose: "Capture what the team saw of another team's improvement at a walk; an AI agent may help capture it."
+    kind: command
+    when_to_use: >-
+      Use it during or after a walk to keep what the team learned from other teams.
+    when_not_to_use: >-
+      A captured lesson changes nothing in how the team works and is not an adoption.
+    inputs:
+      - fact: "Another team's improvement seen at a walk"
+        from: "bss:subdomain/team-individual-coaching"
+        personal_data: false
+        required: always
+        note: "Whether what was seen may touch personal data is open (contract open question 2)."
+    outputs:
+      - fact: "A lesson brought back from a walk"
+        to: "pt:subdomain/project-management"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [3]
+    errors:
+      - "pt.not-ready.no-walk-organized"
+      - "pt.undecided.walk-material-confidentiality"
+    permission: "pt:permission/cross-team-improvement-sharing/record-walk-lesson"
+    callers:
+      roles:
+        - "pt:role/work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 2: what may be captured when what was seen touches customer or personal data."
+
+  - id: "pt:operation/cross-team-improvement-sharing/hand-over-walk-lesson-for-decision"
+    purpose: "Put a lesson brought back from a walk to the team's own decision on what to adopt."
+    kind: command
+    when_to_use: >-
+      Use it when the team is to decide whether to adopt something it saw at a walk.
+    when_not_to_use: >-
+      It adopts nothing; adoption is the team's decision by consensus in Consensus decisions & escalation,
+      and an adopted lesson becomes a process change in Team process improvement. It decides nothing for
+      another team.
+    inputs:
+      - fact: "A lesson brought back from a walk"
+        from: "pt:subdomain/project-management"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A lesson brought back from a walk"
+        to: "pt:role/consensus-facilitator"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [3, 4]
+    errors:
+      - "pt.declined.walk-lesson-not-adopted-by-team"
+      - "pt.declined.outside-cross-team-improvement-sharing"
+    permission: "pt:permission/cross-team-improvement-sharing/hand-over-walk-lesson-for-decision"
+    callers:
+      roles:
+        - "pt:role/work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No cross-domain contract exists for the row 'Kaizen and gemba walks for sharing process improvements between teams', so no event is declared (contract open question 3)."
+  - "Who decides what the team shows at a walk (contract open question 1)."
+  - "What may be shown or captured when real work touches customer data, personal data or confidential product material (contract open question 2)."

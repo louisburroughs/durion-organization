@@ -1,0 +1,193 @@
+# Tool design for the capability "Non-payment service stop" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/non-payment-service-stop, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: non-payment stops service by the same rule for every customer; service is
+# resumed only on payment; the Product Team sees the status and does not act.
+
+id: "mgmt:tools/operations/non-payment-service-stop"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/non-payment-service-stop"
+contract: "mgmt:catalog/contract/non-payment-service-stop"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/non-payment-service-stop/record-service-stop"
+    purpose: "Stop a customer's service when a failed payment is still unpaid after follow-up, and publish the status for the Product Team."
+    kind: command
+    when_to_use: >-
+      Use it when failed payment follow-up has ended without the overdue fee being paid.
+      It runs by the same rule for every customer.
+    when_not_to_use: >-
+      It never holds back a stop for one customer and does not end the subscription or
+      off-board the customer. It is not for the Product Team, which only sees the status.
+    inputs:
+      - fact: "The follow-up outcome"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+        required: always
+        note: "Flagged because a customer may be a person."
+      - fact: "The confirmation that the stop or resumption took effect"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: no context-map row carries it from the product's embedded billing integration (contract open question 3)."
+    outputs:
+      - fact: "The stop or the resumption of service"
+        to: "open"
+        personal_data: true
+      - fact: "The stopped-service status"
+        to: "pt:subdomain/customer-support"
+        personal_data: true
+    preconditions: [1, 3]
+    guarantees: [1, 3, 5, 6]
+    errors:
+      - "mgmt.not-ready.failed-payment-follow-up-not-ended"
+      - "mgmt.not-permitted.case-by-case-non-payment-exception"
+      - "mgmt.provider-unavailable.stop-or-resumption-not-applied"
+      - "mgmt.undecided.service-stop-split-with-payment-terms"
+      - "mgmt.undecided.what-a-stop-withholds"
+      - "mgmt.undecided.stopped-subscription-end-not-defined"
+    permission: "mgmt:permission/non-payment-service-stop/record-service-stop"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What a stop withholds, how it reaches the product and how it divides from the Product Team's payment terms capability are open (contract open questions 1, 3 and 4)."
+
+  - id: "mgmt:operation/non-payment-service-stop/record-service-resumption"
+    purpose: "Resume a stopped customer's service once the overdue fee is collected, and publish the status for the Product Team."
+    kind: command
+    when_to_use: >-
+      Use it when the overdue fee of a subscription stopped for non-payment has been
+      collected.
+    when_not_to_use: >-
+      It never resumes service before payment, on credit or as an exception for one
+      customer. It is not for the Product Team, which only sees the status.
+    inputs:
+      - fact: "The collected payment"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+        required: always
+      - fact: "The confirmation that the stop or resumption took effect"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Open: no context-map row carries it (contract open question 3)."
+    outputs:
+      - fact: "The stop or the resumption of service"
+        to: "open"
+        personal_data: true
+      - fact: "The stopped-service status"
+        to: "pt:subdomain/customer-support"
+        personal_data: true
+    preconditions: [2, 3]
+    guarantees: [3, 4, 5]
+    errors:
+      - "mgmt.not-ready.overdue-fee-not-collected"
+      - "mgmt.not-permitted.customer-credit-in-billing"
+      - "mgmt.not-permitted.case-by-case-non-payment-exception"
+      - "mgmt.provider-unavailable.stop-or-resumption-not-applied"
+    permission: "mgmt:permission/non-payment-service-stop/record-service-resumption"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "How the resumption reaches the product is open (contract open question 3)."
+
+  - id: "mgmt:operation/non-payment-service-stop/issue-customer-notice"
+    purpose: "Tell the customer, mostly in-app, that service has stopped or resumed for non-payment."
+    kind: command
+    when_to_use: >-
+      Use it after a stop or a resumption has taken effect, to tell the customer.
+    when_not_to_use: >-
+      It is not a payment reminder during follow-up and not the Product Team's answer to
+      a customer's enquiry. While the notice's content is not defined, it stops.
+    inputs:
+      - fact: "The billing record of the subscription"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The notice to the customer"
+        to: "external party: customers"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [2, 5]
+    errors:
+      - "mgmt.undecided.non-payment-notice-not-defined"
+      - "mgmt.provider-unavailable.stop-or-resumption-not-applied"
+    permission: "mgmt:permission/non-payment-service-stop/issue-customer-notice"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The notice's content and the channels beside in-app are open (contract open question 4)."
+
+  - id: "mgmt:operation/non-payment-service-stop/read-stopped-service-status"
+    purpose: "Read whether a customer's service is stopped or has been resumed for non-payment."
+    kind: query
+    when_to_use: >-
+      Use it to see the stopped-service status of a customer account, inside central
+      billing or, for the Product Team, to know what has happened to its own customers.
+    when_not_to_use: >-
+      It changes nothing and approves nothing. It shows no payment details, and a team
+      sees only its own customers.
+    inputs:
+      - fact: "The billing record of the subscription"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The stopped-service status"
+        to: "pt:subdomain/customer-support"
+        personal_data: true
+    preconditions: []
+    guarantees: [3]
+    errors:
+      - "mgmt.not-found.stopped-service-status-not-found"
+    permission: "mgmt:permission/non-payment-service-stop/read-stopped-service-status"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+        - "pt:role/support-specialist"
+        - "pt:role/customer-success-partner"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Whether Customer success & accounts reads the status here as well as Customer support is open (cross-domain contract open question 1)."
+
+events:
+  - id: "mgmt:event/non-payment-service-stop/service-stopped"
+    direction: emits
+    fact: "The stopped-service status: service stopped for non-payment"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/revenue-collection-billing-operations-to-customer-support-stopped-service-status"
+    counterpart: "pt:subdomain/customer-support"
+    operation: "mgmt:operation/non-payment-service-stop/record-service-stop"
+  - id: "mgmt:event/non-payment-service-stop/service-resumed"
+    direction: emits
+    fact: "The stopped-service status: service resumed on payment"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/revenue-collection-billing-operations-to-customer-support-stopped-service-status"
+    counterpart: "pt:subdomain/customer-support"
+    operation: "mgmt:operation/non-payment-service-stop/record-service-resumption"
+
+open_questions:
+  - "No operation ends a stopped subscription or passes it to off-boarding: when that happens is not decided (contract open question 2)."
+  - "The stop and the resumption reach the product through its embedded billing integration (graph edge to DevOps); no context-map row carries them, so their destination is open."

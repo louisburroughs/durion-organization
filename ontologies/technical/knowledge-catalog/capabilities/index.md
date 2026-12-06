@@ -6,6 +6,7 @@ What the business can do. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
+| [Accessibility practice guidance](accessibility-practice-guidance.md) | Provides accessibility practice that teams can apply when they design their own products (graph description). | draft |
 | [Adopter fault notification](adopter-fault-notification.md) | Warns the teams that adopted a packaged innovation when it is found faulty after adoption, and tells them what to do about it (graph description). | draft |
 | [Adoption documentation](adoption-documentation.md) | Documents packaged innovations so that a team can understand and adopt them without the originators. | draft |
 | [Adoption support](adoption-support.md) | Helping other teams adopt a packaged innovation, driven by demonstrated value and never as an approval gate. | draft |
@@ -45,17 +46,20 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Consensus decision-making](consensus-decision-making.md) | Making the Technical Team's own collective decisions by consensus among its members. | draft |
 | [Contract compatibility checking](contract-compatibility-checking.md) | Provides checks that detect incompatible changes between versions of an API contract (graph description, meaning unchanged). | draft |
 | [Cross-context validation](cross-context-validation.md) | Tests that a generalized innovation works beyond the team and product where it started. | draft |
+| [Cross-team improvement sharing](cross-team-improvement-sharing.md) | Sharing the Technical Team's process improvements with the other teams, and learning from theirs, through kaizen and gemba walks (graph description). | draft |
 | [Cross-team migration method](cross-team-migration-method.md) | Supplying the method for a change that every team must make by a fixed date, such as moving off a shared technology or provider. | draft |
 | [Customer off-boarding automation tooling](customer-off-boarding-automation-tooling.md) | Builds the tools that automate the end of a customer subscription, following the process Business Support develops, for each Product Team to run on its own product. | draft |
 | [Decision input to standards](decision-input-to-standards.md) | Passes recurring or significant recorded decisions on as input to proposed standards (graph description). | draft |
 | [Dependency watch tooling](dependency-watch-tooling.md) | Pipeline tooling that tells a Product Team when a component its product ships has a known vulnerability, a licence change or has reached end of support, and helps it upgrade. | draft |
 | [Design method guidance](design-method-guidance.md) | Provides design and UX methods that Product Teams can adopt (graph description). | draft |
+| [Design system maintenance](design-system-maintenance.md) | Maintains reusable design systems that teams can adopt for their products (graph description). | draft |
 | [Development planning](development-planning.md) | Turns an assessment into a development plan that mentoring then works from. | draft |
 | [Documentation and permissions checks](documentation-and-permissions-checks.md) | Provide pipeline checks that reject missing or stale documentation and permissions. | draft |
 | [Domain modeling and context mapping method](domain-modeling-and-context-mapping-method.md) | Maintains the domain-first method for strategic domain modeling, decomposition into subdomains and context mapping that product ontologies follow (graph description). | draft |
 | [Emergency referral and response](emergency-referral-and-response.md) | Referring to the Management Team a matter that crosses teams or cannot wait for the Technical Team's consensus, and carrying out the binding decisions the Management Team makes in a declared emergency. | draft |
 | [Escalation to Management](escalation-to-management.md) | Taking issues the Technical Team cannot resolve by consensus to the Management Team for resolution. | draft |
 | [Experiment-based learning](experiment-based-learning.md) | Develops members' skills by having them work on real experiments alongside mentors. | draft |
+| [External training and certification](external-training-and-certification.md) | Arranges courses and certifications from training providers where mentoring and experiments do not cover a skill. | draft |
 | [Generator fault notification](generator-fault-notification.md) | Warns the teams using a generator when it is found to produce a wrong MCP tool catalog or permission mapping, and releases a corrected generator (graph description). | draft |
 | [Generator validation for other languages](generator-validation-for-other-languages.md) | Checks that generators written for other languages produce an equivalent MCP tool catalog (graph description). | draft |
 | [Gherkin acceptance criteria method](gherkin-acceptance-criteria-method.md) | Provides the practice and templates for writing acceptance criteria in Gherkin (graph description). | draft |
@@ -78,6 +82,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Mentor capacity monitoring](mentor-capacity-monitoring.md) | Tracks whether the team has enough experienced mentors for the people it is developing and raises shortfalls. | draft |
 | [Mentor matching](mentor-matching.md) | Pairs each developing member with an experienced mentor suited to their development plan. | draft |
 | [Migration method development](migration-method-development.md) | Developing ways to transfer an application from one technology to another without losing its ontology (graph description). | draft |
+| [Model adoption record](model-adoption-record.md) | Keeping the record of which teams have adopted each registered model and in which version, as a record of the registry that stays separate from the Technical Team's one register of recommended components and packaged innovations. | draft |
 | [Model integration](model-integration.md) | Connects agent frameworks and automation tools to AI model providers' models and APIs through an anti-corruption layer, so that Product Teams can embed the integration rather than couple to the provider's own model... | draft |
 | [Model provider watch](model-provider-watch.md) | Watches AI model providers for model changes and end of support, and tells the teams when a model they depend on changes or is ending. | draft |
 | [Model reuse compatibility assessment](model-reuse-compatibility-assessment.md) | Provides the method for judging whether a registered model's domain and meanings are compatible with another product before it is reused (graph description). | draft |
@@ -143,6 +148,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Team risk reporting](team-risk-reporting.md) | Identifies the risks to the Technical Team's own work, commitments and budget and reports them to the Management Team. | draft |
 | [Team work planning](team-work-planning.md) | Planning the Technical Team's own work across its experiments, methods and tooling, including the method and tooling it supplies for a mandatory cross-team change in time for its fixed date. | draft |
 | [Technical risk reporting](technical-risk-reporting.md) | Surfaces technical risk found in architecture decisions to the Management Team. | draft |
+| [Technical service offering](technical-service-offering.md) | Describes the research, tools and methods the Technical Team offers, for the service catalog and the service agreements. | draft |
 | [Technical skills framework](technical-skills-framework.md) | Describes the technical skills and levels that capability assessments, development plans and advancement criteria for people placed in the Technical Team are measured against. | draft |
 | [Technology scouting](technology-scouting.md) | Finding and tracking new technologies, tools and methods worth a practical experiment, including tools offered by vendors and open-source communities. | draft |
 | [Technology transfer experiments](technology-transfer-experiments.md) | Trying application transfers between technologies in practice to learn which methods preserve the ontology (graph description). | draft |

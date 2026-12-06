@@ -19,8 +19,8 @@ contract: "tech:catalog/contract/adopter-fault-notification"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Technical Team lab register Durion builds."
 
 operations:
   - id: "tech:operation/adopter-fault-notification/propose-adopter-fault-warning"

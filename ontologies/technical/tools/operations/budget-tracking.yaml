@@ -19,8 +19,8 @@ contract: "tech:catalog/contract/budget-tracking"
 mode: "deterministic"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
 
 operations:
   - id: "tech:operation/budget-tracking/record-spend-against-budget"

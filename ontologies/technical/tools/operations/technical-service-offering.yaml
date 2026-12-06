@@ -1,0 +1,217 @@
+# Tool design for the capability "Technical service offering". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/technical-service-offering, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: mgmt:journey/service-agreement-lifecycle, stage 2, and the capability contract only.
+id: "tech:tools/operations/technical-service-offering"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/technical-service-offering"
+contract: "tech:catalog/contract/technical-service-offering"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/technical-service-offering/propose-offering-description"
+    purpose: "Draft a description of a Technical Team service from what the team offers and put it to the Innovation disseminator for approval."
+    kind: command
+    when_to_use: >-
+      Use it when a Technical Team service is newly offered, its agreement falls due for renewal, the approved
+      service standards changed, or the service changed, and its description is to be drafted from the research,
+      methods, sandbox scope and packaged innovations on offer. The draft passes to nobody until it is approved.
+    when_not_to_use: >-
+      Never for an item the Technical Team does not offer, and never for a service that would have the Technical
+      Team run something in production or in a product. It publishes no listing, sets no service level and agrees
+      no service agreement.
+    inputs:
+      - fact: "The reason to describe"
+        from: "mgmt:subdomain/shared-services-management"
+        personal_data: false
+        required: always
+        note: "Or the Technical Team itself, when its offering changes."
+      - fact: "The research services on offer"
+        from: "tech:role/technology-researcher"
+        personal_data: false
+        required: conditional
+        note: "When the service includes research."
+      - fact: "The methods on offer"
+        from: "tech:role/portability-method-steward"
+        personal_data: false
+        required: conditional
+        note: "When the service includes portability and migration methods."
+      - fact: "The sandbox scope"
+        from: "tech:role/sandbox-steward"
+        personal_data: false
+        required: conditional
+        note: "When the service includes tools-development sandboxes; never production service."
+      - fact: "What has been packaged"
+        from: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+        required: open
+        note: "Contract open question 1: what a description holds."
+    outputs:
+      - fact: "The drafted offering description"
+        to: "tech:role/innovation-disseminator"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 3, 4, 5]
+    errors:
+      - "tech.not-ready.no-offering-change-stated"
+      - "tech.declined.item-not-on-offer"
+      - "tech.declined.production-service-not-offered"
+      - "tech.declined.components-are-provided-not-run"
+      - "tech.declined.listing-and-agreement-sit-elsewhere"
+      - "tech.undecided.offering-description-contents-not-defined"
+      - "tech.undecided.technical-service-levels-not-placed"
+    permission: "tech:permission/technical-service-offering/propose-offering-description"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+        - "tech:role/technology-researcher"
+        - "tech:role/portability-method-steward"
+        - "tech:role/sandbox-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/innovation-disseminator"
+      moment: before_effect
+      what_is_approved: "That the drafted description describes what the Technical Team actually offers and may pass on."
+    open: true
+    open_note: "Contract open questions 1 and 2: what a description holds, and where proposed service levels are drafted."
+
+  - id: "tech:operation/technical-service-offering/approve-offering-description"
+    purpose: "Approve a drafted offering description, so that it passes to Service catalog & service levels and to Shared services management."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Innovation disseminator role has checked the drafted description against
+      what the Technical Team actually offers and agrees the team can commit to it.
+    when_not_to_use: >-
+      Never called by an AI agent. Approving publishes no catalog listing and agrees no service agreement; those
+      sit with Business Support and the Management Team.
+    inputs:
+      - fact: "The drafted offering description"
+        from: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+        required: always
+      - fact: "The approval"
+        from: "tech:role/innovation-disseminator"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The technical service offering description"
+        to: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+      - fact: "The technical service offering description"
+        to: "mgmt:subdomain/shared-services-management"
+        personal_data: false
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 3, 4, 5]
+    errors:
+      - "tech.not-ready.offering-description-not-drafted"
+      - "tech.not-ready.offering-description-not-approved"
+      - "tech.undecided.offering-description-contents-not-defined"
+    permission: "tech:permission/technical-service-offering/approve-offering-description"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/innovation-disseminator"
+      moment: before_effect
+      what_is_approved: "That the description passes to the service catalog and the service agreement."
+    open: true
+    open_note: "Contract open questions 3 and 5: whether the catalog lists Technical Team services, and no cross-domain contract for either row."
+
+  - id: "tech:operation/technical-service-offering/decline-offering-description"
+    purpose: "Decline a drafted offering description, so that it is not passed on."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Innovation disseminator role finds the drafted description does not match
+      what the Technical Team offers or would commit the team to something it should not.
+    when_not_to_use: >-
+      Never called by an AI agent. Declining withdraws no description already approved and changes no agreement in
+      force.
+    inputs:
+      - fact: "The drafted offering description"
+        from: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+        required: always
+      - fact: "The approval"
+        from: "tech:role/innovation-disseminator"
+        personal_data: false
+        required: always
+        note: "Here: declined."
+    outputs:
+      - fact: "That the description was declined"
+        to: "tech:role/innovation-disseminator"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [2]
+    errors:
+      - "tech.not-ready.offering-description-not-drafted"
+      - "tech.declined.offering-description-declined"
+    permission: "tech:permission/technical-service-offering/decline-offering-description"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/innovation-disseminator"
+      moment: before_effect
+      what_is_approved: "That the drafted description is declined and passed to nobody."
+    open: true
+    open_note: "Contract open question 4: what follows a decline when a renewal is falling due."
+
+  - id: "tech:operation/technical-service-offering/read-offering-description"
+    purpose: "Find the approved description of a Technical Team service."
+    kind: query
+    when_to_use: >-
+      Use it when listing, checking against service standards, agreeing or renewing a Technical Team service and
+      the approved description is needed.
+    when_not_to_use: >-
+      It never returns a drafted description that has not been approved, and it changes nothing.
+    inputs:
+      - fact: "The reason to describe"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "The service asked about; an input fact, not a request to describe."
+    outputs:
+      - fact: "The technical service offering description"
+        to: "tech:role/innovation-disseminator"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [1, 2]
+    errors:
+      - "tech.not-found.offering-description-not-found"
+    permission: "tech:permission/technical-service-offering/read-offering-description"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+        - "tech:role/technology-researcher"
+        - "tech:role/portability-method-steward"
+        - "tech:role/sandbox-steward"
+        - "bss:role/service-catalog-owner"
+        - "mgmt:role/shared-services-agreement-owner"
+        - "mgmt:role/standards-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No event is emitted: neither context-map row has a cross-domain contract (contract open question 5)."
+  - "No operation proposes service levels for a Technical Team service; where they are drafted is open (contract open question 2)."
+  - "No operation withdraws an approved description when a service is withdrawn; nothing recorded covers it."

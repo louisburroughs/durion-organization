@@ -38,6 +38,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Consensus decision-making](consensus-decision-making.feature) | 8 scenarios. | draft |
 | [Contract definition](contract-definition.feature) | 5 scenarios. | draft |
 | [Contract signature routing](contract-signature-routing.feature) | 4 scenarios. | draft |
+| [Cross-team improvement sharing](cross-team-improvement-sharing.feature) | 5 scenarios. | draft |
 | [Customer analysis](customer-analysis.feature) | 4 scenarios. | draft |
 | [Customer contract register](customer-contract-register.feature) | 5 scenarios. | draft |
 | [Customer data loss handling](customer-data-loss-handling.feature) | 5 scenarios. | draft |
@@ -114,6 +115,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Product purchasing](product-purchasing.feature) | 5 scenarios. | draft |
 | [Product results reporting](product-results-reporting.feature) | 5 scenarios. | draft |
 | [Product retirement execution](product-retirement-execution.feature) | 4 scenarios. | draft |
+| [Product trade classification](product-trade-classification.feature) | 5 scenarios. | draft |
 | [Production AI agent oversight](production-ai-agent-oversight.feature) | 5 scenarios. | draft |
 | [Production infrastructure operation](production-infrastructure-operation.feature) | 5 scenarios. | draft |
 | [Profit share allocation](profit-share-allocation.feature) | 5 scenarios. | draft |
@@ -144,12 +146,15 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Shared asset dependency tracking](shared-asset-dependency-tracking.feature) | 5 scenarios. | draft |
 | [Shared model registration](shared-model-registration.feature) | 5 scenarios. | draft |
 | [Shipped component inventory](shipped-component-inventory.feature) | 3 scenarios. | draft |
+| [Stopped-service customer handling](stopped-service-customer-handling.feature) | 5 scenarios. | draft |
 | [Strategic domain modeling](strategic-domain-modeling.feature) | 5 scenarios. | draft |
 | [Subscription order handling](subscription-order-handling.feature) | 5 scenarios. | draft |
 | [Succession case preparation](succession-case-preparation.feature) | 4 scenarios. | draft |
 | [Support issue pattern capture](support-issue-pattern-capture.feature) | 4 scenarios. | draft |
+| [Support performance measurement](support-performance-measurement.feature) | 4 scenarios. | draft |
 | [Support request handling](support-request-handling.feature) | 5 scenarios. | draft |
 | [Team decision record](team-decision-record.feature) | 4 scenarios. | draft |
+| [Team process improvement](team-process-improvement.feature) | 5 scenarios. | draft |
 | [Team rebuild cooperation](team-rebuild-cooperation.feature) | 4 scenarios. | draft |
 | [Team vendor exit planning](team-vendor-exit-planning.feature) | 5 scenarios. | draft |
 | [Team vendor management](team-vendor-management.feature) | 5 scenarios. | draft |

@@ -1,0 +1,46 @@
+# id: pt:catalog/specification/stopped-service-customer-handling
+# status: draft
+# steward: TBD
+# capability: pt:capability/stopped-service-customer-handling
+# sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode and mode reason, relates_to and role edges),
+#          ontologies/product-team/domain-models/domain-map.md (Decisions from review, non-payment),
+#          ontologies/product-team/domain-models/context-map.md (row "Status of service stopped or resumed for non-payment"),
+#          ontologies/product-team/domain-models/journey-map.md (Answering a customer whose service is stopped for non-payment),
+#          ontologies/management/domain-models/journey-map.md (Stopping and resuming service for non-payment, stage 4 and outcome)
+# rules: pt:catalog/policy/subscription-fees-by-card-on-file-or-prepayment
+# Not covered, because undecided: the steps a customer takes to pay; where a disputed stop or charge goes
+# after a person takes it; whether customer success acts on a stopped account; when a stopped subscription
+# passes to off-boarding; whether a credit or refund may be considered for a stopped account.
+# See Open questions in capabilities/stopped-service-customer-handling.md.
+Feature: Stopped-service customer handling
+
+  Scenario: A customer whose service is stopped for non-payment is told why and what restores it
+    Given central billing has stopped a customer's service for non-payment
+    And the stopped-service status is visible to the team
+    When the customer asks why the service has stopped
+    Then the customer is told, from the stopped-service status, that the service was stopped for non-payment and that payment restores it
+    And the answer is given without a person approving it first and is recorded for the Support specialist to review afterwards
+
+  Scenario: The team neither resumes nor waives a stop, nor grants credit
+    Given a customer's service is stopped for non-payment
+    When the customer asks the team to resume service without payment, or to pay later on credit
+    Then the team neither resumes service nor waives the stop
+    And no customer credit is given, and the customer is pointed to card on file or prepayment
+
+  Scenario: A disputed stop is taken by a person
+    Given a customer's service is stopped for non-payment
+    When the customer disputes the stop or the charge
+    Then the Support specialist takes the case
+    And it is not answered by AI alone
+
+  Scenario: Customer success learns that an account's service has stopped
+    Given central billing has stopped a customer's service for non-payment
+    When the stop is seen in Customer support
+    Then Customer success & accounts is told that the account's service has stopped
+    And nothing is decided for the account by that notice alone
+
+  Scenario: A customer is told that service has resumed
+    Given central billing has resumed a customer's service after payment
+    When the customer asks whether the service is back
+    Then the customer is told, from the stopped-service status, that the service has resumed
+    And the team itself has resumed nothing

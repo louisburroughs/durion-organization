@@ -1,0 +1,210 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "tech:tools/operations/external-training-and-certification"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/external-training-and-certification"
+contract: "tech:catalog/contract/external-training-and-certification"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/external-training-and-certification/propose-training-arrangement"
+    purpose: "Propose a course or certification from a training provider for a skill in a member's development plan that mentoring and experiments do not cover."
+    kind: command
+    when_to_use: >-
+      Use it when the Mentor or the Capability assessor has found a skill in the member's agreed
+      development plan that mentoring and experiments do not cover. Nothing is in effect until the
+      Mentor approves the proposal.
+    when_not_to_use: >-
+      Do not use it for a skill outside the plan, or one mentoring or experiments cover; do not use
+      it to arrange coaching, pay a provider, or change a role, pay or TMLU.
+    inputs:
+      - fact: "The development plan"
+        from: "tech:subdomain/mentoring-skill-growth"
+        personal_data: true
+        required: always
+      - fact: "The uncovered skill"
+        from: "tech:role/mentor"
+        personal_data: true
+        required: always
+        note: "Or from the Capability assessor."
+      - fact: "Programmes Business Support already offers"
+        from: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+        required: open
+        note: "Open whether these programmes are offered to the Technical Team; no context-map row."
+      - fact: "Vendor selection guidance"
+        from: "bss:subdomain/vendor-management"
+        personal_data: false
+        required: open
+        note: "Open whether the guidance serves the Technical Team; no context-map row."
+      - fact: "Courses and certifications on offer"
+        from: "external party: training provider"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A proposed training arrangement"
+        to: "tech:role/mentor"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 5, 7]
+    errors:
+      - "tech.not-ready.development-plan-not-agreed"
+      - "tech.declined.skill-not-in-development-plan"
+      - "tech.declined.skill-covered-by-mentoring-or-experiments"
+      - "tech.declined.outside-external-training-and-certification"
+      - "tech.withdrawn.person-left-during-development"
+    permission: "tech:permission/external-training-and-certification/propose-training-arrangement"
+    callers:
+      roles:
+        - "tech:role/mentor"
+        - "tech:role/capability-assessor"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/mentor"
+      moment: before_effect
+      what_is_approved: "The proposed course or certification and training provider, before the arrangement commits budget or the member's time."
+    open: true
+    open_note: "Contract open questions 1 and 2: who commits the team's budget, and the purchase route and limit."
+
+  - id: "tech:operation/external-training-and-certification/approve-training-arrangement"
+    purpose: "Approve a proposed training arrangement so that it stands as the member's arrangement."
+    kind: command
+    when_to_use: >-
+      Use it when a training arrangement has been proposed for a member and the Mentor has weighed
+      it. Declining leaves the proposal without effect.
+    when_not_to_use: >-
+      Never called by an AI agent. It pays no provider, approves no budget change, and sets no role,
+      pay or TMLU.
+    inputs:
+      - fact: "A proposed training arrangement"
+        from: "tech:subdomain/mentoring-skill-growth"
+        personal_data: true
+        required: always
+      - fact: "The Mentor's approval"
+        from: "tech:role/mentor"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The approved training arrangement"
+        to: "tech:subdomain/mentoring-skill-growth"
+        personal_data: true
+      - fact: "The approved training arrangement"
+        to: "open"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [2, 3, 5, 6]
+    errors:
+      - "tech.not-ready.training-arrangement-not-proposed"
+      - "tech.declined.training-arrangement-not-accepted"
+      - "tech.undecided.training-purchase-route-not-defined"
+      - "tech.withdrawn.person-left-during-development"
+    permission: "tech:permission/external-training-and-certification/approve-training-arrangement"
+    callers:
+      roles:
+        - "tech:role/mentor"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/mentor"
+      moment: before_effect
+      what_is_approved: "The training arrangement for the member, before it commits budget or the member's time."
+    open: true
+    open_note: "Contract open questions 1 to 3: whether the Mentor's approval commits the spend, the route and limit, and how the arrangement reaches the team's budget and Payables (output to 'open')."
+
+  - id: "tech:operation/external-training-and-certification/record-training-completion"
+    purpose: "Note that a member completed an approved course or obtained the certification, for application in experiments."
+    kind: command
+    when_to_use: >-
+      Use it when evidence shows the member completed the course or obtained the certification under
+      an approved arrangement. The completion goes to the Mentor for the member's application of the
+      skill in experiments.
+    when_not_to_use: >-
+      Do not use it for an arrangement that was not approved, or to judge progress or readiness. It
+      records nothing in the Management Team's employee record and changes no role or pay.
+    inputs:
+      - fact: "Evidence of completion"
+        from: "external party: training provider"
+        personal_data: true
+        required: always
+        note: "Or from the member; how evidence is given is not designed."
+      - fact: "The approved training arrangement"
+        from: "tech:subdomain/mentoring-skill-growth"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "Completion of the training"
+        to: "tech:role/mentor"
+        personal_data: true
+    preconditions: [4]
+    guarantees: [4, 5, 7]
+    errors:
+      - "tech.not-ready.training-arrangement-not-approved"
+      - "tech.undecided.certification-record-holder-not-defined"
+      - "tech.undecided.training-not-completed"
+      - "tech.provider-unavailable.training-provider-cannot-deliver"
+      - "tech.withdrawn.person-left-during-development"
+    permission: "tech:permission/external-training-and-certification/record-training-completion"
+    callers:
+      roles:
+        - "tech:role/mentor"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/mentor"
+      moment: before_effect
+      what_is_approved: "That the completion as noted matches the evidence, before it is given for application in experiments."
+    open: true
+    open_note: "Contract open questions 4 and 5: where a completion or certification is recorded, and what follows a course not completed or a provider that cannot deliver."
+
+  - id: "tech:operation/external-training-and-certification/read-training-arrangement"
+    purpose: "Read a member's training arrangement and whether it is completed."
+    kind: query
+    when_to_use: >-
+      Use it when the Mentor plans the member's application of the skill in experiments, or when
+      progress against the plan is checked.
+    when_not_to_use: >-
+      Do not use it to read a proposal as an arrangement in effect. It gives nothing about employment,
+      role, pay or a TMLU.
+    inputs:
+      - fact: "Whose arrangement is asked for"
+        from: "tech:subdomain/mentoring-skill-growth"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The approved training arrangement"
+        to: "tech:role/mentor"
+        personal_data: true
+    preconditions: []
+    guarantees: [2, 3]
+    errors:
+      - "tech.not-found.training-arrangement-not-found"
+      - "tech.not-ready.training-arrangement-not-approved"
+    permission: "tech:permission/external-training-and-certification/read-training-arrangement"
+    callers:
+      roles:
+        - "tech:role/mentor"
+        - "tech:role/capability-assessor"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who else may read an arrangement (for example the Team budget steward at stage 4), and for how long it is kept, is not recorded."
+
+events: []
+
+open_questions:
+  - "No event is defined: no cross-domain contract carries the arrangement to Team budget & profit-share allocation, Payables or Business Support, and the training-provider row is an external party's."
+  - "Whether the Mentor's approval commits the team's budget, and the purchase route and limit, are undecided (contract open questions 1 and 2)."
+  - "Where a completion or certification is recorded is undecided (contract open question 4)."
+  - "What passes to a training provider about the member is not recorded; no review of the personal-data flags by Data Management & Security has been done."
+  - "No role exists in a graph for the member being trained, so the member's part is an input fact with no caller."

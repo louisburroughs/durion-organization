@@ -1,0 +1,204 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/retention-risk-review"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/retention-risk-review"
+contract: "mgmt:catalog/contract/retention-risk-review"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/retention-risk-review/propose-retention-risk-review"
+    purpose: "Compile a retention-risk review from the signals available, with suggested actions, for a person to approve."
+    kind: command
+    when_to_use: >-
+      Use it when an engagement survey or review point, a rise in departures, a people-risk
+      reporting cycle, or an approved Technical Team report of ready members long unselected calls
+      for a review. The Technical Team's report is an input fact, not a request that needs approving.
+    when_not_to_use: >-
+      Do not use it to pass anything on: a compiled review passes nothing on until it is approved.
+      It never decides pay, reward, benefits or programmes, never asks a team to select a member,
+      and never takes in anything said in coaching.
+    inputs:
+      - fact: "What calls for a review"
+        from: "mgmt:subdomain/talent-retention"
+        personal_data: false
+        required: always
+        note: "Also from Organizational well-being (a people-risk cycle or signal) or from the Technical Team's report."
+      - fact: "Engagement signals"
+        from: "mgmt:subdomain/organizational-well-being"
+        personal_data: false
+        required: open
+        note: "In aggregate. Open: which signals a review must draw on, and whether anything other than aggregates is shared (contract open question 4)."
+      - fact: "Exit feedback"
+        from: "mgmt:subdomain/talent-retention"
+        personal_data: true
+        required: open
+        note: "Open: whether a review draws on it (contract open question 4)."
+      - fact: "Ready members long unselected"
+        from: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: true
+        required: conditional
+        note: "When the Technical Team's approved report calls for the review. Open: named or counted (contract open question 2); flagged as personal data until decided."
+      - fact: "Anonymised coaching patterns"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "No context-map row carries them to Talent retention (contract open question 4)."
+    outputs:
+      - fact: "The compiled retention-risk review, awaiting approval"
+        to: "mgmt:role/reward-and-retention-specialist"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 5, 7]
+    errors:
+      - "mgmt.not-ready.retention-risk-signals-not-available"
+      - "mgmt.undecided.engagement-signals-shared-within-human-resources"
+      - "mgmt.undecided.individual-or-aggregate-outcome"
+      - "mgmt.undecided.response-to-long-unselected-member"
+      - "mgmt.declined.outside-retention-risk-review"
+    permission: "mgmt:permission/retention-risk-review/propose-retention-risk-review"
+    callers:
+      roles:
+        - "mgmt:role/reward-and-retention-specialist"
+        - "mgmt:role/well-being-and-safety-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/reward-and-retention-specialist"
+      moment: before_effect
+      what_is_approved: "That the compiled review and its suggested actions may stand and be passed on."
+    open: true
+    open_note: "Which signals a review draws on, whether the Technical Team's report names members, and what may be suggested about a ready member long unselected are open (contract open questions 1, 2 and 4)."
+
+  - id: "mgmt:operation/retention-risk-review/approve-retention-risk-review"
+    purpose: "Approve a compiled retention-risk review, pass its suggested actions to where retention actions are decided and its trends, in aggregate, to people-risk reporting."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Reward and retention specialist role has judged a compiled
+      review, given confidentiality and fairness, and confirms what may be acted on.
+    when_not_to_use: >-
+      Never called by an AI agent. Approving decides no action: pay, reward, benefits and programmes
+      are decided in their own capabilities. Never pass a trend that could point to one person.
+    inputs:
+      - fact: "The compiled retention-risk review, awaiting approval"
+        from: "mgmt:subdomain/talent-retention"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The approved retention-risk review, with suggested actions"
+        to: "mgmt:subdomain/talent-retention"
+        personal_data: true
+      - fact: "The approved retention-risk review, with suggested actions"
+        to: "mgmt:subdomain/organizational-well-being"
+        personal_data: true
+      - fact: "Retention-risk trends"
+        to: "mgmt:subdomain/organizational-well-being"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5, 6]
+    errors:
+      - "mgmt.not-found.retention-risk-review-not-found"
+      - "mgmt.undecided.people-risk-aggregation-level"
+      - "mgmt.declined.outside-retention-risk-review"
+    permission: "mgmt:permission/retention-risk-review/approve-retention-risk-review"
+    callers:
+      roles:
+        - "mgmt:role/reward-and-retention-specialist"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/reward-and-retention-specialist"
+      moment: before_effect
+      what_is_approved: "That the review stands, its suggested actions are passed on inside Human Resources, and its trends are passed on in aggregate."
+    open: true
+    open_note: "Whether the approved review holds personal data, and the level of aggregation for trends, are open (contract open questions 2 and 4; entry, open question 4). What the fairness judgement requires is not recorded."
+
+  - id: "mgmt:operation/retention-risk-review/decline-retention-risk-review"
+    purpose: "Record that a compiled retention-risk review is not approved, and why, so that nothing from it is passed on."
+    kind: command
+    when_to_use: >-
+      Use it when the reviewing person finds that a compiled review should not be acted on, or
+      that a trend in it could point to one person.
+    when_not_to_use: >-
+      Never called by an AI agent. The reason recorded never names a person. Declining does not
+      mean there is no retention risk.
+    inputs:
+      - fact: "The compiled retention-risk review, awaiting approval"
+        from: "mgmt:subdomain/talent-retention"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "That a compiled review was not approved, and why"
+        to: "mgmt:subdomain/talent-retention"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "mgmt.declined.retention-risk-review-not-accepted"
+      - "mgmt.not-found.retention-risk-review-not-found"
+    permission: "mgmt:permission/retention-risk-review/decline-retention-risk-review"
+    callers:
+      roles:
+        - "mgmt:role/reward-and-retention-specialist"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/reward-and-retention-specialist"
+      moment: before_effect
+      what_is_approved: "That the compiled review is not passed on, and the reason recorded."
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/retention-risk-review/read-retention-risk-review"
+    purpose: "Read a retention-risk review inside Human Resources: an approved one, or inside Talent retention one awaiting approval."
+    kind: query
+    when_to_use: >-
+      Use it inside Human Resources when deciding a retention action, or compiling aggregate
+      people risk, needs what a review found.
+    when_not_to_use: >-
+      It is not a way for another domain or team, including the Technical Team, to learn about a
+      person or what came of a review: nothing about one person is returned outside Human Resources.
+    inputs:
+      - fact: "Which review is asked for"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved retention-risk review, with suggested actions"
+        to: "mgmt:role/reward-and-retention-specialist"
+        personal_data: true
+      - fact: "The compiled retention-risk review, awaiting approval"
+        to: "mgmt:role/reward-and-retention-specialist"
+        personal_data: true
+    preconditions: []
+    guarantees: [2, 5]
+    errors:
+      - "mgmt.not-found.retention-risk-review-not-found"
+      - "mgmt.not-ready.retention-risk-review-not-approved"
+      - "mgmt.not-permitted.individual-retention-risk-requested"
+      - "mgmt.undecided.retention-risk-findings-to-a-team"
+    permission: "mgmt:permission/retention-risk-review/read-retention-risk-review"
+    callers:
+      roles:
+        - "mgmt:role/reward-and-retention-specialist"
+        - "mgmt:role/well-being-and-safety-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who inside Human Resources may read a review, how long it is kept, and whether anything is told to the Technical Team are open (contract open questions 3 and 5)."
+
+open_questions:
+  - "Every hand-over out of this capability stays inside Human Resources (shared kernel), so no event is defined; the Technical Team's report arrives on a cross-domain contract the Technical Team emits on."
+  - "Whether the Technical Team's report names members decides whether propose-retention-risk-review touches personal data from outside Human Resources; flagged true until decided."
+  - "What the Management Team may do about a ready member long unselected is undecided; no operation acts on it."
+  - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."

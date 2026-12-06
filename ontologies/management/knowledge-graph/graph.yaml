@@ -276,6 +276,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can analyse engagement signals and suggest actions; a role holder judges what to act on, given confidentiality and fairness."
+    sources: ["mgmt:catalog/capability/retention-risk-review", "mgmt:catalog/contract/retention-risk-review"]
   - id: mgmt:capability/advancement-outcome-intake
     type: Capability
     label: "Advancement outcome intake"
@@ -355,6 +356,7 @@ nodes:
       mode: human-only
       provider: in-house
       mode_reason: "Protecting and supporting a complainant rests on personal trust, confidentiality and accountability that need a person."
+    sources: ["mgmt:catalog/capability/complainant-protection-and-support", "mgmt:catalog/contract/complainant-protection-and-support"]
   - id: mgmt:capability/workplace-health-and-safety
     type: Capability
     label: "Workplace health and safety"
@@ -529,6 +531,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Interviews, credibility and findings need a person's judgement and confidentiality; AI helps organise evidence and draft the record."
+    sources: ["mgmt:catalog/capability/complaint-investigation", "mgmt:catalog/contract/complaint-investigation"]
   - id: mgmt:capability/corrective-outcome-decisions
     type: Capability
     label: "Corrective outcome decisions"
@@ -881,6 +884,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Complainants need a trusted person and strict confidentiality; only the routing to the deciding body follows fixed rules."
+    sources: ["mgmt:catalog/capability/management-member-complaint-intake", "mgmt:catalog/contract/management-member-complaint-intake"]
   - id: mgmt:capability/executive-decision-list
     type: Capability
     label: "Executive decision list"
@@ -1300,6 +1304,7 @@ nodes:
       mode: ai-assisted
       provider: third-party
       mode_reason: "How sanctions and export rules apply to Durion is legal judgement from outside counsel; a role holder works with it to run the programme."
+    sources: ["mgmt:catalog/capability/trade-compliance-programme", "mgmt:catalog/contract/trade-compliance-programme"]
   - id: mgmt:capability/sanctions-and-export-screening
     type: Capability
     label: "Sanctions and export screening"
@@ -1500,6 +1505,7 @@ nodes:
       mode_secondary: [ai-autonomous]
       provider: in-house
       mode_reason: "Retries and reminders follow a set schedule; AI answers customers' payment questions within limits, reviewed afterwards."
+    sources: ["mgmt:catalog/capability/overdue-payment-follow-up", "mgmt:catalog/contract/overdue-payment-follow-up"]
   - id: mgmt:capability/billing-provider-management
     type: Capability
     label: "Billing provider management"
@@ -1544,6 +1550,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Stopping, resuming and notifying follow payment status by rule; the domain map already describes it as mostly automated."
+    sources: ["mgmt:catalog/capability/non-payment-service-stop", "mgmt:catalog/contract/non-payment-service-stop"]
   - id: mgmt:capability/billing-service-configuration
     type: Capability
     label: "Billing service configuration"
@@ -2376,6 +2383,7 @@ nodes:
       mode_secondary: [ai-autonomous]
       provider: in-house
       mode_reason: "Measurement can run unattended, but choosing and adopting changes to how members work needs their own agreement."
+    sources: ["mgmt:catalog/capability/team-process-improvement", "mgmt:catalog/contract/team-process-improvement"]
   - id: mgmt:capability/cross-team-improvement-sharing
     type: Capability
     label: "Cross-team improvement sharing"
@@ -2388,6 +2396,7 @@ nodes:
       mode_reason: "Kaizen and gemba walks are people observing and talking with other teams; AI can prepare and summarize."
 
   # Capabilities of Team budget & profit-share allocation
+    sources: ["mgmt:catalog/capability/cross-team-improvement-sharing", "mgmt:catalog/contract/cross-team-improvement-sharing"]
   - id: mgmt:capability/operating-budget-planning
     type: Capability
     label: "Operating budget planning"
@@ -13937,6 +13946,181 @@ nodes:
       status: draft
       glossary: mgmt:catalog/glossary
     sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:policy/complaints-about-management-team-members-received-in-governance
+    type: Rule
+    label: "Complaints about Management Team members are received in Governance"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/complaints-about-management-team-members-received-in-governance"]
+  - id: mgmt:policy/non-payment-stops-service-in-central-billing
+    type: Rule
+    label: "Non-payment stops service, and Revenue collection & billing operations stops, resumes and tells the customer"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["mgmt:catalog/policy/non-payment-stops-service-in-central-billing"]
+  - id: mgmt:specification/complainant-protection-and-support
+    type: Document
+    label: "Complainant protection and support (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/complainant-protection-and-support"]
+  - id: mgmt:specification/cross-team-improvement-sharing
+    type: Document
+    label: "Cross-team improvement sharing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/cross-team-improvement-sharing"]
+  - id: mgmt:specification/management-member-complaint-intake
+    type: Document
+    label: "Management member complaint intake (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/management-member-complaint-intake"]
+  - id: mgmt:specification/team-process-improvement
+    type: Document
+    label: "Team process improvement (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/team-process-improvement"]
+  - id: mgmt:specification/complaint-investigation
+    type: Document
+    label: "Complaint investigation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/complaint-investigation"]
+  - id: mgmt:specification/non-payment-service-stop
+    type: Document
+    label: "Non-payment service stop (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/non-payment-service-stop"]
+  - id: mgmt:specification/overdue-payment-follow-up
+    type: Document
+    label: "Failed payment follow-up (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/overdue-payment-follow-up"]
+  - id: mgmt:specification/retention-risk-review
+    type: Document
+    label: "Retention risk review (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/retention-risk-review"]
+  - id: mgmt:specification/trade-compliance-programme
+    type: Document
+    label: "Trade-compliance programme (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/trade-compliance-programme"]
+  - id: mgmt:contract/complainant-protection-and-support
+    type: Document
+    label: "Complainant protection and support: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/complainant-protection-and-support"]
+  - id: mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-classification
+    type: Document
+    label: "Trade-compliance programme and product classification for a Product Team: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/compliance-to-product-engineering-trade-compliance-programme-and-classification"]
+  - id: mgmt:contract/cross-team-improvement-sharing
+    type: Document
+    label: "Cross-team improvement sharing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/cross-team-improvement-sharing"]
+  - id: mgmt:contract/governance-to-employment-separation-complaints-about-management-team-members
+    type: Document
+    label: "Complaints about Management Team members, to Employment & separation: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/governance-to-employment-separation-complaints-about-management-team-members"]
+  - id: mgmt:contract/management-member-complaint-intake
+    type: Document
+    label: "Management member complaint intake: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/management-member-complaint-intake"]
+  - id: mgmt:contract/overdue-payment-follow-up
+    type: Document
+    label: "Failed payment follow-up: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/overdue-payment-follow-up"]
+  - id: mgmt:contract/retention-risk-review
+    type: Document
+    label: "Retention risk review: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/retention-risk-review"]
+  - id: mgmt:contract/team-process-improvement
+    type: Document
+    label: "Team process improvement: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/team-process-improvement"]
+  - id: mgmt:contract/trade-compliance-programme
+    type: Document
+    label: "Trade-compliance programme: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/trade-compliance-programme"]
+  - id: mgmt:contract/complaint-investigation
+    type: Document
+    label: "Complaint investigation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/complaint-investigation"]
+  - id: mgmt:contract/non-payment-service-stop
+    type: Document
+    label: "Non-payment service stop: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/non-payment-service-stop"]
+  - id: mgmt:contract/revenue-collection-billing-operations-to-customer-support-stopped-service-status
+    type: Document
+    label: "Status of service stopped or resumed for non-payment: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/revenue-collection-billing-operations-to-customer-support-stopped-service-status"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -35499,3 +35683,144 @@ edges:
     props:
       basis: "ontologies/management/knowledge-catalog/contracts/key-person-dependency-management.md (Related capabilities); mgmt:catalog/contract/corporate-continuity-planning Inputs; journey map, Keeping the corporate continuity plan ready"
       note: "Inputs on critical people are gathered at stage 1 and the plan is prepared or revised at stage 3; the continuity contract lists the Management Team's own key-person dependency as an input. Mere order: no context-map row carries it and whether it names members is undecided."
+  - from: mgmt:capability/management-member-complaint-intake
+    to: mgmt:policy/complaints-about-management-team-members-received-in-governance
+    type: governed_by
+  - from: mgmt:subdomain/governance
+    to: mgmt:policy/complaints-about-management-team-members-received-in-governance
+    type: governed_by
+  - from: mgmt:subdomain/employment-separation
+    to: mgmt:policy/complaints-about-management-team-members-received-in-governance
+    type: governed_by
+  - from: mgmt:capability/non-payment-service-stop
+    to: mgmt:policy/non-payment-stops-service-in-central-billing
+    type: governed_by
+  - from: mgmt:capability/overdue-payment-follow-up
+    to: mgmt:policy/non-payment-stops-service-in-central-billing
+    type: governed_by
+  - from: mgmt:subdomain/revenue-collection-billing-operations
+    to: mgmt:policy/non-payment-stops-service-in-central-billing
+    type: governed_by
+  - from: mgmt:capability/complainant-protection-and-support
+    to: mgmt:policy/people-risk-reported-in-aggregate-only
+    type: governed_by
+  - from: mgmt:capability/complainant-protection-and-support
+    to: mgmt:specification/complainant-protection-and-support
+    type: documented_by
+  - from: mgmt:capability/cross-team-improvement-sharing
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/cross-team-improvement-sharing
+    to: mgmt:specification/cross-team-improvement-sharing
+    type: documented_by
+  - from: mgmt:capability/management-member-complaint-intake
+    to: mgmt:policy/consensus-unless-on-the-executive-decision-list
+    type: governed_by
+  - from: mgmt:capability/management-member-complaint-intake
+    to: mgmt:policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
+    type: governed_by
+  - from: mgmt:capability/management-member-complaint-intake
+    to: mgmt:specification/management-member-complaint-intake
+    type: documented_by
+  - from: mgmt:capability/overdue-payment-follow-up
+    to: mgmt:policy/billing-and-collection-through-the-standard-billing-service
+    type: governed_by
+  - from: mgmt:capability/overdue-payment-follow-up
+    to: pt:policy/subscription-fees-by-card-on-file-or-prepayment
+    type: governed_by
+  - from: mgmt:capability/team-process-improvement
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: mgmt:capability/team-process-improvement
+    to: mgmt:specification/team-process-improvement
+    type: documented_by
+  - from: mgmt:capability/trade-compliance-programme
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/complaint-investigation
+    to: mgmt:policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
+    type: governed_by
+  - from: mgmt:capability/complaint-investigation
+    to: mgmt:policy/people-risk-reported-in-aggregate-only
+    type: governed_by
+  - from: mgmt:capability/complaint-investigation
+    to: mgmt:specification/complaint-investigation
+    type: documented_by
+  - from: mgmt:capability/non-payment-service-stop
+    to: mgmt:policy/billing-and-collection-through-the-standard-billing-service
+    type: governed_by
+  - from: mgmt:capability/non-payment-service-stop
+    to: pt:policy/subscription-fees-by-card-on-file-or-prepayment
+    type: governed_by
+  - from: mgmt:capability/non-payment-service-stop
+    to: pt:policy/team-carries-out-customer-off-boarding
+    type: governed_by
+  - from: mgmt:capability/non-payment-service-stop
+    to: mgmt:specification/non-payment-service-stop
+    type: documented_by
+  - from: mgmt:capability/overdue-payment-follow-up
+    to: mgmt:specification/overdue-payment-follow-up
+    type: documented_by
+  - from: mgmt:capability/retention-risk-review
+    to: mgmt:policy/people-risk-reported-in-aggregate-only
+    type: governed_by
+  - from: mgmt:capability/retention-risk-review
+    to: mgmt:policy/published-roles-and-base-pay
+    type: governed_by
+  - from: mgmt:capability/retention-risk-review
+    to: tech:policy/transfer-needs-selection-by-the-receiving-team
+    type: governed_by
+  - from: mgmt:capability/retention-risk-review
+    to: pt:policy/team-selects-its-own-members
+    type: governed_by
+  - from: mgmt:capability/retention-risk-review
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: mgmt:capability/retention-risk-review
+    to: mgmt:specification/retention-risk-review
+    type: documented_by
+  - from: mgmt:capability/trade-compliance-programme
+    to: mgmt:specification/trade-compliance-programme
+    type: documented_by
+  - from: mgmt:capability/complainant-protection-and-support
+    to: mgmt:contract/complainant-protection-and-support
+    type: documented_by
+  - from: mgmt:subdomain/compliance
+    to: mgmt:contract/compliance-to-product-engineering-trade-compliance-programme-and-classification
+    type: documented_by
+  - from: mgmt:capability/cross-team-improvement-sharing
+    to: mgmt:contract/cross-team-improvement-sharing
+    type: documented_by
+  - from: mgmt:subdomain/governance
+    to: mgmt:contract/governance-to-employment-separation-complaints-about-management-team-members
+    type: documented_by
+  - from: mgmt:subdomain/employment-separation
+    to: mgmt:contract/governance-to-employment-separation-complaints-about-management-team-members
+    type: documented_by
+  - from: mgmt:capability/management-member-complaint-intake
+    to: mgmt:contract/management-member-complaint-intake
+    type: documented_by
+  - from: mgmt:capability/overdue-payment-follow-up
+    to: mgmt:contract/overdue-payment-follow-up
+    type: documented_by
+  - from: mgmt:capability/retention-risk-review
+    to: mgmt:contract/retention-risk-review
+    type: documented_by
+  - from: mgmt:capability/team-process-improvement
+    to: mgmt:contract/team-process-improvement
+    type: documented_by
+  - from: mgmt:capability/trade-compliance-programme
+    to: mgmt:contract/trade-compliance-programme
+    type: documented_by
+  - from: mgmt:subdomain/project-management
+    to: bss:contract/team-individual-coaching-to-project-management-kaizen-and-gemba-walks
+    type: documented_by
+  - from: mgmt:capability/complaint-investigation
+    to: mgmt:contract/complaint-investigation
+    type: documented_by
+  - from: mgmt:capability/non-payment-service-stop
+    to: mgmt:contract/non-payment-service-stop
+    type: documented_by
+  - from: mgmt:subdomain/revenue-collection-billing-operations
+    to: mgmt:contract/revenue-collection-billing-operations-to-customer-support-stopped-service-status
+    type: documented_by

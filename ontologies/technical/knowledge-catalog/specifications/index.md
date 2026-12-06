@@ -6,6 +6,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
+| [Accessibility practice guidance](accessibility-practice-guidance.feature) | 5 scenarios. | draft |
 | [Adopter fault notification](adopter-fault-notification.feature) | 4 scenarios. | draft |
 | [Adoption documentation](adoption-documentation.feature) | 4 scenarios. | draft |
 | [Adoption support](adoption-support.feature) | 4 scenarios. | draft |
@@ -44,17 +45,20 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.feature) | 5 scenarios. | draft |
 | [Contract compatibility checking](contract-compatibility-checking.feature) | 5 scenarios. | draft |
 | [Cross-context validation](cross-context-validation.feature) | 4 scenarios. | draft |
+| [Cross-team improvement sharing](cross-team-improvement-sharing.feature) | 5 scenarios. | draft |
 | [Cross-team migration method](cross-team-migration-method.feature) | 4 scenarios. | draft |
 | [Customer off-boarding automation tooling](customer-off-boarding-automation-tooling.feature) | 5 scenarios. | draft |
 | [Decision input to standards](decision-input-to-standards.feature) | 4 scenarios. | draft |
 | [Dependency watch tooling](dependency-watch-tooling.feature) | 4 scenarios. | draft |
 | [Design method guidance](design-method-guidance.feature) | 4 scenarios. | draft |
+| [Design system maintenance](design-system-maintenance.feature) | 4 scenarios. | draft |
 | [Development planning](development-planning.feature) | 5 scenarios. | draft |
 | [Documentation and permissions checks](documentation-and-permissions-checks.feature) | 5 scenarios. | draft |
 | [Domain modeling and context mapping method](domain-modeling-and-context-mapping-method.feature) | 5 scenarios. | draft |
 | [Emergency referral and response](emergency-referral-and-response.feature) | 5 scenarios. | draft |
 | [Escalation to Management](escalation-to-management.feature) | 4 scenarios. | draft |
 | [Experiment-based learning](experiment-based-learning.feature) | 5 scenarios. | draft |
+| [External training and certification](external-training-and-certification.feature) | 5 scenarios. | draft |
 | [Generator fault notification](generator-fault-notification.feature) | 5 scenarios. | draft |
 | [Generator validation for other languages](generator-validation-for-other-languages.feature) | 5 scenarios. | draft |
 | [Gherkin acceptance criteria method](gherkin-acceptance-criteria-method.feature) | 4 scenarios. | draft |
@@ -76,6 +80,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Mentor capacity monitoring](mentor-capacity-monitoring.feature) | 3 scenarios. | draft |
 | [Mentor matching](mentor-matching.feature) | 5 scenarios. | draft |
 | [Migration method development](migration-method-development.feature) | 4 scenarios. | draft |
+| [Model adoption record](model-adoption-record.feature) | 5 scenarios. | draft |
 | [Model integration](model-integration.feature) | 5 scenarios. | draft |
 | [Model provider watch](model-provider-watch.feature) | 4 scenarios. | draft |
 | [Model reuse compatibility assessment](model-reuse-compatibility-assessment.feature) | 4 scenarios. | draft |
@@ -139,6 +144,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Team risk reporting](team-risk-reporting.feature) | 5 scenarios. | draft |
 | [Team work planning](team-work-planning.feature) | 5 scenarios. | draft |
 | [Technical risk reporting](technical-risk-reporting.feature) | 4 scenarios. | draft |
+| [Technical service offering](technical-service-offering.feature) | 5 scenarios. | draft |
 | [Technical skills framework](technical-skills-framework.feature) | 5 scenarios. | draft |
 | [Technology scouting](technology-scouting.feature) | 4 scenarios. | draft |
 | [Technology transfer experiments](technology-transfer-experiments.feature) | 5 scenarios. | draft |

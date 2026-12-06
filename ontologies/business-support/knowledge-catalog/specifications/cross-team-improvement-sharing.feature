@@ -1,0 +1,42 @@
+# id: bss:catalog/specification/cross-team-improvement-sharing
+# status: draft
+# steward: TBD
+# capability: bss:capability/cross-team-improvement-sharing
+# sources: ontologies/business-support/domain-models/domain-map.md (Project management; Decisions from review,
+#          "Who measures and improves the company's own processes", "Who organizes the kaizen and gemba walks"),
+#          ontologies/business-support/knowledge-graph/graph.yaml (description, mode and edges of the capability;
+#          bss:journey/team-process-improvement stage 4; bss:journey/kaizen-gemba-walk), bss:catalog/contract/team-process-improvement
+# rules: pt:catalog/invariant/consensus-not-voting
+# Not covered, because undecided: whether the team must agree by consensus which changes it shows; whether a change
+# touching confidential coaching work or a member's work may be shown; how often walks are held and in what form;
+# whether an AI agent may prepare or record for the team.
+Feature: Cross-team improvement sharing
+
+  Scenario: A carried-out process change is shown at a kaizen and gemba walk
+    Given the Business Support Team has carried out a process change it adopted by consensus
+    And a kaizen and gemba walk is organized in team and individual coaching
+    When the Business Support work coordinator offers the process change for the walk
+    Then the process change is shown to the other teams at the walk
+
+  Scenario: A process change not yet adopted or carried out is not shown
+    Given a process change has been proposed to the team but not adopted, or adopted but not carried out
+    When it is offered to show at a kaizen and gemba walk
+    Then it is not shown as one of the team's improvements
+
+  Scenario: An improvement brought back is a starting point, not a change
+    Given another team showed a process improvement at a kaizen and gemba walk
+    When the Business Support work coordinator records it as brought back
+    Then it is passed to team process improvement as a starting point for a proposal
+    And the team's way of working stays as it is until the team adopts a change by consensus
+
+  Scenario: No other team or central function decides what the team adopts
+    Given an improvement was shown at a kaizen and gemba walk
+    When another team, the improvement walk host or anyone outside the team directs the Business Support Team to adopt it
+    Then the direction adopts nothing
+    And whether to adopt it stays the Business Support Team's own consensus decision
+
+  Scenario: No AI agent takes part in a walk for the team
+    Given a kaizen and gemba walk is held
+    When an AI agent is asked to show an improvement or choose what to bring back for the Business Support Team
+    Then nothing is shown or brought back on the agent's output
+    And members of the team take part in person

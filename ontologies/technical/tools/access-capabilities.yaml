@@ -4,6 +4,19 @@
 id: tech:tools/access-capabilities
 status: draft
 access_capabilities:
+- id: tech:access/accessibility-practice-guidance
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/accessibility-practice-guidance/propose-accessibility-practice
+  - tech:permission/accessibility-practice-guidance/approve-accessibility-practice
+  - tech:permission/accessibility-practice-guidance/decline-accessibility-practice
+  - tech:permission/accessibility-practice-guidance/hand-over-accessibility-requirement
+  - tech:permission/accessibility-practice-guidance/list-accessibility-practice
+  basis: owned_by
+  roles:
+  - tech:role/design-system-steward
 - id: tech:access/adopter-fault-warning-approval
   label: Approving warnings about faulty packaged innovations
   description: Decide whether a drafted warning about a faulty packaged innovation goes to the teams that adopted it, and check the warnings already sent.
@@ -1015,6 +1028,17 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/work-coordinator
+- id: tech:access/cross-team-improvement-sharing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/cross-team-improvement-sharing/list-improvements-to-show
+  - tech:permission/cross-team-improvement-sharing/hand-over-improvements-for-walk
+  - tech:permission/cross-team-improvement-sharing/record-lesson-from-walk
+  basis: owned_by
+  roles:
+  - tech:role/work-coordinator
 - id: tech:access/cross-team-migration-method-management-reading
   label: Read the method for a declared change
   description: Shared services management reads the method supplied for a change it has declared and tracks.
@@ -1153,6 +1177,18 @@ access_capabilities:
   roles:
   - pt:role/product-designer
   - pt:role/product-engineer
+- id: tech:access/design-system-maintenance
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/design-system-maintenance/propose-design-system-change
+  - tech:permission/design-system-maintenance/approve-design-system-release
+  - tech:permission/design-system-maintenance/decline-design-system-change
+  - tech:permission/design-system-maintenance/read-design-system
+  basis: owned_by
+  roles:
+  - tech:role/design-system-steward
 - id: tech:access/documentation-check-drafting
   label: Drafting documentation and permissions check rules
   description: Drafting rule changes for the documentation and permissions checks from what the OpenAPI document and the permissions file hold, for the Pipeline tooling engineer to approve.
@@ -1318,6 +1354,18 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/domain-modeler
+- id: tech:access/external-training-and-certification
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/external-training-and-certification/propose-training-arrangement
+  - tech:permission/external-training-and-certification/approve-training-arrangement
+  - tech:permission/external-training-and-certification/record-training-completion
+  - tech:permission/external-training-and-certification/read-training-arrangement
+  basis: owned_by
+  roles:
+  - tech:role/mentor
 - id: tech:access/facilitate-the-teams-side-of-allocation-and-tmlus
   label: Facilitate the team's side of allocations and TMLU negotiations
   description: See the allocation, its load and gaps, and whether a member's TMLU negotiation is open or concluded, to facilitate the team's consensus on an allocation and the team's side of a negotiation. No change to either.
@@ -1914,6 +1962,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/portability-method-steward
+- id: tech:access/model-adoption-record
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/model-adoption-record/record-adoption
+  - tech:permission/model-adoption-record/list-recorded-adopters
+  - tech:permission/model-adoption-record/read-adoption
+  basis: owned_by
+  roles:
+  - tech:role/semantic-registry-curator
 - id: tech:access/model-change-notice-reading
   label: Reading what was announced about a model the product depends on
   description: Seeing the model change notices given about a model, to act on them in the team's own product.
@@ -3642,6 +3701,18 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - mgmt:role/enterprise-risk-officer
+- id: tech:access/technical-service-offering
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/technical-service-offering/propose-offering-description
+  - tech:permission/technical-service-offering/approve-offering-description
+  - tech:permission/technical-service-offering/decline-offering-description
+  - tech:permission/technical-service-offering/read-offering-description
+  basis: owned_by
+  roles:
+  - tech:role/innovation-disseminator
 - id: tech:access/technical-skills-framework-contribution
   label: Contributing to the technical skills framework
   description: Read the framework and draft changes to its skills and levels from mentoring practice or from the advancement and transfer criteria, for the accountable role to approve.

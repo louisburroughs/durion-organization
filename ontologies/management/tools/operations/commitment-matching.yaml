@@ -17,8 +17,8 @@ contract: "mgmt:catalog/contract/commitment-matching"
 mode: "ai-led-human-approved"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: build
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team register Durion builds."
 
 operations:
   - id: "mgmt:operation/commitment-matching/propose-commitment-match"

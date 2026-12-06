@@ -19,6 +19,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Budget planning advice](budget-planning-advice.md) | Helps a team draft and review its budget against its actual product results. | draft |
 | [Budget-to-actuals tracking](budget-to-actuals-tracking.md) | Comparing the Business Support Team's spending with its operating budget and adjusting plans when they diverge. | draft |
 | [Business data ownership assignment](business-data-ownership-assignment.md) | Names an accountable owner and a steward for each business data asset across Durion (graph description, candidate). | draft |
+| [Complaint route signposting](complaint-route-signposting.md) | Tells a colleague or team who raises a conduct or wage concern in coaching where such complaints are received (Human Resources, or Governance when the concern is about a Management Team member), leaving the decision to report with the... | draft |
 | [Compliant-path design](compliant-path-design.md) | Designs compliant alternatives with a team when its preferred path is blocked. | draft |
 | [Consensus decision-making](consensus-decision-making.md) | Making the Business Support Team's own collective decisions by consensus of its members. | draft |
 | [Consensus facilitation](consensus-facilitation.md) | Facilitates a team's discussion so it can reach its own consensus decision. | draft |
@@ -30,6 +31,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Cost allocation](cost-allocation.md) | Applies one consistent method for assigning shared and direct costs to products so that product results compare like with like. | draft |
 | [Cost driver analysis](cost-driver-analysis.md) | Identifies and measures what drives a product's costs, so the team can see which activities and resources move its results. | draft |
 | [Credit and refund advice](credit-and-refund-advice.md) | Advises a team on the financial effect of the service credits and refunds it is considering or has promised within the team pricing limit, leaving the decision to the team. | draft |
+| [Cross-team improvement sharing](cross-team-improvement-sharing.md) | Taking part in kaizen and gemba walks with the other teams, showing the Business Support Team's own process improvements and bringing back those of other teams (graph description). | draft |
 | [Data catalog maintenance](data-catalog-maintenance.md) | Keeps the company-wide catalog of business data assets, their meaning and where they live, without taking over product ontologies (graph description, candidate). | draft |
 | [Data classification](data-classification.md) | Assigns each data asset a classification that decides which privacy, retention and security controls apply to it (graph description, candidate). | draft |
 | [Data loss recovery support](data-loss-recovery-support.md) | Helps a Product Team establish what customer data was lost or corrupted inside its product without a security breach, who owns it and what state it should be restored to, and helps prepare the account of actions taken that goes to the... | draft |
@@ -52,6 +54,8 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Individual management coaching](individual-management-coaching.md) | Coaches a colleague on self-management so they build their own sustainable solutions. | draft |
 | [IP assignment preparation](ip-assignment-preparation.md) | Prepares IP assignments for Management Team approval, including those the sale or spin-off of a product needs. | draft |
 | [IP recording](ip-recording.md) | Records Durion's intellectual property assets and where they came from (graph description). | draft |
+| [IP registration preparation](ip-registration-preparation.md) | Prepares patent, trademark and similar registrations for Management Team approval and handles the filings with the offices. | draft |
+| [Kaizen and gemba walk organization](kaizen-and-gemba-walk-organization.md) | Organizing and hosting the kaizen and gemba walks through which teams show each other their process improvements, leaving each team to decide what it improves and adopts (graph description). | draft |
 | [Legal awareness training](legal-awareness-training.md) | Teaches teams the legal constraints that recur in their work, so they recognise them before asking for advice (graph description, candidate). | draft |
 | [Legal constraint explanation](legal-constraint-explanation.md) | Explains to a team which legal constraints apply to what it wants to do, and why. | draft |
 | [Legal hold handling](legal-hold-handling.md) | Receives legal hold requests, sets what each hold covers across everything Durion holds, tells whoever holds the records to suspend their disposal, and lifts the hold when the matter ends. | draft |

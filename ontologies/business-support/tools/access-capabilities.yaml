@@ -302,6 +302,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/self-management-coach
+- id: bss:access/complaint-route-signposting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/complaint-route-signposting/read-complaint-routes
+  - bss:permission/complaint-route-signposting/check-complaint-route
+  basis: owned_by
+  roles:
+  - bss:role/self-management-coach
 - id: bss:access/compliant-alternatives-reading
   label: Reading the compliant alternatives given to my team
   description: A team member who asked sees the compliant alternatives designed with the team.
@@ -573,6 +583,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/service-credit-financial-advisor
+- id: bss:access/cross-team-improvement-sharing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/cross-team-improvement-sharing/list-improvements-to-show
+  - bss:permission/cross-team-improvement-sharing/propose-improvement-for-walk
+  - bss:permission/cross-team-improvement-sharing/record-improvement-brought-back
+  - bss:permission/cross-team-improvement-sharing/list-improvements-brought-back
+  basis: owned_by
+  roles:
+  - bss:role/bss-work-coordinator
 - id: bss:access/data-catalog-personal-data-marking
   label: Mark catalog entries that hold personal data
   description: Mark which catalog entries describe data holding personal data, for the data inventory Privacy & data protection starts from.
@@ -1041,6 +1063,32 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/ip-recorder
+- id: bss:access/ip-registration-preparation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/ip-registration-preparation/hand-over-ip-registration-instruction
+  - bss:permission/ip-registration-preparation/record-prepared-ip-registration-application
+  - bss:permission/ip-registration-preparation/approve-prepared-ip-registration-application
+  - bss:permission/ip-registration-preparation/hand-over-ip-registration-filing
+  - bss:permission/ip-registration-preparation/record-ip-registration-outcome
+  - bss:permission/ip-registration-preparation/read-prepared-ip-registration-application
+  basis: owned_by
+  roles:
+  - bss:role/ip-recorder
+- id: bss:access/kaizen-and-gemba-walk-organization
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/kaizen-and-gemba-walk-organization/propose-walk-plan
+  - bss:permission/kaizen-and-gemba-walk-organization/issue-walk-invitation
+  - bss:permission/kaizen-and-gemba-walk-organization/record-walk-held
+  - bss:permission/kaizen-and-gemba-walk-organization/list-walks
+  basis: owned_by
+  roles:
+  - bss:role/improvement-walk-host
 - id: bss:access/legal-awareness-training-approval
   label: Approve legal awareness training
   description: Decide which legal awareness training and notices of a change in the law teams are given, and record their delivery.
