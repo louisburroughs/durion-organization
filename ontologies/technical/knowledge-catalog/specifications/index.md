@@ -18,14 +18,17 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Escalation to Management](escalation-to-management.feature) | 4 scenarios. | draft |
 | [Graduate intake](graduate-intake.feature) | 4 scenarios. | draft |
 | [Hiring within corporate procedures](hiring-within-corporate-procedures.feature) | 5 scenarios. | draft |
+| [Licence clearance record keeping](licence-clearance-record-keeping.feature) | 5 scenarios. | draft |
 | [Member transfer handover](member-transfer-handover.feature) | 4 scenarios. | draft |
 | [Membership change handling](membership-change-handling.feature) | 4 scenarios. | draft |
 | [Mentor capacity monitoring](mentor-capacity-monitoring.feature) | 3 scenarios. | draft |
 | [Mentor matching](mentor-matching.feature) | 5 scenarios. | draft |
 | [Model provider watch](model-provider-watch.feature) | 4 scenarios. | draft |
 | [New-hire onboarding](new-hire-onboarding.feature) | 5 scenarios. | draft |
+| [Observability pattern adoption](observability-pattern-adoption.feature) | 4 scenarios. | draft |
 | [Product Team innovation intake](product-team-innovation-intake.feature) | 5 scenarios. | draft |
 | [Profit-share allocation](profit-share-allocation.feature) | 5 scenarios. | draft |
+| [Progress tracking](progress-tracking.feature) | 5 scenarios. | draft |
 | [Readiness review](readiness-review.feature) | 4 scenarios. | draft |
 | [Recommendation and adoption register](recommendation-and-adoption-register.feature) | 5 scenarios. | draft |
 | [Research partnership coordination](research-partnership-coordination.feature) | 5 scenarios. | draft |

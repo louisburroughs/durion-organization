@@ -109,3 +109,4 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 7. Whether an outside investigator is used, and when (for example where the suspicion concerns a C-level executive, whose complaints the board has investigated externally).
 8. What the AI may analyse and which records it may read; the mode's reason says only that AI analyses the transactions.
 9. Who, besides the Financial controller, may read the findings.
+10. Whether payroll is covered. Payroll sits in Human Resources and is not among the areas the journeys name; the financial fraud controls entry leaves the same point open.

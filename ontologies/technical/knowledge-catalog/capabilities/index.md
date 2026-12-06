@@ -19,6 +19,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Escalation to Management](escalation-to-management.md) | Taking issues the Technical Team cannot resolve by consensus to the Management Team for resolution. | draft |
 | [Graduate intake](graduate-intake.md) | Receives graduate hires coming from universities and the research community into onboarding. | draft |
 | [Hiring within corporate procedures](hiring-within-corporate-procedures.md) | Hiring selected members in line with corporate personnel and budget procedures. | draft |
+| [Licence clearance record keeping](licence-clearance-record-keeping.md) | Keeps the record of the licence assessment behind each component the Technical Team recommends, so the basis for the recommendation can be shown later. | draft |
 | [Member selection](member-selection.md) | Choosing who joins the Technical Team as one of its own members. | draft |
 | [Member transfer handover](member-transfer-handover.md) | Supports a selected member's move out of the Technical Team by handing over, with the member, what the receiving team needs to know about the member's skills and remaining development needs. | draft |
 | [Membership change handling](membership-change-handling.md) | Receiving a member's resignation and passing it to Employment & separation, and adjusting the Technical Team's membership when a member leaves or is selected by another team. | draft |
@@ -26,9 +27,11 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Mentor matching](mentor-matching.md) | Pairs each developing member with an experienced mentor suited to their development plan. | draft |
 | [Model provider watch](model-provider-watch.md) | Watches AI model providers for model changes and end of support, and tells the teams when a model they depend on changes or is ending. | draft |
 | [New-hire onboarding](new-hire-onboarding.md) | Welcomes new hires and developing employees placed in the Technical Team and gets them working in its lab environment. | draft |
+| [Observability pattern adoption](observability-pattern-adoption.md) | Turns the observability patterns in the reference architectures into practices and tooling Product Teams can use (graph description, unchanged in meaning). | draft |
 | [Operating budget planning](operating-budget-planning.md) | Preparing and agreeing the Technical Team's operating budget. | draft |
 | [Product Team innovation intake](product-team-innovation-intake.md) | Receiving innovations that Product Teams discover locally and investigating them through experiments. | draft |
 | [Profit-share allocation](profit-share-allocation.md) | Allocating the Technical Team's agreed percentage of total company profits among its members. | draft |
+| [Progress tracking](progress-tracking.md) | Tracking the progress of the team's work and making it visible to its members. | draft |
 | [Readiness review](readiness-review.md) | Judges a member's readiness to advance or transfer against the published criteria, using the growth shown through mentoring. | draft |
 | [Recommendation and adoption register](recommendation-and-adoption-register.md) | Keeps the Technical Team's one register of what it has recommended, covering components, frameworks and packaged innovations, and of which teams adopted each one. | draft |
 | [Research partnership coordination](research-partnership-coordination.md) | Working with universities and the research community on shared research questions and experiments. | draft |

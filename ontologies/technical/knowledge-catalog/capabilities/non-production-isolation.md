@@ -1,0 +1,92 @@
+---
+id: tech:catalog/capability/non-production-isolation
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [tech:capability/non-production-isolation]
+sources:
+  - ontologies/technical/domain-models/domain-map.md (Experimentation & Innovation, Tools-development sandboxes; purpose "Practices and tooling, not execution"; scope decision "Production operations"; Decisions from review, "Lab environments")
+  - ontologies/technical/domain-models/context-map.md (design principle 1; Tools-development sandboxes to Technology research & experiments, "sandboxes for experiments")
+  - ontologies/technical/domain-models/journey-map.md (Building customer off-boarding automation, stage 3; Providing a tools-development sandbox, stage 4; Restoring a breached sandbox isolation)
+  - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, role and journeys; none agreed)
+  - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - tech:catalog/contract/sandbox-provisioning
+  - tech:catalog/contract/customer-off-boarding-automation-tooling
+---
+
+# Non-production isolation
+
+Keeps the Technical Team's tools-development sandboxes separate from any production system and from the Product Teams' own product-development sandboxes.
+
+## Where it sits
+
+Tools-development sandboxes subdomain, Experimentation & Innovation domain, Technical Team. (A subdomain says where the responsibility lives; it does not act.) Product Teams keep their own sandboxes for product development (Technical domain map, Decisions from review, "Lab environments"); keeping those separate from their own production is not done here.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Sandbox steward (`tech:role/sandbox-steward`).
+- Contributing: none is recorded in the graph for this capability.
+- Named with it in journey stages: the Off-boarding automation engineer (`tech:role/off-boarding-automation-engineer`) in `tech:journey/off-boarding-automation-release`, stage 3, whose tools are tested in the isolated sandbox; the Security risk architect (`bss:role/security-risk-architect`, Business Support Team) in `tech:journey/sandbox-lifecycle`, stage 4, "Isolation and security set-up".
+
+## How it is done
+
+Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: "Separation from production and from Product Team sandboxes is best enforced by access and network rules a role owns." *Proposed:* this entry calls those rules "the isolation rules". What they hold is not recorded (Open questions, 2).
+
+## Starts when
+
+- A sandbox has been provisioned and is to be kept separate before it is used (`tech:journey/sandbox-lifecycle`, stage 4, after Sandbox provisioning at stage 3; Sandbox provisioning contract, output "The provisioned sandbox, for isolation and upkeep").
+- In `tech:journey/off-boarding-automation-release`, stage 3, "Building and sandbox testing of the tools": the off-boarding tools are to be tested in a tools-development sandbox, which must not reach a production system (`tech:catalog/contract/customer-off-boarding-automation-tooling`, guarantee 5).
+- A sandbox is found to reach a production system, a Product Team's sandbox, or data it may not hold (trigger of `tech:journey/sandbox-isolation-breach`, stage 1, "Detection of the breach").
+
+## Ends when
+
+The sandbox is kept separate from every production system and from the Product Teams' sandboxes, for as long as it exists (graph description). *Proposed:* this entry calls that fact "the isolated sandbox". When a breach is found, this capability ends its part once the breach is recorded and the Sandbox steward knows of it; restoring isolation is stage 2 of `tech:journey/sandbox-isolation-breach` (with Sandbox upkeep), and reporting it is stage 3 (Business Support's Security risk assessment).
+
+## Exceptions
+
+Settled by the domain map:
+
+- No sandbox is connected to a production system: the Technical Team runs nothing in production and runs only its own tools-development sandboxes (scope decision "Production operations"; policy point 1).
+- No tools-development sandbox is joined with a Product Team's product-development sandbox: both teams keep their own (Decisions from review, "Lab environments"; policy point 2).
+
+Not settled by any recorded decision; each is an open question:
+
+- Which data may enter a sandbox, including whether customer data from a product may be used to test the off-boarding tools (Open questions, 1).
+- What the isolation rules hold, and who keeps them (Open questions, 2).
+- Whether work in a sandbox stops while a breach is open (Open questions, 3).
+- How a breach is reported to Business Support, and whether a privacy-incident duty arises (Open questions, 4).
+
+## Rules it depends on
+
+- [Tools-development sandboxes are non-production and are for the Technical Team's tools development](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft). Its "Not settled by this rule" names this capability as where the separation sits.
+- Business Support's security and privacy policies bind the Technical Team (Technical context map, design principle 2; `CLAUDE.md`, context-map design rules). The policies that would say which data may enter a sandbox, and how a breach is reported, are not stated, so there is no entry to link (Open questions, 1 and 4).
+
+## Used by
+
+- `tech:journey/off-boarding-automation-release`, "Building customer off-boarding automation", stage 3, "Building and sandbox testing of the tools". The specification and contract are written for this journey.
+- Also, in the graph, not taken through phase 5 here: `tech:journey/sandbox-lifecycle` (stage 4), `tech:journey/sandbox-isolation-breach` (stages 1 and 2), `tech:journey/domain-agent-tooling-release` (stage 3), `tech:journey/pipeline-tooling-development` (stage 2), `tech:journey/innovation-intake-and-experiment` (stage 4), `tech:journey/technology-scouting-to-experiment` (stage 4), `tech:journey/innovation-generalization-and-validation` (stage 2) and `tech:journey/research-partnership` (stage 4). The breach scenario of the specification is drawn from `tech:journey/sandbox-isolation-breach` because it applies to every sandbox, including the one the off-boarding tools are tested in.
+
+## Specification
+
+[`../specifications/non-production-isolation.feature`](../specifications/non-production-isolation.feature)
+
+## Contract
+
+[`../contracts/non-production-isolation.md`](../contracts/non-production-isolation.md) (draft)
+
+## Personal data
+
+None is meant to be held. Whether any personal or customer data may ever enter a sandbox is not decided (Open questions, 1); until it is, nothing here promises anything about a sandbox's data beyond its being non-production.
+
+## Open questions
+
+1. **Data in a sandbox.** Which data may enter a sandbox, and whether customer data may be used to test the off-boarding tools, "belong[s] to Business Support's security and privacy policies and [is] not yet stated" (`tech:journey/sandbox-lifecycle`, stage 4, gap; policy, "Not settled by this rule"). Needs agreement from `bss-data-management-security`. Until then a sandbox "holding data it must not hold" cannot be tested for.
+2. **The isolation rules.** The graph says separation is enforced "by access and network rules a role owns". No source says what the rules hold, where they are kept, or whether keeping them is part of this capability or of Sandbox provisioning's sandbox definition.
+3. **Work during a breach.** Whether a sandbox found reaching production is taken out of use until isolation is restored is not recorded; the breach journey's outcome says only that isolation is restored, reported and its cause fixed.
+4. **Reporting a breach.** "The reporting path and any privacy-incident duty depend on Business Support's policies and on which US states (and possibly Canadian provinces) the data concerns; both are open" (`tech:journey/sandbox-isolation-breach`, stage 3, gap). No context-map row carries a breach from Tools-development sandboxes to Business Support (see the run notes, `handovers_without_row`). No law is stated here: the RAG holds no source on breach notification (`evidence_needed`).
+5. **How a breach is found.** Whether isolation is checked on a schedule, on each change to a sandbox, or only when someone notices is not recorded.
+6. **Hand-over to the domains that test in the sandboxes.** The isolated sandbox is used by Automation & agent tooling (AI & Agent Engineering) in this journey; the only context-map row for this subdomain runs to Technology research & experiments, inside the same domain.
+7. **A sandbox of a willing Product Team.** Whether a validation may use a Product Team's own product-development sandbox (policy, "Not settled by this rule") would change what is kept separate from what.
+8. **Role question, parked:** who holds the Sandbox steward role belongs in the Management domain map's open questions.

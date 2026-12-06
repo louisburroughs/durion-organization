@@ -140,6 +140,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Shareholder vote administration](shareholder-vote-administration.md) | Organizes shareholder and investor votes and records their outcomes. | draft |
 | [Signing authority register](signing-authority-register.md) | Maintains the list of who may sign for or bind the company, including the bank mandate, and keeps it current as people and roles change. | draft |
 | [Sourcing strategy and spend overview](sourcing-strategy-and-spend-overview.md) | Sets how the corporation approaches its buying categories and keeps a company-wide view of what is spent with which vendors. | draft |
+| [Strategic partnership planning](strategic-partnership-planning.md) | Identifies and plans alliances with strategic partners in support of the corporate goals, up to the point a partnership is agreed. | draft |
 | [Strategic theme setting](strategic-theme-setting.md) | Sets the corporate themes and goals that the product portfolio and capital follow. | draft |
 | [Claim pursuit](supplier-claim-pursuit.md) | Pursues the corporation's claims against suppliers and any other party that has failed to meet what it owes the corporation. | draft |
 | [Supplier invoice processing](supplier-invoice-processing.md) | Receives supplier invoices and matches them to the purchases they belong to before payment. | draft |

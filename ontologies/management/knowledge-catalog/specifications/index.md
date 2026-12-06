@@ -136,7 +136,9 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Shareholder vote administration](shareholder-vote-administration.feature) | 5 scenarios. | draft |
 | [Signing authority register](signing-authority-register.feature) | 4 scenarios. | draft |
 | [Sourcing strategy and spend overview](sourcing-strategy-and-spend-overview.feature) | 4 scenarios. | draft |
+| [Strategic partnership planning](strategic-partnership-planning.feature) | 5 scenarios. | draft |
 | [Strategic theme setting](strategic-theme-setting.feature) | 4 scenarios. | draft |
+| [Claim pursuit](supplier-claim-pursuit.feature) | 5 scenarios. | draft |
 | [Supplier invoice processing](supplier-invoice-processing.feature) | 4 scenarios. | draft |
 | [Supplier payment](supplier-payment.feature) | 5 scenarios. | draft |
 | [Supplier risk and exit planning](supplier-risk-and-exit-planning.feature) | 5 scenarios. | draft |

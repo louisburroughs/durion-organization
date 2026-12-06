@@ -1,0 +1,110 @@
+---
+id: mgmt:catalog/contract/financial-fraud-investigation
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/financial-fraud-investigation
+graph_nodes: [mgmt:capability/financial-fraud-investigation]
+sources:
+  - mgmt:catalog/capability/financial-fraud-investigation
+  - mgmt:catalog/specification/financial-fraud-investigation
+  - mgmt:catalog/contract/financial-fraud-controls
+  - mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy
+  - mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/knowledge-graph/graph.yaml
+---
+
+# Financial fraud investigation: capability contract
+
+Promises the corporation that suspected financial fraud is investigated with a person leading, that the facts and the loss are established by the investigation and not taken from an alert, and that the findings are reported without the investigation deciding an employee's conduct, pursuing a claim, changing the controls or booking the loss. Written for `mgmt:journey/supplier-or-third-party-claim`, stage 1 ("Report of the failure"). Where the findings go once they leave Accounting & financial reporting has no context-map row, so the contract promises findings ready to report, not their delivery to another domain.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| A fraud alert | That a control found an anomaly, in which transaction and area (`mgmt:catalog/contract/financial-fraud-controls`, Outputs) | Financial fraud controls (same subdomain) | yes, flagged: it may point at a person | when the suspicion comes from a control |
+| A report of suspected fraud | That someone suspects financial fraud, in which area. Open: what a report must hold and how it arrives (entry, Starts when) | Open: anyone, per the journey trigger ("someone reports") | yes, flagged: it may name a person | when the suspicion is reported rather than detected |
+| Records relevant to the case | Payment, expense and card records | Payables (same domain); Payables specialist | yes, flagged: they may belong to an employee, a card holder or a person at a supplier | as the case calls for |
+| Records relevant to the case | Billing, refund and credit records | Revenue collection & billing operations (same domain); Billing operations specialist | yes, flagged: they may identify a customer | as the case calls for |
+| The wish to see findings | Which investigation; an input fact, not a request that is approved | Financial controller | no | when findings are read |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The investigation record | That a suspicion was taken up, from which alert or report, in which area, and where the investigation stands | Accounting & financial reporting; Financial controller | yes, flagged |
+| The findings | The facts established and the loss, with which of the destinations the graph names the case concerns: Compliance, Employment & separation, Disputes & claims, Enterprise risk | Financial controller. Open: delivery to the other domains has no context-map row (entry, open question 3) | yes, flagged: findings may concern a person |
+| A report of a failure by a supplier or another party | That the findings show a supplier or another party failed to meet what it owes the corporation, and the loss | Open: Disputes & claims, per `mgmt:journey/supplier-or-third-party-claim` stage 1 and the graph edge; no context-map row | yes, flagged where the other party is a person |
+
+## Preconditions
+
+1. A fraud alert has been raised or suspected financial fraud has been reported (trigger of `mgmt:journey/suspected-financial-fraud`; "Suspected fraud is investigated with a person leading and AI analysing the transactions", Given).
+2. The suspicion concerns an area the capability covers: payments, expenses, cards, billing, refunds, credits or the books (journey description; graph edges of the contributing roles; "The records of the area concerned are drawn on", Given).
+3. For a report of a failure by a supplier or another party: the findings have been established (guarantee 2; "Findings that a supplier or another party owes the corporation are reported as a failure", Given).
+4. For reading findings: an investigation exists for what is asked about.
+
+## Guarantees
+
+1. The Financial controller leads the investigation, and AI analyses the transactions concerned; the AI does not establish the facts on its own ("Suspected fraud is investigated with a person leading and AI analysing the transactions"; candidate mode).
+2. The facts and the loss are established by the investigation; an alert is treated as what was detected, not as a finding (same scenario; glossary "Fraud alert"; `mgmt:catalog/contract/financial-fraud-controls`, guarantees 5 and 6).
+3. The records relevant to the case are drawn on where they are kept; the investigation does not move them out of their subdomains ("The records of the area concerned are drawn on").
+4. Where the findings show that a supplier or another party failed to meet what it owes the corporation, that failure and the loss are reported for a claim, and the investigation does not take in or pursue the claim ("Findings that a supplier or another party owes the corporation are reported as a failure"; policy `disputes-and-claims-handled-in-disputes-claims`, points 1 and 3).
+5. No outcome about an employee's conduct is decided in the investigation ("An employee's conduct is left to Employment & separation"; graph edge to Employment & separation).
+6. The investigation leaves the fraud-prevention strategy and the fraud controls unchanged, and books nothing ("The investigation neither changes the controls nor books the loss"; policy `fraud-controls-operated-in-finance-under-compliance-strategy`, point 2; `mgmt:journey/suspected-financial-fraud`, stage 6).
+7. No hand-over to another domain is made over an assumed link: where no agreed link carries the findings, they stay with the Financial controller and the open question is raised (entry, open question 3; no scenario).
+
+## Error behaviour
+
+All codes are *new*, proposed in this run's notes, except `mgmt.undecided.vendor-issue-to-claim-handover`, which exists. No scenario covers the `undecided` ones; they stop and raise the open question.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| An investigation is to be opened with no fraud alert and no report of suspected fraud | `mgmt.not-ready.fraud-suspicion-not-recorded` | No investigation is opened | Brings the alert or the report |
+| The suspicion concerns an area the capability does not cover (payroll, for example) | `mgmt.undecided.fraud-investigation-outside-named-areas` | Nothing is assumed about the area | Stops and raises the open question (entry, open question 10) |
+| The suspicion concerns the Financial controller or someone who works on the investigation | `mgmt.undecided.fraud-investigation-about-investigator` | The investigation is not led by the person it concerns by assumption | Stops and raises the open question (entry, open question 1) |
+| The investigation involves an employee, and how it joins HR's investigation is not stated | `mgmt.undecided.fraud-investigation-employee-joining-hr` | No facts about the employee are passed to HR over an assumed route | Stops and raises the open question (entry, open question 2) |
+| Records are to be preserved and Accounting & financial reporting may not request a legal hold | `mgmt.undecided.fraud-records-preservation-route` | No hold is requested over an assumed route | Stops and raises the open question (entry, open question 4) |
+| Findings are to reach Compliance, Employment & separation, Disputes & claims or Enterprise risk and no agreed link carries them | `mgmt.undecided.fraud-findings-handover-not-agreed` | The findings stay with the Financial controller (guarantee 7) | Stops and raises the open question (entry, open question 3) |
+| A finding shows a supplier or another party owes the corporation and it is not defined when it becomes a claim | `mgmt.undecided.vendor-issue-to-claim-handover` | It is not handed to Disputes & claims on an assumption | Stops and raises the open question (entry, open question 5) |
+| It is asked whether the facts are reported to law enforcement or another authority | `mgmt.undecided.fraud-report-to-authorities` | Nothing is reported by this capability | Stops and raises the open question (entry, open question 6) |
+| An outcome about an employee's conduct is asked of the investigation | `mgmt.not-permitted.conduct-outcome-by-fraud-investigation` | No outcome is decided (guarantee 5) | Takes the findings to Employment & separation once a route is agreed |
+| The investigation is asked to pursue recovery from a supplier or another party | `mgmt.not-permitted.claim-pursuit-by-fraud-investigation` | No claim is pursued (guarantee 4) | Reports the failure for a claim |
+| A report of a failure is asked for before the findings are established | `mgmt.not-ready.fraud-findings-not-established` | No failure is reported | Completes the investigation first |
+| Findings are asked for and no investigation exists | `mgmt.not-found.fraud-investigation-not-found` | Nothing is returned | Checks which investigation is meant |
+
+## Rules enforced
+
+- `mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy`: point 1 (investigating sits here) behind every guarantee; point 2 behind guarantee 6.
+- `mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims`: points 1 and 3, guarantee 4.
+- The capability's candidate mode (graph: "a person leads; AI analyses the transactions"): guarantee 1. A candidate, not a rule.
+
+## Related capabilities
+
+Edges to other capabilities of the journey *Pursuing a claim against a supplier or other party* (`mgmt:journey/supplier-or-third-party-claim`).
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Financial fraud investigation | precedes | Lawsuit and claim intake (`mgmt:capability/lawsuit-and-claim-intake`) | Order only: stage 1 before stage 2, and the journey lists the investigation among the sources of the reported failure. No context-map row carries the report and when it becomes a claim is undecided, so no `requires` or `triggers` is claimed |
+
+## Links
+
+- Capability entry: [`../capabilities/financial-fraud-investigation.md`](../capabilities/financial-fraud-investigation.md)
+- Specification: [`../specifications/financial-fraud-investigation.feature`](../specifications/financial-fraud-investigation.feature)
+- Rules: [`../policies/fraud-controls-operated-in-finance-under-compliance-strategy.md`](../policies/fraud-controls-operated-in-finance-under-compliance-strategy.md), [`../policies/disputes-and-claims-handled-in-disputes-claims.md`](../policies/disputes-and-claims-handled-in-disputes-claims.md)
+- Decisions: Management domain map, Decisions from review, "Who owns employee expenses, company cards and financial fraud?"
+- Cross-domain contracts it relies on: none. No context-map row carries fraud findings from Accounting & financial reporting to Compliance, Employment & separation, Disputes & claims or Enterprise risk, so none could be written.
+
+## Open questions
+
+1. Delivery of the findings to the four destinations the graph names (entry, open question 3): guarantee 7 holds them until a link is agreed.
+2. Investigating when the suspicion concerns the investigator (entry, open question 1).
+3. Joining HR's investigation where an employee is involved (entry, open question 2).
+4. Preserving records (entry, open question 4).
+5. When a finding becomes a claim (entry, open question 5).
+6. Reporting to an authority (entry, open question 6); no source in the RAG.
+7. What the AI may read and analyse, and which security, privacy and retention rules bind the investigation record (entry, open question 8; Personal data).

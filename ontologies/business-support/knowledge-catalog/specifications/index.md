@@ -45,6 +45,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Legal constraint explanation](legal-constraint-explanation.feature) | 5 scenarios. | draft |
 | [Legal hold handling](legal-hold-handling.feature) | 5 scenarios. | draft |
 | [Legal obligation tracking](legal-obligation-tracking.feature) | 5 scenarios. | draft |
+| [Licence clearance recording](licence-clearance-recording.feature) | 5 scenarios. | draft |
 | [Market and competitor research methods](market-and-competitor-research-methods.feature) | 3 scenarios. | draft |
 | [Conflict coaching suitability check](mediation-suitability-screening.feature) | 5 scenarios. | draft |
 | [Member departure handover](member-departure-handover.feature) | 4 scenarios. | draft |
@@ -72,6 +73,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Recruiting partner performance review](recruiting-partner-performance-review.feature) | 5 scenarios. | draft |
 | [Recruiting partner search](recruiting-partner-search.feature) | 3 scenarios. | draft |
 | [Renewal and exit advice](renewal-and-exit-advice.feature) | 5 scenarios. | draft |
+| [Reporting standards definition](reporting-standards-definition.feature) | 5 scenarios. | draft |
 | [Resignation receipt](resignation-receipt.feature) | 5 scenarios. | draft |
 | [Responsibility allocation](responsibility-allocation.feature) | 4 scenarios. | draft |
 | [Responsibility cover planning](responsibility-cover-planning.feature) | 4 scenarios. | draft |
@@ -102,6 +104,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [TMLU negotiation](tmlu-negotiation.feature) | 5 scenarios. | draft |
 | [TMLU procedure guidance](tmlu-procedure-guidance.feature) | 5 scenarios. | draft |
 | [TMLU record keeping](tmlu-record-keeping.feature) | 4 scenarios. | draft |
+| [TMLU review](tmlu-review.feature) | 5 scenarios. | draft |
 | [Trade compliance advice](trade-compliance-advice.feature) | 5 scenarios. | draft |
 | [Unresolved issue handover](unresolved-issue-handover.feature) | 4 scenarios. | draft |
 | [Vacancy definition](vacancy-definition.feature) | 6 scenarios. | draft |
