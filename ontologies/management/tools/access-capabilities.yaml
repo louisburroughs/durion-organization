@@ -1074,6 +1074,17 @@ access_capabilities:
   - mgmt:role/investor-relations-officer
   - mgmt:role/compliance-officer
   - mgmt:role/chief-executive-officer
+- id: mgmt:access/dispute-settlement-and-resolution
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/dispute-settlement-and-resolution/record-settlement-decision
+  - mgmt:permission/dispute-settlement-and-resolution/record-dispute-outcome
+  - mgmt:permission/dispute-settlement-and-resolution/read-dispute-outcome
+  basis: owned_by
+  roles:
+  - mgmt:role/disputes-and-claims-coordinator
 - id: mgmt:access/emergency-access-custody
   label: Hold and use emergency access to critical accounts
   description: The work of keeping emergency access to registered critical accounts, using it to recover an account whose holder is unavailable, and recording each use and reset. For people only; no AI agent.

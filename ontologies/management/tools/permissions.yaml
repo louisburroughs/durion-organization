@@ -1706,6 +1706,36 @@ permissions:
   ai_agent: with_person
   description: 'Record Governance''s half of the disclosure gate for a piece of material: cleared under the policy, or held back with the reason.'
   described: true
+- id: mgmt:permission/dispute-settlement-and-resolution/record-settlement-decision
+  capability: mgmt:capability/dispute-settlement-and-resolution
+  kind: command
+  operations:
+  - mgmt:operation/dispute-settlement-and-resolution/record-settlement-decision
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/dispute-settlement-and-resolution/record-dispute-outcome
+  capability: mgmt:capability/dispute-settlement-and-resolution
+  kind: command
+  operations:
+  - mgmt:operation/dispute-settlement-and-resolution/record-dispute-outcome
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/dispute-settlement-and-resolution/read-dispute-outcome
+  capability: mgmt:capability/dispute-settlement-and-resolution
+  kind: query
+  operations:
+  - mgmt:operation/dispute-settlement-and-resolution/read-dispute-outcome
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/due-diligence-support/propose-due-diligence-answer
   capability: mgmt:capability/due-diligence-support
   kind: command

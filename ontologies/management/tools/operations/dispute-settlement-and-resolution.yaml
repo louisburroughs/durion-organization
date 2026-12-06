@@ -1,0 +1,169 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/dispute-settlement-and-resolution.
+id: "mgmt:tools/operations/dispute-settlement-and-resolution"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/dispute-settlement-and-resolution"
+contract: "mgmt:catalog/contract/dispute-settlement-and-resolution"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/dispute-settlement-and-resolution/record-settlement-decision"
+    purpose: "Record that a person has decided the corporation settles a dispute on stated terms, or withdraws its own claim or defence."
+    kind: command
+    when_to_use: >-
+      Use it when a case passed on from Defence direction is to end by settlement or by the
+      corporation's withdrawal, outside counsel's advice on the terms is recorded with the claim,
+      and a person has decided.
+    when_not_to_use: >-
+      Never called by an AI agent, and never for a decision nobody has made: a weighed option is
+      not a decision. It signs nothing, pays nothing and enters nothing in the books.
+    inputs:
+      - fact: "The claim record"
+        from: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+        required: always
+      - fact: "The matter, for its end"
+        from: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+        required: always
+      - fact: "Counsel's advice on the end"
+        from: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+        required: always
+        note: "Counsel's advice as recorded with the case in Defence direction."
+      - fact: "The decision to settle or withdraw"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Open: who decides (contract open question 1)."
+      - fact: "The insurer's position"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: open
+        note: "Open: whether the insurer must agree (contract open question 5)."
+    outputs:
+      - fact: "The outcome of the dispute"
+        to: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [2, 3]
+    errors:
+      - "mgmt.not-found.claim-not-found"
+      - "mgmt.not-ready.dispute-end-not-reached"
+      - "mgmt.not-permitted.settlement-without-a-persons-decision"
+      - "mgmt.not-ready.counsel-advice-on-settlement-not-recorded"
+      - "mgmt.undecided.settlement-decision-authority"
+      - "mgmt.undecided.settlement-signature-route"
+      - "mgmt.undecided.insurer-control-of-defence"
+      - "mgmt.undecided.jurisdictions-not-listed"
+    permission: "mgmt:permission/dispute-settlement-and-resolution/record-settlement-decision"
+    callers:
+      roles:
+        - "mgmt:role/disputes-and-claims-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who decides to settle, whether the settlement is signed in Governance against a delegated limit, and the insurer's say are open (contract open questions 1, 2 and 5). The calling role records a decision; it is not thereby the decider."
+
+  - id: "mgmt:operation/dispute-settlement-and-resolution/record-dispute-outcome"
+    purpose: "Record how a dispute ended (settlement, judgment or withdrawal) and what the corporation owes or is owed, and pass that to Enterprise risk."
+    kind: command
+    when_to_use: >-
+      Use it when a judgment is given, the other party withdraws, or a recorded settlement or
+      withdrawal by the corporation has taken effect. Enterprise risk is then told, for insurance
+      recovery and the risk register.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not appeal a judgment, release a legal hold, pay
+      anything or enter anything in the books; the links to Accounting & financial reporting,
+      Payables and Governance are not agreed and it stops there.
+    inputs:
+      - fact: "The claim record"
+        from: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+        required: always
+      - fact: "The matter, for its end"
+        from: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The outcome of the dispute"
+        to: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+      - fact: "What is owed or owed to the corporation, for insurance and risk"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+      - fact: "The settlement or award, for the books"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+      - fact: "What the corporation must pay"
+        to: "open"
+        personal_data: true
+      - fact: "The outcome, for board reporting"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 4, 5]
+    errors:
+      - "mgmt.not-found.claim-not-found"
+      - "mgmt.not-ready.dispute-end-not-reached"
+      - "mgmt.not-permitted.settlement-without-a-persons-decision"
+      - "mgmt.undecided.settlement-payment-not-defined"
+      - "mgmt.undecided.claim-exposure-handover-to-accounting-not-agreed"
+      - "mgmt.undecided.dispute-outcome-to-governance-not-agreed"
+      - "mgmt.undecided.judgment-appeal-decision"
+      - "mgmt.undecided.legal-hold-release-not-defined"
+    permission: "mgmt:permission/dispute-settlement-and-resolution/record-dispute-outcome"
+    callers:
+      roles:
+        - "mgmt:role/disputes-and-claims-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "No capability or context-map row carries payment, the books or board reporting; appeal and the release of the hold are open (contract open questions 3, 4, 6 and 7)."
+
+  - id: "mgmt:operation/dispute-settlement-and-resolution/read-dispute-outcome"
+    purpose: "Read how a dispute ended and what the corporation owes or is owed under it."
+    kind: query
+    when_to_use: >-
+      Use it in Disputes & claims, and in Enterprise risk for insurance recovery and the risk
+      register.
+    when_not_to_use: >-
+      An absent outcome is not a statement that the dispute goes on or has ended. It returns no
+      counsel's advice; that is read with the case.
+    inputs:
+      - fact: "Which claim is asked about"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The outcome of the dispute"
+        to: "open"
+        personal_data: true
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "mgmt.not-found.claim-not-found"
+      - "mgmt.not-found.dispute-outcome-not-recorded"
+    permission: "mgmt:permission/dispute-settlement-and-resolution/read-dispute-outcome"
+    callers:
+      roles:
+        - "mgmt:role/disputes-and-claims-coordinator"
+        - "mgmt:role/enterprise-risk-officer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who else may read an outcome, which can identify the other party, is not recorded."
+
+open_questions:
+  - "The capability is human-only, so every operation, the query included, allows no AI agent. The graph's secondary mode (AI-assisted: weighing options, preparing the hand-off) has no operation until its limits are set (entry, open question 8)."
+  - "No operation makes the decision to settle: it is made by a person who is not named (contract open question 1). record-settlement-decision records it."
+  - "No event is defined: no hand-over outside Risk & Compliance has a context-map row or a cross-domain contract."
+  - "The hand-over to Enterprise risk stays inside Risk & Compliance; no cross-domain contract is needed."
