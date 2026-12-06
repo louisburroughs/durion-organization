@@ -68,6 +68,7 @@ Agents in the same topic cross-reference each other and flag conflicts instead o
 | Agent | Purpose |
 | --- | --- |
 | `context-map-cartographer` | Keeps the domain-map and context-map diagrams and tables in step: edits the Graphviz .dot sources, regenerates SVGs, checks the renders, mirrors team links in both teams' maps and keeps counts correct. Draws only what has been decided; never invents. |
+| `durion-founder` | Answers steward-survey and other design questions as the founder's intentions would, from the recorded decisions, the founder's recorded intentions and the core principles. Where they do not settle a question, it asks the founder, and it keeps what the founder answers. Its answers are proposals until the founder confirms them. |
 | `knowledge-steward` | Moves agreed decisions from the domain models into the knowledge catalog and knowledge graph, and keeps RAG manifests, glossaries and front matter in order. Acts only on recorded decisions and explicit requests; never invents. |
 | `ontology-consistency-reviewer` | Read-only reviewer. Checks a change or the whole repository for vocabulary, counts, mirrored team links, front matter, graph validity, stale generated agents and personal data, and reports findings with file and line. Never invents or fixes. |
 | `research-librarian` | Finds, checks and cites external sources for any domain or subdomain question, using only the allow-listed sites, and proposes RAG candidates. Reports what sources say; never invents. |
@@ -78,6 +79,7 @@ Agents in the same topic cross-reference each other and flag conflicts instead o
 | --- | --- |
 | `add-context-link` | Add or change a link between subdomains, domains, teams or external parties in a context map, with its coupling pattern, in the table and the diagram and in both teams' maps. Use for links the user has decided. |
 | `add-rag-source` | Add a document to a team's RAG corpus with a complete manifest entry and a Markdown text copy, checking the licence first. Use when the user asks to keep a source as evidence. |
+| `answer-survey` | Work through the steward survey with the durion-founder agent: get its proposed answers and its questions for the founder, put them to the founder, keep the founder's intentions, and record the confirmed answers as decisions. Use when the founder wants to answer survey questions. |
 | `change-subdomain` | Add, rename, move, split or remove a subdomain or domain in a team's domain model, including every knock-on file (tables, diagrams, counts, other teams' maps, agents). Use only for changes the user has decided. |
 | `promote-to-catalog` | Move agreed meaning from a domain model into the knowledge catalog and knowledge graph (nodes, edges, catalog entries), only for recorded decisions or explicit requests. Use when the user asks to make a model authoritative. |
 | `record-decision` | Record a decision the user has made in the owning team's "Decisions from review" table, and carry its effects into the domain and context maps. Use whenever a question is answered or a proposal is adopted. |
