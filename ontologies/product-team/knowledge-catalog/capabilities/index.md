@@ -49,6 +49,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Improvement outcome review](improvement-outcome-review.md) | Checking, after an improvement or a new release reaches customers, whether it achieved what the roadmap intended, and feeding the result back into the roadmap (graph description, unchanged in meaning). | draft |
 | [Incident intake and reporting](incident-intake-and-reporting.md) | Recognizing when customer reports point to a product incident, passing it to SRE and keeping affected customers informed, including when their data is lost or corrupted without a security breach and, in a declared emergency, by... | draft |
 | [Incident response](incident-response.md) | Detecting, handling and resolving the product's own incidents, working with security operations where security is involved, and passing on for referral an incident that crosses teams or cannot wait for consensus (graph description). | draft |
+| [Innovation capture](innovation-capture.md) | Notices and records innovations discovered in the team while it builds and runs its product. | draft |
 | [Innovation sharing](innovation-sharing.md) | Hands locally discovered innovations to the Technical Team to generalize and reuse. | draft |
 | [Key dependency tracking](key-dependency-tracking.md) | Managing the team's own key-person dependency: identifying where the product's operation, knowledge or critical access rests with a single holder, and reducing those dependencies before they threaten support of the product. | draft |
 | [Lead generation](lead-generation.md) | Turns prospect interest into leads and hands them to sales. | draft |
@@ -122,6 +123,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [TMLU review](tmlu-review.md) | Reviewing each member's TMLU against what was committed and revising it when responsibilities change. | draft |
 | [Trade-off reporting](trade-off-reporting.md) | Setting out progress and trade-offs in scope, time and capacity for the team to decide on by consensus. | draft |
 | [Usage analysis](usage-analysis.md) | Analyzes how customers use the product and reports usage insights for the roadmap. | draft |
+| [User experience design](user-experience-design.md) | Designing the product's user flows, interactions and interface before they are built (graph description). | draft |
 | [User guide and help content authoring](user-guide-and-help-content-authoring.md) | Writing and maintaining user guides and help content from the product's approved catalog. | draft |
 | [Vacancy definition](vacancy-definition.md) | Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |
 | [Work planning](work-planning.md) | Turning roadmap items into planned work for the team. | draft |

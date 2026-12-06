@@ -1336,6 +1336,17 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/business-analyst
+- id: pt:access/marketing-fund-allocation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/marketing-fund-allocation/propose-marketing-commitment
+  - pt:permission/marketing-fund-allocation/record-marketing-commitment
+  - pt:permission/marketing-fund-allocation/read-marketing-fund
+  basis: owned_by
+  roles:
+  - pt:role/profit-participation-steward
 - id: pt:access/marketing-fund-oversight
   label: Seeing campaigns funded from the marketing fund
   description: See campaigns, their approved spend and spend so far, for the committed marketing fund; changes nothing.

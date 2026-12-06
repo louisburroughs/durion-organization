@@ -73,6 +73,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Equipment disposal](equipment-disposal.md) | Takes old workplace equipment out of use and disposes of it, with company data removed and the disposal recorded. | draft |
 | [Escalated chargeback takeover](escalated-chargeback-takeover.md) | Takes over a card chargeback or other payment dispute from Revenue collection & billing operations once the third-party billing provider has handed it back to Durion and it has become a legal claim, with its evidence and history, and... | draft |
 | [Escalated deadlock resolution](escalated-deadlock-resolution.md) | Resolves decisions escalated by a team that could not reach consensus. | draft |
+| [Executive decision list](executive-decision-list.md) | Keeps and publishes the list of decisions that belong to the CEO or the CTO, so that everything not on it stays a consensus decision of the Management Team. | draft |
 | [Exit feedback collection](exit-feedback-collection.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Finance system configuration](finance-system-configuration.md) | Configures the corporation's finance system and looks after the data in it, on the platform administered in Workplace technology & support. | draft |
 | [Financial fraud controls](financial-fraud-controls.md) | Operates the controls that prevent and detect financial fraud in payments, expenses, cards, billing and the books, under Compliance's fraud-prevention strategy. | draft |

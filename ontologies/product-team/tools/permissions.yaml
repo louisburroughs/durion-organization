@@ -2066,6 +2066,36 @@ permissions:
   ai_agent: unattended
   description: Read recorded insights on which positioning, materials and campaigns worked; changes nothing.
   described: true
+- id: pt:permission/marketing-fund-allocation/propose-marketing-commitment
+  capability: pt:capability/marketing-fund-allocation
+  kind: command
+  operations:
+  - pt:operation/marketing-fund-allocation/propose-marketing-commitment
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/marketing-fund-allocation/record-marketing-commitment
+  capability: pt:capability/marketing-fund-allocation
+  kind: command
+  operations:
+  - pt:operation/marketing-fund-allocation/record-marketing-commitment
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/marketing-fund-allocation/read-marketing-fund
+  capability: pt:capability/marketing-fund-allocation
+  kind: query
+  operations:
+  - pt:operation/marketing-fund-allocation/read-marketing-fund
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/marketing-goal-setting/propose-marketing-goals
   capability: pt:capability/marketing-goal-setting
   kind: command

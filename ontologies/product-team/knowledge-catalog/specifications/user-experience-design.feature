@@ -1,0 +1,43 @@
+# id: pt:catalog/specification/user-experience-design
+# status: draft
+# steward: TBD
+# capability: pt:capability/user-experience-design
+# sources: ontologies/product-team/domain-models/domain-map.md (Product design & UX; Decisions from review,
+#          "Who covers design and user experience?"), ontologies/product-team/domain-models/context-map.md
+#          (Product design & UX | Product engineering | designs), ontologies/product-team/knowledge-graph/graph.yaml
+#          (candidate mode and roles), guidelines/product-ontology/README.md (rule 3, Established)
+# rules: pt:catalog/policy/team-designs-its-own-product
+# Not covered, because undecided: when a design must be usability-tested before build; how discovery
+# findings reach design; whether a design must use the product's own design system.
+# See Open questions in capabilities/user-experience-design.md.
+Feature: User experience design
+
+  Scenario: A recorded design goes to Product engineering to be built
+    Given planned work changes what the product's users see or do
+    And the Product designer has drafted the user flows, interactions and interface for it
+    When the Product designer records the design as the one to build
+    Then the design is available to Product engineering to build
+
+  Scenario: A drafted design is not built until the Product designer records it
+    Given a design has been drafted with the help of AI
+    And the Product designer has not recorded it
+    When Product engineering looks for the design to build
+    Then the draft is not available as a design to build
+
+  Scenario: The team designs its own product
+    Given the Technical Team supplies design methods and reusable design systems
+    When the team designs a change to its product
+    Then the design is the team's own
+    And the Technical Team's methods and systems are used where they help, without the Technical Team's approval
+
+  Scenario: A design that needs behaviour the approved catalog does not describe goes to catalog change first
+    Given a design needs the product to behave in a way the approved catalog and contracts do not describe
+    When the Product designer would record the design
+    Then the design is not recorded as one to build
+    And the behaviour is taken to catalog change first
+
+  Scenario: The Product engineer's feasibility input is kept with the draft
+    Given the Product designer has drafted a design
+    When the Product engineer gives feasibility input on it before it is built
+    Then the input is kept with the draft for the Product designer to weigh
+    And the choice of design remains the Product designer's

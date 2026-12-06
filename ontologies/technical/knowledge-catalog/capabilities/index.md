@@ -15,6 +15,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Build-or-buy evaluation](build-or-buy-evaluation.md) | Decides, for a technical component, whether to source it or build it. | draft |
 | [Capability assessment](capability-assessment.md) | Assesses what a new hire or developing employee can already do and where they need to grow. | draft |
 | [Commitment matching](commitment-matching.md) | Matching planned work to the commitments members have made in their TMLUs. | draft |
+| [Component adoption support](component-adoption-support.md) | Documents the shared components products embed and helps teams embed and upgrade them (graph description: "Documenting components and helping teams embed and upgrade them"). | draft |
 | [Component advisory and withdrawal](component-advisory-and-withdrawal.md) | Warns the teams that adopted a shared component when it is found faulty, and issues a corrected release or withdraws it. | draft |
 | [Component intake](component-intake.md) | Takes packaged innovations and sourced or built components into the maintained reusable set. | draft |
 | [Component inventory tooling](component-inventory-tooling.md) | Pipeline tooling with which a Product Team records the third-party and open-source components and versions each release of its product ships. | draft |
@@ -79,3 +80,4 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Transfer candidate availability](transfer-candidate-availability.md) | Makes members who are ready available for selection by a Product Team or the Business Support Team, which decides the transfer. | draft |
 | [Vacancy definition](vacancy-definition.md) | Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |
 | [Vendor and licence assessment](vendor-and-licence-assessment.md) | Assesses technology vendors, open-source components and their licences for technical fit before a component is sourced. | draft |
+| [Work coordination](work-coordination.md) | Coordinating work across the Technical Team's domains so that dependencies and hand-offs are met (graph description). | draft |

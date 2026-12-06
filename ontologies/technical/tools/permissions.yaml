@@ -406,6 +406,36 @@ permissions:
   ai_agent: with_person
   description: See whether a component is in the maintained reusable set.
   described: true
+- id: tech:permission/component-inventory-tooling/publish-inventory-tooling
+  capability: tech:capability/component-inventory-tooling
+  kind: command
+  operations:
+  - tech:operation/component-inventory-tooling/publish-inventory-tooling
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/component-inventory-tooling/list-shipped-components
+  capability: tech:capability/component-inventory-tooling
+  kind: query
+  operations:
+  - tech:operation/component-inventory-tooling/list-shipped-components
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/component-inventory-tooling/check-inventory-tooling-release
+  capability: tech:capability/component-inventory-tooling
+  kind: query
+  operations:
+  - tech:operation/component-inventory-tooling/check-inventory-tooling-release
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: tech:permission/component-maintenance-and-release/propose-component-release
   capability: tech:capability/component-maintenance-and-release
   kind: command

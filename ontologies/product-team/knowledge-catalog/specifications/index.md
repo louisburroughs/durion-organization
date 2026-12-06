@@ -121,4 +121,6 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [TMLU review](tmlu-review.feature) | 5 scenarios. | draft |
 | [Trade-off reporting](trade-off-reporting.feature) | 4 scenarios. | draft |
 | [Usage analysis](usage-analysis.feature) | 3 scenarios. | draft |
+| [User experience design](user-experience-design.feature) | 5 scenarios. | draft |
+| [User guide and help content authoring](user-guide-and-help-content-authoring.feature) | 5 scenarios. | draft |
 | [Work planning](work-planning.feature) | 5 scenarios. | draft |

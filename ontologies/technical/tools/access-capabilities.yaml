@@ -312,6 +312,17 @@ access_capabilities:
   roles:
   - tech:role/sourcing-analyst
   - tech:role/innovation-disseminator
+- id: tech:access/component-inventory-tooling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/component-inventory-tooling/publish-inventory-tooling
+  - tech:permission/component-inventory-tooling/list-shipped-components
+  - tech:permission/component-inventory-tooling/check-inventory-tooling-release
+  basis: owned_by
+  roles:
+  - tech:role/pipeline-tooling-engineer
 - id: tech:access/conduct-and-conflict-of-interest-recording
   label: Record declared interests in a team decision
   description: Read the code and the rule Governance sets, record that a member has declared an interest or stood aside in a matter the Technical Team is deciding, and see the declarations for that matter. Touches personal data about members and, in hiring, may bear on a candidate. No AI agent may hold it.

@@ -74,3 +74,4 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Tooling needs gathering](tooling-needs-gathering.feature) | 4 scenarios. | draft |
 | [Transfer candidate availability](transfer-candidate-availability.feature) | 5 scenarios. | draft |
 | [Vendor and licence assessment](vendor-and-licence-assessment.feature) | 5 scenarios. | draft |
+| [Work coordination](work-coordination.feature) | 5 scenarios. | draft |

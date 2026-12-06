@@ -72,6 +72,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Equipment disposal](equipment-disposal.feature) | 4 scenarios. | draft |
 | [Escalated chargeback takeover](escalated-chargeback-takeover.feature) | 5 scenarios. | draft |
 | [Escalated deadlock resolution](escalated-deadlock-resolution.feature) | 5 scenarios. | draft |
+| [Executive decision list](executive-decision-list.feature) | 5 scenarios. | draft |
 | [Exit feedback collection](exit-feedback-collection.feature) | 5 scenarios. | draft |
 | [Finance system configuration](finance-system-configuration.feature) | 5 scenarios. | draft |
 | [Financial fraud controls](financial-fraud-controls.feature) | 5 scenarios. | draft |
