@@ -206,6 +206,46 @@ permissions:
   ai_agent: unattended
   description: Read the published advancement and transfer criteria and paths; no draft and nothing about any member.
   described: true
+- id: tech:permission/agent-action-observability/propose-agent-observability-tooling
+  capability: tech:capability/agent-action-observability
+  kind: command
+  operations:
+  - tech:operation/agent-action-observability/propose-agent-observability-tooling
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/agent-action-observability/approve-agent-observability-tooling
+  capability: tech:capability/agent-action-observability
+  kind: command
+  operations:
+  - tech:operation/agent-action-observability/approve-agent-observability-tooling
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/agent-action-observability/decline-agent-observability-tooling
+  capability: tech:capability/agent-action-observability
+  kind: command
+  operations:
+  - tech:operation/agent-action-observability/decline-agent-observability-tooling
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/agent-action-observability/list-agent-observability-tooling
+  capability: tech:capability/agent-action-observability
+  kind: query
+  operations:
+  - tech:operation/agent-action-observability/list-agent-observability-tooling
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/agent-action-trail-tooling/propose-agent-action-trail-tooling
   capability: tech:capability/agent-action-trail-tooling
   kind: command
@@ -241,6 +281,86 @@ permissions:
   kind: query
   operations:
   - tech:operation/agent-action-trail-tooling/read-agent-action-trail-tooling
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/agent-conducted-practitioner-interviews/propose-agent-interview-method
+  capability: tech:capability/agent-conducted-practitioner-interviews
+  kind: command
+  operations:
+  - tech:operation/agent-conducted-practitioner-interviews/propose-agent-interview-method
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/agent-conducted-practitioner-interviews/check-agent-interview-method-against-safeguards
+  capability: tech:capability/agent-conducted-practitioner-interviews
+  kind: query
+  operations:
+  - tech:operation/agent-conducted-practitioner-interviews/check-agent-interview-method-against-safeguards
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/agent-conducted-practitioner-interviews/publish-agent-interview-method
+  capability: tech:capability/agent-conducted-practitioner-interviews
+  kind: command
+  operations:
+  - tech:operation/agent-conducted-practitioner-interviews/publish-agent-interview-method
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/agent-conducted-practitioner-interviews/read-agent-interview-method
+  capability: tech:capability/agent-conducted-practitioner-interviews
+  kind: query
+  operations:
+  - tech:operation/agent-conducted-practitioner-interviews/read-agent-interview-method
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/agent-confirmation-and-halt-controls/propose-agent-controls
+  capability: tech:capability/agent-confirmation-and-halt-controls
+  kind: command
+  operations:
+  - tech:operation/agent-confirmation-and-halt-controls/propose-agent-controls
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/agent-confirmation-and-halt-controls/approve-agent-controls
+  capability: tech:capability/agent-confirmation-and-halt-controls
+  kind: command
+  operations:
+  - tech:operation/agent-confirmation-and-halt-controls/approve-agent-controls
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/agent-confirmation-and-halt-controls/decline-agent-controls
+  capability: tech:capability/agent-confirmation-and-halt-controls
+  kind: command
+  operations:
+  - tech:operation/agent-confirmation-and-halt-controls/decline-agent-controls
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/agent-confirmation-and-halt-controls/read-agent-controls
+  capability: tech:capability/agent-confirmation-and-halt-controls
+  kind: query
+  operations:
+  - tech:operation/agent-confirmation-and-halt-controls/read-agent-controls
   personal_data: false
   approval: false
   ai_agent: with_person
@@ -406,6 +526,36 @@ permissions:
   ai_agent: with_person
   description: Read the approved tooling for a method and which method it implements.
   described: true
+- id: tech:permission/ai-assisted-interview-method/propose-interview-method
+  capability: tech:capability/ai-assisted-interview-method
+  kind: command
+  operations:
+  - tech:operation/ai-assisted-interview-method/propose-interview-method
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/ai-assisted-interview-method/publish-interview-method
+  capability: tech:capability/ai-assisted-interview-method
+  kind: command
+  operations:
+  - tech:operation/ai-assisted-interview-method/publish-interview-method
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/ai-assisted-interview-method/read-interview-method
+  capability: tech:capability/ai-assisted-interview-method
+  kind: query
+  operations:
+  - tech:operation/ai-assisted-interview-method/read-interview-method
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/ambiguity-detection/propose-ambiguity-detection-method
   capability: tech:capability/ambiguity-detection
   kind: command
@@ -441,6 +591,46 @@ permissions:
   kind: query
   operations:
   - tech:operation/ambiguity-detection/read-ambiguity-detection-method
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/api-documentation-standards/propose-api-documentation-standards-revision
+  capability: tech:capability/api-documentation-standards
+  kind: command
+  operations:
+  - tech:operation/api-documentation-standards/propose-api-documentation-standards-revision
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/api-documentation-standards/approve-api-documentation-standards-revision
+  capability: tech:capability/api-documentation-standards
+  kind: command
+  operations:
+  - tech:operation/api-documentation-standards/approve-api-documentation-standards-revision
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/api-documentation-standards/decline-api-documentation-standards-revision
+  capability: tech:capability/api-documentation-standards
+  kind: command
+  operations:
+  - tech:operation/api-documentation-standards/decline-api-documentation-standards-revision
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/api-documentation-standards/read-api-documentation-standards
+  capability: tech:capability/api-documentation-standards
+  kind: query
+  operations:
+  - tech:operation/api-documentation-standards/read-api-documentation-standards
   personal_data: false
   approval: false
   ai_agent: with_person
@@ -1196,6 +1386,46 @@ permissions:
   ai_agent: with_person
   description: Read a person's agreed development plan.
   described: true
+- id: tech:permission/documentation-and-permissions-checks/propose-check-rules
+  capability: tech:capability/documentation-and-permissions-checks
+  kind: command
+  operations:
+  - tech:operation/documentation-and-permissions-checks/propose-check-rules
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/documentation-and-permissions-checks/approve-check-rules
+  capability: tech:capability/documentation-and-permissions-checks
+  kind: command
+  operations:
+  - tech:operation/documentation-and-permissions-checks/approve-check-rules
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/documentation-and-permissions-checks/publish-checks
+  capability: tech:capability/documentation-and-permissions-checks
+  kind: command
+  operations:
+  - tech:operation/documentation-and-permissions-checks/publish-checks
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/documentation-and-permissions-checks/check-documentation-and-permissions
+  capability: tech:capability/documentation-and-permissions-checks
+  kind: query
+  operations:
+  - tech:operation/documentation-and-permissions-checks/check-documentation-and-permissions
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: tech:permission/domain-modeling-and-context-mapping-method/propose-method-revision
   capability: tech:capability/domain-modeling-and-context-mapping-method
   kind: command
@@ -2276,6 +2506,56 @@ permissions:
   ai_agent: with_person
   description: See which observability practices are offered to Product Teams; drafts are not shown.
   described: true
+- id: tech:permission/ontology-check-integration/propose-pipeline-steps
+  capability: tech:capability/ontology-check-integration
+  kind: command
+  operations:
+  - tech:operation/ontology-check-integration/propose-pipeline-steps
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/ontology-check-integration/approve-pipeline-steps
+  capability: tech:capability/ontology-check-integration
+  kind: command
+  operations:
+  - tech:operation/ontology-check-integration/approve-pipeline-steps
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/ontology-check-integration/decline-pipeline-steps
+  capability: tech:capability/ontology-check-integration
+  kind: command
+  operations:
+  - tech:operation/ontology-check-integration/decline-pipeline-steps
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/ontology-check-integration/publish-pipeline-steps
+  capability: tech:capability/ontology-check-integration
+  kind: command
+  operations:
+  - tech:operation/ontology-check-integration/publish-pipeline-steps
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/ontology-check-integration/read-pipeline-steps
+  capability: tech:capability/ontology-check-integration
+  kind: query
+  operations:
+  - tech:operation/ontology-check-integration/read-pipeline-steps
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/ontology-consistency-checking/publish-consistency-checks
   capability: tech:capability/ontology-consistency-checking
   kind: command
@@ -2356,6 +2636,36 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see which coverage tooling versions are offered to Product Teams.
   described: true
+- id: tech:permission/ontology-freshness-measurement/check-ontology-freshness
+  capability: tech:capability/ontology-freshness-measurement
+  kind: query
+  operations:
+  - tech:operation/ontology-freshness-measurement/check-ontology-freshness
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/ontology-freshness-measurement/publish-freshness-tooling
+  capability: tech:capability/ontology-freshness-measurement
+  kind: command
+  operations:
+  - tech:operation/ontology-freshness-measurement/publish-freshness-tooling
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/ontology-freshness-measurement/list-offered-freshness-tooling
+  capability: tech:capability/ontology-freshness-measurement
+  kind: query
+  operations:
+  - tech:operation/ontology-freshness-measurement/list-offered-freshness-tooling
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/ontology-method-coaching/record-coaching-engagement
   capability: tech:capability/ontology-method-coaching
   kind: command
@@ -2586,6 +2896,56 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see which ontology checks are released and what each tests.
   described: true
+- id: tech:permission/pipeline-tooling-provision/propose-release
+  capability: tech:capability/pipeline-tooling-provision
+  kind: command
+  operations:
+  - tech:operation/pipeline-tooling-provision/propose-release
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/pipeline-tooling-provision/approve-release
+  capability: tech:capability/pipeline-tooling-provision
+  kind: command
+  operations:
+  - tech:operation/pipeline-tooling-provision/approve-release
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/pipeline-tooling-provision/decline-release
+  capability: tech:capability/pipeline-tooling-provision
+  kind: command
+  operations:
+  - tech:operation/pipeline-tooling-provision/decline-release
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/pipeline-tooling-provision/publish-release
+  capability: tech:capability/pipeline-tooling-provision
+  kind: command
+  operations:
+  - tech:operation/pipeline-tooling-provision/publish-release
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/pipeline-tooling-provision/read-release
+  capability: tech:capability/pipeline-tooling-provision
+  kind: query
+  operations:
+  - tech:operation/pipeline-tooling-provision/read-release
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/portability-pattern-capture/propose-portability-pattern
   capability: tech:capability/portability-pattern-capture
   kind: command
@@ -2666,6 +3026,46 @@ permissions:
   ai_agent: with_person
   description: See which experiments are set up or run and their outcomes.
   described: true
+- id: tech:permission/practitioner-observation-method/propose-observation-method-revision
+  capability: tech:capability/practitioner-observation-method
+  kind: command
+  operations:
+  - tech:operation/practitioner-observation-method/propose-observation-method-revision
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/practitioner-observation-method/approve-observation-method-revision
+  capability: tech:capability/practitioner-observation-method
+  kind: command
+  operations:
+  - tech:operation/practitioner-observation-method/approve-observation-method-revision
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/practitioner-observation-method/decline-observation-method-revision
+  capability: tech:capability/practitioner-observation-method
+  kind: command
+  operations:
+  - tech:operation/practitioner-observation-method/decline-observation-method-revision
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/practitioner-observation-method/read-observation-method
+  capability: tech:capability/practitioner-observation-method
+  kind: query
+  operations:
+  - tech:operation/practitioner-observation-method/read-observation-method
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/practitioner-research-safeguards/check-safeguards-against-requirements
   capability: tech:capability/practitioner-research-safeguards
   kind: query
@@ -2956,6 +3356,56 @@ permissions:
   ai_agent: with_person
   description: See the outside changes recorded for recommended components and the recommendations put up for review.
   described: true
+- id: tech:permission/registry-and-data-catalog-alignment/check-registry-and-catalog-entries
+  capability: tech:capability/registry-and-data-catalog-alignment
+  kind: query
+  operations:
+  - tech:operation/registry-and-data-catalog-alignment/check-registry-and-catalog-entries
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/registry-and-data-catalog-alignment/propose-registry-alignment
+  capability: tech:capability/registry-and-data-catalog-alignment
+  kind: command
+  operations:
+  - tech:operation/registry-and-data-catalog-alignment/propose-registry-alignment
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/registry-and-data-catalog-alignment/approve-registry-alignment
+  capability: tech:capability/registry-and-data-catalog-alignment
+  kind: command
+  operations:
+  - tech:operation/registry-and-data-catalog-alignment/approve-registry-alignment
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/registry-and-data-catalog-alignment/decline-registry-alignment
+  capability: tech:capability/registry-and-data-catalog-alignment
+  kind: command
+  operations:
+  - tech:operation/registry-and-data-catalog-alignment/decline-registry-alignment
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/registry-and-data-catalog-alignment/list-alignment-differences
+  capability: tech:capability/registry-and-data-catalog-alignment
+  kind: query
+  operations:
+  - tech:operation/registry-and-data-catalog-alignment/list-alignment-differences
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/research-agenda-setting/list-candidate-topics
   capability: tech:capability/research-agenda-setting
   kind: query
@@ -3006,6 +3456,56 @@ permissions:
   ai_agent: with_person
   description: Read the Technical Team's agreed research agenda, or its draft shown as a draft.
   described: true
+- id: tech:permission/research-method-piloting/check-pilot-readiness
+  capability: tech:capability/research-method-piloting
+  kind: query
+  operations:
+  - tech:operation/research-method-piloting/check-pilot-readiness
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/research-method-piloting/record-pilot-observations
+  capability: tech:capability/research-method-piloting
+  kind: command
+  operations:
+  - tech:operation/research-method-piloting/record-pilot-observations
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/research-method-piloting/propose-pilot-assessment
+  capability: tech:capability/research-method-piloting
+  kind: command
+  operations:
+  - tech:operation/research-method-piloting/propose-pilot-assessment
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/research-method-piloting/record-pilot-result
+  capability: tech:capability/research-method-piloting
+  kind: command
+  operations:
+  - tech:operation/research-method-piloting/record-pilot-result
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/research-method-piloting/read-pilot-result
+  capability: tech:capability/research-method-piloting
+  kind: query
+  operations:
+  - tech:operation/research-method-piloting/read-pilot-result
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/research-partnership-coordination/record-research-partnership
   capability: tech:capability/research-partnership-coordination
   kind: command
@@ -3536,6 +4036,46 @@ permissions:
   ai_agent: with_person
   description: Read the advice the Technical Team gave on a team's requested exception to an approved standard.
   described: true
+- id: tech:permission/standards-proposal-drafting/propose-standard-draft
+  capability: tech:capability/standards-proposal-drafting
+  kind: command
+  operations:
+  - tech:operation/standards-proposal-drafting/propose-standard-draft
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/standards-proposal-drafting/approve-standard-proposal
+  capability: tech:capability/standards-proposal-drafting
+  kind: command
+  operations:
+  - tech:operation/standards-proposal-drafting/approve-standard-proposal
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/standards-proposal-drafting/decline-standard-draft
+  capability: tech:capability/standards-proposal-drafting
+  kind: command
+  operations:
+  - tech:operation/standards-proposal-drafting/decline-standard-draft
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/standards-proposal-drafting/read-standard-proposal
+  capability: tech:capability/standards-proposal-drafting
+  kind: query
+  operations:
+  - tech:operation/standards-proposal-drafting/read-standard-proposal
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/story-to-capability-decomposition-method/propose-method-revision
   capability: tech:capability/story-to-capability-decomposition-method
   kind: command
@@ -3996,6 +4536,36 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see that a member's TMLU has been reviewed and which result the review had, without seeing the TMLU or what was said.
   described: true
+- id: tech:permission/tool-catalog-refresh-in-pipelines/record-refresh-step
+  capability: tech:capability/tool-catalog-refresh-in-pipelines
+  kind: command
+  operations:
+  - tech:operation/tool-catalog-refresh-in-pipelines/record-refresh-step
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/tool-catalog-refresh-in-pipelines/publish-refresh-step
+  capability: tech:capability/tool-catalog-refresh-in-pipelines
+  kind: command
+  operations:
+  - tech:operation/tool-catalog-refresh-in-pipelines/publish-refresh-step
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/tool-catalog-refresh-in-pipelines/list-refresh-steps
+  capability: tech:capability/tool-catalog-refresh-in-pipelines
+  kind: query
+  operations:
+  - tech:operation/tool-catalog-refresh-in-pipelines/list-refresh-steps
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/tooling-needs-gathering/record-tooling-need
   capability: tech:capability/tooling-needs-gathering
   kind: command

@@ -117,6 +117,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/talent-pathway-steward
+- id: tech:access/agent-action-observability
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/agent-action-observability/propose-agent-observability-tooling
+  - tech:permission/agent-action-observability/approve-agent-observability-tooling
+  - tech:permission/agent-action-observability/decline-agent-observability-tooling
+  - tech:permission/agent-action-observability/list-agent-observability-tooling
+  basis: owned_by
+  roles:
+  - tech:role/observability-tooling-engineer
 - id: tech:access/agent-action-trail-tooling
   label: TODO
   description: TODO
@@ -126,6 +138,30 @@ access_capabilities:
   - tech:permission/agent-action-trail-tooling/approve-agent-action-trail-tooling
   - tech:permission/agent-action-trail-tooling/decline-agent-action-trail-tooling
   - tech:permission/agent-action-trail-tooling/read-agent-action-trail-tooling
+  basis: owned_by
+  roles:
+  - tech:role/agent-tooling-engineer
+- id: tech:access/agent-conducted-practitioner-interviews
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/agent-conducted-practitioner-interviews/propose-agent-interview-method
+  - tech:permission/agent-conducted-practitioner-interviews/check-agent-interview-method-against-safeguards
+  - tech:permission/agent-conducted-practitioner-interviews/publish-agent-interview-method
+  - tech:permission/agent-conducted-practitioner-interviews/read-agent-interview-method
+  basis: owned_by
+  roles:
+  - tech:role/agent-methods-engineer
+- id: tech:access/agent-confirmation-and-halt-controls
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/agent-confirmation-and-halt-controls/propose-agent-controls
+  - tech:permission/agent-confirmation-and-halt-controls/approve-agent-controls
+  - tech:permission/agent-confirmation-and-halt-controls/decline-agent-controls
+  - tech:permission/agent-confirmation-and-halt-controls/read-agent-controls
   basis: owned_by
   roles:
   - tech:role/agent-tooling-engineer
@@ -203,6 +239,17 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/agent-methods-engineer
+- id: tech:access/ai-assisted-interview-method
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/ai-assisted-interview-method/propose-interview-method
+  - tech:permission/ai-assisted-interview-method/publish-interview-method
+  - tech:permission/ai-assisted-interview-method/read-interview-method
+  basis: owned_by
+  roles:
+  - tech:role/practitioner-research-methodologist
 - id: tech:access/allocate-team-responsibilities
   label: Allocate the team's responsibilities
   description: 'Keep the Technical Team''s allocation of responsibilities: see who holds what, see load, skills and gaps, and record a responsibility a member has agreed to take.'
@@ -272,6 +319,18 @@ access_capabilities:
   roles:
   - pt:role/contract-and-tool-curator
   - pt:role/product-engineer
+- id: tech:access/api-documentation-standards
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/api-documentation-standards/propose-api-documentation-standards-revision
+  - tech:permission/api-documentation-standards/approve-api-documentation-standards-revision
+  - tech:permission/api-documentation-standards/decline-api-documentation-standards-revision
+  - tech:permission/api-documentation-standards/read-api-documentation-standards
+  basis: owned_by
+  roles:
+  - tech:role/api-contract-steward
 - id: tech:access/approve-learning-adjustments
   label: Approving changes to how members learn
   description: Approve or decline proposed changes to a member's learning approach and read the findings they rest on.
@@ -733,6 +792,18 @@ access_capabilities:
   roles:
   - pt:role/product-designer
   - pt:role/product-engineer
+- id: tech:access/documentation-and-permissions-checks
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/documentation-and-permissions-checks/propose-check-rules
+  - tech:permission/documentation-and-permissions-checks/approve-check-rules
+  - tech:permission/documentation-and-permissions-checks/publish-checks
+  - tech:permission/documentation-and-permissions-checks/check-documentation-and-permissions
+  basis: owned_by
+  roles:
+  - tech:role/pipeline-tooling-engineer
 - id: tech:access/domain-modeling-method-agent-alignment
   label: Align domain agents with the modeling method
   description: Contribute the agent side of a revised modeling method and read the method set, so domain agents follow the lifecycle.
@@ -1436,6 +1507,19 @@ access_capabilities:
   - pt:role/customer-success-partner
   - pt:role/delivery-engineer
   - pt:role/site-reliability-engineer
+- id: tech:access/ontology-check-integration
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/ontology-check-integration/propose-pipeline-steps
+  - tech:permission/ontology-check-integration/approve-pipeline-steps
+  - tech:permission/ontology-check-integration/decline-pipeline-steps
+  - tech:permission/ontology-check-integration/publish-pipeline-steps
+  - tech:permission/ontology-check-integration/read-pipeline-steps
+  basis: owned_by
+  roles:
+  - tech:role/pipeline-tooling-engineer
 - id: tech:access/ontology-checks-in-own-pipeline
   label: Running ontology checks in the team's own pipeline
   description: Run the released ontology checks on the team's own ontology during delivery and read the findings.
@@ -1466,6 +1550,17 @@ access_capabilities:
   - tech:permission/ontology-coverage-measurement/read-coverage-measurement
   - tech:permission/ontology-coverage-measurement/publish-coverage-tooling
   - tech:permission/ontology-coverage-measurement/list-offered-coverage-tooling
+  basis: owned_by
+  roles:
+  - tech:role/ontology-quality-toolsmith
+- id: tech:access/ontology-freshness-measurement
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/ontology-freshness-measurement/check-ontology-freshness
+  - tech:permission/ontology-freshness-measurement/publish-freshness-tooling
+  - tech:permission/ontology-freshness-measurement/list-offered-freshness-tooling
   basis: owned_by
   roles:
   - tech:role/ontology-quality-toolsmith
@@ -1599,6 +1694,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/ontology-quality-toolsmith
+- id: tech:access/pipeline-tooling-provision
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/pipeline-tooling-provision/propose-release
+  - tech:permission/pipeline-tooling-provision/approve-release
+  - tech:permission/pipeline-tooling-provision/decline-release
+  - tech:permission/pipeline-tooling-provision/publish-release
+  - tech:permission/pipeline-tooling-provision/read-release
+  basis: owned_by
+  roles:
+  - tech:role/pipeline-tooling-engineer
 - id: tech:access/plan-work-against-the-allocation
   label: Plan work against the allocation
   description: See which member has taken which responsibility, to plan and coordinate the team's work. No change to the allocation.
@@ -1664,6 +1772,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/technology-researcher
+- id: tech:access/practitioner-observation-method
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/practitioner-observation-method/propose-observation-method-revision
+  - tech:permission/practitioner-observation-method/approve-observation-method-revision
+  - tech:permission/practitioner-observation-method/decline-observation-method-revision
+  - tech:permission/practitioner-observation-method/read-observation-method
+  basis: owned_by
+  roles:
+  - tech:role/practitioner-research-methodologist
 - id: tech:access/practitioner-research-safeguard-reading
   label: Reading the safeguards for our practitioner research
   description: Reading the safeguards a Product Team's practitioner research follows.
@@ -1797,6 +1917,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/sourcing-analyst
+- id: tech:access/registry-and-data-catalog-alignment
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/registry-and-data-catalog-alignment/check-registry-and-catalog-entries
+  - tech:permission/registry-and-data-catalog-alignment/propose-registry-alignment
+  - tech:permission/registry-and-data-catalog-alignment/approve-registry-alignment
+  - tech:permission/registry-and-data-catalog-alignment/decline-registry-alignment
+  - tech:permission/registry-and-data-catalog-alignment/list-alignment-differences
+  basis: owned_by
+  roles:
+  - tech:role/semantic-registry-curator
 - id: tech:access/release-shared-components
   label: Release shared components
   description: Drafting, deciding on and publishing releases of the shared frameworks and components products embed.
@@ -1875,6 +2008,19 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/work-coordinator
+- id: tech:access/research-method-piloting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/research-method-piloting/check-pilot-readiness
+  - tech:permission/research-method-piloting/record-pilot-observations
+  - tech:permission/research-method-piloting/propose-pilot-assessment
+  - tech:permission/research-method-piloting/record-pilot-result
+  - tech:permission/research-method-piloting/read-pilot-result
+  basis: owned_by
+  roles:
+  - tech:role/practitioner-research-methodologist
 - id: tech:access/research-partnership-coordination
   label: Coordinate research partnerships
   description: 'Keep the Technical Team''s working relationships with universities and the research community: record a partnership and its shared research question, what has passed between the partner and the team, and the shared results. Work for people only; it makes no contract and tells a partner nothing about a person.'
@@ -2221,6 +2367,18 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/reference-architect
+- id: tech:access/standards-proposal-drafting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/standards-proposal-drafting/propose-standard-draft
+  - tech:permission/standards-proposal-drafting/approve-standard-proposal
+  - tech:permission/standards-proposal-drafting/decline-standard-draft
+  - tech:permission/standards-proposal-drafting/read-standard-proposal
+  basis: owned_by
+  roles:
+  - tech:role/standards-proposer
 - id: tech:access/steward-tmlu-negotiations
   label: Steward TMLU negotiations
   description: Record that a member's TMLU negotiation with the team has been opened or has concluded, and see its status. Never the content of a TMLU outside the team's own records; no AI agent.
@@ -2468,6 +2626,17 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/consensus-facilitator
+- id: tech:access/tool-catalog-refresh-in-pipelines
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/tool-catalog-refresh-in-pipelines/record-refresh-step
+  - tech:permission/tool-catalog-refresh-in-pipelines/publish-refresh-step
+  - tech:permission/tool-catalog-refresh-in-pipelines/list-refresh-steps
+  basis: owned_by
+  roles:
+  - tech:role/mcp-generator-maintainer
 - id: tech:access/tooling-needs-gathering
   label: Gather teams' tooling needs
   description: Record, draft and withdraw the tooling needs teams state, and keep the current view of them.

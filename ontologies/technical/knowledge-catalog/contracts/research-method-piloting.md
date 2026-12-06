@@ -39,6 +39,8 @@ Promises the Practitioner research methodologist, and through stage 5 the Produc
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
+| Whether a pilot may be planned | That a designed method exists and its safeguards are set (preconditions 1 and 2) | Practitioner research methodologist | no |
+| Observations on how the method worked | As recorded, without practitioners' personal details | Held in Practitioner research methods | no |
 | A drafted assessment | How the method seems to have worked, drafted with AI help; not a result | Practitioner research methodologist | no |
 | The pilot result | The methodologist's judgement of how the method worked with domain practitioners | Practitioner research methodologist; Open: how it reaches Adoption documentation at stage 5 (entry, open question 5) | no |
 | The pilot's research records | Recordings, transcripts and consent of the practitioners who took part | Open: who holds them (entry, open question 1) | yes |

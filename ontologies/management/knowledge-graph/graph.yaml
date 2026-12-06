@@ -35002,3 +35002,6 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md, Making a Management Team decision by consensus"
       note: "Whether the matter is a consensus decision or a named executive decision is checked (stage 1) before the facilitated discussion and consensus (stage 3)."
+  - from: mgmt:subdomain/standards
+    to: tech:contract/technical-standards-to-standards-proposed-and-approved-standards
+    type: documented_by

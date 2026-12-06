@@ -1,0 +1,240 @@
+# Tool design for the capability "Standards proposal drafting". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/standards-proposal-drafting, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here approves, publishes or retires a standard, or binds a team.
+# Standards' decision on a proposal is an input fact received from Standards, never a command here.
+# Every command waits for the Standards proposer BEFORE it takes effect.
+
+id: "tech:tools/operations/standards-proposal-drafting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/standards-proposal-drafting"
+contract: "tech:catalog/contract/standards-proposal-drafting"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/standards-proposal-drafting/propose-standard-draft"
+    purpose: "Draft, with AI, a technical standard, a revision to an approved one or the retirement of one, and put it to the Standards proposer."
+    kind: command
+    when_to_use: >-
+      Use it when a proven pattern or recorded decisions are a candidate for a standard, or when an
+      approved standard is to be revised or retired. The draft is a proposal to the Standards proposer only.
+    when_not_to_use: >-
+      Do not use it to draft from a packaged innovation or a team's request while no route is decided,
+      or for a revision or retirement of a standard that is not published. It sends nothing to Standards.
+    inputs:
+      - fact: "A proven pattern as a candidate for a standard"
+        from: "tech:subdomain/reference-architectures-patterns"
+        personal_data: false
+        required: conditional
+        note: "When the draft starts from a proven pattern (row 'proven patterns')."
+      - fact: "Recorded decisions that inform standards"
+        from: "tech:subdomain/architecture-decision-practice-adrs"
+        personal_data: false
+        required: conditional
+        note: "When the draft starts from them (row 'decisions')."
+      - fact: "A packaged innovation offered as a candidate standard"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "Contract open question 1: no route from Packaging & dissemination is decided."
+      - fact: "A team's request for a standard, a revision or a retirement"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "An input fact, not a request to approve. Contract open question 2: no row carries it."
+      - fact: "The approved standard concerned"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: conditional
+        note: "For a revision or a retirement."
+      - fact: "Security and privacy policies built into the draft"
+        from: "tech:subdomain/technical-standards"
+        personal_data: false
+        required: conditional
+        note: "When a policy applies; built in by Security policy incorporation."
+    outputs:
+      - fact: "A draft awaiting the Standards proposer"
+        to: "tech:role/standards-proposer"
+        personal_data: false
+    preconditions: [3, 4]
+    guarantees: [2, 5]
+    errors:
+      - "mgmt.not-found.standard-not-published"
+      - "tech.undecided.innovation-to-standard-route-not-decided"
+      - "tech.undecided.standards-request-intake-not-defined"
+      - "mgmt.undecided.working-standard-drafting-route"
+    permission: "tech:permission/standards-proposal-drafting/propose-standard-draft"
+    callers:
+      roles:
+        - "tech:role/standards-proposer"
+        - "tech:role/reference-architect"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/standards-proposer"
+      moment: before_effect
+      what_is_approved: "The drafted standard, revision or retirement, before anything is submitted to Standards."
+    open: true
+    open_note: "Contract open questions 1, 2 and 6: drafting from a packaged innovation, from a team's request, or from a regulatory requirement."
+
+  - id: "tech:operation/standards-proposal-drafting/approve-standard-proposal"
+    purpose: "Approve a draft as the Technical Team's proposal and submit it to Standards."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Standards proposer role has weighed the draft and owns it as the
+      Technical Team's proposed standard, revision or retirement.
+    when_not_to_use: >-
+      Never called by an AI agent. Approving here submits a proposal; it approves, publishes or retires
+      no standard and binds no team. Not usable while the content of a proposal or consultation of the
+      teams first is undecided where the draft needs it.
+    inputs:
+      - fact: "A draft awaiting the Standards proposer"
+        from: "tech:subdomain/technical-standards"
+        personal_data: false
+        required: always
+      - fact: "The Standards proposer's decision"
+        from: "tech:role/standards-proposer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A proposed standard or revision"
+        to: "mgmt:subdomain/standards"
+        personal_data: false
+      - fact: "A proposal to retire a standard"
+        to: "mgmt:subdomain/standards"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 4, 5, 6]
+    errors:
+      - "tech.not-found.standard-proposal-draft-not-found"
+      - "tech.not-ready.standard-proposal-not-approved"
+      - "mgmt.not-found.standard-not-published"
+      - "tech.declined.standard-proposal-binds-no-team"
+      - "tech.undecided.standards-consultation-before-submission"
+      - "tech.undecided.standard-proposal-content-not-defined"
+      - "tech.undecided.standard-proposal-resubmission-after-decline"
+    permission: "tech:permission/standards-proposal-drafting/approve-standard-proposal"
+    callers:
+      roles:
+        - "tech:role/standards-proposer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/standards-proposer"
+      moment: before_effect
+      what_is_approved: "That the draft is the Technical Team's proposal and goes to Standards."
+    open: true
+    open_note: "Contract open questions 3 to 5: consultation first, what a proposal holds, resubmission after a return."
+
+  - id: "tech:operation/standards-proposal-drafting/decline-standard-draft"
+    purpose: "Decline a draft, so that nothing is submitted to Standards."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Standards proposer role does not own the draft as a proposal.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws nothing already submitted and changes no standard in force.
+    inputs:
+      - fact: "A draft awaiting the Standards proposer"
+        from: "tech:subdomain/technical-standards"
+        personal_data: false
+        required: always
+      - fact: "The Standards proposer's decision"
+        from: "tech:role/standards-proposer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A draft awaiting the Standards proposer"
+        to: "tech:subdomain/technical-standards"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "tech.not-found.standard-proposal-draft-not-found"
+      - "tech.declined.standard-proposal-draft-not-accepted"
+    permission: "tech:permission/standards-proposal-drafting/decline-standard-draft"
+    callers:
+      roles:
+        - "tech:role/standards-proposer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/standards-proposer"
+      moment: before_effect
+      what_is_approved: "That the draft is not submitted."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/standards-proposal-drafting/read-standard-proposal"
+    purpose: "Read a submitted proposal and the decision Standards returned on it."
+    kind: query
+    when_to_use: >-
+      Use it to see what the Technical Team proposed and whether Standards approved it or returned it
+      with reasons, for example before drafting a revision.
+    when_not_to_use: >-
+      It changes nothing. It never returns a draft as a proposal or a proposal as an approved standard;
+      the standards in force are read from Standards' publication.
+    inputs:
+      - fact: "Which proposal is asked for"
+        from: "tech:subdomain/technical-standards"
+        personal_data: false
+        required: always
+      - fact: "Standards' decision on the proposal"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: conditional
+        note: "Once Standards has decided; an input fact, received on the row 'proposed ⇄ approved standards (Standards)'."
+    outputs:
+      - fact: "The proposal with Standards' decision"
+        to: "tech:role/standards-proposer"
+        personal_data: false
+    preconditions: [5]
+    guarantees: [4]
+    errors:
+      - "tech.not-found.standard-proposal-not-found"
+    permission: "tech:permission/standards-proposal-drafting/read-standard-proposal"
+    callers:
+      roles:
+        - "tech:role/standards-proposer"
+        - "tech:role/reference-architect"
+        - "mgmt:role/standards-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Cross-domain contract open question 3: by when Standards decides."
+
+events:
+  - id: "tech:event/standards-proposal-drafting/standard-proposed"
+    direction: emits
+    fact: "A proposed standard or revision"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/technical-standards-to-standards-proposed-and-approved-standards"
+    counterpart: "mgmt:subdomain/standards"
+    operation: "tech:operation/standards-proposal-drafting/approve-standard-proposal"
+  - id: "tech:event/standards-proposal-drafting/retirement-proposed"
+    direction: emits
+    fact: "A proposal to retire a standard"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/technical-standards-to-standards-retirement-proposals-and-exception-advice"
+    counterpart: "mgmt:subdomain/standards"
+    operation: "tech:operation/standards-proposal-drafting/approve-standard-proposal"
+
+open_questions:
+  - "No operation drafts from a packaged innovation: the stage 7 route of tech:journey/innovation-packaging-and-release is undecided (contract open question 1)."
+  - "No operation takes in a team's request for a standard or retirement: no intake capability or row exists (contract open question 2)."
+  - "No operation consults the teams before submission (contract open question 3)."
+  - "The Management side (mgmt:capability/technical-standards-approval) has no contract or event id for receiving a proposal; the two sides' ids are to be aligned by the main session."
+  - "Other journeys use this capability; those uses are outside this design."
+  - "No review of the personal-data flags by Data Management & Security has been done."

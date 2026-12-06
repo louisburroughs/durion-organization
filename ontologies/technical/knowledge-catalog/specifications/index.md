@@ -13,6 +13,8 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Advancement criteria definition](advancement-criteria-definition.feature) | 5 scenarios. | draft |
 | [Agent action observability](agent-action-observability.feature) | 5 scenarios. | draft |
 | [Agent action trail tooling](agent-action-trail-tooling.feature) | 5 scenarios. | draft |
+| [Agent-conducted practitioner interviews](agent-conducted-practitioner-interviews.feature) | 4 scenarios. | draft |
+| [Agent confirmation and halt controls](agent-confirmation-and-halt-controls.feature) | 5 scenarios. | draft |
 | [Agent evaluation tooling](agent-evaluation-tooling.feature) | 5 scenarios. | draft |
 | [Agent framework evaluation](agent-framework-evaluation.feature) | 5 scenarios. | draft |
 | [Agent-led domain research](agent-led-domain-research.feature) | 5 scenarios. | draft |
@@ -88,6 +90,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Readiness review](readiness-review.feature) | 4 scenarios. | draft |
 | [Recommendation and adoption register](recommendation-and-adoption-register.feature) | 5 scenarios. | draft |
 | [Recommended component watch](recommended-component-watch.feature) | 4 scenarios. | draft |
+| [Registry and data catalog alignment](registry-and-data-catalog-alignment.feature) | 5 scenarios. | draft |
 | [Research agenda setting](research-agenda-setting.feature) | 4 scenarios. | draft |
 | [Research method piloting](research-method-piloting.feature) | 5 scenarios. | draft |
 | [Research partnership coordination](research-partnership-coordination.feature) | 5 scenarios. | draft |

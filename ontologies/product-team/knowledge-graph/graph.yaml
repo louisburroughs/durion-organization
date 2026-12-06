@@ -853,6 +853,7 @@ nodes:
       mode: ai-autonomous
       provider: in-house
       mode_reason: "Tagging and clustering recurring questions and complaints is classification AI can do unattended, with outcomes reviewed in feedback and discovery."
+    sources: ["pt:catalog/capability/support-issue-pattern-capture", "pt:catalog/contract/support-issue-pattern-capture"]
   - id: pt:capability/support-service-design
     type: Capability
     label: "Support service design"
@@ -1067,6 +1068,7 @@ nodes:
       mode_reason: "Detecting content that lags a catalog change can be programmed and AI can redraft it; a person approves the update."
 
   # Capabilities of Domain modeling & context mapping
+    sources: ["pt:catalog/capability/help-content-currency", "pt:catalog/contract/help-content-currency"]
   - id: pt:capability/strategic-domain-modeling
     type: Capability
     label: "Strategic domain modeling"
@@ -1292,6 +1294,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft the correction and notify everything that relies on the entry; a role holder approves the corrected meaning and the notice."
+    sources: ["pt:catalog/capability/catalog-error-correction", "pt:catalog/contract/catalog-error-correction"]
   - id: pt:capability/catalog-version-history
     type: Capability
     label: "Catalog version history"
@@ -11117,6 +11120,51 @@ nodes:
       status: draft
       glossary: pt:catalog/glossary
     sources: ["pt:catalog/glossary"]
+  - id: pt:specification/catalog-error-correction
+    type: Document
+    label: "Catalog error correction (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/catalog-error-correction"]
+  - id: pt:specification/help-content-currency
+    type: Document
+    label: "Help content currency (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/help-content-currency"]
+  - id: pt:specification/support-issue-pattern-capture
+    type: Document
+    label: "Support issue pattern capture (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/support-issue-pattern-capture"]
+  - id: pt:contract/catalog-error-correction
+    type: Document
+    label: "Catalog error correction: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/catalog-error-correction"]
+  - id: pt:contract/help-content-currency
+    type: Document
+    label: "Help content currency: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/help-content-currency"]
+  - id: pt:contract/support-issue-pattern-capture
+    type: Document
+    label: "Support issue pattern capture: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/support-issue-pattern-capture"]
 
 edges:
   - from: pt:domain/product-development
@@ -28789,3 +28837,48 @@ edges:
     props:
       basis: "tech:catalog/contract/model-reuse-compatibility-assessment"
       note: "Journey order, stage 8 then stage 9"
+  - from: pt:capability/catalog-error-correction
+    to: pt:policy/catalog-updated-before-behavior-changes
+    type: governed_by
+  - from: pt:capability/catalog-error-correction
+    to: pt:policy/domain-agents-propose-stewards-decide
+    type: governed_by
+  - from: pt:capability/catalog-error-correction
+    to: pt:policy/team-owns-and-oversees-its-own-ai-agent
+    type: governed_by
+  - from: pt:capability/catalog-error-correction
+    to: pt:specification/catalog-error-correction
+    type: documented_by
+  - from: pt:capability/help-content-currency
+    to: pt:policy/catalog-updated-before-behavior-changes
+    type: governed_by
+  - from: pt:capability/help-content-currency
+    to: pt:specification/help-content-currency
+    type: documented_by
+  - from: pt:capability/support-issue-pattern-capture
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/support-issue-pattern-capture
+    to: pt:policy/evidence-becomes-knowledge-only-through-the-catalog
+    type: governed_by
+  - from: pt:capability/support-issue-pattern-capture
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: pt:capability/support-issue-pattern-capture
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: pt:capability/support-issue-pattern-capture
+    to: pt:specification/support-issue-pattern-capture
+    type: documented_by
+  - from: pt:capability/catalog-error-correction
+    to: pt:contract/catalog-error-correction
+    type: documented_by
+  - from: pt:capability/help-content-currency
+    to: pt:contract/help-content-currency
+    type: documented_by
+  - from: pt:capability/help-content-currency
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: pt:capability/support-issue-pattern-capture
+    to: pt:contract/support-issue-pattern-capture
+    type: documented_by

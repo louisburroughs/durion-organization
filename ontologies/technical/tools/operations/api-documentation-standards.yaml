@@ -1,0 +1,206 @@
+# Tool design for the capability "API documentation standards". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/api-documentation-standards, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here documents a team's API, runs anything in a team's
+# pipeline, or makes an unapproved standard binding on any team.
+
+id: "tech:tools/operations/api-documentation-standards"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/api-documentation-standards"
+contract: "tech:catalog/contract/api-documentation-standards"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "tech:operation/api-documentation-standards/propose-api-documentation-standards-revision"
+    purpose: "Draft a revision of the API documentation standards from the gaps found, and put it to the API contract steward."
+    kind: command
+    when_to_use: >-
+      Use it when gaps in the standards are found: teams or generators need more from API documentation,
+      or the OpenAPI specification changes. An AI agent may draft the revision; it goes nowhere until
+      the API contract steward approves it.
+    when_not_to_use: >-
+      It changes nothing in the standards in force, binds no team and documents no team's API.
+    inputs:
+      - fact: "Gaps in the standards"
+        from: "tech:role/api-contract-steward"
+        personal_data: false
+        required: always
+        note: "Also from the MCP generator maintainer. Open: no row carries a Product Team's gap report (contract open question 2)."
+      - fact: "The OpenAPI specification"
+        from: "external party: specification bodies"
+        personal_data: false
+        required: conditional
+        note: "When it changes, or a revision depends on it; translated at the anti-corruption layer."
+      - fact: "Guide 5's documentation rule"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "guidelines/product-ontology/05-contracts-and-tools.md (Established); how the standards relate to it is open (contract open question 5)."
+    outputs:
+      - fact: "A drafted revision, awaiting approval"
+        to: "tech:role/api-contract-steward"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 3]
+    errors:
+      - "tech.declined.unapproved-api-documentation-standards-not-binding"
+      - "tech.declined.teams-document-their-own-apis"
+      - "tech.undecided.api-documentation-standards-route-to-teams"
+    permission: "tech:permission/api-documentation-standards/propose-api-documentation-standards-revision"
+    callers:
+      roles:
+        - "tech:role/api-contract-steward"
+        - "tech:role/mcp-generator-maintainer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/api-contract-steward"
+      moment: before_effect
+      what_is_approved: "That the drafted revision may go further, toward a proposal for standards approval."
+    open: true
+    open_note: "Gap reports from Product Teams and the relation to guide 5 are open (contract open questions 2 and 5)."
+
+  - id: "tech:operation/api-documentation-standards/approve-api-documentation-standards-revision"
+    purpose: "Approve a drafted revision, so that it is ready to be proposed for standards approval."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the API contract steward role has checked the drafted revision
+      against the gaps and guide 5 and approves it.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not change the standards in force and binds no team;
+      only Standards' approval does that.
+    inputs:
+      - fact: "A drafted revision"
+        from: "tech:subdomain/api-documentation-contract-tooling"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline of the revision"
+        from: "tech:role/api-contract-steward"
+        personal_data: false
+        required: always
+        note: "Here: approved."
+    outputs:
+      - fact: "An approved revision, ready to be proposed for standards approval"
+        to: "open"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "tech.not-found.api-documentation-standards-revision-not-found"
+      - "tech.not-ready.api-documentation-standards-revision-not-approved"
+      - "tech.undecided.api-documentation-standards-ownership"
+    permission: "tech:permission/api-documentation-standards/approve-api-documentation-standards-revision"
+    callers:
+      roles:
+        - "tech:role/api-contract-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/api-contract-steward"
+      moment: before_effect
+      what_is_approved: "That the revision is ready to be proposed for standards approval as it stands."
+    open: true
+    open_note: "Where an approved revision goes, Technical standards or elsewhere, is open (contract open question 1)."
+
+  - id: "tech:operation/api-documentation-standards/decline-api-documentation-standards-revision"
+    purpose: "Decline a drafted revision, so that it goes nowhere and the standards in force stay as they are."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the API contract steward role finds the drafted revision does not
+      close the gaps, or misreads guide 5 or the OpenAPI specification.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws nothing Standards has approved.
+    inputs:
+      - fact: "A drafted revision"
+        from: "tech:subdomain/api-documentation-contract-tooling"
+        personal_data: false
+        required: always
+      - fact: "The approval or the decline of the revision"
+        from: "tech:role/api-contract-steward"
+        personal_data: false
+        required: always
+        note: "Here: declined."
+    outputs:
+      - fact: "That a revision does not stand"
+        to: "tech:subdomain/api-documentation-contract-tooling"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "tech.not-found.api-documentation-standards-revision-not-found"
+      - "tech.declined.api-documentation-standards-revision-not-accepted"
+    permission: "tech:permission/api-documentation-standards/decline-api-documentation-standards-revision"
+    callers:
+      roles:
+        - "tech:role/api-contract-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/api-contract-steward"
+      moment: before_effect
+      what_is_approved: "That the drafted revision is declined and goes no further."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/api-documentation-standards/read-api-documentation-standards"
+    purpose: "Read the current API documentation standards, with whether Standards has approved them or they are advice."
+    kind: query
+    when_to_use: >-
+      Use it when a team updates its API documentation after a contract change, or when OpenAPI
+      generation or documentation checks need to know what the documentation must meet.
+    when_not_to_use: >-
+      It never returns a draft as the standards in force and makes nothing binding. It documents
+      no API and says nothing about whether the pipeline rejects documentation.
+    inputs:
+      - fact: "Which standards are asked for"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "An input fact, not a request to approve. Product Team roles reach this by no recorded row (contract open question 2)."
+      - fact: "Whether Standards has approved them"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The current API documentation standards, with their status"
+        to: "open"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [3, 4, 5]
+    errors:
+      - "tech.not-found.api-documentation-standards-not-found"
+      - "tech.declined.unapproved-api-documentation-standards-not-binding"
+      - "tech.declined.teams-document-their-own-apis"
+      - "tech.undecided.api-documentation-standards-route-to-teams"
+      - "mgmt.undecided.standard-version-and-transition-rules"
+    permission: "tech:permission/api-documentation-standards/read-api-documentation-standards"
+    callers:
+      roles:
+        - "tech:role/api-contract-steward"
+        - "tech:role/mcp-generator-maintainer"
+        - "tech:role/pipeline-tooling-engineer"
+        - "tech:role/standards-proposer"
+        - "pt:role/contract-and-tool-curator"
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The route to Product Team roles and the version rule are open (contract open questions 2 and 6)."
+
+open_questions:
+  - "No event is emitted: no cross-domain contract carries an approved revision onward; the only row naming the standards runs from Technical standards into this subdomain and its owner is open (contract open question 1)."
+  - "No operation checks a team's documentation against the standards: rejection in the pipeline is not decided and sits in CI/CD practices & pipeline tooling (contract open question 4)."
+  - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the standards and their revisions name no person."

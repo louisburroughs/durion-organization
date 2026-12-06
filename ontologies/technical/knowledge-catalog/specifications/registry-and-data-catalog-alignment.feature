@@ -1,0 +1,48 @@
+# id: tech:catalog/specification/registry-and-data-catalog-alignment
+# status: draft
+# steward: TBD
+# capability: tech:capability/registry-and-data-catalog-alignment
+# sources: ontologies/technical/domain-models/context-map.md (Business Support Team, "data catalog, stewardship";
+#          external parties, "knowledge formats"),
+#          ontologies/business-support/domain-models/journey-map.md (Bringing a business data asset under governance,
+#          stage 4),
+#          ontologies/technical/domain-models/journey-map.md (Aligning the registry with the data catalog, outcome and
+#          stages 1 to 3),
+#          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
+#          bss:catalog/contract/data-catalog-maintenance
+# rules: tech:catalog/policy/shared-semantic-models-are-governed-by-the-team-that-built-them;
+#        bss:catalog/policy/data-catalog-leaves-product-ontologies-with-their-teams
+# Not covered, because undecided: which side changes when the registry and the catalog disagree; the knowledge
+# formats of either side; whether the Data steward approves a difference; assets with no registered model; review
+# points. See Open questions in capabilities/registry-and-data-catalog-alignment.md.
+Feature: Registry and data catalog alignment
+
+  Scenario: The registry entry and the data catalog entry for an asset are compared and differences are listed
+    Given a business data asset under governance has a data catalog entry and a registered model
+    When the Semantic registry curator's agent compares the registry entry with the data catalog entry
+    Then where they agree, the agreement is recorded
+    And every difference is listed for the Semantic registry curator and the Data steward
+
+  Scenario: A proposed alignment of the registry changes nothing until the Semantic registry curator approves it
+    Given the agent has proposed an alignment of a registry entry with the data catalog
+    When the Semantic registry curator has not yet approved it
+    Then the registry entry is unchanged
+    And once the curator approves it, the registry entry is aligned and the approval is recorded with it
+
+  Scenario: A declined alignment does not stand
+    Given the agent has proposed an alignment of a registry entry with the data catalog
+    When the Semantic registry curator declines it
+    Then the registry entry is unchanged
+    And the difference stays listed
+
+  Scenario: Alignment makes and changes no data catalog entry
+    Given a difference lies on the data catalog's side
+    When the registry and the data catalog are aligned
+    Then no data catalog entry has been made or changed by alignment
+    And the difference is listed for the Data steward
+
+  Scenario: Alignment never changes the meaning of a registered model
+    Given a difference could be settled only by changing a registered model's meaning
+    When the registry and the data catalog are aligned
+    Then the model is unchanged
+    And the difference is listed with the model's governing team named

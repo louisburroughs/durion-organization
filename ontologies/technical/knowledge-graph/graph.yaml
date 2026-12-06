@@ -287,6 +287,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Passing recommended innovations and their adopters to the register is a rule-based data transfer needing no judgement."
+    sources: ["tech:catalog/capability/innovation-adoption-register", "tech:catalog/contract/innovation-adoption-register"]
   - id: tech:capability/adopter-fault-notification
     type: Capability
     label: "Adopter fault notification"
@@ -460,6 +461,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Tooling gathers the measurements and AI drafts the assessment; a role holder judges which gaps justify changing the methods."
+    sources: ["tech:catalog/capability/ontology-practice-assessment", "tech:catalog/contract/ontology-practice-assessment"]
   - id: tech:capability/ontology-rule-correction-method
     type: Capability
     label: "Ontology rule correction method"
@@ -495,6 +497,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "Recording a model with its governing team is rule-driven record keeping; a role checks an entry only where its description is unclear."
+    sources: ["tech:catalog/capability/semantic-model-registration", "tech:catalog/contract/semantic-model-registration"]
   - id: tech:capability/model-reuse-compatibility-assessment
     type: Capability
     label: "Model reuse compatibility assessment"
@@ -529,6 +532,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Format comparison is automatable and AI can propose alignments; changes touch another team's catalog, so a role holder approves each one."
+    sources: ["tech:catalog/capability/registry-and-data-catalog-alignment"]
   - id: tech:capability/model-adoption-record
     type: Capability
     label: "Model adoption record"
@@ -561,6 +565,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Designing how practitioners are interviewed needs a person's judgement about people and trust; AI helps draft guides and analyse results."
+    sources: ["tech:catalog/capability/ai-assisted-interview-method", "tech:catalog/contract/ai-assisted-interview-method"]
   - id: tech:capability/practitioner-observation-method
     type: Capability
     label: "Practitioner observation method"
@@ -571,6 +576,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Deciding how to observe people at work and what counts as evidence needs human judgement; AI helps structure and summarise."
+    sources: ["tech:catalog/capability/practitioner-observation-method", "tech:catalog/contract/practitioner-observation-method"]
   - id: tech:capability/practitioner-research-safeguards
     type: Capability
     label: "Practitioner research safeguards"
@@ -594,6 +600,7 @@ nodes:
       mode_reason: "Pilots happen with real practitioners, which needs a person present to build trust and judge how the method worked."
 
   # Capabilities of Specification & contract methods
+    sources: ["tech:catalog/capability/research-method-piloting", "tech:catalog/contract/research-method-piloting"]
   - id: tech:capability/story-to-capability-decomposition-method
     type: Capability
     label: "Story-to-capability decomposition method"
@@ -662,6 +669,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Comparing ontology entries with their sources' dates and versions is a programmable check needing no judgement."
+    sources: ["tech:catalog/capability/ontology-freshness-measurement", "tech:catalog/contract/ontology-freshness-measurement"]
   - id: tech:capability/ontology-consistency-checking
     type: Capability
     label: "Ontology consistency checking"
@@ -707,6 +715,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft and test the research method on real domains; a role holder approves each version before teams rely on it."
+    sources: ["tech:catalog/capability/agent-led-domain-research", "tech:catalog/contract/agent-led-domain-research"]
   - id: tech:capability/ambiguity-detection
     type: Capability
     label: "Ambiguity detection"
@@ -717,6 +726,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI drafts the detection method and trial results; a role holder approves it, since missed ambiguities mislead stewards."
+    sources: ["tech:catalog/capability/ambiguity-detection", "tech:catalog/contract/ambiguity-detection"]
   - id: tech:capability/rule-proposal-for-stewards
     type: Capability
     label: "Rule proposal for stewards"
@@ -740,6 +750,7 @@ nodes:
       mode_reason: "Adapting interviews for agents depends on practitioners' trust and consent, so a person designs and trials it with AI help."
 
   # Capabilities of MCP tool generation
+    sources: ["tech:catalog/capability/agent-conducted-practitioner-interviews", "tech:catalog/contract/agent-conducted-practitioner-interviews"]
   - id: tech:capability/mcp-tool-catalog-generation
     type: Capability
     label: "MCP tool catalog generation"
@@ -773,6 +784,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Once packaged, regeneration on every delivery is a pipeline step with no judgement; a role owns the packaging rules."
+    sources: ["tech:catalog/capability/tool-catalog-refresh-in-pipelines", "tech:catalog/contract/tool-catalog-refresh-in-pipelines"]
   - id: tech:capability/mcp-specification-tracking
     type: Capability
     label: "MCP specification tracking"
@@ -874,6 +886,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "These are the safeguards over agents, so a person designs and verifies them with AI help; the controls run as code."
+    sources: ["tech:catalog/capability/agent-confirmation-and-halt-controls"]
   - id: tech:capability/agent-action-trail-tooling
     type: Capability
     label: "Agent action trail tooling"
@@ -885,6 +898,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI builds the recording tooling and a role holder approves its completeness; the recording itself is plain code."
+    sources: ["tech:catalog/capability/agent-action-trail-tooling", "tech:catalog/contract/agent-action-trail-tooling"]
   - id: tech:capability/agent-tooling-fault-notification
     type: Capability
     label: "Agent tooling fault notification"
@@ -964,6 +978,7 @@ nodes:
       mode_reason: "Coding agents can build the demonstration; a role sets what it must show and confirms it honestly demonstrates the value."
 
   # Capabilities of Architecture decision practice (ADRs)
+    sources: ["tech:catalog/capability/architecture-demonstration", "tech:catalog/contract/architecture-demonstration"]
   - id: tech:capability/adr-method-and-templates
     type: Capability
     label: "ADR method and templates"
@@ -1019,6 +1034,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "AI can draft, revise or propose retirement; a role must own each proposal submitted because approved standards bind every team."
+    sources: ["tech:catalog/capability/standards-proposal-drafting", "tech:catalog/contract/standards-proposal-drafting"]
   - id: tech:capability/security-policy-incorporation
     type: Capability
     label: "Security policy incorporation"
@@ -1029,6 +1045,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can map policy clauses into draft standards; a role confirms nothing in Business Support's policy was lost or altered."
+    sources: ["tech:catalog/capability/security-policy-incorporation", "tech:catalog/contract/security-policy-incorporation"]
   - id: tech:capability/standards-check-definition
     type: Capability
     label: "Standards check definition"
@@ -1269,6 +1286,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI builds and maintains templates and tooling; a role approves each release because every Product Team's pipeline inherits it."
+    sources: ["tech:catalog/capability/pipeline-tooling-provision", "tech:catalog/contract/pipeline-tooling-provision"]
   - id: tech:capability/documentation-and-permissions-checks
     type: Capability
     label: "Documentation and permissions checks"
@@ -1280,6 +1298,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "Presence and staleness checks are rules in code; a role owns the rules and approves AI-drafted changes to them."
+    sources: ["tech:catalog/capability/documentation-and-permissions-checks", "tech:catalog/contract/documentation-and-permissions-checks"]
   - id: tech:capability/mcp-catalog-refresh
     type: Capability
     label: "MCP catalog refresh"
@@ -1301,6 +1320,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI packages the checks and agent automation as pipeline steps; a role approves the packaging, and the steps then run as code."
+    sources: ["tech:catalog/capability/ontology-check-integration", "tech:catalog/contract/ontology-check-integration"]
   - id: tech:capability/component-inventory-tooling
     type: Capability
     label: "Component inventory tooling"
@@ -1427,6 +1447,7 @@ nodes:
       mode_reason: "AI builds the trail and monitoring tooling; a role approves it because accountability for agent actions depends on a complete trail."
 
   # Capabilities of API documentation & contract tooling
+    sources: ["tech:catalog/capability/agent-action-observability", "tech:catalog/contract/agent-action-observability"]
   - id: tech:capability/api-documentation-standards
     type: Capability
     label: "API documentation standards"
@@ -1437,6 +1458,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI drafts and maintains the standards; a role approves each revision before it is proposed for standards approval."
+    sources: ["tech:catalog/capability/api-documentation-standards", "tech:catalog/contract/api-documentation-standards"]
   - id: tech:capability/openapi-specification-generation
     type: Capability
     label: "OpenAPI specification generation"
@@ -1458,6 +1480,7 @@ nodes:
       mode: deterministic
       provider: in-house
       mode_reason: "Comparing two versions of a contract for incompatible changes is rule-based and runs as code."
+    sources: ["tech:catalog/capability/contract-compatibility-checking", "tech:catalog/contract/contract-compatibility-checking"]
   - id: tech:capability/permissions-file-tooling
     type: Capability
     label: "Permissions file tooling"
@@ -8686,6 +8709,359 @@ nodes:
       status: draft
       glossary: tech:catalog/glossary
     sources: ["tech:catalog/glossary"]
+  - id: tech:specification/agent-action-observability
+    type: Document
+    label: "Agent action observability (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/agent-action-observability"]
+  - id: tech:specification/agent-action-trail-tooling
+    type: Document
+    label: "Agent action trail tooling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/agent-action-trail-tooling"]
+  - id: tech:specification/agent-conducted-practitioner-interviews
+    type: Document
+    label: "Agent-conducted practitioner interviews (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/agent-conducted-practitioner-interviews"]
+  - id: tech:specification/agent-confirmation-and-halt-controls
+    type: Document
+    label: "Agent confirmation and halt controls (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/agent-confirmation-and-halt-controls"]
+  - id: tech:specification/agent-led-domain-research
+    type: Document
+    label: "Agent-led domain research (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/agent-led-domain-research"]
+  - id: tech:specification/ai-assisted-interview-method
+    type: Document
+    label: "AI-assisted interview method (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/ai-assisted-interview-method"]
+  - id: tech:specification/ambiguity-detection
+    type: Document
+    label: "Ambiguity detection (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/ambiguity-detection"]
+  - id: tech:specification/api-documentation-standards
+    type: Document
+    label: "API documentation standards (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/api-documentation-standards"]
+  - id: tech:specification/architecture-demonstration
+    type: Document
+    label: "Architecture demonstration (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/architecture-demonstration"]
+  - id: tech:specification/contract-compatibility-checking
+    type: Document
+    label: "Contract compatibility checking (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/contract-compatibility-checking"]
+  - id: tech:specification/documentation-and-permissions-checks
+    type: Document
+    label: "Documentation and permissions checks (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/documentation-and-permissions-checks"]
+  - id: tech:specification/innovation-adoption-register
+    type: Document
+    label: "Innovation adoption reporting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/innovation-adoption-register"]
+  - id: tech:specification/ontology-check-integration
+    type: Document
+    label: "Ontology check integration (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/ontology-check-integration"]
+  - id: tech:specification/ontology-freshness-measurement
+    type: Document
+    label: "Ontology freshness measurement (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/ontology-freshness-measurement"]
+  - id: tech:specification/ontology-practice-assessment
+    type: Document
+    label: "Ontology practice assessment (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/ontology-practice-assessment"]
+  - id: tech:specification/pipeline-tooling-provision
+    type: Document
+    label: "Pipeline tooling provision (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/pipeline-tooling-provision"]
+  - id: tech:specification/practitioner-observation-method
+    type: Document
+    label: "Practitioner observation method (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/practitioner-observation-method"]
+  - id: tech:specification/registry-and-data-catalog-alignment
+    type: Document
+    label: "Registry and data catalog alignment (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/registry-and-data-catalog-alignment"]
+  - id: tech:specification/research-method-piloting
+    type: Document
+    label: "Research method piloting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/research-method-piloting"]
+  - id: tech:specification/security-policy-incorporation
+    type: Document
+    label: "Security policy incorporation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/security-policy-incorporation"]
+  - id: tech:specification/semantic-model-registration
+    type: Document
+    label: "Semantic model registration (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/semantic-model-registration"]
+  - id: tech:specification/standards-proposal-drafting
+    type: Document
+    label: "Standards proposal drafting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/standards-proposal-drafting"]
+  - id: tech:specification/tool-catalog-refresh-in-pipelines
+    type: Document
+    label: "Tool-catalog refresh in pipelines (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/tool-catalog-refresh-in-pipelines"]
+  - id: tech:contract/agent-action-observability
+    type: Document
+    label: "Agent action observability: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/agent-action-observability"]
+  - id: tech:contract/agent-action-trail-tooling
+    type: Document
+    label: "Agent action trail tooling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/agent-action-trail-tooling"]
+  - id: tech:contract/agent-conducted-practitioner-interviews
+    type: Document
+    label: "Agent-conducted practitioner interviews: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/agent-conducted-practitioner-interviews"]
+  - id: tech:contract/agent-led-domain-research
+    type: Document
+    label: "Agent-led domain research: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/agent-led-domain-research"]
+  - id: tech:contract/ai-assisted-interview-method
+    type: Document
+    label: "AI-assisted interview method: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/ai-assisted-interview-method"]
+  - id: tech:contract/ambiguity-detection
+    type: Document
+    label: "Ambiguity detection: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/ambiguity-detection"]
+  - id: tech:contract/api-documentation-standards
+    type: Document
+    label: "API documentation standards: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/api-documentation-standards"]
+  - id: tech:contract/architecture-demonstration
+    type: Document
+    label: "Architecture demonstration: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/architecture-demonstration"]
+  - id: tech:contract/contract-compatibility-checking
+    type: Document
+    label: "Contract compatibility checking: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/contract-compatibility-checking"]
+  - id: tech:contract/documentation-and-permissions-checks
+    type: Document
+    label: "Documentation and permissions checks: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/documentation-and-permissions-checks"]
+  - id: tech:contract/innovation-adoption-register
+    type: Document
+    label: "Innovation adoption reporting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/innovation-adoption-register"]
+  - id: tech:contract/mcp-tool-generation-to-ci-cd-practices-pipeline-tooling-tool-catalog-refresh
+    type: Document
+    label: "MCP tool generation to CI/CD practices & pipeline tooling, tool-catalog refresh: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/mcp-tool-generation-to-ci-cd-practices-pipeline-tooling-tool-catalog-refresh"]
+  - id: tech:contract/ontology-check-integration
+    type: Document
+    label: "Ontology check integration: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/ontology-check-integration"]
+  - id: tech:contract/ontology-freshness-measurement
+    type: Document
+    label: "Ontology freshness measurement: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/ontology-freshness-measurement"]
+  - id: tech:contract/ontology-practice-assessment
+    type: Document
+    label: "Ontology practice assessment: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/ontology-practice-assessment"]
+  - id: tech:contract/pipeline-tooling-provision
+    type: Document
+    label: "Pipeline tooling provision: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/pipeline-tooling-provision"]
+  - id: tech:contract/practitioner-observation-method
+    type: Document
+    label: "Practitioner observation method: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/practitioner-observation-method"]
+  - id: tech:contract/practitioner-research-methods-to-domain-agent-methods-interview-observation-agents
+    type: Document
+    label: "Practitioner research methods to Domain agent methods, interview & observation agents: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/practitioner-research-methods-to-domain-agent-methods-interview-observation-agents"]
+  - id: tech:contract/research-method-piloting
+    type: Document
+    label: "Research method piloting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/research-method-piloting"]
+  - id: tech:contract/security-policy-incorporation
+    type: Document
+    label: "Security policy incorporation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/security-policy-incorporation"]
+  - id: tech:contract/semantic-model-registration
+    type: Document
+    label: "Semantic model registration: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/semantic-model-registration"]
+  - id: tech:contract/standards-proposal-drafting
+    type: Document
+    label: "Standards proposal drafting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/standards-proposal-drafting"]
+  - id: tech:contract/technical-standards-to-standards-proposed-and-approved-standards
+    type: Document
+    label: "Technical standards to Standards, proposed and approved standards: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/technical-standards-to-standards-proposed-and-approved-standards"]
+  - id: tech:contract/tool-catalog-refresh-in-pipelines
+    type: Document
+    label: "Tool-catalog refresh in pipelines: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/tool-catalog-refresh-in-pipelines"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -21471,3 +21847,312 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
+  - from: tech:capability/agent-action-observability
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/agent-action-observability
+    to: pt:policy/team-owns-and-oversees-its-own-ai-agent
+    type: governed_by
+  - from: tech:capability/agent-action-observability
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/agent-action-observability
+    to: tech:specification/agent-action-observability
+    type: documented_by
+  - from: tech:capability/agent-action-trail-tooling
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/agent-action-trail-tooling
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/agent-action-trail-tooling
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/agent-action-trail-tooling
+    to: pt:policy/team-owns-and-oversees-its-own-ai-agent
+    type: governed_by
+  - from: tech:capability/agent-action-trail-tooling
+    to: tech:specification/agent-action-trail-tooling
+    type: documented_by
+  - from: tech:capability/agent-conducted-practitioner-interviews
+    to: tech:policy/practitioner-research-safeguards-consent-minimal-data-access-retention
+    type: governed_by
+  - from: tech:capability/agent-conducted-practitioner-interviews
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/agent-conducted-practitioner-interviews
+    to: pt:policy/team-owns-and-oversees-its-own-ai-agent
+    type: governed_by
+  - from: tech:capability/agent-conducted-practitioner-interviews
+    to: pt:policy/evidence-becomes-knowledge-only-through-the-catalog
+    type: governed_by
+  - from: tech:capability/agent-conducted-practitioner-interviews
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: tech:capability/agent-conducted-practitioner-interviews
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/agent-conducted-practitioner-interviews
+    to: tech:specification/agent-conducted-practitioner-interviews
+    type: documented_by
+  - from: tech:capability/agent-confirmation-and-halt-controls
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/agent-confirmation-and-halt-controls
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/agent-confirmation-and-halt-controls
+    to: pt:policy/team-owns-and-oversees-its-own-ai-agent
+    type: governed_by
+  - from: tech:capability/agent-confirmation-and-halt-controls
+    to: tech:specification/agent-confirmation-and-halt-controls
+    type: documented_by
+  - from: tech:capability/agent-led-domain-research
+    to: pt:policy/evidence-becomes-knowledge-only-through-the-catalog
+    type: governed_by
+  - from: tech:capability/agent-led-domain-research
+    to: pt:policy/domain-agents-propose-stewards-decide
+    type: governed_by
+  - from: tech:capability/agent-led-domain-research
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/agent-led-domain-research
+    to: tech:specification/agent-led-domain-research
+    type: documented_by
+  - from: tech:capability/ai-assisted-interview-method
+    to: tech:policy/practitioner-research-safeguards-consent-minimal-data-access-retention
+    type: governed_by
+  - from: tech:capability/ai-assisted-interview-method
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/ai-assisted-interview-method
+    to: pt:policy/evidence-becomes-knowledge-only-through-the-catalog
+    type: governed_by
+  - from: tech:capability/ai-assisted-interview-method
+    to: tech:specification/ai-assisted-interview-method
+    type: documented_by
+  - from: tech:capability/ambiguity-detection
+    to: pt:policy/domain-agents-propose-stewards-decide
+    type: governed_by
+  - from: tech:capability/ambiguity-detection
+    to: pt:policy/evidence-becomes-knowledge-only-through-the-catalog
+    type: governed_by
+  - from: tech:capability/ambiguity-detection
+    to: tech:specification/ambiguity-detection
+    type: documented_by
+  - from: tech:capability/api-documentation-standards
+    to: tech:specification/api-documentation-standards
+    type: documented_by
+  - from: tech:capability/architecture-demonstration
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/architecture-demonstration
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/architecture-demonstration
+    to: tech:specification/architecture-demonstration
+    type: documented_by
+  - from: tech:capability/contract-compatibility-checking
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/contract-compatibility-checking
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/contract-compatibility-checking
+    to: pt:policy/catalog-updated-before-behavior-changes
+    type: governed_by
+  - from: tech:capability/contract-compatibility-checking
+    to: tech:specification/contract-compatibility-checking
+    type: documented_by
+  - from: tech:capability/documentation-and-permissions-checks
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/documentation-and-permissions-checks
+    to: tech:specification/documentation-and-permissions-checks
+    type: documented_by
+  - from: tech:capability/innovation-adoption-register
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/innovation-adoption-register
+    to: tech:specification/innovation-adoption-register
+    type: documented_by
+  - from: tech:capability/ontology-check-integration
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/ontology-check-integration
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/ontology-check-integration
+    to: tech:specification/ontology-check-integration
+    type: documented_by
+  - from: tech:capability/ontology-freshness-measurement
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/ontology-freshness-measurement
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/ontology-freshness-measurement
+    to: tech:specification/ontology-freshness-measurement
+    type: documented_by
+  - from: tech:capability/ontology-practice-assessment
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/ontology-practice-assessment
+    to: tech:specification/ontology-practice-assessment
+    type: documented_by
+  - from: tech:capability/pipeline-tooling-provision
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/pipeline-tooling-provision
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/pipeline-tooling-provision
+    to: tech:specification/pipeline-tooling-provision
+    type: documented_by
+  - from: tech:capability/practitioner-observation-method
+    to: tech:policy/practitioner-research-safeguards-consent-minimal-data-access-retention
+    type: governed_by
+  - from: tech:capability/practitioner-observation-method
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/practitioner-observation-method
+    to: pt:policy/evidence-becomes-knowledge-only-through-the-catalog
+    type: governed_by
+  - from: tech:capability/practitioner-observation-method
+    to: tech:specification/practitioner-observation-method
+    type: documented_by
+  - from: tech:capability/registry-and-data-catalog-alignment
+    to: tech:policy/shared-semantic-models-are-governed-by-the-team-that-built-them
+    type: governed_by
+  - from: tech:capability/registry-and-data-catalog-alignment
+    to: bss:policy/data-catalog-leaves-product-ontologies-with-their-teams
+    type: governed_by
+  - from: tech:capability/registry-and-data-catalog-alignment
+    to: tech:specification/registry-and-data-catalog-alignment
+    type: documented_by
+  - from: tech:capability/research-method-piloting
+    to: tech:policy/practitioner-research-safeguards-consent-minimal-data-access-retention
+    type: governed_by
+  - from: tech:capability/research-method-piloting
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: tech:capability/research-method-piloting
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/research-method-piloting
+    to: tech:specification/research-method-piloting
+    type: documented_by
+  - from: tech:capability/security-policy-incorporation
+    to: bss:policy/security-policies-published-once-for-every-team
+    type: governed_by
+  - from: tech:capability/security-policy-incorporation
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: tech:capability/security-policy-incorporation
+    to: tech:specification/security-policy-incorporation
+    type: documented_by
+  - from: tech:capability/semantic-model-registration
+    to: tech:policy/shared-semantic-models-are-governed-by-the-team-that-built-them
+    type: governed_by
+  - from: tech:capability/semantic-model-registration
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/semantic-model-registration
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/semantic-model-registration
+    to: tech:specification/semantic-model-registration
+    type: documented_by
+  - from: tech:capability/standards-proposal-drafting
+    to: bss:policy/security-policies-published-once-for-every-team
+    type: governed_by
+  - from: tech:capability/standards-proposal-drafting
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/standards-proposal-drafting
+    to: tech:specification/standards-proposal-drafting
+    type: documented_by
+  - from: tech:capability/tool-catalog-refresh-in-pipelines
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/tool-catalog-refresh-in-pipelines
+    to: tech:specification/tool-catalog-refresh-in-pipelines
+    type: documented_by
+  - from: tech:capability/agent-action-observability
+    to: tech:contract/agent-action-observability
+    type: documented_by
+  - from: tech:capability/agent-action-trail-tooling
+    to: tech:contract/agent-action-trail-tooling
+    type: documented_by
+  - from: tech:capability/agent-conducted-practitioner-interviews
+    to: tech:contract/agent-conducted-practitioner-interviews
+    type: documented_by
+  - from: tech:capability/agent-led-domain-research
+    to: tech:contract/agent-led-domain-research
+    type: documented_by
+  - from: tech:capability/ai-assisted-interview-method
+    to: tech:contract/ai-assisted-interview-method
+    type: documented_by
+  - from: tech:capability/ambiguity-detection
+    to: tech:contract/ambiguity-detection
+    type: documented_by
+  - from: tech:capability/api-documentation-standards
+    to: tech:contract/api-documentation-standards
+    type: documented_by
+  - from: tech:capability/architecture-demonstration
+    to: tech:contract/architecture-demonstration
+    type: documented_by
+  - from: tech:capability/contract-compatibility-checking
+    to: tech:contract/contract-compatibility-checking
+    type: documented_by
+  - from: tech:capability/documentation-and-permissions-checks
+    to: tech:contract/documentation-and-permissions-checks
+    type: documented_by
+  - from: tech:capability/innovation-adoption-register
+    to: tech:contract/innovation-adoption-register
+    type: documented_by
+  - from: tech:subdomain/mcp-tool-generation
+    to: tech:contract/mcp-tool-generation-to-ci-cd-practices-pipeline-tooling-tool-catalog-refresh
+    type: documented_by
+  - from: tech:subdomain/ci-cd-practices-pipeline-tooling
+    to: tech:contract/mcp-tool-generation-to-ci-cd-practices-pipeline-tooling-tool-catalog-refresh
+    type: documented_by
+  - from: tech:capability/ontology-check-integration
+    to: tech:contract/ontology-check-integration
+    type: documented_by
+  - from: tech:capability/ontology-freshness-measurement
+    to: tech:contract/ontology-freshness-measurement
+    type: documented_by
+  - from: tech:capability/ontology-practice-assessment
+    to: tech:contract/ontology-practice-assessment
+    type: documented_by
+  - from: tech:capability/pipeline-tooling-provision
+    to: tech:contract/pipeline-tooling-provision
+    type: documented_by
+  - from: tech:capability/practitioner-observation-method
+    to: tech:contract/practitioner-observation-method
+    type: documented_by
+  - from: tech:subdomain/practitioner-research-methods
+    to: tech:contract/practitioner-research-methods-to-domain-agent-methods-interview-observation-agents
+    type: documented_by
+  - from: tech:subdomain/domain-agent-methods
+    to: tech:contract/practitioner-research-methods-to-domain-agent-methods-interview-observation-agents
+    type: documented_by
+  - from: tech:capability/research-method-piloting
+    to: tech:contract/research-method-piloting
+    type: documented_by
+  - from: tech:capability/security-policy-incorporation
+    to: tech:contract/security-policy-incorporation
+    type: documented_by
+  - from: tech:capability/semantic-model-registration
+    to: tech:contract/semantic-model-registration
+    type: documented_by
+  - from: tech:capability/standards-proposal-drafting
+    to: tech:contract/standards-proposal-drafting
+    type: documented_by
+  - from: tech:subdomain/technical-standards
+    to: tech:contract/technical-standards-to-standards-proposed-and-approved-standards
+    type: documented_by
+  - from: tech:capability/tool-catalog-refresh-in-pipelines
+    to: tech:contract/tool-catalog-refresh-in-pipelines
+    type: documented_by

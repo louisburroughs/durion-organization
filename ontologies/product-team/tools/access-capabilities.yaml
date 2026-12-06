@@ -343,6 +343,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/catalog-steward
+- id: pt:access/catalog-error-correction
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/catalog-error-correction/propose-entry-correction
+  - pt:permission/catalog-error-correction/approve-entry-correction
+  - pt:permission/catalog-error-correction/decline-entry-correction
+  - pt:permission/catalog-error-correction/issue-correction-notice
+  - pt:permission/catalog-error-correction/read-correction-notice
+  basis: owned_by
+  roles:
+  - pt:role/catalog-steward
 - id: pt:access/catalog-history-for-handover
   label: Check the catalog's history for a handover
   description: Checking that the catalog's history is complete before the ontology passes to successors or a receiving team, and reading the version in force and the state of the published language.
@@ -3658,6 +3671,17 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/continuity-steward
+- id: pt:access/support-issue-pattern-capture
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/support-issue-pattern-capture/record-pattern
+  - pt:permission/support-issue-pattern-capture/list-patterns
+  - pt:permission/support-issue-pattern-capture/list-unanswered-questions
+  basis: owned_by
+  roles:
+  - pt:role/support-specialist
 - id: pt:access/take-in-reasons-for-leaving
   label: Take in reasons for leaving
   description: Record and read the reasons departing customers give, as customer signals.

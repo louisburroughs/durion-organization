@@ -966,6 +966,56 @@ permissions:
   ai_agent: with_person
   description: See whether the approved catalog describes the behaviour a piece of planned work needs.
   described: true
+- id: pt:permission/catalog-error-correction/propose-entry-correction
+  capability: pt:capability/catalog-error-correction
+  kind: command
+  operations:
+  - pt:operation/catalog-error-correction/propose-entry-correction
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/catalog-error-correction/approve-entry-correction
+  capability: pt:capability/catalog-error-correction
+  kind: command
+  operations:
+  - pt:operation/catalog-error-correction/approve-entry-correction
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/catalog-error-correction/decline-entry-correction
+  capability: pt:capability/catalog-error-correction
+  kind: command
+  operations:
+  - pt:operation/catalog-error-correction/decline-entry-correction
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/catalog-error-correction/issue-correction-notice
+  capability: pt:capability/catalog-error-correction
+  kind: command
+  operations:
+  - pt:operation/catalog-error-correction/issue-correction-notice
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/catalog-error-correction/read-correction-notice
+  capability: pt:capability/catalog-error-correction
+  kind: query
+  operations:
+  - pt:operation/catalog-error-correction/read-correction-notice
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/catalog-version-history/record-approved-version
   capability: pt:capability/catalog-version-history
   kind: command
@@ -5536,6 +5586,36 @@ permissions:
   ai_agent: with_person
   description: Lets a member read the team's recorded succession case, which may concern members' futures.
   described: true
+- id: pt:permission/support-issue-pattern-capture/record-pattern
+  capability: pt:capability/support-issue-pattern-capture
+  kind: command
+  operations:
+  - pt:operation/support-issue-pattern-capture/record-pattern
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/support-issue-pattern-capture/list-patterns
+  capability: pt:capability/support-issue-pattern-capture
+  kind: query
+  operations:
+  - pt:operation/support-issue-pattern-capture/list-patterns
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/support-issue-pattern-capture/list-unanswered-questions
+  capability: pt:capability/support-issue-pattern-capture
+  kind: query
+  operations:
+  - pt:operation/support-issue-pattern-capture/list-unanswered-questions
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/support-request-handling/record-request
   capability: pt:capability/support-request-handling
   kind: command
