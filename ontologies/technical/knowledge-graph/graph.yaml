@@ -197,6 +197,7 @@ nodes:
       mode_reason: "Choosing priorities is a judgement the team makes by consensus; AI gathers and ranks the scouting results and stated needs."
 
   # Capabilities of Generalization & validation
+    sources: ["tech:catalog/capability/research-agenda-setting", "tech:catalog/contract/research-agenda-setting"]
   - id: tech:capability/innovation-generalization
     type: Capability
     label: "Innovation generalization"
@@ -318,6 +319,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Designing a method that preserves an ontology across technologies is novel design work; AI helps analyse and draft."
+    sources: ["tech:catalog/capability/migration-method-development", "tech:catalog/contract/migration-method-development"]
   - id: tech:capability/technology-transfer-experiments
     type: Capability
     label: "Technology transfer experiments"
@@ -760,6 +762,7 @@ nodes:
       mode_secondary: [ai-autonomous]
       provider: in-house
       mode_reason: "AI can watch the specification unattended, but each resulting generator change is approved by a role holder before release."
+    sources: ["tech:catalog/capability/mcp-specification-tracking", "tech:catalog/contract/mcp-specification-tracking"]
   - id: tech:capability/generator-fault-notification
     type: Capability
     label: "Generator fault notification"
@@ -1124,6 +1127,7 @@ nodes:
       mode_reason: "AI can draft the warning and the fix and the register gives the recipients; a role decides to warn, correct or withdraw."
 
   # Capabilities of Component sourcing (build or buy)
+    sources: ["tech:catalog/capability/component-advisory-and-withdrawal", "tech:catalog/contract/component-advisory-and-withdrawal"]
   - id: tech:capability/build-or-buy-evaluation
     type: Capability
     label: "Build-or-buy evaluation"
@@ -1289,6 +1293,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "Matching shipped components against advisory, licence and support data is rule-based; AI-drafted upgrades need the Product Team's approval."
+    sources: ["tech:catalog/capability/dependency-watch-tooling", "tech:catalog/contract/dependency-watch-tooling"]
   - id: tech:capability/release-and-roll-back-practice
     type: Capability
     label: "Release and roll-back practice"
@@ -1648,6 +1653,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "Deciding a matter cannot wait and carrying out binding decisions needs accountable people; AI can draft the referral and track actions."
+    sources: ["tech:catalog/capability/emergency-referral-and-response", "tech:catalog/contract/emergency-referral-and-response"]
   - id: tech:capability/conduct-and-conflict-of-interest-application
     type: Capability
     label: "Conduct and conflict-of-interest application"
@@ -7093,6 +7099,104 @@ nodes:
       status: draft
       glossary: tech:catalog/glossary
     sources: ["tech:catalog/glossary"]
+  - id: tech:specification/component-advisory-and-withdrawal
+    type: Document
+    label: "Component advisory and withdrawal (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/component-advisory-and-withdrawal"]
+  - id: tech:specification/dependency-watch-tooling
+    type: Document
+    label: "Dependency watch tooling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/dependency-watch-tooling"]
+  - id: tech:specification/emergency-referral-and-response
+    type: Document
+    label: "Emergency referral and response (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/emergency-referral-and-response"]
+  - id: tech:specification/mcp-specification-tracking
+    type: Document
+    label: "MCP specification tracking (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/mcp-specification-tracking"]
+  - id: tech:specification/research-agenda-setting
+    type: Document
+    label: "Research agenda setting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/research-agenda-setting"]
+  - id: tech:contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
+    type: Document
+    label: "Pipeline tooling and CI checks: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks"]
+  - id: tech:contract/component-advisory-and-withdrawal
+    type: Document
+    label: "Component advisory and withdrawal: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/component-advisory-and-withdrawal"]
+  - id: tech:contract/dependency-watch-tooling
+    type: Document
+    label: "Dependency watch tooling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/dependency-watch-tooling"]
+  - id: tech:contract/emergency-referral-and-response
+    type: Document
+    label: "Emergency referral and response: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/emergency-referral-and-response"]
+  - id: tech:contract/mcp-specification-tracking
+    type: Document
+    label: "MCP specification tracking: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/mcp-specification-tracking"]
+  - id: tech:contract/research-agenda-setting
+    type: Document
+    label: "Research agenda setting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/research-agenda-setting"]
+  - id: tech:specification/migration-method-development
+    type: Document
+    label: "Migration method development (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/migration-method-development"]
+  - id: tech:contract/migration-method-development
+    type: Document
+    label: "Migration method development: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/migration-method-development"]
 
 edges:
   - from: tech:domain/experimentation-innovation
@@ -18255,3 +18359,87 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
+  - from: tech:capability/component-advisory-and-withdrawal
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/component-advisory-and-withdrawal
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/component-advisory-and-withdrawal
+    to: bss:policy/security-policies-published-once-for-every-team
+    type: governed_by
+  - from: tech:capability/component-advisory-and-withdrawal
+    to: pt:policy/team-records-the-components-its-product-ships
+    type: governed_by
+  - from: tech:capability/component-advisory-and-withdrawal
+    to: tech:specification/component-advisory-and-withdrawal
+    type: documented_by
+  - from: tech:capability/dependency-watch-tooling
+    to: pt:policy/team-records-the-components-its-product-ships
+    type: governed_by
+  - from: tech:capability/dependency-watch-tooling
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/dependency-watch-tooling
+    to: tech:specification/dependency-watch-tooling
+    type: documented_by
+  - from: tech:capability/emergency-referral-and-response
+    to: mgmt:policy/cross-team-emergencies-declared-in-enterprise-risk
+    type: governed_by
+  - from: tech:capability/emergency-referral-and-response
+    to: mgmt:policy/outside-communications-in-the-corporations-name
+    type: governed_by
+  - from: tech:capability/emergency-referral-and-response
+    to: tech:specification/emergency-referral-and-response
+    type: documented_by
+  - from: tech:capability/mcp-specification-tracking
+    to: tech:specification/mcp-specification-tracking
+    type: documented_by
+  - from: tech:capability/research-agenda-setting
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: tech:capability/research-agenda-setting
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/research-agenda-setting
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/research-agenda-setting
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: tech:capability/research-agenda-setting
+    to: tech:specification/research-agenda-setting
+    type: documented_by
+  - from: tech:subdomain/ci-cd-practices-pipeline-tooling
+    to: tech:contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
+    type: documented_by
+  - from: tech:capability/component-advisory-and-withdrawal
+    to: tech:contract/component-advisory-and-withdrawal
+    type: documented_by
+  - from: tech:capability/dependency-watch-tooling
+    to: tech:contract/dependency-watch-tooling
+    type: documented_by
+  - from: tech:capability/emergency-referral-and-response
+    to: tech:contract/emergency-referral-and-response
+    type: documented_by
+  - from: tech:capability/mcp-specification-tracking
+    to: tech:contract/mcp-specification-tracking
+    type: documented_by
+  - from: tech:capability/research-agenda-setting
+    to: tech:contract/research-agenda-setting
+    type: documented_by
+  - from: tech:capability/migration-method-development
+    to: mgmt:policy/mandatory-cross-team-change-declared-in-shared-services-management
+    type: governed_by
+  - from: tech:capability/migration-method-development
+    to: tech:policy/tools-development-sandboxes-are-non-production
+    type: governed_by
+  - from: tech:capability/migration-method-development
+    to: tech:policy/one-register-of-recommendations-and-adoptions
+    type: governed_by
+  - from: tech:capability/migration-method-development
+    to: tech:specification/migration-method-development
+    type: documented_by
+  - from: tech:capability/migration-method-development
+    to: tech:contract/migration-method-development
+    type: documented_by

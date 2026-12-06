@@ -570,6 +570,20 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/account-executive
+- id: pt:access/customer-data-loss-handling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/customer-data-loss-handling/record-data-loss
+  - pt:permission/customer-data-loss-handling/propose-data-loss-findings
+  - pt:permission/customer-data-loss-handling/approve-data-loss-findings
+  - pt:permission/customer-data-loss-handling/decline-data-loss-draft
+  - pt:permission/customer-data-loss-handling/issue-data-loss-report
+  - pt:permission/customer-data-loss-handling/read-data-losses
+  basis: owned_by
+  roles:
+  - pt:role/site-reliability-engineer
 - id: pt:access/customer-discovery-research-conduct
   label: Carry out customer discovery research
   description: Frame a research question, record what research with customers found, and read the findings. Involves research material that is personal data.
@@ -950,6 +964,33 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/roadmap-steward
+- id: pt:access/incident-intake-and-reporting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/incident-intake-and-reporting/propose-incident-report
+  - pt:permission/incident-intake-and-reporting/approve-incident-report
+  - pt:permission/incident-intake-and-reporting/propose-customer-incident-notice
+  - pt:permission/incident-intake-and-reporting/approve-customer-incident-notice
+  - pt:permission/incident-intake-and-reporting/issue-emergency-message
+  - pt:permission/incident-intake-and-reporting/list-reported-incidents
+  basis: owned_by
+  roles:
+  - pt:role/support-specialist
+- id: pt:access/incident-response
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/incident-response/record-incident
+  - pt:permission/incident-response/record-incident-handling
+  - pt:permission/incident-response/request-security-incident-handling
+  - pt:permission/incident-response/hand-over-incident-for-referral
+  - pt:permission/incident-response/read-incidents
+  basis: owned_by
+  roles:
+  - pt:role/incident-coordinator
 - id: pt:access/innovation-sharing-with-the-technical-team
   label: Sharing the team's innovations with the Technical Team
   description: Drafting the write-up of an innovation the team discovered, deciding whether it is handed to the Technical Team, and seeing what has been shared.
@@ -1082,6 +1123,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/tmlu-steward
+- id: pt:access/mandatory-change-planning
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/mandatory-change-planning/propose-plan
+  - pt:permission/mandatory-change-planning/approve-plan
+  - pt:permission/mandatory-change-planning/propose-progress-report
+  - pt:permission/mandatory-change-planning/approve-progress-report
+  - pt:permission/mandatory-change-planning/read-plan
+  basis: owned_by
+  roles:
+  - pt:role/work-coordinator
 - id: pt:access/market-study-preparation-and-check
   label: Prepare and check market studies
   description: Preparing a study of the product's market and competitors, checking it and approving or declining it before it informs positioning and pricing.
@@ -1339,6 +1393,18 @@ access_capabilities:
   roles:
   - pt:role/account-executive
   - pt:role/team-finance-steward
+- id: pt:access/post-incident-review
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/post-incident-review/propose-review-findings
+  - pt:permission/post-incident-review/record-review-findings
+  - pt:permission/post-incident-review/hand-over-committed-fixes
+  - pt:permission/post-incident-review/read-reviews
+  basis: owned_by
+  roles:
+  - pt:role/incident-coordinator
 - id: pt:access/preparing-tmlu-review-evidence
   label: Preparing evidence for a TMLU review
   description: Sets delivered work against a member's commitments for the people who review, and sees whether a review is open or held.

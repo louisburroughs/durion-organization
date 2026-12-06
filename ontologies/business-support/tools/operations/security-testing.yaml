@@ -16,7 +16,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "The test is done by an outside tester; these operations describe the scope handed over and the findings handed back."
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
 
 operations:
   - id: "bss:operation/security-testing/propose-test-scope"

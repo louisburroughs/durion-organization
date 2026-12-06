@@ -1,0 +1,109 @@
+---
+id: bss:catalog/capability/analytics-training-delivery
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/analytics-training-delivery]
+sources:
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - bss:catalog/policy/marketing-and-analytics-methods-and-training-only
+  - bss:catalog/capability/analytics-method-library
+  - bss:catalog/capability/goal-and-measure-setting-methods
+  - bss:catalog/capability/reporting-standards-definition
+---
+
+# Analytics training delivery
+
+Designs and delivers analytics training so team members can produce and interpret their own analysis to the shared methods and reporting standards. Business Support supplies the training; each team, the Management Team included, produces its own analysis.
+
+## Where it sits
+
+Business analytics methods & training subdomain, Marketing & Analytics Enablement domain, Business Support Team. (A subdomain says where the responsibility lives; it does not act.)
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Marketing and analytics trainer (`bss:role/marketing-analytics-trainer`).
+- Contributing: Analytics methods steward (`bss:role/analytics-methods-steward`): "Content of the analytics methods and reporting standards taught in the training".
+- Recipients, not roles of this capability: the Business analyst (`pt:role/business-analyst`) in Product Teams (graph: Business analytics, "recipient of the training"); in `bss:journey/management-team-method-support` the Management Team members who produce market intelligence and corporate performance measures, among them the Portfolio steward (`mgmt:role/portfolio-steward`, stage 4).
+
+## How it is done
+
+Candidate. Mode: AI-led and human-approved, with AI-assisted as a secondary mode. Provider: in-house. Reason given in the graph: AI can build and deliver self-paced training once content is approved; live help interpreting a team's analysis still needs a person.
+
+## Starts when
+
+One of these, each from a journey map (candidates):
+
+- A Product Team or the Management Team asks for analytics training, or a new method or reporting standard calls for it (`bss:journey/analytics-training-cycle`, trigger).
+- The Management Team asks for methods or training for market intelligence or performance measurement, and its members are to be trained (`bss:journey/management-team-method-support`, trigger and stage 3).
+- A newly joined member whose responsibilities include analysis needs follow-on training (`bss:journey/new-member-method-introduction`, stage 3).
+- Analytics methods and data-use guidance have been updated after a data-governance or privacy policy change, and teams need refresher training (`bss:journey/data-policy-change-update`, stage 4).
+- A reporting standard has been clarified after teams reported the same measure differently, and the teams concerned are helped to report to it (`bss:journey/reporting-inconsistency-resolution`, stage 4).
+- An outside analytics training programme has been contracted and is to be adapted to Durion's methods (`bss:journey/external-programme-adoption`, stage 3).
+
+## Ends when
+
+The requesting team members have received training in the analytics methods and reporting standards they need (`bss:journey/analytics-training-cycle`, outcome). In `bss:journey/management-team-method-support` the Management Team has the training it needs and produces its own analysis (journey outcome); the use itself is stage 4 and is the Management Team's.
+
+## Exceptions
+
+Settled by recorded text:
+
+- Business Support is asked, in or after a training, to produce a team's analysis or market intelligence, or to choose its goals, measures or targets: it declines; the training stays a training ([Marketing and analytics: methods and training only](../policies/marketing-and-analytics-methods-and-training-only.md)).
+- Helping teams report to a clarified standard does not judge or correct their numbers (`bss:journey/reporting-inconsistency-resolution`, outcome).
+- Training is a service the team asks for, not a condition of its own analysis (Business Support context map, design principles 1 and 2; section 2, open host service).
+
+Resting on the graph's mode (candidate):
+
+- Training material that the Marketing and analytics trainer has not approved is not delivered; the last approved release stays the one teams take.
+- A shared analytics method, or a reporting standard, that is not approved or published is not taught as shared (analytics method library contract, guarantee 2; reporting standards definition contract).
+
+Not settled; each is an open question:
+
+- Where live help interpreting a team's analysis stops and producing the team's analysis begins.
+- Bringing in an outside analytics programme: no context-map row links Training & coaching providers to this subdomain.
+- What is recorded about the people who took part, and where.
+- Which Management subdomain is trained: Strategy is assumed until decided.
+
+## Rules it depends on
+
+- [Marketing and analytics: methods and training only](../policies/marketing-and-analytics-methods-and-training-only.md) (Business Support Team, draft). Its `graph_nodes` do not yet list this capability.
+- Business Support context map, design principles 1 and 2, and section 2, "Marketing & Analytics Enablement → Product Teams and Management Team", open host service. No catalog entry states the principles yet.
+- [Privacy requirements published once for every team](../policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft): refresher training after a policy change follows the published requirements (`bss:journey/data-policy-change-update`). How they show in the training is open.
+
+## Used by
+
+- `bss:journey/analytics-training-cycle`, stages 2 ("Design of the training") and 3 ("Delivery of the training").
+- `bss:journey/management-team-method-support`, stage 3, "Training for Management Team members".
+- `bss:journey/new-member-method-introduction`, stage 3, "Follow-on training where needed".
+- `bss:journey/data-policy-change-update`, stage 4, "Notice to teams and refresher training".
+- `bss:journey/reporting-inconsistency-resolution`, stage 4, "Help for the teams to report to the clarified standard".
+- `bss:journey/external-programme-adoption`, stage 3, "Adaptation of the programme to Durion's methods".
+
+## Specification
+
+[`../specifications/analytics-training-delivery.feature`](../specifications/analytics-training-delivery.feature)
+
+## Contract
+
+[`../contracts/analytics-training-delivery.md`](../contracts/analytics-training-delivery.md) (draft). Cross-domain: [`../contracts/business-analytics-methods-training-to-strategy-analytics-methods-training.md`](../contracts/business-analytics-methods-training-to-strategy-analytics-methods-training.md), whose training row is still marked Open (its open question 3).
+
+## Open questions
+
+1. How a training request reaches this subdomain from Service request intake: no context-map row carries it (`bss:journey/management-team-method-support` and `bss:journey/analytics-training-cycle`, stage 1).
+2. Who approves the method content of a training: the graph makes the Marketing and analytics trainer accountable and gives the Analytics methods steward the content as a contribution. Whether the steward's approval is also needed is not recorded.
+3. Where live help interpreting a team's analysis stops and producing it begins is not defined beyond the scope decision (policy open question; gap in `bss:journey/method-application-help`, stage 2).
+4. The context map links Training & coaching providers to Marketing methods & training and not to this subdomain, while `bss:journey/external-programme-adoption`, stage 3, adapts outside analytics programmes here. Whether the domain's shared model covers it, or a row is needed, is open.
+5. What is recorded about the people who took part, whether it is personal data, and which subdomain holds it.
+6. Which Management subdomain receives analytics training (Management domain map, open question 3; Strategy is assumed).
+7. Whether common metric definitions are taught on the row to the Management Team: the rows name methods and training only.
+8. Accessibility requirements for training material are not set out for this domain. The law that may apply (US federal and the states involved, not listed; then Canada) has no source in the RAG.
+9. No Business Support capability reviews whether the training was useful (gap in `bss:journey/analytics-training-cycle`, stage 4).
+10. Analytics training for Management Team members may touch market and customer data, personal data among it; the rules for using it (US federal and the states involved; then Canada) have no source in the RAG.

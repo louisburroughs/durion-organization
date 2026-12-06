@@ -108,6 +108,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/analytics-methods-steward
+- id: bss:access/analytics-training-delivery
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/analytics-training-delivery/propose-training-release
+  - bss:permission/analytics-training-delivery/approve-training-release
+  - bss:permission/analytics-training-delivery/read-approved-training
+  - bss:permission/analytics-training-delivery/record-training-delivered
+  basis: owned_by
+  roles:
+  - bss:role/marketing-analytics-trainer
 - id: bss:access/applicant-records-for-retention-and-privacy
   label: Find applicant records for retention, holds and privacy requests
   description: Finds which applicant records Candidate screening support holds so that the retention schedule, a legal hold or a candidate's privacy request can be carried out; the records manager can also see a record produced under a hold.
@@ -1181,6 +1193,18 @@ access_capabilities:
   roles:
   - pt:role/product-marketer
   - mgmt:role/brand-communications-steward
+- id: bss:access/marketing-training-delivery
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/marketing-training-delivery/propose-training-release
+  - bss:permission/marketing-training-delivery/approve-training-release
+  - bss:permission/marketing-training-delivery/read-approved-training
+  - bss:permission/marketing-training-delivery/record-training-delivered
+  basis: owned_by
+  roles:
+  - bss:role/marketing-analytics-trainer
 - id: bss:access/methods-for-a-product-teams-own-analysis
   label: Using the shared methods for a Product Team's own marketing and analysis
   description: Read the published analytics methods, the goal and measure-setting method and the market and competitor research methods, to do the team's own analysis, goal-setting and market study.
@@ -1406,6 +1430,17 @@ access_capabilities:
   roles:
   - pt:role/membership-coordinator
   - bss:role/self-management-coach
+- id: bss:access/out-of-hours-security-response
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/out-of-hours-security-response/check-out-of-hours-triage
+  - bss:permission/out-of-hours-security-response/notify-out-of-hours-responder
+  - bss:permission/out-of-hours-security-response/record-out-of-hours-response-start
+  basis: owned_by
+  roles:
+  - bss:role/security-incident-responder
 - id: bss:access/outside-counsel-engagement
   label: Engaging outside counsel
   description: Brief an external law firm on a specialist need, record what it returns, put it into Durion's own terms and read it.
@@ -1930,6 +1965,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/privacy-officer
+- id: bss:access/post-incident-review
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/post-incident-review/propose-post-incident-findings
+  - bss:permission/post-incident-review/approve-post-incident-findings
+  - bss:permission/post-incident-review/hand-over-post-incident-lessons
+  - bss:permission/post-incident-review/read-post-incident-review
+  basis: owned_by
+  roles:
+  - bss:role/security-incident-responder
 - id: bss:access/prepared-ip-assignment-reading
   label: Reading a prepared IP assignment for approval
   description: Read the prepared assignment handed to Product portfolio management for the Management Team's approval.
@@ -2495,6 +2542,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/security-incident-responder
+- id: bss:access/security-incident-escalation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/security-incident-escalation/check-escalation-criteria
+  - bss:permission/security-incident-escalation/record-emergency-referral
+  - bss:permission/security-incident-escalation/record-emergency-coordination
+  - bss:permission/security-incident-escalation/read-emergency-referral
+  basis: owned_by
+  roles:
+  - bss:role/security-incident-responder
 - id: bss:access/security-incident-joint-handling
   label: Take part in handling a security incident in your product
   description: Read the record of a security incident affecting your product while you handle it jointly with Business Support's security operations.
@@ -2504,6 +2563,17 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/site-reliability-engineer
+- id: bss:access/security-monitoring
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/security-monitoring/record-security-alert
+  - bss:permission/security-monitoring/notify-security-alert
+  - bss:permission/security-monitoring/list-triage-outcomes
+  basis: owned_by
+  roles:
+  - bss:role/security-incident-responder
 - id: bss:access/security-policy-authoring
   label: Write, approve and publish security policies
   description: Draft, approve, publish, revise and retire the security policies and standards every team must meet.
@@ -3125,3 +3195,17 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/procurement-guidance-curator
+- id: bss:access/vulnerability-tracking
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/vulnerability-tracking/record-advisory
+  - bss:permission/vulnerability-tracking/check-affected
+  - bss:permission/vulnerability-tracking/issue-fix-notice
+  - bss:permission/vulnerability-tracking/record-closure
+  - bss:permission/vulnerability-tracking/hand-over-exploited
+  - bss:permission/vulnerability-tracking/read-vulnerability
+  basis: owned_by
+  roles:
+  - bss:role/security-incident-responder

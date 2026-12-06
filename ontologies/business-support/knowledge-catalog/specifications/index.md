@@ -11,6 +11,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Access revocation](access-revocation.feature) | 5 scenarios. | draft |
 | [Analytics data-use guidance](analytics-data-use-guidance.feature) | 5 scenarios. | draft |
 | [Analytics method library](analytics-method-library.feature) | 4 scenarios. | draft |
+| [Analytics training delivery](analytics-training-delivery.feature) | 5 scenarios. | draft |
 | [Applicant record keeping](applicant-record-keeping.feature) | 5 scenarios. | draft |
 | [Application intake](application-intake.feature) | 3 scenarios. | draft |
 | [Breach notification](breach-notification.feature) | 4 scenarios. | draft |
@@ -67,8 +68,10 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Onboarding and feedback training and materials](onboarding-and-feedback-materials.feature) | 5 scenarios. | draft |
 | [Open-source licence advice](open-source-licence-advice.feature) | 5 scenarios. | draft |
 | [Operating budget management](operating-budget-management.feature) | 6 scenarios. | draft |
+| [Out-of-hours security response](out-of-hours-security-response.feature) | 4 scenarios. | draft |
 | [Outside counsel engagement](outside-counsel-engagement.feature) | 4 scenarios. | draft |
 | [Personal data inventory](personal-data-inventory.feature) | 4 scenarios. | draft |
+| [Post-incident review](post-incident-review.feature) | 5 scenarios. | draft |
 | [Preliminary candidate screening](preliminary-candidate-screening.feature) | 7 scenarios. | draft |
 | [Pricing advice](pricing-advice.feature) | 4 scenarios. | draft |
 | [Privacy request handling](privacy-request-handling.feature) | 5 scenarios. | draft |
@@ -99,6 +102,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Security awareness guidance](security-awareness-guidance.feature) | 4 scenarios. | draft |
 | [Security incident escalation](security-incident-escalation.feature) | 5 scenarios. | draft |
 | [Security incident response](security-incident-response.feature) | 5 scenarios. | draft |
+| [Security monitoring](security-monitoring.feature) | 4 scenarios. | draft |
 | [Security policy and standards](security-policy-and-standards.feature) | 4 scenarios. | draft |
 | [Security risk assessment](security-risk-assessment.feature) | 3 scenarios. | draft |
 | [Security testing](security-testing.feature) | 4 scenarios. | draft |
@@ -133,4 +137,5 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Vendor security requirements guidance](vendor-security-requirements-guidance.feature) | 4 scenarios. | draft |
 | [Vendor security requirements](vendor-security-requirements.feature) | 4 scenarios. | draft |
 | [Vendor selection guidance](vendor-selection-guidance.feature) | 4 scenarios. | draft |
+| [Vulnerability tracking](vulnerability-tracking.feature) | 5 scenarios. | draft |
 | [Work-to-commitment matching](work-to-commitment-matching.feature) | 3 scenarios. | draft |

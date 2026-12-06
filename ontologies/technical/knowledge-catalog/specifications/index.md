@@ -33,6 +33,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Membership change handling](membership-change-handling.feature) | 4 scenarios. | draft |
 | [Mentor capacity monitoring](mentor-capacity-monitoring.feature) | 3 scenarios. | draft |
 | [Mentor matching](mentor-matching.feature) | 5 scenarios. | draft |
+| [Migration method development](migration-method-development.feature) | 4 scenarios. | draft |
 | [Model integration](model-integration.feature) | 5 scenarios. | draft |
 | [Model provider watch](model-provider-watch.feature) | 4 scenarios. | draft |
 | [New-hire onboarding](new-hire-onboarding.feature) | 5 scenarios. | draft |

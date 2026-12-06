@@ -17,7 +17,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "The judgement of what a hold must cover is handed to the third-party legal expert service; the operations describe the hand-over, the hand-back and the request that follows."
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a legal hold register Durion builds."
 
 operations:
   - id: "bss:operation/legal-hold-requests/hand-over-hold-scope-question"

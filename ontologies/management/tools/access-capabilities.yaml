@@ -751,6 +751,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/brand-communications-steward
+- id: mgmt:access/corporate-brand-stewardship
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/corporate-brand-stewardship/propose-brand-change
+  - mgmt:permission/corporate-brand-stewardship/approve-brand-change
+  - mgmt:permission/corporate-brand-stewardship/decline-brand-change
+  - mgmt:permission/corporate-brand-stewardship/publish-brand
+  - mgmt:permission/corporate-brand-stewardship/read-corporate-brand
+  basis: owned_by
+  roles:
+  - mgmt:role/brand-communications-steward
 - id: mgmt:access/corporate-capital-item-decision-facilitation
   label: Facilitating decisions on capital items
   description: Reading the capital spending plan and recording the team's consensus decision on a routine capital item.
@@ -1397,6 +1410,18 @@ access_capabilities:
   roles:
   - bss:role/records-manager
   - mgmt:role/financial-controller
+- id: mgmt:access/escalated-chargeback-takeover
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/escalated-chargeback-takeover/propose-takeover
+  - mgmt:permission/escalated-chargeback-takeover/approve-takeover
+  - mgmt:permission/escalated-chargeback-takeover/decline-takeover
+  - mgmt:permission/escalated-chargeback-takeover/read-taken-over-claim
+  basis: owned_by
+  roles:
+  - mgmt:role/disputes-and-claims-coordinator
 - id: mgmt:access/escalated-deadlock-preparation-and-record
   label: Preparing and recording an escalated decision
   description: Read an escalated decision, record the steps Business Support reports as already taken, and return the recorded outcome to the team.
@@ -2702,6 +2727,20 @@ access_capabilities:
   roles:
   - mgmt:role/people-and-pay-framework-steward
   - mgmt:role/payroll-and-benefits-administrator
+- id: mgmt:access/payment-dispute-handling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/payment-dispute-handling/read-payment-dispute
+  - mgmt:permission/payment-dispute-handling/record-payment-dispute
+  - mgmt:permission/payment-dispute-handling/request-chargeback-evidence
+  - mgmt:permission/payment-dispute-handling/issue-chargeback-response
+  - mgmt:permission/payment-dispute-handling/record-chargeback-outcome
+  - mgmt:permission/payment-dispute-handling/hand-over-handed-back-chargeback
+  basis: owned_by
+  roles:
+  - mgmt:role/billing-operations-specialist
 - id: mgmt:access/payment-run-execution-view
   label: Reading approved payment runs to execute
   description: Read the payment runs that have been approved within the cash plan, in order to execute their payments in Payables.
@@ -3269,6 +3308,17 @@ access_capabilities:
   roles:
   - pt:role/membership-coordinator
   - mgmt:role/management-membership-steward
+- id: mgmt:access/service-agreement-management
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/service-agreement-management/propose-agreement-change
+  - mgmt:permission/service-agreement-management/record-agreed-change
+  - mgmt:permission/service-agreement-management/read-agreement-in-force
+  basis: owned_by
+  roles:
+  - mgmt:role/shared-services-agreement-owner
 - id: mgmt:access/shared-vendor-contract-holding
   label: Hold shared vendor contracts
   description: File the signed contract with a vendor every product depends on, make it known to the Product Teams and look it up.

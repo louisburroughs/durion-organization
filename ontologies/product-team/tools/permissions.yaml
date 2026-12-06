@@ -826,6 +826,66 @@ permissions:
   ai_agent: with_person
   description: See whether a contract record may be disposed of, that is, whether its retention period has passed and no legal hold covers it; disposes of nothing.
   described: true
+- id: pt:permission/customer-data-loss-handling/record-data-loss
+  capability: pt:capability/customer-data-loss-handling
+  kind: command
+  operations:
+  - pt:operation/customer-data-loss-handling/record-data-loss
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/customer-data-loss-handling/propose-data-loss-findings
+  capability: pt:capability/customer-data-loss-handling
+  kind: command
+  operations:
+  - pt:operation/customer-data-loss-handling/propose-data-loss-findings
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/customer-data-loss-handling/approve-data-loss-findings
+  capability: pt:capability/customer-data-loss-handling
+  kind: command
+  operations:
+  - pt:operation/customer-data-loss-handling/approve-data-loss-findings
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/customer-data-loss-handling/decline-data-loss-draft
+  capability: pt:capability/customer-data-loss-handling
+  kind: command
+  operations:
+  - pt:operation/customer-data-loss-handling/decline-data-loss-draft
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/customer-data-loss-handling/issue-data-loss-report
+  capability: pt:capability/customer-data-loss-handling
+  kind: command
+  operations:
+  - pt:operation/customer-data-loss-handling/issue-data-loss-report
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/customer-data-loss-handling/read-data-losses
+  capability: pt:capability/customer-data-loss-handling
+  kind: query
+  operations:
+  - pt:operation/customer-data-loss-handling/read-data-losses
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/customer-discovery-research/record-research-question
   capability: pt:capability/customer-discovery-research
   kind: command
@@ -1416,6 +1476,116 @@ permissions:
   ai_agent: with_person
   description: See the recorded judgements on what released improvements achieved, and drafts awaiting acceptance.
   described: true
+- id: pt:permission/incident-intake-and-reporting/propose-incident-report
+  capability: pt:capability/incident-intake-and-reporting
+  kind: command
+  operations:
+  - pt:operation/incident-intake-and-reporting/propose-incident-report
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/incident-intake-and-reporting/approve-incident-report
+  capability: pt:capability/incident-intake-and-reporting
+  kind: command
+  operations:
+  - pt:operation/incident-intake-and-reporting/approve-incident-report
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/incident-intake-and-reporting/propose-customer-incident-notice
+  capability: pt:capability/incident-intake-and-reporting
+  kind: command
+  operations:
+  - pt:operation/incident-intake-and-reporting/propose-customer-incident-notice
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/incident-intake-and-reporting/approve-customer-incident-notice
+  capability: pt:capability/incident-intake-and-reporting
+  kind: command
+  operations:
+  - pt:operation/incident-intake-and-reporting/approve-customer-incident-notice
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/incident-intake-and-reporting/issue-emergency-message
+  capability: pt:capability/incident-intake-and-reporting
+  kind: command
+  operations:
+  - pt:operation/incident-intake-and-reporting/issue-emergency-message
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/incident-intake-and-reporting/list-reported-incidents
+  capability: pt:capability/incident-intake-and-reporting
+  kind: query
+  operations:
+  - pt:operation/incident-intake-and-reporting/list-reported-incidents
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/incident-response/record-incident
+  capability: pt:capability/incident-response
+  kind: command
+  operations:
+  - pt:operation/incident-response/record-incident
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/incident-response/record-incident-handling
+  capability: pt:capability/incident-response
+  kind: command
+  operations:
+  - pt:operation/incident-response/record-incident-handling
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/incident-response/request-security-incident-handling
+  capability: pt:capability/incident-response
+  kind: command
+  operations:
+  - pt:operation/incident-response/request-security-incident-handling
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/incident-response/hand-over-incident-for-referral
+  capability: pt:capability/incident-response
+  kind: command
+  operations:
+  - pt:operation/incident-response/hand-over-incident-for-referral
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/incident-response/read-incidents
+  capability: pt:capability/incident-response
+  kind: query
+  operations:
+  - pt:operation/incident-response/read-incidents
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/innovation-sharing/propose-innovation-write-up
   capability: pt:capability/innovation-sharing
   kind: command
@@ -1616,6 +1786,56 @@ permissions:
   ai_agent: with_person
   description: Record that a member who has returned from a long absence has the responsibilities back and that the cover has ended.
   described: true
+- id: pt:permission/mandatory-change-planning/propose-plan
+  capability: pt:capability/mandatory-change-planning
+  kind: command
+  operations:
+  - pt:operation/mandatory-change-planning/propose-plan
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/mandatory-change-planning/approve-plan
+  capability: pt:capability/mandatory-change-planning
+  kind: command
+  operations:
+  - pt:operation/mandatory-change-planning/approve-plan
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/mandatory-change-planning/propose-progress-report
+  capability: pt:capability/mandatory-change-planning
+  kind: command
+  operations:
+  - pt:operation/mandatory-change-planning/propose-progress-report
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/mandatory-change-planning/approve-progress-report
+  capability: pt:capability/mandatory-change-planning
+  kind: command
+  operations:
+  - pt:operation/mandatory-change-planning/approve-progress-report
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/mandatory-change-planning/read-plan
+  capability: pt:capability/mandatory-change-planning
+  kind: query
+  operations:
+  - pt:operation/mandatory-change-planning/read-plan
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/market-and-competitor-analysis/propose-market-study
   capability: pt:capability/market-and-competitor-analysis
   kind: command
@@ -2226,6 +2446,46 @@ permissions:
   ai_agent: unattended
   description: See the product's agreed plans, and drafts marked as drafts.
   described: true
+- id: pt:permission/post-incident-review/propose-review-findings
+  capability: pt:capability/post-incident-review
+  kind: command
+  operations:
+  - pt:operation/post-incident-review/propose-review-findings
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/post-incident-review/record-review-findings
+  capability: pt:capability/post-incident-review
+  kind: command
+  operations:
+  - pt:operation/post-incident-review/record-review-findings
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/post-incident-review/hand-over-committed-fixes
+  capability: pt:capability/post-incident-review
+  kind: command
+  operations:
+  - pt:operation/post-incident-review/hand-over-committed-fixes
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/post-incident-review/read-reviews
+  capability: pt:capability/post-incident-review
+  kind: query
+  operations:
+  - pt:operation/post-incident-review/read-reviews
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/price-setting/record-price-proposal
   capability: pt:capability/price-setting
   kind: command

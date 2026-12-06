@@ -35,6 +35,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Membership change handling](membership-change-handling.md) | Receiving a member's resignation and passing it to Employment & separation, and adjusting the Technical Team's membership when a member leaves or is selected by another team. | draft |
 | [Mentor capacity monitoring](mentor-capacity-monitoring.md) | Tracks whether the team has enough experienced mentors for the people it is developing and raises shortfalls. | draft |
 | [Mentor matching](mentor-matching.md) | Pairs each developing member with an experienced mentor suited to their development plan. | draft |
+| [Migration method development](migration-method-development.md) | Developing ways to transfer an application from one technology to another without losing its ontology (graph description). | draft |
 | [Model integration](model-integration.md) | Connects agent frameworks and automation tools to AI model providers' models and APIs through an anti-corruption layer, so that Product Teams can embed the integration rather than couple to the provider's own model... | draft |
 | [Model provider watch](model-provider-watch.md) | Watches AI model providers for model changes and end of support, and tells the teams when a model they depend on changes or is ending. | draft |
 | [New-hire onboarding](new-hire-onboarding.md) | Welcomes new hires and developing employees placed in the Technical Team and gets them working in its lab environment. | draft |

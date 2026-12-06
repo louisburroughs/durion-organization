@@ -14,7 +14,8 @@ contract: "mgmt:catalog/contract/emergency-declaration-and-coordination"
 mode: "human-only"
 provider: "in-house"
 
-realization: not_decided
+realization: manual
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an enterprise risk register application."
 
 operations:
   - id: "mgmt:operation/emergency-declaration-and-coordination/record-emergency-declaration"

@@ -27,6 +27,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Contract signature routing](contract-signature-routing.md) | Gets each customer contract signed under delegated authority when within limits, and by the Management Team when above them. | draft |
 | [Customer analysis](customer-analysis.md) | Analyzes the customer base, such as segments, acquisition and retention patterns. | draft |
 | [Customer contract register](customer-contract-register.md) | Keeps the register of the team's signed customer contracts, what each one obliges the team to do and the service levels promised to each customer. | draft |
+| [Customer data loss handling](customer-data-loss-handling.md) | Handling customer data that is lost or corrupted inside the product without a security breach: establishing what was affected, recovering it, and reporting the actions taken to the Management Team's Enterprise risk (graph description). | draft |
 | [Customer discovery research](customer-discovery-research.md) | Actively explores customer problems through interviews, surveys and observation, beyond what arrives as feedback. | draft |
 | [Customer dispute referral](customer-dispute-referral.md) | Recognizes when a disagreement with a customer over a contract has become a dispute or claim, passes it to Disputes & claims and supplies the contract and the facts, leaving card chargebacks to central billing. | draft |
 | [Customer environment and data migration](customer-environment-and-data-migration.md) | Setting up a new customer's environment in the product and migrating the customer's data into it as part of customer-specific setup. | draft |
@@ -49,6 +50,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Lead generation](lead-generation.md) | Turns prospect interest into leads and hands them to sales. | draft |
 | [Live product maintenance](live-product-maintenance.md) | Keeping the released product healthy by fixing defects, applying patches and upgrading its dependencies. | draft |
 | [Long-absence cover](long-absence-cover.md) | Reallocating an absent member's responsibilities and planning cover when a member is away for a long period. | draft |
+| [Mandatory change planning](mandatory-change-planning.md) | Planning a change the Management Team has declared mandatory into the team's own work, fitting it against other commitments and reporting progress toward the fixed date (graph description, candidate). | draft |
 | [Market and competitor analysis](market-and-competitor-analysis.md) | Studies the product's market, its size and competing or substitute products to inform positioning and pricing. | draft |
 | [Marketing effectiveness analysis](marketing-effectiveness-analysis.md) | Measures which positioning, materials and campaigns work and feeds the insights back to marketing. | draft |
 | [Marketing goal setting](marketing-goal-setting.md) | Sets the product's marketing goals and the measures they are judged by, per segment and channel, for the team to agree. | draft |
@@ -68,6 +70,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Outside service contracting](outside-service-contracting.md) | Agreeing terms with outside service providers, with contract support, and routing anything above the delegated limits for signature. | draft |
 | [Subscription payment terms](payment-terms-and-service-suspension.md) | Sets up each subscription to be paid by card on file or prepayment, leaving the stopping and resuming of service on non-payment to central billing. | draft |
 | [Plan and subscription design](plan-and-subscription-design.md) | Defines the product's plans and subscription tiers and what each includes, including the service levels and guarantees each plan offers. | draft |
+| [Post-incident review](post-incident-review.md) | Reviewing incidents and turning what was learned into fixes for the product (graph description). | draft |
 | [Price setting](price-setting.md) | Sets and revises the product's prices within the Management Team's pricing limits. | draft |
 | [Product business model outline](product-business-model-outline.md) | Sets out, as part of a new product proposal, how the proposed product would earn and what it would need before it pays for itself. | draft |
 | [Product continuity planning](product-continuity-planning.md) | Planning how a successful product stays supported as the team and its members change. | draft |

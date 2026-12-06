@@ -1020,6 +1020,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can produce and maintain brand assets and the style guide; a role holder approves changes to the company's identity."
+    sources: ["mgmt:catalog/capability/corporate-brand-stewardship", "mgmt:catalog/contract/corporate-brand-stewardship"]
   - id: mgmt:capability/brand-usage-rules
     type: Capability
     label: "Brand usage rules"
@@ -1077,6 +1078,7 @@ nodes:
       mode_reason: "Journalists deal with named spokespeople; AI drafts answers and briefings, but the relationship and interviews are held by people."
 
   # Capabilities of Enterprise risk
+    sources: ["mgmt:catalog/capability/media-relations", "mgmt:catalog/contract/media-relations"]
   - id: mgmt:capability/enterprise-risk-register
     type: Capability
     label: "Enterprise risk register"
@@ -1144,6 +1146,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "The people who would act in a disruption must rehearse it themselves; AI can prepare scenarios and write up findings."
+    sources: ["mgmt:catalog/capability/continuity-plan-exercising", "mgmt:catalog/contract/continuity-plan-exercising"]
   - id: mgmt:capability/risk-assessment-and-treatment
     type: Capability
     label: "Risk assessment and treatment"
@@ -1528,6 +1531,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "Routine chargebacks are evidence-gathering within set limits; a role holder approves large ones and any hand-over as a legal claim."
+    sources: ["mgmt:catalog/capability/payment-dispute-handling", "mgmt:catalog/contract/payment-dispute-handling"]
   - id: mgmt:capability/non-payment-service-stop
     type: Capability
     label: "Non-payment service stop"
@@ -1805,6 +1809,7 @@ nodes:
       mode_reason: "Multi-state and cross-border tax positions need outside expertise; a role holder works closely with the adviser and decides."
 
   # Capabilities of Standards
+    sources: ["mgmt:catalog/capability/tax-planning", "mgmt:catalog/contract/tax-planning"]
   - id: mgmt:capability/technical-standards-approval
     type: Capability
     label: "Technical standards approval"
@@ -1825,6 +1830,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can draft a working standard from published requirements; a role holder must confirm each draft because errors bind teams and carry compliance risk."
+    sources: ["mgmt:catalog/capability/regulatory-requirements-translation", "mgmt:catalog/contract/regulatory-requirements-translation"]
   - id: mgmt:capability/standards-publication-and-versioning
     type: Capability
     label: "Standards publication and versioning"
@@ -1903,6 +1909,7 @@ nodes:
       mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "Agreeing services between teams rests on trust and negotiation between people; AI can draft the agreements and prepare renewals."
+    sources: ["mgmt:catalog/capability/service-agreement-management", "mgmt:catalog/contract/service-agreement-management"]
   - id: mgmt:capability/service-performance-review
     type: Capability
     label: "Service performance review"
@@ -2495,6 +2502,7 @@ nodes:
       mode_reason: "AI can assemble the evidence and history into a claim file; a role holder accepts each takeover as a legal claim."
 
   # Candidate roles of the Management Team
+    sources: ["mgmt:catalog/capability/escalated-chargeback-takeover", "mgmt:catalog/contract/escalated-chargeback-takeover"]
   - id: mgmt:role/treasurer
     type: Actor
     label: "Treasurer"
@@ -13241,6 +13249,142 @@ nodes:
       status: draft
       glossary: mgmt:catalog/glossary
     sources: ["mgmt:catalog/glossary"]
+  - id: mgmt:specification/continuity-plan-exercising
+    type: Document
+    label: "Continuity plan exercising (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/continuity-plan-exercising"]
+  - id: mgmt:specification/media-relations
+    type: Document
+    label: "Media relations (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/media-relations"]
+  - id: mgmt:specification/regulatory-requirements-translation
+    type: Document
+    label: "Regulatory requirements translation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/regulatory-requirements-translation"]
+  - id: mgmt:specification/tax-planning
+    type: Document
+    label: "Tax planning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/tax-planning"]
+  - id: mgmt:contract/continuity-plan-exercising
+    type: Document
+    label: "Continuity plan exercising: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/continuity-plan-exercising"]
+  - id: mgmt:contract/media-relations
+    type: Document
+    label: "Media relations: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/media-relations"]
+  - id: mgmt:contract/regulatory-requirements-translation
+    type: Document
+    label: "Regulatory requirements translation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/regulatory-requirements-translation"]
+  - id: mgmt:contract/tax-planning
+    type: Document
+    label: "Tax planning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/tax-planning"]
+  - id: mgmt:specification/corporate-brand-stewardship
+    type: Document
+    label: "Corporate brand stewardship (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/corporate-brand-stewardship"]
+  - id: mgmt:specification/payment-dispute-handling
+    type: Document
+    label: "Payment dispute handling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/payment-dispute-handling"]
+  - id: mgmt:specification/service-agreement-management
+    type: Document
+    label: "Service agreement management (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/service-agreement-management"]
+  - id: mgmt:contract/payment-dispute-handling
+    type: Document
+    label: "Payment dispute handling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/payment-dispute-handling"]
+  - id: mgmt:contract/service-agreement-management
+    type: Document
+    label: "Service agreement management: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/service-agreement-management"]
+  - id: mgmt:specification/escalated-chargeback-takeover
+    type: Document
+    label: "Escalated chargeback takeover (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/escalated-chargeback-takeover"]
+  - id: mgmt:contract/corporate-brand-stewardship
+    type: Document
+    label: "Corporate brand stewardship: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/corporate-brand-stewardship"]
+  - id: mgmt:contract/escalated-chargeback-takeover
+    type: Document
+    label: "Escalated chargeback takeover: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/escalated-chargeback-takeover"]
+  - id: mgmt:contract/revenue-collection-billing-operations-to-disputes-claims-chargebacks-the-billing-provider-hands-back
+    type: Document
+    label: "Chargebacks the billing provider hands back: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/revenue-collection-billing-operations-to-disputes-claims-chargebacks-the-billing-provider-hands-back"]
+  - id: mgmt:contract/shared-services-management-to-service-catalog-service-levels-service-agreements
+    type: Document
+    label: "Service agreements: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["mgmt:catalog/contract/shared-services-management-to-service-catalog-service-levels-service-agreements"]
 
 edges:
   - from: mgmt:domain/human-resources
@@ -34175,3 +34319,108 @@ edges:
     props:
       basis: "bss:journey/personal-data-breach-notification"
       note: "Stage 4 before stage 5 (delivery of notices and record of what was sent); order only, who delivers to an authority is open."
+  - from: mgmt:capability/continuity-plan-exercising
+    to: mgmt:policy/corporate-continuity-plan-sits-in-enterprise-risk
+    type: governed_by
+  - from: mgmt:capability/continuity-plan-exercising
+    to: mgmt:policy/cross-team-emergencies-declared-in-enterprise-risk
+    type: governed_by
+  - from: mgmt:capability/continuity-plan-exercising
+    to: mgmt:specification/continuity-plan-exercising
+    type: documented_by
+  - from: mgmt:capability/media-relations
+    to: mgmt:policy/outside-communications-in-the-corporations-name
+    type: governed_by
+  - from: mgmt:capability/media-relations
+    to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
+    type: governed_by
+  - from: mgmt:capability/media-relations
+    to: mgmt:specification/media-relations
+    type: documented_by
+  - from: mgmt:capability/regulatory-requirements-translation
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/regulatory-requirements-translation
+    to: mgmt:specification/regulatory-requirements-translation
+    type: documented_by
+  - from: mgmt:capability/tax-planning
+    to: mgmt:policy/obligations-published-once-for-every-domain
+    type: governed_by
+  - from: mgmt:capability/tax-planning
+    to: mgmt:policy/books-kept-per-team-and-consolidated
+    type: governed_by
+  - from: mgmt:capability/tax-planning
+    to: mgmt:specification/tax-planning
+    type: documented_by
+  - from: mgmt:capability/continuity-plan-exercising
+    to: mgmt:contract/continuity-plan-exercising
+    type: documented_by
+  - from: mgmt:capability/media-relations
+    to: mgmt:contract/media-relations
+    type: documented_by
+  - from: mgmt:capability/regulatory-requirements-translation
+    to: mgmt:contract/regulatory-requirements-translation
+    type: documented_by
+  - from: mgmt:capability/tax-planning
+    to: mgmt:contract/tax-planning
+    type: documented_by
+  - from: mgmt:subdomain/brand-corporate-communications
+    to: bss:contract/marketing-methods-training-to-brand-corporate-communications-marketing-methods-training
+    type: documented_by
+  - from: mgmt:capability/corporate-brand-stewardship
+    to: mgmt:policy/outside-communications-in-the-corporations-name
+    type: governed_by
+  - from: mgmt:capability/corporate-brand-stewardship
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: mgmt:capability/corporate-brand-stewardship
+    to: mgmt:specification/corporate-brand-stewardship
+    type: documented_by
+  - from: mgmt:capability/payment-dispute-handling
+    to: mgmt:policy/disputes-and-claims-handled-in-disputes-claims
+    type: governed_by
+  - from: mgmt:capability/payment-dispute-handling
+    to: mgmt:policy/books-kept-per-team-and-consolidated
+    type: governed_by
+  - from: mgmt:capability/payment-dispute-handling
+    to: mgmt:policy/billing-and-collection-through-the-standard-billing-service
+    type: governed_by
+  - from: mgmt:capability/payment-dispute-handling
+    to: mgmt:specification/payment-dispute-handling
+    type: documented_by
+  - from: mgmt:capability/service-agreement-management
+    to: mgmt:specification/service-agreement-management
+    type: documented_by
+  - from: mgmt:capability/payment-dispute-handling
+    to: mgmt:contract/payment-dispute-handling
+    type: documented_by
+  - from: mgmt:capability/service-agreement-management
+    to: mgmt:contract/service-agreement-management
+    type: documented_by
+  - from: mgmt:capability/escalated-chargeback-takeover
+    to: mgmt:policy/disputes-and-claims-handled-in-disputes-claims
+    type: governed_by
+  - from: mgmt:capability/escalated-chargeback-takeover
+    to: mgmt:specification/escalated-chargeback-takeover
+    type: documented_by
+  - from: mgmt:capability/corporate-brand-stewardship
+    to: mgmt:contract/corporate-brand-stewardship
+    type: documented_by
+  - from: mgmt:capability/escalated-chargeback-takeover
+    to: mgmt:contract/escalated-chargeback-takeover
+    type: documented_by
+  - from: mgmt:subdomain/revenue-collection-billing-operations
+    to: mgmt:contract/revenue-collection-billing-operations-to-disputes-claims-chargebacks-the-billing-provider-hands-back
+    type: documented_by
+  - from: mgmt:subdomain/disputes-claims
+    to: mgmt:contract/revenue-collection-billing-operations-to-disputes-claims-chargebacks-the-billing-provider-hands-back
+    type: documented_by
+  - from: mgmt:subdomain/shared-services-management
+    to: mgmt:contract/shared-services-management-to-service-catalog-service-levels-service-agreements
+    type: documented_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: pt:policy/team-handles-customer-data-loss-without-a-breach
+    type: governed_by
+  - from: mgmt:subdomain/enterprise-risk
+    to: pt:contract/sre-to-enterprise-risk-report-of-actions-after-customer-data-loss
+    type: documented_by

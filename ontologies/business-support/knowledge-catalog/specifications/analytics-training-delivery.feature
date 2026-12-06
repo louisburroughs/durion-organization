@@ -1,0 +1,41 @@
+# id: bss:catalog/specification/analytics-training-delivery
+# status: draft
+# steward: TBD
+# capability: bss:capability/analytics-training-delivery
+# Roles named here are candidate roles from the graph; none is agreed.
+Feature: Analytics training delivery
+  Team members are trained in the shared analytics methods and reporting
+  standards they need, so that Product Teams and the Management Team
+  produce and interpret their own analysis.
+
+  Scenario: Approved analytics training is delivered to the requesting team
+    Given a team has asked for analytics training
+    And the marketing and analytics trainer has approved the training
+    When the training is delivered
+    Then the requesting team members have received training in the analytics methods and reporting standards they need
+    And the team's analysis stays the team's own work
+
+  Scenario: Training that is not approved is not delivered
+    Given analytics training has been drafted or revised
+    And the marketing and analytics trainer has not approved it
+    When a team takes the analytics training
+    Then the team receives only the last approved training
+    And the draft is not among it
+
+  Scenario: Management Team members are trained and produce their own analysis
+    Given the Management Team has asked for analytics training for market intelligence or performance measurement
+    When its members have received the training
+    Then the Management Team gathers its own market intelligence and sets its own corporate performance measures with the shared methods
+    And Business Support sets no goal, measure or target for it
+
+  Scenario: Helping teams report to a clarified standard leaves their numbers with them
+    Given a reporting standard has been clarified after teams reported the same measure differently
+    When the teams concerned are trained to report to the clarified standard
+    Then the teams correct their own figures if they need to
+    And Business Support neither judges nor corrects the teams' numbers
+
+  Scenario: Business Support trains and does not produce the team's analysis
+    Given a team's members have received analytics training
+    When Business Support is asked to produce the team's analysis or to choose its goals and targets
+    Then Business Support declines
+    And the team still holds the training and the methods

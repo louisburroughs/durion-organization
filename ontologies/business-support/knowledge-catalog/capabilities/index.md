@@ -11,6 +11,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Access revocation](access-revocation.md) | Removes access promptly when a role changes, a person leaves or a risk is found. | draft |
 | [Analytics data-use guidance](analytics-data-use-guidance.md) | Guides teams on using business data in analysis in line with the published data-governance and privacy policies. | draft |
 | [Analytics method library](analytics-method-library.md) | Publishes and maintains the shared analytics methods that Product Teams and the Management Team use to produce their own analysis. | draft |
+| [Analytics training delivery](analytics-training-delivery.md) | Designs and delivers analytics training so team members can produce and interpret their own analysis to the shared methods and reporting standards. | draft |
 | [Applicant record keeping](applicant-record-keeping.md) | Keeps, for each role a team asks to have screened, the record of the applications received, the screening steps taken and their outcomes, outside this repository. | draft |
 | [Application intake](application-intake.md) | Receives applications from candidates and shortlists from recruiting partners for a team's open role. | draft |
 | [Breach notification](breach-notification.md) | Decides whether a security incident triggers notification duties and prepares the notices to authorities and affected people (graph description, candidate). | draft |
@@ -67,8 +68,10 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Onboarding and feedback training and materials](onboarding-and-feedback-materials.md) | Trains teams in onboarding new members and giving each other feedback, and publishes the materials they use to do both. | draft |
 | [Open-source licence advice](open-source-licence-advice.md) | Advises teams on the licence terms of third-party and open-source components they want to use. | draft |
 | [Operating budget management](operating-budget-management.md) | Setting and managing the Business Support Team's own operating budget. | draft |
+| [Out-of-hours security response](out-of-hours-security-response.md) | Keeps someone reachable outside working hours to receive a security alert or report and start the incident response (graph description, candidate). | draft |
 | [Outside counsel engagement](outside-counsel-engagement.md) | Obtains specialist advice from external law firms and translates it into Durion's own terms, apart from counsel for disputes and litigation, which is instructed from the Management Team's Disputes & claims. | draft |
 | [Personal data inventory](personal-data-inventory.md) | Keeps a record of the personal data each product and corporate process holds, whose data it is and which jurisdictions it falls under, so privacy checks and breach decisions start from known facts (graph description, candidate). | draft |
+| [Post-incident review](post-incident-review.md) | Reviews each security incident afterwards and feeds lessons back into policy, risk assessment and team practice (graph description, candidate). | draft |
 | [Preliminary candidate screening](preliminary-candidate-screening.md) | Filters candidates at a team's request and hands the screened shortlist back, with the reasons each candidate passed, for the team to decide. | draft |
 | [Pricing advice](pricing-advice.md) | Advises a team on pricing options within the published pricing limits, leaving the pricing decision to the team. | draft |
 | [Privacy request handling](privacy-request-handling.md) | Handles requests from individuals about their personal data, and supplies the facts and records when an inquiry from a data protection authority is led from Compliance (graph description, candidate). | draft |
@@ -99,6 +102,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Security awareness guidance](security-awareness-guidance.md) | Explains the security policies to teams through guidance and awareness material so they can meet them. | draft |
 | [Security incident escalation](security-incident-escalation.md) | Recognises when a security incident crosses teams or cannot wait for consensus, hands it over for declaration and coordination in the Management Team's Enterprise risk, and keeps running the security response under that coordination... | draft |
 | [Security incident response](security-incident-response.md) | Coordinates containment, investigation and recovery of a security incident with the affected team and outside responders (graph description, candidate). | draft |
+| [Security monitoring](security-monitoring.md) | Watches Durion's systems and accounts for security events and raises alerts that need action (graph description, candidate). | draft |
 | [Security policy and standards](security-policy-and-standards.md) | Writes, publishes and maintains the security policies and standards every team must meet, with help to meet them. | draft |
 | [Security risk assessment](security-risk-assessment.md) | Identifies and rates security risks to Durion's data, systems and products and recommends treatment. | draft |
 | [Security testing](security-testing.md) | Arranges penetration tests and other independent security tests of Durion's systems and products and turns the findings into rated risks for the owning team to treat. | draft |
@@ -133,4 +137,5 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Vendor security requirements guidance](vendor-security-requirements-guidance.md) | Explains the security requirements vendors must meet and helps a team check a vendor against them. | draft |
 | [Vendor security requirements](vendor-security-requirements.md) | Defines the security requirements vendors must meet and helps assess vendors against them. | draft |
 | [Vendor selection guidance](vendor-selection-guidance.md) | Guidance on the criteria and steps a team uses to choose a vendor. | draft |
+| [Vulnerability tracking](vulnerability-tracking.md) | Tracks known vulnerabilities and threat advisories that affect Durion and tells the owning team what needs fixing (graph description, candidate). | draft |
 | [Work-to-commitment matching](work-to-commitment-matching.md) | Matching the Business Support Team's planned work to what members have committed to in their TMLUs. | draft |

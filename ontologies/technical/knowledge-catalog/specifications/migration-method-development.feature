@@ -1,0 +1,46 @@
+# id: tech:catalog/specification/migration-method-development
+# status: draft
+# steward: TBD
+# capability: tech:capability/migration-method-development
+# sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
+#          ontologies/technical/domain-models/domain-map.md (Technology portability & migration methods;
+#          purpose "Practices and tooling, not execution" and "Demonstrate, don't police"; Decisions from
+#          review on the mandatory cross-team change),
+#          ontologies/technical/domain-models/journey-map.md (Developing a technology migration method,
+#          stages 2 to 4 and outcome), ontologies/management/domain-models/journey-map.md (Running a
+#          mandatory cross-team change, stage 3)
+# rules: mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management (points 2
+#        and 3); tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1);
+#        tech:catalog/policy/one-register-of-recommendations-and-adoptions
+# "Migration method" and "portability need" are proposed names.
+# Not covered, because undecided: whether this capability or Cross-team migration method drafts the
+# method of a declared mandatory change; what "without losing its ontology" is measured against; whether
+# a method for a mandatory change must be tried before it is supplied; how the portability need and the
+# ontology checks reach this subdomain. See Open questions in capabilities/migration-method-development.md.
+Feature: Migration method development
+
+  Scenario: A method drafted with AI help is not a migration method until the Portability method steward has decided it
+    Given a portability need is stated
+    And an AI agent has helped draft a way to transfer the application to the other technology
+    When the Portability method steward has not decided the draft
+    Then no migration method is recorded for the need
+
+  Scenario: A decided migration method is shown as untried until transfer experiments have tried it
+    Given the Portability method steward has decided a migration method for a portability need
+    And no transfer experiment has tried it
+    When the migration method is read
+    Then it is shown with the need it answers
+    And it is shown as not yet tried
+
+  Scenario: Developing a migration method does no work in a product and runs nothing in production
+    Given the Management Team has declared a change every Product Team must make by a fixed date
+    When a migration method is developed for the change
+    Then no work of the change is done in any product by the Technical Team
+    And nothing of the method runs in production
+    And no date is set, no vendor is selected and no tooling is supplied by it
+
+  Scenario: A migration method developed here asks nothing of any team by itself
+    Given the Portability method steward has decided a migration method
+    When a Product Team reads it
+    Then the method is not shown as recommended by the Technical Team
+    And the Product Team is not required to follow it on this capability's authority

@@ -1,0 +1,96 @@
+---
+id: tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: cross-domain
+context_map_link:
+  from: tech:subdomain/ci-cd-practices-pipeline-tooling
+  to: pt:subdomain/devops
+  carries: "pipeline tooling, CI checks"
+  maps:
+    - ontologies/technical/domain-models/context-map.md
+    - ontologies/product-team/domain-models/context-map.md
+graph_nodes:
+  - tech:subdomain/ci-cd-practices-pipeline-tooling
+  - pt:subdomain/devops
+  - tech:capability/dependency-watch-tooling
+sources:
+  - "ontologies/technical/domain-models/context-map.md (Other Durion teams, Product Teams: CI/CD practices & pipeline tooling | pipeline tooling, CI checks | Out to the team; Domain coupling: Delivery Practices & Tooling to Product Teams, open host service)"
+  - "ontologies/product-team/domain-models/context-map.md (Other Durion teams, Technical Team: DevOps | pipeline tooling, CI checks | Into the Product Team)"
+  - "ontologies/technical/domain-models/domain-map.md (Delivery Practices & Tooling; Scope decisions, \"DevOps, CI/CD & reliability\" and \"Production operations\")"
+  - tech:catalog/capability/dependency-watch-tooling
+  - tech:catalog/specification/dependency-watch-tooling
+  - tech:catalog/contract/dependency-watch-tooling
+  - pt:catalog/policy/team-records-the-components-its-product-ships
+---
+
+# Pipeline tooling and CI checks: cross-domain contract
+
+CI/CD practices & pipeline tooling makes pipeline tooling and CI checks available to each Product Team's DevOps, which runs them in the pipeline the team operates. Written from Dependency watch tooling (`bss:journey/vulnerability-remediation`, stage 1); the row also carries the subdomain's other tooling and checks, which other capabilities may add to this contract.
+
+## Context-map link realized
+
+- Technical context map, Other Durion teams, Product Teams: "CI/CD practices & pipeline tooling | pipeline tooling, CI checks | Out to the team" (`ontologies/technical/domain-models/context-map.md`).
+- Product Team context map, Other Durion teams, Technical Team: "DevOps | pipeline tooling, CI checks | Into the Product Team" (`ontologies/product-team/domain-models/context-map.md`).
+
+The two maps word what crosses the same way, and both show it one-way, into the Product Team. The Technical map names no Product Team subdomain; the Product Team map names DevOps, which this contract uses.
+
+## Owner
+
+CI/CD practices & pipeline tooling subdomain, Delivery Practices & Tooling domain, Technical Team. It owns the meaning of what is exposed: Product Teams run their own pipelines and operations, and the Technical Team provides the practices and the tooling (Technical domain map, Delivery Practices & Tooling). DevOps is its customer on this link. The coupling is an open host service, "Tooling the teams run themselves" (Technical context map, Domain coupling). A subdomain says where the responsibility lives; the accountable role is a separate question.
+
+## Exposed
+
+| What | Kind of fact | Personal data | When it is available |
+| --- | --- | --- | --- |
+| The dependency watch tooling | Pipeline tooling that matches the components and versions a product's shipped component inventory lists against advisory, licence and support data, tells the team of each affected component, and drafts upgrades for the team's own decision | no | Once a release of it is made available (capability contract, precondition 1). Open: what makes a release available, and who approves it (open question 3) |
+
+## Required
+
+| What | Kind of fact | Personal data | When it is needed |
+| --- | --- | --- | --- |
+| Nothing from DevOps to make the tooling available | The team takes it into its own pipeline by its own choice | no | Open: whether a team must adopt it (open question 2) |
+
+The tooling, once run, needs the team's own shipped component inventory (capability contract, precondition 2); that stays inside the Product Team and does not cross this link.
+
+## Permitted interactions
+
+This is a **service** (open host service) from the Technical Team to the Product Teams, never an approval gate in either direction.
+
+| Who (subdomain or role) | May | May not |
+| --- | --- | --- |
+| CI/CD practices & pipeline tooling | Make the tooling available; say what it watches and what it does not | Run it for a team; patch, upgrade or run anything in a product or in production; require a team to adopt it or to act on a finding; read a team's findings (no row carries them back) |
+| DevOps (Product Team) | Take the tooling into the team's own pipeline, run it, and keep what it finds within the team | Ask the Technical Team to run it or to act on a finding in the product |
+
+## Shared meaning
+
+| Term | Glossary | Note |
+| --- | --- | --- |
+| Shipped component inventory | Product Team (candidate term) | The record the tooling watches; it is the team's own |
+| Live product change | Product Team (proposed name) | A drafted upgrade stands only as one, on the Product engineer's approval |
+| Dependency watch finding | none | Proposed in this run's notes |
+| Dependency watch tooling | none | Proposed in this run's notes |
+
+## Error behaviour
+
+| When | Code | What the other side does next |
+| --- | --- | --- |
+| The tooling is asked for before a release of it has been made available | `tech.not-ready.dependency-watch-tooling-not-published` | Waits for it |
+| The Technical Team is asked to run the tooling for the team or to patch or upgrade a product | `tech.declined.components-are-provided-not-run` (existing) | Runs the tooling and makes the change itself |
+| The tooling is asked to require the team to act on a finding | `tech.declined.dependency-watch-requires-nothing` | Looks to approved standards, Business Support's security and privacy policies, and legal and financial obligations |
+
+## Links
+
+- Capability contracts on each side: Technical: [`dependency-watch-tooling`](dependency-watch-tooling.md). Product Team: none for DevOps's receiving side; the findings are used in [`live-product-maintenance`](../../../product-team/knowledge-catalog/contracts/live-product-maintenance.md) and the inventory comes from [`shipped-component-inventory`](../../../product-team/knowledge-catalog/contracts/shipped-component-inventory.md).
+- Specifications: [`../specifications/dependency-watch-tooling.feature`](../specifications/dependency-watch-tooling.feature)
+- Rules: [`team-records-the-components-its-product-ships`](../../../product-team/knowledge-catalog/policies/team-records-the-components-its-product-ships.md)
+- Decisions: Technical domain map, Scope decisions, "DevOps, CI/CD & reliability" and "Production operations"; Decisions from review, "Who records the third-party and open-source components products ship?".
+
+## Open questions
+
+1. The row also carries the subdomain's other tooling and checks (ontology checks, standards checks, the tool-catalog refresh, the inventory tooling); this contract holds only the dependency watch tooling until their capabilities are written.
+2. Whether a team must adopt the tooling: the coupling says teams run it themselves; no rule says they must.
+3. What makes a release of the tooling available to the teams, and which role approves it: not recorded.
+4. The graph relates the capability to Product engineering, where upgrades are made; this row reaches DevOps. Passing findings within the team is the Product Team's own arrangement (needs agreement from `pt-product-development`).

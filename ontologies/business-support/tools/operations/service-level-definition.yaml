@@ -18,8 +18,8 @@ contract: "bss:catalog/contract/service-level-definition"
 mode: "ai-assisted"
 provider: "in-house"
 
-realization: not_decided
-realization_note: ""
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
 
 operations:
   - id: "bss:operation/service-level-definition/propose-service-level"

@@ -1,0 +1,150 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/out-of-hours-security-response, for one journey only:
+# responding to a security incident (bss:journey/security-incident-response, stage 1).
+#
+# Kept visible: AI may receive and triage out of hours and page the reachable person, but only that
+# person starts the incident response. A Product Team's report is an input fact, never a request
+# someone approves. No break-glass access is held or used here.
+
+id: "bss:tools/operations/out-of-hours-security-response"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/out-of-hours-security-response"
+contract: "bss:catalog/contract/out-of-hours-security-response"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "bss:operation/out-of-hours-security-response/check-out-of-hours-triage"
+    purpose: "Triage a security alert or report received outside working hours and find the reachable Security incident responder."
+    kind: query
+    when_to_use: >-
+      Use it as soon as an alert or report arrives outside working hours. An agent may run it with
+      no person present.
+    when_not_to_use: >-
+      It starts no response and decides no incident. Do not use it to choose who is on duty while
+      reachability is not recorded.
+    inputs:
+      - fact: "The security alert"
+        from: "bss:subdomain/security-operations-incident-response"
+        personal_data: true
+        required: conditional
+        note: "When Security monitoring raised it."
+      - fact: "The report of a suspected security incident"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: conditional
+        note: "When a report is made; reports from people, customers or vendors have no row (contract Inputs). Personal data is open."
+    outputs:
+      - fact: "The security alert"
+        to: "bss:role/security-incident-responder"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "bss.undecided.security-incident-classification"
+      - "bss.undecided.out-of-hours-reachability"
+      - "bss.not-found.no-security-alert-recorded"
+    permission: "bss:permission/out-of-hours-security-response/check-out-of-hours-triage"
+    callers:
+      roles:
+        - "bss:role/security-incident-responder"
+      ai_agent: unattended
+      on_behalf_of: not_applicable
+    open: true
+    open_note: "Working hours, who is reachable and how fast are open (contract open question 1)."
+
+  - id: "bss:operation/out-of-hours-security-response/notify-out-of-hours-responder"
+    purpose: "Bring in the reachable Security incident responder for an alert or report outside working hours."
+    kind: event
+    when_to_use: >-
+      It follows the triage of every alert or report outside working hours.
+    when_not_to_use: >-
+      It starts no response. While no route is recorded for an alert nobody answers, it does not
+      pass the alert anywhere else by assumption.
+    inputs:
+      - fact: "The security alert"
+        from: "bss:subdomain/security-operations-incident-response"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The security alert"
+        to: "bss:role/security-incident-responder"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "bss.undecided.out-of-hours-reachability"
+    permission: "bss:permission/out-of-hours-security-response/notify-out-of-hours-responder"
+    callers:
+      roles:
+        - "bss:role/security-incident-responder"
+      ai_agent: unattended
+      on_behalf_of: not_applicable
+    open: true
+    open_note: "How the person is reached and what happens when nobody answers are open (contract open questions 1 and 2)."
+
+  - id: "bss:operation/out-of-hours-security-response/record-out-of-hours-response-start"
+    purpose: "Start the incident response outside working hours, as the reachable Security incident responder, and bring in the Product Team for an incident in its product."
+    kind: command
+    when_to_use: >-
+      Use it when the reachable Security incident responder decides to start the response. An agent
+      may help in a session the responder drives. For a product incident it brings in the team's SRE.
+    when_not_to_use: >-
+      It never runs on AI alone, declares no emergency, and grants or uses no break-glass access,
+      which is sought from Workplace technology & support.
+    inputs:
+      - fact: "The decision to start the response"
+        from: "bss:role/security-incident-responder"
+        personal_data: false
+        required: always
+      - fact: "The security alert"
+        from: "bss:subdomain/security-operations-incident-response"
+        personal_data: true
+        required: conditional
+        note: "Or the report of a suspected security incident."
+    outputs:
+      - fact: "The start of the incident response"
+        to: "bss:subdomain/security-operations-incident-response"
+        personal_data: true
+      - fact: "The product's team reached"
+        to: "pt:subdomain/sre"
+        personal_data: false
+      - fact: "A request for corporate accounts or break-glass access"
+        to: "open"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [2, 3, 4, 5]
+    errors:
+      - "bss.not-permitted.out-of-hours-response-started-only-by-a-person"
+      - "bss.undecided.out-of-hours-corporate-systems-route"
+      - "bss.declined.break-glass-access-not-held-in-security-operations"
+      - "bss.declined.own-cross-team-emergency-not-led-by-team"
+    permission: "bss:permission/out-of-hours-security-response/record-out-of-hours-response-start"
+    callers:
+      roles:
+        - "bss:role/security-incident-responder"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No route to Workplace technology & support (contract open question 3); personal data in a request for corporate accounts is open."
+
+events:
+  - id: "bss:event/out-of-hours-security-response/product-team-reached"
+    direction: emits
+    fact: "Coordination of a security incident affecting the product, started outside working hours"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/security-operations-incident-response-to-sre-incident-handling"
+    counterpart: "pt:subdomain/sre"
+    operation: "bss:operation/out-of-hours-security-response/record-out-of-hours-response-start"
+
+open_questions:
+  - "Working hours, who is reachable, how and how fast, and what happens when nobody answers are not recorded (contract open questions 1 and 2); no operation assigns or escalates duty."
+  - "No row links Security operations & incident response with Workplace technology & support, so no event to it is defined (contract open question 3)."
+  - "Reports from people, customers and vendors have no agreed route into this capability; only the Product Team's SRE row is carried."

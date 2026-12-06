@@ -41,6 +41,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Continuity plan exercising](continuity-plan-exercising.feature) | 5 scenarios. | draft |
 | [Control remediation follow-up](control-remediation-follow-up.feature) | 5 scenarios. | draft |
 | [Control testing](control-testing.feature) | 5 scenarios. | draft |
+| [Corporate brand stewardship](corporate-brand-stewardship.feature) | 4 scenarios. | draft |
 | [Corporate capital spending planning](corporate-capital-spending-planning.feature) | 5 scenarios. | draft |
 | [Corporate communications](corporate-communications.feature) | 5 scenarios. | draft |
 | [Corporate continuity planning](corporate-continuity-planning.feature) | 5 scenarios. | draft |
@@ -68,6 +69,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Engagement measurement](engagement-measurement.feature) | 4 scenarios. | draft |
 | [Enterprise risk register](enterprise-risk-register.feature) | 5 scenarios. | draft |
 | [Equipment disposal](equipment-disposal.feature) | 4 scenarios. | draft |
+| [Escalated chargeback takeover](escalated-chargeback-takeover.feature) | 5 scenarios. | draft |
 | [Escalated deadlock resolution](escalated-deadlock-resolution.feature) | 5 scenarios. | draft |
 | [Exit feedback collection](exit-feedback-collection.feature) | 5 scenarios. | draft |
 | [Finance system configuration](finance-system-configuration.feature) | 5 scenarios. | draft |
@@ -114,6 +116,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Outside counsel instruction](outside-counsel-instruction.feature) | 5 scenarios. | draft |
 | [Own-deadlock handling](own-deadlock-handling.feature) | 5 scenarios. | draft |
 | [Pay and reward decisions](pay-and-reward-decisions.feature) | 5 scenarios. | draft |
+| [Payment dispute handling](payment-dispute-handling.feature) | 5 scenarios. | draft |
 | [Payment run planning](payment-run-planning.feature) | 4 scenarios. | draft |
 | [Payroll processing](payroll-processing.feature) | 3 scenarios. | draft |
 | [Payroll tax withholding](payroll-tax-withholding.feature) | 3 scenarios. | draft |
@@ -144,6 +147,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Role competency definition](role-competency-definition.feature) | 4 scenarios. | draft |
 | [Sales tax oversight](sales-tax-oversight.feature) | 4 scenarios. | draft |
 | [Sanctions and export screening](sanctions-and-export-screening.feature) | 5 scenarios. | draft |
+| [Service agreement management](service-agreement-management.feature) | 4 scenarios. | draft |
 | [Shared vendor contract ownership](shared-vendor-contract-ownership.feature) | 5 scenarios. | draft |
 | [Shareholder vote administration](shareholder-vote-administration.feature) | 5 scenarios. | draft |
 | [Signing authority register](signing-authority-register.feature) | 4 scenarios. | draft |

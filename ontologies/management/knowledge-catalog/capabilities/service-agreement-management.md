@@ -1,0 +1,98 @@
+---
+id: mgmt:catalog/capability/service-agreement-management
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/service-agreement-management]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Shared Operations, Shared services management row)
+  - ontologies/management/domain-models/context-map.md (section 2, Shared Operations; section 3, Business Support Team and Technical Team rows with Shared services management)
+  - ontologies/business-support/domain-models/context-map.md (Management Team, Service catalog & service levels, "service agreements", Two-way)
+  - ontologies/business-support/domain-models/journey-map.md (Changing or retiring a Business Support service)
+  - ontologies/management/domain-models/journey-map.md (Agreeing and renewing a shared-service agreement; Reviewing shared-service performance)
+  - ontologies/management/knowledge-graph/graph.yaml (candidate capability, role and mode; none agreed)
+  - bss:catalog/capability/service-level-definition
+  - bss:catalog/contract/service-level-definition
+---
+
+# Service agreement management
+
+Agrees, maintains and renews the service agreements with the Business Support and Technical Teams for the services they provide.
+
+This entry is written for what `bss:journey/service-change-or-retirement` uses of it (stage 3, "Update of the service agreements"): changing or withdrawing the agreement for a Business Support service once Business Support has decided to change or end that service. A first agreement and a renewal (`mgmt:journey/service-agreement-lifecycle`) are not specified here; they are open (open question 7).
+
+## Where it sits
+
+Shared services management subdomain, Shared Operations domain, Management Team (domain map: "The service agreements with the Business Support and Technical Teams for the services they provide"). A subdomain says where the responsibility lives; it does not act. Business Support's glossary says the same from its side: the service agreement "sits in the Management Team's Shared services management".
+
+The graph relates it to Business Support's Service catalog & service levels ("the service catalog and service levels on offer"). The context maps carry the link both ways: Management, "Business Support Team | Shared services management | Service agreements | Two-way"; Business Support, "Service catalog & service levels | service agreements | Two-way". Shared Operations publishes services and standards to Business Support as an open host service, and each team translates at its boundary (Management context map, section 2).
+
+Inside Shared Operations, Standards passes service standards to Shared services management ("Shared services are run to the standards"); checking an agreement against them sits in Service standards alignment (`mgmt:capability/service-standards-alignment`), not here.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Shared services agreement owner (`mgmt:role/shared-services-agreement-owner`).
+- The graph names no contributing role. The journey names Business Support's Service catalog owner (`bss:role/service-catalog-owner`) beside the agreement owner at this stage: the other side of the agreement.
+
+## How it is done
+
+Candidate. Mode: AI-assisted (secondary: AI-led and human-approved). Provider: in-house. Reason given in the graph: agreeing services between teams rests on trust and negotiation between people; AI can draft the agreements and prepare renewals.
+
+So AI may draft the changed or withdrawn agreement; the agreement itself is reached by people on both sides, and no AI agent records it alone.
+
+## Starts when
+
+Business Support has decided, by its own consensus, to change a service's scope, request route or service level, or to end the service, and has recorded that decision (`bss:journey/service-change-or-retirement`, stage 2, Consensus decision-making and Team decision log).
+
+## Ends when
+
+The service agreement for the service is changed to match the decided change, or is withdrawn, by agreement of both sides; the agreement in force is available to Business Support's Service catalog & service levels, so the catalog and the service levels can be brought into step (journey stage 5; journey outcome "The catalog and service agreements show the changed service, or the service is withdrawn").
+
+## Exceptions
+
+Settled by the sources:
+
+- No agreement for the service is recorded: there is nothing to change or withdraw here. (No service agreement is recorded for any service yet; `bss:catalog/capability/service-level-definition`, open question 2.)
+- A change is put forward that Business Support has not decided: the agreement is not changed on it (journey order, stage 2 before stage 3).
+- Only one side has agreed: the agreement in force stays as it was (graph description, "Agreeing"; mode reason; the context-map link is two-way).
+
+Not settled; each is an open question:
+
+- The withdrawal or change would move a responsibility a decision from review assigned to Business Support (journey gap, stage 2: "that needs the user's decision, not Business Support's alone").
+- The Shared services agreement owner does not agree to a change Business Support has decided.
+- Open requests for a service that changes or ends (journey gap, stage 4: no capability covers them).
+- Whether a changed agreement must first be checked against the service standards.
+
+## Rules it depends on
+
+No catalog rule yet. Recorded in the maps, not yet as catalog entries:
+
+- Shared Operations to the Business Support and Technical Teams is an open host service, with an anti-corruption layer at each team boundary (Management context map, section 2).
+- Shared services are run to the standards (Management context map, Standards to Shared services management, "Service standards").
+- A change that shifts responsibility between teams needs the user's decision, recorded in a "Decisions from review" table (`CLAUDE.md`, Working agreements; journey gap, stage 2).
+
+## Used by
+
+- `bss:journey/service-change-or-retirement`, stage 3, "Update of the service agreements".
+- Also, per the journey maps and the graph: `mgmt:journey/service-agreement-lifecycle`, stages 4 and 6; `mgmt:journey/service-performance-review`, stage 4; `bss:journey/new-service-introduction`, stage 5; `bss:journey/technical-offering-listing`, stage 3; `tech:journey/technical-service-offering-cycle`, stage 4.
+
+## Specification
+
+[`../specifications/service-agreement-management.feature`](../specifications/service-agreement-management.feature)
+
+## Contract
+
+[`../contracts/service-agreement-management.md`](../contracts/service-agreement-management.md) (draft). Cross-domain: [`../contracts/shared-services-management-to-service-catalog-service-levels-service-agreements.md`](../contracts/shared-services-management-to-service-catalog-service-levels-service-agreements.md) (draft).
+
+## Open questions
+
+1. **A withdrawal that moves a responsibility.** Withdrawing a service a decision from review assigned to Business Support would move responsibility between teams (journey gap, stage 2). Where such a case goes, and whether the agreement may be withdrawn before the user decides, is not recorded.
+2. **Disagreement.** What happens when the Shared services agreement owner does not agree to a change Business Support has decided: whether Business Support's decision stands, whether the Management side can hold the agreement as it is, or whether it goes to escalation. Not recorded. The rule that an interface is never a routine approval gate is stated for Product Teams (`CLAUDE.md`, context-map design rules), and Business Support is not a Product Team.
+3. **Service standards.** Whether a changed agreement is checked against the service standards (Service standards alignment) before it is agreed; the lifecycle journey has that check at stage 3, this journey has no such stage.
+4. **Open requests.** Whether the withdrawn agreement says what happens to open requests, or that sits only in Business Support (journey gap, stage 4).
+5. **Product Teams' voice.** How Product Teams, as customers, are heard on the terms and service levels (gap in `mgmt:journey/service-agreement-lifecycle`, stage 4).
+6. **What an agreement contains** and whether it states service levels itself or refers to the published ones. Business Support keeps service levels "in step with the service agreements"; the lifecycle journey "agrees" service levels at stage 4. Not settled.
+7. **First agreements and renewals.** No service agreement is recorded for any service; when one falls due for renewal, and what a first agreement needs, are not specified.
+8. **The Technical Team.** The Technical Team row ("Service agreements for research, tools and methods") has no cross-domain contract; this entry covers Business Support's services only.

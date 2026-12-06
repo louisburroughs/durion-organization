@@ -18,7 +18,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "The outside filing service prepares the filings; the operations describe the hand-over, the hand-back and Durion's approval and submission."
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a compliance obligations and filings application."
 
 operations:
   - id: "mgmt:operation/statutory-financial-filing/hand-over-filing-instruction"

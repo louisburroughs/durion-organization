@@ -566,6 +566,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder find the approved off-boarding tools and the process they were built to; it runs nothing and shows no customer's data.
   described: true
+- id: tech:permission/dependency-watch-tooling/publish-watch-tooling
+  capability: tech:capability/dependency-watch-tooling
+  kind: command
+  operations:
+  - tech:operation/dependency-watch-tooling/publish-watch-tooling
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/dependency-watch-tooling/check-shipped-components
+  capability: tech:capability/dependency-watch-tooling
+  kind: query
+  operations:
+  - tech:operation/dependency-watch-tooling/check-shipped-components
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/dependency-watch-tooling/notify-component-finding
+  capability: tech:capability/dependency-watch-tooling
+  kind: event
+  operations:
+  - tech:operation/dependency-watch-tooling/notify-component-finding
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/dependency-watch-tooling/propose-upgrade
+  capability: tech:capability/dependency-watch-tooling
+  kind: command
+  operations:
+  - tech:operation/dependency-watch-tooling/propose-upgrade
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: tech:permission/development-planning/propose-development-plan
   capability: tech:capability/development-planning
   kind: command
@@ -1046,6 +1086,46 @@ permissions:
   ai_agent: unattended
   description: Read whether a person in development has a mentor, and which Mentor.
   described: true
+- id: tech:permission/migration-method-development/propose-migration-method
+  capability: tech:capability/migration-method-development
+  kind: command
+  operations:
+  - tech:operation/migration-method-development/propose-migration-method
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/migration-method-development/record-migration-method
+  capability: tech:capability/migration-method-development
+  kind: command
+  operations:
+  - tech:operation/migration-method-development/record-migration-method
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/migration-method-development/record-method-trial
+  capability: tech:capability/migration-method-development
+  kind: command
+  operations:
+  - tech:operation/migration-method-development/record-method-trial
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/migration-method-development/read-migration-method
+  capability: tech:capability/migration-method-development
+  kind: query
+  operations:
+  - tech:operation/migration-method-development/read-migration-method
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/model-integration/request-provider-sandbox-access
   capability: tech:capability/model-integration
   kind: command
@@ -1536,6 +1616,56 @@ permissions:
   ai_agent: with_person
   description: See the outside changes recorded for recommended components and the recommendations put up for review.
   described: true
+- id: tech:permission/research-agenda-setting/list-candidate-topics
+  capability: tech:capability/research-agenda-setting
+  kind: query
+  operations:
+  - tech:operation/research-agenda-setting/list-candidate-topics
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/research-agenda-setting/propose-agenda-topic
+  capability: tech:capability/research-agenda-setting
+  kind: command
+  operations:
+  - tech:operation/research-agenda-setting/propose-agenda-topic
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/research-agenda-setting/record-agreed-research-agenda
+  capability: tech:capability/research-agenda-setting
+  kind: command
+  operations:
+  - tech:operation/research-agenda-setting/record-agreed-research-agenda
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/research-agenda-setting/hand-over-topic-to-experiment
+  capability: tech:capability/research-agenda-setting
+  kind: command
+  operations:
+  - tech:operation/research-agenda-setting/hand-over-topic-to-experiment
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/research-agenda-setting/read-research-agenda
+  capability: tech:capability/research-agenda-setting
+  kind: query
+  operations:
+  - tech:operation/research-agenda-setting/read-research-agenda
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/research-partnership-coordination/record-research-partnership
   capability: tech:capability/research-partnership-coordination
   kind: command

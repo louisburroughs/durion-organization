@@ -42,6 +42,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Continuity plan exercising](continuity-plan-exercising.md) | Tests and rehearses the corporate continuity plan and feeds what the exercises show back into the plan. | draft |
 | [Control remediation follow-up](control-remediation-follow-up.md) | Records the shortfalls that control testing, audits and inspections find, agrees a fix with the domain that operates the control, and follows it up until the control is retested. | draft |
 | [Control testing](control-testing.md) | Tests whether the controls that meet each obligation work, including testing by external auditors, and reports control status back to enterprise risk and the findings to Governance for board reporting. | draft |
+| [Corporate brand stewardship](corporate-brand-stewardship.md) | Maintains the Durion Support Services logos, design system and style guide. | draft |
 | [Corporate capital spending planning](corporate-capital-spending-planning.md) | Planning the corporation's own capital spending within the Management Team's own budget, deciding routine spending inside the team and taking larger items to the board, apart from the portfolio capital allocated in Capital planning. | draft |
 | [Corporate communications](corporate-communications.md) | Produces communications made in the corporation's name to outside audiences. | draft |
 | [Corporate continuity planning](corporate-continuity-planning.md) | Prepares and keeps current the corporation's own continuity plan for disruptions such as loss of people, funding, systems or a critical supplier. | draft |
@@ -69,6 +70,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Engagement measurement](engagement-measurement.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Enterprise risk register](enterprise-risk-register.md) | Collects the risks every domain and team reports in its own terms, including each Product Team's report of its own AI agents' risk and its report after customer data is lost or corrupted without a security breach, and translates them... | draft |
 | [Equipment disposal](equipment-disposal.md) | Takes old workplace equipment out of use and disposes of it, with company data removed and the disposal recorded. | draft |
+| [Escalated chargeback takeover](escalated-chargeback-takeover.md) | Takes over a card chargeback or other payment dispute from Revenue collection & billing operations once the third-party billing provider has handed it back to Durion and it has become a legal claim, with its evidence and history, and... | draft |
 | [Escalated deadlock resolution](escalated-deadlock-resolution.md) | Resolves decisions escalated by a team that could not reach consensus. | draft |
 | [Exit feedback collection](exit-feedback-collection.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Finance system configuration](finance-system-configuration.md) | Configures the corporation's finance system and looks after the data in it, on the platform administered in Workplace technology & support. | draft |
@@ -118,6 +120,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Outside counsel instruction](outside-counsel-instruction.md) | Selects, instructs and oversees the outside lawyers who act for the corporation in a dispute. | draft |
 | [Own-deadlock handling](own-deadlock-handling.md) | Recognizing when the Management Team cannot reach consensus, taking the matter first to Business Support for coaching through it, and, if that does not resolve it, to the CEO or the CTO to decide, by the domain the matter belongs to and... | draft |
 | [Pay and reward decisions](pay-and-reward-decisions.md) | Decides pay and rewards for employees within the published pay rates, including the yearly inflation adjustment. | draft |
+| [Payment dispute handling](payment-dispute-handling.md) | Handles card chargebacks and other payment disputes raised through the billing provider as routine, gathering the evidence from the Product Team concerned and recording the outcome, and hands a chargeback to Disputes & claims when the... | draft |
 | [Payment run planning](payment-run-planning.md) | Schedules and releases payment runs so that payments are made within the cash plan. | draft |
 | [Payroll processing](payroll-processing.md) | Calculates and pays employees' pay each cycle and passes the payroll costs to the books. | draft |
 | [Payroll tax withholding](payroll-tax-withholding.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
@@ -148,6 +151,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Role competency definition](role-competency-definition.md) | Defines the competencies each published role requires, as part of the role frameworks teams hire within. | draft |
 | [Sales tax oversight](sales-tax-oversight.md) | Checks that the sales tax the billing provider handles is reflected correctly in the corporation's tax position. | draft |
 | [Sanctions and export screening](sanctions-and-export-screening.md) | Screens the parties the corporation deals with, and the transactions the trade-compliance programme covers, against sanctions and export restrictions, and decides what follows a match. | draft |
+| [Service agreement management](service-agreement-management.md) | Agrees, maintains and renews the service agreements with the Business Support and Technical Teams for the services they provide. | draft |
 | [Shared vendor contract ownership](shared-vendor-contract-ownership.md) | Holds the contract and owns the relationship with each vendor that every product depends on, such as the billing provider. | draft |
 | [Shareholder vote administration](shareholder-vote-administration.md) | Organizes shareholder and investor votes and records their outcomes. | draft |
 | [Signing authority register](signing-authority-register.md) | Maintains the list of who may sign for or bind the company, including the bank mandate, and keeps it current as people and roles change. | draft |

@@ -392,6 +392,7 @@ nodes:
       mode_secondary: [ai-autonomous]
       provider: in-house
       mode_reason: "AI detects, diagnoses and applies runbook fixes, but a person must command serious incidents, decide trade-offs and refer them onward."
+    sources: ["pt:catalog/capability/incident-response", "pt:catalog/contract/incident-response"]
   - id: pt:capability/post-incident-review
     type: Capability
     label: "Post-incident review"
@@ -402,6 +403,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "AI assembles the timeline and drafts findings; people must agree honestly on causes and which fixes to commit to."
+    sources: ["pt:catalog/capability/post-incident-review", "pt:catalog/contract/post-incident-review"]
   - id: pt:capability/sandbox-environment-provisioning
     type: Capability
     label: "Sandbox environment provisioning"
@@ -460,6 +462,7 @@ nodes:
       mode_reason: "AI helps establish what was affected and recover it; a person is accountable for the findings and the report to Enterprise risk."
 
   # Capabilities of Marketing
+    sources: ["pt:catalog/capability/customer-data-loss-handling", "pt:catalog/contract/customer-data-loss-handling"]
   - id: pt:capability/product-positioning
     type: Capability
     label: "Product positioning"
@@ -825,6 +828,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "AI can spot incident patterns and draft customer notices, but a person should confirm the incident and approve what affected customers are told."
+    sources: ["pt:catalog/capability/incident-intake-and-reporting", "pt:catalog/contract/incident-intake-and-reporting"]
   - id: pt:capability/support-issue-pattern-capture
     type: Capability
     label: "Support issue pattern capture"
@@ -1432,6 +1436,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "AI can flag signals and draft the referral, but judging that a situation cannot wait and acting on it needs accountable people."
+    sources: ["pt:catalog/capability/emergency-referral-and-response", "pt:catalog/contract/emergency-referral-and-response"]
   - id: pt:capability/conflict-of-interest-handling
     type: Capability
     label: "Conflict of interest handling"
@@ -1641,6 +1646,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can fit the change against other commitments and report progress; members approve the plan since the date is binding."
+    sources: ["pt:catalog/capability/mandatory-change-planning", "pt:catalog/contract/mandatory-change-planning"]
   - id: pt:capability/team-process-improvement
     type: Capability
     label: "Team process improvement"
@@ -9376,6 +9382,120 @@ nodes:
       status: draft
       glossary: pt:catalog/glossary
     sources: ["pt:catalog/glossary"]
+  - id: pt:specification/emergency-referral-and-response
+    type: Document
+    label: "Emergency referral and response (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/emergency-referral-and-response"]
+  - id: pt:specification/incident-intake-and-reporting
+    type: Document
+    label: "Incident intake and reporting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/incident-intake-and-reporting"]
+  - id: pt:specification/incident-response
+    type: Document
+    label: "Incident response (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/incident-response"]
+  - id: pt:contract/customer-support-to-sre-reported-incidents
+    type: Document
+    label: "Customer support to SRE, reported incidents: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/customer-support-to-sre-reported-incidents"]
+  - id: pt:contract/emergency-referral-and-response
+    type: Document
+    label: "Emergency referral and response: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/emergency-referral-and-response"]
+  - id: pt:contract/incident-intake-and-reporting
+    type: Document
+    label: "Incident intake and reporting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/incident-intake-and-reporting"]
+  - id: pt:contract/incident-response
+    type: Document
+    label: "Incident response: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/incident-response"]
+  - id: pt:specification/mandatory-change-planning
+    type: Document
+    label: "Mandatory change planning (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/mandatory-change-planning"]
+  - id: pt:specification/post-incident-review
+    type: Document
+    label: "Post-incident review (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/post-incident-review"]
+  - id: pt:contract/mandatory-change-planning
+    type: Document
+    label: "Mandatory change planning: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/mandatory-change-planning"]
+  - id: pt:contract/post-incident-review
+    type: Document
+    label: "Post-incident review: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/post-incident-review"]
+  - id: pt:policy/team-handles-customer-data-loss-without-a-breach
+    type: Rule
+    label: "The team handles customer data lost or corrupted without a security breach, with Business Support, and reports its actions to Enterprise risk"
+    props:
+      status: draft
+      kind: policy
+      rule_kind: application-policy
+    sources: ["pt:catalog/policy/team-handles-customer-data-loss-without-a-breach"]
+  - id: pt:specification/customer-data-loss-handling
+    type: Document
+    label: "Customer data loss handling (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/customer-data-loss-handling"]
+  - id: pt:contract/customer-data-loss-handling
+    type: Document
+    label: "Customer data loss handling: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/customer-data-loss-handling"]
+  - id: pt:contract/sre-to-enterprise-risk-report-of-actions-after-customer-data-loss
+    type: Document
+    label: "SRE to Enterprise risk, report of actions taken after customer data loss without a breach: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/sre-to-enterprise-risk-report-of-actions-after-customer-data-loss"]
 
 edges:
   - from: pt:domain/product-development
@@ -25534,3 +25654,111 @@ edges:
     props:
       basis: "pt:catalog/contract/sales-target-setting"
       note: "Same stage 3; neither uses the other's output"
+  - from: pt:subdomain/devops
+    to: tech:contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
+    type: documented_by
+  - from: pt:capability/emergency-referral-and-response
+    to: mgmt:policy/cross-team-emergencies-declared-in-enterprise-risk
+    type: governed_by
+  - from: pt:capability/emergency-referral-and-response
+    to: mgmt:policy/outside-communications-in-the-corporations-name
+    type: governed_by
+  - from: pt:capability/emergency-referral-and-response
+    to: bss:policy/security-incidents-coordinated-below-declared-emergency
+    type: governed_by
+  - from: pt:capability/emergency-referral-and-response
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/emergency-referral-and-response
+    to: pt:specification/emergency-referral-and-response
+    type: documented_by
+  - from: pt:capability/incident-intake-and-reporting
+    to: mgmt:policy/outside-communications-in-the-corporations-name
+    type: governed_by
+  - from: pt:capability/incident-intake-and-reporting
+    to: mgmt:policy/cross-team-emergencies-declared-in-enterprise-risk
+    type: governed_by
+  - from: pt:capability/incident-intake-and-reporting
+    to: bss:policy/security-incidents-coordinated-below-declared-emergency
+    type: governed_by
+  - from: pt:capability/incident-intake-and-reporting
+    to: pt:specification/incident-intake-and-reporting
+    type: documented_by
+  - from: pt:capability/incident-response
+    to: bss:policy/security-incidents-coordinated-below-declared-emergency
+    type: governed_by
+  - from: pt:capability/incident-response
+    to: mgmt:policy/cross-team-emergencies-declared-in-enterprise-risk
+    type: governed_by
+  - from: pt:capability/incident-response
+    to: mgmt:policy/outside-communications-in-the-corporations-name
+    type: governed_by
+  - from: pt:capability/incident-response
+    to: bss:policy/emergency-access-not-held-in-identity-access-management
+    type: governed_by
+  - from: pt:capability/incident-response
+    to: pt:policy/team-owns-and-oversees-its-own-ai-agent
+    type: governed_by
+  - from: pt:capability/incident-response
+    to: pt:specification/incident-response
+    type: documented_by
+  - from: pt:subdomain/customer-support
+    to: pt:contract/customer-support-to-sre-reported-incidents
+    type: documented_by
+  - from: pt:subdomain/sre
+    to: pt:contract/customer-support-to-sre-reported-incidents
+    type: documented_by
+  - from: pt:capability/emergency-referral-and-response
+    to: pt:contract/emergency-referral-and-response
+    type: documented_by
+  - from: pt:capability/incident-intake-and-reporting
+    to: pt:contract/incident-intake-and-reporting
+    type: documented_by
+  - from: pt:capability/incident-response
+    to: pt:contract/incident-response
+    type: documented_by
+  - from: pt:capability/mandatory-change-planning
+    to: mgmt:policy/mandatory-cross-team-change-declared-in-shared-services-management
+    type: governed_by
+  - from: pt:capability/mandatory-change-planning
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/mandatory-change-planning
+    to: pt:specification/mandatory-change-planning
+    type: documented_by
+  - from: pt:capability/post-incident-review
+    to: mgmt:policy/cross-team-emergencies-declared-in-enterprise-risk
+    type: governed_by
+  - from: pt:capability/post-incident-review
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/post-incident-review
+    to: pt:specification/post-incident-review
+    type: documented_by
+  - from: pt:capability/mandatory-change-planning
+    to: pt:contract/mandatory-change-planning
+    type: documented_by
+  - from: pt:capability/post-incident-review
+    to: pt:contract/post-incident-review
+    type: documented_by
+  - from: pt:capability/customer-data-loss-handling
+    to: pt:policy/team-handles-customer-data-loss-without-a-breach
+    type: governed_by
+  - from: pt:subdomain/sre
+    to: pt:policy/team-handles-customer-data-loss-without-a-breach
+    type: governed_by
+  - from: pt:capability/customer-data-loss-handling
+    to: bss:policy/retention-schedule-and-legal-holds-reach-everything
+    type: governed_by
+  - from: pt:capability/customer-data-loss-handling
+    to: bss:policy/security-incidents-coordinated-below-declared-emergency
+    type: governed_by
+  - from: pt:capability/customer-data-loss-handling
+    to: pt:specification/customer-data-loss-handling
+    type: documented_by
+  - from: pt:capability/customer-data-loss-handling
+    to: pt:contract/customer-data-loss-handling
+    type: documented_by
+  - from: pt:subdomain/sre
+    to: pt:contract/sre-to-enterprise-risk-report-of-actions-after-customer-data-loss
+    type: documented_by

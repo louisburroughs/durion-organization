@@ -1,0 +1,40 @@
+# id: mgmt:catalog/specification/service-agreement-management
+# status: draft
+# steward: TBD
+# capability: mgmt:capability/service-agreement-management
+# sources: ontologies/management/domain-models/domain-map.md (Shared services management row),
+#          ontologies/management/domain-models/context-map.md (Business Support Team and Shared services management, "Service agreements", Two-way),
+#          ontologies/business-support/domain-models/journey-map.md (Changing or retiring a Business Support service, stages 2 to 5 and outcome),
+#          ontologies/management/knowledge-graph/graph.yaml (description, mode reason)
+# Limited to bss:journey/service-change-or-retirement. Not covered, because undecided: a withdrawal that moves a
+# responsibility a decision from review assigned; the agreement owner not agreeing to a decided change; a check
+# against service standards; open requests; first agreements and renewals.
+# See Open questions in capabilities/service-agreement-management.md.
+Feature: Service agreement management
+
+  Scenario: A decided change to a service is reflected in its service agreement
+    Given a service agreement is in force for a Business Support service
+    And Business Support has decided by consensus to change the service's scope, request route or service level, and recorded the decision
+    When the Shared services agreement owner and the Service catalog owner agree the changed service agreement
+    Then the changed service agreement is in force
+    And it is available to Service catalog & service levels so the catalog and service levels can be brought into step
+
+  Scenario: A decided withdrawal ends the service agreement
+    Given a service agreement is in force for a Business Support service
+    And Business Support has decided by consensus to end the service, and recorded the decision
+    And the withdrawal moves no responsibility a decision from review assigned to Business Support
+    When both sides agree the withdrawal
+    Then the service agreement is shown as withdrawn
+    And Service catalog & service levels has the withdrawal
+
+  Scenario: An agreement is not changed on a change Business Support has not decided
+    Given a change to a Business Support service is put forward
+    And Business Support has not decided it by consensus
+    When a change to the service agreement is asked for
+    Then the service agreement in force stays as it was
+
+  Scenario: A draft is not an agreement
+    Given a changed service agreement has been drafted
+    And only one side has agreed it
+    When the agreement in force is read
+    Then the agreement in force is the one before the draft

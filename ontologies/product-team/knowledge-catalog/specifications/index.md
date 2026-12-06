@@ -27,6 +27,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Contract signature routing](contract-signature-routing.feature) | 4 scenarios. | draft |
 | [Customer analysis](customer-analysis.feature) | 4 scenarios. | draft |
 | [Customer contract register](customer-contract-register.feature) | 5 scenarios. | draft |
+| [Customer data loss handling](customer-data-loss-handling.feature) | 5 scenarios. | draft |
 | [Customer discovery research](customer-discovery-research.feature) | 4 scenarios. | draft |
 | [Customer dispute referral](customer-dispute-referral.feature) | 5 scenarios. | draft |
 | [Customer environment and data migration](customer-environment-and-data-migration.feature) | 4 scenarios. | draft |
@@ -49,6 +50,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Lead generation](lead-generation.feature) | 3 scenarios. | draft |
 | [Live product maintenance](live-product-maintenance.feature) | 5 scenarios. | draft |
 | [Long-absence cover](long-absence-cover.feature) | 5 scenarios. | draft |
+| [Mandatory change planning](mandatory-change-planning.feature) | 5 scenarios. | draft |
 | [Market and competitor analysis](market-and-competitor-analysis.feature) | 4 scenarios. | draft |
 | [Marketing effectiveness analysis](marketing-effectiveness-analysis.feature) | 5 scenarios. | draft |
 | [Marketing goal setting](marketing-goal-setting.feature) | 5 scenarios. | draft |
@@ -67,6 +69,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Outside service contracting](outside-service-contracting.feature) | 5 scenarios. | draft |
 | [Subscription payment terms](payment-terms-and-service-suspension.feature) | 4 scenarios. | draft |
 | [Plan and subscription design](plan-and-subscription-design.feature) | 4 scenarios. | draft |
+| [Post-incident review](post-incident-review.feature) | 5 scenarios. | draft |
 | [Price setting](price-setting.feature) | 4 scenarios. | draft |
 | [Product business model outline](product-business-model-outline.feature) | 4 scenarios. | draft |
 | [Product continuity planning](product-continuity-planning.feature) | 4 scenarios. | draft |

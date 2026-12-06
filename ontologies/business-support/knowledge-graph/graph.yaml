@@ -973,6 +973,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "AI can build and deliver self-paced training once content is approved; live sessions and choosing outside trainers still need a person."
+    sources: ["bss:catalog/capability/marketing-training-delivery", "bss:catalog/contract/marketing-training-delivery"]
   - id: bss:capability/marketing-compliance-guidance
     type: Capability
     label: "Marketing compliance guidance"
@@ -1030,6 +1031,7 @@ nodes:
       mode_secondary: [ai-assisted]
       provider: in-house
       mode_reason: "AI can build and deliver self-paced training once content is approved; live help interpreting a team's analysis still needs a person."
+    sources: ["bss:catalog/capability/analytics-training-delivery", "bss:catalog/contract/analytics-training-delivery"]
   - id: bss:capability/analytics-data-use-guidance
     type: Capability
     label: "Analytics data-use guidance"
@@ -1173,6 +1175,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "AI can suggest owners from the catalog, but accepting accountability for a data asset is agreed between people."
+    sources: ["bss:catalog/capability/business-data-ownership-assignment", "bss:catalog/contract/business-data-ownership-assignment"]
   - id: bss:capability/data-catalog-maintenance
     type: Capability
     label: "Data catalog maintenance"
@@ -1431,6 +1434,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Detection rules and AI triage watch continuously and raise only alerts needing action; a role tunes limits and reviews outcomes."
+    sources: ["bss:catalog/capability/security-monitoring", "bss:catalog/contract/security-monitoring"]
   - id: bss:capability/security-incident-response
     type: Capability
     label: "Security incident response"
@@ -1452,6 +1456,7 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can build the timeline and draft lessons; a role approves findings with the affected team before they change policy."
+    sources: ["bss:catalog/capability/post-incident-review", "bss:catalog/contract/post-incident-review"]
   - id: bss:capability/vulnerability-tracking
     type: Capability
     label: "Vulnerability tracking"
@@ -1463,6 +1468,7 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Matching advisories to Durion's systems and notifying the owning team can run unattended within set severity rules."
+    sources: ["bss:catalog/capability/vulnerability-tracking", "bss:catalog/contract/vulnerability-tracking"]
   - id: bss:capability/security-incident-escalation
     type: Capability
     label: "Security incident escalation"
@@ -1473,6 +1479,7 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "AI can flag incidents meeting escalation criteria, but handing over to Enterprise risk is an accountable judgement by a person."
+    sources: ["bss:catalog/capability/security-incident-escalation", "bss:catalog/contract/security-incident-escalation"]
   - id: bss:capability/out-of-hours-security-response
     type: Capability
     label: "Out-of-hours security response"
@@ -1486,6 +1493,7 @@ nodes:
       mode_reason: "AI can receive and triage alerts out of hours, but a reachable person must be able to start the response."
 
   # Capabilities of Identity & access management
+    sources: ["bss:catalog/capability/out-of-hours-security-response", "bss:catalog/contract/out-of-hours-security-response"]
   - id: bss:capability/access-provisioning
     type: Capability
     label: "Access provisioning"
@@ -10159,6 +10167,134 @@ nodes:
       status: draft
       glossary: bss:catalog/glossary
     sources: ["bss:catalog/glossary"]
+  - id: bss:specification/business-data-ownership-assignment
+    type: Document
+    label: "Business data ownership assignment (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/business-data-ownership-assignment"]
+  - id: bss:specification/marketing-training-delivery
+    type: Document
+    label: "Marketing training delivery (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/marketing-training-delivery"]
+  - id: bss:specification/security-incident-escalation
+    type: Document
+    label: "Security incident escalation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/security-incident-escalation"]
+  - id: bss:contract/business-data-ownership-assignment
+    type: Document
+    label: "Business data ownership assignment: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/business-data-ownership-assignment"]
+  - id: bss:contract/marketing-methods-training-to-brand-corporate-communications-marketing-methods-training
+    type: Document
+    label: "Marketing methods & training to Brand & corporate communications, marketing methods and training: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["bss:catalog/contract/marketing-methods-training-to-brand-corporate-communications-marketing-methods-training"]
+  - id: bss:contract/marketing-training-delivery
+    type: Document
+    label: "Marketing training delivery: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/marketing-training-delivery"]
+  - id: bss:contract/security-incident-escalation
+    type: Document
+    label: "Security incident escalation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/security-incident-escalation"]
+  - id: bss:specification/analytics-training-delivery
+    type: Document
+    label: "Analytics training delivery (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/analytics-training-delivery"]
+  - id: bss:specification/post-incident-review
+    type: Document
+    label: "Post-incident review (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/post-incident-review"]
+  - id: bss:specification/vulnerability-tracking
+    type: Document
+    label: "Vulnerability tracking (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/vulnerability-tracking"]
+  - id: bss:contract/analytics-training-delivery
+    type: Document
+    label: "Analytics training delivery: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/analytics-training-delivery"]
+  - id: bss:contract/post-incident-review
+    type: Document
+    label: "Post-incident review: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/post-incident-review"]
+  - id: bss:contract/vulnerability-tracking
+    type: Document
+    label: "Vulnerability tracking: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/vulnerability-tracking"]
+  - id: bss:specification/security-monitoring
+    type: Document
+    label: "Security monitoring (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/security-monitoring"]
+  - id: bss:contract/security-monitoring
+    type: Document
+    label: "Security monitoring: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/security-monitoring"]
+  - id: bss:specification/out-of-hours-security-response
+    type: Document
+    label: "Out-of-hours security response (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/out-of-hours-security-response"]
+  - id: bss:contract/out-of-hours-security-response
+    type: Document
+    label: "Out-of-hours security response: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/out-of-hours-security-response"]
 
 edges:
   - from: bss:domain/service-management
@@ -25767,3 +25903,105 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
+  - from: bss:capability/business-data-ownership-assignment
+    to: bss:policy/data-catalog-leaves-product-ontologies-with-their-teams
+    type: governed_by
+  - from: bss:capability/business-data-ownership-assignment
+    to: bss:specification/business-data-ownership-assignment
+    type: documented_by
+  - from: bss:capability/marketing-training-delivery
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: bss:capability/marketing-training-delivery
+    to: bss:specification/marketing-training-delivery
+    type: documented_by
+  - from: bss:capability/post-incident-review
+    to: bss:policy/security-incidents-coordinated-below-declared-emergency
+    type: governed_by
+  - from: bss:capability/security-incident-escalation
+    to: mgmt:policy/cross-team-emergencies-declared-in-enterprise-risk
+    type: governed_by
+  - from: bss:capability/security-incident-escalation
+    to: mgmt:policy/outside-communications-in-the-corporations-name
+    type: governed_by
+  - from: bss:capability/security-incident-escalation
+    to: bss:specification/security-incident-escalation
+    type: documented_by
+  - from: bss:capability/vulnerability-tracking
+    to: bss:policy/security-policies-published-once-for-every-team
+    type: governed_by
+  - from: bss:capability/vulnerability-tracking
+    to: bss:policy/security-incidents-coordinated-below-declared-emergency
+    type: governed_by
+  - from: bss:capability/vulnerability-tracking
+    to: pt:policy/team-records-the-components-its-product-ships
+    type: governed_by
+  - from: bss:capability/business-data-ownership-assignment
+    to: bss:contract/business-data-ownership-assignment
+    type: documented_by
+  - from: bss:subdomain/marketing-methods-training
+    to: bss:contract/marketing-methods-training-to-brand-corporate-communications-marketing-methods-training
+    type: documented_by
+  - from: bss:capability/marketing-training-delivery
+    to: bss:contract/marketing-training-delivery
+    type: documented_by
+  - from: bss:capability/security-incident-escalation
+    to: bss:contract/security-incident-escalation
+    type: documented_by
+  - from: bss:capability/analytics-training-delivery
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: bss:capability/analytics-training-delivery
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: bss:capability/analytics-training-delivery
+    to: bss:specification/analytics-training-delivery
+    type: documented_by
+  - from: bss:capability/post-incident-review
+    to: bss:specification/post-incident-review
+    type: documented_by
+  - from: bss:capability/vulnerability-tracking
+    to: bss:specification/vulnerability-tracking
+    type: documented_by
+  - from: bss:capability/analytics-training-delivery
+    to: bss:contract/analytics-training-delivery
+    type: documented_by
+  - from: bss:capability/post-incident-review
+    to: bss:contract/post-incident-review
+    type: documented_by
+  - from: bss:capability/vulnerability-tracking
+    to: bss:contract/vulnerability-tracking
+    type: documented_by
+  - from: bss:subdomain/service-catalog-service-levels
+    to: mgmt:contract/shared-services-management-to-service-catalog-service-levels-service-agreements
+    type: documented_by
+  - from: bss:subdomain/data-governance-stewardship
+    to: pt:policy/team-handles-customer-data-loss-without-a-breach
+    type: governed_by
+  - from: bss:subdomain/privacy-data-protection
+    to: pt:policy/team-handles-customer-data-loss-without-a-breach
+    type: governed_by
+  - from: bss:capability/security-monitoring
+    to: bss:policy/security-incidents-coordinated-below-declared-emergency
+    type: governed_by
+  - from: bss:capability/security-monitoring
+    to: bss:specification/security-monitoring
+    type: documented_by
+  - from: bss:capability/security-monitoring
+    to: bss:contract/security-monitoring
+    type: documented_by
+  - from: bss:capability/out-of-hours-security-response
+    to: bss:policy/security-incidents-coordinated-below-declared-emergency
+    type: governed_by
+  - from: bss:capability/out-of-hours-security-response
+    to: bss:policy/emergency-access-not-held-in-identity-access-management
+    type: governed_by
+  - from: bss:capability/out-of-hours-security-response
+    to: mgmt:policy/cross-team-emergencies-declared-in-enterprise-risk
+    type: governed_by
+  - from: bss:capability/out-of-hours-security-response
+    to: bss:specification/out-of-hours-security-response
+    type: documented_by
+  - from: bss:capability/out-of-hours-security-response
+    to: bss:contract/out-of-hours-security-response
+    type: documented_by

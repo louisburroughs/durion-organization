@@ -1,0 +1,264 @@
+# Tool design for the capability "Payment dispute handling" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/payment-dispute-handling, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: a chargeback is routine here until the billing provider hands it back; then it goes
+# to Disputes & claims with its evidence. Nothing in the books is changed and nothing is refunded here.
+# The limits on routine handling are not set, so the role holder's approval of a large chargeback or
+# of a hand-over (the graph's secondary mode) is named as an input fact, not as an operation.
+
+id: "mgmt:tools/operations/payment-dispute-handling"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/payment-dispute-handling"
+contract: "mgmt:catalog/contract/payment-dispute-handling"
+
+mode: "ai-autonomous"
+provider: "in-house"
+
+realization: not_decided
+
+operations:
+  - id: "mgmt:operation/payment-dispute-handling/read-payment-dispute"
+    purpose: "Read a payment dispute: the chargeback, its evidence, its state and its outcome."
+    kind: query
+    when_to_use: >-
+      Use it to see where a chargeback stands, or before handing one over or recording its outcome.
+    when_not_to_use: >-
+      It changes nothing. It does not show a claim once Disputes & claims holds it.
+    inputs:
+      - fact: "The record of the payment dispute and its outcome"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The record of the payment dispute and its outcome"
+        to: "mgmt:role/billing-operations-specialist"
+        personal_data: true
+    preconditions: []
+    guarantees: [3]
+    errors:
+      - "mgmt.not-found.payment-dispute-not-found"
+    permission: "mgmt:permission/payment-dispute-handling/read-payment-dispute"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/payment-dispute-handling/record-payment-dispute"
+    purpose: "Record a chargeback or payment dispute the billing provider reports."
+    kind: command
+    when_to_use: >-
+      Use it when the billing provider reports a chargeback or payment dispute on a customer's payment.
+    when_not_to_use: >-
+      It answers nothing and refunds nothing. A customer contract dispute that is not a card
+      chargeback is referred by the Product Team to Disputes & claims, not recorded here.
+    inputs:
+      - fact: "A chargeback or payment dispute"
+        from: "external party: billing service provider"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The record of the payment dispute and its outcome"
+        to: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "mgmt.undecided.payment-dispute-limits-not-set"
+    permission: "mgmt:permission/payment-dispute-handling/record-payment-dispute"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/billing-operations-specialist"
+      moment: after_effect
+      what_is_approved: "Afterwards, that recorded chargebacks match what the provider reported."
+    open: true
+    open_note: "Whether a chargeback is within the set limits cannot be told: none is set (contract open question 3)."
+
+  - id: "mgmt:operation/payment-dispute-handling/request-chargeback-evidence"
+    purpose: "Ask the Product Team concerned for the facts of the customer's account and service for a chargeback."
+    kind: command
+    when_to_use: >-
+      Use it when a recorded chargeback needs evidence for its response.
+    when_not_to_use: >-
+      It is a request for facts, never an approval the team must give. It decides nothing about
+      the team's customer relationship.
+    inputs:
+      - fact: "The record of the payment dispute and its outcome"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The request for evidence"
+        to: "pt:team"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [6]
+    errors:
+      - "mgmt.not-found.payment-dispute-not-found"
+      - "mgmt.undecided.chargeback-evidence-route"
+    permission: "mgmt:permission/payment-dispute-handling/request-chargeback-evidence"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/billing-operations-specialist"
+      moment: after_effect
+      what_is_approved: "Afterwards, that what was asked of the team was only what the response needs."
+    open: true
+    open_note: "No context-map row carries the request or the evidence, and who in the team answers is a parked role question (contract open question 2)."
+
+  - id: "mgmt:operation/payment-dispute-handling/issue-chargeback-response"
+    purpose: "Send the response to a routine chargeback, with its evidence, through the billing provider."
+    kind: command
+    when_to_use: >-
+      Use it when the Product Team's facts are in and the chargeback has not been handed back.
+    when_not_to_use: >-
+      Do not use it for a chargeback the provider has handed back; that goes to Disputes & claims.
+      It never sends customer data beyond what is settled for the provider.
+    inputs:
+      - fact: "The facts of the customer's account and service"
+        from: "pt:team"
+        personal_data: true
+        required: always
+        note: "No context-map row carries it (contract open question 2)."
+      - fact: "A role holder's approval of a large chargeback or of a hand-over"
+        from: "mgmt:role/billing-operations-specialist"
+        personal_data: false
+        required: open
+        note: "For a chargeback above the set limits; no limit is set (contract open question 3)."
+    outputs:
+      - fact: "The response to the chargeback"
+        to: "external party: billing service provider"
+        personal_data: true
+    preconditions: [1, 2, 5]
+    guarantees: [3]
+    errors:
+      - "mgmt.not-found.payment-dispute-not-found"
+      - "mgmt.not-ready.chargeback-evidence-not-supplied"
+      - "mgmt.undecided.payment-dispute-limits-not-set"
+      - "mgmt.undecided.customer-data-shared-with-billing-provider"
+      - "mgmt.provider-unavailable.billing-provider-not-answered"
+    permission: "mgmt:permission/payment-dispute-handling/issue-chargeback-response"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/billing-operations-specialist"
+      moment: after_effect
+      what_is_approved: "Afterwards, the responses sent within the set limits."
+    open: true
+    open_note: "The limits, the customer data the provider may receive and response deadlines are open (contract open questions 3 and 7)."
+
+  - id: "mgmt:operation/payment-dispute-handling/record-chargeback-outcome"
+    purpose: "Record the provider's decision on a routine chargeback, won or accepted, and pass the reversed revenue and dispute costs to Accounting & financial reporting."
+    kind: command
+    when_to_use: >-
+      Use it when the billing provider has decided a chargeback that was not handed back.
+    when_not_to_use: >-
+      It changes nothing in the books and issues no credit or refund. Do not use it for a
+      chargeback handed back to Durion; its outcome is Disputes & claims'.
+    inputs:
+      - fact: "The provider's decision on the chargeback"
+        from: "external party: billing service provider"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The record of the payment dispute and its outcome"
+        to: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+      - fact: "Reversed revenue and dispute costs"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [3, 4, 5]
+    errors:
+      - "mgmt.not-found.payment-dispute-not-found"
+      - "mgmt.undecided.revenue-by-team-content-not-defined"
+    permission: "mgmt:permission/payment-dispute-handling/record-chargeback-outcome"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/billing-operations-specialist"
+      moment: after_effect
+      what_is_approved: "Afterwards, that outcomes and amounts passed to the books match the provider's decisions."
+    open: true
+    open_note: "What is passed to the books, and whether the team or the customer is told, are open (contract open questions 5 and 6)."
+
+  - id: "mgmt:operation/payment-dispute-handling/hand-over-handed-back-chargeback"
+    purpose: "Hand a chargeback the billing provider has handed back to Durion, with its evidence, to Disputes & claims as a legal claim."
+    kind: command
+    when_to_use: >-
+      Use it as soon as the billing provider hands a chargeback back to Durion.
+    when_not_to_use: >-
+      Never for a chargeback the provider has not handed back. After the hand-over the chargeback
+      is no longer handled as routine here.
+    inputs:
+      - fact: "That the billing provider hands the chargeback back"
+        from: "external party: billing service provider"
+        personal_data: true
+        required: always
+      - fact: "A role holder's approval of a large chargeback or of a hand-over"
+        from: "mgmt:role/billing-operations-specialist"
+        personal_data: false
+        required: open
+        note: "The graph's mode reason names an approval of any hand-over; whether it applies when the hand-back is the test is open (contract open question 4)."
+    outputs:
+      - fact: "A chargeback handed back, with its evidence"
+        to: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.declined.chargeback-not-handed-back"
+      - "mgmt.not-found.payment-dispute-not-found"
+      - "mgmt.undecided.customer-data-in-chargeback-handover"
+    permission: "mgmt:permission/payment-dispute-handling/hand-over-handed-back-chargeback"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/billing-operations-specialist"
+      moment: after_effect
+      what_is_approved: "Afterwards, that only chargebacks the provider handed back were handed over, with their evidence."
+    open: true
+    open_note: "Which Disputes & claims capability receives it and whether a hand-over needs approval before effect are open (contract open questions 1 and 4)."
+
+events:
+  - id: "mgmt:event/payment-dispute-handling/chargeback-handed-back"
+    direction: emits
+    fact: "A chargeback handed back, with its evidence"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/revenue-collection-billing-operations-to-disputes-claims-chargebacks-the-billing-provider-hands-back"
+    counterpart: "mgmt:subdomain/disputes-claims"
+    operation: "mgmt:operation/payment-dispute-handling/hand-over-handed-back-chargeback"
+
+open_questions:
+  - "The validator requires every command of an AI-autonomous capability to be unattended with review after effect; the graph's secondary mode (a role holder approves large chargebacks and any hand-over) is named as an input fact. How a secondary mode is written is for the Technical Team's method."
+  - "No context-map row carries the request for evidence to a Product Team or the evidence back; request-chargeback-evidence and issue-chargeback-response depend on it."
+  - "The billing service provider is written as an external party, reached through the anti-corruption layer in Revenue collection & billing operations."

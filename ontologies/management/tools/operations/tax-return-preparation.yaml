@@ -18,7 +18,7 @@ mode: "ai-led-human-approved"
 provider: "third-party"
 
 realization: provider_handover
-realization_note: "The outside tax firm prepares the returns; the operations describe the hand-over, the hand-back and Durion's approval, filing and hand-on for payment. Whether an outside firm is used is not decided."
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a compliance obligations and filings application."
 
 operations:
   - id: "mgmt:operation/tax-return-preparation/hand-over-return-instruction"

@@ -1,0 +1,87 @@
+---
+id: bss:catalog/capability/security-monitoring
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/security-monitoring]
+sources:
+  - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/domain-map.md (Data Management & Security, Security operations & incident response; Scope decisions, Data management & security)
+  - ontologies/business-support/domain-models/context-map.md (section 1, "security policies"; section 3, Security vendors & incident responders; section 4, Product Teams "incident handling")
+  - ontologies/business-support/domain-models/journey-map.md (Responding to a security incident, stage 1)
+  - bss:catalog/capability/security-incident-response
+  - bss:catalog/policy/security-incidents-coordinated-below-declared-emergency
+---
+
+# Security monitoring
+
+Watches Durion's systems and accounts for security events and raises alerts that need action (graph description, candidate).
+
+This entry is written for one journey: *Responding to a security incident* (`bss:journey/security-incident-response`, stage 1, "Detection or report of a security event"). The other journeys that use it are listed under Used by.
+
+## Where it sits
+
+Security operations & incident response subdomain, Data Management & Security domain, Business Support Team: "Monitoring and handling security incidents" (Business Support domain map). The domain covers "company-wide data and security, for every team including the Technical Team". A subdomain says where the responsibility lives; it does not act.
+
+The graph relates it to Security policy & risk, "source of the policies monitored against" (context-map row "security policies": "Operations enforce the policies"). An external-party row links Security vendors & incident responders to this subdomain for "monitoring, incident response" (two-way, through an anti-corruption layer); the graph's provider is in-house, and whether outside monitoring is used is not recorded.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Security incident responder (`bss:role/security-incident-responder`), "Responsibility for security monitoring and for coordinating the handling of security incidents".
+- No contributing role is recorded.
+
+## How it is done
+
+Candidate, from the graph. Mode: AI-autonomous, with deterministic as a secondary mode. Provider: in-house. Reason: "Detection rules and AI triage watch continuously and raise only alerts needing action; a role tunes limits and reviews outcomes."
+
+## Starts when
+
+It runs continuously ("watch continuously", mode reason). In this journey, a security event in Durion's systems or accounts starts the journey's first stage.
+
+## Ends when
+
+For one event: an alert that needs action is raised for the Security incident responder, who takes it into Security incident response for triage (stage 2), or, out of working hours, it is received through Out-of-hours security response (stage 1). An event that needs no action raises no alert and stays among the triage outcomes for review.
+
+## Exceptions
+
+Settled by a recorded source:
+
+- **Only alerts that need action are raised** (mode reason).
+- **A person tunes the limits and reviews the outcomes**: the Security incident responder, after the fact (mode reason; role description).
+- **Monitoring enforces policies; it sets none.** Policies are set in Security policy & risk (graph relation; context-map row "security policies").
+- **An alert is not yet an incident.** Whether an event is a security incident, and how severe, is decided in Security incident response; the criteria are not defined (gap in `bss:journey/security-incident-response`, stage 2).
+- **No emergency is declared here** ([policy](../policies/security-incidents-coordinated-below-declared-emergency.md)).
+
+Not settled; each is an open question:
+
+- Which systems and accounts are watched, and how their events reach this subdomain.
+- What "needs action" means while no classification or severity rating exists.
+
+## Rules it depends on
+
+- [Security incidents are coordinated in Business Support below the level of a declared emergency](../policies/security-incidents-coordinated-below-declared-emergency.md) (Business Support Team, draft).
+- Security policies set in Security policy & risk ("Operations enforce the policies", context-map row). None is written as a catalog policy.
+
+## Used by
+
+- `bss:journey/security-incident-response`, stage 1, beside Out-of-hours security response, Reliability monitoring (Product Team) and Incident intake and reporting (Product Team).
+- Also, per the graphs: `bss:journey/security-policy-lifecycle` (6), `bss:journey/agent-and-service-identity-lifecycle` (5), `mgmt:journey/break-glass-access` (5), `pt:journey/security-incident-product-side` (1).
+
+## Specification
+
+[`../specifications/security-monitoring.feature`](../specifications/security-monitoring.feature)
+
+## Contract
+
+[`../contracts/security-monitoring.md`](../contracts/security-monitoring.md) (draft).
+
+## Open questions
+
+1. **What is watched, and how events arrive.** Products are run by their Product Teams (SRE watches its product through Reliability monitoring), corporate systems sit in the Management Team's Workplace technology & support, and the practices for observing AI agent activity sit in the Technical Team (Agent action observability; the Technical Team runs nothing in production). No context-map row carries security events from any of them to Security operations & incident response; the row "incident handling" carries incidents, not monitoring data.
+2. **What "needs action" means.** The classification and severity rating of security events are not defined (journey stage 2 gap), so the limits AI triage applies cannot be stated.
+3. **Outside monitoring.** Whether monitoring is bought from security vendors (external-party row) or kept in-house (graph provider) is not recorded; who buys it within which limit is not recorded either.
+4. **Personal data in monitoring.** Watching accounts means watching activity tied to people. What is collected, who may see it, how long it is kept (Records management & retention) and what privacy requirements apply are not recorded; Privacy & data protection is not linked.
+5. **Limits.** How limits are tuned, and whether a change of limits needs anything beyond the Security incident responder's decision, is not recorded. The AI-autonomous mode leaves no unattended operation for it in the tool design.
+6. **Legal points.** Whether any law limits or requires monitoring of systems and accounts, including employees' use of work accounts, in the US (federal; the states where people work, which are not listed) or in Canada: no source in the RAG.

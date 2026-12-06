@@ -1176,6 +1176,56 @@ permissions:
   ai_agent: unattended
   description: Lets the holder see the approved status of tested controls, never a draft result.
   described: true
+- id: mgmt:permission/corporate-brand-stewardship/propose-brand-change
+  capability: mgmt:capability/corporate-brand-stewardship
+  kind: command
+  operations:
+  - mgmt:operation/corporate-brand-stewardship/propose-brand-change
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-brand-stewardship/approve-brand-change
+  capability: mgmt:capability/corporate-brand-stewardship
+  kind: command
+  operations:
+  - mgmt:operation/corporate-brand-stewardship/approve-brand-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-brand-stewardship/decline-brand-change
+  capability: mgmt:capability/corporate-brand-stewardship
+  kind: command
+  operations:
+  - mgmt:operation/corporate-brand-stewardship/decline-brand-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-brand-stewardship/publish-brand
+  capability: mgmt:capability/corporate-brand-stewardship
+  kind: command
+  operations:
+  - mgmt:operation/corporate-brand-stewardship/publish-brand
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-brand-stewardship/read-corporate-brand
+  capability: mgmt:capability/corporate-brand-stewardship
+  kind: query
+  operations:
+  - mgmt:operation/corporate-brand-stewardship/read-corporate-brand
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/corporate-capital-spending-planning/read-capital-spending-plan
   capability: mgmt:capability/corporate-capital-spending-planning
   kind: query
@@ -2286,6 +2336,46 @@ permissions:
   ai_agent: with_person
   description: See that a piece of equipment was disposed of, when and by which route, as evidence.
   described: true
+- id: mgmt:permission/escalated-chargeback-takeover/propose-takeover
+  capability: mgmt:capability/escalated-chargeback-takeover
+  kind: command
+  operations:
+  - mgmt:operation/escalated-chargeback-takeover/propose-takeover
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/escalated-chargeback-takeover/approve-takeover
+  capability: mgmt:capability/escalated-chargeback-takeover
+  kind: command
+  operations:
+  - mgmt:operation/escalated-chargeback-takeover/approve-takeover
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/escalated-chargeback-takeover/decline-takeover
+  capability: mgmt:capability/escalated-chargeback-takeover
+  kind: command
+  operations:
+  - mgmt:operation/escalated-chargeback-takeover/decline-takeover
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/escalated-chargeback-takeover/read-taken-over-claim
+  capability: mgmt:capability/escalated-chargeback-takeover
+  kind: query
+  operations:
+  - mgmt:operation/escalated-chargeback-takeover/read-taken-over-claim
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/escalated-deadlock-resolution/read-escalated-decision
   capability: mgmt:capability/escalated-deadlock-resolution
   kind: query
@@ -4226,6 +4316,66 @@ permissions:
   ai_agent: none
   description: Lets the holder, a person and never an AI agent, decline a proposed pay and reward decision so that it is not paid. Touches personal data.
   described: true
+- id: mgmt:permission/payment-dispute-handling/read-payment-dispute
+  capability: mgmt:capability/payment-dispute-handling
+  kind: query
+  operations:
+  - mgmt:operation/payment-dispute-handling/read-payment-dispute
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/payment-dispute-handling/record-payment-dispute
+  capability: mgmt:capability/payment-dispute-handling
+  kind: command
+  operations:
+  - mgmt:operation/payment-dispute-handling/record-payment-dispute
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/payment-dispute-handling/request-chargeback-evidence
+  capability: mgmt:capability/payment-dispute-handling
+  kind: command
+  operations:
+  - mgmt:operation/payment-dispute-handling/request-chargeback-evidence
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/payment-dispute-handling/issue-chargeback-response
+  capability: mgmt:capability/payment-dispute-handling
+  kind: command
+  operations:
+  - mgmt:operation/payment-dispute-handling/issue-chargeback-response
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/payment-dispute-handling/record-chargeback-outcome
+  capability: mgmt:capability/payment-dispute-handling
+  kind: command
+  operations:
+  - mgmt:operation/payment-dispute-handling/record-chargeback-outcome
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/payment-dispute-handling/hand-over-handed-back-chargeback
+  capability: mgmt:capability/payment-dispute-handling
+  kind: command
+  operations:
+  - mgmt:operation/payment-dispute-handling/hand-over-handed-back-chargeback
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/payment-run-planning/read-payment-run
   capability: mgmt:capability/payment-run-planning
   kind: query
@@ -5376,6 +5526,36 @@ permissions:
   ai_agent: with_person
   description: Read whether a party one has referred is cleared, awaits a decision on a match, or is blocked.
   described: true
+- id: mgmt:permission/service-agreement-management/propose-agreement-change
+  capability: mgmt:capability/service-agreement-management
+  kind: command
+  operations:
+  - mgmt:operation/service-agreement-management/propose-agreement-change
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/service-agreement-management/record-agreed-change
+  capability: mgmt:capability/service-agreement-management
+  kind: command
+  operations:
+  - mgmt:operation/service-agreement-management/record-agreed-change
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/service-agreement-management/read-agreement-in-force
+  capability: mgmt:capability/service-agreement-management
+  kind: query
+  operations:
+  - mgmt:operation/service-agreement-management/read-agreement-in-force
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/shared-vendor-contract-ownership/record-shared-vendor-contract
   capability: mgmt:capability/shared-vendor-contract-ownership
   kind: command

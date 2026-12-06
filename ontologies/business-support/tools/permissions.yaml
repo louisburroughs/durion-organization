@@ -186,6 +186,46 @@ permissions:
   ai_agent: unattended
   description: Lets the holder read the published shared analytics methods; it shows no drafts and no team's analysis.
   described: true
+- id: bss:permission/analytics-training-delivery/propose-training-release
+  capability: bss:capability/analytics-training-delivery
+  kind: command
+  operations:
+  - bss:operation/analytics-training-delivery/propose-training-release
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/analytics-training-delivery/approve-training-release
+  capability: bss:capability/analytics-training-delivery
+  kind: command
+  operations:
+  - bss:operation/analytics-training-delivery/approve-training-release
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/analytics-training-delivery/read-approved-training
+  capability: bss:capability/analytics-training-delivery
+  kind: query
+  operations:
+  - bss:operation/analytics-training-delivery/read-approved-training
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/analytics-training-delivery/record-training-delivered
+  capability: bss:capability/analytics-training-delivery
+  kind: command
+  operations:
+  - bss:operation/analytics-training-delivery/record-training-delivered
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/applicant-record-keeping/record-screening-step
   capability: bss:capability/applicant-record-keeping
   kind: command
@@ -1906,6 +1946,46 @@ permissions:
   ai_agent: none
   description: Approve or decline the proposed review marks for the marketing method library; a person only, never an AI agent.
   described: true
+- id: bss:permission/marketing-training-delivery/propose-training-release
+  capability: bss:capability/marketing-training-delivery
+  kind: command
+  operations:
+  - bss:operation/marketing-training-delivery/propose-training-release
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/marketing-training-delivery/approve-training-release
+  capability: bss:capability/marketing-training-delivery
+  kind: command
+  operations:
+  - bss:operation/marketing-training-delivery/approve-training-release
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/marketing-training-delivery/read-approved-training
+  capability: bss:capability/marketing-training-delivery
+  kind: query
+  operations:
+  - bss:operation/marketing-training-delivery/read-approved-training
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/marketing-training-delivery/record-training-delivered
+  capability: bss:capability/marketing-training-delivery
+  kind: command
+  operations:
+  - bss:operation/marketing-training-delivery/record-training-delivered
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/mediation-suitability-screening/record-kind-of-matter
   capability: bss:capability/mediation-suitability-screening
   kind: command
@@ -2216,6 +2296,36 @@ permissions:
   ai_agent: none
   description: Record a change to the operating budget that the Business Support Team has agreed by consensus.
   described: true
+- id: bss:permission/out-of-hours-security-response/check-out-of-hours-triage
+  capability: bss:capability/out-of-hours-security-response
+  kind: query
+  operations:
+  - bss:operation/out-of-hours-security-response/check-out-of-hours-triage
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/out-of-hours-security-response/notify-out-of-hours-responder
+  capability: bss:capability/out-of-hours-security-response
+  kind: event
+  operations:
+  - bss:operation/out-of-hours-security-response/notify-out-of-hours-responder
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/out-of-hours-security-response/record-out-of-hours-response-start
+  capability: bss:capability/out-of-hours-security-response
+  kind: command
+  operations:
+  - bss:operation/out-of-hours-security-response/record-out-of-hours-response-start
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/outside-counsel-engagement/hand-over-counsel-brief
   capability: bss:capability/outside-counsel-engagement
   kind: command
@@ -2286,6 +2396,46 @@ permissions:
   ai_agent: with_person
   description: List the personal data inventory entries recorded since the last review, for the Privacy officer to review and confirm jurisdictions.
   described: true
+- id: bss:permission/post-incident-review/propose-post-incident-findings
+  capability: bss:capability/post-incident-review
+  kind: command
+  operations:
+  - bss:operation/post-incident-review/propose-post-incident-findings
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/post-incident-review/approve-post-incident-findings
+  capability: bss:capability/post-incident-review
+  kind: command
+  operations:
+  - bss:operation/post-incident-review/approve-post-incident-findings
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/post-incident-review/hand-over-post-incident-lessons
+  capability: bss:capability/post-incident-review
+  kind: command
+  operations:
+  - bss:operation/post-incident-review/hand-over-post-incident-lessons
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/post-incident-review/read-post-incident-review
+  capability: bss:capability/post-incident-review
+  kind: query
+  operations:
+  - bss:operation/post-incident-review/read-post-incident-review
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/preliminary-candidate-screening/propose-screening-result
   capability: bss:capability/preliminary-candidate-screening
   kind: command
@@ -3256,6 +3406,46 @@ permissions:
   ai_agent: with_person
   description: See what security guidance was given and from which policy, without names, to review whether it matched the policies.
   described: true
+- id: bss:permission/security-incident-escalation/check-escalation-criteria
+  capability: bss:capability/security-incident-escalation
+  kind: query
+  operations:
+  - bss:operation/security-incident-escalation/check-escalation-criteria
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/security-incident-escalation/record-emergency-referral
+  capability: bss:capability/security-incident-escalation
+  kind: command
+  operations:
+  - bss:operation/security-incident-escalation/record-emergency-referral
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/security-incident-escalation/record-emergency-coordination
+  capability: bss:capability/security-incident-escalation
+  kind: command
+  operations:
+  - bss:operation/security-incident-escalation/record-emergency-coordination
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/security-incident-escalation/read-emergency-referral
+  capability: bss:capability/security-incident-escalation
+  kind: query
+  operations:
+  - bss:operation/security-incident-escalation/read-emergency-referral
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/security-incident-response/record-security-incident
   capability: bss:capability/security-incident-response
   kind: command
@@ -3296,6 +3486,36 @@ permissions:
   ai_agent: with_person
   description: Lets the Security incident responder, the Privacy officer and the affected Product Team's site reliability engineer read a security incident's record, which may name people or accounts.
   described: true
+- id: bss:permission/security-monitoring/record-security-alert
+  capability: bss:capability/security-monitoring
+  kind: command
+  operations:
+  - bss:operation/security-monitoring/record-security-alert
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/security-monitoring/notify-security-alert
+  capability: bss:capability/security-monitoring
+  kind: event
+  operations:
+  - bss:operation/security-monitoring/notify-security-alert
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/security-monitoring/list-triage-outcomes
+  capability: bss:capability/security-monitoring
+  kind: query
+  operations:
+  - bss:operation/security-monitoring/list-triage-outcomes
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/security-policy-and-standards/propose-security-policy
   capability: bss:capability/security-policy-and-standards
   kind: command
@@ -4546,6 +4766,66 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see the vendor selection guidance that was handed to teams, to review it afterwards or to keep the selection checklist current. It changes nothing and shows no team's choice of vendor.
   described: true
+- id: bss:permission/vulnerability-tracking/record-advisory
+  capability: bss:capability/vulnerability-tracking
+  kind: command
+  operations:
+  - bss:operation/vulnerability-tracking/record-advisory
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/vulnerability-tracking/check-affected
+  capability: bss:capability/vulnerability-tracking
+  kind: query
+  operations:
+  - bss:operation/vulnerability-tracking/check-affected
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/vulnerability-tracking/issue-fix-notice
+  capability: bss:capability/vulnerability-tracking
+  kind: command
+  operations:
+  - bss:operation/vulnerability-tracking/issue-fix-notice
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/vulnerability-tracking/record-closure
+  capability: bss:capability/vulnerability-tracking
+  kind: command
+  operations:
+  - bss:operation/vulnerability-tracking/record-closure
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/vulnerability-tracking/hand-over-exploited
+  capability: bss:capability/vulnerability-tracking
+  kind: command
+  operations:
+  - bss:operation/vulnerability-tracking/hand-over-exploited
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/vulnerability-tracking/read-vulnerability
+  capability: bss:capability/vulnerability-tracking
+  kind: query
+  operations:
+  - bss:operation/vulnerability-tracking/read-vulnerability
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: bss:permission/work-to-commitment-matching/list-unmatched-work
   capability: bss:capability/work-to-commitment-matching
   kind: query
