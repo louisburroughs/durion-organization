@@ -53,6 +53,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Delegated limit setting](delegated-limit-setting.feature) | 4 scenarios. | draft |
 | [Device provisioning and lifecycle](device-provisioning-and-lifecycle.feature) | 3 scenarios. | draft |
 | [Disclosure policy](disclosure-policy.feature) | 5 scenarios. | draft |
+| [Dispute settlement and resolution](dispute-settlement-and-resolution.feature) | 4 scenarios. | draft |
 | [Due diligence support](due-diligence-support.feature) | 5 scenarios. | draft |
 | [Employee expense reimbursement](employee-expense-reimbursement.feature) | 3 scenarios. | draft |
 | [Employee HR enquiries](employee-hr-enquiries.feature) | 5 scenarios. | draft |

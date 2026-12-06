@@ -54,6 +54,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Delegated limit setting](delegated-limit-setting.md) | Sets the limits for outside buying, delegated contract signature and team pricing that every team works within. | draft |
 | [Device provisioning and lifecycle](device-provisioning-and-lifecycle.md) | Issuing, maintaining, replacing and recovering the workplace devices of a remote workforce. | draft |
 | [Disclosure policy](disclosure-policy.md) | Defines what information may leave the company and to whom. | draft |
+| [Dispute settlement and resolution](dispute-settlement-and-resolution.md) | Brings a dispute to its end, by settlement, judgment or withdrawal, and passes what the corporation owes or is owed to the functions that carry it out. | draft |
 | [Due diligence support](due-diligence-support.md) | Answers prospective investors' due diligence requests with information cleared for release. | draft |
 | [Employee expense reimbursement](employee-expense-reimbursement.md) | Receives employees' expense claims, checks them and reimburses them, charging each to the team it belongs to. | draft |
 | [Employee HR enquiries](employee-hr-enquiries.md) | Answers individual employees' questions about their pay, benefits and employment. | draft |
