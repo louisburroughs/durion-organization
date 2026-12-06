@@ -376,6 +376,36 @@ permissions:
   ai_agent: with_person
   description: May record that the team's spending diverges from its budget and pass that on to work planning; it revises no plan and changes no budget.
   described: true
+- id: bss:permission/business-data-ownership-assignment/propose-ownership
+  capability: bss:capability/business-data-ownership-assignment
+  kind: command
+  operations:
+  - bss:operation/business-data-ownership-assignment/propose-ownership
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/business-data-ownership-assignment/record-ownership
+  capability: bss:capability/business-data-ownership-assignment
+  kind: command
+  operations:
+  - bss:operation/business-data-ownership-assignment/record-ownership
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/business-data-ownership-assignment/read-ownership
+  capability: bss:capability/business-data-ownership-assignment
+  kind: query
+  operations:
+  - bss:operation/business-data-ownership-assignment/read-ownership
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/compliant-path-design/hand-over-path-question
   capability: bss:capability/compliant-path-design
   kind: command

@@ -1,0 +1,209 @@
+# Tool design for the capability "Emergency referral and response" (Product Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/emergency-referral-and-response, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the mode is AI-assisted. An AI agent may flag signals and draft the referral
+# in a session a person is driving; no command runs with no person present, and nothing is
+# referred on a draft alone. No operation declares an emergency, approves an outside message,
+# grants emergency access, or records a binding decision as the team's own decision.
+
+id: "pt:tools/operations/emergency-referral-and-response"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/emergency-referral-and-response"
+contract: "pt:catalog/contract/emergency-referral-and-response"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/emergency-referral-and-response/propose-referral"
+    purpose: "Draft an emergency referral from the situation and the signals that it may cross teams or not wait for consensus."
+    kind: command
+    when_to_use: >-
+      Use it when a product incident or other situation may cross teams or not wait for the team's consensus,
+      to prepare the referral a person in the team will judge. An AI agent may flag the signals and draft it
+      in a session a person is driving.
+    when_not_to_use: >-
+      A draft refers nothing and is not a person's judgement that the situation cannot wait. Do not use it for
+      an issue the team cannot resolve by consensus (Deadlock escalation) or to handle the incident itself
+      (Incident response).
+    inputs:
+      - fact: "A product incident or other situation, and what is known of it"
+        from: "pt:subdomain/sre"
+        personal_data: true
+        required: always
+        note: "May concern people affected or involved; what a referral may hold is open (contract open question 8)."
+      - fact: "What an AI agent flags as a sign that the situation may cross teams or not wait for consensus"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: conditional
+        note: "When available; never sufficient alone."
+    outputs:
+      - fact: "A draft of the emergency referral, kept in the team"
+        to: "pt:role/team-governance-liaison"
+        personal_data: true
+    preconditions: []
+    guarantees: [3]
+    errors:
+      - "mgmt.undecided.emergency-declaration-criteria"
+      - "pt.undecided.emergency-referral-content"
+    permission: "pt:permission/emergency-referral-and-response/propose-referral"
+    callers:
+      roles:
+        - "pt:role/team-governance-liaison"
+        - "pt:role/incident-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The criteria and what a referral may hold are open (contract open questions 1 and 8)."
+
+  - id: "pt:operation/emergency-referral-and-response/hand-over-referral"
+    purpose: "Refer a situation that crosses teams or cannot wait for consensus to the Management Team (Enterprise risk)."
+    kind: command
+    when_to_use: >-
+      Use it when a person in the team has judged that the situation crosses teams or cannot wait for
+      consensus. The team keeps handling its product incident while the referral is with Enterprise risk.
+    when_not_to_use: >-
+      Never on a draft or on signals alone, and never by an AI agent. It declares nothing and coordinates
+      nothing across teams. Do not use it for a failed consensus (Deadlock escalation), for emergency access
+      (Workplace technology & support) or to approve an outside message (Brand & corporate communications).
+    inputs:
+      - fact: "A product incident or other situation, and what is known of it"
+        from: "pt:subdomain/sre"
+        personal_data: true
+        required: always
+        note: "What a referral may hold about people is open (contract open question 8)."
+      - fact: "That a person in the team has judged that the situation crosses teams or cannot wait for consensus"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Who may judge and refer is open (contract open question 2)."
+    outputs:
+      - fact: "That the team has a situation that crosses teams or cannot wait for consensus, and what is known of it"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: true
+      - fact: "That the referral was made"
+        to: "pt:role/consensus-facilitator"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3, 7]
+    errors:
+      - "pt.not-ready.emergency-referral-not-judged-by-a-person"
+      - "mgmt.undecided.emergency-declaration-criteria"
+      - "pt.undecided.emergency-referral-decision-without-consensus"
+      - "pt.not-permitted.team-does-not-declare-emergency"
+      - "pt.undecided.action-pending-emergency-declaration"
+      - "pt.undecided.security-incident-referral-route"
+      - "pt.undecided.emergency-referral-content"
+      - "pt.not-permitted.break-glass-access-held-by-management-team"
+    permission: "pt:permission/emergency-referral-and-response/hand-over-referral"
+    callers:
+      roles:
+        - "pt:role/team-governance-liaison"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "The criteria, who may refer without the team's consensus, what the team may do while waiting and the route for a security incident are open (contract open questions 1, 2, 3 and 6)."
+
+  - id: "pt:operation/emergency-referral-and-response/record-management-answer"
+    purpose: "Record what the Management Team returned on the team's referral: not declared, declared, or a binding decision that binds the team."
+    kind: command
+    when_to_use: >-
+      Use it when Enterprise risk has answered the team's referral or has made a binding decision that binds
+      the team. A binding decision is recorded as received and passed to the Work coordinator to fit into the
+      team's planned work.
+    when_not_to_use: >-
+      Never to record a binding decision as a decision the team reached by consensus: that is not the team's
+      decision. It does not close the emergency, which is not defined. It approves no outside message.
+    inputs:
+      - fact: "That the referral is declared an emergency, or is not declared"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "What the Management Team decided in coordinating the emergency and that it binds the team"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: true
+        required: conditional
+        note: "During a declared emergency. Personal data is open, as in the Management contract; what a binding decision may cover is open (contract open question 4)."
+    outputs:
+      - fact: "That the referral was made, and whether it was declared"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+      - fact: "The binding decision, recorded as received from the Management Team"
+        to: "pt:role/work-coordinator"
+        personal_data: true
+    preconditions: [2, 3]
+    guarantees: [4, 5]
+    errors:
+      - "pt.not-found.emergency-referral-not-found"
+      - "pt.declined.binding-decision-not-the-teams-decision"
+      - "mgmt.undecided.emergency-binding-decision-scope"
+      - "mgmt.undecided.emergency-closure"
+      - "pt.not-permitted.emergency-outside-message-approved-outside-team"
+    permission: "pt:permission/emergency-referral-and-response/record-management-answer"
+    callers:
+      roles:
+        - "pt:role/consensus-facilitator"
+        - "pt:role/team-governance-liaison"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What a binding decision may require of the team, whether it also enters the team's decision record, and how closure is learned are open (contract open questions 4 and 5)."
+
+  - id: "pt:operation/emergency-referral-and-response/read-referral"
+    purpose: "Read where the team's emergency referral stands: drafted, referred, not declared, or declared with the binding decisions received."
+    kind: query
+    when_to_use: >-
+      Use it to see whether a situation has been referred, what the Management Team answered and which
+      binding decisions the team has received, for example when planning the team's work.
+    when_not_to_use: >-
+      It changes nothing and does not say that the emergency is closed. It shows nothing of the Management
+      Team's coordination beyond what was returned to the team.
+    inputs:
+      - fact: "A product incident or other situation, and what is known of it"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the referral is drafted, referred, not declared, or declared with the binding decisions received"
+        to: "pt:role/team-governance-liaison"
+        personal_data: false
+    preconditions: []
+    guarantees: [4, 5]
+    errors:
+      - "pt.not-found.emergency-referral-not-found"
+    permission: "pt:permission/emergency-referral-and-response/read-referral"
+    callers:
+      roles:
+        - "pt:role/team-governance-liaison"
+        - "pt:role/consensus-facilitator"
+        - "pt:role/work-coordinator"
+        - "pt:role/incident-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events:
+  - id: "pt:event/emergency-referral-and-response/emergency-referred"
+    direction: emits
+    fact: "That the team has a situation that crosses teams or cannot wait for consensus, and what is known of it"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination"
+    counterpart: "mgmt:subdomain/enterprise-risk"
+    operation: "pt:operation/emergency-referral-and-response/hand-over-referral"
+
+open_questions:
+  - "The Management Team's answer, binding decisions and closure are named as input facts of record-management-answer, not as consumed events; the emitting side is Enterprise risk (mgmt:capability/emergency-declaration-and-coordination)."
+  - "The person who judges that a situation cannot wait has no settled role; hand-over-referral lists the Team governance liaison only, until contract open question 2 is decided."
+  - "No operation closes the emergency for the team; closure is not defined (contract open question 5)."
+  - "Whether the referral carries personal data depends on what it may hold, which is open (contract open question 8); it is flagged true until decided."

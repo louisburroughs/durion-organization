@@ -38,6 +38,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Company software administration](company-software-administration.feature) | 5 scenarios. | draft |
 | [Conditions of employment publication](conditions-of-employment-publication.feature) | 3 scenarios. | draft |
 | [Conflict-of-interest rule setting](conflict-of-interest-rule-setting.feature) | 4 scenarios. | draft |
+| [Continuity plan exercising](continuity-plan-exercising.feature) | 5 scenarios. | draft |
 | [Control remediation follow-up](control-remediation-follow-up.feature) | 5 scenarios. | draft |
 | [Control testing](control-testing.feature) | 5 scenarios. | draft |
 | [Corporate capital spending planning](corporate-capital-spending-planning.feature) | 5 scenarios. | draft |
@@ -94,6 +95,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Leave administration](leave-administration.feature) | 5 scenarios. | draft |
 | [Mandatory cross-team change coordination](mandatory-cross-team-change-coordination.feature) | 5 scenarios. | draft |
 | [Market intelligence gathering](market-intelligence-gathering.feature) | 4 scenarios. | draft |
+| [Media relations](media-relations.feature) | 5 scenarios. | draft |
 | [Member departure handover](member-departure-handover.feature) | 5 scenarios. | draft |
 | [Member resignation intake](member-resignation-intake.feature) | 4 scenarios. | draft |
 | [Member TMLU agreement](member-tmlu-agreement.feature) | 4 scenarios. | draft |
@@ -129,6 +131,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Refund and credit issuance](refund-and-credit-issuance.feature) | 4 scenarios. | draft |
 | [Regulator relationship management](regulator-relationship-management.feature) | 5 scenarios. | draft |
 | [Regulatory filings and inspections](regulatory-filings-and-inspections.feature) | 5 scenarios. | draft |
+| [Regulatory requirements translation](regulatory-requirements-translation.feature) | 5 scenarios. | draft |
 | [Renewal and licence tracking](renewal-and-licence-tracking.feature) | 4 scenarios. | draft |
 | [Reserved authority definition](reserved-authority-definition.feature) | 4 scenarios. | draft |
 | [Responsibility coverage review](responsibility-coverage-review.feature) | 4 scenarios. | draft |

@@ -1,0 +1,107 @@
+---
+id: bss:catalog/capability/marketing-training-delivery
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/marketing-training-delivery]
+sources:
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - bss:catalog/policy/marketing-and-analytics-methods-and-training-only
+  - bss:catalog/capability/marketing-method-library
+  - bss:catalog/capability/market-and-competitor-research-methods
+---
+
+# Marketing training delivery
+
+Designs and delivers marketing training for teams, in-house or through external training providers, so that team members can run their own team's marketing with the shared methods. Business Support supplies the training; each team, the Management Team included, does its own marketing.
+
+## Where it sits
+
+Marketing methods & training subdomain, Marketing & Analytics Enablement domain, Business Support Team. (A subdomain says where the responsibility lives; it does not act.)
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Marketing and analytics trainer (`bss:role/marketing-analytics-trainer`).
+- Contributing: Marketing methods steward (`bss:role/marketing-methods-steward`): "Content of the marketing methods and templates taught in the training".
+- Also named in the journey maps: the People-practice trainer (`bss:role/people-practice-trainer`) at the design of the training (`bss:journey/marketing-training-cycle`, stage 2), because the graph relates this capability to People-practice training & materials for "the shared training approach".
+- Recipients, not roles of this capability: the Product marketer (`pt:role/product-marketer`) in Product Teams (graph: Marketing, "recipient of the training"); in `bss:journey/management-team-method-support` the Management Team members who produce corporate communications, among them the Brand and communications steward (`mgmt:role/brand-communications-steward`, stages 1 and 4).
+
+## How it is done
+
+Candidate. Mode: AI-led and human-approved, with AI-assisted as a secondary mode. Provider: in-house. Reason given in the graph: AI can build and deliver self-paced training once content is approved; live sessions and choosing outside trainers still need a person.
+
+## Starts when
+
+One of these, each from a journey map (candidates):
+
+- A Product Team or the Management Team asks for marketing training, or a new or changed method calls for it (`bss:journey/marketing-training-cycle`, trigger).
+- The Management Team asks for methods, templates or training for its corporate communications, and its members are to be trained (`bss:journey/management-team-method-support`, trigger and stage 3).
+- A newly joined member whose responsibilities include marketing needs follow-on training after the introduction to the library (`bss:journey/new-member-method-introduction`, stage 3).
+- Methods and templates have been updated after an outside change in advertising, consent or privacy rules, and teams need refresher training (`bss:journey/marketing-rule-change-update`, stage 4).
+- An outside marketing training programme has been contracted and is to be adapted to Durion's methods (`bss:journey/external-programme-adoption`, stage 3).
+
+## Ends when
+
+The requesting team members have received training in the marketing methods they need (`bss:journey/marketing-training-cycle`, outcome). In `bss:journey/management-team-method-support` the Management Team has the training it needs and produces its own communications (journey outcome); the use itself is stage 4 and is the Management Team's.
+
+## Exceptions
+
+Settled by recorded text:
+
+- Business Support is asked, in or after a training, to produce a team's marketing or the Management Team's corporate communications: it declines; the training stays a training ([Marketing and analytics: methods and training only](../policies/marketing-and-analytics-methods-and-training-only.md)). The corporate brand and corporate communications stay with the Management Team, product brands with Product Teams (Management domain map, Decisions from review); training moves neither.
+- Training is a service the team asks for, not a condition of its own marketing (Business Support context map, design principles 1 and 2; section 2, open host service).
+
+Resting on the graph's mode (candidate):
+
+- Training material that the Marketing and analytics trainer has not approved is not delivered; the last approved release stays the one teams take.
+- A shared marketing method that is not approved is not taught as a shared method (marketing method library contract, guarantee 2).
+
+Not settled; each is an open question:
+
+- An outside training provider cannot deliver a programme.
+- What may be changed in an outside provider's programme when it is adapted.
+- What is recorded about the people who took part, and where.
+- How far the training teaches the corporate brand's usage rules.
+
+## Rules it depends on
+
+- [Marketing and analytics: methods and training only](../policies/marketing-and-analytics-methods-and-training-only.md) (Business Support Team, draft). Its `graph_nodes` do not yet list this capability.
+- Business Support context map, design principles 1 and 2 ("Product Teams are customers", "Enable, don't gate"), and section 2, "Marketing & Analytics Enablement → Product Teams and Management Team", open host service. No catalog entry states the principles yet.
+- Business Support context map, section 3: Training & coaching providers connect to Marketing methods & training through an anti-corruption layer (external programmes, two-way).
+- No rule on the accessibility of training material is recorded (gap in `bss:journey/marketing-training-cycle`, stage 2).
+
+## Used by
+
+- `bss:journey/marketing-training-cycle`, stages 2 ("Design of the training") and 3 ("Delivery of the training").
+- `bss:journey/management-team-method-support`, stage 3, "Training for Management Team members".
+- `bss:journey/new-member-method-introduction`, stage 3, "Follow-on training where needed".
+- `bss:journey/marketing-rule-change-update`, stage 4, "Notice to teams and refresher training".
+- `bss:journey/external-programme-adoption`, stage 3, "Adaptation of the programme to Durion's methods".
+
+## Specification
+
+[`../specifications/marketing-training-delivery.feature`](../specifications/marketing-training-delivery.feature)
+
+## Contract
+
+[`../contracts/marketing-training-delivery.md`](../contracts/marketing-training-delivery.md) (draft). Cross-domain: [`../contracts/marketing-methods-training-to-brand-corporate-communications-marketing-methods-training.md`](../contracts/marketing-methods-training-to-brand-corporate-communications-marketing-methods-training.md) (draft).
+
+## Open questions
+
+1. How a training request reaches this subdomain from Service request intake: no context-map row carries it (`bss:journey/management-team-method-support` and `bss:journey/marketing-training-cycle`, stage 1).
+2. Who approves the method content of a training: the graph makes the Marketing and analytics trainer accountable and gives the Marketing methods steward the content as a contribution. Whether the steward's approval is also needed is not recorded.
+3. The shared training approach with People-practice training & materials (context map, section 1, "training approach", both ways) is not named by any capability, and its content is not recorded (gap in `bss:journey/marketing-training-cycle`, stage 2).
+4. Accessibility requirements for training material are not set out (same gap). The law that may apply (US federal and the states involved, not listed; then Canada) has no source in the RAG.
+5. What is recorded about the people who took part, whether it is personal data, and which subdomain holds it. Nothing in the repository says.
+6. An outside programme: what the provider permits Durion to change, what happens if the provider cannot deliver, who buys it and what may pass to the provider about participants are open on `bss:capability/external-training-programme-sourcing` and are not settled here.
+7. How far training teaches the corporate brand's usage rules (gap in `bss:journey/marketing-method-lifecycle`, stage 4; needs agreement from `mgmt-strategy-governance`).
+8. Market and competitor research methods: the Management Team uses them in Strategy (`mgmt:journey/corporate-strategy-cycle`, stage 1), while the only row for marketing methods and training to the Management Team ends in Brand & corporate communications. Whether training in those methods for Strategy is carried by any row is open.
+9. No Business Support capability reviews whether the training was useful (gap in `bss:journey/marketing-training-cycle`, stage 4).
+10. How a team using a changed template is reached with refresher training is not set out (gap in `bss:journey/marketing-rule-change-update`, stage 4).

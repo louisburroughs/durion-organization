@@ -233,6 +233,20 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/work-coordinator
+- id: tech:access/component-advisory-and-withdrawal
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/component-advisory-and-withdrawal/propose-component-advisory
+  - tech:permission/component-advisory-and-withdrawal/approve-component-advisory
+  - tech:permission/component-advisory-and-withdrawal/decline-component-advisory
+  - tech:permission/component-advisory-and-withdrawal/issue-component-advisory
+  - tech:permission/component-advisory-and-withdrawal/withdraw-component-release
+  - tech:permission/component-advisory-and-withdrawal/read-component-advisory
+  basis: owned_by
+  roles:
+  - tech:role/component-maintainer
 - id: tech:access/component-intake-decision
   label: Decide component intake
   description: Prepare intake checks and accept or decline candidate components for the maintained reusable set.
@@ -339,6 +353,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/capability-assessor
+- id: tech:access/emergency-referral-and-response
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/emergency-referral-and-response/propose-emergency-referral
+  - tech:permission/emergency-referral-and-response/hand-over-emergency-referral
+  - tech:permission/emergency-referral-and-response/record-emergency-outcome
+  - tech:permission/emergency-referral-and-response/record-binding-decision-action
+  - tech:permission/emergency-referral-and-response/read-emergency-referral
+  basis: owned_by
+  roles:
+  - tech:role/consensus-facilitator
 - id: tech:access/escalating-unresolved-issues
   label: Escalating unresolved issues
   description: Preparing an issue the Technical Team cannot resolve by consensus, taking it to the Management Team on the members' judgement, and recording what comes back for the team to take up.
@@ -515,6 +542,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/talent-pathway-steward
+- id: tech:access/mcp-specification-tracking
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/mcp-specification-tracking/check-mcp-specification
+  - tech:permission/mcp-specification-tracking/propose-generator-update
+  - tech:permission/mcp-specification-tracking/approve-generator-update
+  - tech:permission/mcp-specification-tracking/decline-generator-update
+  - tech:permission/mcp-specification-tracking/list-specification-changes
+  basis: owned_by
+  roles:
+  - tech:role/mcp-generator-maintainer
 - id: tech:access/member-transfer-hand-over
   label: Hand a selected member's skills and development needs over to the receiving team
   description: Prepare the summary of a selected member's skills and remaining development needs, make the hand-over to the team that selected the member with the member taking part, and read what was handed over. Decides no transfer and changes no membership, role or pay.

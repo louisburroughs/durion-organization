@@ -14,11 +14,13 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Build-or-buy evaluation](build-or-buy-evaluation.feature) | 4 scenarios. | draft |
 | [Capability assessment](capability-assessment.feature) | 5 scenarios. | draft |
 | [Commitment matching](commitment-matching.feature) | 4 scenarios. | draft |
+| [Component advisory and withdrawal](component-advisory-and-withdrawal.feature) | 5 scenarios. | draft |
 | [Component intake](component-intake.feature) | 5 scenarios. | draft |
 | [Component maintenance and release](component-maintenance-and-release.feature) | 5 scenarios. | draft |
 | [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.feature) | 5 scenarios. | draft |
 | [Cross-team migration method](cross-team-migration-method.feature) | 4 scenarios. | draft |
 | [Customer off-boarding automation tooling](customer-off-boarding-automation-tooling.feature) | 5 scenarios. | draft |
+| [Dependency watch tooling](dependency-watch-tooling.feature) | 4 scenarios. | draft |
 | [Development planning](development-planning.feature) | 5 scenarios. | draft |
 | [Emergency referral and response](emergency-referral-and-response.feature) | 5 scenarios. | draft |
 | [Escalation to Management](escalation-to-management.feature) | 4 scenarios. | draft |
@@ -26,6 +28,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Hiring within corporate procedures](hiring-within-corporate-procedures.feature) | 5 scenarios. | draft |
 | [Licence clearance record keeping](licence-clearance-record-keeping.feature) | 5 scenarios. | draft |
 | [Mandatory change tooling](mandatory-change-tooling.feature) | 5 scenarios. | draft |
+| [MCP specification tracking](mcp-specification-tracking.feature) | 4 scenarios. | draft |
 | [Member transfer handover](member-transfer-handover.feature) | 4 scenarios. | draft |
 | [Membership change handling](membership-change-handling.feature) | 4 scenarios. | draft |
 | [Mentor capacity monitoring](mentor-capacity-monitoring.feature) | 3 scenarios. | draft |
@@ -42,6 +45,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Readiness review](readiness-review.feature) | 4 scenarios. | draft |
 | [Recommendation and adoption register](recommendation-and-adoption-register.feature) | 5 scenarios. | draft |
 | [Recommended component watch](recommended-component-watch.feature) | 4 scenarios. | draft |
+| [Research agenda setting](research-agenda-setting.feature) | 4 scenarios. | draft |
 | [Research partnership coordination](research-partnership-coordination.feature) | 5 scenarios. | draft |
 | [Responsibility allocation](responsibility-allocation.feature) | 4 scenarios. | draft |
 | [Responsibility cover planning](responsibility-cover-planning.feature) | 4 scenarios. | draft |

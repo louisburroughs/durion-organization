@@ -1196,6 +1196,46 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see whether an unresolved issue is drafted, escalated or returned with an outcome, without seeing anything said in coaching.
   described: true
+- id: pt:permission/emergency-referral-and-response/propose-referral
+  capability: pt:capability/emergency-referral-and-response
+  kind: command
+  operations:
+  - pt:operation/emergency-referral-and-response/propose-referral
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/emergency-referral-and-response/hand-over-referral
+  capability: pt:capability/emergency-referral-and-response
+  kind: command
+  operations:
+  - pt:operation/emergency-referral-and-response/hand-over-referral
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/emergency-referral-and-response/record-management-answer
+  capability: pt:capability/emergency-referral-and-response
+  kind: command
+  operations:
+  - pt:operation/emergency-referral-and-response/record-management-answer
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/emergency-referral-and-response/read-referral
+  capability: pt:capability/emergency-referral-and-response
+  kind: query
+  operations:
+  - pt:operation/emergency-referral-and-response/read-referral
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/facilitation-and-mediation-requests/read-help-request
   capability: pt:capability/facilitation-and-mediation-requests
   kind: query

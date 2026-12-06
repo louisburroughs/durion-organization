@@ -14,12 +14,14 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Build-or-buy evaluation](build-or-buy-evaluation.md) | Decides, for a technical component, whether to source it or build it. | draft |
 | [Capability assessment](capability-assessment.md) | Assesses what a new hire or developing employee can already do and where they need to grow. | draft |
 | [Commitment matching](commitment-matching.md) | Matching planned work to the commitments members have made in their TMLUs. | draft |
+| [Component advisory and withdrawal](component-advisory-and-withdrawal.md) | Warns the teams that adopted a shared component when it is found faulty, and issues a corrected release or withdraws it. | draft |
 | [Component intake](component-intake.md) | Takes packaged innovations and sourced or built components into the maintained reusable set. | draft |
 | [Component maintenance and release](component-maintenance-and-release.md) | Maintains, versions and releases the shared frameworks and components that products embed. | draft |
 | [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.md) | Applying the code of conduct and the conflict-of-interest rule in the Technical Team's own consensus decisions, including a member declaring an interest and standing aside. | draft |
 | [Consensus decision-making](consensus-decision-making.md) | Making the Technical Team's own collective decisions by consensus among its members. | draft |
 | [Cross-team migration method](cross-team-migration-method.md) | Supplying the method for a change that every team must make by a fixed date, such as moving off a shared technology or provider. | draft |
 | [Customer off-boarding automation tooling](customer-off-boarding-automation-tooling.md) | Builds the tools that automate the end of a customer subscription, following the process Business Support develops, for each Product Team to run on its own product. | draft |
+| [Dependency watch tooling](dependency-watch-tooling.md) | Pipeline tooling that tells a Product Team when a component its product ships has a known vulnerability, a licence change or has reached end of support, and helps it upgrade. | draft |
 | [Development planning](development-planning.md) | Turns an assessment into a development plan that mentoring then works from. | draft |
 | [Emergency referral and response](emergency-referral-and-response.md) | Referring to the Management Team a matter that crosses teams or cannot wait for the Technical Team's consensus, and carrying out the binding decisions the Management Team makes in a declared emergency. | draft |
 | [Escalation to Management](escalation-to-management.md) | Taking issues the Technical Team cannot resolve by consensus to the Management Team for resolution. | draft |
@@ -46,6 +48,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Readiness review](readiness-review.md) | Judges a member's readiness to advance or transfer against the published criteria, using the growth shown through mentoring. | draft |
 | [Recommendation and adoption register](recommendation-and-adoption-register.md) | Keeps the Technical Team's one register of what it has recommended, covering components, frameworks and packaged innovations, and of which teams adopted each one. | draft |
 | [Recommended component watch](recommended-component-watch.md) | Watches the components the Technical Team has recommended for vulnerabilities, licence changes and end of support, and reviews the recommendation when one occurs. | draft |
+| [Research agenda setting](research-agenda-setting.md) | Choosing which technologies, tools and methods the Technical Team investigates next, from scouting results, Product Team innovations and stated needs (graph description). | draft |
 | [Research partnership coordination](research-partnership-coordination.md) | Working with universities and the research community on shared research questions and experiments. | draft |
 | [Responsibility allocation](responsibility-allocation.md) | Allocating the Technical Team's responsibilities among its members. | draft |
 | [Responsibility cover planning](responsibility-cover-planning.md) | Identifying responsibilities, knowledge and tool or sandbox access held by a single Technical Team member and arranging a second member able to cover each, and reallocating a member's responsibilities and planning cover during a long... | draft |

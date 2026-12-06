@@ -202,6 +202,17 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/procurement-guidance-curator
+- id: bss:access/business-data-ownership-assignment
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/business-data-ownership-assignment/propose-ownership
+  - bss:permission/business-data-ownership-assignment/record-ownership
+  - bss:permission/business-data-ownership-assignment/read-ownership
+  basis: owned_by
+  roles:
+  - bss:role/data-steward
 - id: bss:access/candidate-intake-and-records
   label: Receive applications and keep the applicant record
   description: Receives and files applications and partner shortlists for a team's open role, keeps the record of screening steps and outcomes, and can look up what is held.

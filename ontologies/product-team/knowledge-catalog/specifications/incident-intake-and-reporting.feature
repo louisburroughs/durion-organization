@@ -1,0 +1,52 @@
+# id: pt:catalog/specification/incident-intake-and-reporting
+# status: draft
+# steward: TBD
+# capability: pt:capability/incident-intake-and-reporting
+# sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode and mode reason, role edges),
+#          ontologies/product-team/domain-models/context-map.md (rows "reported incidents",
+#          "Approved outside messages in a declared emergency"),
+#          ontologies/product-team/domain-models/domain-map.md (SRE row; Decisions from review on emergencies
+#          and on customer data lost without a security breach),
+#          ontologies/product-team/domain-models/journey-map.md (Keeping customers informed during a product incident),
+#          ontologies/business-support/domain-models/journey-map.md (Responding to a security incident, stage 1),
+#          bss:catalog/contract/security-operations-incident-response-to-sre-incident-handling,
+#          mgmt:catalog/contract/brand-corporate-communications-to-customer-support-emergency-messages
+# rules: bss:catalog/policy/security-incidents-coordinated-below-declared-emergency (point 1),
+#        mgmt:catalog/policy/outside-communications-in-the-corporations-name (points 3 and 4)
+# Not covered, because undecided: what makes reports point to an incident; whether a suspected security
+# incident reported by a customer goes to SRE or straight to Security operations & incident response; how
+# status updates and the list of affected customers reach Customer support; how customers are told of a
+# breach; adapting an approved emergency message; out-of-hours reports.
+# See Open questions in capabilities/incident-intake-and-reporting.md.
+Feature: Incident intake and reporting
+
+  Scenario: Customer reports that point to a product incident are passed to SRE once a person confirms them
+    Given customer support requests point to a possible product incident
+    When the Support specialist confirms that they point to an incident
+    Then the reported incident is passed to SRE
+    And nothing is passed to SRE as a reported incident before the Support specialist has confirmed it
+
+  Scenario: Whether a reported incident is a security incident is not decided in Customer support
+    Given customer reports suggest that the product's security may be compromised
+    When the reported incident is passed to SRE
+    Then Customer support does not classify it as a security incident or decide its severity
+    And it does not decide whether Durion notifies anyone of a breach
+
+  Scenario: Affected customers are told only what a person has approved
+    Given an incident affects the team's customers
+    And a notice to the affected customers has been drafted
+    When the Support specialist approves the notice
+    Then the affected customers receive the approved notice
+    And no notice reaches them before it is approved
+
+  Scenario: Customers whose data is lost or corrupted without a security breach are kept informed
+    Given customer data has been lost or corrupted in the product without a security breach
+    When notices to the affected customers are approved while the loss is handled and when it is closed
+    Then the affected customers are told what happened, what was done and what it means for them
+
+  Scenario: In a declared emergency the team delivers the Management-approved message to its own customers
+    Given the Management Team has declared an emergency
+    And Brand & corporate communications has approved the outside message for the team's customers
+    When the message reaches Customer support
+    Then the team delivers the approved message to its own customers
+    And it delivers no other message to them as the emergency message

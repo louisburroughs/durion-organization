@@ -652,6 +652,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/billing-operations-specialist
+- id: mgmt:access/continuity-plan-exercising
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/continuity-plan-exercising/propose-exercise
+  - mgmt:permission/continuity-plan-exercising/record-findings
+  - mgmt:permission/continuity-plan-exercising/read-findings
+  basis: owned_by
+  roles:
+  - mgmt:role/continuity-and-emergency-coordinator
 - id: mgmt:access/contribute-to-investor-reports
   label: Contribute to investor reports
   description: Put the financial statements and the use of capital into a drafted investor report and read the reports that were delivered.
@@ -2341,6 +2352,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/chief-executive-officer
+- id: mgmt:access/media-relations
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/media-relations/record-enquiry
+  - mgmt:permission/media-relations/propose-answer
+  - mgmt:permission/media-relations/publish-answer
+  - mgmt:permission/media-relations/decline-enquiry
+  - mgmt:permission/media-relations/list-enquiries
+  basis: owned_by
+  roles:
+  - mgmt:role/brand-communications-steward
 - id: mgmt:access/member-resignation-receiving
   label: Receiving and passing on a Management Team member's resignation
   description: Record a member's resignation as received in the team, pass it to Employment & separation for the employment side and see where it stands.
@@ -3050,6 +3074,17 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/trade-compliance-officer
+- id: mgmt:access/regulatory-requirements-translation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/regulatory-requirements-translation/propose-working-standard
+  - mgmt:permission/regulatory-requirements-translation/approve-working-standard
+  - mgmt:permission/regulatory-requirements-translation/check-requirement-coverage
+  basis: owned_by
+  roles:
+  - mgmt:role/standards-steward
 - id: mgmt:access/release-controls-and-fraud-controls-alignment
   label: Align the release controls with the fraud controls
   description: Check the controls, help prepare a change to a release control, and record capital received for the books.
@@ -3650,6 +3685,19 @@ access_capabilities:
   - mgmt:permission/tax-assessment-handling/hand-over-facts-and-records
   - mgmt:permission/tax-assessment-handling/hand-over-legal-hold-need
   - mgmt:permission/tax-assessment-handling/read-assessment-supply
+  basis: owned_by
+  roles:
+  - mgmt:role/financial-controller
+- id: mgmt:access/tax-planning
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/tax-planning/read-tax-plan
+  - mgmt:permission/tax-planning/hand-over-planning-request
+  - mgmt:permission/tax-planning/record-adviser-advice
+  - mgmt:permission/tax-planning/record-tax-plan
+  - mgmt:permission/tax-planning/hand-over-expected-tax-payments
   basis: owned_by
   roles:
   - mgmt:role/financial-controller

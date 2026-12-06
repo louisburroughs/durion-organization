@@ -36,11 +36,14 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Customer screening referral](customer-screening-referral.feature) | 4 scenarios. | draft |
 | [Customer terms negotiation](customer-terms-negotiation.feature) | 4 scenarios. | draft |
 | [Deadlock escalation](deadlock-escalation.feature) | 5 scenarios. | draft |
+| [Emergency referral and response](emergency-referral-and-response.feature) | 5 scenarios. | draft |
 | [Facilitation, coaching and advice requests](facilitation-and-mediation-requests.feature) | 5 scenarios. | draft |
 | [Feedback collection and consolidation](feedback-collection-and-consolidation.feature) | 5 scenarios. | draft |
 | [Feedback loop closure](feedback-loop-closure.feature) | 5 scenarios. | draft |
 | [Financial risk reporting](financial-risk-reporting.feature) | 5 scenarios. | draft |
 | [Improvement outcome review](improvement-outcome-review.feature) | 5 scenarios. | draft |
+| [Incident intake and reporting](incident-intake-and-reporting.feature) | 5 scenarios. | draft |
+| [Incident response](incident-response.feature) | 5 scenarios. | draft |
 | [Innovation sharing](innovation-sharing.feature) | 4 scenarios. | draft |
 | [Key dependency tracking](key-dependency-tracking.feature) | 5 scenarios. | draft |
 | [Lead generation](lead-generation.feature) | 3 scenarios. | draft |

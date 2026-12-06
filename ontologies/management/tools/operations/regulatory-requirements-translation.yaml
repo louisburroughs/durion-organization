@@ -1,0 +1,154 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+id: "mgmt:tools/operations/regulatory-requirements-translation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/regulatory-requirements-translation"
+contract: "mgmt:catalog/contract/regulatory-requirements-translation"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/regulatory-requirements-translation/propose-working-standard"
+    purpose: "Draft, from a regulatory requirement Compliance handed over, a working standard that meets it, or a finding that existing approved standards already meet it."
+    kind: command
+    when_to_use: >-
+      Use it when Compliance has handed Standards a regulatory requirement with its required controls.
+      It first assesses the requirement against the approved standards in force.
+    when_not_to_use: >-
+      Do not use it for a requirement Compliance has not published or handed over; refer that to Compliance.
+      A draft is never passed to publication and binds no team; it does not change the obligation.
+    inputs:
+      - fact: "The regulatory requirement"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+      - fact: "The approved standards in force"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: always
+      - fact: "A requirement from Business Support"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "No context-map row from Business Support to Standards (contract, open question 4)."
+      - fact: "Where the corporation's people and customers are"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "The US states and Canadian provinces involved are not listed."
+    outputs:
+      - fact: "The drafted working standard or coverage finding, awaiting approval"
+        to: "mgmt:role/standards-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [4, 5, 6]
+    errors:
+      - "mgmt.not-found.obligation-not-in-register"
+      - "mgmt.undecided.translation-before-obligation-publication"
+      - "mgmt.undecided.working-standard-drafting-route"
+      - "mgmt.undecided.requirement-route-from-business-support"
+      - "mgmt.undecided.jurisdictions-not-listed"
+      - "mgmt.undecided.standard-version-and-transition-rules"
+    permission: "mgmt:permission/regulatory-requirements-translation/propose-working-standard"
+    callers:
+      roles:
+        - "mgmt:role/standards-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/standards-steward"
+      moment: before_effect
+      what_is_approved: "The drafted working standard, or the finding that existing standards meet the requirement, before anything passes to publication or is recorded."
+    open: true
+    open_note: "When translation starts relative to publication of the obligation, and whether Standards drafts or the Technical Team proposes, are open (contract open questions 1 and 2)."
+
+  - id: "mgmt:operation/regulatory-requirements-translation/approve-working-standard"
+    purpose: "Approve a drafted working standard, passing it to publication, or approve a finding that existing standards already meet the requirement, recording it."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has read the draft against the requirement Compliance handed over.
+    when_not_to_use: >-
+      Never called by an AI agent. It publishes nothing itself and does not change the obligation.
+      A draft that is not accepted is changed and put forward again.
+    inputs:
+      - fact: "The drafted working standard or coverage finding"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: always
+      - fact: "Technical judgement"
+        from: "mgmt:role/chief-technology-officer"
+        personal_data: false
+        required: open
+        note: "Whether the CTO's agreement is a condition of approval is open (contract, open question 3)."
+    outputs:
+      - fact: "The approved working standard"
+        to: "mgmt:subdomain/standards"
+        personal_data: false
+      - fact: "The coverage finding"
+        to: "mgmt:subdomain/standards"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 5, 6]
+    errors:
+      - "mgmt.not-ready.standard-not-approved"
+      - "mgmt.declined.working-standard-draft-not-accepted"
+      - "mgmt.undecided.translation-before-obligation-publication"
+      - "mgmt.undecided.working-standard-drafting-route"
+    permission: "mgmt:permission/regulatory-requirements-translation/approve-working-standard"
+    callers:
+      roles:
+        - "mgmt:role/standards-steward"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/standards-steward"
+      moment: before_effect
+      what_is_approved: "That the working standard meets the requirement and may pass to publication, or that existing standards already meet it."
+    open: true
+    open_note: "What the approval covers and whether the CTO must agree are open (entry, open questions 3 and 9)."
+
+  - id: "mgmt:operation/regulatory-requirements-translation/check-requirement-coverage"
+    purpose: "Show which approved working standards or existing standards meet a given regulatory requirement."
+    kind: query
+    when_to_use: >-
+      Use it to find whether a requirement Compliance published is met by an approved standard, for example before control testing or a mandatory change.
+    when_not_to_use: >-
+      It shows no unapproved draft as a standard. An empty answer is not a finding that no standard meets the requirement.
+    inputs:
+      - fact: "The regulatory requirement"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The requirement's coverage"
+        to: "open"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2, 3]
+    errors:
+      - "mgmt.not-found.requirement-translation-not-recorded"
+    permission: "mgmt:permission/regulatory-requirements-translation/check-requirement-coverage"
+    callers:
+      roles:
+        - "mgmt:role/standards-steward"
+        - "mgmt:role/chief-technology-officer"
+        - "mgmt:role/compliance-officer"
+        - "mgmt:role/shared-services-agreement-owner"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "No event is defined: the approved working standard passes to Standards publication and versioning in the same subdomain, which emits the published standard to teams."
+  - "Compliance to Standards ('Regulatory requirements') has a context-map row and no cross-domain contract; Compliance owns what is exposed, so the requirement is an input fact here, not a consumed event."
+  - "No operation records a decline: a declined draft stays unpublished and is put forward again (mgmt.declined.working-standard-draft-not-accepted)."
+  - "Three Business Support journeys use this capability with no context-map row from Business Support to Standards."

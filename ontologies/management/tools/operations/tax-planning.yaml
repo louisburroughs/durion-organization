@@ -1,0 +1,214 @@
+# Tool design for the capability "Tax planning" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/tax-planning, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the tax rules come only from Compliance's obligations register; the outside
+# adviser and AI assist; the Financial controller decides the plan; nothing is paid, filed or booked here.
+
+id: "mgmt:tools/operations/tax-planning"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/tax-planning"
+contract: "mgmt:catalog/contract/tax-planning"
+
+mode: "ai-assisted"
+provider: "third-party"
+
+realization: provider_handover
+realization_note: "Outside tax expertise advises on positions; the operations describe the request, the hand-back and the Financial controller's plan. Whether an outside adviser is used is not decided."
+
+operations:
+  - id: "mgmt:operation/tax-planning/read-tax-plan"
+    purpose: "Read the decided tax plan: the obligations due by jurisdiction and the expected tax payments."
+    kind: query
+    when_to_use: >-
+      Use it to see which obligations the corporation plans to meet and which tax payments it expects.
+    when_not_to_use: >-
+      It does not say what the law requires; the tax rules are in Compliance's obligations register.
+      It changes nothing.
+    inputs:
+      - fact: "The tax plan"
+        from: "mgmt:subdomain/tax-statutory-filings"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The tax plan"
+        to: "open"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 4]
+    errors:
+      - "mgmt.not-found.tax-plan-not-found"
+    permission: "mgmt:permission/tax-planning/read-tax-plan"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+        - "mgmt:role/treasurer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What a tax plan holds is open (contract open question 1)."
+
+  - id: "mgmt:operation/tax-planning/hand-over-planning-request"
+    purpose: "Ask the outside adviser for advice on a tax position, with the published tax rules and the jurisdictions concerned."
+    kind: command
+    when_to_use: >-
+      Use it when a filing obligation falls due or a new location is detected and a multi-state or
+      cross-border position needs outside expertise.
+    when_not_to_use: >-
+      It decides nothing and files nothing. Do not use it to ask what the law is in place of
+      Compliance's register; a jurisdiction with nothing published goes to Compliance.
+    inputs:
+      - fact: "The tax rules for each jurisdiction"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+      - fact: "Where employees work and are paid"
+        from: "mgmt:subdomain/payroll-benefits"
+        personal_data: false
+        required: open
+        note: "Places only (Proposed); no context-map row carries it (contract open question 3)."
+      - fact: "Where customers are billed"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: false
+        required: always
+      - fact: "A new location"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "In the new-jurisdiction journey."
+    outputs:
+      - fact: "The request to the outside adviser"
+        to: "external party: outside tax adviser"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3]
+    errors:
+      - "mgmt.undecided.outside-tax-firm-engagement"
+      - "mgmt.undecided.jurisdictions-not-listed"
+      - "mgmt.not-found.obligation-not-in-register"
+      - "mgmt.not-ready.obligations-version-not-approved"
+      - "mgmt.undecided.employee-work-places-for-tax-not-carried"
+    permission: "mgmt:permission/tax-planning/hand-over-planning-request"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Whether and how an outside adviser is engaged, and how employees' places arrive, are open (contract open questions 2, 3 and 5)."
+
+  - id: "mgmt:operation/tax-planning/record-adviser-advice"
+    purpose: "Record the advice the outside adviser hands back on a tax position."
+    kind: command
+    when_to_use: >-
+      Use it when the outside adviser has handed back its advice.
+    when_not_to_use: >-
+      Recording advice decides no position; the Financial controller decides the plan.
+    inputs:
+      - fact: "The outside adviser's advice"
+        from: "external party: outside tax adviser"
+        personal_data: false
+        required: always
+        note: "Open: whether the advice may name an employee (entry, open question 7)."
+    outputs:
+      - fact: "The outside adviser's advice"
+        to: "mgmt:role/financial-controller"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [4]
+    errors:
+      - "mgmt.provider-unavailable.tax-planning-advice-not-delivered"
+    permission: "mgmt:permission/tax-planning/record-adviser-advice"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What follows when the adviser does not deliver or a date is at risk is open."
+
+  - id: "mgmt:operation/tax-planning/record-tax-plan"
+    purpose: "Record the tax plan the Financial controller has decided."
+    kind: command
+    when_to_use: >-
+      Use it when the Financial controller decides the obligations due and the expected tax payments.
+      An AI agent may draft the plan in a session the Financial controller is driving.
+    when_not_to_use: >-
+      Never records a position the Financial controller has not decided, and never records a
+      jurisdiction as creating no obligation because the register is silent.
+    inputs:
+      - fact: "The tax rules for each jurisdiction"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+      - fact: "The outside adviser's advice"
+        from: "external party: outside tax adviser"
+        personal_data: false
+        required: open
+      - fact: "The Financial controller's decision on the plan"
+        from: "mgmt:role/financial-controller"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The tax plan"
+        to: "mgmt:subdomain/tax-statutory-filings"
+        personal_data: false
+      - fact: "A jurisdiction put to Compliance"
+        to: "mgmt:subdomain/compliance"
+        personal_data: false
+    preconditions: [1, 2, 4]
+    guarantees: [1, 2, 3, 4, 6]
+    errors:
+      - "mgmt.undecided.tax-plan-content-and-cycle"
+      - "mgmt.undecided.tax-registration-capability-missing"
+      - "mgmt.not-found.obligation-not-in-register"
+      - "mgmt.undecided.jurisdictions-not-listed"
+    permission: "mgmt:permission/tax-planning/record-tax-plan"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What a plan holds, whether it goes beyond the Financial controller, and how a jurisdiction reaches Compliance are open (contract open questions 1, 6 and 7)."
+
+  - id: "mgmt:operation/tax-planning/hand-over-expected-tax-payments"
+    purpose: "Pass the expected tax payments of a decided plan to Capital planning for the cash plan."
+    kind: command
+    when_to_use: >-
+      Use it once the plan is decided and shows expected tax payments.
+    when_not_to_use: >-
+      It pays nothing and changes neither the cash plan nor the books; those sit in Capital planning
+      and Accounting & financial reporting.
+    inputs:
+      - fact: "The tax plan"
+        from: "mgmt:subdomain/tax-statutory-filings"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Expected tax payments"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [5]
+    errors:
+      - "mgmt.not-found.tax-plan-not-found"
+      - "mgmt.not-ready.tax-plan-not-decided"
+      - "mgmt.undecided.expected-tax-payments-handover"
+    permission: "mgmt:permission/tax-planning/hand-over-expected-tax-payments"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What is passed on, and when, is open (contract open question 4)."
+
+open_questions:
+  - "No event is defined: the expected payments stay inside Finance & Investor Relations, the adviser is an external party with no context-map row, and no cross-domain contract carries anything from this capability."
+  - "The row Compliance to Tax & statutory filings (Tax rules) is Compliance's to write; until it is, the tax rules are read from the obligations register."
+  - "Where employees work comes from Payroll & benefits by a link the graph has and no context-map row carries."

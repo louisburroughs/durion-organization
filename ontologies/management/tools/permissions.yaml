@@ -1036,6 +1036,36 @@ permissions:
   ai_agent: unattended
   description: Read the conflict-of-interest rule in force.
   described: true
+- id: mgmt:permission/continuity-plan-exercising/propose-exercise
+  capability: mgmt:capability/continuity-plan-exercising
+  kind: command
+  operations:
+  - mgmt:operation/continuity-plan-exercising/propose-exercise
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/continuity-plan-exercising/record-findings
+  capability: mgmt:capability/continuity-plan-exercising
+  kind: command
+  operations:
+  - mgmt:operation/continuity-plan-exercising/record-findings
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/continuity-plan-exercising/read-findings
+  capability: mgmt:capability/continuity-plan-exercising
+  kind: query
+  operations:
+  - mgmt:operation/continuity-plan-exercising/read-findings
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/control-remediation-follow-up/record-control-shortfall
   capability: mgmt:capability/control-remediation-follow-up
   kind: command
@@ -3386,6 +3416,56 @@ permissions:
   ai_agent: unattended
   description: See the market intelligence and key-account input gathered for the corporate strategy.
   described: true
+- id: mgmt:permission/media-relations/record-enquiry
+  capability: mgmt:capability/media-relations
+  kind: command
+  operations:
+  - mgmt:operation/media-relations/record-enquiry
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/media-relations/propose-answer
+  capability: mgmt:capability/media-relations
+  kind: command
+  operations:
+  - mgmt:operation/media-relations/propose-answer
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/media-relations/publish-answer
+  capability: mgmt:capability/media-relations
+  kind: command
+  operations:
+  - mgmt:operation/media-relations/publish-answer
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/media-relations/decline-enquiry
+  capability: mgmt:capability/media-relations
+  kind: command
+  operations:
+  - mgmt:operation/media-relations/decline-enquiry
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/media-relations/list-enquiries
+  capability: mgmt:capability/media-relations
+  kind: query
+  operations:
+  - mgmt:operation/media-relations/list-enquiries
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/member-departure-handover/propose-handover-inventory
   capability: mgmt:capability/member-departure-handover
   kind: command
@@ -4836,6 +4916,36 @@ permissions:
   ai_agent: unattended
   description: Lets the holder see where a routine compliance filing, notice or inspection stands, without seeing the filing's content.
   described: true
+- id: mgmt:permission/regulatory-requirements-translation/propose-working-standard
+  capability: mgmt:capability/regulatory-requirements-translation
+  kind: command
+  operations:
+  - mgmt:operation/regulatory-requirements-translation/propose-working-standard
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/regulatory-requirements-translation/approve-working-standard
+  capability: mgmt:capability/regulatory-requirements-translation
+  kind: command
+  operations:
+  - mgmt:operation/regulatory-requirements-translation/approve-working-standard
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/regulatory-requirements-translation/check-requirement-coverage
+  capability: mgmt:capability/regulatory-requirements-translation
+  kind: query
+  operations:
+  - mgmt:operation/regulatory-requirements-translation/check-requirement-coverage
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/renewal-and-licence-tracking/check-licence-availability
   capability: mgmt:capability/renewal-and-licence-tracking
   kind: query
@@ -5936,6 +6046,56 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see what has been assembled, approved and supplied for a tax matter, which may include personal data.
   described: true
+- id: mgmt:permission/tax-planning/read-tax-plan
+  capability: mgmt:capability/tax-planning
+  kind: query
+  operations:
+  - mgmt:operation/tax-planning/read-tax-plan
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/tax-planning/hand-over-planning-request
+  capability: mgmt:capability/tax-planning
+  kind: command
+  operations:
+  - mgmt:operation/tax-planning/hand-over-planning-request
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/tax-planning/record-adviser-advice
+  capability: mgmt:capability/tax-planning
+  kind: command
+  operations:
+  - mgmt:operation/tax-planning/record-adviser-advice
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/tax-planning/record-tax-plan
+  capability: mgmt:capability/tax-planning
+  kind: command
+  operations:
+  - mgmt:operation/tax-planning/record-tax-plan
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/tax-planning/hand-over-expected-tax-payments
+  capability: mgmt:capability/tax-planning
+  kind: command
+  operations:
+  - mgmt:operation/tax-planning/hand-over-expected-tax-payments
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/tax-return-preparation/hand-over-return-instruction
   capability: mgmt:capability/tax-return-preparation
   kind: command

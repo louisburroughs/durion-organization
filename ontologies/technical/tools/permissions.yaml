@@ -306,6 +306,66 @@ permissions:
   ai_agent: none
   description: Approve, as the Work coordinator, a proposed match that the member concerned has confirmed, so that the planned work is matched to that member's commitment.
   described: true
+- id: tech:permission/component-advisory-and-withdrawal/propose-component-advisory
+  capability: tech:capability/component-advisory-and-withdrawal
+  kind: command
+  operations:
+  - tech:operation/component-advisory-and-withdrawal/propose-component-advisory
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/component-advisory-and-withdrawal/approve-component-advisory
+  capability: tech:capability/component-advisory-and-withdrawal
+  kind: command
+  operations:
+  - tech:operation/component-advisory-and-withdrawal/approve-component-advisory
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/component-advisory-and-withdrawal/decline-component-advisory
+  capability: tech:capability/component-advisory-and-withdrawal
+  kind: command
+  operations:
+  - tech:operation/component-advisory-and-withdrawal/decline-component-advisory
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/component-advisory-and-withdrawal/issue-component-advisory
+  capability: tech:capability/component-advisory-and-withdrawal
+  kind: command
+  operations:
+  - tech:operation/component-advisory-and-withdrawal/issue-component-advisory
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/component-advisory-and-withdrawal/withdraw-component-release
+  capability: tech:capability/component-advisory-and-withdrawal
+  kind: command
+  operations:
+  - tech:operation/component-advisory-and-withdrawal/withdraw-component-release
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/component-advisory-and-withdrawal/read-component-advisory
+  capability: tech:capability/component-advisory-and-withdrawal
+  kind: query
+  operations:
+  - tech:operation/component-advisory-and-withdrawal/read-component-advisory
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/component-intake/propose-component-intake
   capability: tech:capability/component-intake
   kind: command
@@ -536,6 +596,56 @@ permissions:
   ai_agent: with_person
   description: Read a person's agreed development plan.
   described: true
+- id: tech:permission/emergency-referral-and-response/propose-emergency-referral
+  capability: tech:capability/emergency-referral-and-response
+  kind: command
+  operations:
+  - tech:operation/emergency-referral-and-response/propose-emergency-referral
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/emergency-referral-and-response/hand-over-emergency-referral
+  capability: tech:capability/emergency-referral-and-response
+  kind: command
+  operations:
+  - tech:operation/emergency-referral-and-response/hand-over-emergency-referral
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/emergency-referral-and-response/record-emergency-outcome
+  capability: tech:capability/emergency-referral-and-response
+  kind: command
+  operations:
+  - tech:operation/emergency-referral-and-response/record-emergency-outcome
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/emergency-referral-and-response/record-binding-decision-action
+  capability: tech:capability/emergency-referral-and-response
+  kind: command
+  operations:
+  - tech:operation/emergency-referral-and-response/record-binding-decision-action
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/emergency-referral-and-response/read-emergency-referral
+  capability: tech:capability/emergency-referral-and-response
+  kind: query
+  operations:
+  - tech:operation/emergency-referral-and-response/read-emergency-referral
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/escalation-to-management/propose-escalation
   capability: tech:capability/escalation-to-management
   kind: command
@@ -746,6 +856,56 @@ permissions:
   ai_agent: with_person
   description: See the approved tooling for a declared mandatory change and which change it is for.
   described: true
+- id: tech:permission/mcp-specification-tracking/check-mcp-specification
+  capability: tech:capability/mcp-specification-tracking
+  kind: query
+  operations:
+  - tech:operation/mcp-specification-tracking/check-mcp-specification
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/mcp-specification-tracking/propose-generator-update
+  capability: tech:capability/mcp-specification-tracking
+  kind: command
+  operations:
+  - tech:operation/mcp-specification-tracking/propose-generator-update
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/mcp-specification-tracking/approve-generator-update
+  capability: tech:capability/mcp-specification-tracking
+  kind: command
+  operations:
+  - tech:operation/mcp-specification-tracking/approve-generator-update
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/mcp-specification-tracking/decline-generator-update
+  capability: tech:capability/mcp-specification-tracking
+  kind: command
+  operations:
+  - tech:operation/mcp-specification-tracking/decline-generator-update
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/mcp-specification-tracking/list-specification-changes
+  capability: tech:capability/mcp-specification-tracking
+  kind: query
+  operations:
+  - tech:operation/mcp-specification-tracking/list-specification-changes
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/member-transfer-handover/propose-hand-over-summary
   capability: tech:capability/member-transfer-handover
   kind: command

@@ -850,6 +850,18 @@ access_capabilities:
   - pt:role/catalog-steward
   - pt:role/practitioner-researcher
   - pt:role/venture-proposer
+- id: pt:access/emergency-referral-and-response
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/emergency-referral-and-response/propose-referral
+  - pt:permission/emergency-referral-and-response/hand-over-referral
+  - pt:permission/emergency-referral-and-response/record-management-answer
+  - pt:permission/emergency-referral-and-response/read-referral
+  basis: owned_by
+  roles:
+  - pt:role/team-governance-liaison
 - id: pt:access/facilitating-tmlu-review-decisions
   label: Facilitating the team's review decisions
   description: Sees that a review was held and which result it had, and asks Business Support for facilitation of a review; sees no content of a TMLU.

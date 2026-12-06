@@ -1,0 +1,128 @@
+---
+id: pt:catalog/contract/incident-intake-and-reporting
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/incident-intake-and-reporting
+graph_nodes: [pt:capability/incident-intake-and-reporting]
+sources:
+  - pt:catalog/capability/incident-intake-and-reporting
+  - pt:catalog/specification/incident-intake-and-reporting
+  - pt:catalog/contract/customer-support-to-sre-reported-incidents
+  - pt:catalog/contract/support-request-handling
+  - mgmt:catalog/contract/brand-corporate-communications-to-customer-support-emergency-messages
+  - mgmt:catalog/policy/outside-communications-in-the-corporations-name
+  - bss:catalog/policy/security-incidents-coordinated-below-declared-emergency
+  - bss:catalog/contract/security-operations-incident-response-to-sre-incident-handling
+  - bss:catalog/contract/breach-notification
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+---
+
+# Incident intake and reporting: capability contract
+
+Promises SRE that customer reports pointing to a product incident reach it as reported incidents once a person in Customer support has confirmed them; promises affected customers that what they are told about an incident has been approved by a person; and promises Security operations & incident response (Business Support), Privacy & data protection (Business Support) and Brand & corporate communications (Management Team) that Customer support neither classifies a security incident, nor decides whether a breach is notified, nor passes off an unapproved message as the emergency message. Written for `bss:journey/security-incident-response`, stage 1; the capability's other journeys were read for inputs and outputs. It states no law. The grouping of inputs and outputs and the names "reported incident" and "customer incident notice" are *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| Customer support requests that point to a possible incident | What customers reported, and who raised each report for the customer | Customer support, from customers through a support channel (context map, section 3, "support requests", through an anti-corruption layer); Support request handling, same subdomain | yes (the customer contact; a report may describe a person); held in Customer support | always |
+| The Support specialist's confirmation | That the reports point to an incident to be passed to SRE | Support specialist | no | always, to pass a reported incident on |
+| Status of the incident | What SRE knows and has done, for customers to be told | Incident coordinator (graph edge "Status updates to support during a live incident"). Open: no context-map row carries it from SRE (open question 3) | Open | Open |
+| Which customers are affected | The customers an incident or a data loss affects | SRE, Customer data loss handling (`pt:journey/incident-customer-communication`, stage 2). Open: no context-map row (open question 3) | yes; held in SRE | to notify affected customers |
+| The Support specialist's approval of a notice | That a customer incident notice may go out as drafted | Support specialist | no | always, before a notice goes out |
+| The approved outside message | What Durion says outside about a declared emergency, approved for the team's customers | Brand & corporate communications (Management Team) ([emergency messages contract](../../../management/knowledge-catalog/contracts/brand-corporate-communications-to-customer-support-emergency-messages.md)) | no | in a declared emergency |
+| The notification decision and any notice for customers | Whether Durion notifies of a breach, and what the customers whose data it is are to be told | Privacy & data protection (Business Support), Privacy officer. Open: no context-map row (open question 5) | yes where addressed to an affected person; held in Privacy & data protection | Open |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The reported incident | That customer reports point to a product incident, with what customers reported and when, confirmed by the Support specialist | SRE ([reported incidents contract](customer-support-to-sre-reported-incidents.md)) | Open: yes where it names the customers who reported (that contract, open question 2) |
+| A customer incident notice | What affected customers are told while the incident runs and when it is closed: what happened, what was done and what it means for them | External party: customers | yes (addressed to the customer contact) |
+| The approved outside message, delivered | The approved message, as delivered to the team's customers | External party: customers | no |
+| The record of reports and notices | Which reports were passed on, and which notices went to which customers | Held in Customer support; Support specialist | yes |
+
+## Preconditions
+
+1. Customer support requests that point to a possible incident have reached Customer support (scenario "Customer reports that point to a product incident are passed to SRE once a person confirms them"; made true by `pt:capability/support-request-handling`, guarantee 1, and the context-map row "support requests").
+2. To pass a reported incident to SRE: the Support specialist has confirmed it (same scenario; graph mode and mode reason, candidate).
+3. To send a customer incident notice: the Support specialist has approved it, and it is known which customers are affected (scenarios "Affected customers are told only what a person has approved" and "Customers whose data is lost or corrupted without a security breach are kept informed"). How the affected customers and the incident's status reach Customer support is Open (open question 3).
+4. To deliver an emergency message: the Management Team has declared an emergency and Brand & corporate communications has approved the message (scenario "In a declared emergency the team delivers the Management-approved message to its own customers"; Management cross-domain contract).
+5. To tell a customer of a breach: the Privacy officer has recorded a decision to notify in Breach notification (`bss:catalog/contract/breach-notification`, guarantee 2). By what route, and through which Product Team subdomain, is Open (open question 5).
+
+## Guarantees
+
+1. A reported incident the Support specialist has confirmed is passed to SRE, where the incident is classified and handled ("Customer reports that point to a product incident are passed to SRE once a person confirms them"; context-map row "reported incidents"; graph edge to SRE, "destination of reported incidents and their handling").
+2. Nothing is passed to SRE as a reported incident before the Support specialist has confirmed it (same scenario).
+3. Customer support does not classify a reported incident as a security incident, rate its severity, or handle or resolve the incident; that sits in SRE, with Security operations & incident response where security is involved ("Whether a reported incident is a security incident is not decided in Customer support"; `bss:catalog/policy/security-incidents-coordinated-below-declared-emergency`, point 1; `pt:journey/product-incident`, stage 3).
+4. Whether Durion notifies anyone of a breach is never decided here; without a recorded decision of the Privacy officer no breach notice is given to a customer through this capability (same scenario; `bss:catalog/contract/breach-notification`, guarantee 2).
+5. No customer incident notice reaches a customer before the Support specialist has approved it; an approved notice reaches the affected customers ("Affected customers are told only what a person has approved").
+6. Where customer data is lost or corrupted without a security breach, the affected customers are told what happened, what was done and what it means for them ("Customers whose data is lost or corrupted without a security breach are kept informed"; domain map, Decisions from review).
+7. In a declared emergency, the message delivered to the team's customers as the emergency message is the one Brand & corporate communications approved, and the delivery is the team's ("In a declared emergency the team delivers the Management-approved message to its own customers"; `mgmt:catalog/policy/outside-communications-in-the-corporations-name`, points 3 and 4).
+
+It promises nothing about how soon a report is passed on, what makes reports point to an incident, out-of-hours reports, how often customers are updated, or what is kept and for how long (open questions 2, 7 and 8).
+
+## Error behaviour
+
+`pt.not-ready.incident-report-not-confirmed`, `pt.not-ready.customer-incident-notice-not-approved`, `pt.not-permitted.incident-handling-sits-in-sre`, `pt.not-found.reported-incident-not-found`, `pt.undecided.incident-recognition-criteria` and `pt.undecided.incident-updates-from-sre-not-agreed` are new with this contract and proposed in the notes. The others exist (Product Team, Business Support and Management error vocabularies). No scenario covers the `undecided` rows; they stop and raise the open question.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A reported incident is to be passed to SRE and the Support specialist has not confirmed it | `pt.not-ready.incident-report-not-confirmed` | Nothing is passed to SRE as a reported incident (guarantee 2) | The Support specialist confirms or declines it; the reports stay ordinary support requests meanwhile |
+| A customer incident notice is to go out and the Support specialist has not approved it | `pt.not-ready.customer-incident-notice-not-approved` | No notice reaches a customer (guarantee 5) | The Support specialist approves or declines the draft |
+| Customer support is asked to classify a reported incident, rate it, or handle or resolve it | `pt.not-permitted.incident-handling-sits-in-sre` | Nothing is classified or handled here (guarantee 3) | Takes it to Incident response in SRE; where security is involved, SRE engages Security operations & incident response |
+| Customer support is asked to decide whether a breach is to be notified | `pt.not-permitted.breach-notification-decision-sits-in-privacy` | Nothing is decided here (guarantee 4) | Takes it to Breach notification, Privacy & data protection (Business Support) |
+| A breach notice is to be given to a customer and the Privacy officer has recorded no decision to notify | `bss.not-ready.notification-decision-not-recorded` | No breach notice is given (guarantee 4) | Waits for the Privacy officer's decision |
+| A breach notice for customers is to go out and it is not decided whether it goes through Customer support or Customer success & accounts, or how it reaches the Product Team | `pt.undecided.breach-notice-route-to-customers` | Nothing is delivered on an assumed route | Stops and raises the open question (open question 5) |
+| A message is to be delivered as an emergency message and no emergency is declared | `mgmt.not-ready.emergency-not-declared` | The team's own customer messages stay the team's | Handles it as an ordinary customer incident notice |
+| A message is to be delivered as the emergency message and Brand & corporate communications has not approved it | `mgmt.not-ready.communication-not-approved` | It is not delivered as the emergency message (guarantee 7) | Waits for the approved message |
+| The team needs to adapt or add to the approved emergency message | `mgmt.undecided.emergency-message-adaptation` | The approved message is not changed by assumption | Stops and raises the open question |
+| It must be decided whether customer reports point to an incident and no criteria are recorded | `pt.undecided.incident-recognition-criteria` | The reports are not closed as "no incident" by an AI on an assumed criterion | The Support specialist decides the case and raises the open question (open question 2) |
+| Status of the incident or the list of affected customers is to reach Customer support from SRE and no agreed message carries it | `pt.undecided.incident-updates-from-sre-not-agreed` | No notice names affected customers or states status on an assumed hand-over | Stops and raises the open question (open question 3) |
+| A reported incident or a notice is looked for and nothing is held | `pt.not-found.reported-incident-not-found` | Nothing is returned | Checks which incident is meant |
+
+## Rules enforced
+
+- `bss:catalog/policy/security-incidents-coordinated-below-declared-emergency`, point 1: guarantee 3 and `pt.not-permitted.incident-handling-sits-in-sre`.
+- `mgmt:catalog/policy/outside-communications-in-the-corporations-name`, points 3 and 4: precondition 4, guarantee 7 and its errors.
+- `mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk`, point 3: the team keeps handling its own product incidents below a declared emergency; this capability declares and refers nothing.
+- Guarantees 2 and 5 rest on the graph's candidate mode and its reason only. Guarantee 4 rests on Business Support's breach notification contract, not on a catalog rule of this team.
+
+## Related capabilities
+
+Edges to capabilities of `bss:journey/security-incident-response` only. Report only; proposed, not in a graph.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/incident-intake-and-reporting` | triggers | `pt:capability/incident-response` | A confirmed reported incident starts incident handling in SRE (context-map row "reported incidents"; *Handling a product incident* "Comes from: Incident intake and reporting"; graph edge to SRE) |
+| `pt:capability/incident-intake-and-reporting` | parallel_with | `pt:capability/reliability-monitoring` | Both in stage 1, two ways an incident first shows; no source shows either using the other's output |
+| `pt:capability/incident-intake-and-reporting` | parallel_with | `bss:capability/security-monitoring` | Both in stage 1; no source shows either using the other's output |
+| `pt:capability/incident-intake-and-reporting` | precedes | `bss:capability/security-incident-response` | Stage 1 before stage 2. Mere order: no context-map row links Customer support with Security operations & incident response; the report reaches it through SRE (open question 1), so not `triggers` |
+
+Not reported: an edge with Out-of-hours security response (`bss:capability/out-of-hours-security-response`), also at stage 1: whether a customer's report out of hours reaches it is open (open question 7). No edge with Emergency communications coordination: this capability is not used at stage 4 of this journey.
+
+## Links
+
+- Capability entry: [`../capabilities/incident-intake-and-reporting.md`](../capabilities/incident-intake-and-reporting.md)
+- Specification: [`../specifications/incident-intake-and-reporting.feature`](../specifications/incident-intake-and-reporting.feature)
+- Rules: [`security-incidents-coordinated-below-declared-emergency`](../../../business-support/knowledge-catalog/policies/security-incidents-coordinated-below-declared-emergency.md), [`outside-communications-in-the-corporations-name`](../../../management/knowledge-catalog/policies/outside-communications-in-the-corporations-name.md), [`cross-team-emergencies-declared-in-enterprise-risk`](../../../management/knowledge-catalog/policies/cross-team-emergencies-declared-in-enterprise-risk.md)
+- Decisions: Product Team domain map, Decisions from review, "What is reserved to the Management Team in an emergency?" and "Who owns customer data that is lost or corrupted inside a product without a security breach?"
+- Cross-domain contracts it relies on: [`customer-support-to-sre-reported-incidents`](customer-support-to-sre-reported-incidents.md) (written with this contract); [`brand-corporate-communications-to-customer-support-emergency-messages`](../../../management/knowledge-catalog/contracts/brand-corporate-communications-to-customer-support-emergency-messages.md) (Management Team). The Business Support row "incident handling" ([`security-operations-incident-response-to-sre-incident-handling`](../../../business-support/knowledge-catalog/contracts/security-operations-incident-response-to-sre-incident-handling.md)) is SRE's, not Customer support's.
+
+## Open questions
+
+1. Whether a customer's report of a suspected security incident goes to SRE first or straight to Security operations & incident response; no context-map row links Customer support with Security operations.
+2. What makes customer reports point to an incident, and how they are told apart from ordinary support requests.
+3. No context-map row carries the incident's status or the list of affected customers from SRE to Customer support, though the graph and the journey map show both.
+4. Support request handling and this capability both carry delivery of the approved emergency message; which one holds it.
+5. How customers are told of a breach, through which Product Team subdomain, and how the Privacy officer's decision reaches the team (Support request handling contract, open questions 1 and 2).
+6. What the Customer success partner does directly with affected accounts, and whether that is part of this capability.
+7. How a customer's report reaches SRE out of hours.
+8. What is kept about reported incidents and notices, who may read it and for how long. What the law requires (US federal and the states involved, not listed; Canada federal and provincial) has no source in the RAG.

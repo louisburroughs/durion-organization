@@ -1,0 +1,44 @@
+# id: tech:catalog/specification/research-agenda-setting
+# status: draft
+# steward: TBD
+# capability: tech:capability/research-agenda-setting
+# sources: ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
+#          ontologies/technical/domain-models/journey-map.md (Scouting a new technology into an experiment,
+#          stage 2; Setting the research agenda, stages 1 to 4),
+#          ontologies/technical/domain-models/domain-map.md (Consensus decisions & escalation; purpose
+#          "Demonstrate, don't police"), context-map design rules (no routine approval gates)
+# rules: pt:catalog/invariant/consensus-not-voting (points 1 and 2);
+#        tech:catalog/policy/one-register-of-recommendations-and-adoptions;
+#        tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1)
+# "Agenda draft" and "agreed research agenda" are proposed names: the first for what stage 3 of
+# Setting the research agenda drafts, the second the journey's outcome wording.
+# Not covered, because undecided: whether a single scouted topic chosen between planning cycles needs the
+# team's consensus; how candidate topics are ranked; whether an unchosen candidate is set aside with a
+# reason; whether strategic themes or technical priorities bind the agenda; how the agreed agenda reaches
+# Team work planning. See Open questions in capabilities/research-agenda-setting.md.
+Feature: Research agenda setting
+
+  Scenario: A candidate topic the Technology researcher chooses is put on the agenda draft
+    Given a technology found by technology scouting is a candidate topic
+    When the Technology researcher chooses it for the research agenda
+    Then it is on the agenda draft with where it came from
+
+  Scenario: A ranking an AI agent prepares is not a choice
+    Given an AI agent has gathered and ranked the candidate topics
+    And no Technology researcher has chosen any of them
+    When the agenda draft is read
+    Then no candidate topic is on it because of the ranking alone
+
+  Scenario: The agenda draft is not the agreed research agenda until the team has reached consensus
+    Given the agenda draft holds the topics the Technology researcher has chosen
+    And the Technical Team has not reached consensus on it
+    When the agenda is asked for as the team's agreed research agenda
+    Then the draft is not given as the agreed research agenda
+    And no vote or tie-breaker makes it so
+
+  Scenario: A topic on the research agenda is not a recommendation and asks nothing of any team
+    Given a received innovation from a Product Team is on the research agenda
+    When any team reads the research agenda
+    Then the innovation is not shown as recommended by the Technical Team
+    And no Product Team is asked to approve, change or adopt anything
+    And nothing has been bought, licensed or run in production because it was chosen
