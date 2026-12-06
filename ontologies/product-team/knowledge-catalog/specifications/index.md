@@ -19,6 +19,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Budget tracking and variance](budget-tracking-and-variance.feature) | 4 scenarios. | draft |
 | [Capacity and cost planning](capacity-and-cost-planning.feature) | 4 scenarios. | draft |
 | [Catalog version history](catalog-version-history.feature) | 5 scenarios. | draft |
+| [Change impact tracing](change-impact-tracing.feature) | 4 scenarios. | draft |
 | [Channel performance analysis](channel-performance-analysis.feature) | 4 scenarios. | draft |
 | [Commercial results reporting](commercial-results-reporting.feature) | 5 scenarios. | draft |
 | [Commitment and capacity matching](commitment-and-capacity-matching.feature) | 4 scenarios. | draft |
@@ -39,6 +40,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Deadlock escalation](deadlock-escalation.feature) | 5 scenarios. | draft |
 | [Emergency referral and response](emergency-referral-and-response.feature) | 5 scenarios. | draft |
 | [Facilitation, coaching and advice requests](facilitation-and-mediation-requests.feature) | 5 scenarios. | draft |
+| [Feature implementation](feature-implementation.feature) | 5 scenarios. | draft |
 | [Feedback collection and consolidation](feedback-collection-and-consolidation.feature) | 5 scenarios. | draft |
 | [Feedback loop closure](feedback-loop-closure.feature) | 5 scenarios. | draft |
 | [Financial risk reporting](financial-risk-reporting.feature) | 5 scenarios. | draft |

@@ -5596,6 +5596,46 @@ permissions:
   ai_agent: unattended
   description: See the service agreement currently in force for a Business Support service, or that it has been withdrawn.
   described: true
+- id: mgmt:permission/service-standards-alignment/check-agreement-against-standards
+  capability: mgmt:capability/service-standards-alignment
+  kind: query
+  operations:
+  - mgmt:operation/service-standards-alignment/check-agreement-against-standards
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/service-standards-alignment/propose-alignment-amendment
+  capability: mgmt:capability/service-standards-alignment
+  kind: command
+  operations:
+  - mgmt:operation/service-standards-alignment/propose-alignment-amendment
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/service-standards-alignment/approve-alignment-amendment
+  capability: mgmt:capability/service-standards-alignment
+  kind: command
+  operations:
+  - mgmt:operation/service-standards-alignment/approve-alignment-amendment
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/service-standards-alignment/decline-alignment-amendment
+  capability: mgmt:capability/service-standards-alignment
+  kind: command
+  operations:
+  - mgmt:operation/service-standards-alignment/decline-alignment-amendment
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/shared-vendor-contract-ownership/record-shared-vendor-contract
   capability: mgmt:capability/shared-vendor-contract-ownership
   kind: command
@@ -6586,6 +6626,36 @@ permissions:
   ai_agent: none
   description: Record what the Management Team has decided on a spending item and pass what it decided to buy on to Procurement.
   described: true
+- id: mgmt:permission/team-work-planning/propose-work-plan
+  capability: mgmt:capability/team-work-planning
+  kind: command
+  operations:
+  - mgmt:operation/team-work-planning/propose-work-plan
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/team-work-planning/approve-work-plan
+  capability: mgmt:capability/team-work-planning
+  kind: command
+  operations:
+  - mgmt:operation/team-work-planning/approve-work-plan
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/team-work-planning/read-work-plan
+  capability: mgmt:capability/team-work-planning
+  kind: query
+  operations:
+  - mgmt:operation/team-work-planning/read-work-plan
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/technical-team-placement/propose-placement-options
   capability: mgmt:capability/technical-team-placement
   kind: command

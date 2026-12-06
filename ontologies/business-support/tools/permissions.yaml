@@ -2396,6 +2396,56 @@ permissions:
   ai_agent: with_person
   description: List the personal data inventory entries recorded since the last review, for the Privacy officer to review and confirm jurisdictions.
   described: true
+- id: bss:permission/policy-non-conformance-handling/record-shortfall
+  capability: bss:capability/policy-non-conformance-handling
+  kind: command
+  operations:
+  - bss:operation/policy-non-conformance-handling/record-shortfall
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/policy-non-conformance-handling/propose-path
+  capability: bss:capability/policy-non-conformance-handling
+  kind: command
+  operations:
+  - bss:operation/policy-non-conformance-handling/propose-path
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/policy-non-conformance-handling/record-agreed-path
+  capability: bss:capability/policy-non-conformance-handling
+  kind: command
+  operations:
+  - bss:operation/policy-non-conformance-handling/record-agreed-path
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/policy-non-conformance-handling/record-policy-met
+  capability: bss:capability/policy-non-conformance-handling
+  kind: command
+  operations:
+  - bss:operation/policy-non-conformance-handling/record-policy-met
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/policy-non-conformance-handling/read-non-conformance
+  capability: bss:capability/policy-non-conformance-handling
+  kind: query
+  operations:
+  - bss:operation/policy-non-conformance-handling/read-non-conformance
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/post-incident-review/propose-post-incident-findings
   capability: bss:capability/post-incident-review
   kind: command

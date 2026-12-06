@@ -59,6 +59,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Licence clearance recording](licence-clearance-recording.feature) | 5 scenarios. | draft |
 | [Market and competitor research methods](market-and-competitor-research-methods.feature) | 3 scenarios. | draft |
 | [Marketing method library](marketing-method-library.feature) | 5 scenarios. | draft |
+| [Marketing template provision](marketing-template-provision.feature) | 4 scenarios. | draft |
 | [Marketing training delivery](marketing-training-delivery.feature) | 5 scenarios. | draft |
 | [Conflict coaching suitability check](mediation-suitability-screening.feature) | 5 scenarios. | draft |
 | [Member departure handover](member-departure-handover.feature) | 4 scenarios. | draft |

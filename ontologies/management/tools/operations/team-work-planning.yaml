@@ -1,0 +1,172 @@
+# Tool design for the capability "Team work planning" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/team-work-planning, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: mgmt:journey/mgmt-own-deadlock, stage 6, and the capability contract only.
+# Kept visible: no operation here allocates a responsibility, makes or changes a decision, or plans
+# work on direction from the CEO or the CTO about a hiring decision.
+
+id: "mgmt:tools/operations/team-work-planning"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/team-work-planning"
+contract: "mgmt:catalog/contract/team-work-planning"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "mgmt:operation/team-work-planning/propose-work-plan"
+    purpose: "Draft or revise the plan of the Management Team's own work, including the work that carries a recorded outcome out."
+    kind: command
+    when_to_use: >-
+      Use it when a recorded decision or the recorded outcome of a deadlock adds work, when a planning period starts,
+      or when work slips, a member leaves or is absent, or spending drifts.
+      The draft binds no member until it is approved.
+    when_not_to_use: >-
+      Never use it to allocate a responsibility, to make or change a decision, or to plan work to open a vacancy or hand
+      over a candidate on direction from the CEO or the CTO alone.
+      Do not use it for an outcome the CEO or the CTO decided on a matter other than hiring: that is undecided.
+    inputs:
+      - fact: "A decision of the team as a source of work for its plan"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: conditional
+        note: "When a decision adds work. Whether it holds personal data depends on the decision; what passes is open (contract input 1)."
+      - fact: "The outcome of the deadlock"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: conditional
+        note: "In mgmt:journey/mgmt-own-deadlock. Depends on the matter; for a hiring decision it is direction (guarantee 4)."
+      - fact: "Which commitments of a leaving or absent member need replanning"
+        from: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: conditional
+        note: "When a member leaves or is absent."
+      - fact: "That spending has drifted from the budget, and by how much"
+        from: "mgmt:subdomain/team-budget"
+        personal_data: false
+        required: conditional
+        note: "When spending drifts."
+    outputs:
+      - fact: "The proposed plan of the team's work, with the work that carries an outcome out"
+        to: "mgmt:role/management-work-coordinator"
+        personal_data: true
+      - fact: "That planned work needs a responsibility no member holds; never an allocation"
+        to: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: false
+    preconditions: [1, 3]
+    guarantees: [2, 4, 5, 6]
+    errors:
+      - "mgmt.not-ready.team-work-to-plan-not-set-out"
+      - "mgmt.not-found.team-decision-not-recorded"
+      - "mgmt.not-ready.hiring-direction-awaits-team-consensus"
+      - "mgmt.undecided.no-consensus-after-direction"
+      - "mgmt.declined.team-work-plan-allocates-no-responsibility"
+      - "mgmt.undecided.executive-outcome-carrying-out"
+      - "mgmt.undecided.executive-outcome-recording"
+      - "mgmt.undecided.outcome-work-in-another-domain"
+    permission: "mgmt:permission/team-work-planning/propose-work-plan"
+    callers:
+      roles:
+        - "mgmt:role/management-work-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/management-work-coordinator"
+      moment: before_effect
+      what_is_approved: "That the drafted or revised plan sets the team's priorities as the members agree, before it binds them."
+    open: true
+    open_note: "Contract open questions 1 and 3: an outcome the CEO or the CTO decided outside hiring, and work in another domain. Open question 5: whether matching comes before approval."
+
+  - id: "mgmt:operation/team-work-planning/approve-work-plan"
+    purpose: "Approve a drafted or revised plan so that it becomes the Management Team's current work plan."
+    kind: command
+    when_to_use: >-
+      Use it when the members agree the drafted or revised plan's priorities, so that it binds them and progress can be
+      tracked against it.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It approves the plan only: it does not make, change or approve a decision of the team, and it allocates no responsibility.
+    inputs:
+      - fact: "The proposed plan of the team's work, with the work that carries an outcome out"
+        from: "mgmt:subdomain/project-management"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "That the draft or revised plan is approved"
+        from: "mgmt:role/management-work-coordinator"
+        personal_data: false
+        required: always
+        note: "Open: whether the members approve by consensus or one role approves for them (contract open question 2)."
+    outputs:
+      - fact: "Which work the team plans, when, and which member is planned to do it"
+        to: "mgmt:subdomain/project-management"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [1, 2, 3]
+    errors:
+      - "mgmt.not-ready.team-work-plan-not-approved"
+      - "mgmt.undecided.team-work-plan-approval-by-members"
+    permission: "mgmt:permission/team-work-planning/approve-work-plan"
+    callers:
+      roles:
+        - "mgmt:role/management-work-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/management-work-coordinator"
+      moment: before_effect
+      what_is_approved: "That the plan becomes the team's current work plan and binds its members."
+    open: true
+    open_note: "Contract open question 2: how the members approve their plan; the approver here is the capability's candidate owner."
+
+  - id: "mgmt:operation/team-work-planning/read-work-plan"
+    purpose: "Read the Management Team's current work plan."
+    kind: query
+    when_to_use: >-
+      Use it when a member looks for the work the member is planned to do, when progress is tracked or work is matched
+      to commitments, or when planned work is costed or reviewed for overcommitment.
+    when_not_to_use: >-
+      It changes nothing. A draft that has not been approved is not returned as the plan.
+    inputs:
+      - fact: "The plan asked for"
+        from: "mgmt:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Which work the team plans, when, and which member is planned to do it"
+        to: "mgmt:subdomain/project-management"
+        personal_data: true
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-found.team-work-plan-not-found"
+    permission: "mgmt:permission/team-work-planning/read-work-plan"
+    callers:
+      roles:
+        - "mgmt:role/management-work-coordinator"
+        - "mgmt:role/management-responsibilities-steward"
+        - "mgmt:role/management-budget-steward"
+        - "mgmt:role/management-consensus-facilitator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: everything the capability takes and hands over stays inside the Team Management domain."
+  - "No operation hands an outcome's work to another domain of the Management Team: whether that is planned here is open (contract open question 3)."
+  - "The graph has no role id for a member as such, so members who read their own planned work have no caller role here."
+  - "Other journeys use this capability (mgmt-work-planning-cycle, mgmt-member-departure-handover, mgmt-sudden-unavailability-cover and others); those uses are outside this design."

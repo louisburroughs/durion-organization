@@ -1995,6 +1995,19 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/privacy-officer
+- id: bss:access/policy-non-conformance-handling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/policy-non-conformance-handling/record-shortfall
+  - bss:permission/policy-non-conformance-handling/propose-path
+  - bss:permission/policy-non-conformance-handling/record-agreed-path
+  - bss:permission/policy-non-conformance-handling/record-policy-met
+  - bss:permission/policy-non-conformance-handling/read-non-conformance
+  basis: owned_by
+  roles:
+  - bss:role/security-risk-architect
 - id: bss:access/post-incident-review-conduct
   label: Run security post-incident reviews
   description: Have findings drafted, approve them with the affected team and hand the approved lessons on.

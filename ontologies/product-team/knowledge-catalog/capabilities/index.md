@@ -40,6 +40,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Deadlock escalation](deadlock-escalation.md) | Taking an issue that stays unresolved after direct discussion, renegotiation, facilitation and conflict coaching to the Management Team. | draft |
 | [Emergency referral and response](emergency-referral-and-response.md) | Recognizing when a situation crosses teams or cannot wait for consensus, raising it to the Management Team at once, and carrying out the binding decisions that come back while the team keeps handling its own product incident (graph... | draft |
 | [Facilitation, coaching and advice requests](facilitation-and-mediation-requests.md) | Asking Business Support for consensus facilitation, coaching or advice when the team cannot reach consensus or settle a disagreement on its own. | draft |
+| [Feature implementation](feature-implementation.md) | Building and coding the product to the approved catalog and contracts (graph description). | draft |
 | [Feedback collection and consolidation](feedback-collection-and-consolidation.md) | Gathering questions, complaints and signals from support, accounts and customers into one body of feedback. | draft |
 | [Feedback loop closure](feedback-loop-closure.md) | Telling customers what became of the feedback they gave, including what was and was not taken up. | draft |
 | [Financial risk reporting](financial-risk-reporting.md) | Identifying the financial risks in the product's budget, forecast and P&L and reporting them to the Management Team's Enterprise risk. | draft |
@@ -55,6 +56,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Market and competitor analysis](market-and-competitor-analysis.md) | Studies the product's market, its size and competing or substitute products to inform positioning and pricing. | draft |
 | [Marketing effectiveness analysis](marketing-effectiveness-analysis.md) | Measures which positioning, materials and campaigns work and feeds the insights back to marketing. | draft |
 | [Marketing goal setting](marketing-goal-setting.md) | Sets the product's marketing goals and the measures they are judged by, per segment and channel, for the team to agree. | draft |
+| [Marketing materials production](marketing-materials-production.md) | Produces the team's own marketing content and collateral for the product. | draft |
 | [Member departure handling](member-departure-handling.md) | Receiving a member's resignation and passing it to Employment & separation, and handling the team's side of the departure. | draft |
 | [Member exchange](member-exchange.md) | Arranging exchanges of members with other teams. | draft |
 | [Member removal from team](member-removal-from-team.md) | Removing a member from the team by the team's decision, which does not end their employment. | draft |

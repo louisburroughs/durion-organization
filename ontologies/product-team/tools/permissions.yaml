@@ -2706,6 +2706,36 @@ permissions:
   ai_agent: unattended
   description: See the team's recorded reading of its product P&L for a period, for the team's own decisions.
   described: true
+- id: pt:permission/product-positioning/propose-positioning
+  capability: pt:capability/product-positioning
+  kind: command
+  operations:
+  - pt:operation/product-positioning/propose-positioning
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/product-positioning/record-positioning
+  capability: pt:capability/product-positioning
+  kind: command
+  operations:
+  - pt:operation/product-positioning/record-positioning
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/product-positioning/read-positioning
+  capability: pt:capability/product-positioning
+  kind: query
+  operations:
+  - pt:operation/product-positioning/read-positioning
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/product-purchasing/check-purchase-fit
   capability: pt:capability/product-purchasing
   kind: query
@@ -3536,6 +3566,56 @@ permissions:
   ai_agent: unattended
   description: See the team's sales targets and measures, or a draft marked as a draft.
   described: true
+- id: pt:permission/secure-coding/propose-security-change
+  capability: pt:capability/secure-coding
+  kind: command
+  operations:
+  - pt:operation/secure-coding/propose-security-change
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/secure-coding/check-security-change
+  capability: pt:capability/secure-coding
+  kind: query
+  operations:
+  - pt:operation/secure-coding/check-security-change
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/secure-coding/approve-security-change
+  capability: pt:capability/secure-coding
+  kind: command
+  operations:
+  - pt:operation/secure-coding/approve-security-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/secure-coding/decline-security-change
+  capability: pt:capability/secure-coding
+  kind: command
+  operations:
+  - pt:operation/secure-coding/decline-security-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/secure-coding/read-security-changes
+  capability: pt:capability/secure-coding
+  kind: query
+  operations:
+  - pt:operation/secure-coding/read-security-changes
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: pt:permission/service-credit-and-refund-decisions/propose-credit-or-refund-decision
   capability: pt:capability/service-credit-and-refund-decisions
   kind: command

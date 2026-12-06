@@ -1677,6 +1677,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/team-finance-steward
+- id: pt:access/product-positioning
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/product-positioning/propose-positioning
+  - pt:permission/product-positioning/record-positioning
+  - pt:permission/product-positioning/read-positioning
+  basis: owned_by
+  roles:
+  - pt:role/product-marketer
 - id: pt:access/product-results-exchange-with-management-team
   label: Carry the product results exchange with the Management Team
   description: Hand the approved report to Product portfolio management, record the portfolio decisions, funding and capacity received, and read both. The role has no graph edge to the capability; journey stages name it.
@@ -2288,6 +2299,19 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/pricing-steward
+- id: pt:access/secure-coding
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/secure-coding/propose-security-change
+  - pt:permission/secure-coding/check-security-change
+  - pt:permission/secure-coding/approve-security-change
+  - pt:permission/secure-coding/decline-security-change
+  - pt:permission/secure-coding/read-security-changes
+  basis: owned_by
+  roles:
+  - pt:role/product-engineer
 - id: pt:access/seeing-that-a-tmlu-was-reviewed
   label: Seeing that a member's TMLU was reviewed
   description: Sees only that a review was held and which result it had, for example before a removal is put to the team.

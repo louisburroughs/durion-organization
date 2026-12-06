@@ -3413,6 +3413,18 @@ access_capabilities:
   - bss:role/service-catalog-owner
   - bss:role/service-request-coordinator
   - bss:role/service-demand-analyst
+- id: mgmt:access/service-standards-alignment
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/service-standards-alignment/check-agreement-against-standards
+  - mgmt:permission/service-standards-alignment/propose-alignment-amendment
+  - mgmt:permission/service-standards-alignment/approve-alignment-amendment
+  - mgmt:permission/service-standards-alignment/decline-alignment-amendment
+  basis: owned_by
+  roles:
+  - mgmt:role/shared-services-agreement-owner
 - id: mgmt:access/shared-vendor-contract-holding
   label: Hold shared vendor contracts
   description: File the signed contract with a vendor every product depends on, make it known to the Product Teams and look it up.
@@ -3968,6 +3980,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/payables-specialist
+- id: mgmt:access/team-work-planning
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/team-work-planning/propose-work-plan
+  - mgmt:permission/team-work-planning/approve-work-plan
+  - mgmt:permission/team-work-planning/read-work-plan
+  basis: owned_by
+  roles:
+  - mgmt:role/management-work-coordinator
 - id: mgmt:access/technical-team-placement-deciding
   label: Placing people in the Technical Team
   description: Have options prepared, record the decision to place a new hire or a developing employee in the Technical Team, and pass the placed person to the Technical Team.

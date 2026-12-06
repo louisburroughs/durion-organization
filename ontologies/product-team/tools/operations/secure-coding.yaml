@@ -1,0 +1,257 @@
+# Tool design for the capability "Secure coding". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/secure-coding, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no operation here deploys a change, sets a security policy,
+# or decides an exception to an approved standard.
+
+id: "pt:tools/operations/secure-coding"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/secure-coding"
+contract: "pt:catalog/contract/secure-coding"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: ""
+
+operations:
+  - id: "pt:operation/secure-coding/propose-security-change"
+    purpose: "Draft a change to the product that meets a published security policy or an approved standard, or hardens the product after a security incident."
+    kind: command
+    when_to_use: >-
+      Use it when a contained security incident, a feature being built or a
+      check result calls for a security change to the product. The draft
+      changes nothing until the Product engineer approves it.
+    when_not_to_use: >-
+      It deploys nothing; an approved change goes to DevOps as a release.
+      Do not use it for routine patches and dependency upgrades, which sit in
+      Live product maintenance.
+    inputs:
+      - fact: "Fixes needed after a security incident"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: conditional
+        note: "In the security incident journey, handed from Incident response."
+      - fact: "A drafted security change"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Rated security-test findings; vulnerability notices"
+        from: "open"
+        personal_data: false
+        required: open
+        note: "No context-map row carries either into Product engineering."
+    outputs:
+      - fact: "The drafted security change, awaiting approval"
+        to: "pt:role/product-engineer"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [1]
+    errors:
+      - "bss.undecided.security-test-findings-handover-message"
+      - "pt.undecided.vulnerability-notice-handover-not-agreed"
+    permission: "pt:permission/secure-coding/propose-security-change"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+        - "pt:role/delivery-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted security change, before it is passed on as a release."
+    open: true
+    open_note: "Contract open question 5: how findings and vulnerability notices reach Product engineering."
+
+  - id: "pt:operation/secure-coding/check-security-change"
+    purpose: "Check a drafted security change against the published security policies and the approved standards."
+    kind: query
+    when_to_use: >-
+      Use it before a draft goes to the Product engineer, with the results of
+      the security checks in the delivery pipelines. It says whether the
+      change meets the published policies and standards, departs from a
+      standard, or raises a question no policy covers.
+    when_not_to_use: >-
+      It approves nothing, treats no draft policy as binding and decides no
+      exception; a departure goes to Architecture and framework selection.
+    inputs:
+      - fact: "A drafted security change"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The published security policies"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: always
+        note: "No policy content is in the repository."
+      - fact: "The approved standards"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: always
+        note: "None is written."
+      - fact: "Results of the security checks"
+        from: "pt:role/delivery-engineer"
+        personal_data: false
+        required: conditional
+        note: "When the change has been through the pipeline checks."
+      - fact: "Standards' decision on an exception"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: conditional
+        note: "Through Architecture and framework selection, when the change departs from a standard."
+    outputs:
+      - fact: "Whether the change meets the published policies and approved standards, departs from a standard, or raises a question no policy covers"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: [2, 3]
+    guarantees: [2, 3, 5]
+    errors:
+      - "bss.not-ready.security-policy-not-approved"
+      - "bss.not-found.no-security-policy-covers-question"
+      - "pt.undecided.security-policy-content-not-recorded"
+      - "pt.undecided.approved-standards-not-written"
+      - "pt.declined.choice-departs-from-approved-standard"
+      - "pt.not-ready.standards-exception-not-decided"
+      - "pt.not-permitted.matter-reserved-outside-team"
+      - "bss.undecided.security-policy-exception-route"
+    permission: "pt:permission/secure-coding/check-security-change"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+        - "pt:role/delivery-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open questions 2 to 4: no policy content or approved standard is written; interim exceptions and the status of security standards are undecided."
+
+  - id: "pt:operation/secure-coding/approve-security-change"
+    purpose: "Approve a drafted security change, so that it is passed to DevOps as a release."
+    kind: command
+    when_to_use: >-
+      Use it when the Product engineer has read the draft and its check
+      result and accepts it.
+    when_not_to_use: >-
+      Never called by an AI agent. Approving does not override a departure
+      from an approved standard that Standards has not granted.
+    inputs:
+      - fact: "The drafted security change, awaiting approval"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The approval"
+        from: "pt:role/product-engineer"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "A release"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 3, 4]
+    errors:
+      - "pt.not-ready.security-change-not-approved"
+      - "pt.not-found.security-change-not-found"
+      - "pt.declined.choice-departs-from-approved-standard"
+      - "pt.not-permitted.deployment-sits-in-devops"
+      - "pt.undecided.hardening-confirmation-by-security-operations"
+    permission: "pt:permission/secure-coding/approve-security-change"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted security change."
+    open: true
+    open_note: "Contract open question 1: whether Security operations & incident response confirms a hardening change before release."
+
+  - id: "pt:operation/secure-coding/decline-security-change"
+    purpose: "Decline a drafted security change, so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when the Product engineer does not accept the draft.
+    when_not_to_use: >-
+      Never called by an AI agent. It undoes nothing already approved.
+    inputs:
+      - fact: "The drafted security change, awaiting approval"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the draft does not stand"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: []
+    guarantees: [1]
+    errors:
+      - "pt.declined.security-change-not-accepted"
+      - "pt.not-found.security-change-not-found"
+    permission: "pt:permission/secure-coding/decline-security-change"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-engineer"
+      moment: before_effect
+      what_is_approved: "That the draft is declined."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/secure-coding/read-security-changes"
+    purpose: "Read the drafted, approved and declined security changes for the product, with their check results."
+    kind: query
+    when_to_use: >-
+      Use it to see what awaits approval, what was passed to DevOps and what
+      the joint post-incident review needs to know of the hardening.
+    when_not_to_use: >-
+      It changes nothing.
+    inputs:
+      - fact: "The product asked about"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Security changes, with their state and check results"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 4]
+    errors:
+      - "pt.not-found.security-change-not-found"
+    permission: "pt:permission/secure-coding/read-security-changes"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+        - "pt:role/delivery-engineer"
+        - "pt:role/site-reliability-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: the capability emits nothing across a domain boundary on a cross-domain contract; a security question back to Security policy & risk has no row."
+  - "Whether Security operations & incident response confirms a hardening change is open (contract open question 1)."
+  - "Which changes after a security incident sit here rather than in Live product maintenance is open (contract open question 4)."

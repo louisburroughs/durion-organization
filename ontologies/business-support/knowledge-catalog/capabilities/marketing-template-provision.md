@@ -1,0 +1,102 @@
+---
+id: bss:catalog/capability/marketing-template-provision
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/marketing-template-provision]
+sources:
+  - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/domain-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/domain-models/journey-map.md
+  - bss:catalog/policy/marketing-and-analytics-methods-and-training-only
+  - bss:catalog/capability/marketing-method-library
+---
+
+# Marketing template provision
+
+Provides reusable marketing templates (for example plans, briefs and campaign outlines) that teams adapt for their own products. Business Support supplies the templates; each team adapts them and produces its own marketing.
+
+## Where it sits
+
+Marketing methods & training subdomain, Marketing & Analytics Enablement domain, Business Support Team. The subdomain's responsibility names templates: "Shared marketing methods, templates and training that teams use to run their own marketing" (Business Support domain map). (A subdomain says where the responsibility lives; it does not act.)
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Marketing methods steward (`bss:role/marketing-methods-steward`).
+- Contributing: Marketing and analytics trainer (`bss:role/marketing-analytics-trainer`): "Use of the templates as training material and report of adaptation difficulties".
+- Users, not roles of this capability: the Product marketer (`pt:role/product-marketer`) adapts the templates for the team's product (graph: `relates_to` Marketing, "adaptation of the templates to its product"; `pt:journey/marketing-campaign`, stage 2; `bss:journey/marketing-method-lifecycle`, stage 6). In the lifecycle's stage 6 the Brand and communications steward (`mgmt:role/brand-communications-steward`) also uses what the library publishes; whether templates reach the Management Team is open (open question 4).
+
+## How it is done
+
+Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in the graph: templates are structured documents AI drafts well; a role holder approves each one before publication.
+
+## Starts when
+
+One of these, each from a journey map (candidates):
+
+- A Product Team or the Management Team asks for a marketing template the library lacks, or one in use no longer fits (`bss:journey/marketing-method-lifecycle`, trigger and stage 2, "Drafting of the method or template").
+- A change in advertising, consent or privacy law affecting marketing has been identified and the affected templates are to be updated (`bss:journey/marketing-rule-change-update`, stage 3, "Update of methods and templates").
+- A team picks up a published template for its own campaign (`pt:journey/marketing-campaign`, stage 2, "Campaign planning"). Picking one up needs no request.
+
+## Ends when
+
+An approved marketing template is published for teams to adapt for their own products, kept current and, in the end, retired (`bss:journey/marketing-method-lifecycle`, outcome: "A compliant marketing method or template is published in the shared library, kept current and retired when no longer useful"). After a change in marketing rules: the affected templates are updated and teams using them are told (`bss:journey/marketing-rule-change-update`, outcome). Retirement and telling teams are not covered by any capability (see Open questions).
+
+## Exceptions
+
+Settled by recorded text:
+
+- Business Support is asked to adapt a template for a team's product, or to produce the team's marketing material or campaign: it declines; the team adapts the template and produces its own marketing ([Marketing and analytics: methods and training only](../policies/marketing-and-analytics-methods-and-training-only.md)).
+- A team adapts a published template for its own product without approval from Business Support: methods, templates and training are published once and each team produces its own marketing with them (Business Support context map, section 2, open host service; design principles 1 and 2). The product brand the team adapts to stays with the team (Management domain map, Brand & corporate communications row).
+
+Resting on the graph's mode (candidate):
+
+- A drafted or revised template has not been approved by the Marketing methods steward: it is not published, and the last approved release stays the published one.
+
+Not settled; each is an open question:
+
+- A published template is to be retired, or teams still using it are to be told.
+- A template is updated after a change in marketing rules and the teams using it are to be told.
+- A template is to carry the corporate brand's usage rules.
+- A template is to be published before it has been through the advertising, consent and privacy stage.
+- A draft template is to be tried with a team before it is published.
+
+## Rules it depends on
+
+- [Marketing and analytics: methods and training only](../policies/marketing-and-analytics-methods-and-training-only.md) (Business Support Team, draft). Its `graph_nodes` do not yet list this capability.
+- Business Support context map, design principles 1 and 2 ("Product Teams are customers", "Enable, don't gate"), and section 2, "Marketing & Analytics Enablement → Product Teams and Management Team", open host service: "Methods, templates and training are published once." No catalog entry states the principles yet.
+- Management domain map, Decisions from review, "Who owns the corporate brand and corporate communications?": product brands stay with their Product Teams.
+
+## Used by
+
+- `bss:journey/marketing-method-lifecycle`, stage 2, "Drafting of the method or template".
+- `bss:journey/marketing-rule-change-update`, stage 3, "Update of methods and templates".
+- `pt:journey/marketing-campaign`, stage 2, "Campaign planning".
+
+## Specification
+
+[`../specifications/marketing-template-provision.feature`](../specifications/marketing-template-provision.feature)
+
+## Contract
+
+[`../contracts/marketing-template-provision.md`](../contracts/marketing-template-provision.md) (draft). Cross-domain contract for the row that carries the subdomain's methods and training to a Product Team's Marketing: [`../contracts/marketing-methods-training-to-marketing-marketing-methods-training.md`](../contracts/marketing-methods-training-to-marketing-marketing-methods-training.md) (draft).
+
+## Open questions
+
+1. **Where a template is published.** `bss:journey/marketing-method-lifecycle` uses this capability at drafting (stage 2) and only the Marketing method library at publication (stage 5). Whether templates are published through the library or by this capability is not recorded (the same question is open for research methods in `bss:catalog/capability/market-and-competitor-research-methods`, open question 3).
+2. Retirement: no capability covers versioning, deprecation notice or retirement of a template, and how teams still using a retired template are told is open (gap in `bss:journey/marketing-method-lifecycle`, stage 7).
+3. How teams using a template are reached when it is updated after a change in marketing rules is not set out (gap in `bss:journey/marketing-rule-change-update`, stage 4), and no register links templates to the obligations they carry (same journey, stage 2).
+4. **Whether templates cross on the context-map rows.** The rows to Product Teams and to the Management Team read "marketing methods, training"; the domain-coupling row reads "Methods, templates and training are published once". Whether the rows carry templates is not stated (also open question 5 of `bss:catalog/contract/marketing-methods-training-to-brand-corporate-communications-marketing-methods-training`). The graph links this capability only to a Product Team's Marketing.
+5. How far templates carry the corporate brand's usage rules is not decided (gap in `bss:journey/marketing-method-lifecycle`, stage 4; needs agreement from `mgmt-strategy-governance`).
+6. Whether a template must pass the advertising, consent and privacy stage (stage 3, Marketing compliance guidance) before it is published, or only may: the journey orders the stages, but no rule states the order.
+7. How a draft template is tried with a team before publication is not described (gap in `bss:journey/marketing-method-lifecycle`, stage 2).
+8. How a template need reaches this subdomain from Service request intake: no context-map row carries it (`bss:journey/marketing-method-lifecycle`, stage 1).
+9. What the "report of adaptation difficulties" from training holds and whether it names anyone is not recorded; it is treated here as feedback about a template, never about an individual.
+10. Which published practice templates are drafted from is not recorded, and the RAG holds no source on marketing templates.
